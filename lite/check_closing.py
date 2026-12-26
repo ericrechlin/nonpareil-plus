@@ -125,7 +125,7 @@ def hidden_then_closed(context, file):
       let writes = 0;
       Storage.prototype.setItem = function(key, value) {
         put.call(this, key, value);
-        if (key === stateKey) writes++;
+        if (key === stateKey || key === packedKey) writes++;
       };
       try {
         window.dispatchEvent(new Event('beforeunload'));

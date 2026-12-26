@@ -110,6 +110,58 @@ async function restoreHp75Media() {
   applyHp75Media();
 }
 
+/* Version 1.0 of this file keeps its session under stateKey, and that one stays. The packed session has the
+   length and sum of it: when they differ, somebody went back to version 1.0 and worked there. */
+let hp75Older;
+const hp75Mark = text => text === null ? null : text.length + ":" + textSum(text);
+
+// True when the user chose between two calculators: that is saved then.
+async function findOlderHp75() {
+  let older = null;
+  try { older = localStorage.getItem(stateKey); } catch { return false; }
+  hp75Older = hp75Mark(older);
+  if (storageKey !== packedKey || !saved || older === null || hp75Older === saved.older) return false;
+  let session;
+  try { session = JSON.parse(older); } catch { return false; }
+  if (!session?.state) return false;
+  const time = saved.at ? " (last saved " + new Date(saved.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"}) + ")" : "";
+  const choseOlder = await confirmChoice("Two Saved Calculators", "Version 1.0 of this file has saved an HP-75C of its own " +
+    "since this version last did" + time + ". Which one do you want to open? The other one is saved as a file.",
+    "The One from 1.0", "This Version’s");
+  if (choseOlder) {
+    downloadStored("-before", storageBase);
+    const aside = storageBase;
+    await noteInTime(note => ({...note, stored: true, aside}));
+    saved = session;
+    openedSession = older;
+  } else if ($("confirm").returnValue === "cancel") {
+    downloadStored("-1.0", older);
+  } else {   // closed without an answer: asked again next time
+    hp75Older = saved.older;
+    return false;
+  }
+  return true;
+}
+
+// Stores the session and returns its text.
+function storeHp75(state, session) {
+  const packed = packState(state);
+  const value = asciiJson({...(packed ? {packed} : {state: base64(state)}), ...session, older: hp75Older, at: Date.now()});
+  try {
+    localStorage.setItem(packedKey, value);
+  } catch (error) {
+    if (storageKey === packedKey) throw error;
+    // No room beside the session of version 1.0: in its place, as version 1.0 does.
+    const plain = JSON.stringify({state: base64(state), ...session});
+    localStorage.setItem(stateKey, plain);
+    hp75Older = hp75Mark(plain);
+    return plain;
+  }
+  storageKey = packedKey;
+  openedSession = null;
+  return value;
+}
+
 function hp75Stamp(media) {
   if (!media || !hp75Exists(media.path)) return "";
   const stat = hp75Fs().stat(media.path);

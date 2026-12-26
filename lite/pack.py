@@ -663,6 +663,8 @@ def main():
     loading = safe_script(minify(raw_loading, args.terser, "--compress", "--mangle"))
     scripts = {name: (HERE / (name + ".js")).read_text()
                for name in ("page", "programs", "library", "modules", "cards", "rear", "hp75")}
+    # An HP-75C is stored packed as on the website.
+    scripts["hp75"] += re.search(r"/\* BEGIN PACKED STATE.*?/\* END PACKED STATE \*/\n", (ROOT / "web/app.js").read_text(), re.S)[0]
     fragments = {name: (HERE / (name + ".html")).read_text()
                  for name in ("program-button", "programs", "module-button", "modules", "card-button", "rear-button", "rear", "hp75-button", "hp75")}
     module_panel, module_dialog = fragments["modules"].split('<dialog id="missing"', 1)

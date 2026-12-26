@@ -1058,7 +1058,7 @@ def replay_family(browser, playwright, base, file, reference, output, model):
         else:
             assert arithmetic(page, "main canvas", LITE, touch=True) == first
         page.locator("#collapse-header").click()
-        wait_for(page, "() => JSON.parse(localStorage.getItem(stateKey))?.collapsed")
+        wait_for(page, "() => JSON.parse(localStorage.getItem(storageKey))?.collapsed")
         clean_offline(requests, errors, file)
         context.close()
         context = playwright.chromium.launch_persistent_context(profile, **options)
@@ -1248,7 +1248,7 @@ def run_model(browser, playwright, base, file, reference, output, model):
         close_settings(page)
         page.locator("#collapse-header").click()
         wait_for(page, """() => {
-            const saved = JSON.parse(localStorage.getItem(stateKey));
+            const saved = JSON.parse(localStorage.getItem(storageKey));
             return saved?.collapsed && saved.speed === '8';
         }""")
         final = shown(page, LITE)
@@ -1289,7 +1289,7 @@ def run_model(browser, playwright, base, file, reference, output, model):
             settings(page)
         page.locator("#reset").click()
         page.locator("#confirm-action").click()
-        wait_for(page, "() => !localStorage.getItem(stateKey)")
+        wait_for(page, "() => !localStorage.getItem(storageKey)")
         assert not page.locator("#compact").is_checked()
         assert not page.locator("#magnify").is_checked()
         assert page.locator("#speed-value").inner_text() == "1×"
@@ -1587,7 +1587,7 @@ def check_storage(browser, files):
     b, _, _ = offline(context, files / "15c.html")
     for page in (a, b):
         page.locator("#collapse-header").click()
-        wait_for(page, "() => Boolean(localStorage.getItem(stateKey))")
+        wait_for(page, "() => Boolean(localStorage.getItem(storageKey))")
     keys = b.evaluate("Object.keys(localStorage)")
     assert len(keys) == 2 and "35:stock" in keys[0] + keys[1] and "15c:stock" in keys[0] + keys[1]
     context.close()

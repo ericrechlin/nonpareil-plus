@@ -920,7 +920,7 @@ function sessionNotKept(id) {
 }
 
 /* A state as it is stored: with the files of the modules the user gave. */
-function sessionValue(state) {
+function sessionValue(state, packs = false) {
   // Do not build a DOM for a large HP-75 checkpoint while the page is closing.
   // Only the core's module elements can refer to uploaded files.
   const xml = new TextDecoder().decode(state);
@@ -933,8 +933,76 @@ function sessionValue(state) {
       modules.push({path, data: sessionBase64(M.FS.readFile(path))});
     }
   }
-  return JSON.stringify({state: sessionBase64(state), modules});
+  const packed = packs && packState(state);
+  return packed ? asciiJson({packed, modules}) : JSON.stringify({state: sessionBase64(state), modules});
 }
+
+/* BEGIN PACKED STATE: lite/pack.py puts this part into the HP-75C's Lite page as well. */
+/* An HP-75C's state file has a line for each byte of its memory, 1.3 million characters. Chromium writes
+ * at most about 10 million an hour to the disk, so a session of that size waits there for minutes. Packed,
+ * the memory is a row of stretches in base64: " ADDRESS:BYTES", or " ADDRESS.BYTES" where a byte that is 0
+ * has no line, as in the electronic disc of the Expansion Pod. The other text stays as it is. Null when
+ * unpacking would not give back every byte of the state. */
+function packState(state) {
+  const text = byteText(state), start = '<memory as="ram">\n', head = text.indexOf(start) + start.length;
+  const line = / {4}<loc addr="([0-9a-f]+)" data="([0-9a-f]{1,2})"\/>\n/y;
+  let memory = '', from = '', kind = ':', bytes = '', next = 0, end = head;
+  const close = () => { if (bytes) memory += ' ' + from + kind + btoa(bytes); };
+  line.lastIndex = head;
+  for (let match = line.exec(text); match; match = line.exec(text)) {
+    const address = parseInt(match[1], 16), value = parseInt(match[2], 16), gap = address - next;
+    const goesOn = kind === '.' ? value && gap >= 0 && gap < 12 : gap === 0;
+    if (bytes && goesOn) bytes += '\0'.repeat(gap);
+    else {
+      close();
+      kind = bytes && value ? '.' : ':';
+      from = match[1];
+      bytes = '';
+    }
+    bytes += String.fromCharCode(value);
+    next = address + 1;
+    end = line.lastIndex;
+  }
+  close();
+  const packed = [text.slice(0, head), memory, text.slice(end)];
+  return packedText(packed) === text ? [...packed, text.length, textSum(text)] : null;
+}
+function packedText(packed) {
+  const [head, memory, tail] = packed;
+  let text = head;
+  for (const stretch of memory.split(' ').slice(1)) {
+    const [, start, kind, data] = /^([0-9a-f]+)([:.])(.*)$/.exec(stretch), bytes = atob(data);
+    for (let i = 0, address = parseInt(start, 16); i < bytes.length; i++, address++) {
+      const value = bytes.charCodeAt(i);
+      if (value || kind === ':')
+        text += '    <loc addr="' + address.toString(16) + '" data="' + value.toString(16) + '"/>\n';
+    }
+  }
+  return text + tail;
+}
+/* Throws when the packed state is damaged. */
+function unpackState(packed) {
+  const text = packedText(packed);
+  if (text.length !== packed[3] || textSum(text) !== packed[4]) throw new Error('The stored session is damaged.');
+  const state = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) state[i] = text.charCodeAt(i);
+  return state;
+}
+function byteText(data) {
+  let text = '';
+  for (let i = 0; i < data.length; i += 16384) text += String.fromCharCode(...data.subarray(i, i + 16384));
+  return text;
+}
+function textSum(text) {
+  let sum = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) sum = Math.imul(sum ^ text.charCodeAt(i), 0x01000193);
+  return sum >>> 0;
+}
+/* The browser stores text that is not all ASCII with two bytes a character. */
+function asciiJson(value) {
+  return JSON.stringify(value).replace(/[\x7f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+}
+/* END PACKED STATE */
 
 function keepSession(id, state) {
   if (blockedSessions.has(id)) return;
@@ -942,7 +1010,7 @@ function keepSession(id, state) {
   const previous = sessionBase(id);
   if (readPreference(key) !== previous) return sessionNotKept(id);
   try {
-    const value = sessionValue(state);
+    const value = sessionValue(state, id === '75c');
     if (!writePreference(key, value)) return sessionNotKept(id);
     storedSessions.set(id, value);
   } catch (error) {
@@ -952,14 +1020,16 @@ function keepSession(id, state) {
 
 function sessionBase64(data) {
   if (data.toBase64) return data.toBase64();
-  let binary = '';
-  for (let i = 0; i < data.length; i += 16384)
-    binary += String.fromCharCode(...data.subarray(i, i + 16384));
-  return btoa(binary);
+  return btoa(byteText(data));
 }
 
 function sessionBytes(data) {
   return Uint8Array.from(atob(data), c => c.charCodeAt(0));
+}
+
+/* The state in a stored session, packed or not. */
+function storedState(value) {
+  return value.packed ? unpackState(value.packed) : sessionBytes(value.state);
 }
 
 function loadSession(id) {
@@ -974,9 +1044,9 @@ function loadSession(id) {
 /* The state in a stored session, its module files staged; throws when it is damaged. */
 function sessionState(saved) {
   const value = JSON.parse(saved);
-  if (typeof value.state !== 'string' || !Array.isArray(value.modules) || value.modules.length > 4)
+  if (!(value.packed || typeof value.state === 'string') || !Array.isArray(value.modules) || value.modules.length > 4)
     throw new Error('Invalid session');
-  const state = sessionBytes(value.state);
+  const state = storedState(value);
   if (!value.modules.length) return state;
 
   const doc = new DOMParser().parseFromString(new TextDecoder().decode(state), 'application/xml');
@@ -1029,6 +1099,10 @@ const keptStateRange = id => IDBKeyRange.bound([id, 0], [id, Infinity]);
 async function keepReplacedState(id, held = readPreference(SESSION_KEY + id)) {
   if (!held) return null;
   const key = [id, Date.now()];
+  try {
+    const value = JSON.parse(held);
+    if (value.packed) held = JSON.stringify({state: sessionBase64(storedState(value)), modules: value.modules});
+  } catch (error) { /* damaged: kept as it is */ }
   await keptStateStore('readwrite', store => store.put(held, key));
   return key;
 }
@@ -1084,10 +1158,10 @@ function downloadStoredSession(id) {
   const stored = sessionBase(id);
   let whole = true;
   try {
-    const {state, modules} = JSON.parse(stored), bytes = sessionBytes(state);
+    const value = JSON.parse(stored), bytes = storedState(value);
     if (bytes.length) {
       download(id + '-not-opened.nst', bytes);
-      whole = modules?.length > 0;
+      whole = value.modules?.length > 0;
     }
   } catch (error) { /* the whole of it, then */ }
   if (whole) download(id + '-not-opened.json', new TextEncoder().encode(stored), 'application/json');

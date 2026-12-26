@@ -27,6 +27,7 @@ const keys = new Map();
 const pointers = new Map();
 let engine, frame, dirty = false, lastEdit = 0, lastTick;
 let ready = false, sessionUsed = false, storageWarned = false;
+let openedSession = null;   // the text of the session to open, when it is not the one that is saved over
 let heldBack = false;   // the stored session did not open: it stays, and nothing is saved over it
 let moduleFiles = new Map(), lastPaper = 0, stackAt = 0, stackText = "", stackRows = [];
 let audio, audioNode, aboutLoaded = false;
@@ -294,7 +295,7 @@ async function findSession() {
   }
   const note = await noteInTime(note => ({stored: true, aside: note?.aside}));
   noted = Boolean(note);
-  if (note?.startNew && saved?.state && await confirmChoice("Saved Calculator",
+  if (note?.startNew && (saved?.state || saved?.packed) && await confirmChoice("Saved Calculator",
       "Your saved calculator can be read again. Save it as a file and start a new one, or open it.",
       "Save It as a File", "Open It")) {
     downloadStored("-before");
@@ -313,8 +314,9 @@ function save() {
     let paper;
     if (printer && engine._lite_paper(1) && engine.FS.analyzePath("/paper").exists)
       paper = base64(engine.FS.readFile("/paper"));
-    const value = JSON.stringify({state: base64(state), ...preferences, modules, paper});
-    if (localStorage.getItem(stateKey) !== storageBase) {
+    const session = {...preferences, modules, paper};
+    if (localStorage.getItem(storageKey) !== storageBase ||
+        (hp75 && storageKey === stateKey && localStorage.getItem(packedKey) !== null)) {
       if (!storageWarned) {
         storageWarned = true;
         const text = "Another window saved this file. Use Settings → Save State As to keep this session.";
@@ -323,8 +325,12 @@ function save() {
       }
       return;
     }
-    localStorage.setItem(stateKey, value);
-    storageBase = value;
+    if (hp75) storageBase = storeHp75(state, session);
+    else {
+      const value = JSON.stringify({state: base64(state), ...session});
+      localStorage.setItem(stateKey, value);
+      storageBase = value;
+    }
     if (!noted) {
       noted = true;
       saveNote(note => ({...note, stored: true})).catch(() => { noted = false; });
@@ -961,17 +967,22 @@ async function confirmChoice(title, text, action, other = "Cancel") {
   return dialog.returnValue === "accept";
 }
 
-// The stored session as a file: its state, and all of it when that is damaged or has modules with it.
-function downloadStored(name) {
+// The state in a stored session. Only the HP-75C's can be packed.
+function storedState(session) {
+  return session.packed ? unpackState(session.packed) : bytes(session.state);
+}
+
+// A stored session as a file: its state, and all of it when that is damaged or has modules with it.
+function downloadStored(name, stored = openedSession ?? storageBase) {
   let whole = true;
   try {
-    const session = JSON.parse(storageBase), state = bytes(session.state);
+    const session = JSON.parse(stored), state = storedState(session);
     if (state.length) {
       download(payload.model + name + ".nst", state);
       whole = session.modules?.length > 0;
     }
   } catch { /* the whole of it, then */ }
-  if (whole) download(payload.model + name + ".json", storageBase, "application/json");
+  if (whole) download(payload.model + name + ".json", stored, "application/json");
 }
 
 async function offerHeldBack(reason) {
@@ -995,7 +1006,12 @@ async function resetSession() {
   applyPreferences();
   try {
     localStorage.removeItem(stateKey);
-    storageBase = null;
+    if (hp75) {
+      localStorage.removeItem(packedKey);
+      hp75Older = null;
+    }
+    storageBase = openedSession = null;
+    storageKey = stateKey;
     storageWarned = heldBack = false;
     notice("");
     settingsMessage("New calculator started.");
@@ -1173,13 +1189,14 @@ async function start() {
 
   notice("");
   let unopened = "";
-  if (storageBlocked && storageBase) unopened = "The stored session is damaged.";
+  if (storageBlocked && storageBase !== null) unopened = "The stored session is damaged.";
   else if (storageBlocked) storageFailure();
   if (hp75) await restoreHp75Media();
-  if (saved?.state) {
+  const answered = hp75 && !storageBlocked && await findOlderHp75();
+  if (saved?.state || saved?.packed) {
     try {
       const modules = is41 ? (saved.modules || []).map(file => stageModule(bytes(file.data), file.name)) : [];
-      sessionUsed = await restoreState(bytes(saved.state), modules);
+      sessionUsed = await restoreState(storedState(saved), modules);
       if (printer && saved.paper) {
         engine.FS.writeFile("/paper", bytes(saved.paper));
         if (!engine._lite_paper(0)) notice("Could not restore the saved paper roll.");
@@ -1218,4 +1235,5 @@ async function start() {
   requestAnimationFrame(animate);
   syncHiddenClock();
   if (heldBack) offerHeldBack(unopened);
+  else if (answered) dirty = true;
 }

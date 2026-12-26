@@ -8,10 +8,15 @@ const viewport = document.querySelector("main");
 const toolbar = $("toolbar"), expandHeader = $("expand-header");
 const stateKey = `nonpareil-lite:v1:${faceSetup.model}:${faceSetup.firmware}:${location.pathname}`;
 
-let storageBase = null, saved, storageBlocked = false;
+// An HP-75C is stored packed. Version 1.0 cannot read that and would save over it, hence the name of its own.
+const packedKey = stateKey + ":packed";
+let storageBase = null, storageKey = stateKey, saved, storageBlocked = false;
 try {
-  storageBase = localStorage.getItem(stateKey);
+  storageBase = localStorage.getItem(packedKey);
+  if (storageBase === null) storageBase = localStorage.getItem(stateKey);
+  else storageKey = packedKey;
   saved = storageBase && JSON.parse(storageBase);
+  if (storageBase !== null && !saved?.state && !saved?.packed) storageBlocked = true;
 } catch {
   storageBlocked = true;
 }

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """What was done on the calculator survives a crash of the browser, keeping it costs a
 running program nothing, and a stored session that cannot be opened is reported."""
+import base64
 import concurrent.futures
 import json
 import os
@@ -183,8 +184,56 @@ def released(check, browser, base, output):
     check('its-module-is-there', '82143A' in page.text_content('#module-ports'))
 
 
+def packed(check, browser, base, output):
+    """An HP-75C is stored packed: what 1.0 kept opens, and a damaged one stays and is reported."""
+    with zipfile.ZipFile(RELEASED) as archive:
+        state = base64.b64encode(archive.read('75c.nst')).decode()
+    stored = "() => localStorage.getItem('nonpareil.session.75c')"
+    page = opened(browser, base, '15c')
+    page.evaluate("d => localStorage.setItem('nonpareil.session.75c', d)", json.dumps({'state': state, 'modules': []}))
+    open_model(page, '75c')
+    page.wait_for_timeout(1000)
+    check('packed-1.0-opens', display(page).strip() == '>' and not page.locator('#confirm-dialog').is_visible(), display(page))
+    # The memory, address by address; TMBASE is the clock (0394-039A).
+    changed = page.evaluate("""state => {
+      const lines = data => new Map(Array.from(byteText(data).matchAll(/<loc addr="(\\w+)" data="(\\w+)"/g), m => [m[1], m[2]]));
+      const a = lines(sessionBytes(state)), b = lines(sessionBytes(JSON.parse(currentSession()).state));
+      return [...new Set([...a.keys(), ...b.keys()])].filter(at => a.get(at) !== b.get(at))
+        .filter(at => parseInt(at, 16) < 0x394 || parseInt(at, 16) > 0x39a)
+        .map(at => [at, a.get(at), b.get(at)]); }""", state)
+    # The web page enables only the first drive. Version 1.0 had no idle flag.
+    check('packed-1.0-same-memory', changed == [['9045', '0', '1']], changed[:20])
+    page.locator('#face').focus()
+    keys(page, '7')
+    page.wait_for_timeout(2500)
+    kept = page.evaluate(stored)
+    check('packed-small', 'packed' in json.loads(kept) and len(kept) < 115000 and kept.isascii(), len(kept))
+    copy = page.evaluate("""async () => { const key = await keepReplacedState('75c');
+      const text = await keptStateStore('readonly', store => store.get(key)); dropKeptState(key);
+      const same = byteText(sessionState(text)) === byteText(sessionState(readPreference('nonpareil.session.75c')));
+      return [typeof JSON.parse(text).state, same]; }""")
+    check('packed-copy-is-plain', copy == ['string', True], copy)
+    crash(page)
+    page = again(page, base)
+    check('packed-opens-again', display(page).strip().endswith('7'), display(page))
+    value = json.loads(kept)
+    memory = value['packed'][1]
+    value['packed'][1] = memory[:5000] + ('1' if memory[5000] != '1' else '2') + memory[5001:]
+    broken = json.dumps(value)
+    page.evaluate("d => localStorage.setItem('nonpareil.session.75c', d)", broken)
+    crash(page)
+    page = again(page, base)
+    page.wait_for_selector('#confirm-dialog[open]', timeout=10000)
+    check('packed-damaged-said', 'could not be opened' in page.text_content('#confirm-dialog'))
+    page.keyboard.press('Escape')
+    page.locator('#face').focus()
+    keys(page, '8')
+    page.wait_for_timeout(2500)
+    check('packed-damaged-stays', page.evaluate(stored) == broken)
+
+
 SCENES = {**{model: survives(model) for model in ('15c', '41cx', '75c', '97', '01')},
-          'held-key': held_key, 'program': program, 'damaged': damaged, 'released': released, 'two-tabs': two_tabs}
+          'held-key': held_key, 'program': program, 'damaged': damaged, 'released': released, 'packed': packed, 'two-tabs': two_tabs}
 LIMIT = 100         # seconds for one scene
 
 
