@@ -38,6 +38,8 @@ final class ProgramMemory {
  }
  final MainActivity activity;
  private AlertDialog dialog, textDialog;
+ private EditText listingInput;
+ private String initialListing,restoredListing;
  private android.widget.PopupWindow codePopup;
  private LinearLayout content;
  private final ArrayList<Step> steps=new ArrayList<>();
@@ -66,13 +68,21 @@ final class ProgramMemory {
 
  ProgramMemory(MainActivity owner){activity=owner;}
 
- // Only the listing crosses activity lifetimes. The editor belongs to the old calculator.
+ private String unconverted(){
+  if(textDialog==null||!textDialog.isShowing()||initialListing.contentEquals(listingInput.getText()))return null;
+  return listingInput.getText().toString();
+ }
+ // The edited steps and the text still being typed are separate drafts.
  Bundle saveDraft(){
   if(pendingDraft!=null)return pendingDraft;
-  if(!edited||!undoButton.isEnabled())return null;
+  String raw=unconverted();
+  boolean stepsChanged=edited&&undoButton.isEnabled();
+  if(!stepsChanged&&raw==null)return null;
   String text=command("edit-text",0,"");
   if(text==null)return null;
   Bundle draft=new Bundle();
+  if(raw!=null)draft.putByteArray("raw",raw.getBytes(StandardCharsets.UTF_8));
+  draft.putBoolean("steps",stepsChanged);
   draft.putString("model",activity.toolModel());
   draft.putInt("program",displayedProgram);
   draft.putInt("row",selected());
@@ -86,17 +96,20 @@ final class ProgramMemory {
  void restoreDraft(Bundle draft){pendingDraft=draft;}
  void offerDraft(){
   if(pendingDraft!=null&&content==null&&MainActivity.progmemSupported(activity.registerHandle()))show();
+  if(restoredListing!=null){editText();restoredListing=null;}
  }
 
  private void recoverDraft(Bundle draft){
   int program=draft.getInt("program");
   if(programs!=null)reloadCatalog(program);else reload();
   String text=new String(draft.getByteArray("text"),StandardCharsets.UTF_8);
+  byte[] raw=draft.getByteArray("raw");
   String name=draft.getString("new","");
   boolean same=ready&&activity.toolModel().equals(draft.getString("model"))&&displayedProgram==program&&
    java.util.Arrays.equals(draft.getByteArray("original"),original==null?null:original.getBytes(StandardCharsets.UTF_8));
   if(same&&(name.isEmpty()||perform("new",1,name.equals("(unnamed)")?"":name))&&
-     perform(draft.getBoolean("import")?"import":"convert-text",draft.getInt("row"),text)){
+     (!draft.getBoolean("steps",true)||perform(draft.getBoolean("import")?"import":"convert-text",draft.getInt("row"),text))){
+   if(raw!=null)restoredListing=new String(raw,StandardCharsets.UTF_8);
    pendingDraft=null;
    setStatus("Draft restored. Apply to write it to the calculator.");
    return;
@@ -104,6 +117,7 @@ final class ProgramMemory {
   // A changed calculator must never silently become the target of the old edits.
   if(programs!=null)reloadCatalog();else reload();
   EditText listing=new EditText(activity);
+  if(raw!=null)text=new String(raw,StandardCharsets.UTF_8)+(draft.getBoolean("steps")?"\n\nProgram steps:\n"+text:"");
   listing.setText(text);listing.setKeyListener(null);listing.setTextIsSelectable(true);
   activity.dialogs.builder().setTitle("Program draft")
    .setMessage("The draft could not be restored to this program. Copy the listing to keep your edits.")
@@ -300,6 +314,13 @@ final class ProgramMemory {
  void resolve(String action,Runnable proceed){
   if(guard!=null&&guard.isShowing())return;
   if(pendingDraft!=null){offerDraft();return;}
+  if(unconverted()!=null){
+   guard=activity.dialogs.builder().setTitle("Pending program edits")
+    .setMessage("Discard the text you have not converted before "+action+"?")
+    .setNegativeButton("Discard text",(d,w)->{textDialog.dismiss();guard=null;resolve(action,proceed);})
+    .setNeutralButton("Cancel",null).show();
+   return;
+  }
   if(!edited||!undoButton.isEnabled()){proceed.run();return;}
   guard=activity.dialogs.builder().setTitle("Pending program edits")
    .setMessage("Apply or discard program edits before "+action+".")
@@ -372,6 +393,7 @@ final class ProgramMemory {
   if(textDialog!=null)textDialog.dismiss();
   if(codePopup!=null)codePopup.dismiss();
   dialog=textDialog=null;
+  listingInput=null;initialListing=restoredListing=null;
   codePopup=null;
   content=null;
   list=null;
@@ -480,7 +502,9 @@ final class ProgramMemory {
   String text=command("edit-text",0,"");
   if(text==null){setStatus(command("message",0,""));return;}
   EditText input=new EditText(activity);
-  input.setTypeface(EditorFont.get(activity));input.setMinLines(6);input.setMaxLines(16);input.setText(text);
+  initialListing=text;listingInput=input;
+  input.setTypeface(EditorFont.get(activity));input.setMinLines(6);input.setMaxLines(16);
+  input.setText(restoredListing==null?text:restoredListing);
   AlertDialog editor=activity.dialogs.builder().setTitle("Edit as text").setView(input)
    .setPositiveButton("Convert Text to Steps",null).setNegativeButton("Cancel",null).create();
   if(hp41())editor.setMessage("Text line \"ABC\", append |-\"ABC\", raw bytes BYTES F2 41 42.");
