@@ -268,6 +268,9 @@ public class ActivitySessionTest {
         assertTrue("the backup", holds(activity, "77.25"));
         activity.openFromIntent(new Intent().putExtra(MODEL, "34c"));
         assertTrue("the calculator that was open", holds(activity, "3.75"));
+        java.io.File[] backups = files.listFiles((dir, name) -> name.startsWith("25-replaced-"));
+        assertEquals("opening the backup kept what the HP-25 held then", 2, backups.length);
+        java.io.File second = backups[0].equals(kept[0]) ? backups[1] : backups[0];
         // a damaged file of another calculator, and no state file at all: the open calculator stays as it is
         String text = new String(Files.readAllBytes(saved.toPath()), java.nio.charset.StandardCharsets.UTF_8);
         for (String bad : new String[]{text.substring(0, text.length() / 2), "no state"}) {
@@ -287,7 +290,10 @@ public class ActivitySessionTest {
             assertEquals("34c", activity.currentModel());
             assertTrue("untouched", holds(activity, "3.75"));
         }
-        assertEquals("no backup for a file that did not open", 1, files.listFiles((dir, name) -> name.startsWith("25-replaced-")).length);
+        assertEquals("no backup for a file that did not open", 2, files.listFiles((dir, name) -> name.startsWith("25-replaced-")).length);
+        assertEquals("nor of the calculator in front", 0, files.listFiles((dir, name) -> name.startsWith("34c-replaced-")).length);
+        activity.openState(second);
+        assertTrue("the second backup", holds(activity, "12.5"));
     }
 
     /** A screen keyboard that is just opening hands a key's press back after its release; one may also keep a release. */

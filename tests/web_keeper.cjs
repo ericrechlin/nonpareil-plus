@@ -23,17 +23,23 @@ function lockManager() {
 const locks = lockManager();
 const keeperSource = source.slice(source.indexOf('let keeper = {'), source.indexOf('/* The printed paper of each model'));
 assert(keeperSource.includes('function keeperFollow('));
+const keptAt = source.indexOf('let paperKept = {');
+const keptSource = source.slice(keptAt, source.indexOf('\n}\n', keptAt) + 3);
+assert(keptAt >= 0 && keptSource.includes('function paperKeptAs('));
 function tab() {
   const t = vm.createContext({ globalThis: null, AbortController, Promise, notes: [],
     navigator: { locks }, cCall: () => 7, modelName: id => 'HP-' + id.toUpperCase() });
   t.globalThis = t;
-  vm.runInContext('let paperKept = {}, currentModel = null; function note(m) { notes.push(m); }', t);
+  vm.runInContext('let currentModel = null; function note(m) { notes.push(m); }', t);
+  vm.runInContext(keptSource, t);
   vm.runInContext(keeperSource, t);
   return code => vm.runInContext(code, t);
 }
 const settle = () => new Promise(resolve => setTimeout(resolve, 0));
 /* Each tab has its own /hp75. Only the IndexedDB records and locks are shared. */
-const discSource = source.slice(source.indexOf('const HP75_DIR ='), source.indexOf("window.addEventListener('pagehide', () => keepHp75Disc")) +
+const timesAt = source.indexOf('const KEEP_QUIET_MS =');
+assert(timesAt >= 0);
+const discSource = source.slice(timesAt, source.indexOf('\n', timesAt) + 1) + source.slice(source.indexOf('const HP75_DIR ='), source.indexOf("window.addEventListener('pagehide', () => keepHp75Disc")) +
   source.slice(source.indexOf('/* Files > HP-75 HP-IL devices:'), source.indexOf('function selectTab('));
 assert(discSource.includes('function claimHp75Disc(') && discSource.includes('function changeHp75Hpil('));
 function discTab(store, locks) {
@@ -44,23 +50,22 @@ function discTab(store, locks) {
     writeFile: (path, data) => files.set(path, { data, mtime: ++time, size: data.length }),
     readFile: path => files.get(path).data, stat: path => files.get(path)
   };
-  const t = vm.createContext({ navigator: { locks }, M: { FS }, store, notes: [],
+  const t = vm.createContext({ performance, navigator: { locks }, M: { FS }, store, notes: [],
     $: id => controls[id] ||= {}, withStr: (s, fn) => fn(s),
     cCall() {}, text: (cmd, path) => {
       if (cmd === 'hp75_new_image') { FS.writeFile(path, [0]); return ''; }
       return '1 file';
     } });
   const run = code => vm.runInContext(code, t);
-  run(discSource + `
+  run(`const openDatabase = () => async (mode, fn) => fn({    // IndexedDB, one for both tabs
+      get: name => store.get(name), getAllKeys: () => [...store.keys()],
+      put: (bytes, name) => store.set(name, bytes)
+    });` + discSource + `
     function note(m) { notes.push(m); }
     let answer = 'replace';                /* an image of a kept name: what the user says */
     async function confirmAction() { return answer; }
     hp75FileUse = { drive: 0 };
     refreshHp75Hpil = async () => {};
-    hp75Store = async (mode, fn) => fn({
-      get: name => store.get(name), getAllKeys: () => [...store.keys()],
-      put: (bytes, name) => store.set(name, bytes)
-    });
     $('hp75-file').files = [{ name: 'HDRIVE1.DAT', arrayBuffer: async () => [8] }];
     $('hp75-medium-1').selectedOptions = [{textContent: '128 KB'}];
   `);
@@ -134,6 +139,7 @@ async function discs() {
   assert.equal(b('keeper.companion'), false);
   assert.match(b('notes.at(-1)'), /now keeps HP-41CV/);
   assert.equal(b('paperKept.model'), '41cv');
+  assert.equal(b('paperKept.revision'), 7);
   a('currentModel = "41cv"; keeperFollow("41cv")'); await settle();
   assert.equal(a('keeper.companion'), true);              /* now the companion */
   a('keeperFollow("15c")'); await settle();                /* another model: its own keeper */

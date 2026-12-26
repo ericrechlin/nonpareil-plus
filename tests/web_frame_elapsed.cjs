@@ -5,13 +5,14 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync(process.argv[2] || 'web/app.js', 'utf8');
 const elements = new Map();
-let clock = 1000, running = true, ticks = [], scheduled = [], cleared = [];
+let clock = 1000, running = true, ticks = [], looked = [], scheduled = [], cleared = [];
 const context = vm.createContext({ Number, Math,
   performance: { now: () => clock },
   document: { hidden: false },
   requestAnimationFrame: fn => scheduled.push(fn),
   setInterval: () => 12, clearInterval: id => cleared.push(id),
   updateStatusLine() {}, drawFace() {}, drawPaper() {}, refreshDebugger() {}, guiseTick() {},
+  paperKeepTimer: () => looked.push('paper'), hp75DiscTimer: () => looked.push('disc'),
   $: id => { if (!elements.has(id)) elements.set(id, {dataset:{}}); return elements.get(id); },
   cCall: (name, arg) => {
     if (name === 'tick') ticks.push({seconds:arg,running});
@@ -35,6 +36,7 @@ for (const id of ['pause','dbg-run']) {
 function run(code) { return vm.runInContext(code,context); }
 run('startLoop()');
 run('tickFrame(11000,loopToken)'); assert.equal(ticks.at(-1).seconds,10);
+assert.deepEqual(looked, ['paper','disc'], 'each frame looks for printed paper and a written disc to keep');
 run('tickFrame(11016,loopToken)'); assert.equal(ticks.at(-1).seconds,.016);
 run('tickFrame(NaN,loopToken)'); assert.equal(ticks.at(-1).seconds,0);
 run('tickFrame(Infinity,loopToken)'); assert.equal(ticks.at(-1).seconds,0);
@@ -48,8 +50,8 @@ for (const id of ['pause','dbg-run']) {
   clock=80000; elements.get(id).onclick(); assert.equal(running,true);
   run('tickFrame(80016,loopToken)'); assert.equal(ticks.at(-1).seconds,.016);
 }
-let count=ticks.length;
-run('tickFrame(90000,loopToken-1)'); assert.equal(ticks.length,count);
+let count=ticks.length; looked=[];
+run('tickFrame(90000,loopToken-1)'); assert.equal(ticks.length,count); assert.equal(looked.length,0);
 run('currentModel=null;tickFrame(90000,loopToken)'); assert.equal(ticks.length,count);
 run('currentModel="41cv";stopLoop()');
 clock=150000; run('ensureLoop();tickFrame(150016,loopToken)');

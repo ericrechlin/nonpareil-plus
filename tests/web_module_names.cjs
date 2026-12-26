@@ -12,10 +12,14 @@ const slice = (from, to) => {
   return source.slice(a, b);
 };
 const code = slice('let dependencySerial = 0;', '/* 0.16 HP-41 module changes') +
+  slice('function moduleFileName(', '\n}\n') + '\n}\n' +
   slice('async function plugModule(', '/* Report adaptations after a restore');
 const kept = /const match = typeof path === 'string' && (\/.*\/)\.exec\(path\);/.exec(source);
 assert(kept, 'the kept session\'s module path rule');
 const sessionPath = vm.runInNewContext(kept[1]);
+const rule = /^const DEPENDENCY_NAME = (\/.*\/[a-z]*);/m.exec(source);
+assert(rule && source.includes('!DEPENDENCY_NAME.test(match[1])'), 'the kept session\'s file name rule');
+const sessionName = vm.runInNewContext(rule[1]);
 
 async function plug(name) {
   const files = new Map(), installed = [], refused = [];
@@ -43,6 +47,7 @@ async function plug(name) {
     assert.equal(r.note, 'Module ' + name + ' loaded into port 1.');
     assert.equal(r.installed.length, 1);
     assert.match(r.installed[0], sessionPath, name + ' is stored as ' + r.installed[0]);
+    assert.match(sessionPath.exec(r.installed[0])[1], sessionName, name + ' is stored as ' + r.installed[0]);
     assert(r.files.has(r.installed[0]));
   }
   /* A plain name is stored as it is. */
