@@ -9,6 +9,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -29,6 +30,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.shadows.ShadowChoreographer;
 import org.robolectric.shadows.ShadowLooper;
 
@@ -65,6 +68,75 @@ public class ActivitySessionTest {
         long stamp = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).lastUpdateTime;
         activity.getPreferences(0).edit().putLong("assets/update", stamp).commit();
         return controller;
+    }
+
+    private static ActivityController<MainActivity> hp75(int devices) throws Exception {
+        ActivityController<MainActivity> controller = prepared("75c");
+        MainActivity a = controller.get();
+        Path rom = Files.createDirectories(a.getFilesDir().toPath().resolve("calculators/75c/roms"));
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(PAYLOAD.resolve("calculators/75c/roms"))) {
+            for (Path entry : entries) Files.copy(entry, rom.resolve(entry.getFileName()));
+        }
+        a.getPreferences(0).edit().putInt("hp75/devices", devices).commit();
+        controller.create().start().resume();
+        run75(a);
+        assertEquals(">", lcd75(a));
+        return controller;
+    }
+
+    private static String lcd75(MainActivity a) {
+        return new String(MainActivity.displayText(a.registerHandle()), java.nio.charset.StandardCharsets.UTF_8).trim();
+    }
+
+    private static void run75(MainActivity a) {
+        for (int i = 0; i < 200; i++) MainActivity.tick(a.registerHandle(), 0.05);
+    }
+
+    private static void command75(MainActivity a, String line) {
+        for (char key : (line + "\r").toCharArray()) {
+            MainActivity.key(a.registerHandle(), key, true);
+            MainActivity.key(a.registerHandle(), key, false);
+        }
+        run75(a);
+    }
+
+    private static void driveChoice(MainActivity a, String label) {
+        ReflectionHelpers.callInstanceMethod(a, "hp75DriveDialog", ReflectionHelpers.ClassParameter.from(int.class, 0));
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        android.widget.ListView list = dialog.getListView();
+        for (int i = 0; i < list.getCount(); i++) {
+            if (label.equals(list.getItemAtPosition(i))) {
+                assertTrue(list.performItemClick(null, i, i));
+                return;
+            }
+        }
+        throw new AssertionError("Drive menu missing " + label);
+    }
+
+    @Test public void defaultDiscAfterEject() throws Exception {
+        ActivityController<MainActivity> controller = hp75(MainActivity.HP75_DISC);
+        MainActivity a = controller.get();
+        command75(a, "ASSIGN IO ':D1'");
+        command75(a, "INITIALIZE ':D1'");
+        command75(a, "10 DISP 42");
+        command75(a, "NAME 'PROGA'");
+        command75(a, "COPY 'PROGA' TO 'PROGA:D1'");
+        Path disc = a.getFilesDir().toPath().resolve("hp75/HDRIVE1.DAT");
+        byte[] image = Files.readAllBytes(disc);
+        assertTrue(MainActivity.hp75CheckImage(disc.toString()).startsWith("1 file"));
+        command75(a, "EDIT 'X'");
+        command75(a, "PURGE 'PROGA'");
+        driveChoice(a, "Eject");
+        a = recreate(controller).get();
+        assertEquals("", a.getPreferences(0).getString("hp75/disc1", null));
+        driveChoice(a, "Mount default image");
+        assertEquals(disc.toString(), a.getPreferences(0).getString("hp75/disc1", null));
+        command75(a, "COPY 'PROGA:D1' TO 'PROGA'");
+        command75(a, "RUN 'PROGA'");
+        assertEquals("42", lcd75(a));
+        Path copy = disc.resolveSibling("export.dat");
+        a.onActivityResult(MainActivity.REQUEST_HP75_EXPORT, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(copy.toFile())));
+        org.junit.Assert.assertArrayEquals(image, Files.readAllBytes(copy));
     }
 
     private static void fromFile(HP41Modules modules, int port) {

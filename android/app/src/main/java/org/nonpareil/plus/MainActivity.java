@@ -4025,7 +4025,8 @@ void modulesChanged(){
  static final int REQUEST_HP75_MOUNT=130,REQUEST_HP75_MOUNT_RO=131,REQUEST_HP75_EXPORT=132,REQUEST_HP75_DOS_IN=133,REQUEST_HP75_DOS_OUT=134,REQUEST_HP75_LOAD=135;
  private int hp75Drive;
  private File hp75Folder(String sub){File f=sub==null?new File(getFilesDir(),"hp75"):new File(new File(getFilesDir(),"hp75"),sub);f.mkdirs();return f;}
- private String hp75Disc(int i){return getPreferences(0).getString("hp75/disc"+(i+1),i==0?new File(hp75Folder(null),"HDRIVE1.DAT").getPath():"");}
+ private File hp75DefaultDisc(){return new File(hp75Folder(null),"HDRIVE1.DAT");}
+ private String hp75Disc(int i){return getPreferences(0).getString("hp75/disc"+(i+1),i==0?hp75DefaultDisc().getPath():"");}
  private int hp75Devices(){return getPreferences(0).getInt("hp75/devices",HP75_DISC|HP75_PRINTER);}
  private int hp75ReadOnly(){return getPreferences(0).getInt("hp75/readonly",0);}
  private String hp75DosIn(){return getPreferences(0).getString("hp75/dosin","");}
@@ -4070,6 +4071,7 @@ void modulesChanged(){
   int bit=i==0?HP75_DISC:HP75_DISC2;
   java.util.List<String> items=new java.util.ArrayList<>();
   items.add("Mount image…");items.add("Mount image read only…");items.add("New blank image…");
+  if(i==0&&hp75DefaultDisc().isFile()&&!disc.equals(hp75DefaultDisc().getPath()))items.add("Mount default image");
   if(!disc.isEmpty()&&new File(disc).isFile())items.add("Export image…");
   if(!disc.isEmpty())items.add("Eject");
   items.add((hp75Devices()&bit)!=0?"Take off the loop":"Put on the loop");
@@ -4082,6 +4084,7 @@ void modulesChanged(){
      case "Mount image…":startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),REQUEST_HP75_MOUNT);break;
      case "Mount image read only…":startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),REQUEST_HP75_MOUNT_RO);break;
      case "New blank image…":hp75NewImageDialog(i);break;
+     case "Mount default image":hp75Mount(i,null,hp75DefaultDisc(),false);break;
      case "Export image…":startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,new File(disc).getName()),REQUEST_HP75_EXPORT);break;
      case "Eject":hp75HpilChange(getPreferences(0).edit().putString("hp75/disc"+(i+1),""),name+" is empty.");break;
      default:hp75HpilChange(getPreferences(0).edit().putInt("hp75/devices",hp75Devices()^bit),(hp75Devices()&bit)!=0?name+" is off the loop.":name+" is on the loop.");
