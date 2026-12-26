@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */ package org.nonpareil.plus;
 import android.app.*;
 import android.content.*;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.os.*;
 import android.view.KeyEvent;
 import java.io.*;
@@ -47,6 +49,29 @@ public final class KeysCopyGateTest extends FinalArtifactTest {
   log(what+": LCD ["+t+"]");check(t.matches(regex),what+" expected /"+regex+"/ got ["+t+"]");
  }
  void clear()throws Exception{key(KeyEvent.KEYCODE_DEL);key(KeyEvent.KEYCODE_DEL);}
+ /** Deliver a keyboard change between starting Paste and its first frame. */
+ void keyboardChange()throws Exception{
+  int flags=activity.getPackageManager().getActivityInfo(activity.getComponentName(),0).configChanges;
+  int needed=ActivityInfo.CONFIG_KEYBOARD|ActivityInfo.CONFIG_KEYBOARD_HIDDEN|ActivityInfo.CONFIG_NAVIGATION;
+  setClip("246");awaitApp();
+  ui(()->{
+   Configuration before=new Configuration(activity.getResources().getConfiguration());
+   Configuration attached=new Configuration(before);
+   attached.keyboard=before.keyboard==Configuration.KEYBOARD_QWERTY?Configuration.KEYBOARD_NOKEYS:Configuration.KEYBOARD_QWERTY;
+   call("pasteFromClipboard",new Class[0]);
+   check((boolean)field(activity,"pasteActive"),"Paste started");
+   activity.onConfigurationChanged(attached);
+   activity.onConfigurationChanged(before);
+   check((boolean)field(activity,"pasteActive"),"keyboard change stopped Paste");
+  });
+  boolean[] active={true};
+  for(int i=0;i<60&&active[0];i++){Thread.sleep(100);ui(()->active[0]=(boolean)field(activity,"pasteActive"));}
+  check(!active[0],"Paste did not finish");
+  expect("\\s*246_\\s*","Paste after keyboard change");
+  key(KeyEvent.KEYCODE_ENTER);
+  expect("\\s*246\\.0000\\s*","first key after Paste");
+  check((flags&needed)==needed,"keyboard changes recreate the activity");
+ }
  String clipped(String what)throws Exception{
   String c=null,l=lcd();for(int i=0;i<30;i++){c=clip();if(l.equals(c))break;Thread.sleep(100);}
   log(what+": clipboard ["+c+"] LCD ["+l+"]");check(l.equals(c),what+" clipboard equals decoded LCD");return c;
@@ -96,6 +121,7 @@ public final class KeysCopyGateTest extends FinalArtifactTest {
   check(lcd().contains("MEMORY LOST"),"fresh 41CX");
   ui(()->{android.view.View v=view();v.requestFocus();check(v.hasFocus()||v.isFocused()||activity.getCurrentFocus()!=null,"calculator focus");});
   clear();expect("\\s*0\\.0000\\s*","cleared");
+  keyboardChange();clear();
   // Tab = gold shift: 9 SHIFT √x(c) = x² → 81.
   digits("9");key(KeyEvent.KEYCODE_TAB);key(KeyEvent.KEYCODE_C);
   expect("\\s*81\\.0000\\s*","Tab is gold shift (9, Tab, c → x² = 81)");

@@ -5,6 +5,8 @@ import android.view.*;
 import android.graphics.*;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.widget.*;
 import java.util.*;
 import java.io.*;
@@ -746,6 +748,7 @@ static native int[] faceRect(long h,int width,int height);
  @Override public void onCreate(Bundle saved){
   setOpenPreview(true);   /* Faces open as a thumbnail; the view paints each once, at its size */
  super.onCreate(saved);
+ screenConfig.setTo(getResources().getConfiguration());
  // Remembered full screen from the first frame: applySystemBars() runs from onResume (before the first
  // frame) and onWindowFocusChanged. Not here: before a content view exists Window.setDecorFitsSystemWindows /
  // getInsetsController throw an NPE on Android 15 (a launch crash found by the 0.19 Android gate).
@@ -4811,6 +4814,7 @@ private void batteryWatch(boolean on){
  if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("closing the calculator",()->super.onBackPressed());else super.onBackPressed();
 }
 @Override protected void onDestroy(){closeSettings();programMemory.close();programLibrary.close();releaseCardArt();if(registerEditor!=null)registerEditor.close();if(cardLibrary!=null)cardLibrary.close();if(handle!=0){close(handle);handle=0;}super.onDestroy();}
+private final Configuration screenConfig=new Configuration();
 /** Rotation without recreating the Activity (manifest configChanges): the
  *  native core, its handle, open dialogs, register drafts, paper and
  *  debugger state are untouched. A stock pair (natural and portrait, or a
@@ -4819,10 +4823,13 @@ private void batteryWatch(boolean on){
  *  lays out again (an adaptive face re-renders at the new size). Recreation
  *  (onSaveInstanceState/onRestoreInstanceState) still covers process death
  *  and the configuration changes not handled here. */
-@Override public void onConfigurationChanged(android.content.res.Configuration config){
- finishPaste(false);
+@Override public void onConfigurationChanged(Configuration config){
  super.onConfigurationChanged(config);
  configurationChanges++;
+ // Android updates Resources before this callback. A keyboard change by
+ // itself leaves the face and any Paste in progress alone.
+ if((screenConfig.updateFrom(config)&(ActivityInfo.CONFIG_SCREEN_SIZE|ActivityInfo.CONFIG_ORIENTATION))==0)return;
+ finishPaste(false);
  if(handle==0||view==null)return; // still preparing: the progress view lays itself out
  if(manualFaceOrientation!=0&&config.orientation!=manualScreenOrientation)applyOrientationLock();
  String wanted;
