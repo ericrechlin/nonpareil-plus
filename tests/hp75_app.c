@@ -742,6 +742,27 @@ static void check_load_program(np_app *a) {
   command(a, "RUN 'HELLO'\n");
   CHECK(shows(a, "LOADED"), "RUN 'HELLO' [%s]", lcd(a));
   CHECK(!(np_capabilities(a) & NP_CAP_PROGRAM_MEMORY), "HP-75 uses its file loader");
+  /* A rejected replacement must survive the next automatic save and reopen,
+     whether the reader rejects a long line or the ROM rejects a later one. */
+  char too_long[160], saved[64], reopened[64];
+  snprintf(too_long, sizeof too_long, "10 REM %0120d\n", 1);
+  const char *bad[] = {too_long, "10 DISP 7\n20 DISP (\n"};
+  snprintf(saved, sizeof saved, "%s/before.nst", dir);
+  snprintf(reopened, sizeof reopened, "%s/after.nst", dir);
+  command(a, "EDIT 'X'\n");
+  CHECK(np_state_save(a, saved), "save HELLO before replacement");
+  for (int i = 0; i < 2; i++) {
+    if (i) CHECK(np_state_restore(a, saved), "restore original HELLO");
+    CHECK(np_hp75_load_read((const uint8_t *)bad[i], strlen(bad[i]), "HELLO.bas",
+                            &revised, why, sizeof why), "read replacement: %s", why);
+    CHECK(np_hp75_load(a, &revised, NULL, why, sizeof why) < 0, "bad listing accepted: %s", why);
+    np_hp75_load_free(&revised);
+    CHECK(np_state_save(a, reopened) && np_state_restore(a, reopened), "reopen after rejected listing");
+    command(a, "RUN 'HELLO'\n");
+    CHECK(shows(a, "LOADED"), "HELLO lost after rejection %d (%s): [%s]", i, why, lcd(a));
+  }
+  remove(saved);
+  remove(reopened);
   const char replacement[] = "# model: 75c\n# name: HELLO\n10 DISP \"UPDATED\"\n20 END\n";
   CHECK(np_hp75_load_read((const uint8_t *)replacement, sizeof replacement - 1, "other.txt",
                          &revised, why, sizeof why) &&

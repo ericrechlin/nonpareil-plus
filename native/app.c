@@ -2064,7 +2064,13 @@ int np_hp75_type_file(np_app *a, const char *name, const char *const *lines, siz
     snprintf(message, size, "Set the HP-75's clock first (it asks for the date and time), then load again.");
     return -1;
   }
-  hp75_t *m = capricorn_machine(a->sim);
+  char line[128];
+  for (size_t i = 0; i < count; i++)
+    if (strlen(lines[i]) > sizeof line - 2) {  /* RTN and NUL */
+      snprintf(message, size, "Line %zu of the listing is too long for the HP-75.", i + 1);
+      return -1;
+    }
+  hp75_t *m = capricorn_machine(a->sim), *original = NULL;
   hp75_quiet q;
   hp75_quiet_begin(a, &q);
   int typed = -1;
@@ -2077,6 +2083,17 @@ int np_hp75_type_file(np_app *a, const char *name, const char *const *lines, siz
       !hp75_keys_until(a, q.rate, "\x83", hp75_at_prompt, 0.05)) {
     snprintf(message, size, "The HP-75 is busy: stop it with ATTN, then load again.");
     goto done;
+  }
+  /* The ROM can still refuse a later line. Keep the prompt, directory and
+     program together. Typing does not change the installed ROMs or devices,
+     so the machine's pointers stay valid when copied back in place. */
+  if (np_hp75_has_file(a, name)) {
+    original = malloc(sizeof *original);
+    if (!original) {
+      snprintf(message, size, "Not enough memory to keep the original file %s.", name);
+      goto done;
+    }
+    *original = *m;
   }
   /* A file of the same name is replaced (the load asked first). PURGE of a
      file that is not there shows an error, which EDIT clears. */
@@ -2095,20 +2112,17 @@ int np_hp75_type_file(np_app *a, const char *name, const char *const *lines, siz
     goto done;
   }
   for (typed = 0; (size_t)typed < count; typed++) {
-    char line[128];
-    if (snprintf(line, sizeof line, "%s\r", lines[typed]) >= (int)sizeof line) {
-      snprintf(message, size, "Line %d of the listing is too long for the HP-75.", typed + 1);
-      typed = -1;
-      goto done;
-    }
+    snprintf(line, sizeof line, "%s\r", lines[typed]);
     if (!hp75_keys_until(a, q.rate, line, hp75_waiting, 0.02) || !hp75_at_prompt(a)) {
       if (*hp75_error_text)
         snprintf(shown, sizeof shown, "%s", hp75_error_text);
       else
         hp75_shown(a, shown, sizeof shown);
-      snprintf(message, size, "The HP-75 refused line %.*s of the listing (%s). The file %s holds the %d line%s "
-               "before it.", (int)strcspn(lines[typed], " "), lines[typed], shown, name, typed,
-               typed == 1 ? "" : "s");
+      char kept[120];
+      if (original) snprintf(kept, sizeof kept, "The original file %s was kept.", name);
+      else snprintf(kept, sizeof kept, "The file %s holds the %d line%s before it.", name, typed, typed == 1 ? "" : "s");
+      snprintf(message, size, "The HP-75 refused line %.*s of the listing (%s). %s",
+               (int)strcspn(lines[typed], " "), lines[typed], shown, kept);
       typed = -1;
       hp75_keys_until(a, q.rate, "\x80", hp75_at_prompt, 0.05);   /* ATTN clears the line */
       goto done;
@@ -2117,6 +2131,8 @@ int np_hp75_type_file(np_app *a, const char *name, const char *const *lines, siz
   snprintf(message, size, "Typed in as the HP-75 file %s (%d lines). Type RUN to run it.", name, typed);
 done:;
   double ran = hp75_quiet_end(a, &q);
+  if (original && typed < 0) *m = *original;
+  free(original);
   if (getenv("NP_HP75_HIDDEN_TRACE"))
     fprintf(stderr, "hp75 file %s: %d lines, %.2f emulated s, %.1f ms\n", name, typed, ran,
             (double)(get_elapsed_time_us() - q.wall) / 1000);
