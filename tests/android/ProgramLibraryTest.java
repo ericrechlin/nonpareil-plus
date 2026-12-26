@@ -53,6 +53,18 @@ public final class ProgramLibraryTest extends FinalArtifactTest {
   }
   return out;
  }
+ /** The program list can share its column with the card library note. */
+ private static ListView programList(View view){
+  if(view instanceof ListView)return (ListView)view;
+  if(view instanceof ViewGroup){
+   ViewGroup group=(ViewGroup)view;
+   for(int i=0;i<group.getChildCount();i++){
+    ListView list=programList(group.getChildAt(i));
+    if(list!=null)return list;
+   }
+  }
+  return null;
+ }
  /** A list row's second line, as the adapter renders it. */
  private static String secondLine(ListView list,int position){
   View row=list.getAdapter().getView(position,null,list);
@@ -122,10 +134,8 @@ public final class ProgramLibraryTest extends FinalArtifactTest {
   ui(()->{
    AlertDialog dialog=activity.programLibrary.programDialog;
    check(dialog!=null&&dialog.isShowing(),"the program list dialog");
-   ViewGroup custom=dialog.findViewById(android.R.id.custom);
-   check(custom!=null&&custom.getChildCount()==1&&custom.getChildAt(0) instanceof ListView,
-     "the dialog contains the program list");
-   ListView list=(ListView)custom.getChildAt(0);
+   ListView list=programList(dialog.findViewById(android.R.id.custom));
+   check(list!=null&&list.isShown(),"the dialog contains the program list");
    check(list.getCount()==book.programs.size(),"the whole book is listed: "+list.getCount()+" rows");
    String line=secondLine(list,book.programs.indexOf(big));
    check(line.contains(ProgramLibrary.countLine(big))&&line.contains("Needs "+big.lacking+" more bytes")&&line.contains(ProgramLibrary.rawLine(big)),
@@ -226,7 +236,7 @@ public final class ProgramLibraryTest extends FinalArtifactTest {
    preview.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
    check(MainActivity.programNames(h()).length==before,"cancelling preserves program memory");
 
-   File rom=new File(activity.getFilesDir(),"calculators/modules/CARD-RDR.MOD");
+   File rom=new File(activity.getFilesDir(),"modules/CARD-RDR.MOD");
    check(MainActivity.moduleInstall(h(),rom.getPath(),4)==null,"install reader in port 4");
    activity.modulesChanged();
    check(activity.hasHp41Reader(),"reader capability");
