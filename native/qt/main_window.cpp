@@ -84,7 +84,7 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
   static int windows = 0;
   identity_ = QString("%1-%2-%3").arg(QDateTime::currentDateTime().toString("yyyyMMddHHmmsszzz")).arg(QCoreApplication::applicationPid()).arg(++windows);
   setWindowTitle("Nonpareil+");
-  setAcceptDrops(true);   // a program file dropped on the HP-75
+  setAcceptDrops(true);   // a state file, or a program dropped on the HP-75
   Hp75HpilWindow::startup();   // the HP-75's drive, printer and DOSLINK, before any calculator opens
   applyCoreSettings();   // before any calculator opens: the keyboard map, the mnemonics, the clock
   cardCatalog_ = new CardCatalog(facesRoot_);   // the cards folder, opened when the first card is shown or the library is
@@ -1259,19 +1259,28 @@ bool MainWindow::loadStartup(const QStringList &mods, const QStringList &program
   return error.isEmpty() || fail(error);
 }
 
+// Use the first local file, as on Windows. A state takes precedence over the HP-75 program loader.
+static QString droppedFile(const QMimeData *data, npq_app *app) {
+  for (const QUrl &url : data->urls()) {
+    if (!url.isLocalFile()) continue;
+    const QString path = url.toLocalFile();
+    if (path.endsWith(".nst", Qt::CaseInsensitive) || (app && npq_has_capability(app, NPQ_CAP_HP75))) return path;
+    break;
+  }
+  return {};
+}
+
 void MainWindow::dragEnterEvent(QDragEnterEvent *e) {
-  if (face_->app() && npq_has_capability(face_->app(), NPQ_CAP_HP75) && e->mimeData()->hasUrls()) e->acceptProposedAction();
+  if (!droppedFile(e->mimeData(), face_->app()).isEmpty()) e->acceptProposedAction();
 }
 
 void MainWindow::dropEvent(QDropEvent *e) {
-  if (!face_->app() || !npq_has_capability(face_->app(), NPQ_CAP_HP75)) return;
-  for (const QUrl &url : e->mimeData()->urls()) {
-    if (!url.isLocalFile()) continue;
-    e->acceptProposedAction();
-    activateWindow();
-    loadHp75Program(url.toLocalFile());   // the first file, as Windows does
-    return;
-  }
+  const QString path = droppedFile(e->mimeData(), face_->app());
+  if (path.isEmpty()) return;
+  e->acceptProposedAction();
+  activateWindow();
+  if (path.endsWith(".nst", Qt::CaseInsensitive)) openDocument(path);
+  else loadHp75Program(path);
 }
 
 void MainWindow::showDebugger(bool program) {

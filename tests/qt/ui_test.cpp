@@ -964,6 +964,18 @@ static void checkPaperQuestion(const QString &root) {
   QFile::remove(path);
 }
 
+static bool dropFiles(npq::MainWindow &w, const QList<QUrl> &urls) {
+  QMimeData data;
+  data.setUrls(urls);
+  QDragEnterEvent enter(QPoint(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+  QApplication::sendEvent(&w, &enter);
+  if (!enter.isAccepted()) return false;
+  QDropEvent drop(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+  QApplication::sendEvent(&w, &drop);
+  CHECK(drop.isAccepted(), "the drag was accepted but the drop was not");
+  return true;
+}
+
 // Closing the window after a change, with Auto Save On Exit off: Save, Don't Save or Cancel, as on Windows.
 static void checkCloseQuestion(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), shots = qEnvironmentVariable("NPQ_UI_SHOTS");
@@ -1086,6 +1098,9 @@ static void checkCloseQuestion(const QString &root) {
   CHECK(both.contains("74"), "7 and 4 show '%s'", qPrintable(both));
   for (const QString &path : {p35, own, other})
     CHECK(!open("Cancel", path) && asked == 1 && model() == "25" && display(w->face()) == both, "Cancel, %s: %d questions, the %s is open", qPrintable(path), asked, qPrintable(model()));
+  asked = 0;
+  CHECK(dropFiles(*w, {QUrl::fromLocalFile(own)}) && asked == 1 && model() == "25" && display(w->face()) == both,
+        "Cancel on drop: %d questions, the HP-25 should still show 74", asked);
   CHECK(open("Don't Save", own) && asked == 1 && display(w->face()) == seven, "Don't Save, its own state: %d questions, '%s'", asked, qPrintable(display(w->face())));
   press(w->face(), Qt::Key_4, "4", 12);
   name = files.path() + "/kept.nst";
@@ -1099,6 +1114,14 @@ static void checkCloseQuestion(const QString &root) {
   CHECK(open("Cancel", p35) && !asked && model() == "35" && QFileInfo::exists(w->autosavePath("25")), "Auto Save Files: %d questions", asked);
   w->setOption(NPQ_OPT_AUTOSAVE, false);
   QFile::remove(w->autosavePath("25"));
+  const QString mixed = files.filePath("saved state.NsT");
+  CHECK(QFile::copy(own, mixed), "cannot copy the HP-25 state");
+  for (const QString &path : {catalogPath("/15c-adaptive/15c.kml"), catalogPath("/75c-adaptive/75c.kml")}) {
+    CHECK(open("Don't Save", path), "cannot open %s", qPrintable(path));
+    CHECK(!dropFiles(*w, {QUrl("https://example.invalid/state.nst")}), "a remote URL was accepted");
+    CHECK(dropFiles(*w, {QUrl::fromLocalFile(mixed), QUrl::fromLocalFile(other)}) && model() == "25" && display(w->face()) == seven,
+          "dropping a state on %s should restore the first file, HP-25 showing 7", qPrintable(path));
+  }
   poll.stop();
   g_answerChanges = true;
   g_expectAsk = false;
@@ -2874,23 +2897,13 @@ static void checkLaunchExtras(const QString &root) {
   CHECK(prog.open(QIODevice::WriteOnly), "no scratch file");
   prog.write("10 DISP \"NPQ DROP\"\n20 END\n");
   prog.close();
-  auto drop = [&](npq::MainWindow &w, bool *entered) {
-    QMimeData data;
-    data.setUrls({QUrl::fromLocalFile(prog.fileName())});
-    QDragEnterEvent enter(QPoint(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
-    QApplication::sendEvent(&w, &enter);
-    *entered = enter.isAccepted();
-    QDropEvent drop(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
-    QApplication::sendEvent(&w, &drop);
-  };
+  const QUrl program = QUrl::fromLocalFile(prog.fileName());
   {
     npq::MainWindow w(root);
     w.show();
     w.openDocument(p75);
     run(w.face(), 1.0);
-    bool entered = false;
-    drop(w, &entered);
-    CHECK(entered, "the HP-75 did not accept a dragged file");
+    CHECK(dropFiles(w, {program}), "the HP-75 did not accept a dragged file");
     npq::Hp75LoadWindow again(w.face(), prog.fileName());
     int asked = 0, loaded = 0;
     if (again.ok()) again.loadChecked([&](const QString &) { asked++; return false; }, &loaded);
@@ -2900,9 +2913,7 @@ static void checkLaunchExtras(const QString &root) {
     npq::MainWindow w(root);
     w.show();
     w.openDocument(p15);
-    bool entered = true;
-    drop(w, &entered);
-    CHECK(!entered, "the HP-15C accepted a dragged program file");
+    CHECK(!dropFiles(w, {program}), "the HP-15C accepted a dragged program file");
   }
   if (!p41.isEmpty()) {
     npq::MainWindow w(root);
