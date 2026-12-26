@@ -10,6 +10,8 @@
 #include "hp41_program.h"
 #include "program_memory.h"
 #include "program_editor.h"
+#include "debug_view.h"
+#include "hp41_listing.h"
 #include "arch.h"
 #include "platform.h"
 #include <stdio.h>
@@ -589,6 +591,139 @@ static void delete_programs(const char *kml, const char *fixture) {
   a = saved;
 }
 
+static bool snapshot_ram(uint64_t ram[1024]) {
+  bool any = false;
+  for (int r = 0; r < 1024; r++) {
+    ram[r] = 0;
+    any |= sim_read_ram(a->sim, r, &ram[r]);
+  }
+  return any;
+}
+
+/* The step names of the editor and the listing a file export writes. */
+static char *editor_views(size_t index) {
+  np_program_editor e = {0};
+  np_listing_text out = {0};
+  char *file = np_editor_open(&e, a, (int)index) ? np_editor_export_file(&e) : NULL;
+  for (int i = 0; file && i < e.draft->count; i++)
+    np_listing_append(&out, "%d %s | %s\n", i + 1, e.draft->row[i].codes, e.draft->row[i].mnemonic);
+  if (file) np_listing_append(&out, "%s", file);
+  else fail("open the editor", e.message);
+  free(file);
+  np_editor_close(&e);
+  return out.s;
+}
+
+static void debugger_name(unsigned line, const char *name, const char *codes, void *ctx) {
+  (void)codes;
+  np_listing_append(ctx, "%02u %s\n", line, name);
+}
+
+/* The ROM compiles the distance of a numeric GTO or XEQ into its bytes on the
+   first run. The step is still the same step in the window, in the export and
+   in the debugger, also after the state is saved and opened; reading or applying
+   an unchanged program leaves the compiled bytes alone. */
+static void executed_jumps(const char *kml) {
+  static const char gcd[] = "LBL \"GCD\"\nLBL 00\nX=0?\nGTO 01\nMOD\nLASTX\nX<>Y\nGTO 00\nLBL 01\n+\nEND";
+  static const char every_form[] =
+    "LBL \"JMP\"\nGTO 14\nLBL 05\nRTN\nLBL \"MID\"\nLBL 14\nXEQ 05\nXEQ 07\nGTO 20\nLBL 07\n1\nRTN\n"
+    "LBL 20\nGTO A\nLBL b\nGTO 40\nLBL A\nXEQ 05\nGTO b\nLBL 40\n42\nEND";
+  np_app *saved = a;
+  boot(kml);
+  char state[] = "hp41-executed-jumps.state", *before[2] = {0};
+  np_program_editor waiting = {0};
+  uint8_t code[256];
+  if (!import_text(0, gcd)) goto done;
+  char error[160];
+  size_t n = np_hp41_assemble(every_form, code, sizeof code, error, sizeof error);
+  if (!n || !np_hp41_append_program(a, code, n, true, error, sizeof error)) {
+    fail("append the jump forms", error);
+    goto done;
+  }
+  for (int i = 0; i < 2; i++) before[i] = editor_views(i);
+  if (!np_editor_open(&waiting, a, 0)) fail("open before the run", waiting.message);
+  text("91"); key(41); text("35");
+  execute("GCD");
+  if (atoi(np_display_text(a)) != 7) fail("GCD of 91 and 35", np_display_text(a));
+  execute("JMP");
+  if (atoi(np_display_text(a)) != 42) fail("every jump form runs", np_display_text(a));
+  /* Every numeric branch did get a distance: otherwise this proves nothing. */
+  for (int i = 0; i < 2; i++) {
+    static np_hp41_listing list;
+    int steps = np_hp41_read_program_with_bytes(a, i, &list, code, sizeof code), jumps = 0;
+    for (int s = 0; s < steps; s++) {
+      const uint8_t *op = code + list.step[s].offset;
+      if (op[0] >= 0xb1 && op[0] <= 0xbf) { jumps++; if (!op[1]) fail("no distance", list.step[s].display); }
+      if (op[0] >= 0xd0 && op[0] <= 0xef) { jumps++; if (!op[1] && !(op[0] & 15)) fail("no distance", list.step[s].display); }
+    }
+    if (jumps != (i ? 8 : 2)) fail("numeric branches", "unexpected count");
+  }
+  static uint64_t ram[1024], after[1024];
+  snapshot_ram(ram);
+  for (int pass = 0; pass < 2; pass++) {
+    for (int i = 0; i < 2; i++) {
+      char *now = editor_views(i);
+      if (!now || !before[i] || strcmp(now, before[i])) fail(pass ? "after reopening the state" : "after the run", now);
+      free(now);
+      np_listing_text names = {0};
+      np_debug_program_rows(a, i, debugger_name, &names);
+      char *listing = np_hp41_resident_text(a, i);
+      if (!listing || !names.s || strcmp(listing, names.s)) fail("Program Debugger and Program Memory", names.s);
+      free(listing);
+      free(names.s);
+    }
+    snapshot_ram(after);
+    if (memcmp(ram, after, sizeof ram)) fail("reading changed calculator memory", "");
+    if (!pass) {
+      if (waiting.draft && !np_editor_apply(&waiting, NULL)) fail("apply an unchanged program after its run", waiting.message);
+      snapshot_ram(after);
+      if (memcmp(ram, after, sizeof ram)) fail("an unchanged Apply rewrote memory", "");
+      if (!np_state_save(a, state) || !np_state_restore(a, state)) fail("save and restore", state);
+    }
+  }
+  /* Comments kept by version 1.0 belong to the listing as it was written then,
+     with the compiled steps as BYTES. */
+  char *old = np_hp41_resident_text_exact(a, 0);
+  if (!old || !strstr(old, "04 BYTES B2 ")) fail("listing of version 1.0", old);
+  np_listing_note note = {.step = 4, .inline_text = "divisor found"};
+  np_listing_notes notes = {.steps = &note};
+  np_listing_notes_save(a, np_active_model(a), 0, old, &notes, 0, 1, 11, true, true);
+  free(old);
+  np_program_editor e = {0};
+  const np_listing_note *kept = np_editor_open(&e, a, 0) ? np_listing_note_at(&e.draft->notes, 0, 4) : NULL;
+  if (!kept || !kept->inline_text || strcmp(kept->inline_text, "divisor found"))
+    fail("comments of version 1.0 on an executed program", "lost");
+  np_editor_close(&e);
+  /* The bytes the debugger shows can be typed in for the same step. */
+  static const char *const typed[][3] = {
+    {"B2 50", "GTO 01", "B2 00"}, {"D6 52 94", "GTO 20", "D0 00 14"}, {"E1 05 8F", "XEQ 15", "E0 00 0F"},
+    {"B0 35", "BYTES B0 35", "B0 35"}};
+  if (!np_editor_open(&e, a, 0)) fail("open to type bytes", e.message);
+  for (int i = 0; e.draft && i < 4; i++)
+    if (!np_editor_edit(&e, "replace", 3 + i, typed[i][0]) || strcmp(e.draft->row[3 + i].mnemonic, typed[i][1]) ||
+        strcmp(e.draft->row[3 + i].codes, typed[i][2])) {
+      char detail[400];
+      snprintf(detail, sizeof detail, "%s: %s | %s | %s", typed[i][0], e.draft->row[3 + i].mnemonic,
+               e.draft->row[3 + i].codes, e.message);
+      fail("typed bytes of a compiled jump", detail);
+    }
+  np_editor_close(&e);
+  /* An edit clears the distances of the program it changes, and the pointer
+     stays on its step. */
+  if (edit_row("insert", 10, "=RTN") && edit_row("delete", 10, "")) {
+    text("91"); key(41); text("35");
+    execute("GCD");
+    if (atoi(np_display_text(a)) != 7) fail("GCD after an edit", np_display_text(a));
+  }
+done:
+  np_editor_close(&waiting);
+  free(before[0]);
+  free(before[1]);
+  remove(state);
+  np_close(a);
+  a = saved;
+}
+
 /* A listing with the spellings printed programs use goes in, comes out in one
  * spelling, and runs on the ROM; the step editor takes the same spellings. */
 static void typed_programs(const char *kml) {
@@ -623,7 +758,7 @@ static void typed_programs(const char *kml) {
 }
 
 int main(int argc, char **argv) {
-  if (argc < 2) { fprintf(stderr, "usage: %s <41cv.kml> [fixtures dir] [41cx.kml]\n", argv[0]); return 2; }
+  if (argc < 2) { fprintf(stderr, "usage: %s <41cv.kml> [fixtures dir] [41cx.kml] [41c.kml]\n", argv[0]); return 2; }
   const char *dir = argc > 2 ? argv[2] : "tests/fixtures/hp41pm";
   char path[512];
   boot(argv[1]);
@@ -809,6 +944,9 @@ int main(int argc, char **argv) {
   snprintf(path, sizeof path, "%s/two-programs.raw", dir);
   delete_programs(argv[1], path);
   resident_edits(argv[1]);
+  executed_jumps(argv[1]);
+  for (int i = 3; i < argc; i++)
+    executed_jumps(argv[i]);
   if (argc > 3)
     typed_programs(argv[3]);
   new_program(argc > 3 ? argv[3] : argv[1]);

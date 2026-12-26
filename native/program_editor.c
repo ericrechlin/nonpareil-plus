@@ -359,6 +359,13 @@ bool np_editor_open(np_program_editor *e, np_app *app, int index) {
       ok = e->baseline && listing_rows(e, d, e->baseline, true, false, NULL);
     if (ok)
       ok = np_listing_notes_open(app, e->model, index, e->baseline, &d->notes, d->slot);
+    if (ok && e->kind == NP_PROGMEM_HP41_CATALOG && app->listing_notes && !d->notes.header &&
+        !d->notes.steps && !d->notes.tail) {
+      /* Version 1.0 filed the comments of a program that had run under its compiled bytes. */
+      char *exact = np_hp41_resident_text_exact(app, index);
+      ok = np_listing_notes_open(app, e->model, index, exact, &d->notes, d->slot);
+      free(exact);
+    }
   } else if (ok) {
     np_progmem_program *p = malloc(sizeof *p);
     np_progmem_report r = {0};
@@ -907,10 +914,14 @@ static bool edited_row(np_program_editor *e, np_editor_draft *d, const char *val
     snprintf(literal, sizeof literal, "BYTES %s", value);
     uint8_t bytes[1024];
     int n = np_hp41_encode_row(literal, bytes);
-    char *line =
-        n > 0 && np_hp41_single_instruction(bytes, n) ? np_hp41_disassemble(bytes, n) : NULL;
+    /* A numeric GTO or XEQ is that instruction whatever its distance. */
+    bool jump = n > 0 && ((bytes[0] >= 0xb1 && bytes[0] <= 0xbf) || (bytes[0] >= 0xd0 && bytes[0] <= 0xef));
+    char *line = NULL;
+    if (n > 0 && np_hp41_single_instruction(bytes, n))
+      line = jump ? np_hp41_compile_editor_listing(literal, NULL, e->message, sizeof e->message)
+                  : np_hp41_disassemble(bytes, n);
     char *end = line ? strchr(line, '\n') : NULL;
-    bool ok = end && !end[1];
+    bool ok = end && (jump || !end[1]); /* the listing compiler adds an END */
     if (ok) {
       *end = 0;
       ok = hp41_row(d, strchr(line, ' ') + 1);

@@ -1086,7 +1086,7 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cv/41cv.kml")
  # line by line against the ROM's own SST display.
  add_test(NAME hp41-program-memory COMMAND np-hp41-program-memory-test
   "${CMAKE_SOURCE_DIR}/build/all-calculators/41cv/41cv.kml" "${CMAKE_SOURCE_DIR}/tests/fixtures/hp41pm"
-  "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml")
+  "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml" "${CMAKE_SOURCE_DIR}/build/all-calculators/41c/41c.kml")
  if(Python3_Interpreter_FOUND)
   # The HP-41 RAW compiler (mnemonic listing -> RAW): the real ROM lists the compiled program
   # back as the same mnemonics, and the keyboard entry gives the same bytes.
