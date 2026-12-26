@@ -7,6 +7,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if defined(__unix__) || defined(__APPLE__)
+#include <signal.h>
+#include <sys/resource.h>
+
+/* A full volume during either export must leave the previous image intact. */
+static void short_write(np_app *a) {
+  const char *paths[] = {"short.pbm", "short.png"};
+  struct rlimit saved;
+  assert(!getrlimit(RLIMIT_FSIZE, &saved));
+  struct rlimit small = saved;
+  small.rlim_cur = 64;
+  void (*previous)(int) = signal(SIGXFSZ, SIG_IGN);
+  assert(previous != SIG_ERR);
+  for (int i = 0; i < 2; i++) {
+    FILE *f = fopen(paths[i], "wb");
+    assert(f && fwrite("old", 1, 3, f) == 3 && !fclose(f));
+  }
+  assert(!setrlimit(RLIMIT_FSIZE, &small));
+  assert(!np_paper_save(a, paths[0]));
+  assert(!np_paper_save_png(a, paths[1], false));
+  assert(!setrlimit(RLIMIT_FSIZE, &saved));
+  assert(signal(SIGXFSZ, previous) != SIG_ERR);
+  bool intact = true;
+  for (int i = 0; i < 2; i++) {
+    FILE *f = fopen(paths[i], "rb");
+    char data[4];
+    if (!f || fread(data, 1, sizeof data, f) != 3 || memcmp(data, "old", 3)) {
+      fprintf(stderr, "Failed export replaced %s\n", paths[i]);
+      intact = false;
+    }
+    if (f) fclose(f);
+    remove(paths[i]);
+  }
+  assert(intact);
+}
+#endif
+
 static unsigned char *pbm(np_app *a, unsigned *w, unsigned *h) {
   assert(np_paper_save(a, "paper-png-test.pbm"));
   FILE *f = fopen("paper-png-test.pbm", "rb"); assert(f);
@@ -65,6 +102,9 @@ int main(int argc, char **argv) {
     }
     free(ink); }
   check(&synthetic, "synthetic 3 lines");
+#if defined(__unix__) || defined(__APPLE__)
+  short_write(&synthetic);
+#endif
   free(synthetic.paper);
   for (int i = 1; i < argc; i++) {
     np_app *a = np_open(argv[i]); assert(a && a->printer_chip);

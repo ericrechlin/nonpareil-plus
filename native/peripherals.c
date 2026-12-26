@@ -131,9 +131,10 @@ bool np_paper_file(np_app *a, const char *path, bool save) {
 bool np_paper_save(np_app *a, const char *path) {
   if (!a->paper_lines)
     return false;
-  FILE *f = fopen(path, "wb");
-  if (!f)
+  atomic_file file;
+  if (!np_atomic_begin(&file, path))
     return false;
+  FILE *f = file.stream;
   fprintf(f, "P1\n%d %d\n", NP_PAPER_WIDTH, np_paper_tape_rows(a->paper_lines));
   /* The roll as the on-screen tape shows it: one blank
      line, then each line's slot of two feed rows above its ink,
@@ -150,10 +151,7 @@ bool np_paper_save(np_app *a, const char *path) {
                 np_paper_slot_ink(a->paper[l * NP_PAPER_WIDTH + x], y));
       fputc('\n', f);
     }
-  bool ok = !ferror(f);
-  if (fclose(f))
-    ok = false;
-  return ok;
+  return np_atomic_finish(&file, path, !ferror(f));
 }
 static bool prop(xmlNode *n, const char *key, const char *value) {
   xmlChar *v = xmlGetProp(n, (const xmlChar *)key);

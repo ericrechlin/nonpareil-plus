@@ -43,9 +43,7 @@ bool np_paper_png(const np_app *a, bool blue, unsigned char **png, size_t *size)
 bool np_paper_save_png(np_app *a, const char *path, bool blue) {
   unsigned char *png = NULL; size_t size = 0;
   if (!path || !np_paper_png(a, blue, &png, &size)) return false;
-  FILE *f = fopen(path, "wb");
-  bool ok = f && fwrite(png, 1, size, f) == size;
-  if (f && fclose(f)) ok = false;
+  bool ok = np_write_file_atomic(path, png, size);
   free(png);
   return ok;
 }
