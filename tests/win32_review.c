@@ -972,13 +972,12 @@ static int fresh_start(HWND w) {
   printf("told %d time(s)%s\n", kept_messages, told ? "" : ": WRONG");
   return failures + !told;
 }
-/* What the HP-25 held in this session stays in a file when a state file opens the HP-25; five of them at most. */
-static char oldest_copy[4400];
+/* What the HP-25 held in this session stays in a file when a state file opens the HP-25. None is deleted. */
 static int state_copies(char *newest) {
   char autosave[4096], pattern[4200];
   WIN32_FIND_DATAA found;
   int count = 0;
-  *newest = *oldest_copy = 0;
+  *newest = 0;
   require(autosave_path(autosave,sizeof autosave), "recovery folder");
   *strrchr(autosave,'\\') = 0;
   snprintf(pattern,sizeof pattern,"%s\\25-saved-*.nst",autosave);
@@ -988,7 +987,6 @@ static int state_copies(char *newest) {
     char path[4400];
     snprintf(path,sizeof path,"%s\\%s",autosave,found.cFileName);
     if (strcmp(path,newest) > 0) strcpy(newest,path);
-    if (!*oldest_copy || strcmp(path,oldest_copy) < 0) strcpy(oldest_copy,path);
     count++;
   } while (FindNextFileA(find,&found));
   FindClose(find);
@@ -1008,7 +1006,12 @@ static int state_replaced(HWND w) {
   bool none = state_copies(newest) == 0;
   printf("the HP-25 held nothing before: %s\n", none ? "no copy" : "a copy: WRONG");
   failures += !none;
-  for (int i = 1; i <= 7; i++) {
+  /* A file of the user's own with such a name. */
+  char mine[4400];
+  require(autosave_path(mine,sizeof mine - 32), "recovery folder");
+  strcpy(strrchr(mine,'\\') + 1,"25-saved-1.nst");
+  require(CopyFileA(path,mine,TRUE), "the user's file");
+  for (int i = 1; i <= 20; i++) {
     char value[16];
     bool set = false;
     snprintf(value,sizeof value,"%d.25",i);
@@ -1019,10 +1022,10 @@ static int state_replaced(HWND w) {
   }
   int count = state_copies(newest);
   bool resumed = latest_state("25",latest,sizeof latest,&when,&autosaved) && strstr(latest,"-saved-");
-  bool held = *newest && settings_restore_state(w,newest) && state_holds("7.25");
-  printf("after seven: %d copies, the newest %s, %s%s\n", count, held ? "opens with 7.25" : "does not hold 7.25",
-         resumed ? "resumed by itself" : "never resumed by itself", count == 5 && held && !resumed ? "" : ": WRONG");
-  failures += count != 5 || !held || resumed;
+  bool held = *newest && settings_restore_state(w,newest) && state_holds("20.25");
+  printf("after twenty: %d copies, the newest %s, %s%s\n", count, held ? "opens with 20.25" : "does not hold 20.25",
+         resumed ? "resumed by itself" : "never resumed by itself", count == 21 && held && !resumed ? "" : ": WRONG");
+  failures += count != 21 || !held || resumed;
   /* An opening that fails leaves no copy and takes none away. */
   static char text[1 << 20];
   FILE *f = fopen(path,"rb");
@@ -1052,21 +1055,9 @@ static int state_replaced(HWND w) {
   printf("a full disk: %s, %d copies, before it %d%s\n", opened ? "OPENED" : "not opened", count, left,
          !opened && same ? ", said so, the HP-35 stays" : ": WRONG");
   failures += opened || !same;
-  /* The oldest copy, opened itself, is not the one that goes. The next opening takes it. */
-  char oldest[4400];
-  strcpy(oldest,oldest_copy);
-  opened = settings_restore_state(w,oldest) && state_holds("3.25");
-  bool there = GetFileAttributesA(oldest) != INVALID_FILE_ATTRIBUTES;
-  count = state_copies(newest);
-  printf("the oldest copy opened: %s, %s, %d copies%s\n", opened ? "3.25" : "not 3.25", there ? "still there" : "GONE", count,
-         opened && there && count == 6 ? "" : ": WRONG");
-  failures += !opened || !there || count != 6;
-  Sleep(20);
-  require(load(w,"build/all-calculators/35-adaptive/35.kml") && settings_restore_state(w,path), "the state file once more");
-  there = GetFileAttributesA(oldest) != INVALID_FILE_ATTRIBUTES;
-  count = state_copies(newest);
-  printf("after the next opening: %d copies%s\n", count, !there && count == 5 ? "" : ": WRONG");
-  return failures + (there || count != 5);
+  same = files_equal(mine,path);
+  printf("the user's file: %s\n", same ? "as it was" : "GONE or changed: WRONG");
+  return failures + !same;
 }
 /* Saving a dark display or an error, then launching with a file, must not type a key. */
 static char startup_display[80];
@@ -2363,8 +2354,8 @@ static int state_front(HWND w) {
   DeleteFileA(earlier);
   return failures;
 }
-/* The automatic saves of the HP-25 after one session after the other: each writes a file of its own, and the newest ten of
-   a row stay. Deleted is only what this version wrote and a later session went on from. */
+/* The automatic saves of the HP-25 after one session after the other: each writes a file of its own, and none is ever
+   deleted. */
 static int saves_of_25(char paths[64][4400], bool companions) {
   char folder[4096], pattern[4200];
   WIN32_FIND_DATAA found;
@@ -2432,70 +2423,36 @@ static int autosave_files(HWND w) {
   np_set_saved(app);
   require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the HP-35");
   for (int i = 4; i <= 17; i++) session_25(w, i, false);
-  failures += report("fourteen sessions after three of 1.0, files", saves_of_25(paths, false), 13);
-  failures += report("  the three of 1.0", saves_with(1, 3), 3);
-  failures += report("  the newest ten", saves_with(8, 17), 10);
-  for (int i = 0; i < 6; i++) session_25(w, 0, false);
-  failures += report("six sessions in which nothing is done, files", saves_of_25(paths, false), 13);
-  failures += report("  the newest nine values", saves_with(9, 17), 9);
-  failures += report("  the three of 1.0", saves_with(1, 3), 3);
-
-  /* A new calculator, and the sessions after it: what was there before it stays. */
+  failures += report("fourteen sessions after three of 1.0, files", saves_of_25(paths, false), 17);
+  failures += report("  their values", saves_with(1, 17), 17);
+  for (int i = 0; i < 3; i++) session_25(w, 0, false);
+  failures += report("three sessions in which nothing is done: the values", saves_with(1, 17), 17);
   session_25(w, 21, true);
-  for (int i = 22; i <= 33; i++) session_25(w, i, false);
-  failures += report("a new calculator and twelve sessions, files", saves_of_25(paths, false), 23);
-  failures += report("  of the earlier calculator", saves_with(9, 17), 9);
-  failures += report("  the newest ten", saves_with(24, 33), 10);
+  for (int i = 22; i <= 24; i++) session_25(w, i, false);
+  failures += report("a new calculator and three sessions: the values", saves_with(1, 17) + saves_with(21, 24), 21);
 
-  /* The user saved another calculator over the oldest of the row: it is the user's file now. */
+  /* Another window has the calculator open. It saves and closes between this one's look at the file and its exit. */
   int count = saves_of_25(paths, false);
   *other = 0;
   for (int i = 0; i < count; i++) if (file_holds(paths[i], "1.24")) snprintf(other, sizeof other, "%s", paths[i]);
-  require(*other && CopyFileA(file, other, FALSE), "a file saved over");
-  require(load(w, "build/all-calculators/25-adaptive/25.kml"), "a new HP-25");
-  set_25(99);
-  require(np_state_save(app, other), "99 saved over it");
-  /* It is newer than the calculator's own, and is resumed: the row ends there. */
-  np_set_saved(app);
-  require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the HP-35");
-  for (int i = 41; i <= 52; i++) session_25(w, i, false);
-  failures += report("resumed from a file saved over: that file", saves_with(99, 99), 1);
-  failures += report("  the others of its row", saves_with(25, 33), 9);
-  failures += report("  the newest ten", saves_with(43, 52), 10);
-
-  /* Two windows. The second one's files have a name of their own, and none is deleted by it. */
-  count = saves_of_25(paths, false);
-  for (int i = 61; i <= 63; i++) {
-    autosave_identity[0] = 0;
-    recent_pick(w, "25-adaptive");
-    companion = true;
-    set_25(i);
-    Sleep(20);
-    require(autosave_save(w, true), "the second window saves");
-    companion = false;
-    np_set_saved(app);
-    require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the second window ends");
-  }
-  failures += report("a second window: files", saves_of_25(paths, false), count);
-  failures += report("  and its own", saves_of_25(paths, true), count + 3);
-  /* The first window writes its file again after it was resumed here: this is no longer what this one goes on from. */
+  require(*other, "the first window's file");
   autosave_identity[0] = 0;
   recent_pick(w, "25-adaptive");
-  char *newest = NULL;
-  int now = saves_of_25(paths, false);
-  for (int i = 0; i < now; i++) if (file_holds(paths[i], "1.52")) newest = paths[i];
-  require(newest != NULL, "the first window's file");
-  snprintf(other, sizeof other, "%s", newest);
-  set_25(53);
-  require(np_state_save(app, other), "the first window saves again");
-  set_25(54);
-  require(autosave_save(w, true), "and this one");
+  np_app *first = np_open("build/all-calculators/25-adaptive/25.kml"), *second = app;
+  require(first && np_state_restore(first, other), "the first window");
+  app = first;
+  set_25(25);
+  app = second;
+  require(np_state_save(first, other), "the first window saves");
+  np_close(first);
+  Sleep(20);
+  require(autosave_save(w, true), "the second one closes, not used");
   np_set_saved(app);
   require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the end");
-  for (int i = 55; i <= 66; i++) session_25(w, i, false);
-  failures += report("written again by another window: its file", saves_with(53, 53), 1);
-  failures += report("  its row", saves_with(43, 51), 9);
-  failures += report("  the newest ten", saves_with(57, 66), 10);
+  for (int i = 26; i <= 28; i++) session_25(w, i, false);
+  failures += report("saved by another window meanwhile: its value", saves_with(25, 25), 1);
+  failures += report("  and the later ones", saves_with(26, 28), 3);
+  failures += report("  and the earlier ones", saves_with(1, 17), 17);
 
   /* A new calculator with nothing done to it leaves no file, and a state opened in it no copy. */
   count = saves_of_25(paths, false);

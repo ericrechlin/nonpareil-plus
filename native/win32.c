@@ -90,13 +90,8 @@ static np_known_calculators known_calculators;
 /* The calculator in front was started new: a file under its autosave name, of the one before it in this session, is not
    its own. The next save renames that file, to MODEL-kept-TIME.nst beside it, and it is never deleted. */
 static bool autosave_not_own;
-/* The name of the automatic save the calculator in front was resumed from or last written to; empty when it was started new,
-   opened from another file or changed as a whole. touched: something was done with it since it was resumed. */
-static char autosave_from[MAX_PATH];
-static bool autosave_touched;
 static bool checkpoint_made;   /* the calculator in front was saved just now: load_state() does not do it once more */
 static bool autosave_path(char *path,size_t size);
-static void autosave_resumed(const char *path);
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool changes_may_go(HWND w,bool closing);
 static bool paper_keep(np_app *a);
@@ -1025,7 +1020,6 @@ static bool choose(HWND w, char *path, bool save, const char *filter) {
 static bool state_save_as(HWND w,char *path) {
   if(!choose(w,path,true,"Nonpareil state (*.nst)\0*.nst\0\0"))return false;
   np_release(app);
-  autosave_touched|=np_changed(app);
   if(!np_state_save(app,path)) {
     MessageBoxA(w,"Cannot save state. Check the path and free space. The previous state file has been preserved.","Save state",MB_ICONERROR);
     return false;
@@ -1320,7 +1314,7 @@ static bool load_state(HWND w,const char *path,const char *state) {
   np_close(app);
   np_audio_silence();
   snprintf(current_skin,sizeof current_skin,"%s",path);
-  app = next;autosave_from[0]=0;autosave_not_own=!state;   /* with a state file, replaced_keep has a copy */
+  app = next;autosave_not_own=!state;   /* with a state file, replaced_keep has a copy */
   calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();
   paper_resume(app);
   back_follow(w);
@@ -1386,7 +1380,6 @@ static bool known_open(HWND w,const np_known_calculator *item) {
       char own[4096];
       if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
          !CompareFileTime(&data.ftLastWriteTime,&when))autosave_not_own=false;
-      if(!*np_state_notice())autosave_resumed(state);   /* with something left out, the file has more than the calculator */
       np_set_saved(app);
       np_cl_clear_active();np_win32_registers_changed();pd_calculator_changed();paused=!sim_running(app->sim);
       CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
@@ -1569,7 +1562,7 @@ static void load_lod(HWND w, const char *document) {
     np_close(app);
     np_audio_silence();
     np_set_changed(candidate,false);   /* as its file has it */
-    app = candidate;autosave_from[0]=0;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
+    app = candidate;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
     paper_resume(app);
     if(IsWindow(breakpoint_window)) {
       SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
@@ -4352,7 +4345,6 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
           if(*copy && !loaded)DeleteFileA(copy);
           if(*copy && loaded) {
             char kept[4600];
-            replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,copy);
             snprintf(kept,sizeof kept,"The saved state was kept as:\n%s\n\nFile > Open State opens it.",copy);
             MessageBoxA(w,kept,"Command line",MB_OK);
           }

@@ -183,10 +183,8 @@ are both off. A new calculator that nobody used is not saved.
 - **Windows.** In `%LOCALAPPDATA%\NonpareilPlus\Autosave`, sort by date
   modified. Each session has its own files named `TIME-PID-MODEL.nst`.
   For example, look for names ending in `-15c.nst` for an HP-15C. Earlier
-  sessions keep their names even if you decline to resume. Of the sessions
-  that each resumed the one before, the newest ten files stay. If you start a
-  new calculator instead, or open another file, all files from before stay, and
-  so do the files of version 1.0. A second window
+  sessions keep their names even if you decline to resume. No file here is
+  deleted by the program; you can delete old ones yourself. A second window
   can have a file ending in `.companion.nst`. If you open the current
   autosave itself with **Auto Save Files** on, look for `-before-restore-`
   in the recovery file's name.
@@ -194,8 +192,8 @@ are both off. A new calculator that nobody used is not saved.
   data folder.
 
 When opening a state would replace a desktop save, look for a backup named
-`MODEL-saved-TIME.nst` in the autosave folder. The five newest such backups
-per model are kept. If starting fresh would overwrite an earlier save, the
+`MODEL-saved-TIME.nst` in the autosave folder. On Linux and
+macOS the five newest such backups per model are kept, on Windows all of them. If starting fresh would overwrite an earlier save, the
 program puts it aside as `MODEL-kept-TIME.nst` in the same folder as the
 original and never deletes that copy.
 
