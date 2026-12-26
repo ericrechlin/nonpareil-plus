@@ -3948,6 +3948,8 @@ void modulesChanged(){
     }
     programMemory.close();
     modulesChanged();
+    if(sidePaneShowing(PANE_PROGRAMS))sidePane.refresh();
+    if(page==PANE_PROGRAMS){toolPage.removeAllViews();showPage(page);}
     view.forgetPaperCaches();view.invalidate();
     tickLast=System.nanoTime();
     refreshDebugger();

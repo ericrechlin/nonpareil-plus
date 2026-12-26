@@ -181,6 +181,33 @@ public class ProgramMemoryCatalogTest {
         assertTrue(control(pane, ListView.class, null).getItemAtPosition(0).toString().matches("^01  0?3\\s.*"));
     }
 
+    @Test public void reloadProgramPaneAfterFactoryReset() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("25c").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        a.getPreferences(0).edit().putBoolean(MainActivity.SIDE_PANE,true)
+                .putInt(MainActivity.SIDE_PANE_TOOL,MainActivity.PANE_PROGRAMS).commit();
+        a.applySidePane();
+        settle();
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_PROGRAMS));
+        View pane = org.robolectric.util.ReflectionHelpers.getField(a, "sidePane");
+        Button before = control(pane, Button.class, "Reload");
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(a, "factoryResetDialog");
+        AlertDialog reset = getLatestAlertDialog();
+        assertTrue(reset.getButton(AlertDialog.BUTTON_POSITIVE).performClick());
+        settle();
+        assertFalse(reset.isShowing());
+        assertTrue("factory reset saved the fresh calculator", new java.io.File(a.getFilesDir(), "25c.nst").isFile());
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_PROGRAMS));
+        Button reload = control(pane, Button.class, "Reload");
+        assertTrue(reload.performClick());
+        assertNotSame("rebuild controls after closing the old editor", before, reload);
+        Spinner picker = instructionPicker(pane);
+        assertTrue(picker.getCount() > 1);
+        picker.setSelection(1);
+        control(pane, Button.class, "Insert step").performClick();
+        assertTrue(control(pane, Button.class, "Undo").isEnabled());
+    }
 
     private void exercise(String model, String initial, int row) throws Exception {
         MainActivity activity = ActivitySessionTest.prepared(model).create().start().resume().get();
