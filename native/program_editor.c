@@ -217,12 +217,28 @@ static bool slot_rows(np_program_editor *e, np_editor_draft *d, const char *text
   return ok;
 }
 
-/* The draft's size. HP-41 steps are one or more bytes each, so its count names
+static int steps_before_filler(const np_program_editor *e, const np_editor_draft *d) {
+  const char *fill = np_progmem_filler(e->model, NULL);
+  int n = d->count;
+  while (fill && n && !strcmp(d->row[n - 1].codes, fill) && !np_listing_note_at(&d->notes, d->slot, n))
+    n--;
+  return n;
+}
+
+int np_editor_steps(const np_program_editor *e) {
+  return !e->draft ? 0 : e->draft->padded ? steps_before_filler(e, e->draft) : e->draft->count;
+}
+
+/* The draft's size, and the filler that follows it in memory. HP-41 steps are one or more bytes each, so its count names
    the bytes too, as Apply would store them: the draft assembled, with the nulls that keep
    consecutive numbers apart. Every other model's step is one fixed program position. */
 static void draft_size(const np_program_editor *e, char *out, size_t size) {
   const np_editor_draft *d = e->draft;
-  int n = snprintf(out, size, "%d %s", d->count, d->count == 1 ? "step" : "steps");
+  const char *filler = "";
+  int steps = np_editor_steps(e);
+  int n = snprintf(out, size, "%d %s", steps, steps == 1 ? "step" : "steps");
+  if (steps < d->count && n > 0 && (size_t)n < size && np_progmem_filler(e->model, &filler))
+    snprintf(out + n, size - (size_t)n, ", then %s to the end", filler);
   if (e->kind != NP_PROGMEM_HP41_CATALOG || n < 0 || (size_t)n >= size)
     return;
   char *text = np_editor_export(e), error[160];
@@ -393,6 +409,9 @@ bool np_editor_open(np_program_editor *e, np_app *app, int index) {
     return false;
   }
   e->draft = d;
+  d->padded = true;
+  char counted[64];
+  draft_size(e, counted, sizeof counted);
   if (d->display_only)
     snprintf(e->message, sizeof e->message,
              "Display-only HP-65 words. Import a PROG listing to replace this program.");
@@ -407,12 +426,10 @@ bool np_editor_open(np_program_editor *e, np_app *app, int index) {
     char capacity[48] = "shared with the storage registers";
     if (caps.max_steps)
       snprintf(capacity, sizeof capacity, "%d steps", caps.max_steps);
-    snprintf(e->message, sizeof e->message, "%d steps. Program memory: %s. Branches: %s. %s",
-             d->count, capacity, !strcmp(e->model, "55") ? "absolute step numbers" : caps.branches,
+    snprintf(e->message, sizeof e->message, "%s. Program memory: %s. Branches: %s. %s",
+             counted, capacity, !strcmp(e->model, "55") ? "absolute step numbers" : caps.branches,
              caps.note);
   } else {
-    char counted[64];
-    draft_size(e, counted, sizeof counted);
     snprintf(e->message, sizeof e->message, "%s. Edits stay here until Apply.", counted);
   }
   return true;
@@ -624,6 +641,9 @@ static bool import_listing(np_program_editor *e, const char *text, bool editing)
     return e->message[0] ? false : fail(e, "Invalid listing.");
   }
   d->new_program = e->draft->new_program && editing;
+  /* A listing that fills the whole memory brings the padding along. */
+  int full = e->kind == NP_PROGMEM_HP65_MEMORY ? NP_HP65_PROGRAM_STEPS : np_program_max_steps(e->model);
+  d->padded = full && d->count >= full;
   d->import_by_name = e->kind == NP_PROGMEM_HP41_CATALOG && (!editing || e->draft->import_by_name);
   char warning[sizeof e->message];
   snprintf(warning, sizeof warning, "%s", e->message);
@@ -999,6 +1019,7 @@ bool np_editor_edit(np_program_editor *e, const char *action, int row, const cha
   d->new_program = old->new_program;
   d->import_by_name = old->import_by_name;
   d->slot = old->slot;
+  d->padded = old->padded;
   return record_edit(e, d, action, row);
 }
 
@@ -1344,14 +1365,8 @@ static bool make_snapshot_path(char *path, size_t size) {
    short listings without that padding, retaining any notes on those steps. */
 static char *startup_listing(const np_program_editor *e) {
   if (!e->draft) return NULL;
-  const char *fill = NULL;
-  if (!strcmp(e->model, "67")) fill = "84";                 /* R/S */
-  else if (!strcmp(e->model, "97")) fill = "51";            /* R/S */
-  else if (!strcmp(e->model, "25") || !strcmp(e->model, "25c")) fill = "13 00";
   np_editor_draft d = *e->draft;
-  while (fill && d.count && !strcmp(d.row[d.count - 1].codes, fill) &&
-         !np_listing_note_at(&d.notes, d.slot, d.count))
-    d.count--;
+  d.count = steps_before_filler(e, &d);
   return export_v1(e, &d);
 }
 

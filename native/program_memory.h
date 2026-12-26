@@ -59,6 +59,10 @@ typedef struct {
 } np_progmem_caps;
 bool np_progmem_caps_for(const char *model, np_progmem_caps *out);
 
+/* The step a cleared calculator fills its program memory with, as the key codes the
+   editor shows, and its name in *NAME. NULL when the model keeps only real steps. */
+const char *np_progmem_filler(const char *model, const char **name);
+
 /* The plain-English mnemonic of one step's displayed codes on MODEL, from
    the generated tables.  False (with an empty out) when the model has no
    table; unknown codes leave the fallback key legends. */

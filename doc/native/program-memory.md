@@ -25,8 +25,15 @@ a user checks a program by hand. That reads whatever is in memory - a keyed
 listing, a restored state, registers written directly - with the firmware's
 own merged-step grouping, and works identically on every model. The
 calculator must be running (paused calculators are refused with a notice).
-Cleared models that fill program memory report the filler too (the 25 shows
-`GTO 00` steps, the 97 `R/S`): those *are* the steps in memory.
+Cleared models that fill program memory list the filler too (the 25 shows
+`GTO 00` steps, the 97 `R/S`): those *are* the steps in memory. The step
+count leaves out the last run of the model's own filler and names it, as in
+"12 steps, then R/S to the end". Memory cannot tell a last R/S of the program
+from the filler after it, so it counts as filler, unless it has a comment.
+Filler between two other steps counts, and so does every step of an imported
+listing that does not fill the whole memory. The fillers are `GTO 00` (25, 25C,
+33E, 33C, 38E, 38C, 10C, 12C, 55), `R/S` (19C, 29C, 67, 97) and `NOP` (65); the
+other models keep only the steps of the program.
 
 **Mnemonics** are informational, as in program listings: the key codes are
 authoritative. Each supported keyboard has a table with the unshifted,

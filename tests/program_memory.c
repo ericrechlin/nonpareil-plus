@@ -1183,6 +1183,70 @@ static void listing_notes(const char *dir) {
   unlink(state);
 }
 
+/* The count says how many steps the program has: what a cleared calculator holds
+   after them does not count, but stays in the list, where it can be changed. A
+   filler step between two others, and every step of a listing that brings no
+   padding, does count. */
+static void actual_steps(const char *dir, const char *model, const char *filler) {
+  np_app *a = open_model(dir, model);
+  if (!a) return;
+  np_program_editor e = {0};
+  bool ok = np_editor_open(&e, a, 0);
+  CHECK(ok, "%s: open cleared memory: %s", model, e.message);
+  if (!ok) goto done;
+  int rows = e.draft->count, prefix = -1;
+  printf("%s: %d cleared steps%s%s\n", model, rows, rows ? " of " : "", rows ? e.draft->row[rows - 1].codes : "");
+  /* The HP-65 starts with the five functions of its A to E keys, then NOP. */
+  int first = rows;
+  while (filler && first && !strcmp(e.draft->row[first - 1].codes, filler)) first--;
+  char want[80];
+  snprintf(want, sizeof want, filler ? "%d steps, then " : "%d steps.", first);
+  if (filler) {
+    CHECK(rows - first > 3, "%s: a cleared step is %s, not %s", model, rows ? e.draft->row[rows - 1].codes : "absent",
+          filler);
+    CHECK(!strncmp(e.message, want, strlen(want)), "%s: cleared memory: %s", model, e.message);
+    CHECK(!strcmp(model, "65") ? first > 0 && first < 40 : !first, "%s: %d steps in cleared memory", model, first);
+  } else
+    CHECK(!rows, "%s: %d steps in cleared memory", model, rows);
+  const np_editor_row *step = NULL;
+  for (int i = 0; i < e.choices.count && !step; i++)
+    if (!strstr(e.choices.row[i].mnemonic, "GTO") && !strstr(e.choices.row[i].mnemonic, "GSB") &&
+        (!filler || strcmp(e.choices.row[i].codes, filler)))
+      step = &e.choices.row[i];
+  char codes[64] = "";
+  if (step) snprintf(codes, sizeof codes, "%s", step->codes);
+  if (rows > 2)
+    ok = np_editor_edit(&e, "replace", first, codes) && np_editor_edit(&e, "replace", first + 2, codes);
+  else
+    for (int i = 0; ok && i < 3; i++) ok = np_editor_edit(&e, "insert", i, codes);
+  snprintf(want, sizeof want, " %d steps", first + 3);
+  CHECK(ok && strstr(e.message, want), "%s: draft of three steps: %s", model, e.message);
+  char *listing = ok ? np_editor_export_file(&e) : NULL;
+  ok = ok && np_editor_apply(&e, "progmem-count.state");
+  CHECK(ok && sscanf(e.message, "%d step", &prefix) == 1 && prefix == first + 3, "%s: three steps: %s", model, e.message);
+  if (rows > 2 && ok)
+    CHECK(e.draft->count == rows, "%s: the list has %d rows, not %d", model, e.draft->count, rows);
+  if (filler && ok && strcmp(model, "65")) {
+    /* A short listing has no padding of its own: its last step is a step. */
+    char text[160], shown[80];
+    snprintf(shown, sizeof shown, "%s", filler);
+    snprintf(text, sizeof text, "model: %s\n01  %s\n02  %s\n", model, codes, shown);
+    CHECK(np_editor_import(&e, text) && strstr(e.message, " 2 steps"), "%s: a listing that ends in %s: %s", model,
+          filler, e.message);
+  }
+  if (filler && ok) {
+    /* The export brings its padding back, and it still is padding. */
+    ok = np_editor_open(&e, a, 0) && np_editor_import(&e, listing);
+    prefix = first + 3;
+    CHECK(ok && np_editor_steps(&e) == prefix, "%s: exported and imported: %d steps, not %d", model,
+          np_editor_steps(&e), prefix);
+  }
+  free(listing);
+done:
+  np_editor_close(&e);
+  np_close(a);
+}
+
 int main(int argc, char **argv) {
   if (argc < 2) {
     fprintf(stderr, "usage: %s CALCULATORS [PACS]\n", argv[0]);
@@ -1203,6 +1267,13 @@ int main(int argc, char **argv) {
                            "55",  "67",  "97",  "65",  "41c", "41cv",    "41cx", "95c"};
   for (size_t i = 0; i < sizeof editors / sizeof *editors; i++)
     editor_history(argv[1], editors[i]);
+  static const struct { const char *model, *filler; } cleared[] = {
+    {"25", "13 00"}, {"25c", "13 00"}, {"29c", "74"}, {"19c", "64"}, {"33e", "13 00"}, {"33c", "13 00"},
+    {"38e", "25 7 00"}, {"38c", "25 7 00"}, {"10c", "22 00"}, {"12c", "43 33 00"}, {"55", "-00"}, {"65", "35 01"},
+    {"67", "84"}, {"97", "51"}, {"34c", NULL}, {"11c", NULL}, {"15c", NULL}, {"15c-192", NULL}, {"16c", NULL},
+    {"16c-extended", NULL}, {"95c", NULL}};
+  for (size_t i = 0; i < sizeof cleared / sizeof *cleared; i++)
+    actual_steps(argv[1], cleared[i].model, cleared[i].filler);
   caps(argv[1]);
   if (argc > 2) {
     mnemonics(argv[2]);
