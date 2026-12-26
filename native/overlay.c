@@ -365,11 +365,17 @@ static bool statement(ctx *c, np_overlay *o, char **t, bool *q, int n, bool *hav
     return (o->name = copy(t[1])) ? true : fail(c, "out of memory");
   if (!strcmp(k, "description") && n == 2 && q[1])
     return (o->description = copy(t[1])) ? true : fail(c, "out of memory");
-  bool family = !strcmp(k, "family");
-#ifdef NP_OVERLAY_EMBED
-  family |= !strcmp(k, "model") && n == 2 && !strcmp(t[1], "41");   /* older files */
+  if (!strcmp(k, "model")) {
+    /* Face Editor 1.0 wrote model 41 for the HP-41 keyboard. */
+    if (n != 2 || strcmp(t[1], "41"))
+      return fail(c, "unknown overlay model (expected model 41)");
+#ifndef NP_OVERLAY_EMBED
+    if (q[1])
+      return fail(c, "expected model 41 without quotes");
 #endif
-  if (family && n == 2) {
+    k = "family";
+  }
+  if (!strcmp(k, "family") && n == 2) {
     if (*o->family || !known_family(t[1]))
       return fail(c, "family 41, voyager or hp75, once");
     strcpy(o->family, t[1]);

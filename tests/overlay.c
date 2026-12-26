@@ -35,6 +35,13 @@ static int parse_tests(void) {
                    "line 13 0 -0.2 14 1 -0.2 0.5 gold\npath gold M 15 0 -0.3 L 15 1 -0.3 L 15 1 -0.1 Z\n"
                    "# a comment\n\n";
   CHECK(parses(ok, e), "a valid overlay: %s", e);
+  const char *old = "overlay 1\nname \"Untitled Overlay\"\nmodel 41\nlayer plate\n"
+                    "text 31 1.25714285714 0.903225806452 7 #427B9A center \"H\"\n";
+  np_overlay *legacy = np_overlay_parse(old, strlen(old), e, sizeof e);
+  CHECK(legacy && !strcmp(np_overlay_file_family(legacy), "41"), "Face Editor 1.0 overlay: %s", e);
+  np_overlay_free(legacy);
+  CHECK(!parses("overlay 1\nname \"T\"\nmodel 42\n", e) && strstr(e, "expected model 41"),
+        "unknown overlay model needs an explanation: %s", e);
   CHECK(parses("\xEF\xBB\xBF" "overlay 1\nname \"B\"\nfamily 41\n", e), "a byte order mark is skipped: %s", e);
   CHECK(parses("overlay 1\nname \"V\"\nfamily voyager\nrelabel 17\nlayer keys\n"
                "text 17 0.5 0.3 9 #e0e040 center \"C\"\nlayer plate\ntext 11 0.5 -0.2 7 #e0e040 center \"X\"\n", e),
@@ -64,6 +71,10 @@ static int parse_tests(void) {
     {"overlay 1\n", "no name"},
     {"overlay 1\nname \"T\"\n", "no family"},
     {"overlay 1\nname \"T\"\nfamily 12\n", "an unknown family"},
+    {"overlay 1\nname \"T\"\nmodel voyager\n", "model cannot name another family"},
+    {"overlay 1\nname \"T\"\nmodel \"41\"\n", "quoted model number"},
+    {"overlay 1\nname \"T\"\nmodel 41 extra\n", "extra model argument"},
+    {"overlay 1\nname \"T\"\nmodel 41\nfamily 41\n", "model and family together"},
     {"overlay 1\nname \"T\"\nfamily 41\nfamily voyager\n", "two families"},
     {"overlay 1\nname \"T\"\nfamily 41\nlayer top\n", "an unknown layer"},
     {"overlay 1\nname \"T\"\nfamily 41\nrelabel 0\n", "relabel key 0"},

@@ -161,7 +161,7 @@ line (a longer path continues with `path+`), 2048 elements and 8 MB.
 | `overlay 1` | first statement; the format version |
 | `name "Alpha"` | the name shown in the menu (required) |
 | `description "..."` | optional |
-| `family 41` | the keyboard family, `41`, `voyager` or `hp75` (required) |
+| `family 41` | the keyboard family, `41`, `voyager` or `hp75` (required). Files saved by Face Editor 1.0 can also say `model 41` for the HP-41C, HP-41CV and HP-41CX. |
 | `source "..."` | optional provenance, for people |
 | `color NAME #RRGGBB [face FACECOLOR]` | a named color (`#RRGGBBAA` has alpha); a color is a name or `#RRGGBB` anywhere. With `face`, a face that has a color named `FACECOLOR` (such as `gold` and `blue`: see its `.face` file) gives its own instead, so one file takes each face's colors; `frame` and `panel` are, on a face without a color of that name, its ring's and its plate's |
 | `plate COLOR [edge COLOR]` | the faceplate's fill, and its frame's color |
