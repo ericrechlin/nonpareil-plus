@@ -9280,7 +9280,7 @@ let selectedCard = null;
 let activeCard = null;
 const cardKeys = ['A', 'B', 'C', 'D', 'E'];
 /* Separate database: card persistence never changes calculator state stores. */
-let cardStoreQueue = Promise.resolve();
+let cardStoreQueue = Promise.resolve(true);
 function cardDatabase() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('nonpareil-card-libraries', 1);
@@ -9317,14 +9317,22 @@ function mergeManifestLabels(files, edits) {
 }
 function persistCardLibraries(libraries, editedCard = null) {
   let changes;
+  const failed = error => {
+    // Keep the staged files and selection, so even a failed snapshot can be exported.
+    const advice = libraries.some(lib => lib.storageKey?.startsWith('pac:')) ?
+      'The bundled cards are available in this tab.' : 'Use Export my library ZIP to keep a copy.';
+    cardMessage('Card library was not saved. ' + advice + (error?.message ? ' ' + error.message : ''));
+    return false;
+  };
   const edits = editedCard && {[cardLabelKey(editedCard.pac, editedCard.id)]: editedCard.labels.slice()};
   try { changes = libraries.map(lib => {
     if (!lib.storageKey) lib.storageKey = 'import:' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
     return {source: lib.source, key: lib.storageKey, files: exportLibrary(lib), count: lib.cards.length,
       overrides: {...lib.labelEdits}, packageVersion: lib.packageVersion};
   }); }
-  catch (error) { cardMessage('Cards remain in this session; storage failed: ' + error.message); return; }
-  cardStoreQueue = cardStoreQueue.catch(() => {}).then(async () => {
+  catch (error) { return failed(error); }
+  cardMessage('Saving card library…');
+  const save = cardStoreQueue.then(async () => {
     const db = await cardDatabase();
     try {
       await new Promise((resolve, reject) => {
@@ -9362,7 +9370,11 @@ function persistCardLibraries(libraries, editedCard = null) {
         tx.onerror = tx.onabort = () => reject(tx.error || new Error('Card storage failed.'));
       });
     } finally { db.close(); }
-  }).catch(() => cardMessage('Browser storage unavailable. Export the library ZIP to keep your cards.'));
+    // Do not announce success over the next pending save.
+    return cardStoreQueue === save;
+  }).catch(failed);
+  cardStoreQueue = save;
+  return save;
 }
 async function restoreCardLibraries() {
   const restored = [];
@@ -9872,7 +9884,7 @@ async function loadBundledLibraries() {
         failed.push(collection.id + ' (' + error.message + ')');
       }
     }
-    if (added.length) persistCardLibraries(added);
+    if (added.length && !await persistCardLibraries(added)) return;
     cardMessage(failed.length ? 'Library not added: ' + failed.join('; ') +
       (added.length ? '. The other bundled pacs were added.' : '') :
       added.length ? 'Bundled executable cards added. Manual-only programs are not included.' :
@@ -9891,8 +9903,7 @@ $('library-import').onclick = async () => {
     const files = await zipExtract(file.data, cardLimits().files, cardLimits().bytes, cardLimits().fileBytes);
     if (generation !== modelGeneration) throw new Error('Calculator changed; import not applied.');
     const lib = installLibrary(files, file.name);
-    persistCardLibraries([lib]);
-    cardMessage('Library imported.');
+    if (await persistCardLibraries([lib])) cardMessage('Library imported.');
   } catch (error) { cardMessage('Import rejected: ' + error.message); }
 };
 function exportLibrary(lib) {
@@ -10030,7 +10041,7 @@ $('library-eject').onclick = () => {
   cardMessage('Card ejected. Default legends restored; the loaded program remains in memory.');
 };
 
-$('card-author').onclick = () => {
+$('card-author').onclick = async () => {
   if (!currentModel) return;
   let dir = null, captured = null, rollbackView = null, published = false;
   try {
@@ -10058,9 +10069,9 @@ $('card-author').onclick = () => {
     $('library-pac').value = '';
     selectedCard = lib.cards[0];
     refreshLibrary();
-    persistCardLibraries([lib]);
-    cardMessage('Card snapshot added with the card\'s labels. Export my library ZIP keeps a copy.');
     captured = null;
+    if (await persistCardLibraries([lib]))
+      cardMessage('Card snapshot added with the card\'s labels. Export my library ZIP keeps a copy.');
   } catch (error) {
     if (captured) {
       if (published) cardLibraries.splice(cardLibraries.indexOf(captured), 1);
