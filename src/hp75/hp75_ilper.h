@@ -78,6 +78,9 @@ void hp75_ilper_drive_init(hp75_ilper *d, const char *did, unsigned tracks,
    a record of the medium before, so the drive answers with status 25 and
    writes nothing until hp75_ilper_rest. */
 void hp75_ilper_set_hdisc(hp75_ilper *d, const char *path, bool read_only, bool busy);
+/* Reapplying device settings preserves a transfer unless the path, write
+   protection or medium geometry changed (New can replace the same file). */
+void hp75_ilper_update_hdisc(hp75_ilper *d, const char *path, bool read_only, bool busy);
 /* The calculator is back at its prompt: the drive takes the medium put in. */
 void hp75_ilper_rest(hp75_ilper *d);
 /* The medium of a drive whose state was just restored (a state does not name

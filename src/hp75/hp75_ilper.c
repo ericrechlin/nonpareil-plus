@@ -573,13 +573,28 @@ void hp75_ilper_drive_init(hp75_ilper *d, const char *did, unsigned tracks,
   hp75_ilper_set_hdisc(d, NULL, false, false);
 }
 
+static void medium_changed(hp75_ilper *d, bool busy)
+{
+  drive_clear_device(d); /* clear drive, reset internal pointers */
+  d->status = 0;         /* clear disk status to remove no media error */
+  d->lost = busy && d->valid_filename;
+}
+
 /* CIldrive::SetHdisc: set new file name for disk change */
 void hp75_ilper_set_hdisc(hp75_ilper *d, const char *path, bool read_only, bool busy)
 {
   set_image(d, path, read_only);
-  drive_clear_device(d); /* clear drive, reset internal pointers */
-  d->status = 0;         /* clear disk status to remove no media error */
-  d->lost = busy && d->valid_filename;
+  medium_changed(d, busy);
+}
+
+void hp75_ilper_update_hdisc(hp75_ilper *d, const char *path, bool read_only, bool busy)
+{
+  bool changed = d->read_only != read_only || strcmp(d->path, path ? path : "");
+  uint8_t previous[sizeof d->lif];
+  memcpy(previous, d->lif, sizeof previous);
+  set_image(d, path, read_only);
+  if (changed || memcmp(previous, d->lif, sizeof previous))
+    medium_changed(d, busy);
 }
 
 void hp75_ilper_rest(hp75_ilper *d)

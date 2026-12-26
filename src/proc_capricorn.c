@@ -1313,8 +1313,8 @@ void capricorn_hpil_devices(sim_t *sim, const capricorn_hpil_config *c)
       const bool interrupted = busy && !d->saved_idle;
       r->disc_used[i] = interrupted ? sim->cycle_count + 1 : 0;
       hp75_ilper_medium_back(d, c->disc[i], c->disc_read_only[i], interrupted);
-    } else if (c->disc_on[i] && (!same_path(d->path, c->disc[i]) || d->read_only != c->disc_read_only[i]))
-      hp75_ilper_set_hdisc(d, c->disc[i], c->disc_read_only[i], busy && (d->lost || disc_in_use(sim, r, i)));
+    } else if (c->disc_on[i])
+      hp75_ilper_update_hdisc(d, c->disc[i], c->disc_read_only[i], busy && (d->lost || disc_in_use(sim, r, i)));
     r->disc_on[i] = c->disc_on[i];
   }
   if (c->printer && device_joins(r, r->printer_on, CAPRICORN_DEV_PRINTER))

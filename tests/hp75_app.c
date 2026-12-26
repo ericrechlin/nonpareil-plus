@@ -415,6 +415,20 @@ static void check_hpil_devices(np_app *a) {
   CHECK(!np_hp75_check_image(h.dos_in, about, sizeof about), "a text file is no image");
   np_hp75_set_hpil(a, &h);
   const char *disc = h.disc[0], *out = h.dos_out;
+  /* New at the same path must update the last sector reported by DDT 7. */
+  for (int medium = 2; medium >= 0; medium -= 2) {
+    CHECK(np_hp75_new_image(h.disc[1], medium, err, sizeof err), "replace image: %s", err);
+    np_hp75_set_hpil(a, &h);
+    hp75_ilper *drive = &capricorn_reg(a->sim)->disc[1];
+    hp75_ilper_frame(drive, 0x490);
+    hp75_ilper_frame(drive, 0x49a);
+    hp75_ilper_frame(drive, 0x442);
+    hp75_ilper_frame(drive, 0x4c7);
+    int hi = hp75_ilper_frame(drive, 0x560);
+    int last = hi * 256 + hp75_ilper_frame(drive, hi);
+    CHECK(last == (medium ? 2559 : 511), "medium %d, last sector %d", medium, last);
+    hp75_ilper_frame(drive, 0x490);
+  }
   /* the I/O ROM, for ENTER (plugging it turns the HP-75 off and on, so
      before ASSIGN IO) */
   char why[200];
