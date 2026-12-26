@@ -45,6 +45,7 @@ check(r.returncode != 0 and "no calculator is named" in r.stderr and "41cx" in r
 r = run("--help")
 check(r.returncode == 0 and "41cx" in r.stdout and "97" in r.stdout and "15c" in r.stdout, "--help does not list the calculators")
 check("--console" in r.stdout and "--debug-pacs" in r.stdout, "--help does not list --console and --debug-pacs")
+check("If the sound service starts later" in " ".join(r.stdout.split()), "--help omits how to recover sound")
 r, png = shot("--console")   # alone: the HP-41CV, paused, with the debugger
 check(r.returncode == 0 and "Cannot open" not in r.stderr and len(png) > 5000, "--console alone: exit %d, %s" % (r.returncode, r.stderr.strip()[:200]))
 r, png = shot("--debug-pacs", "15c")

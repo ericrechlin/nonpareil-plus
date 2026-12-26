@@ -56,7 +56,8 @@ int main(int argc, char **argv) {
   }
   QCommandLineParser parser;
   parser.setApplicationDescription(QString("An emulator for pre-Saturn HP calculators.\n\nA calculator is named by its model or folder (41cx, 97, 15c-adaptive) "
-                                           "or given as a skin (.kml), a saved state (.nst) or a V41 configuration (.lod).\nCalculators: %1").arg(QString::fromUtf8(names)));
+                                           "or given as a skin (.kml), a saved state (.nst) or a V41 configuration (.lod).\n"
+                                           "If the sound service starts later, reopen Nonpareil+ to hear tones.\nCalculators: %1").arg(QString::fromUtf8(names)));
   parser.addHelpOption();
   parser.addPositionalArgument("calculator", "A calculator name, a skin (.kml), a saved state (.nst) or a V41 configuration (.lod) to open.");
   QCommandLineOption model({"m", "model"}, "Open this calculator by name.", "name");

@@ -7,7 +7,7 @@ firmware, the magnetic cards, the program books and the HP-41 modules are all in
 
 - **Windows**: extract the whole ZIP and run `nonpareil.exe`. Keep the other folders beside it.
 - **Linux**: run `nonpareil-plus`, or choose Nonpareil+ in the application menu. The AppImage runs as it is, once it
-  is marked as executable (`chmod +x`).
+  is marked as executable (`chmod +x`). If the sound service starts later, reopen Nonpareil+ to hear tones.
 
 **File > Choose Calculator** changes the calculator.
 

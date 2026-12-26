@@ -16,6 +16,10 @@
 #include <atomic>
 #include <memory>
 
+#ifdef NPQ_AUDIO_TEST
+void observeAudioSink(QAudioSink *sink);
+#endif
+
 namespace {
 constexpr unsigned rate = 24000;
 constexpr int target = rate * 70 / 1000 * sizeof(int16_t);   // 70 ms of mono samples
@@ -68,6 +72,9 @@ private:
     format.setSampleFormat(QAudioFormat::Int16);
     sink_ = std::make_unique<QAudioSink>(device, format);
     sink_->setBufferSize(target);
+#ifdef NPQ_AUDIO_TEST
+    observeAudioSink(sink_.get());
+#endif
     output_ = sink_->start();
     if (!output_) return reset();
     device_ = device.id();

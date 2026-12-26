@@ -4,6 +4,7 @@
 extern "C" {
 #include "../../native/audio.h"
 }
+#include <QAudioSink>
 #include <QCoreApplication>
 #include <QElapsedTimer>
 #include <QFile>
@@ -11,7 +12,23 @@ extern "C" {
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QThread>
+#include <atomic>
 #include <cstdio>
+
+// In push mode an empty buffer switches to IdleState. Some Qt versions do
+// this without setting an error. Exclude startup and the deliberate outage.
+static std::atomic_bool measuring{false};
+static std::atomic_int underruns{0};
+void observeAudioSink(QAudioSink *sink) {
+  QObject::connect(sink, &QAudioSink::stateChanged, sink, [sink](QAudio::State state) {
+    if (!measuring) return;
+    bool empty = state == QAudio::IdleState;
+#if QT_VERSION < QT_VERSION_CHECK(6, 11, 0)
+    empty = empty || sink->error() == QAudio::UnderrunError;
+#endif
+    if (empty) ++underruns;
+  });
+}
 
 static void pump(int ms) {
   QElapsedTimer time;
@@ -37,16 +54,26 @@ static bool play(QProcess &server, const QString &socket, bool first) {
   if (first && !npq_audio_start()) return false;
   pump(first ? 1000 : 5000);
   monitor.readAllStandardOutput();
+  measuring = true;
   np_audio_hp75_tone(1000, 1024);   // 62.5 ms
   pump(800);
+  measuring = false;
   const QByteArray pcm = monitor.readAllStandardOutput();
   monitor.terminate();
   monitor.waitForFinished(3000);
-  int audible = 0;
-  for (int i = 0; i + 1 < pcm.size(); i += 2)
-    if (pcm[i] || pcm[i + 1]) ++audible;
-  std::printf("%s: %d audible samples, expected 1500\n", first ? "before the restart" : "after the restart", audible);
-  return audible == 1500;
+  int audible = 0, longest = 0, run = 0;
+  for (int i = 0; i + 1 < pcm.size(); i += 2) {
+    if (pcm[i] || pcm[i + 1]) {
+      ++audible;
+      if (++run > longest) longest = run;
+    } else {
+      run = 0;
+    }
+  }
+  const int count = underruns.exchange(0);
+  std::printf("%s: %d audible samples, %d consecutive, %d underruns\n",
+              first ? "before the restart" : "after the restart", audible, longest, count);
+  return audible == 1500 && longest == 1500 && count == 0;
 }
 
 int main(int argc, char **argv) {

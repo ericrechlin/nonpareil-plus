@@ -49,7 +49,9 @@ add_executable(npq-ui-test ${CMAKE_SOURCE_DIR}/tests/qt/ui_test.cpp ${CMAKE_SOUR
 target_link_libraries(npq-ui-test PRIVATE npq_ui)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   target_link_options(npq-ui-test PRIVATE -Wl,--wrap=npq_audio_start)
-  add_executable(npq-audio-test ${CMAKE_SOURCE_DIR}/tests/qt/audio_test.cpp)
+  # Only the test build observes the sink's state transitions.
+  add_executable(npq-audio-test ${CMAKE_SOURCE_DIR}/tests/qt/audio_test.cpp audio.cpp)
+  target_compile_definitions(npq-audio-test PRIVATE NPQ_AUDIO_TEST)
   target_link_libraries(npq-audio-test PRIVATE npq_bridge)
   add_test(NAME qt-audio COMMAND npq-audio-test)
   set_tests_properties(qt-audio PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77 TIMEOUT 40)
