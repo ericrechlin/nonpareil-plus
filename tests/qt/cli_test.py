@@ -104,5 +104,21 @@ if sys.platform.startswith("linux"):
             r = subprocess.run([app, "15c", "--keys", "2 ENTER 3 +", "--show"], cwd=temp, capture_output=True,
                                env=dict(env, PATH=str(installed.parent)), text=True, timeout=10)
             check(r.returncode == 0 and "5.0000" in r.stdout, "%s: %s" % (app, r.stderr))
+
+for style in ("separate", "=", ":"):
+    def option(name, value):
+        if style == "separate":
+            return ["--" + name, value]
+        return [("/" if style == ":" else "--") + name + style + value]
+    for model, extra, keys, want in [
+            ("41cv", option("mod", "TIME.MOD") + option("program", raw), 'XEQ "NPTEST"', "5.0000"),
+            ("25", option("switch", "0=1"), "2 ENTER 3 +", "5.00")]:
+        args = option("faceplates", faces) + option("model", model) + extra
+        args += option("keys", keys) + option("expect", want) + option("timeout", "5")
+        r = subprocess.run([exe, *args], env=env, capture_output=True, text=True, timeout=15)
+        check(r.returncode == 0 and want in r.stdout, "%s %s: %s" % (style, model, r.stderr))
+for opt in ("--keys", "--keys=", "/keys:"):
+    r = run("15c", "--show", opt)
+    check(r.returncode == 2 and r.stderr, "accepted %s without a value" % opt)
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)

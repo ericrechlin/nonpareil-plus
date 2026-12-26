@@ -12,6 +12,7 @@
  */
 #ifndef NP_WIN32_CLI_H
 #define NP_WIN32_CLI_H
+#include "headless.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
@@ -87,18 +88,16 @@ static inline bool np_cli_parse(int argc, char **argv, np_cli *c) {
                         (hn == 4 && np_cli_ieq(hname, "show", 4));
         if (flag) {
           if (headless) c->headless = true;
-          if (valued && !name[hn]) {
-            if (i + 1 >= argc) return np_cli_fail(c, "A command-line option needs a value.");
-            i++;
-          }
+          if (valued && !np_option_value(argc, argv, &i))
+            return np_cli_fail(c, "A command-line option needs a value.");
           continue;
         }
       }
       size_t n = strcspn(name, ":=");
       if (n == 5 && np_cli_ieq(name, "model", 5)) {
-        if (name[5]) { if (!np_cli_set(c, NP_CLI_MODEL, name + 6)) return false; continue; }
-        if (i + 1 >= argc) return np_cli_fail(c, "/model needs a calculator name, e.g. /model 15c.");
-        if (!np_cli_set(c, NP_CLI_MODEL, argv[++i])) return false;
+        const char *value = np_option_value(argc, argv, &i);
+        if (!value) return np_cli_fail(c, "/model needs a calculator name, e.g. /model 15c.");
+        if (!np_cli_set(c, NP_CLI_MODEL, value)) return false;
         continue;
       }
       return np_cli_fail(c, "Unknown option. Use /model <calculator>, /console, /mod, /program, or a headless flag such as /keys.");

@@ -4293,7 +4293,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
         bool is_mod=n==3&&!_strnicmp(name,"mod",3);
         bool is_program=n==7&&!_strnicmp(name,"program",7);
         if(!is_mod&&!is_program) continue;
-        const char *value=name[n]?name+n+1:(i+1<argc?argv[++i]:NULL);
+        const char *value=np_option_value(argc,argv,&i);
         if(!value) continue;
         if(is_mod&&nmods<16) mods[nmods++]=(char*)value;
         if(is_program&&nprograms<16) programs[nprograms++]=(char*)value;

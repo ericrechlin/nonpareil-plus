@@ -4,7 +4,15 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <string.h>
 struct np_app;
+
+/* The caller has recognized a valued option. Consume only its own value. */
+static inline const char *np_option_value(int argc, char *const *argv, int *index) {
+  const char *sep = strpbrk(argv[*index], ":=");
+  const char *value = sep ? sep + 1 : *index + 1 < argc ? argv[++(*index)] : NULL;
+  return value && *value ? value : NULL;
+}
 
 /* True when argv contains a headless flag (--switch, --keys, --show,
    --expect, --timeout). Win32 also accepts /keys and -keys. --mod and

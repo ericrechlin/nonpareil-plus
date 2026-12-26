@@ -25,12 +25,6 @@ static QString findFacesBeside(const QString &exe) {
   return QString();
 }
 static QString findFaces() { return findFacesBeside(QCoreApplication::applicationDirPath()); }
-static QString facesFromArgs(int argc, char **argv) {
-  for (int i = 1; i + 1 < argc; i++)
-    if (!std::strcmp(argv[i], "-f") || !std::strcmp(argv[i], "--faceplates") || !std::strcmp(argv[i], "/faceplates"))
-      return QString::fromLocal8Bit(argv[i + 1]);
-  return QString();
-}
 
 // The end of the session (logout, shutdown) and kill reach the program as a signal. The handler only writes a byte to a pipe; the event
 // loop reads it and closes the window as File > Exit does, so the state, the paper and the window's place are kept.
@@ -42,16 +36,12 @@ static void endSignal(int) {
 
 int main(int argc, char **argv) {
   if (npq_headless_requested(argc, argv)) {
-    QString faces = facesFromArgs(argc, argv);
-    if (faces.isEmpty()) {
-      QString path;
+    QString path;
 #ifdef Q_OS_LINUX
-      path = QFileInfo("/proc/self/exe").symLinkTarget();
+    path = QFileInfo("/proc/self/exe").symLinkTarget();
 #endif
-      if (path.isEmpty()) path = QString::fromLocal8Bit(argv[0]);
-      faces = findFacesBeside(QFileInfo(path).absolutePath());
-    }
-    QByteArray root = faces.toLocal8Bit();
+    if (path.isEmpty()) path = QString::fromLocal8Bit(argv[0]);
+    const QByteArray root = findFacesBeside(QFileInfo(path).absolutePath()).toLocal8Bit();
     return npq_headless_run(argc, argv, root.isEmpty() ? nullptr : root.constData());
   }
 #ifndef Q_OS_MACOS
@@ -64,9 +54,23 @@ int main(int argc, char **argv) {
   QApplication::setApplicationName("Nonpareil+");
   QApplication::setOrganizationName("nonpareil-plus");
   // The catalog is read first so the help can name the calculators, and a name on the command line can be told from a file.
+  QStringList arguments = app.arguments();
   QString facesFolder;
-  for (int i = 1; i + 1 < argc; i++)
-    if (!std::strcmp(argv[i], "-f") || !std::strcmp(argv[i], "--faceplates")) facesFolder = QString::fromLocal8Bit(argv[i + 1]);
+  for (int i = 1; i < arguments.size(); i++) {
+    QString &arg = arguments[i];
+    if (arg == "--") break;
+    if (arg.startsWith('/') && QFileInfo::exists(arg)) continue;
+    for (const QString option : {"model", "mod", "program", "faceplates"}) {
+      if (arg.startsWith("/" + option + ":") || arg.startsWith("/" + option + "="))
+        arg = "--" + option + "=" + arg.mid(option.size() + 2);
+      if (arg.startsWith("--" + option + ":")) arg[option.size() + 2] = '=';
+      if (arg == "/" + option) arg = "--" + option;
+    }
+    if (arg.startsWith("--faceplates=")) facesFolder = arg.mid(13);
+    if ((arg == "-f" || arg == "--faceplates") && i + 1 < arguments.size()) facesFolder = arguments[++i];
+    else if ((arg == "-m" || arg == "--model" || arg == "--program" || arg == "--mod" || arg == "--screenshot" ||
+              arg == "--screenshot-after") && i + 1 < arguments.size()) ++i;
+  }
   if (facesFolder.isEmpty()) facesFolder = findFaces();
   char names[8192] = "";
   if (!facesFolder.isEmpty()) {
@@ -106,7 +110,7 @@ int main(int argc, char **argv) {
   parser.addOption(shotAfter);
   parser.addOption(faces);
   parser.addOption(quiet);
-  parser.process(app);
+  parser.process(arguments);
   const QString root = parser.isSet(faces) ? parser.value(faces) : findFaces();
   // Single Instance, or Single Instance per Calculator (Settings): hand this launch to a window that is running, as on Windows.
   QSettings &prefs = npq::settings();

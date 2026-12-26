@@ -969,8 +969,9 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   bool show = false;
   int timeout_s = DEFAULT_TIMEOUT_S;
   mod_arg_t mods[MAX_MODS];
+  const char *specs[MAX_MODS];
   int nmods = 0;
-  char *programs[MAX_PROGRAMS];
+  const char *programs[MAX_PROGRAMS];
   int nprograms = 0;
   switch_arg_t switches[MAX_SWITCHES];
   int nswitches = 0;
@@ -980,25 +981,27 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   np_app *a = NULL;
 
   memset(mods, 0, sizeof mods);
-  memset(programs, 0, sizeof programs);
   elapsed_time_us_init();
 
   for (int i = 1; i < argc; i++) {
     const char *arg = argv[i];
     if (flag_eq(arg, "faceplates") || (!strcmp(arg, "-f"))) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --faceplates needs a folder\n");
         return 2;
       }
-      faces = argv[i];
+      faces = value;
     } else if (flag_eq(arg, "model") || !strcmp(arg, "-m")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --model needs a calculator name\n");
         return 2;
       }
-      model = argv[i];
+      model = value;
     } else if (flag_eq(arg, "mod")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --mod needs PATH or PATH:PORT\n");
         return 2;
       }
@@ -1006,13 +1009,10 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
         fprintf(stderr, "headless: too many --mod arguments\n");
         return 2;
       }
-      if (!parse_mod_arg(argv[i], &mods[nmods])) {
-        fprintf(stderr, "headless: bad --mod '%s'\n", argv[i]);
-        return 2;
-      }
-      nmods++;
+      specs[nmods++] = value;
     } else if (flag_eq(arg, "program")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --program needs a path\n");
         return 2;
       }
@@ -1020,42 +1020,42 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
         fprintf(stderr, "headless: too many --program arguments\n");
         return 2;
       }
-      programs[nprograms] = malloc(strlen(argv[i]) + 1);
-      if (!programs[nprograms])
-        return 2;
-      strcpy(programs[nprograms], argv[i]);
-      nprograms++;
+      programs[nprograms++] = value;
     } else if (flag_eq(arg, "switch")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --switch needs N=POS\n");
         return 2;
       }
-      if (nswitches >= MAX_SWITCHES || !parse_switch_arg(argv[i], &switches[nswitches])) {
-        fprintf(stderr, "headless: bad --switch '%s' (expected N=POS)\n", argv[i]);
+      if (nswitches >= MAX_SWITCHES || !parse_switch_arg(value, &switches[nswitches])) {
+        fprintf(stderr, "headless: bad --switch '%s' (expected N=POS)\n", value);
         return 2;
       }
       nswitches++;
     } else if (flag_eq(arg, "keys")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --keys needs a string\n");
         return 2;
       }
-      keys_text = argv[i];
+      keys_text = value;
     } else if (flag_eq(arg, "show"))
       show = true;
     else if (flag_eq(arg, "expect")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --expect needs a string\n");
         return 2;
       }
-      expect_text = argv[i];
+      expect_text = value;
       show = true;
     } else if (flag_eq(arg, "timeout")) {
-      if (++i >= argc) {
+      const char *value = np_option_value(argc, argv, &i);
+      if (!value) {
         fprintf(stderr, "headless: --timeout needs seconds\n");
         return 2;
       }
-      timeout_s = atoi(argv[i]);
+      timeout_s = atoi(value);
       if (timeout_s <= 0) {
         fprintf(stderr, "headless: --timeout must be positive\n");
         return 2;
@@ -1116,6 +1116,11 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   }
 
   for (int i = 0; i < nmods; i++) {
+    if (!parse_mod_arg(specs[i], &mods[i])) {
+      fprintf(stderr, "headless: bad --mod '%s'\n", specs[i]);
+      status = 2;
+      goto done;
+    }
     char why[160] = "";
     if (!resolve_mod_path(faces, &mods[i].path)) {
       fprintf(stderr, "headless: cannot find module '%s'\n", mods[i].path ? mods[i].path : "");
@@ -1181,6 +1186,5 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
 done:
   if (a) np_close(a);
   for (int i = 0; i < nmods; i++) free(mods[i].path);
-  for (int i = 0; i < nprograms; i++) free(programs[i]);
   return status;
 }
