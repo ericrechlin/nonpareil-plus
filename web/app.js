@@ -978,8 +978,10 @@ function sessionState(saved) {
   for (const {path, data} of value.modules) {
     const match = typeof path === 'string' && /^\/dependencies\/[1-9][0-9]*\/([^/]+)$/.exec(path);
     if (!match || !DEPENDENCY_NAME.test(match[1]) || typeof data !== 'string' || files.has(path)) throw new Error('Invalid session module');
-    const taken = [...files.values()].some(file => file.name.toLowerCase() === match[1].toLowerCase());
-    files.set(path, {name: (taken ? files.size + '-' : '') + match[1], data: sessionBytes(data)});
+    let name = match[1];
+    for (let prefix = files.size; [...files.values()].some(file => file.name.toLowerCase() === name.toLowerCase()); prefix++)
+      name = prefix + '-' + match[1];
+    files.set(path, {name, data: sessionBytes(data)});
   }
   // A file with the same upload path may already belong to another model's
   // checkpoint. Give this checkpoint's sidecars their own MEMFS directory.

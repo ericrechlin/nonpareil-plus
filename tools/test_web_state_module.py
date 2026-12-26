@@ -5,7 +5,7 @@ file: the page asks for it by name. A file the page has is found by its contents
 import zipfile
 from pathlib import Path
 
-from web_test_support import Checks, arguments, choose_state, chromium, display, new_page, open_model, served
+from web_test_support import Checks, arguments, choose_state, chromium, display, fetch, new_page, open_model, served
 
 RELEASED = Path(__file__).resolve().parents[1] / 'tests/fixtures/states-1.0.zip'
 MODEL = 'nonpareilTest.currentModel'
@@ -76,6 +76,28 @@ def main():
                   (page.evaluate(ports), display(page)))
             check(f'{front}: no error on the page', not page.errors, page.errors)
             page.context.close()
+
+        page = new_page(browser, base)
+        open_model(page, '41c')
+        memory = fetch(base + '/modules/MEM.MOD')
+        # Three independent uploads, as saved by 1.0. The first alternative for
+        # the third name is already the second module's name.
+        for port, name in enumerate(('MEM.MOD', '2-MEM.MOD', 'MEM.MOD'), 1):
+            upload(page, name, memory, port)
+            page.wait_for_timeout(1300)
+        page.focus('#face')
+        page.keyboard.type('314', delay=220)
+        page.wait_for_timeout(1500)
+        value = display(page).strip()
+        check('Three memory modules are installed', '314' in value and
+              page.evaluate(ports).count('HP 82106A Memory Module') == 3, (value, page.evaluate(ports)))
+        page.reload()
+        page.wait_for_function('window.nonpareilTest && nonpareilTest.currentModel === "41c"', timeout=90000)
+        page.wait_for_timeout(1500)
+        check('All three modules and the value come back after a reload',
+              not page.locator('#confirm-dialog').is_visible() and display(page).strip() == value and
+              page.evaluate(ports).count('HP 82106A Memory Module') == 3, (display(page), page.evaluate(ports)))
+        page.context.close()
 
         # The file is there, but it is this page's second upload and has another name.
         page = new_page(browser, base)
