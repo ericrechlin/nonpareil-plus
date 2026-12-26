@@ -199,6 +199,11 @@ function saveHp75Media(closing = false) {
 }
 // Save as soon as the HP-75 pauses its writing; while it never does, every 750 ms.
 function hp75MediaTimer() {
+  if (!document.hidden && call("hp75_doslink_error", "number")) {
+    const message = "DOSLINK could not write the complete output file. Reset its pointers and send again.";
+    hp75Notice(message);
+    notice(message);
+  }
   if (hp75StorageBlocked || hp75Saving || hp75Closing || !hp75Database) return;
   const now = performance.now();
   const seen = JSON.stringify([...hp75Changes(false)].map(([index, {stamp}]) => [index, stamp]));

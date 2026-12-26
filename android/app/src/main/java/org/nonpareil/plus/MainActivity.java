@@ -216,6 +216,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native String hp75LoadRead(long h,String path);
  static native String hp75Load(long h,String chosen);
  static native void hp75DoslinkClear(long h);
+ static native boolean hp75DoslinkError(long h);
  static native int hp75KeyHints(long h,int change);
  static native String[] hp75Modules(long h);
  static native String hp75Port(long h,int port);
@@ -685,6 +686,8 @@ static native int[] faceRect(long h,int width,int height);
    long now=System.nanoTime();
    if(view.active){
     tick(handle,(now-tickLast)/1e9);
+    if(hp75DoslinkError(handle))
+     message("DOSLINK could not write the complete output file. Check free space, use Clear pointer and send again.");
     lpGuiseUpdate(handle);   /* the board's calculator changed: the face is laid out again */
     refreshActiveModel();
     if(pasteActive){

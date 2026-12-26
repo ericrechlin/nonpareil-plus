@@ -64,6 +64,7 @@ typedef struct {
   /* CDosLinkDev */
   char in_path[1024], out_path[1024]; /* m_strInFile, m_strOutFile */
   FILE *fpcin, *fpcout;
+  bool output_error; /* pending warning for the host, independent of SST */
 } hp75_ilper;
 
 /* CIldrive::CIldrive: a drive with this Device ID, its medium tracks x

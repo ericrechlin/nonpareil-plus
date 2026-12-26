@@ -182,6 +182,8 @@ void MainWindow::tick() {
   const double seconds = std::min(0.25, (now - lastTick_) / 1000.0);
   lastTick_ = now;
   face_->step(seconds);
+  if (face_->app() && npq_hpil_doslink_error(face_->app()))
+    notice(tr("DOSLINK"), tr("The output file could not be written completely. Check the folder and free space, use Clear pointer and send again."), true);
   keeperRetry(now);
   if (programMemory_ && programMemory_->isVisible() && programMemory_->cardRead()) programReplaced();
   // The Panamatik board's calculator can change at any time (its own model menu): the keys and the name under them follow, as on Windows.

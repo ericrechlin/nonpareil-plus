@@ -3017,6 +3017,11 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       np_tick(app, np_win32_timer_seconds(now, last_tick));
       np_lp_guise_update(app);     /* the board's calculator changed: the face is redrawn (dirty) */
     }
+    if (app && np_hp75_doslink_error(app)) {
+      MessageBoxA(w, "The output file could not be written completely. Check the folder and free space, use Clear pointer and send again.",
+                  "DOSLINK", MB_OK | MB_ICONWARNING);
+      now = GetTickCount64();
+    }
     capabilities_menu(w);
     if (app) {
       clipboard_tick(w,now);

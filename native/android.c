@@ -1793,6 +1793,9 @@ JNIEXPORT jstring JNICALL JNI(hp75CheckImage)(JNIEnv *e,jclass c,jstring path) {
  snprintf(about,sizeof about,"%s%s",ok?"":"!",line);
  return (*e)->NewStringUTF(e,about);
 }
+JNIEXPORT jboolean JNICALL JNI(hp75DoslinkError)(JNIEnv *e,jclass c,jlong handle) {
+ return np_hp75_doslink_error((np_app *)(intptr_t)handle);
+}
 JNIEXPORT void JNICALL JNI(hp75DoslinkClear)(JNIEnv *e,jclass c,jlong handle) {
  np_app *a=(np_app *)(intptr_t)handle;
  if(a)np_hp75_doslink_clear(a);

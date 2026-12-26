@@ -3396,6 +3396,8 @@ function tickFrame(now, token) {
   const seconds = Math.max(0, (now - lastFrame) / 1000);
   if (Number.isFinite(now)) lastFrame = now;
   cCall('tick', Number.isFinite(seconds) ? seconds : 0);
+  if (cCall('hp75_doslink_error'))
+    note('DOSLINK could not write the complete output file. Use Clear pointer and send again.');
   guiseTick();
   if (cCall('lp_present') && panelModel !== text('active_model')) {
     ++modelGeneration;

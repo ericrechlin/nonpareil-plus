@@ -111,6 +111,9 @@ const char *lite_hp75_media(void) {
 }
 
 EMSCRIPTEN_KEEPALIVE
+int lite_hp75_doslink_error(void) { return np_hp75_doslink_error(app); }
+
+EMSCRIPTEN_KEEPALIVE
 void lite_hp75_rewind(void) { np_hp75_doslink_clear(app); }
 
 EMSCRIPTEN_KEEPALIVE

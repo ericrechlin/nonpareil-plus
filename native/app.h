@@ -444,6 +444,9 @@ void np_hp75_hpil_defaults(const np_hp75_hpil *h);
 /* DOSLINK's "C" (CLEAR :DOSLINK): the next read starts the input file
    again, the next write starts the output file over. */
 void np_hp75_doslink_clear(np_app *a);
+/* True once when DOSLINK could not write its output. Reading this warning
+   leaves the error visible to the calculator until Clear or a new file. */
+bool np_hp75_doslink_error(np_app *a);
 void np_hp75_hpil_apply(np_app *a);  /* np_peripherals_bind's part */
 bool np_hp75_key_hints(const np_app *a);
 void np_hp75_set_key_hints(np_app *a, bool on);

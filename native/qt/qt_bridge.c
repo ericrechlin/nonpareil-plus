@@ -1992,4 +1992,5 @@ size_t npq_hpil_media(char *names, size_t each, size_t capacity, unsigned *defau
   for (unsigned i = 0; i < np_hp75_medium_count && i < capacity; i++) snprintf(names + i * each, each, "%s", np_hp75_media[i].name);
   return np_hp75_medium_count < capacity ? np_hp75_medium_count : capacity;
 }
+bool npq_hpil_doslink_error(npq_app *a) { return np_hp75_doslink_error(APP(a)); }
 void npq_hpil_doslink_clear(npq_app *a) { np_hp75_doslink_clear(APP(a)); }

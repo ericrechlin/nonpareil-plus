@@ -88,6 +88,8 @@ const char *npw_hp75_load(const char *chosen) {
   message[0] = loaded > 0 && (size_t)loaded == want ? ' ' : '!';
   return message[0] == ' ' ? message + 1 : message;
 }
+EMSCRIPTEN_KEEPALIVE
+int npw_hp75_doslink_error(void) { return np_hp75_doslink_error(app); }
 /* DOSLINK's Clear pointer (ILPer's "C") */
 EMSCRIPTEN_KEEPALIVE
 void npw_hp75_doslink_clear(void) {

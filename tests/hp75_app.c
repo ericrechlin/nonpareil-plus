@@ -367,6 +367,22 @@ static void check_hpil_devices(np_app *a) {
   snprintf(h.disc[1], sizeof h.disc[1], "%s/CASSETTE.DAT", dir);
   snprintf(h.dos_in, sizeof h.dos_in, "%s/in.txt", dir);
   snprintf(h.dos_out, sizeof h.dos_out, "%s/out.txt", dir);
+  /* An open error and a buffered write error must be visible to SST. */
+  const char *bad[] = {dir,
+#ifdef __linux__
+                       "/dev/full",
+#endif
+  };
+  for (unsigned i = 0; i < sizeof bad / sizeof bad[0]; i++) {
+    hp75_ilper *d = &capricorn_reg(a->sim)->doslink;
+    hp75_ilper_set_out_file(d, bad[i]);
+    const int frames[] = {0x49a, 0x43d, 'X', '\r', '\n', 0x43f, 0x45d};
+    for (unsigned j = 0; j < sizeof frames / sizeof frames[0]; j++) hp75_ilper_frame(d, frames[j]);
+    CHECK(np_hp75_doslink_error(a) && !np_hp75_doslink_error(a), "expected one output warning for %s", bad[i]);
+    CHECK(hp75_ilper_frame(d, 0x561) == 29, "DOSLINK returned success for %s", bad[i]);
+    hp75_ilper_clear(d);
+    CHECK(!d->status && !np_hp75_doslink_error(a), "DOSLINK error after Clear");
+  }
   char err[200], about[200];
   CHECK(np_hp75_new_image(h.disc[1], 0, err, sizeof err), "new cassette image: %s", err);
   CHECK(np_hp75_check_image(h.disc[1], about, sizeof about) && strstr(about, "128 KB"),
@@ -463,6 +479,7 @@ static void check_hpil_devices(np_app *a) {
   if (f) { size_t n = fread(got, 1, sizeof got - 1, f); got[n] = 0; fclose(f); }
   printf("output file [%s]\n", got);
   CHECK(!strcmp(got, "TO HOST\r\n"), "DOSLINK did not write the output file");
+  CHECK(!np_hp75_doslink_error(a), "warning after successful PRINT");
   command(a, "PRINTER IS ':PR'\n");
   for (int pass = 0; pass < 2; pass++) {
     command(a, "ENTER ':DL' ; A$\n");

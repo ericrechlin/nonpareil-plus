@@ -476,6 +476,7 @@ bool npq_hpil_check_image(const char *path, char *about, size_t size);
 bool npq_hpil_new_image(const char *path, unsigned medium, char *error, size_t size);
 size_t npq_hpil_media(char *names, size_t each, size_t capacity, unsigned *default_index);
 void npq_hpil_doslink_clear(npq_app *a);
+bool npq_hpil_doslink_error(npq_app *a);
 
 /* --debug-pacs: the lines About adds, naming where the faceplate packs were searched and the manifest of each one found. */
 size_t npq_debug_pacs(const char *root, char *out, size_t size);

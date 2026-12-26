@@ -2670,6 +2670,12 @@ void np_hp75_hpil_defaults(const np_hp75_hpil *h) {
   if (h) hp75_default_hpil = *h;
   else memset(&hp75_default_hpil, 0, sizeof hp75_default_hpil);
 }
+bool np_hp75_doslink_error(np_app *a) {
+  capricorn_reg_t *r = np_is_hp75(a) ? capricorn_reg(a->sim) : NULL;
+  if (!r || !r->doslink.output_error) return false;
+  r->doslink.output_error = false;
+  return true;
+}
 void np_hp75_doslink_clear(np_app *a) {
   if (!np_is_hp75(a)) return;
   bool running = sim_running(a->sim);

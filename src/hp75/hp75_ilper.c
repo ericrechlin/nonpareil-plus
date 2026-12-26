@@ -672,13 +672,22 @@ void hp75_ilper_doslink_init(hp75_ilper *d)
   snprintf(d->did, sizeof d->did, "DOSLINK");
 }
 
+/* Leave the host warning pending even if BASIC clears the device before
+   the next display update. A new transfer starts with a clean status. */
+static void doslink_close_output(hp75_ilper *d)
+{
+  if (d->fpcout && fclose(d->fpcout) != 0 && !d->status) {
+    d->output_error = true;
+    d->status = 29;
+  } else
+    d->status = 0;
+  d->fpcout = NULL;
+}
+
 /* CDosLinkDev::SetOutFile */
 void hp75_ilper_set_out_file(hp75_ilper *d, const char *path)
 {
-  if (d->fpcout != NULL) { /* close current outfile */
-    fclose(d->fpcout);
-    d->fpcout = NULL;
-  }
+  doslink_close_output(d);
   snprintf(d->out_path, sizeof d->out_path, "%s", path ? path : "");
 }
 
@@ -699,20 +708,19 @@ static void doslink_clear_device(hp75_ilper *d)
     fclose(d->fpcin);
     d->fpcin = NULL;
   }
-  if (d->fpcout != NULL) {
-    fclose(d->fpcout);
-    d->fpcout = NULL;
-  }
+  doslink_close_output(d);
 }
 
 /* CDosLinkDev::InData: write an incoming character to the DOS file */
 static void doslink_in_data(hp75_ilper *d, uint16_t frame)
 {
-  if (d->fpcout == NULL && d->out_path[0])
+  if (d->status) /* never restart with just the tail of a failed transfer */
+    return;
+  if (!d->fpcout && d->out_path[0])
     d->fpcout = fopen(d->out_path, "wb");
-  if (d->fpcout != NULL) {
-    fputc(frame & 255, d->fpcout);
-    fflush(d->fpcout); /* an adaptation, see above */
+  if (!d->fpcout || fputc(frame & 255, d->fpcout) == EOF || fflush(d->fpcout) != 0) {
+    d->status = 29; /* cannot write */
+    d->output_error = true;
   }
 }
 
