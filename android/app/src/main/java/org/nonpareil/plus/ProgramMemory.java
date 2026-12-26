@@ -296,18 +296,31 @@ final class ProgramMemory {
   return choice>=0 && choice<instructions.size()?instructions.get(choice).inputText():"";
  }
 
- private void apply(){
+ private AlertDialog guard;
+ void resolve(String action,Runnable proceed){
+  if(guard!=null&&guard.isShowing())return;
+  if(pendingDraft!=null){offerDraft();return;}
+  if(!edited||!undoButton.isEnabled()){proceed.run();return;}
+  guard=activity.dialogs.builder().setTitle("Pending program edits")
+   .setMessage("Apply or discard program edits before "+action+".")
+   .setPositiveButton("Apply",(d,w)->{if(apply())proceed.run();else activity.cardMessage(lastMessage);})
+   .setNegativeButton("Discard",(d,w)->proceed.run())
+   .setNeutralButton("Cancel",null).show();
+ }
+
+ private boolean apply(){
   java.io.File state=new java.io.File(activity.getCacheDir(),"program-memory-"+UUID.randomUUID()+".state");
   if(programs!=null){
    String result=command("apply",-1,state.getPath());
    setStatus(command("message",0,""));
-   if(result==null)return;
+   if(result==null)return false;
    reloadCatalog(Integer.parseInt(command("index",0,"")));
-  }else if(!perform("apply",-1,state.getPath()))return;
+  }else if(!perform("apply",-1,state.getPath()))return false;
   original=command("edit-text",0,"");
   // Apply leaves no instruction chosen, as on the web: a choice kept from the draft would make the
   // next Insert step repeat it.
   selectInstruction(null);
+  return true;
  }
 
  /** A dialog container that wraps its content made to fill its parent instead (show). */

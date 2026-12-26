@@ -99,6 +99,28 @@ public class ProgramMemoryCatalogTest {
         org.robolectric.shadows.ShadowLooper.idleMainLooper(200, java.util.concurrent.TimeUnit.MILLISECONDS);
     }
 
+    @Test public void shortcutAsksBeforeClosingProgramDraft() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("25c", "25").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        View pane = a.programMemory.paneContent();
+        menu(pane, EDIT);
+        accept("model: 25c\n01  07\n02  13 00\n");
+        assertNotNull(a.programMemory.saveDraft());
+        a.onNewIntent(a.calculatorIntent("25"));
+        assertEquals("shortcut silently dropped program edits", "25c", a.currentModel());
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        assertNotNull("Cancel keeps draft", a.programMemory.saveDraft());
+        a.onNewIntent(a.calculatorIntent("25"));
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        settle();
+        assertEquals("25", a.currentModel());
+        a.onNewIntent(a.calculatorIntent("25c"));
+        ListView rows = control(a.programMemory.paneContent(), ListView.class, null);
+        assertTrue("Apply before switch", rows.getItemAtPosition(0).toString().matches("^01  0?7\\s.*"));
+    }
+
     @Test public void draftSurvivesActivityRecreation() throws Exception {
         useFrameClock();
         org.robolectric.android.controller.ActivityController<MainActivity> controller =

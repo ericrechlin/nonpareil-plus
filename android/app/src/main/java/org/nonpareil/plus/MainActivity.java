@@ -1360,8 +1360,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   try{java.nio.file.Files.copy(file.toPath(),copy.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
   catch(IOException ex){restoreFailed();return;}
   Runnable open=()->openOtherState(other,copy,file);
-  if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("opening the "+calculatorName(other),open);
-  else open.run();
+  beforeLeaving("opening the "+calculatorName(other),open);
  }
  /** The calculator of ours that a state file was saved on, or null. */
  private String stateCalculator(File file){
@@ -2308,8 +2307,12 @@ void openFromIntent(Intent intent){
  if(handle==0&&models==null){model=m;return;}   /* still preparing: finishStartup opens it */
  if(m.equals(model)||models==null||!Arrays.asList(models).contains(m))return;
  if(drawer!=null)drawer.closeNow();
- if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("opening the "+calculatorName(m),()->select(m));
- else select(m);
+ beforeLeaving("opening the "+calculatorName(m),()->select(m));
+}
+private void beforeLeaving(String action,Runnable proceed){
+ Runnable programs=()->programMemory.resolve(action,proceed);
+ if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve(action,programs);
+ else programs.run();
 }
 @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);openFromIntent(intent);}
 /** The menu button, as Emu71Android's (content_main.xml
@@ -3629,7 +3632,10 @@ private static final Object[][] MENU={
    dialog.show();break;
   }
   /* Step multiple and trace are in the Debugging tab. */
- case 1:dialogs.builder().setTitle("Calculator").setItems(displayModels(),(d,w)->select(models[w])).show();break;
+ case 1:dialogs.builder().setTitle("Calculator").setItems(displayModels(),(d,w)->{
+  String next=models[w];
+  if(next.equals(model))select(next);else beforeLeaving("opening the "+calculatorName(next),()->select(next));
+ }).show();break;
   case 2:saveState();break;
   case MENU_SAVE_STATE_AS:saveStateAs();break;
   case MENU_OPEN_STATE:openStateDialog();break;
@@ -4862,7 +4868,7 @@ private void saveBeforeLeaving(){
  if(pasteActive){finishPaste(true);return;}
  if(drawer!=null&&drawer.shown()){drawer.close();return;}
  if(page!=0){showPage(0);return;}
- if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("closing the calculator",this::saveBeforeLeaving);else saveBeforeLeaving();
+ beforeLeaving("closing the calculator",this::saveBeforeLeaving);
 }
 @Override protected void onDestroy(){closeSessionDialogs();programMemory.close();programLibrary.close();releaseCardArt();if(registerEditor!=null)registerEditor.close();if(cardLibrary!=null)cardLibrary.close();if(handle!=0){close(handle);handle=0;}super.onDestroy();}
 private final Configuration screenConfig=new Configuration();
