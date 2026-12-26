@@ -84,11 +84,33 @@ def without_locks(check, browser, base):
     context.close()
 
 
+def off_loop(check, browser, base):
+    first = new_page(browser, base)
+    open_model(first, '75c')
+    upload(first, disc(1))
+    toggle = "document.getElementById('hp75-on-1').click()"
+    first.evaluate(toggle)
+    first.wait_for_timeout(500)
+    second = other_tab(first, base)
+    second.evaluate(toggle)
+    second.wait_for_timeout(500)
+    second.evaluate("""data => nonpareilTest.module().FS.writeFile('/hp75/D.DAT', Uint8Array.from(data))""",
+                    list(disc(2)))
+    second.evaluate(toggle)
+    second.wait_for_timeout(500)
+    second.close()
+    with first.expect_download() as saved:
+        first.evaluate("document.getElementById('hp75-download-1').click()")
+    check('Download off the loop uses the latest image', saved.value.path().read_bytes() == disc(2))
+    first.context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base, chromium() as browser:
         without_locks(check, browser, base)
+        off_loop(check, browser, base)
         first = new_page(browser, base)
         open_model(first, '75c')
         upload(first, disc(2))

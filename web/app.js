@@ -7058,15 +7058,18 @@ for (const n of [1, 2]) {
     return replaceHp75Disc(i, name, medium, null,
       'HDRIVE' + n + ' has a new ' + $('hp75-medium-' + n).selectedOptions[0].textContent + ' image, ' + name + '.');
   };
-  $('hp75-download-' + n).onclick = () => {
+  $('hp75-download-' + n).onclick = async () => {
     const name = hp75Hpil.disc[i];
     keepHp75Disc(name);
     try {
-      download(name, M.FS.readFile(hp75ImagePath(name)));
       const held = hp75Held.get(name);
-      if (held) held.downloaded = hp75Stamp(hp75ImagePath(name));
+      const path = hp75ImagePath(name);
+      const bytes = held && hp75Stamp(path) ? M.FS.readFile(path) : await hp75StoreGet(name);
+      if (!bytes) { note(name + ' is a blank medium: INITIALIZE prepares it.'); return; }
+      download(name, bytes);
+      if (held) held.downloaded = hp75Stamp(path);
     }
-    catch (e) { note(name + ' is a blank medium: INITIALIZE prepares it.'); }
+    catch (e) { note('Could not read ' + name + ' for download.'); }
   };
 }
 for (const n of [1, 2]) {
