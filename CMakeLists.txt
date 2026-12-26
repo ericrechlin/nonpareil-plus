@@ -838,6 +838,20 @@ if(WIN32)
  target_compile_options(nonpareil PRIVATE -Werror=implicit-function-declaration)
  target_link_libraries(nonpareil PRIVATE nonpareil_core comdlg32 gdi32 user32 winmm comctl32 advapi32 shell32 ole32 oleaut32 uuid)
  target_link_options(nonpareil PRIVATE -static -static-libgcc)
+ if(CMAKE_CROSSCOMPILING AND CMAKE_HOST_UNIX)
+   find_program(NP_WINE wine NO_CMAKE_FIND_ROOT_PATH)
+   if(NP_WINE AND Python3_Interpreter_FOUND)
+     np_prepared_test(win32-headless "${CMAKE_SOURCE_DIR}/build/all-calculators/15c-adaptive/15c.kml"
+       COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/win32_headless.py"
+         "$<TARGET_FILE:nonpareil>" "${CMAKE_SOURCE_DIR}/build/all-calculators")
+     set_tests_properties(win32-headless PROPERTIES TIMEOUT 180
+       ENVIRONMENT "WINEPREFIX=${CMAKE_CURRENT_BINARY_DIR}/headless-wine;WINEDEBUG=-all")
+   else()
+     np_no_tool("needs Wine and Python 3" win32-headless)
+   endif()
+ endif()
+ # tests/run_win32_clipboard.ps1 runs tests/win32_clipboard_window.c by hand.
+ # It requires a private, noninteractive Windows station with its own clipboard.
  # Opt-in own-HWND GUI acceptance; deliberately not registered with CTest.
  set(card_visual_sources tests/win32_card_visual.c native/win32_cards.h native/card_presentation.c native/card_presentation.h native/card_text.c native/card_text.h native/win32_card_text.h native/card_vector.c native/card_vector.h)
  set(card_visual_hashes "")
@@ -862,6 +876,7 @@ if(WIN32)
  add_executable(np-win32-card-discovery-test tests/win32_card_discovery.c)
  target_link_libraries(np-win32-card-discovery-test PRIVATE nonpareil_core comdlg32 gdi32 user32 comctl32)
  target_link_options(np-win32-card-discovery-test PRIVATE -static -static-libgcc)
+ add_test(NAME win32-card-discovery COMMAND np-win32-card-discovery-test)
  # Windows frontend regressions on an isolated desktop.
  add_executable(np-win32-review-test tests/win32_review.c native/audio_windows.c native/win32.rc)
  target_link_libraries(np-win32-review-test PRIVATE nonpareil_core comdlg32 gdi32 user32 winmm comctl32 advapi32 shell32 ole32 oleaut32 uuid)
@@ -870,6 +885,9 @@ foreach(review_case startup-responsive settings-fits-15c windows-fit-67 zoom-men
    add_test(NAME win32-review-${review_case} COMMAND $<TARGET_FILE:np-win32-review-test> ${review_case})
    set_tests_properties(win32-review-${review_case} PROPERTIES WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
  endforeach()
+ # Manual window tests on an isolated desktop. Presentation checks Windows
+ # side-by-side controls and GDI, and the library test needs a specific
+ # program and card collection with its original book counts.
  add_executable(np-win32-presentation-test tests/win32_presentation.c native/audio_windows.c native/win32.rc)
  target_link_libraries(np-win32-presentation-test PRIVATE nonpareil_core comdlg32 gdi32 user32 winmm comctl32 advapi32 shell32 ole32 oleaut32 uuid)
  target_link_options(np-win32-presentation-test PRIVATE -static -static-libgcc)
@@ -3374,8 +3392,15 @@ endforeach()
 if(UNIX AND NOT EMSCRIPTEN)
  add_executable(np-v41-timer-application-test tests/v41_timer_application.c)
  target_link_libraries(np-v41-timer-application-test PRIVATE nonpareil_core)
+ # The alarm uses simulated time. tools/test_v41_timer_native.py also
+ # measures host pacing and suspension, which need an idle machine.
+ if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml")
+  add_test(NAME v41-timer-alarm COMMAND np-v41-timer-application-test
+    "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml" builtin message-alarm)
+ endif()
 endif()
 
+# tools/test_v41_41z_native.py needs a specific 41Z ROM absent from this tree.
 add_executable(np-v41-41z-application-test tests/v41_41z_application.c)
 target_link_libraries(np-v41-41z-application-test PRIVATE nonpareil_core)
 add_executable(np-time-closure-test tests/time_closure.c)
@@ -3507,8 +3532,13 @@ if(UNIX AND NOT EMSCRIPTEN)
  target_link_libraries(np-win32-ux-policy-test PRIVATE nonpareil_core)
  target_compile_options(np-win32-ux-policy-test PRIVATE -UNDEBUG)
  target_compile_definitions(np-win32-ux-policy-test PRIVATE NP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+ add_executable(np-win32-settings-policy-test tests/win32_settings_policy.c)
+ target_link_libraries(np-win32-settings-policy-test PRIVATE nonpareil_core)
+ target_compile_options(np-win32-settings-policy-test PRIVATE -UNDEBUG)
  if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cx/41cx.kml")
   add_test(NAME win32-ux-policy COMMAND np-win32-ux-policy-test "${CMAKE_SOURCE_DIR}/build/all-calculators")
+  # Paired rotations need both stock orientations of the 35, 67 and 97.
+  add_test(NAME win32-settings-policy COMMAND np-win32-settings-policy-test "${CMAKE_SOURCE_DIR}/build/all-calculators")
  endif()
 endif()
 add_executable(np-pause-notice-test tests/pause_notice.c)

@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Run the Windows executable in an isolated Wine prefix with prepared calculators."""
+import os
 import subprocess
 import sys
 import tempfile
 
 exe, faces = sys.argv[1:]
+if os.path.isabs(faces):
+    # CTest gives us a host path. This also initializes its private Wine
+    # prefix before the short timeout on each calculator command.
+    faces = subprocess.check_output(["wine", "winepath", "-w", faces], text=True, timeout=90).strip()
 cmd = ["wine", exe, "/faceplates", faces]
 failures = 0
 
