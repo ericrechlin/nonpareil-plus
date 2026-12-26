@@ -7,7 +7,7 @@ keys: 014
 xeq: PIT                       => CU YDS?
 keys: N R/S                    => CU FT
 keys: R/S                      => STA1
-keys: R/S                      => B?H=?
+keys: R/S                      => B^H=?
 keys: 12 ENTER 35 R/S          => EL=?
 keys: 3.1 R/S                  => EL=?
 keys: 2.3 R/S                  => EL=?
@@ -15,7 +15,7 @@ keys: 3.4 R/S                  => EL=?
 keys: R/S                      => VOL=616.00
 keys: R/S                      => OT VOL=616.00
 keys: R/S                      => STA2
-keys: R/S                      => B?H=?
+keys: R/S                      => B^H=?
 keys: 25 ENTER 35 R/S          => EL=?
 keys: 3.4 R/S                  => EL=?
 keys: 2.3 R/S                  => EL=?
@@ -24,7 +24,7 @@ keys: 3.1 R/S                  => EL=?
 keys: R/S                      => VOL=2,559.38
 keys: R/S                      => T VOL=3,175.38
 keys: R/S                      => STA3
-keys: R/S                      => B?H=?
+keys: R/S                      => B^H=?
 keys: R/S                      => EL=?
 keys: 2.9 R/S                  => EL=?
 keys: 3.1 R/S                  => EL=?

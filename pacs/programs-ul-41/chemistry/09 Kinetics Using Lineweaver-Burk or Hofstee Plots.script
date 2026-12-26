@@ -14,7 +14,7 @@ keys: 10 ENTER
 keys: 160 A
 keys: 15 ENTER
 keys: 185 A
-keys: C                        => R?2=0.9996
+keys: C                        => R^2=0.9996
 keys: R/S                      => a=0.0042
 keys: R/S                      => b=0.0209
 keys: D                        => VMAX=240.8340
@@ -27,7 +27,7 @@ keys: 10 ENTER
 keys: 126 A
 keys: 15 ENTER
 keys: 158 A
-keys: C                        => R?2=0.9999
+keys: C                        => R^2=0.9999
 keys: R/S                      => a=0.0040
 keys: R/S                      => b=0.0377
 keys: D                        => VMAX=249.7286

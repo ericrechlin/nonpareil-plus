@@ -38,4 +38,4 @@ that do not set it themselves (the book's status page names FIX 2).
 - 08: the book's display line `THICK.=0,15` shows a comma; the 41 shows `THICK.=0.15`, which the script checks.
 - 07: the prompt `"B CURVE "` is followed by the append text `"⊢="`: the 12-character display shows `CURVE =44.50`.
 - 03 step 02, 05 and 07 etc.: text wraps on the tape (`"STEEPES` / `T K?"`) and is written unbroken.
-- The 82143A tape prints `↑` in `"SPH↑ CYL↑ AX"` and `"⊢ D↑D↑DEG?"`; written as printed (the display shows `?`).
+- The 82143A tape prints `↑` in `"SPH↑ CYL↑ AX"` and `"⊢ D↑D↑DEG?"`. The listings keep `↑` and display checks use `^`.

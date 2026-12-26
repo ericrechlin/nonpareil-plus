@@ -53,8 +53,7 @@ None found.
 
 ## Display notes (not differences)
 
-- The up-arrow and the Sigma in `D2↑=`, `Σe2=` (01) and `Z↑=` (03) show as `?` on the emulated display, and the
-  scripts expect `?`.
+- Display checks use `^` for the up arrow in `D2↑=` (01) and `Z↑=` (03), and `?` for sigma in `Σe2=` (01).
 - 01, 08: the book's FIX 2 is the stated status and is keyed in the script; the other programs set their own format.
 - 06: the book's "[R/S] [R/S]" after each `MA3=` is two presses; the first shows a partial `MA6=` the book does not
   print (not checked). Example 2 continues in memory instead of reloading the data card.

@@ -15,7 +15,7 @@ keys: .005619 ENTER .49257 A   => 3.0000
 keys: .007311 ENTER .47948 A   => 4.0000
 keys: .009138 ENTER .46860 A   => 5.0000
 keys: .011195 ENTER .45861 A   => 6.0000
-keys: D                        => R?2=0.9338
+keys: D                        => R^2=0.9338
 keys: R/S                      => S.E.P.=0.2224
 keys: .007311 ENTER .47948 E   => M=0.0073
 keys: R/S                      => GAMMA=0.9188

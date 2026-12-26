@@ -37,7 +37,7 @@ raw files current, ROM listings agree, keyed entry agrees, scripts pass. There a
   `"F1 = "`, `"F2 = "`, `"N1 = "`, `"N2 = "`; step 85 `"⊢  "` (two spaces: ⊢ and the closing quote are 4 character
   cells apart at 500 dpi) and step 173 `"⊢   R="` (three spaces, R is the 6th cell) are read from the character
   pitch and agree with the printer output in the book (`3  100 DELETED`, `F=3.0   R=4.5`). Steps 09 and 120
-  contain the up-arrow character (`"⊢:F1↑F2?"`, `"⊢:F↑R?"`); a script's display check shows it as `?`.
+  contain the up-arrow character (`"⊢:F1↑F2?"`, `"⊢:F↑R?"`). The display checks use `^` for that arrow.
   The script runs without the printer module (flag 55 clear, the book's no-printer display column); the program
   uses ADV (an 82143A function) only on the printer path.
 - Book display typos (the listings and the keyed runs are as printed): 07 shows `NO. OF RUNS?` in the example

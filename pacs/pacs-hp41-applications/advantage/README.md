@@ -40,9 +40,9 @@ The manual's text layer is poor; every example was read from the rendered page i
   keyed after `R` without CLA.
 - After `HEXIN` the program takes letters from the keys' Alpha letters (F is x<>y, A is Sigma+) and digits
   from the number keys.
-- Menu glyphs the display cannot show appear as `?` (the up-arrow of "tN tO NEW", the triangle of
-  "ROT(angle)?", the angle sign in the Vector Calculator menu, the sigma of "Sigma+ CLSigma FIT",
-  the superscript T of LBL^T). Checks use the displayed `?`.
+- Display checks use `^` for the up arrows in `^N ^O NEW`. They use `?` for the triangle of
+  "ROT(angle)?", the angle sign in the Vector Calculator menu, the sigma of "Sigma+ CLSigma FIT"
+  and the superscript T of LBL^T.
 - The manual's prompts that show an element's old value as a symbol or blank (`1:1=a11?`, `1:1=    ?`) carry
   no check; dimensions and results are checked.
 
@@ -51,7 +51,7 @@ The manual's text layer is poor; every example was read from the rendered page i
 - 02 Matrix Functions, example 2: the manual stops after the viewed results `IM.2:1=0.1543`; one more
   `R/S` ends the editor so that the next example's keys are accepted.
 - 03 SOLVE: the manual shows `TEST_` (ALPHA mode on) after the name is keyed; the script has ALPHA off,
-  so that line has no check. Display shows `01 LBL?TEST` for the manual's `01 LBLTTEST`, and `E?X` for `E^X`.
+  so that line has no check. The script expects `01 LBL?TEST` for the manual's `01 LBLTTEST`, and `E^X` for `E↑X`.
 - 04 PLY, example 3: the manual prints `5 CHS R/S` for the second value. R/S only returns to the menu (the
   instruction table, step 5), so the script uses `R/S` then `5 CHS A` (FX), as for 2.5. The printed result
   `F<X>=-29.0000` is checked as printed.

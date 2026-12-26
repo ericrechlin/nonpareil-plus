@@ -11,7 +11,7 @@ keys: 8166.8 R/S               => HI= ?
 keys: 5.85 R/S                 => HI=8,172.7
 keys: R/S                      => VERT?, %?
 keys: 95.38 R/S                => STD, TAPE?
-keys: A                        => T? C? B= ?
+keys: A                        => T^ C^ B= ?
 keys: 9.38 ENTER
 keys: 9.00 ENTER
 keys: 8.62 R/S                 => S.D. CK=0.0

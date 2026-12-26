@@ -5,13 +5,13 @@ keys: USER
 xeq: SIZE
 keys: 008
 keys: XEQ ALPHA shift 3 W L ALPHA => EL1=?
-keys: 5280 A                   => U? C? L=?
+keys: 5280 A                   => U^ C^ L=?
 keys: 8.266 ENTER 8.105 ENTER 7.94 B => BACKSIGHT RD
 keys: R/S                      => U=8.2660
 keys: R/S                      => C=8.1050
 keys: R/S                      => L=7.9400
 keys: R/S                      => CHECK=0.0040
-keys: R/S                      => U? C? L=?
+keys: R/S                      => U^ C^ L=?
 keys: 3.491 ENTER 3.32 ENTER 3.152 C => FORESIGHT RD
 keys: R/S                      => U=3.4910
 keys: R/S                      => C=3.3200
@@ -24,7 +24,7 @@ keys: R/S                      => U=8.1190
 keys: R/S                      => C=7.3290
 keys: R/S                      => L=6.5350
 keys: R/S                      => CHECK=0.0040
-keys: R/S                      => U? C? L=?
+keys: R/S                      => U^ C^ L=?
 keys: 5.221 ENTER 4.435 ENTER 3.654 C => FORESIGHT RD
 keys: R/S                      => U=5.2210
 keys: R/S                      => C=4.4350

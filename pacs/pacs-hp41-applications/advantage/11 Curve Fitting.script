@@ -1,8 +1,8 @@
 model: 41cv
 module: ADVANTAGE.MOD
 source: HP-41 Advantage Pac manual (00041-90546), Curve Fitting (CFIT), pages 138-140 (PDF pages 140-142), examples 1 (straight line, with a corrected data pair) and 2 (best fit)
-# The display shows the sigma of the manual's menu (sigma+ CLsigma FIT) and the up-arrow of
-# R^2 as ?. The manual prints "b= 1.7601" and "a= 1.8515" with a space before a positive
+# Display checks use ? for sigma in the menu and ^ for the up arrow in R^2.
+# The manual prints "b= 1.7601" and "a= 1.8515" with a space before a positive
 # number; the emulated pac shows no space (b=1.7601, a=1.8515). The values are the manual's; only the manual's alignment space is dropped.
 xeq: FIX
 keys: 4
@@ -29,7 +29,7 @@ keys: E                        => L EX LOG P B
 keys: A                        => LIN
 keys: R/S                      => a=33.5271
 keys: R/S                      => b=1.7601
-keys: R/S                      => R?2=0.9909
+keys: R/S                      => R^2=0.9909
 keys: R/S                      => X=?
 keys: 37 R/S                   => Y=98.6526
 keys: R/S                      => X=?
@@ -53,7 +53,7 @@ keys: E                        => L EX LOG P B
 keys: E                        => LOG
 keys: R/S                      => a=1.8515
 keys: R/S                      => b=-1.1021
-keys: R/S                      => R?2=0.9893
+keys: R/S                      => R^2=0.9893
 keys: R/S                      => X=?
 keys: 1.5 R/S                  => Y=1.4046
 keys: R/S                      => X=?

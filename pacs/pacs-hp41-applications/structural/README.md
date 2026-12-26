@@ -24,7 +24,7 @@
 ## Notes
 
 - Several checks use the last 12 characters of a long prompt (ORIGINAL AXIS shows as RIGINAL AXIS).
-  The slope/angle character shows as `?`, the up arrow in DF^FEM? and KU^KL? as `?`.
+  The checks use `?` for the slope/angle character and `^` for the up arrow in `DF ^ FEM?` and `KU ^ KL?`.
 - The plots (printer examples) are graphics and are not checked; the text lines the printer lists are.
   The plot of 03 prints in increments of 10 along span 1.
 - 04, 05, 09: the computations (MOMENTS, the moment distribution cycles, the eccentricity

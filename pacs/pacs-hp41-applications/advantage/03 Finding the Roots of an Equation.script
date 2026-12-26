@@ -1,7 +1,7 @@
 model: 41cv
 module: ADVANTAGE.MOD
 source: HP-41 Advantage Pac manual (00041-90546), Finding the Roots of an Equation (SOLVE), pages 65-67 (PDF pages 67-69), examples 1 (x^2 - 3x - 10 = 0) and 2 (ridget flight time)
-# The display shows the superscript T of LBL^T as ?, and the arrow of E^X as ?.
+# Display checks use ? for the superscript T of LBL^T and ^ for the up arrow in E^X.
 # The manual's "00 REG nnn" shows the free program registers, which is not printed here.
 xeq: FIX
 keys: 4
@@ -29,7 +29,7 @@ keys: shift STO
 alpha: HIGH                    => 01 LBL?HIGH
 keys: 20 CHS                   => 02 -20_
 keys: /                        => 03 /
-keys: shift LN                 => 04 E?X
+keys: shift LN                 => 04 E^X
 keys: CHS                      => 05 CHS
 keys: 1                        => 06 1_
 keys: +                        => 07 +

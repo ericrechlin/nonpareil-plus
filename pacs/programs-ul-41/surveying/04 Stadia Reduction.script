@@ -4,7 +4,7 @@ raw: 04 Stadia Reduction.txt
 keys: USER
 xeq: SIZE
 keys: 008
-xeq: STARED                    => EL ? HI
+xeq: STARED                    => EL ^ HI
 keys: 491 ENTER 5.2 A          => ROD=?
 keys: B                        => ?=?
 keys: 75.5 C                   => INTV=?

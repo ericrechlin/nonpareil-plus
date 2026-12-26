@@ -4,7 +4,7 @@ raw: 01 Spiral Curve Layout.txt
 keys: USER
 xeq: SIZE
 keys: 026
-xeq: SPIRAL                    => PS OR PI, ?, ?
+xeq: SPIRAL                    => PS OR PI, ^, ?
 keys: 35290.48 ENTER 40 F      => D OR R
 keys: 6 B                      => L=?
 keys: 300 C                    => SPIRAL DATA

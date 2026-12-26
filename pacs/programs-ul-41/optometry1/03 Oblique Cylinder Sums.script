@@ -4,7 +4,7 @@ raw: 03 Oblique Cylinder Sums.txt
 xeq: SIZE
 keys: 011
 xeq: CSUM
-keys: 4.5 ENTER 1.25 CHS ENTER 100 R/S => SPH? CYL? AX
+keys: 4.5 ENTER 1.25 CHS ENTER 100 R/S => SPH^ CYL^ AX
 keys: 1 CHS ENTER 1.75 CHS ENTER 45 R/S => 2.88 SPH SUM
 keys: R/S => -1.77 CYL SUM
 keys: R/S => 66. AX SUM

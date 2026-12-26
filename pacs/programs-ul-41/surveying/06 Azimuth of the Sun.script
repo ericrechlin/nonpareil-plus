@@ -5,9 +5,9 @@ keys: USER
 xeq: SIZE
 keys: 016
 xeq: AZIM                      => LAT=?
-keys: 3749.5 F                 => TZ ? COR=?
-keys: 5 ENTER .0249 CHS G      => T ? P=?
-keys: 66 ENTER 28.58 H         => DEC ? DIF=?
+keys: 3749.5 F                 => TZ ^ COR=?
+keys: 5 ENTER .0249 CHS G      => T ^ P=?
+keys: 66 ENTER 28.58 H         => DEC ^ DIF=?
 keys: 1423.6 ENTER .76 CHS A   => HA D=?
 keys: 77.5333 B                => TIME=?
 keys: 16.3330 D                => VA / ZA CHS?

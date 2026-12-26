@@ -4,7 +4,7 @@ raw: 07 Taping Reduction.txt
 keys: USER
 xeq: SIZE
 keys: 013
-xeq: TPRED                     => T ? PULL
+xeq: TPRED                     => T ^ PULL
 keys: 88 ENTER 20 A            => HD/SD,EL/SD,??
 keys: 100 B                    => HD=100.0000
 keys: R/S                      => HDC=99.9895

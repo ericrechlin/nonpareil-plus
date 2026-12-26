@@ -7,12 +7,12 @@ raw: 09a Traverse for Auto Adjust Routines.txt
 keys: USER
 xeq: SIZE
 keys: 026
-xeq: TRVAA                     => BEG N? BEG E
+xeq: TRVAA                     => BEG N^ BEG E
 keys: 100 ENTER 200 A          => N1=100.0000
 keys: R/S                      => E1=200.0000
 keys: R/S                      => COURSE 1
 keys: 22.1347 ENTER 4 B        => AZ=337.4613
-keys: R/S                      => HD OR SD ? ?
+keys: R/S                      => HD OR SD ^ ?
 keys: 152.06 D                 => HD=152.0600
 keys: R/S                      => N2=240.7581
 keys: R/S                      => E2=142.4725
@@ -36,7 +36,7 @@ keys: R/S
 keys: R/S
 keys: R/S
 keys: 265.575 C                => AZ=265.5750
-keys: R/S                      => HD OR SD ? ?
+keys: R/S                      => HD OR SD ^ ?
 keys: 286.2 D                  => HD=286.2000
 keys: R/S                      => N6=100.0320
 keys: R/S                      => E6=200.1251

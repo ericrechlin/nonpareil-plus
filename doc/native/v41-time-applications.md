@@ -11,7 +11,8 @@ manual states on p8, every example runs in FIX 6. Input is the ordinary keyboard
 (KML host keys and raw key codes). Programs are keyed in PRGM mode, as
 published, not loaded from RAW. Oracles are the published displays and
 results, read from the X/ALPHA RAM registers where the LCD decoder cannot
-render HP-41 glyphs (`↑`, `*` and the running-program goose decode as `?`).
+render HP-41 glyphs. Display checks read the slanted up arrow (`↑`) as `^`
+and unrecognized glyphs such as the running-program goose as `?`.
 
 ## Fixtures
 

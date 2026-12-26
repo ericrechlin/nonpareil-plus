@@ -41,5 +41,4 @@ formula-settled; nothing is a known difference.
   lines; the listing joins them (the book's example displays confirm the spaces). Step 329 of 01 `"⊢SPIRAL"` has no
   trailing space (display "ENTR SPIRAL" comes from the trailing space of "ENTR "). The tape's angle glyph is byte 0x0D
   (`\x0D`); the up arrow in prompts is `↑`.
-- Display checks: the 12-character display shows only the last 12 characters of a long line, and `↑`, `∠` and `Σ`
-  appear as `?`, so the scripts expect those forms.
+- The display shows only the last 12 characters of a long line. Display checks use `^` for `↑` and `?` for `∠` and `Σ`.

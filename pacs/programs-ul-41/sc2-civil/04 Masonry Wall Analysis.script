@@ -14,7 +14,7 @@ keys: 7.625 R/S                => d= 0.000
 keys: 3.8125 R/S               => H= 0.000
 keys: 96 R/S                   => R SIZE= 0.000
 keys: 4 R/S                    => PACING= 0.000
-keys: 16 R/S                   => F?c = 0.000
+keys: 16 R/S                   => F^c = 0.000
 keys: 750 R/S                  => N= 0.000
 keys: 40 R/S
 wait: 20
@@ -27,7 +27,7 @@ keys: R/S                      => d= 3.813
 keys: 5.375 R/S                => H= 96.000
 keys: R/S                      => R SIZE= 4.000
 keys: R/S                      => ACING= 16.000
-keys: 32 R/S                   => F?c = 750.000
+keys: 32 R/S                   => F^c = 750.000
 keys: R/S                      => N= 40.000
 keys: R/S
 wait: 20

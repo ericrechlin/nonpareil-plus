@@ -5,7 +5,7 @@ xeq: FIX
 keys: 2
 xeq: SIZE
 keys: 008
-xeq: PARA                      => SPH? CYL? AX
+xeq: PARA                      => SPH^ CYL^ AX
 keys: 2 CHS ENTER
 keys: 3 CHS ENTER
 keys: 180 R/S                  => KFR ?
