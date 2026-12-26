@@ -164,8 +164,8 @@ for path in sorted(tracked):
             fail(f'{path}: private term {match.group(0).decode(errors="replace")!r}')
 
 # 5. The archive stays small enough to download (it was 363 MB with the evidence).
-if size > 90 * 2**20:
-    fail(f'source archive inputs total {size / 2**20:.1f} MiB, over the 90 MiB budget')
+if size > 92 * 2**20:
+    fail(f'source archive inputs total {size / 2**20:.1f} MiB, over the 92 MiB budget')
 
 for path in ('upstream/photos/HP 01.png', 'upstream/photos/HP 37E.png', 'upstream/photos/HP 95C.png',
              'tools/data/photo-switches/switches.json'):

@@ -283,7 +283,7 @@ cmake --build build/qt-macos
 ```
 
 `cmake/brew_deps.cmake` runs `brew install` for `cmake`, `ninja`, `bison`, `flex`, `libxml2`,
-`python`, `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
+`python`, `pillow` (for the app's icon), `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
 The `brew-deps` target does the same after the project has configured. Homebrew’s `bison`
 and `flex` are keg-only; CMake finds them from `brew --prefix`. The host build uses the
 Command Line Tools SDK libxml2. The program is
