@@ -278,7 +278,9 @@ def large(model, case):
         if case in ("closed and started again", "closed after resizing"):
             d.sh("wmctrl -ic " + d.id); d.program.wait(20)
             d.start(place=False)
-            if "MAXIMIZED" not in d.sh("xprop -id %s _NET_WM_STATE" % d.id): wrong.append("it did not start maximized")
+            state = d.sh("xprop -id %s _NET_WM_STATE" % d.id)
+            if not all("_NET_WM_STATE_MAXIMIZED_" + side in state for side in ("VERT", "HORZ")):
+                wrong.append("it did not start maximized")
         room_w, room_h, w, h = d.drawn()[-1]
         if room_w < d.place()[2] - 2: wrong.append("the window is %dx%d, its face's place %dx%d" % (*d.place()[2:], room_w, room_h))
         if shape(w, h) == shape(*face[2:]): wrong.append("the face did not turn")

@@ -172,6 +172,7 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
   restoreGeometry(settings().value("window/geometry").toByteArray());
   // Reopening maximized, remember the normal window before the manager resizes it.
   if (isMaximized() || isFullScreen()) normalSize_ = normalGeometry().size();
+  reopenMaximized_ = isMaximized() && !isFullScreen() && QGuiApplication::platformName() == "xcb";
   applyOptions();
 }
 
@@ -1904,6 +1905,20 @@ bool MainWindow::nativeEvent(const QByteArray &type, void *message, qintptr *res
 bool MainWindow::keepProportions() const { return settings().value("proportions", true).toBool(); }
 bool MainWindow::proportionsHeld() const {
   return face_->app() && npq_keep_proportions(face_->adaptive(), keepProportions(), ctrlHeld());
+}
+
+// Mutter can map a saved maximized window at its normal size. Check once when
+// the window has appeared, before a later user restore could be mistaken for it.
+void MainWindow::paintEvent(QPaintEvent *e) {
+  QMainWindow::paintEvent(e);
+  if (!std::exchange(reopenMaximized_, false)) return;
+  QTimer::singleShot(0, this, [this] {
+    x11::Window real;
+    if (!isVisible() || isMinimized() || isFullScreen() || !x11::read(this, &real) || real.large || real.pointerDown) return;
+    // Qt may still believe it is maximized and ignore a second request.
+    setWindowState(windowState() & ~Qt::WindowMaximized);
+    showMaximized();
+  });
 }
 
 // Resizing keeps the face's proportions, as the Windows window does, so the face never has a black margin:

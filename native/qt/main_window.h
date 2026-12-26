@@ -185,6 +185,7 @@ protected:
   void dragEnterEvent(QDragEnterEvent *) override;   // a file dropped on the HP-75 is loaded into it, as on Windows
   void dropEvent(QDropEvent *) override;
   void changeEvent(QEvent *) override;
+  void paintEvent(QPaintEvent *) override;
   void resizeEvent(QResizeEvent *) override;
   bool nativeEvent(const QByteArray &type, void *message, qintptr *result) override;
 private slots:
@@ -348,6 +349,7 @@ private:
   QActionGroup *printerModes_ = nullptr;
   QTimer snapTimer_;       // fires when the window has stopped being resized
   QSize settled_;          // the size the window had when the last resize ended
+  bool reopenMaximized_ = false;
   QSize normalSize_;       // X11: the size before maximizing, including a window opened maximized
   QTimer realTimer_;       // checkRealSize, until the real window and Qt's agree
   void updateAspect();     // X11: the window manager holds the face's proportions while it resizes the window
