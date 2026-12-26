@@ -1443,7 +1443,13 @@ async function hp75Fetch(name) {
   const path = hp75ImagePath(name);
   let bytes;
   try { bytes = await hp75StoreGet(name); }
-  catch (e) { return; } // storage unavailable, keep the session image
+  catch (e) {
+    // A failed read is not permission to overwrite the stored image.
+    const held = hp75Held.get(name);
+    if (held) held.unread = true;
+    note('Could not read ' + name + '. The stored image will not be replaced.');
+    return;
+  }
   if (bytes) M.FS.writeFile(path, bytes);
   else if (hp75Stamp(path)) M.FS.unlink(path);
 }
@@ -1506,6 +1512,7 @@ async function restoreHp75Disc() {
 /* The image as it is now, sent to the store at once. Writes finish in the order they were
  * sent, so one never waits for the one before it. */
 async function storeHp75Disc(name, held, stamp) {
+  if (held.unread) return false;
   held.sent = stamp;
   held.changedAt = 0;
   try {
@@ -1548,7 +1555,7 @@ function hp75DiscTimer() {
   if (!M) return;
   const now = performance.now();
   for (const [name, kept] of hp75Held) {
-    if (kept.stamp === null || kept.saving || now < kept.retryAt) continue;
+    if (kept.stamp === null || kept.unread || kept.saving || now < kept.retryAt) continue;
     const stamp = hp75Stamp(hp75ImagePath(name));
     if (!stamp || stamp === kept.stamp) { kept.changedAt = 0; continue; }
     if (stamp !== kept.seen || !kept.changedAt) {
@@ -6902,7 +6909,7 @@ function changeHp75Hpil(change, done, emptied) {
 }
 /* New image and Upload both write before mounting, even on a drive that
  * is off the loop or write protected. Take the same claim as a writer. */
-function replaceHp75Disc(i, name, medium, bytes, done) {
+function replaceHp75Disc(i, name, medium, bytes, done, expected = undefined) {
   return changeHp75Hpil(async h => {
     if (h.disc[1 - i] === name) { note(name + ' is in the other drive.'); return false; }
     const mounted = hp75Held.has(name);
@@ -6911,14 +6918,15 @@ function replaceHp75Disc(i, name, medium, bytes, done) {
     try {
       held.leaving = false;
       if (held.saving) await held.saving;
+      // Verify what the user saw, under the claim. A failed lookup stops the change.
+      const current = mounted ? await hp75KeptImage(name) : await hp75StoreGet(name);
+      if (!sameHp75Image(current, expected)) {
+        note(name + ' changed in the meantime. Choose the image again.');
+        return false;
+      }
       if (bytes) {
         M.FS.writeFile(path, bytes);
       } else {
-        /* Another tab may have created it since the list was read. */
-        if ((await hp75StoredImages()).includes(name)) {
-          note(name + ' already exists. Choose New image again.');
-          return false;
-        }
         const why = withStr(path, p => text('hp75_new_image', p, medium));
         if (why) { await confirmAction('New HP-75 image', why, [], 'OK'); return false; }
         h.readOnly[i] = false;
@@ -6934,8 +6942,14 @@ function replaceHp75Disc(i, name, medium, bytes, done) {
 }
 /* The image kept in this browser under that name, with what the HP-75 has written to it. */
 async function hp75KeptImage(name) {
-  try { return hp75Held.has(name) ? M.FS.readFile(hp75ImagePath(name)) : await hp75StoreGet(name); }
-  catch (e) { return null; }
+  const held = hp75Held.get(name);
+  if (!held) return hp75StoreGet(name);
+  if (held.unread || held.stamp === null) throw new Error('Could not read ' + name + '.');
+  const path = hp75ImagePath(name);
+  return hp75Stamp(path) ? M.FS.readFile(path) : undefined;
+}
+function sameHp75Image(a, b) {
+  return a === b || !!(a && b && a.length === b.length && a.every((byte, at) => byte === b[at]));
 }
 /* A name for an image that the other drive does not use. */
 function hp75FreeName(name, drive) {
@@ -7008,16 +7022,19 @@ $('hp75-file').onchange = async () => {
   const line = withStr(scratch, p => text('hp75_check_image', p));
   M.FS.unlink(scratch);
   if (line.startsWith('!')) { await confirmAction('HDRIVE' + n, file.name + ': ' + line.slice(1), [], 'OK'); return; }
-  const done = name + ' (' + line + ') is in HDRIVE' + n + '.', kept = await hp75KeptImage(name);
+  const done = name + ' (' + line + ') is in HDRIVE' + n + '.';
+  let kept;
+  try { kept = await hp75KeptImage(name); }
+  catch (error) { note('Could not read ' + name + '. The stored image was not replaced.'); return; }
   if (kept) {
-    const same = kept.length === bytes.length && kept.every((byte, at) => byte === bytes[at]);
+    const same = sameHp75Image(kept, bytes);
     if (!same && await hp75DiscElsewhere(name)) { note(name + ' is in use by another tab.'); return; }
     const answer = same ? 'keep' : await confirmAction('HDRIVE' + n, name + ' is already in this browser, and the HP-75 may have written to it. ' +
         'Replace it with the file you chose?', [{ id: 'hp75-replace', label: 'Replace', value: 'replace' }, { id: 'hp75-keep', label: 'Keep it', value: 'keep' }]);
     if (!answer) return;
     if (answer === 'keep') return changeHp75Hpil(h => { h.disc[use.drive] = name; }, same ? done : name + ' is in HDRIVE' + n + '.');
   }
-  return replaceHp75Disc(use.drive, name, null, bytes, done);
+  return replaceHp75Disc(use.drive, name, null, bytes, done, kept);
 };
 
 function selectTab(button) { showPanel(button.dataset.tab); }

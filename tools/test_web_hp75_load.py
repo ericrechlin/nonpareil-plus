@@ -66,6 +66,46 @@ def replace(page):
     print('PASS each of three programs in memory is replaced or kept as answered')
 
 
+def unread_image(page):
+    """An aborted lookup of an unmounted disc must not authorize replacing it."""
+    def upload(data):
+        with page.expect_file_chooser() as chosen:
+            page.evaluate("document.getElementById('hp75-upload-1').click()")
+        chosen.value.set_files({'name': 'READ.DAT', 'mimeType': 'application/octet-stream', 'buffer': data})
+        page.wait_for_timeout(1000)
+
+    upload(disc(2))
+    page.evaluate("""() => {
+      const select = document.getElementById('hp75-disc-1');
+      select.value = '';
+      return select.onchange();
+    }""")
+    page.wait_for_timeout(500)
+    page.evaluate("""() => {
+      const get = IDBObjectStore.prototype.get;
+      IDBObjectStore.prototype.get = function(key) {
+        const request = get.call(this, key);
+        if (key === 'READ.DAT') {
+          IDBObjectStore.prototype.get = get;
+          this.transaction.abort();
+          window.readAborted = true;
+        }
+        return request;
+      };
+    }""")
+    upload(disc(1))
+    assert page.evaluate('window.readAborted')
+    saved = page.evaluate("""() => new Promise(resolve => {
+      const open = indexedDB.open('nonpareil-hp75');
+      open.onsuccess = () => {
+        const get = open.result.transaction('files').objectStore('files').get('READ.DAT');
+        get.onsuccess = () => { open.result.close(); resolve([...get.result]); };
+      };
+    })""")
+    assert bytes(saved) == disc(2), 'An unread image was replaced without asking'
+    print('PASS an aborted read keeps the saved image')
+
+
 def new_medium(page):
     """An image of a name that is kept already: a question, unless it is the same. No changes nothing. Once
     replaced, INITIALIZE gives a blank medium its own size, not that of the image before it."""
@@ -129,6 +169,7 @@ def main():
             page.click('#hp75-load-cancel')
             print(f'PASS Load program lists all {count} files')
         replace(page)
+        unread_image(page)
         new_medium(page)
 
 
