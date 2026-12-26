@@ -190,6 +190,8 @@ int static storeData(uint16_t addr, unsigned char *data, int n)
             hp75_cur->rtc_access(hp75_cur->rtc_access_ref, addr, data[0]);
           *ptr = data[0];
           compstat=data[0];
+          if (!(compstat & 2) || n>=6)
+            hp75_cur->timer_due = false;
           // next 5 bytes are next timer IRQ
           if (n>=6) {
             tcomp_l=data[1];   // low part

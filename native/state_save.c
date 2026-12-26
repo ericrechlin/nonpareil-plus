@@ -253,6 +253,10 @@ static void chips(writer *w, sim_t *sim, const np_app *app,
         /* Panamatik's board flash: only what differs from the factory image. */
         if (info->type == CHIP_PANAMATIK && np_lp_factory_value(sim, c, r, i, value))
           continue;
+        /* Only a wrap with an interrupt still pending needs this extra
+           register. Ordinary HP-75 states keep their original register set. */
+        if (info->type == CHIP_CAPRICORN_CPU && !value && !strcmp(reg->name, "timer_due"))
+          continue;
         start(w,"reg");
         prop(w,"name",reg->name);
         if (reg->array_element_count > 1)

@@ -205,6 +205,7 @@ static const reg_detail_t registers[] = {
     FIELD("pod_registers", m.pod_reg, 8, 16, 16),
     FIELD("pod_status", m.pod_sts, 8, 4, 16),
     FIELD("pod_memic", m.pod_memic, 32, 1, 10),
+    FIELD("timer_due", m.timer_due, 1, 1, 2),
 };
 
 /* RAM as the state code sees it: 0000-5FFF is the HP-75's 8000-DFFF,

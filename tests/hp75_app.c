@@ -978,14 +978,14 @@ static void check_host_clock(const char *path) {
   printf("1x: one 3 s tick, %u/64 s on the clock\n", ran);
   CHECK(ran >= 191 && ran <= 193, "at 1x a 3 s tick ran the clock %u/64 s", ran);
   /* A restored state (an activation) takes the computer's time again: an
-     HP-75 an hour behind, saved and restored. Off, it stays behind. */
+     HP-75 three years or an hour behind, saved and restored. Off, it stays behind. */
   char saved[] = "/tmp/np-hp75-clock-XXXXXX";
   int fd = mkstemp(saved);
   CHECK(fd >= 0, "no scratch file");
   close(fd);
-  for (int on = 1; on >= 0; on--) {
+  for (int on = 2; on >= 0; on--) {
     np_hp75_set_host_clock(on);
-    capricorn_clock_back(b->sim, 3600);
+    capricorn_clock_back(b->sim, on == 2 ? 94694400 : 3600);
     double saving, was = clock_behind(b, &saving);
     CHECK(np_state_save(b, saved) && np_state_restore(b, saved), "state not saved and restored");
     double restored, now = clock_behind(b, &restored);
@@ -994,7 +994,7 @@ static void check_host_clock(const char *path) {
        kept its own, so it fell behind by just the time the restore took. */
     if (on)
       CHECK(now >= -0.02 && now <= restored - saving + 0.02,
-            "a restored HP-75 an hour behind did not take the computer's time: %.3f s behind", now);
+            "a restored HP-75 did not take the computer's time: %.3f s behind", now);
     else
       CHECK(was > 3000 && now - was >= -0.02 && now - was <= restored - saving + 0.02,
             "with the setting off a restored HP-75 did not keep its own time: %.3f s behind, %.3f before",
@@ -1002,7 +1002,6 @@ static void check_host_clock(const char *path) {
     for (int i = 0; i < 4; i++) np_tick(b, 0.05);
     CHECK(time_shows_clock(b, on), "TIME does not show the restored HP-75's clock [%s]", lcd(b));
   }
-  remove(saved);
   /* Run two whole scheduler slices, once idle and once with early key service. */
   hp75_t *m = capricorn_machine(b->sim);
   uint64_t measured[2];
@@ -1016,6 +1015,19 @@ static void check_host_clock(const char *path) {
   }
   CHECK(measured[0] >= 163 && measured[0] <= 164 && llabs((long long)measured[1] - (long long)measured[0]) <= 1,
         "RTC ticks in 1000 cycles: idle %llu, typing %llu", (unsigned long long)measured[0], (unsigned long long)measured[1]);
+  /* A short catch-up can cross the 40-bit hardware counter's limit too. */
+  m->timer = UINT32_MAX - 63;
+  m->timer_l = 0;
+  m->tcomp = UINT32_MAX - 32;
+  m->compstat = 2;
+  double before_wrap = capricorn_clock_behind(b->sim, 2026, 1, 1, 0, 0, 0);
+  capricorn_advance_time(b->sim, 2);
+  double after = capricorn_clock_behind(b->sim, 2026, 1, 1, 0, 0, 0);
+  CHECK(fabs(before_wrap - after - 2) < .001, "clock across wrap advanced by %.3f s", before_wrap - after);
+  CHECK(m->timer_due, "timer interrupt lost across wrap");
+  CHECK(np_state_save(b, saved) && np_state_restore(b, saved) && capricorn_machine(b->sim)->timer_due,
+        "pending timer interrupt lost on restore");
+  remove(saved);
   np_hp75_set_host_clock(true);
   np_close(b);
   np_hp75_set_host_clock(false);

@@ -383,6 +383,7 @@ void hp75_cold_start(hp75_t *m)
   tcomp = 0;
   tcomp_l = 0;
   compstat = 0;
+  m->timer_due = false;
 }
 
 void hp75_wake(hp75_t *m)
@@ -863,12 +864,21 @@ void hp75_get_wide_line(hp75_t *m, char *buf, size_t len, int *cursor)
 
 static void incr_timer(int n)
 {
+  uint32_t before = timer;
   timer_l += n & 255;
   if (timer_l > 255) {
     timer_l -= 256;
     timer++;
   }
   timer += n >> 8;
+  if (timer < before && !fdiag && tab_seg[4]) {
+    /* Catch-up can run past the 40-bit limit without giving the ROM a
+       turn. Carry each full counter into TMBASE, in the same tick units. */
+    if (++*MK_FP75(0x8399) == 0)
+      ++*MK_FP75(0x839a);
+    if (compstat & 2)
+      hp75_cur->timer_due = true;
+  }
 }
 
 static int check_timer(void)
@@ -876,8 +886,9 @@ static int check_timer(void)
   int res;
 
   res = 0;
-  if (timer > tcomp) {
+  if (timer > tcomp || hp75_cur->timer_due) {
     if (fintr && (compstat & 2)) {
+      hp75_cur->timer_due = false;
       do_intr(8); // cause intr with vector at addr=8
       res = 1;
     }

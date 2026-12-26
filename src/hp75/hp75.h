@@ -115,6 +115,7 @@ typedef struct hp75 {
   int timer_l;
   uint32_t tcomp;
   int tcomp_l;
+  bool timer_due;             /* passed an armed comparator before timer wrap */
   int fintr;
   int fwrom;
   uint8_t regLCD[34];
