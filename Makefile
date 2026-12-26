@@ -7,7 +7,8 @@ all:
 	cmake -S . -B build/native-small -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DNP_SMALL_BUILD=ON $(NP_FRONTEND)
 	cmake --build build/native-small -j $${NP_JOBS:-2}
 ifeq ($(UNAME_S),Darwin)
-	test -f build/qt-macos/CMakeCache.txt || cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON
+	grep -qs '^CMAKE_BUILD_TYPE:STRING=.' build/qt-macos/CMakeCache.txt || \
+	  cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON -DCMAKE_BUILD_TYPE=Release
 	cmake --build build/qt-macos -j $${NP_JOBS:-2}
 endif
 

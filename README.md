@@ -274,7 +274,7 @@ Install the Xcode Command Line Tools, then Homebrew. From the source tree:
 
 ```sh
 cmake -P cmake/brew_deps.cmake
-cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON
+cmake -S . -B build/qt-macos -G Ninja -DNP_QT=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build/qt-macos --target brew-deps
 cmake --build build/qt-macos
 ```
