@@ -47,7 +47,11 @@ final class CardLibrary implements AutoCloseable {
  /** What the last read() left out, for the user, or empty: the calculators open without it. */
  String unreadable="";
  void read() throws IOException {
-  close();unreadable="";File root=new File(activity.getFilesDir(),"pacs");File[] dirs=root.listFiles();
+  close();
+  try{readCollections();}finally{fillPane();}
+ }
+ private void readCollections() throws IOException {
+  unreadable="";File root=new File(activity.getFilesDir(),"pacs");File[] dirs=root.listFiles();
   if(dirs==null)return;Arrays.sort(dirs);
   String[] packaged=activity.getAssets().list("cards");
   Set<String> bundled=packaged==null?Collections.emptySet():new HashSet<>(Arrays.asList(packaged));
@@ -211,7 +215,6 @@ View paneContent(){
  paneAll.setOnCheckedChangeListener((b,on)->{allModels=on;panePac=null;fillPane();});
  panePac=null;
  try{read();}catch(IOException e){activity.cardMessage(e.toString());}
- fillPane();
  return paneColumn;
 }
 private void fillPane(){
@@ -319,6 +322,7 @@ private void fillPane(){
   }
  }
  void details(Entry e,Runnable finishList){
+  if(!collections.contains(e.collection))return;
   long generation=++detailsGeneration;
   LinearLayout column=new LinearLayout(activity);column.setOrientation(LinearLayout.VERTICAL);
   int pad=(int)(20*activity.getResources().getDisplayMetrics().density);column.setPadding(pad,pad/2,pad,0);
@@ -418,5 +422,11 @@ private void fillPane(){
  String[] active(String model){String id=prefs.getString("active/"+model,"");
   for(Entry e:entries)if(e.id().equals(id))return Arrays.copyOfRange(e.fields,5,10);return null;}
  void capture(){activity.captureLibraryCard();}
- public void close(){for(Collection c:collections)MainActivity.libraryClose(c.handle);collections.clear();entries.clear();}
+ public void close(){
+  // A row and its click listener both hold entries with native library handles.
+  panePac=null;
+  if(paneList!=null){paneList.setOnItemClickListener(null);paneList.setAdapter(null);}
+  for(Collection c:collections){MainActivity.libraryClose(c.handle);c.handle=0;}
+  collections.clear();entries.clear();
+ }
 }

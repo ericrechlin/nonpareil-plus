@@ -158,6 +158,27 @@ public class ActivitySessionTest {
         assertEquals("D", new String(Files.readAllBytes(out)).trim());
     }
 
+    @Test public void rereadingLibraryDropsOldCardRows() throws Exception {
+        MainActivity a = prepared("67").create().start().resume().get();
+        Path dir = Files.createDirectories(a.getFilesDir().toPath().resolve("pacs/business"));
+        Path source = PAYLOAD.getParent().getParent().resolve("pacs/cards-hp67-97-business");
+        Files.copy(source.resolve("manifest.xml"), dir.resolve("manifest.xml"));
+        CardLibrary library = ReflectionHelpers.getField(a, "cardLibrary");
+        library.paneContent();
+        android.widget.ListView list = ReflectionHelpers.getField(library, "paneList");
+        assertTrue(list.performItemClick(null, 0, 0));
+        CardLibrary.Entry old = (CardLibrary.Entry)list.getItemAtPosition(0);
+        assertTrue(library.collections.contains(old.collection));
+        library.read(); // the refresh after Capture
+        assertFalse(library.collections.contains(old.collection));
+        assertTrue("library must refresh after capture", list.getCount() > 0);
+        if (list.getItemAtPosition(0) instanceof CardLibrary.Pac) assertTrue(list.performItemClick(null, 0, 0));
+        for (int i = 0; i < list.getCount(); i++) {
+            CardLibrary.Entry row = (CardLibrary.Entry)list.getItemAtPosition(i);
+            assertTrue("preview would use a closed library", library.collections.contains(row.collection));
+        }
+    }
+
     private static void fromFile(HP41Modules modules, int port) {
         Spinner choice = modules.choices[port - 1];
         choice.setSelection(choice.getCount() - 1);
