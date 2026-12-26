@@ -748,6 +748,7 @@ static native int[] faceRect(long h,int width,int height);
  // frame) and onWindowFocusChanged. Not here: before a content view exists Window.setDecorFitsSystemWindows /
  // getInsetsController throw an NPE on Android 15 (a launch crash found by the 0.19 Android gate).
   registerEditor=new RegisterEditor(this,saved==null?null:saved.getString("register-drafts"));
+  if(saved!=null)programMemory.restoreDraft(saved.getBundle("program-draft"));
   /* From Recents, a shortcut's intent comes again: by then another calculator can have been chosen. */
   boolean again=getIntent()!=null&&(getIntent().getFlags()&Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)!=0;
   String asked=getIntent()==null||again?null:getIntent().getStringExtra(EXTRA_MODEL);
@@ -829,6 +830,7 @@ static native int[] faceRect(long h,int width,int height);
     if(resumed)android.view.Choreographer.getInstance().postFrameCallback(frameCallback);
     registerEditor.restoreVisibility();
     applyContinuity();
+    if(resumed)programMemory.offerDraft();
     if(resultWaiting!=null){Runnable waiting=resultWaiting;resultWaiting=null;waiting.run();}
    }
    if(!cardLibrary.unreadable.isEmpty())message("The card library cannot read:\n"+cardLibrary.unreadable+"\n\nThe files are kept.");
@@ -4752,7 +4754,7 @@ private void batteryWatch(boolean on){
  applySystemBars();
  resumed=true;
  tickLast=System.nanoTime();
- if(handle!=0){applyBeepPreference();pause(handle,paused);view.active=true;view.invalidate();applyContinuity();}
+ if(handle!=0){applyBeepPreference();pause(handle,paused);view.active=true;view.invalidate();applyContinuity();programMemory.offerDraft();}
  android.view.Choreographer.getInstance().postFrameCallback(frameCallback);
 }
 /** The system Back button leaves a tool page (the
@@ -4791,7 +4793,9 @@ private void batteryWatch(boolean on){
 }
 /** Configuration changes handled in place, for tests. */
 int configurationChanges;
-@Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("active-model",model);state.putString("pending-module-model",modules.pendingModel);state.putInt("pending-module-port",modules.pendingPort);state.putInt("hp75-drive",hp75Drive);state.putInt("page",page);state.putBoolean("paused",paused);state.putBoolean("card-text",cardText);state.putBoolean("settings-open",settingsScreen!=null&&settingsScreen.isShowing());if(registerEditor!=null)state.putString("register-drafts",registerEditor.save());}
+@Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("active-model",model);state.putString("pending-module-model",modules.pendingModel);state.putInt("pending-module-port",modules.pendingPort);state.putInt("hp75-drive",hp75Drive);state.putInt("page",page);state.putBoolean("paused",paused);state.putBoolean("card-text",cardText);state.putBoolean("settings-open",settingsScreen!=null&&settingsScreen.isShowing());if(registerEditor!=null)state.putString("register-drafts",registerEditor.save());
+ state.putBundle("program-draft",programMemory.saveDraft());
+}
 @Override protected void onRestoreInstanceState(Bundle state){
  super.onRestoreInstanceState(state);
  boolean wantedPause=state.getBoolean("paused",paused);paused=wantedPause;

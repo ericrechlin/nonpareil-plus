@@ -1249,6 +1249,8 @@ char *np_editor_command(np_program_editor *e, np_app *app, const char *cmd, int 
     return strdup(index);
   } else if (!strcmp(cmd, "new-name"))
     return strdup(np_editor_new_name(e));
+  else if (!strcmp(cmd, "import-by-name"))
+    return strdup(e->draft && e->draft->import_by_name ? "yes" : "no");
   else if (!strcmp(cmd, "new"))
     ok = np_editor_new_program(e, value);
   else if (!strcmp(cmd, "choices"))

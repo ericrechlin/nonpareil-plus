@@ -2,6 +2,7 @@
 
 import android.app.AlertDialog;
 import android.graphics.Typeface;
+import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,6 +16,7 @@ import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -51,6 +53,8 @@ final class ProgramMemory {
  private final ArrayList<Step> instructions=new ArrayList<>();
  private int displayedProgram=-1;
  private boolean edited;
+ private Bundle pendingDraft;
+ private String original;
  private long session;
  private boolean ready;
  private Button undoButton,redoButton,insertButton,applyButton,newButton;
@@ -60,6 +64,51 @@ final class ProgramMemory {
  String lastMessage="";
 
  ProgramMemory(MainActivity owner){activity=owner;}
+
+ // Only the listing crosses activity lifetimes. The editor belongs to the old calculator.
+ Bundle saveDraft(){
+  if(pendingDraft!=null)return pendingDraft;
+  if(!edited||!undoButton.isEnabled())return null;
+  String text=command("edit-text",0,"");
+  if(text==null)return null;
+  Bundle draft=new Bundle();
+  draft.putString("model",activity.toolModel());
+  draft.putInt("program",displayedProgram);
+  draft.putInt("row",selected());
+  draft.putString("new",command("new-name",0,""));
+  draft.putBoolean("import",hp41()&&"yes".equals(command("import-by-name",0,"")));
+  draft.putByteArray("text",text.getBytes(StandardCharsets.UTF_8));
+  if(original!=null)draft.putByteArray("original",original.getBytes(StandardCharsets.UTF_8));
+  return draft;
+ }
+
+ void restoreDraft(Bundle draft){pendingDraft=draft;}
+ void offerDraft(){
+  if(pendingDraft!=null&&content==null&&MainActivity.progmemSupported(activity.registerHandle()))show();
+ }
+
+ private void recoverDraft(Bundle draft){
+  int program=draft.getInt("program");
+  if(programs!=null)reloadCatalog(program);else reload();
+  String text=new String(draft.getByteArray("text"),StandardCharsets.UTF_8);
+  String name=draft.getString("new","");
+  boolean same=ready&&activity.toolModel().equals(draft.getString("model"))&&displayedProgram==program&&
+   java.util.Arrays.equals(draft.getByteArray("original"),original==null?null:original.getBytes(StandardCharsets.UTF_8));
+  if(same&&(name.isEmpty()||perform("new",1,name.equals("(unnamed)")?"":name))&&
+     perform(draft.getBoolean("import")?"import":"convert-text",draft.getInt("row"),text)){
+   pendingDraft=null;
+   setStatus("Draft restored. Apply to write it to the calculator.");
+   return;
+  }
+  // A changed calculator must never silently become the target of the old edits.
+  if(programs!=null)reloadCatalog();else reload();
+  EditText listing=new EditText(activity);
+  listing.setText(text);listing.setKeyListener(null);listing.setTextIsSelectable(true);
+  new AlertDialog.Builder(activity).setTitle("Program draft")
+   .setMessage("The draft could not be restored to this program. Copy the listing to keep your edits.")
+   .setView(listing).setCancelable(false)
+   .setPositiveButton("Discard draft",(d,w)->pendingDraft=null).show();
+ }
 
  private int selected(){
   int at=list.getCheckedItemPosition();
@@ -183,6 +232,7 @@ final class ProgramMemory {
   displayedProgram=index();
   String result=command("open",displayedProgram,"");
   ready=result!=null;
+  original=ready?command("edit-text",0,""):null;
   steps.clear();
   if(ready)for(String line:result.split("\n")){
    Step step=parseRow(line);
@@ -250,6 +300,7 @@ final class ProgramMemory {
    if(result==null)return;
    reloadCatalog(Integer.parseInt(command("index",0,"")));
   }else if(!perform("apply",-1,state.getPath()))return;
+  original=command("edit-text",0,"");
   // Apply leaves no instruction chosen, as on the web: a choice kept from the draft would make the
   // next Insert step repeat it.
   selectInstruction(null);
@@ -264,6 +315,7 @@ final class ProgramMemory {
   if(h==0||!MainActivity.progmemSupported(h))return;
   if(dialog!=null&&dialog.isShowing())return;
   View pane=paneContent();
+  if(pendingDraft!=null)return;   // Keep the recovery listing in front.
   if(pane.getParent() instanceof ViewGroup)((ViewGroup)pane.getParent()).removeView(pane);
   dialog=new AlertDialog.Builder(activity).setTitle("Program memory").setView(pane)
    .setPositiveButton("Close",null).create();
@@ -287,7 +339,8 @@ final class ProgramMemory {
    session=MainActivity.newProgramEditor();
    content=buildEditor();
   }
-  if(!edited){if(programs!=null)reloadCatalog();else reload();}
+  if(pendingDraft!=null)recoverDraft(pendingDraft);
+  else if(!edited){if(programs!=null)reloadCatalog();else reload();}
   return content;
  }
 
@@ -309,6 +362,7 @@ final class ProgramMemory {
   changeButton=removeButton=undoButton=redoButton=insertButton=applyButton=newButton=null;
   MainActivity.closeProgramEditor(session);
   session=0;
+  original=null;
   ready=false;
   edited=false;
   lastTap=-1;

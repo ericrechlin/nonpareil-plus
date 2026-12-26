@@ -163,7 +163,7 @@ public class ActivitySessionTest {
         choice.setSelection(choice.getCount() - 1);
     }
 
-    private ActivityController<MainActivity> recreate(ActivityController<MainActivity> original) {
+    static ActivityController<MainActivity> recreate(ActivityController<MainActivity> original) {
         Bundle state = new Bundle();
         Intent intent = original.get().getIntent();
         original.pause().saveInstanceState(state).stop().destroy();

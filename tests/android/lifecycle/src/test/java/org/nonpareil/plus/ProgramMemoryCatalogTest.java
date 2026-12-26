@@ -89,6 +89,99 @@ public class ProgramMemoryCatalogTest {
         assertTrue(pane.dispatchKeyEvent(new KeyEvent(0,0,KeyEvent.ACTION_DOWN,key,0,KeyEvent.META_CTRL_ON)));
     }
 
+    // Activity recreation drains the main looper. A frame must not post its successor at the same time.
+    private static void useFrameClock() {
+        org.robolectric.shadows.ShadowChoreographer.setPaused(true);
+        org.robolectric.shadows.ShadowChoreographer.setFrameDelay(java.time.Duration.ofMillis(15));
+    }
+
+    private static void settle() {
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(200, java.util.concurrent.TimeUnit.MILLISECONDS);
+    }
+
+    @Test public void draftSurvivesActivityRecreation() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("25c").create().start().resume().visible();
+        MainActivity a = controller.get();
+        long h = a.registerHandle();
+        for (int i = 0; i < 80; i++) MainActivity.tick(h, 0.05);
+        assertEquals(MainActivity.programLoad(h, "model: 25c\n01  01\n02  13 00\n", true),
+                0, MainActivity.programStatus());
+        View pane = a.programMemory.paneContent();
+        ListView rows = control(pane, ListView.class, null);
+        rows.setItemChecked(0, true);
+        Spinner picker = instructionPicker(pane);
+        int digit = 1;
+        while (digit < picker.getCount() && !picker.getItemAtPosition(digit).toString().startsWith("07:")) digit++;
+        assertTrue(digit < picker.getCount());
+        picker.setSelection(digit);
+        control(pane, Button.class, "Change step").performClick();
+        String draft = rows.getItemAtPosition(0).toString();
+        assertTrue(draft, draft.matches("^01  0?7\\s.*"));
+        controller = ActivitySessionTest.recreate(controller);
+        AlertDialog visible = org.robolectric.util.ReflectionHelpers.getField(controller.get().programMemory, "dialog");
+        assertTrue("show recovered draft before a model change", visible != null && visible.isShowing());
+        pane = controller.get().programMemory.paneContent();
+        rows = control(pane, ListView.class, null);
+        assertEquals("edited first step", draft, rows.getItemAtPosition(0));
+        control(pane, Button.class, "Apply").performClick();
+        control(pane, Button.class, "Reload").performClick();
+        assertEquals("applied first step", draft, rows.getItemAtPosition(0));
+    }
+
+    @Test public void newNamedDraftSurvivesRecreation() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("41cv").create().start().resume().visible();
+        MainActivity a = controller.get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        View pane = a.programMemory.paneContent();
+        control(pane, Button.class, "New...").performClick();
+        settle();
+        accept("ALPHA");
+        controller = ActivitySessionTest.recreate(controller);
+        a = controller.get();
+        pane = a.programMemory.paneContent();
+        Spinner catalog = org.robolectric.util.ReflectionHelpers.getField(a.programMemory, "programs");
+        assertNotNull("named draft selected", catalog.getSelectedItem());
+        assertEquals("ALPHA", catalog.getSelectedItem().toString());
+        control(pane, Button.class, "Apply").performClick();
+        assertTrue(java.util.Arrays.toString(MainActivity.progmemCatalog(a.registerHandle())).contains("ALPHA"));
+    }
+
+    @Test public void changedProgramOffersDraftForCopy() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("25c").create().start().resume().visible();
+        MainActivity a = controller.get();
+        long h = a.registerHandle();
+        for (int i = 0; i < 80; i++) MainActivity.tick(h, 0.05);
+        assertEquals(MainActivity.programLoad(h, "model: 25c\n01  01\n02  13 00\n", true), 0, MainActivity.programStatus());
+        View pane = a.programMemory.paneContent();
+        menu(pane, EDIT);
+        accept("model: 25c\n01  07\n02  13 00\n");
+        AlertDialog oldEditor = getLatestAlertDialog();
+        assertEquals(MainActivity.programLoad(h, "model: 25c\n01  03\n02  13 00\n", true), 0, MainActivity.programStatus());
+        controller = ActivitySessionTest.recreate(controller);
+        AlertDialog recovery = getLatestAlertDialog();
+        assertNotSame("recovery belongs to the new activity", oldEditor, recovery);
+        assertTrue(recovery.isShowing());
+        EditText text = control(recovery.getWindow().getDecorView(), EditText.class, null);
+        assertTrue("offer the old draft", text != null && text.getText().toString().contains("07"));
+        recovery.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        settle();
+        assertFalse(recovery.isShowing());
+        controller.get().programMemory.show();
+        AlertDialog editor = getLatestAlertDialog();
+        assertNotSame(recovery, editor);
+        assertTrue(editor.isShowing());
+        pane = editor.getWindow().getDecorView();
+        control(pane, Button.class, "Reload").performClick();
+        assertTrue(control(pane, ListView.class, null).getItemAtPosition(0).toString().matches("^01  0?3\\s.*"));
+    }
+
+
     private void exercise(String model, String initial, int row) throws Exception {
         MainActivity activity = ActivitySessionTest.prepared(model).create().start().resume().get();
         boolean hp41 = !model.equals("95c");
