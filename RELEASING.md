@@ -146,7 +146,7 @@ omits it). It needs Ubuntu 24.04, whose Qt and libraries the AppImage carries, w
 
 It builds the program with the system's libxml2, `-DCMAKE_BUILD_TYPE=Release -DNP_QT=ON` and never
 `-DNP_FETCH_XML=ON`, which would link a copy of libxml2 into it. Then `tools/package_linux.py`
-writes `nonpareil-plus_<version>_amd64.deb`, the AppImage's AppDir and the AppImage, every file in them with the time of its
+writes `nonpareil-plus-<version>-amd64.deb`, the AppImage's AppDir and the AppImage, every file in them with the time of its
 own last change, those of the distribution with the time in their own package: two builds of one commit on the same system give the same files, so compare their `SHA256SUMS`. The `.deb` links the distribution's Qt; the AppDir carries its own Qt, its plugins and each bundled
 package's copyright file, and Qt's LGPL-3 text and notice go in both. The `.deb`'s Depends comes from the
 program's own link list (`SO_PACKAGES` in `tools/package_linux.py`; a library with no entry stops the build).

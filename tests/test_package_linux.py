@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as tmp:
     out = work / 'out'
     out.mkdir()
     deb = pl.build_deb(files, dict.fromkeys(files, 1690000000), EPOCHS, '9.9', out, work, 1700000000)
-    check(deb.name == 'nonpareil-plus_9.9_amd64.deb', f'deb name {deb.name}')
+    check(deb.name == 'nonpareil-plus-9.9-amd64.deb', f'deb name {deb.name}')
     info = subprocess.run(['dpkg-deb', '-I', str(deb)], capture_output=True, text=True).stdout
     check('Package: nonpareil-plus' in info and 'Architecture: amd64' in info and 'libqt6widgets6' in info,
           'control data')

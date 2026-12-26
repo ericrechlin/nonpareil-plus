@@ -241,7 +241,8 @@ class Times(Folder):
         files = times_check.release_files(self.folder)
         self.assertEqual({path.name for path in files}, set(self.names()))
         self.assertEqual({kind for path, kind in files.items() if 'photo' in path.name}, {'photo', 'photo-source'})
-        for name in 'nonpareil-faceplates-classic.zip', 'nonpareil-faceplates-photo-9.99.apk', 'nonpareil-plus_1_amd64.deb':
+        for name in 'nonpareil-faceplates-classic.zip', 'nonpareil-faceplates-photo-9.99.apk', 'nonpareil-plus-1-amd64.deb', \
+                f'nonpareil-plus_{times_check.release_version(times_check.ROOT)}_amd64.deb':
             (self.folder / name).touch()
             with self.assertRaisesRegex(ValueError, 'no rule for its times: ' + re.escape(name)):
                 times_check.release_files(self.folder)
@@ -254,7 +255,7 @@ class Times(Folder):
         for name in self.names():
             (self.folder / name).touch()
         version = times_check.release_version(times_check.ROOT)
-        linux = [f'nonpareil-plus-{version}-x86_64.AppImage', f'nonpareil-plus_{version}_amd64.deb']
+        linux = [f'nonpareil-plus-{version}-x86_64.AppImage', f'nonpareil-plus-{version}-amd64.deb']
         for name in linux:
             (self.folder / name).touch()
         said = io.StringIO()

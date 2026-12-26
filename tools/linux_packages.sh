@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Build the Linux program and package it: dist/nonpareil-plus_VERSION_amd64.deb and
+# Build the Linux program and package it: dist/nonpareil-plus-VERSION-amd64.deb and
 # dist/nonpareil-plus-VERSION-x86_64.AppImage. tools/release_build.sh runs this where Qt 6 is installed.
 #
 #   tools/linux_packages.sh DOWNLOADS    DOWNLOADS holds runtime-x86_64, the AppImage runtime (fetched if missing;

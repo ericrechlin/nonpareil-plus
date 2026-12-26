@@ -47,7 +47,7 @@ def release_files(directory):
     for pac in RELEASED_PACS:   # each has its own version
         name = f'nonpareil-faceplates-{pac}-{pac_version(pac)[0]}'
         kinds.update({f'{name}.zip': pac, f'{name}.apk': pac, f'{name}-source.zip': f'{pac}-source'})
-    linux = f'nonpareil-plus-{version}-x86_64.AppImage', f'nonpareil-plus_{version}_amd64.deb'
+    linux = f'nonpareil-plus-{version}-x86_64.AppImage', f'nonpareil-plus-{version}-amd64.deb'
     found = sorted(path.name for path in directory.iterdir() if path.name not in ('SHA256SUMS', 'SOURCE-COMMIT'))
     for name in linux:
         if name in found:

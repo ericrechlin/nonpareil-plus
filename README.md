@@ -73,7 +73,7 @@ loading a program types it in as a BASIC file. See [the HP-75C](doc/package/doc/
 - **Windows**. Extract the entire `*-win64.zip` for x64 or `*-win32.zip` for x86
   and run `nonpareil.exe`. Keep the extracted directories beside the executable.
 - **Linux**. On Ubuntu 24.04, Debian 13 or newer, install the `.deb` with
-  `sudo apt install ./nonpareil-plus_<version>_amd64.deb`, then run `nonpareil-plus`
+  `sudo apt install ./nonpareil-plus-<version>-amd64.deb`, then run `nonpareil-plus`
   (or pick Nonpareil+ in the application menu). Or run the one-file `*.AppImage`:
   `chmod +x` it and start it; nothing is installed. It uses Qt 6 (see `Qt-notice.txt`).
 - **macOS**. There is no download: you build the program yourself, as described in
