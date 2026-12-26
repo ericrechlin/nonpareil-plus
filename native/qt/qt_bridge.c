@@ -1905,8 +1905,8 @@ bool npq_startup_can_load(npq_app *a) { return a && np_startup_can_load(APP(a));
 bool npq_mod_install(npq_app *a, const char *faces, const char *spec, char *why, size_t size) {
   return a && np_mod_install(APP(a), faces, spec, why, size);
 }
-bool npq_program_file_load(npq_app *a, const char *path, char *message, size_t size) {
-  return a && np_program_file_load(APP(a), path, message, size);
+bool npq_program_file_load(npq_app *a, const char *path, bool *changed, char *message, size_t size) {
+  return a && np_program_file_load(APP(a), path, changed, message, size);
 }
 
 const char *npq_lp_guise_label(npq_app *a) { return a ? APP(a)->guise_label : ""; }

@@ -50,6 +50,8 @@ bool np_hp41_raw_probe(np_app *a, const char *path, np_raw_info *out);
 bool np_hp41_import_raw_report(np_app *a, const uint8_t *code, size_t len, char *message,
                                size_t size);
 bool np_hp41_import_raw_file_report(np_app *a, const char *path, char *message, size_t size);
+/* A repeated startup file can already be present in a resumed calculator. */
+bool np_hp41_startup_raw(np_app *a, const char *path, bool *changed, char *message, size_t size);
 /* Every program in calculator memory as one .raw byte stream (Program Memory's Export All);
  * 0 without programs. */
 size_t np_hp41_all_program_bytes(np_app *a, uint8_t *out, size_t capacity);

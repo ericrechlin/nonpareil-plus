@@ -1071,6 +1071,84 @@ static void checkStartupKeys(const QString &root) {
   }
 }
 
+// A second launch can replace a saved program, or append another copy on an HP-41.
+static void checkStartupPrograms(const QString &root) {
+  const auto bytes = [](const QString &name) { QFile f(name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  const auto listing = [](npq_app *a) {
+    npq_pm *p = npq_pm_create();
+    char *s = npq_pm_open(p, a, 0) ? npq_pm_export_file(p) : nullptr;
+    QByteArray data(s ? s : "");
+    npq_free(s);
+    npq_pm_destroy(p);
+    return data;
+  };
+  QTemporaryDir dir;
+  for (bool automatic : {false, true}) for (const QString id : {"15c", "67", "41cx"}) {
+    class Start : public npq::MainWindow {
+    public:
+      using MainWindow::MainWindow;
+      QString stamp = "20260101-000000001";
+      QString backupStamp() const override { return stamp; }
+    } w(root);
+    w.setOption(NPQ_OPT_AUTOSAVE, automatic);
+    w.setOption(NPQ_OPT_EXIT_SAVE, true);
+    const QString saved = automatic ? w.autosavePath(id) : w.savedStatePath(id);
+    const QDir folder = QFileInfo(w.autosavePath(id)).dir();
+    const auto copies = [&] { return folder.entryList({id + "-saved-*.nst"}, QDir::Files); };
+    QDir().mkpath(folder.path());
+    QDir().mkpath(QFileInfo(saved).absolutePath());
+    const bool hp41 = id == "41cx";
+    const QString path = dir.filePath(id + (hp41 ? ".raw" : ".txt"));
+    const auto write = [&](int digit) {
+      QByteArray data;
+      if (hp41) {
+        data = QByteArray::fromHex("c000f400434e5411c0000d");
+        data[7] = char(0x10 + digit);
+      } else data = QString("model: %1\n001 %2 %2\n").arg(id).arg(digit).toUtf8();
+      QFile f(path);
+      CHECK(f.open(QIODevice::WriteOnly) && f.write(data) == data.size(), "write program");
+    };
+    const QString kml = catalogPath(qPrintable("/" + id + "/" + id + ".kml"));
+    CHECK(w.openDocument(kml), "open %s", qPrintable(id));
+    npq_app *a = w.face()->app();
+    if (!a) continue;
+    run(w.face(), 2);
+    write(1);
+    CHECK(w.loadStartup({}, {path}), "first program on %s", qPrintable(id));
+    CHECK(npq_state_save(a, qPrintable(saved)), "save original");
+    const QByteArray original = bytes(saved), first = listing(a);
+    CHECK(!original.isEmpty() && !first.isEmpty(), "empty original on %s", qPrintable(id));
+    CHECK(npq_state_restore(a, qPrintable(saved)), "resume original");
+    const QString copy = folder.filePath(id + "-saved-" + w.stamp + ".nst");
+    write(2);
+    QFile blocker(copy);
+    CHECK(blocker.open(QIODevice::WriteOnly) && blocker.write("held") == 4, "block backup");
+    blocker.close();
+    CHECK(!w.loadStartup({}, {path}) && bytes(copy) == "held" && listing(a) == first, "loaded without a backup on %s", qPrintable(id));
+    QFile::remove(copy);
+    CHECK(npq_state_restore(a, qPrintable(saved)), "resume after blocked backup");
+    CHECK(!w.loadStartup({}, {dir.filePath("missing")}) && copies().isEmpty() && listing(a) == first, "failed import changed %s", qPrintable(id));
+    CHECK(w.loadStartup({}, {path}) && bytes(copy) == original, "no exact backup on %s", qPrintable(id));
+    const auto code = [&] {
+      if (!hp41) return listing(a);
+      unsigned char buf[8192];
+      size_t n = npq_hp41_all_program_bytes(a, buf, sizeof buf);
+      return QByteArray((const char *)buf, n);
+    };
+    const QByteArray second = code();
+    CHECK(hp41 ? second.count("CNT") == 2 : second != first, "changed program was ignored on %s", qPrintable(id));
+    CHECK(npq_state_save(a, qPrintable(saved)) && npq_state_restore(a, qPrintable(saved)), "resume replacement");
+    w.stamp = "20260101-000000002";
+    CHECK(w.loadStartup({}, {path}), "repeat refused on %s", qPrintable(id));
+    CHECK(code() == second, "repeat changed the program on %s", qPrintable(id));
+    CHECK(copies().size() == 1, "extra backup on %s", qPrintable(id));
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    for (const QString &name : copies()) QFile::remove(folder.filePath(name));
+    QFile::remove(saved);
+  }
+}
+
 // A program that is running when another calculator comes, with Auto Save Files on: the save made for the change is of that moment.
 static void checkRunningChange(const QString &root) {
   auto *w = new npq::MainWindow(root);
@@ -3510,6 +3588,10 @@ int main(int argc, char **argv) {
     checkReplacedInFront(root);
     checkReplacedState(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-startup-programs") {
+    checkStartupPrograms(root);
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-startup") {

@@ -71,7 +71,7 @@ bool np_editor_apply(np_program_editor *e, const char *snapshot);
 /* Load a Program Memory Import file into calculator memory. HP-41 .raw is
    imported as user code; every other accepted listing is imported and applied.
    MESSAGE says what happened or why nothing changed. */
-bool np_program_file_load(np_app *a, const char *path, char *message, size_t size);
+bool np_program_file_load(np_app *a, const char *path, bool *changed, char *message, size_t size);
 bool np_editor_history(np_program_editor *e, bool redo);
 const char *np_editor_action(const np_program_editor *e, bool redo);
 /* Text bridge for Java and JavaScript. A failed command returns NULL;

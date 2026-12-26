@@ -4300,6 +4300,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
       }
       if(nmods||nprograms) {
         int plugged=1;
+        const bool keep=nprograms && np_used(app);
         if(nprograms&&!np_startup_can_load(app)) {
           MessageBoxA(w,"Switch the calculator on or stop the running program, then use File > Program Memory.","Command line",MB_ICONERROR);
           plugged=0;
@@ -4311,11 +4312,29 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
             plugged=0;break;
           }
         }
-        if(plugged) for(int i=0;i<nprograms;i++) {
-          char message[256]="";
-          if(!np_program_file_load(app,programs[i],message,sizeof message)) {
-            MessageBoxA(w,message[0]?message:"The program could not be loaded.","Command line",MB_ICONERROR);
-            break;
+        if(plugged && nprograms) {
+          char copy[4400]="",message[256]="";
+          bool loaded=false,ok=true;
+          /* A resumed exit save may belong to an earlier session. Keep the
+             calculator in front, as Open State does for unsaved work. */
+          if(keep && !front_keep(copy,sizeof copy)) {
+            MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Nothing was imported.",
+                        "Command line",MB_ICONERROR);
+          } else {
+            for(int i=0;i<nprograms;i++) {
+              bool changed=false;
+              ok=np_program_file_load(app,programs[i],&changed,message,sizeof message);
+              if(!ok)break;
+              loaded|=changed;
+            }
+            if(*copy && !loaded)DeleteFileA(copy);
+            if(*copy && loaded) {
+              char kept[4600];
+              replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,copy);
+              snprintf(kept,sizeof kept,"The saved state was kept as:\n%s\n\nFile > Open State opens it.",copy);
+              MessageBoxA(w,kept,"Command line",MB_OK);
+            }
+            if(!ok)MessageBoxA(w,message[0]?message:"The program could not be loaded.","Command line",MB_ICONERROR);
           }
         }
       }

@@ -1160,16 +1160,33 @@ bool MainWindow::loadStartup(const QStringList &mods, const QStringList &program
     if (!npq_mod_install(a, facesRoot_.toUtf8().constData(), mod.toUtf8().constData(), why, sizeof why))
       return fail(why[0] ? QString::fromUtf8(why) : tr("The module could not be plugged in."));
   }
+  QString copy;
+  const QString model = modelId();
+  if (!programs.isEmpty() && !keepReplaced(model, QString(), &copy))
+    return fail(tr("Cannot keep the state of the HP-%1. Check the free space.").arg(model.toUpper()));
+  bool loaded = false;
+  QString error;
   for (const QString &program : programs) {
     char message[256] = "";
-    if (!npq_program_file_load(a, program.toUtf8().constData(), message, sizeof message))
-      return fail(message[0] ? QString::fromUtf8(message) : tr("The program could not be loaded."));
+    bool changed = false;
+    if (!npq_program_file_load(a, program.toUtf8().constData(), &changed, message, sizeof message)) {
+      error = message[0] ? QString::fromUtf8(message) : tr("The program could not be loaded.");
+      break;
+    }
+    loaded |= changed;
+  }
+  if (!copy.isEmpty()) {
+    if (!loaded) QFile::remove(copy);
+    else {
+      pruneReplaced(model, QString(), copy);
+      notice(tr("Command line"), tr("The saved state was kept as:\n%1\n\nFile > Open State opens it.").arg(copy), false);
+    }
   }
   if (!mods.isEmpty() || !programs.isEmpty()) {
     face_->refresh();
     if (programMemory_ && programMemory_->isVisible()) programMemory_->refresh();
   }
-  return true;
+  return error.isEmpty() || fail(error);
 }
 
 void MainWindow::dragEnterEvent(QDragEnterEvent *e) {

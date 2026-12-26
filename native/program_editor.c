@@ -1327,7 +1327,23 @@ static bool make_snapshot_path(char *path, size_t size) {
 #endif
 }
 
-bool np_program_file_load(np_app *a, const char *path, char *message, size_t size) {
+/* A read of fixed-size program memory includes every cleared step. Compare
+   short listings without that padding, retaining any notes on those steps. */
+static char *startup_listing(const np_program_editor *e) {
+  if (!e->draft) return NULL;
+  const char *fill = NULL;
+  if (!strcmp(e->model, "67")) fill = "84";                 /* R/S */
+  else if (!strcmp(e->model, "97")) fill = "51";            /* R/S */
+  else if (!strcmp(e->model, "25") || !strcmp(e->model, "25c")) fill = "13 00";
+  np_editor_draft d = *e->draft;
+  while (fill && d.count && !strcmp(d.row[d.count - 1].codes, fill) &&
+         !np_listing_note_at(&d.notes, d.slot, d.count))
+    d.count--;
+  return export_v1(e, &d);
+}
+
+bool np_program_file_load(np_app *a, const char *path, bool *changed, char *message, size_t size) {
+  if (changed) *changed = false;
   if (message && size)
     message[0] = 0;
   if (!a) {
@@ -1346,7 +1362,7 @@ bool np_program_file_load(np_app *a, const char *path, char *message, size_t siz
     return false;
   }
   if ((np_capabilities(a) & NP_CAP_HP41) && path_ends_raw(path))
-    return np_hp41_import_raw_file_report(a, path, message, size);
+    return np_hp41_startup_raw(a, path, changed, message, size);
 
   FILE *f = fopen(path, "rb");
   if (!f) {
@@ -1389,9 +1405,20 @@ bool np_program_file_load(np_app *a, const char *path, char *message, size_t siz
 
   np_program_editor editor = {0};
   bool ok = np_editor_open(&editor, a, 0);
+  char *before = changed && ok ? startup_listing(&editor) : NULL;
   if (ok)
     ok = np_editor_import(&editor, listing);
   free(listing);
+  if (before) {
+    char *after = ok ? startup_listing(&editor) : NULL;
+    bool same = after && !strcmp(before, after);
+    free(before);
+    free(after);
+    if (same) {
+      np_editor_close(&editor);
+      return true;
+    }
+  }
   char snapshot[4096] = "";
   if (ok && editor.kind == NP_PROGMEM_NO_CATALOG && !make_snapshot_path(snapshot, sizeof snapshot)) {
     ok = false;
@@ -1399,6 +1426,7 @@ bool np_program_file_load(np_app *a, const char *path, char *message, size_t siz
   }
   if (ok)
     ok = np_editor_apply(&editor, snapshot);
+  if (changed) *changed = ok;
   if (snapshot[0] && !editor.snapshot_retained)
     remove(snapshot);
   if (message && size)

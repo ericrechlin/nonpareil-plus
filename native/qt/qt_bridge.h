@@ -658,7 +658,7 @@ void npq_headless_usage(void);
 int npq_headless_run(int argc, char *const *argv, const char *default_faces);
 bool npq_startup_can_load(npq_app *a);
 bool npq_mod_install(npq_app *a, const char *faces, const char *spec, char *why, size_t size);
-bool npq_program_file_load(npq_app *a, const char *path, char *message, size_t size);
+bool npq_program_file_load(npq_app *a, const char *path, bool *changed, char *message, size_t size);
 
 #ifdef __cplusplus
 }

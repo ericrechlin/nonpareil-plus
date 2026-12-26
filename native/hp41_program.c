@@ -455,7 +455,40 @@ bool np_hp41_import_raw_report(np_app *a, const uint8_t *code, size_t len, char 
   }
   return ok;
 }
-bool np_hp41_import_raw_file_report(np_app *a, const char *path, char *message, size_t size) {
+/* Compare the bytes the importer stores, independent of relocation and the
+   ROM's compiled branch offsets. Text, labels and instruction operands count. */
+static void unrelocate(uint8_t *code, size_t n) {
+  decoder d = {FIRST, 0};
+  for (size_t i = 0; i < n; i++) {
+    switch (decode(&d, code[i])) {
+    case GLOBAL1: code[i] = 0xc0; break;
+    case GLOBAL2: case GLOBAL_KEYCODE: case LOCAL2: case TRIPLE2: code[i] = 0; break;
+    case GLOBAL_END: code[i] = 0x0d; break;
+    case TRIPLE1: code[i] &= 0xf0; break;
+    case TRIPLE3: code[i] &= 0x7f; break;
+    }
+  }
+}
+static bool already_loaded(np_app *a, const uint8_t *code, size_t n) {
+  uint8_t memory[8192], wanted[8192];
+  np_raw_info info;
+  if (!n || n > sizeof wanted || classify(code, n, &info) == NP_RAW_INVALID) return false;
+  n = info.program_bytes;
+  size_t used = read_code_open(a, memory, true, NULL);
+  if (used < n) return false;
+  memcpy(wanted, code, n);
+  unrelocate(wanted, n);
+  unrelocate(memory, used);
+  decoder d = {FIRST, 0};
+  bool start = true;
+  for (size_t i = 0; i <= used - n; i++) {
+    if (start && !memcmp(memory + i, wanted, n)) return true;
+    if (start && !memory[i]) continue;
+    start = decode(&d, memory[i]) == GLOBAL_END;
+  }
+  return false;
+}
+bool np_hp41_startup_raw(np_app *a, const char *path, bool *changed, char *message, size_t size) {
   uint8_t code[8192];
   char detail[256] = "";
   size_t length = read_program_file(path, code, detail, sizeof detail);
@@ -463,12 +496,20 @@ bool np_hp41_import_raw_file_report(np_app *a, const char *path, char *message, 
     snprintf(message, size, "%s", detail);
     return false;
   }
+  if (changed && already_loaded(a, code, length)) {
+    *changed = false;
+    return true;
+  }
   bool ok = np_hp41_import_raw_report(a, code, length, message, size);
+  if (changed) *changed = ok;
   if (ok && *detail && message && size) {
     size_t used = strlen(message);
     snprintf(message + used, size - used, " Warning: %s", detail);
   }
   return ok;
+}
+bool np_hp41_import_raw_file_report(np_app *a, const char *path, char *message, size_t size) {
+  return np_hp41_startup_raw(a, path, NULL, message, size);
 }
 static bool import_raw_bytes(np_app *a, const uint8_t *code, size_t len, bool write) {
   if (!code || !len || len > 8192)

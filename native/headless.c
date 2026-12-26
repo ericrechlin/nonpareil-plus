@@ -1145,7 +1145,7 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
 
   for (int i = 0; i < nprograms; i++) {
     char message[256] = "";
-    if (!np_program_file_load(a, programs[i], message, sizeof message)) {
+    if (!np_program_file_load(a, programs[i], NULL, message, sizeof message)) {
       fprintf(stderr, "headless: failed to load program '%s'%s%s\n", programs[i],
               message[0] ? ": " : "", message);
       status = 2;
