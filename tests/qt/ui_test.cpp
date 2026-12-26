@@ -552,6 +552,14 @@ static void answerWhenAsked(QMessageBox::StandardButton button, bool *asked) {
   poll->start(50);
 }
 
+#ifdef Q_OS_LINUX
+static int audioStarts;
+extern "C" bool __real_npq_audio_start();
+extern "C" bool __wrap_npq_audio_start() {
+  ++audioStarts;
+  return __real_npq_audio_start();
+}
+#endif
 static bool g_expectSettings = false;
 // File > Settings offers Allow Beep for a calculator with a beeper only, under that name (as on Windows).
 static void checkSettingsDialog(const QString &root) {
@@ -593,6 +601,23 @@ static void checkSettingsDialog(const QString &root) {
   };
   look(p35, false, "settings-35.png");
   look(p41, true, "settings-41cx.png");
+#ifdef Q_OS_LINUX
+  // --no-sound still applies after OK, including while Allow Beep is hidden.
+  const bool saved = npq::settings().value("sound", true).toBool();
+  npq::settings().setValue("sound", true);
+  const int before = audioStarts;
+  w.setSoundEnabled(false);
+  for (const QString &path : {catalogPath("/15c/15c.kml"), p41}) {
+    w.openDocument(path);
+    bool accepted = false;
+    QTimer::singleShot(0, &w, [&] {
+      if (auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) { accepted = true; dialog->accept(); }
+    });
+    open->trigger();
+    CHECK(accepted && audioStarts == before && npq::settings().value("sound").toBool(), "Settings cancelled --no-sound");
+  }
+  npq::settings().setValue("sound", saved);
+#endif
 }
 
 static void checkSettings(const QString &root) {

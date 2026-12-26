@@ -97,7 +97,7 @@ int main(int argc, char **argv) {
     if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) return 0;
   }
   npq::MainWindow window(root);
-  window.setSoundEnabled(!parser.isSet(quiet) && npq::settings().value("sound", true).toBool());
+  window.setSoundEnabled(!parser.isSet(quiet));
   QStringList args = parser.positionalArguments();
   if (parser.isSet(model)) args.prepend(parser.value(model));
   if (!args.isEmpty()) {

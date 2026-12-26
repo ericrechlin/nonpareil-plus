@@ -196,7 +196,13 @@ void MainWindow::tick() {
   if (sound_) npq_audio_pump();
 }
 
-void MainWindow::setSoundEnabled(bool on) {
+void MainWindow::setSoundEnabled(bool allowed) {
+  soundAllowed_ = allowed;
+  applySound();
+}
+
+void MainWindow::applySound() {
+  const bool on = soundAllowed_ && settings().value("sound", true).toBool();
   sound_ = on && npq_audio_start();
   if (!on) npq_audio_stop();
 }
@@ -2981,7 +2987,7 @@ void MainWindow::showSettings() {
   if (dialog.exec() != QDialog::Accepted) return;
   for (const auto &box : boxes) setOption(box.first, box.second->isChecked());
   settings().setValue("sound", sound->isChecked());
-  setSoundEnabled(sound->isChecked());
+  applySound();
   setHostClock(clock->isChecked());
   setBluePrint(blue->isChecked());
   setKeyboardAlphabetic(keys->currentIndex() == 1);

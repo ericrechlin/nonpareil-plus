@@ -158,7 +158,7 @@ public:
   bool proportionsHeld() const;   // Keep Proportions, with Ctrl switching it, as a resize uses it
   void setSnapInEvent(bool on) { snapInEvent_ = on; }   // false: only the snap after the drag (a compositor that ignores the size set in the event)
   QString facesRoot() const { return facesRoot_; }
-  void setSoundEnabled(bool on);
+  void setSoundEnabled(bool allowed);   // process override, independent of Allow Beep
   bool option(unsigned bit) const;               // a Settings check box (NPQ_OPT_*)
   void setOption(unsigned bit, bool on);
   QString savedStatePath(const QString &model) const;   // where Auto Save On Exit keeps a model's state
@@ -311,6 +311,8 @@ private:
   void rebuildZoomSizes();
   QActionGroup *speeds_ = nullptr;
   QList<QAction *> needsCalculator_;
+  void applySound();
+  bool soundAllowed_ = true;
   bool sound_ = false;
   PaperWindow *paper_ = nullptr;
   BackLabelWindow *backLabel_ = nullptr;
