@@ -7187,11 +7187,8 @@ function hp75LoadChoose(fileName, source, files) {
 async function hp75LoadFile(file) {
   if (!currentModel || cCall('hp75_pod') === -1 || !file) return;
   const bytes = new Uint8Array(await file.arrayBuffer());
-  try { M.FS.mkdir(HP75_DIR); } catch (e) { /* exists */ }
-  const scratch = HP75_DIR + '/.load';
-  M.FS.writeFile(scratch, bytes);
-  let listing;
-  try { listing = withStr(scratch, p => text('hp75_load_read', p)); } finally { M.FS.unlink(scratch); }
+  // A plain BASIC listing takes its name from the file when it has no name header.
+  const listing = withStaged(file.name, bytes, path => withStr(path, p => text('hp75_load_read', p)));
   if (listing.startsWith('!')) { await confirmAction('Load program', file.name + ': ' + listing.slice(1), [], 'OK'); return; }
   const [source, ...lines] = listing.split('\n').filter(Boolean);
   const files = lines.map(line => {

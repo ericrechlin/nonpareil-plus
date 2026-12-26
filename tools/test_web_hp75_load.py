@@ -66,6 +66,17 @@ def replace(page):
     print('PASS each of three programs in memory is replaced or kept as answered')
 
 
+def plain_listings(page):
+    for name in ('HELLO', 'OTHER'):
+        page.set_input_files('#hp75-load-file', {
+            'name': name + '.txt', 'mimeType': 'text/plain', 'buffer': b'10 DISP 1\n20 END\n'})
+        page.wait_for_selector('#confirm-dialog[open]')
+        result = page.locator('#confirm-message').inner_text()
+        assert name in result and not page.locator('#confirm-replace').is_visible(), result
+        page.click('#confirm-cancel')
+    print('PASS plain BASIC listings keep separate names')
+
+
 def unread_image(page):
     """An aborted lookup of an unmounted disc must not authorize replacing it."""
     def upload(data):
@@ -169,6 +180,7 @@ def main():
             page.click('#hp75-load-cancel')
             print(f'PASS Load program lists all {count} files')
         replace(page)
+        plain_listings(page)
         unread_image(page)
         new_medium(page)
 
