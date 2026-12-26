@@ -113,6 +113,8 @@ int np_ports_for_count_layout(const np_port_module *modules, const int *saved, u
    change since 0.16, the calculator is turned off, changed and turned on
    again, keeping Continuous Memory as the hardware does (hp41_power.h). */
 bool np_module_install(np_app *a, const char *path, int port, char *why, size_t size);
+/* At startup only, into an empty port without cycling the power. */
+bool np_module_install_startup(np_app *a, const char *path, int port, char *why, size_t size);
 /* Move the module in port from to port to, swapping with any module there,
    as above (a moved memory module comes back blank). Checks the rules first. */
 bool np_module_move_to(np_app *a, int from, int to, char *why, size_t size);

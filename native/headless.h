@@ -18,8 +18,8 @@ void np_headless_usage(FILE *f);
    when argv has no --faceplates. Returns a process exit status. */
 int np_headless_run(int argc, char *const *argv, const char *default_faces);
 
-/* Advance until the calculator is idle and a cold-start message is cleared. */
-bool np_calculator_ready(struct np_app *a, int timeout_s);
+/* Before loading startup files with a window. Never advances a saved calculator. */
+bool np_startup_can_load(struct np_app *a);
 
 /* Plug an HP-41 module from --mod PATH[:PORT]. FACES is the faceplates folder
    used to find a bundled module by leaf name. */

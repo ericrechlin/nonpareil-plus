@@ -1901,7 +1901,7 @@ void npq_headless_usage(void) { np_headless_usage(stdout); }
 int npq_headless_run(int argc, char *const *argv, const char *default_faces) {
   return np_headless_run(argc, argv, default_faces);
 }
-bool npq_calculator_ready(npq_app *a, int timeout_s) { return a && np_calculator_ready(APP(a), timeout_s); }
+bool npq_startup_can_load(npq_app *a) { return a && np_startup_can_load(APP(a)); }
 bool npq_mod_install(npq_app *a, const char *faces, const char *spec, char *why, size_t size) {
   return a && np_mod_install(APP(a), faces, spec, why, size);
 }

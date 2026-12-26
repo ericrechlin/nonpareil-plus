@@ -111,7 +111,13 @@ static int kept_messages;
 static char kept_message[5000];
 static void closing_timer(HWND w);
 static int closing_note_seen;
+static int startup_notices;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
+  if ((!strcmp(scenario, "startup-error") || !strcmp(scenario, "startup-off")) && !strcmp(title, "Command line")) {
+    printf("%s: %s\n", title, text);
+    startup_notices++;
+    return IDOK;
+  }
   if (!strcmp(scenario, "running-change-41") && !strcmp(title, "Auto Save On Exit")) {
     closing_timer(w);
     return IDOK;
@@ -423,7 +429,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 /* The cases that take the host-prepared tree for the release's "calculators" folder. */
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
-    "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument",
+    "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
     "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
@@ -1037,6 +1043,42 @@ static int state_replaced(HWND w) {
   printf("after the next opening: %d copies%s\n", count, !there && count == 5 ? "" : ": WRONG");
   return failures + (there || count != 5);
 }
+/* Saving a dark display or an error, then launching with a file, must not type a key. */
+static char startup_display[80];
+static const char *startup_listing_path;
+static void startup_state(const char *path) {
+  const bool off = !strcmp(scenario, "startup-off");
+  startup_listing_path = off ? "build/np-start-off.txt" : "build/np-start-error.txt";
+  FILE *listing = fopen(startup_listing_path, "wb");
+  require(listing && fprintf(listing, "model: %s\n001 1 1\n", off ? "12c" : "15c") > 0 &&
+          !fclose(listing), "write listing");
+  np_app *a = np_open(off ? "build/all-calculators/12c/12c.kml" : "build/all-calculators/15c/15c.kml");
+  require(a != NULL, "open Voyager");
+  for (int i = 0; i < 30; i++) np_tick(a, .1);
+  bool dark = !np_display_text(a)[strspn(np_display_text(a), " ")];
+  if (dark && !off) {
+    sim_key(a->sim, 41, true); np_tick(a, .08); sim_key(a->sim, 41, false);
+    for (int j = 0; j < 10; j++) np_tick(a, .1);
+  }
+  const int keys[] = {35, 37, 36, 47, 10};
+  for (int i = 0; i < (off ? !dark : 5); i++) {
+    int code = off ? 41 : keys[i];
+    sim_key(a->sim, code, true);
+    np_tick(a, .08);
+    sim_key(a->sim, code, false);
+    for (int j = 0; j < 5; j++) np_tick(a, .1);
+  }
+  snprintf(startup_display, sizeof startup_display, "%s", np_display_text(a));
+  require(off ? !startup_display[strspn(startup_display, " ")] : strstr(startup_display, "Error") != NULL, "saved display");
+  require(np_state_save(a, path), "save Voyager");
+  np_close(a);
+}
+static int startup_keys(HWND w) {
+  (void)w;
+  printf("%s display: '%s' -> '%s'\n", scenario, startup_display, np_display_text(app));
+  return startup_notices != 1 || strcmp(startup_display, np_display_text(app)) != 0;
+}
+
 /* nonpareil.exe FILE.nst, as a double click in Explorer starts it. */
 static int state_argument(HWND w) {
   (void)w;
@@ -5513,6 +5555,8 @@ static const struct review_case {
   {"state-replaced",L"build/all-calculators/35-adaptive/35.kml",state_replaced},
   {"state-front-25",L"build/all-calculators/25/25.kml",state_front},
   {"state-dump-41",L"build/all-calculators/41cv/41cv.kml",state_dump},
+  {"startup-off",L"build/np-start-off.nst /program build/np-start-off.txt",startup_keys},
+  {"startup-error",L"build/np-start-error.nst /program build/np-start-error.txt",startup_keys},
   {"state-argument",L"build/np-review-argument.nst",state_argument},
   {"module-resume",L"build/all-calculators/41cv/41cv.kml",module_resume},
   {"back-window",L"build/all-calculators/15c-adaptive/15c.kml",back_window_case},
@@ -5592,8 +5636,13 @@ int main(int argc, char **argv) {
   require(station && SetProcessWindowStation(station), "private window station");
   HDESK desktop = CreateDesktopA(name,NULL,NULL,0,GENERIC_ALL,NULL);
   require(desktop && SetThreadDesktop(desktop), "private desktop");
+  if (selected->run == startup_keys) startup_state(!strcmp(scenario, "startup-off") ? "build/np-start-off.nst" : "build/np-start-error.nst");
   if (!strcmp(scenario,"state-argument")) state_of_a_25("build/np-review-argument.nst");
   audit_application_main(GetModuleHandle(NULL),NULL,NULL,SW_SHOWNORMAL);
+  if (selected->run == startup_keys) {
+    DeleteFileA(!strcmp(scenario, "startup-off") ? "build/np-start-off.nst" : "build/np-start-error.nst");
+    DeleteFileA(startup_listing_path);
+  }
   if (!strcmp(scenario,"state-argument")) DeleteFileA("build/np-review-argument.nst");
   SHFILEOPSTRUCTA cleanup = {0};
   cleanup.wFunc = FO_DELETE;

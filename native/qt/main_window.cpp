@@ -1153,13 +1153,13 @@ bool MainWindow::loadStartup(const QStringList &mods, const QStringList &program
       return fail(tr("No calculator is open."));
     return true;
   }
+  if (!programs.isEmpty() && !npq_startup_can_load(a))
+    return fail(tr("Switch the calculator on or stop the running program, then use File > Program Memory."));
   for (const QString &mod : mods) {
     char why[200] = "";
     if (!npq_mod_install(a, facesRoot_.toUtf8().constData(), mod.toUtf8().constData(), why, sizeof why))
       return fail(why[0] ? QString::fromUtf8(why) : tr("The module could not be plugged in."));
   }
-  if ((!mods.isEmpty() || !programs.isEmpty()) && !npq_calculator_ready(a, 60))
-    return fail(tr("The calculator did not become ready."));
   for (const QString &program : programs) {
     char message[256] = "";
     if (!npq_program_file_load(a, program.toUtf8().constData(), message, sizeof message))

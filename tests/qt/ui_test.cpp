@@ -7,6 +7,8 @@ extern "C" {
 }
 #include "face_widget.h"
 extern "C" {   // running_41.c
+void ui_startup_key(npq_app *a, int key);
+bool ui_startup_stack(npq_app *a, uint64_t stack[4]);
 bool ui_running_41_start(npq_app *a);
 double ui_running_41_count(npq_app *a);
 double ui_running_41_saved(const char *kml, const char *file);
@@ -1022,6 +1024,51 @@ static void checkCloseQuestion(const QString &root) {
   w->setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
   w->setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
   delete w;
+}
+
+// Startup files must not type on a restored calculator, even to clear an error or turn it on.
+static void checkStartupKeys(const QString &root) {
+  QTemporaryDir dir;
+  for (const QString id : {"15c", "12c", "41cx", "41cv"}) {
+    npq::MainWindow w(root);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    CHECK(w.openDocument(catalogPath(qPrintable("/" + id + "/" + id + ".kml"))), "open %s", qPrintable(id));
+    npq_app *a = w.face()->app();
+    if (!a) continue;
+    run(w.face(), 2);
+    if (id == "15c") {
+      if (!displayLit(w.face())) ui_startup_key(a, 41);
+      for (int key : {35, 37, 36, 47, 10}) ui_startup_key(a, key);
+      CHECK(display(w.face()).contains("Error"), "expected Error, got %s", qPrintable(display(w.face())));
+    } else if (id == "12c") {
+      if (displayLit(w.face())) ui_startup_key(a, 41);
+      CHECK(!displayLit(w.face()), "the 12C is still on");
+    } else if (id == "41cx") {
+      for (int key : {44, 72, 41, 73, 41, 74, 41, 62, 41, 82, 81}) ui_startup_key(a, key);
+    } else {
+      CHECK(ui_running_41_start(a), "the counting program did not start");
+    }
+    const QByteArray path = dir.filePath(id + ".nst").toUtf8();
+    CHECK(npq_state_save(a, path.constData()) && npq_state_restore(a, path.constData()), "restore %s", qPrintable(id));
+    const QString before = display(w.face());
+    uint64_t stack[4], after[4];
+    if (id.startsWith("41")) CHECK(ui_startup_stack(a, stack), "read stack");
+    QElapsedTimer timer;
+    timer.start();
+    if (id.startsWith("41")) {
+      CHECK(w.loadStartup({"MATH.MOD"}, {}), "plug MATH");
+    } else {
+      QFile file(dir.filePath("program.txt"));
+      const QByteArray data = "model: " + id.toUtf8() + "\n001 1 1\n";
+      CHECK(file.open(QIODevice::WriteOnly) && file.write(data) == data.size(), "write program");
+      file.close();
+      CHECK(!w.loadStartup({}, {file.fileName()}), "loaded on a dark or error display");
+    }
+    CHECK(timer.elapsed() < 1000, "startup waited %lld ms on %s", (long long)timer.elapsed(), qPrintable(id));
+    CHECK(display(w.face()) == before, "%s startup changed '%s' to '%s'", qPrintable(id), qPrintable(before), qPrintable(display(w.face())));
+    if (id.startsWith("41"))
+      CHECK(ui_startup_stack(a, after) && !memcmp(stack, after, sizeof stack), "%s startup changed the stack", qPrintable(id));
+  }
 }
 
 // A program that is running when another calculator comes, with Auto Save Files on: the save made for the change is of that moment.
@@ -3463,6 +3510,10 @@ int main(int argc, char **argv) {
     checkReplacedInFront(root);
     checkReplacedState(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-startup") {
+    checkStartupKeys(root);
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-running") {

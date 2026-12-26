@@ -4300,15 +4300,18 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
       }
       if(nmods||nprograms) {
         int plugged=1;
-        for(int i=0;i<nmods;i++) {
+        if(nprograms&&!np_startup_can_load(app)) {
+          MessageBoxA(w,"Switch the calculator on or stop the running program, then use File > Program Memory.","Command line",MB_ICONERROR);
+          plugged=0;
+        }
+        for(int i=0;plugged&&i<nmods;i++) {
           char why[200]="";
           if(!np_mod_install(app,calculators_root,mods[i],why,sizeof why)) {
             MessageBoxA(w,why[0]?why:"The module could not be plugged in.","Command line",MB_ICONERROR);
             plugged=0;break;
           }
         }
-        if(plugged&&!np_calculator_ready(app,60)) MessageBoxA(w,"The calculator did not become ready.","Command line",MB_ICONERROR);
-        else if(plugged) for(int i=0;i<nprograms;i++) {
+        if(plugged) for(int i=0;i<nprograms;i++) {
           char message[256]="";
           if(!np_program_file_load(app,programs[i],message,sizeof message)) {
             MessageBoxA(w,message[0]?message:"The program could not be loaded.","Command line",MB_ICONERROR);

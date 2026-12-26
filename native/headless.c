@@ -857,7 +857,7 @@ static bool same_module_file(const char *left, const char *right) {
 
 /* The command line requests a configuration. Unlike the port editor, it must
    neither replace another module nor move one that came back with a state. */
-static bool install_module(np_app *a, const mod_arg_t *mod, char *why, size_t size) {
+static bool install_module(np_app *a, const mod_arg_t *mod, char *why, size_t size, bool window) {
   for (int port = 1; port <= 4; port++) {
     plugin_module_t *m = plugin_module_get_by_port(a->sim, port);
     if (!m || !same_module_file(plugin_module_get_path(m), mod->path)) continue;
@@ -868,7 +868,9 @@ static bool install_module(np_app *a, const mod_arg_t *mod, char *why, size_t si
     if (why && size) snprintf(why, size, "Port %d is already in use.", port);
     return false;
   }
-  return port >= 1 && np_module_install(a, mod->path, port, why, size);
+  if (port < 1) return false;
+  return window ? np_module_install_startup(a, mod->path, port, why, size)
+                : np_module_install(a, mod->path, port, why, size);
 }
 
 bool np_mod_install(np_app *a, const char *faces, const char *spec, char *why, size_t size) {
@@ -887,14 +889,30 @@ bool np_mod_install(np_app *a, const char *faces, const char *spec, char *why, s
     free(mod.path);
     return false;
   }
-  bool ok = install_module(a, &mod, why, size);
+  bool ok = install_module(a, &mod, why, size, true);
   if (!ok && why && size && !why[0])
     snprintf(why, size, "Failed to load module '%s'.", spec);
   free(mod.path);
   return ok;
 }
 
-bool np_calculator_ready(np_app *a, int timeout_s) {
+bool np_startup_can_load(np_app *a) {
+  if (!a || !a->sim) return false;
+  calcdef_t *def = sim_get_calcdef(a->sim);
+  if (!np_used(a)) {
+    /* A new HP-41 needs its ROM to lay out RAM for the RAW importer. */
+    if (calcdef_get_platform(def) == PLATFORM_COCONUT) run_seconds(a, 1.5);
+    return true;
+  }
+  /* The listing loader can power up a dark calculator and clear an error.
+     Leave the resumed calculator alone in these cases. */
+  const char *lcd = np_display_text(a);
+  return lcd && !blank_display(lcd) && !strstr(lcd, "Error") && !strstr(lcd, "ERROR") &&
+         !strstr(lcd, "SEE 1") && !strstr(lcd, "5EE 1") &&
+         !(calcdef_get_arch(def) == ARCH_NUT && nut_awake(a->sim));
+}
+
+static bool np_calculator_ready(np_app *a, int timeout_s) {
   if (!a || !a->sim)
     return false;
   calcdef_t *calcdef = sim_get_calcdef(a->sim);
@@ -1104,7 +1122,7 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
       status = 2;
       goto done;
     }
-    if (!install_module(a, &mods[i], why, sizeof why)) {
+    if (!install_module(a, &mods[i], why, sizeof why, false)) {
       fprintf(stderr, "headless: failed to load module '%s'%s%s\n", mods[i].path,
               why[0] ? ": " : "", why);
       status = 2;
