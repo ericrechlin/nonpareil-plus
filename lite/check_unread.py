@@ -251,75 +251,25 @@ def readable_again(browser, file, session, output):
 
 
 @case
-def set_aside_and_back(browser, file, session, output):
-    """The calculator set aside can be opened again, and the one in front takes its place, each time"""
+def set_aside_stays(browser, file, session, output):
+    """What was set aside is never dropped: not by a load, a key, New Calculator or an empty store"""
     c = with_session(browser, file, session)
-    assert not c.page.locator('#aside-open').is_visible()
-    c.page.click('#settings-link')
-    assert not c.page.locator('#aside-open').is_visible(), 'offered with nothing set aside'
-    c.note({'aside': session})
-    c.page.evaluate('localStorage.removeItem(stateKey)')
-    c.note({'stored': False})
+    kept = {'aside': json.dumps({**json.loads(session), 'speed': 2}), 'swap': session, 'earlier': [session]}
+    c.note(kept)
+    held = lambda: {name: c.note().get(name) for name in kept}
     c.again()
-    shown = c.new_key()
-    for expected, other in (('42', shown), (shown, '42'), ('42', shown)):
-        front, aside = c.stored(), c.note()['aside']
-        c.page.click('#settings-link')
-        if output and expected == '42':
-            c.page.screenshot(path=str(output / 'lite-aside.png'))
-        # The one in front is saved once more before the change: what counts is the last text written for it.
-        c.page.evaluate("""() => {
-          const set = Storage.prototype.setItem;
-          sessionStorage.removeItem('writes');
-          Storage.prototype.setItem = function (key, value) {
-            if (this === localStorage && key === stateKey)
-              set.call(sessionStorage, 'writes', JSON.stringify([...JSON.parse(sessionStorage.getItem('writes') || '[]'), value]));
-            return set.call(this, key, value);
-          };
-        }""")
-        c.page.click('#aside-open')
-        c.from_now()
-        c.page.click('#confirm-action')
-        c.page.wait_for_timeout(500)
-        c.settle()
-        c.expect(1, expected)
-        writes = [front, *c.page.evaluate("JSON.parse(sessionStorage.getItem('writes'))")]
-        assert writes.pop() == aside, 'the last thing written is not the calculator that was set aside'
-        front = writes.pop()
-        assert c.stored() == aside, 'another calculator is stored than the one that was set aside'
-        assert c.note()['aside'] == front and 'swap' not in c.note(), 'the one in front is not set aside'
-    # New Calculator deletes the one in front only.
-    aside = c.note()['aside']
+    assert held() == kept, 'dropped at a load'
+    c.key()
+    c.again()
+    assert held() == kept, 'dropped after a key'
     c.page.click('#settings-link')
     c.page.click('#reset')
     c.page.click('#confirm-action')
     c.page.wait_for_timeout(500)
-    assert c.stored() is None and c.note()['aside'] == aside
+    assert c.stored() is None and held() == kept and not c.note().get('stored'), 'dropped by New Calculator'
     c.again()
-    assert c.note()['aside'] == aside
-    c.page.click('#settings-link')
-    assert c.page.locator('#aside-open').is_visible()
-
-
-@case
-def set_aside_cut_short(browser, file, session, output):
-    """The browser ends between the two writes of that change: both calculators are still there"""
-    c = with_session(browser, file, session)
-    front = c.stored()
-    other = json.dumps({**json.loads(session), 'speed': 2})
-    for stored, aside in ((front, other), (other, front)):   # before and after the second write
-        c.note({'aside': other, 'swap': front})
-        c.page.evaluate("text => { heldBack = true; localStorage.setItem(stateKey, text); }", stored)
-        c.again()
-        assert c.stored() == stored and c.note()['aside'] == aside and 'swap' not in c.note()
-    # A store that takes nothing more: nothing changes.
-    c.page.evaluate("() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }")
-    before, aside = c.stored(), c.note()['aside']
-    c.page.click('#settings-link')
-    c.page.click('#aside-open')
-    c.page.click('#confirm-action')
-    c.page.wait_for_timeout(500)
-    assert c.stored() == before and c.note()['aside'] == aside and c.page.locator('#settings-status').text_content()
+    c.expect(1)
+    assert held() == kept, 'dropped by a load with nothing stored'
 
 
 @case
