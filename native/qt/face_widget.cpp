@@ -18,12 +18,18 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstdio>
+#include <QDateTime>
 
 namespace npq {
 FaceWidget::FaceWidget(QWidget *parent) : QWidget(parent) {
   setFocusPolicy(Qt::StrongFocus);
   setAttribute(Qt::WA_OpaquePaintEvent);
   setMouseTracking(true);   // the pointer is a hand over a key
+  settleFit_.setSingleShot(true);
+  connect(&settleFit_, &QTimer::timeout, this, [this] {
+    liveResize_ = false;
+    fitToWidget(true);
+  });
 }
 
 FaceWidget::~FaceWidget() {
@@ -96,6 +102,8 @@ bool FaceWidget::selectSkin(const QString &kml, QString *error) {
 // own pixels and is scaled when painted.
 void FaceWidget::fitToWidget(bool followDesign) {
   if (!app_) return;
+  settleFit_.stop();
+  liveResize_ = false;
   fittedRatio_ = ratio();
   if (npq_adaptive(app_)) {
     // Keep Proportions holds the orientation now showing: the widget may be resized to the other shape for a
@@ -128,6 +136,7 @@ void FaceWidget::fitToWidget(bool followDesign) {
   }
   grab();
   update();
+  if (width() > 0 && height() > 0) fittedOnce_ = true;
 }
 
 void FaceWidget::setZoom(double zoom) {
@@ -239,6 +248,10 @@ void FaceWidget::paintEvent(QPaintEvent *) {
   if (reportShape_) updateShape(box);
   if (box.size() == image_.size() / image_.devicePixelRatio()) {
     p.drawImage(box.topLeft(), image_);
+  } else if (liveResize_) {
+    // A live resize stretches the last raster; the sharp size is drawn once the size settles.
+    p.setRenderHint(QPainter::SmoothPixmapTransform, scaling_ != 2);
+    p.drawImage(QRectF(box), image_);
   } else {
     // Settings > Smooth scaling, as on Windows: a whole-number multiple is replicated exactly; Lanczos uses the core's resampler;
     // Halftone is the toolkit's smooth filter; Nearest neighbor is none.
@@ -435,8 +448,30 @@ bool FaceWidget::clickCardBand(const QPoint &widgetPoint) {
   return true;
 }
 
+bool FaceWidget::resizeTurnsFace() const {
+  if (!app_ || !npq_has_two_orientations(app_) || npq_orientation_lock(app_) || width() < 1 || height() < 1) return false;
+  auto *win = qobject_cast<MainWindow *>(window());
+  if (win && win->proportionsHeld() && !allowOrientationTurn_) return false;
+  const char shown = npq_shown_orientation(app_);
+  const char want = width() >= height() ? 'L' : 'P';
+  return shown && shown != want;
+}
+
 void FaceWidget::resizeEvent(QResizeEvent *e) {
   QWidget::resizeEvent(e);
+  const qint64 now = QDateTime::currentMSecsSinceEpoch();
+  const bool burst = lastResizeMs_ && now - lastResizeMs_ < 80;
+  lastResizeMs_ = now;
+  const bool held = QGuiApplication::mouseButtons() != Qt::NoButton;
+  // Re-rasterizing the vector face at every intermediate size is what made a drag sluggish, and more so as the
+  // window grew. While the size is still changing, Qt scales the last raster; the core draws the settled size.
+  if (app_ && npq_adaptive(app_) && fittedOnce_ && !image_.isNull() && !resizeTurnsFace() &&
+      e->oldSize().width() > 0 && e->oldSize().height() > 0 && (held || burst || liveResize_)) {
+    liveResize_ = true;
+    settleFit_.start(120);
+    update();
+    return;
+  }
   fitToWidget(true);
 }
 
