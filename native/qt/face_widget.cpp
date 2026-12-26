@@ -18,7 +18,6 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstdio>
-#include <QDateTime>
 
 namespace npq {
 FaceWidget::FaceWidget(QWidget *parent) : QWidget(parent) {
@@ -459,10 +458,9 @@ bool FaceWidget::resizeTurnsFace() const {
 
 void FaceWidget::resizeEvent(QResizeEvent *e) {
   QWidget::resizeEvent(e);
-  const qint64 now = QDateTime::currentMSecsSinceEpoch();
-  const bool burst = lastResizeMs_ && now - lastResizeMs_ < 80;
-  lastResizeMs_ = now;
-  const bool held = QGuiApplication::mouseButtons() != Qt::NoButton;
+  const bool burst = sinceResize_.isValid() && sinceResize_.elapsed() < burstMs_;
+  sinceResize_.start();
+  const bool held = QGuiApplication::mouseButtons() != Qt::NoButton;   // seldom under X11 or Wayland, where the window manager has the mouse in a drag
   // Re-rasterizing the vector face at every intermediate size is what made a drag sluggish, and more so as the
   // window grew. While the size is still changing, Qt scales the last raster; the core draws the settled size.
   if (app_ && npq_adaptive(app_) && fittedOnce_ && !image_.isNull() && !resizeTurnsFace() &&
@@ -473,6 +471,8 @@ void FaceWidget::resizeEvent(QResizeEvent *e) {
     return;
   }
   fitToWidget(true);
+  // Counted from the end of the drawing, and longer when that was slow: the next size of a drag has waited for it.
+  burstMs_ = std::max<qint64>(80, sinceResize_.restart());
 }
 
 // Widget coordinates to the core's: its pixels are device pixels of the shown face.

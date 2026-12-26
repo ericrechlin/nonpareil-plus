@@ -5,6 +5,7 @@
 #include <functional>
 #include <QImage>
 #include <QWidget>
+#include <QElapsedTimer>
 #include <QHash>
 #include <QTimer>
 #include "qt_bridge.h"
@@ -129,7 +130,8 @@ private:
   bool allowOrientationTurn_ = false;
   bool fittedOnce_ = false;                  // the face has been drawn for a real widget size
   bool liveResize_ = false;                  // stretch the last raster until the size stops changing
-  qint64 lastResizeMs_ = 0;
+  QElapsedTimer sinceResize_;                // since the last resize was dealt with
+  qint64 burstMs_ = 80;                      // a resize that comes sooner than this after the last one belongs to the same drag
   QTimer settleFit_;                         // draws the face again at the size the resize ended at
   Qt::Edges edgesAt(const QPointF &p) const;
   bool pressing_ = false;                    // the left button went down on the face and is still down
