@@ -743,7 +743,7 @@ def main():
             values = dict(TITLE=title, ENGINE=engine, PAGE=safe_script(page),
                           FACESETUP=json.dumps(layout, separators=(",", ":")), LOADING=loading,
                           LOADINGSTYLE=loading_style, LOADINGFRAME=loading_frame,
-                          STACKHIDDEN=" hidden" if spec.get("watch") or base == "10" or hp75 else "",
+                          STACKHIDDEN=" hidden" if base == "10" or hp75 else "",
                           HPSTYLE=(HERE / "hp75.css").read_text() if hp75 else "",
                           HPBUTTON=fragments["hp75-button"] if hp75 else "",
                           HPPANEL=fragments["hp75"] if hp75 else "",

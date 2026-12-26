@@ -568,12 +568,19 @@ def check_views(page, model, output, size, dimension):
     capture(page, output, model, size, "collapsed")
     restore.press("Space")
     assert page.locator("#collapse-header").evaluate("el => el === document.activeElement")
-    assert page.locator("#stack-link").is_visible() == (model not in ("01", "10"))
-    if model not in ("01", "10"):
+    assert page.locator("#stack-link").is_visible() == (model != "10")
+    if model != "10":
         page.locator("#stack-link").click()
         assert page.locator("#stack-link").get_attribute("aria-expanded") == "true"
         assert page.locator("#stack-values dd").count()
         assert not page.locator("#stack input").count()
+        if model == "01":
+            assert page.locator('#stack dd[data-row="RStopwatch"]').inner_text() == "00:00:00.00"
+            assert page.locator('#stack dd[data-row="RAlarm"]').inner_text().endswith(" (off)")
+            clock = page.locator('#stack dd[data-row="RClock"]').inner_text()
+            assert re.fullmatch(r"\d\d:\d\d:\d\d", clock)
+            wait_for(page, """before => document.querySelector('#stack dd[data-row="RClock"]')
+                     .textContent !== before""", clock)
         if size == "desktop":
             wait_for(page, """() => document.querySelector('canvas').getBoundingClientRect().right
                 <= document.querySelector('#stack').getBoundingClientRect().left + 1""")
