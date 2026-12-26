@@ -72,7 +72,10 @@ public class AdaptiveFaceTest extends FinalArtifactTest {
   for(String line:Files.readAllLines(file.toPath())){
    String[] t=line.trim().split("\\s+");
    if(t[0].equals("size")){f.w=Double.parseDouble(t[1]);f.h=Double.parseDouble(t[2]);}
-   if(t[0].equals("aspect")){f.amin=Double.parseDouble(t[1]);f.amax=Double.parseDouble(t[2]);}
+   if(t[0].equals("aspect")){ /* native/face.c: "aspect free" stretches without limits */
+    if(t.length==2&&t[1].equals("free")){f.amin=0;f.amax=Double.POSITIVE_INFINITY;}
+    else{f.amin=Double.parseDouble(t[1]);f.amax=Double.parseDouble(t[2]);}
+   }
    if(t[0].equals("key"))f.keys.put(Integer.parseInt(t[1]),new double[]{Double.parseDouble(t[2]),Double.parseDouble(t[3]),Double.parseDouble(t[4]),Double.parseDouble(t[5])});
   }
   check(f.keys.size()>0&&f.w>0&&f.h>0&&f.amax>=f.amin,f.file+": face keys "+f.keys.size()+", size "+f.w+"x"+f.h);
