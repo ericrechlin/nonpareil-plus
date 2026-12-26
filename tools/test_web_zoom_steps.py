@@ -93,6 +93,18 @@ def main():
             width = large.evaluate("() => document.getElementById('face').getBoundingClientRect().width")
             check('534-choosing-the-size-shown', chosen['value'] == named and abs(width - design * float(named)) <= 2,
                   (chosen, width, design))
+        # What a screen reader is told lies between the bounds it is told, at every size.
+        slider = '''() => { const handle = document.getElementById('face-resize');
+          return ['min', 'now', 'max'].map(name => Number(handle.getAttribute('aria-value' + name))); }'''
+        told = [large.evaluate(slider)]
+        for scale, key, presses in (('0.5', 'ArrowDown', 4), (f'{many[-1]:g}', 'ArrowUp', 12)):
+            large.select_option('#zoom', scale)
+            large.focus('#face-resize')
+            for _ in range(presses):
+                large.keyboard.press(key)
+            large.wait_for_timeout(300)
+            told.append(large.evaluate(slider))
+        check('scale-within-the-announced-bounds', told[1][1] < 0.5 and all(low <= now <= high for low, now, high in told), told)
         print('01 design', design, 'sizes on 1080p', few, 'on 4K', many, 'nudged', nudged, 'fit', fit)
     return check.finish()
 

@@ -249,7 +249,7 @@
       <canvas id="face-paper" aria-hidden="true"></canvas>
       <div id="paused-notice" role="status" aria-live="polite" hidden></div>
       <div id="face-resize" role="slider" tabindex="0" aria-label="Calculator scale"
-        aria-valuemin="0.5" aria-valuemax="6" aria-valuenow="2"
+        aria-valuemin="0" aria-valuemax="16" aria-valuenow="2"
         title="Drag to resize the calculator (hold Ctrl to stretch an adaptive face freely); double-click fits it to the window; arrow keys change the scale"></div>
     </div>
   </section>
@@ -429,7 +429,7 @@
       <div class="row" id="display-copy">
         <button id="copy-display-text" title="Copy the display as text (Ctrl+Shift+C where the browser passes it through; Chrome and Firefox may keep Ctrl+Shift+C for their developer tools)">Copy display as text</button>
         <button id="copy-display-image" title="Copy the display as a picture (Ctrl+Alt+C)">Copy display as image</button>
-        <button id="paste-button" title="Type the number on the clipboard into the calculator (Ctrl+V)">Paste</button>
+        <button id="paste-button" title="Type the number on the clipboard into the calculator, or one line in EDIT mode on the HP-75C (Ctrl+V)">Paste</button>
       </div>
       <div id="hp75-load" hidden>
         <h3>HP-75 programs</h3>
@@ -846,9 +846,11 @@
   <p>Nonpareil, the faithful HP calculator simulator by Eric Smith
   (<a href="https://github.com/brouhaha/nonpareil" rel="noreferrer"
   target="_blank">brouhaha/nonpareil</a>), built for WebAssembly by Eric Rechlin from
-  the native-port core. Original ROMs execute inside the WASM
-  module; the faceplate is the model's own KML skin rendered to a
+  the native-port core. The simulator runs each model’s
+  firmware in WebAssembly. The HP-10 uses Tony Nixon’s replacement firmware and
+  the HP-95C uses reconstructed firmware. The faceplate is the model's own KML skin rendered to a
   canvas.</p>
+  <p>HP-75C emulation is adapted from J-F Garnier’s Emu75.</p>
   <p>Parts of the HP-41 support are adapted from V41 by Warren Furlow,
   Christoph Gießelink and contributors.</p>
   <p>Code from Nonpareil: GPL version 3. New code of Nonpareil+: GPL version

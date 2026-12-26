@@ -36,8 +36,9 @@ ROMs are packaged as separate binary assets inside the HTML file.
 
 ## Lite release notes
 
-- The HP-35, HP-10, HP-15C and HP-41CX are available as individual offline HTML files with the Default face, session storage and Nonpareil+ state exchange.
-- The HP-15C uses the updated Voyager display artwork. The HP-41CX clock keeps elapsed time when the browser pauses a hidden tab.
+- In 1.1, Open State offers to save your current calculator first.
+- If your saved calculator cannot be read, try Reload. If it becomes readable after Start New, choose Open It to continue, or Save It as a File to download it before you start a new calculator.
+- Ctrl+C copies the display as a value. Ctrl+V pastes a number, or one line in EDIT mode on the HP-75C. Use Command on a Mac.
 
 ## Build
 

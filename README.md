@@ -57,8 +57,9 @@ calculator on until you turn it off. See
 [third_party/panamatik/README.md](third_party/panamatik/README.md).
 
 The HP-75C is ported from J-F Garnier's Emu75. What you type on the PC
-keyboard goes to it as text, and PC keys stand for its other keys (F1 to F12,
+keyboard goes to it as text, and PC keys stand for its other keys (F1 to F11,
 the arrows, Shift and Ctrl held for SHIFT and CTL, Caps Lock for its LOCK).
+On Windows, Linux and macOS, F12 held runs it at 16× speed, as on every model.
 Its clock is set from the computer's at a cold start. **View → Variant →
 Large Screen** adds an HP-IL video interface whose 80-column screen fills the
 display, as in Emu71+. Emu75's HP-IL drive, printer and DOSLINK are on its
@@ -77,8 +78,10 @@ loading a program types it in as a BASIC file. See [the HP-75C](doc/package/doc/
   (or pick Nonpareil+ in the application menu). Or run the one-file `*.AppImage`:
   `chmod +x` it and start it; nothing is installed. It uses Qt 6 (see `Qt-notice.txt`).
 - **macOS**. There is no download: you build the program yourself, as described in
-  [Build the macOS version](#build-the-macos-version). It is not signed by an Apple
-  developer and has not been tested by this project.
+  [Build the macOS version](#build-the-macos-version). It has no Apple
+  developer signature. Fast typing, Keep Proportions, Maximize and Rotate have
+  been tried on a Mac. Opening files from the Finder, sound and the extra key of
+  ISO keyboards still need testing there.
 - **Android 8.0 or later**. Install `nonpareil-plus-<version>.apk` on an ARM64 or x86-64
   device and open Nonpareil+. The APK includes the models, cards and programs.
   Install a new version over the old one: calculators, programs, settings and faceplate
@@ -162,8 +165,8 @@ of each program so that they form a loop.
 [HP-65 program cards](doc/package/doc/hp65-cards.md) describes the card files and how to make
 your own card library.
 
-On Windows, Linux and macOS, the calculator is saved without asking when the window
-closes. In Settings, **Auto Save On Exit** switches this off; closing the window
+By default, Windows, Linux and macOS save a calculator you have used when you close
+its window. In Settings, **Auto Save On Exit** switches this off; closing the window
 after a change then asks whether to save it. Opening another calculator or a
 state file after a change asks too, unless **Auto Save Files** is on.
 

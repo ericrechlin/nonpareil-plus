@@ -27,6 +27,11 @@ Calculator simulators as single web pages. Each .html file is one calculator
 and works on its own, offline: save the one you want and open it in a browser.
 index.html lists them all and links to the files beside it.
 
+A browser keeps the calculator for the file you opened. To keep a copy, use
+Settings, Save State As. If your saved calculator cannot be read, try Reload.
+If it becomes readable after Start New, choose Open It to continue, or Save It
+as a File to download it first.
+
 Nothing is installed and nothing is sent anywhere. Each page's About dialog
 (the i button) holds the licenses and credits for what that page contains; the
 license texts of the project are also in LICENSES. The source code is the

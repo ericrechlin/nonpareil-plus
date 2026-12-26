@@ -13,8 +13,9 @@ firmware, the magnetic cards, the program books and the HP-41 modules are all in
 
 ## Save your calculator
 
-A calculator's programs and data are kept only when it is saved. Nonpareil+ saves it every time you close the window. When
-you open another calculator or a state file after a change, it asks whether to save it.
+A calculator's programs and data are kept only when it is saved. By default, closing the window saves a calculator
+you have used. After a change, opening another calculator or a state file asks whether to save it, unless **Auto Save
+Files** is on. Your settings from 1.0 still apply.
 
 - **Settings > Auto Save On Exit** is the save when you close Nonpareil+. It is on at first; with it off, Nonpareil+ asks after
   a change. **Auto Save Files** also saves every 60 seconds, and without asking before another calculator takes its place. It
@@ -39,6 +40,8 @@ you open another calculator or a state file after a change, it asks whether to s
 - **Cards and programs**: **Tools > Card Library** has magnetic cards for the HP-65, HP-67 and HP-97, and
   **Tools > Program Library** has programs from HP's books and the users' libraries.
 - **HP-41**: **Tools > HP-41 Modules** plugs in application modules. Its **Browse Modules** describes each one.
+  **Tools > Read Card** needs no module. It replaces the last program if that one has no END: press GTO . . first to keep
+  it, or use Import in Program Memory to add a program.
 - **Keyboard overlays**: **View > Overlay**, for calculators that have them. They are text files in the `overlays`
   folder, and `overlays/README.md` describes how to make your own.
 - **Debugging**: **Tools > Program Debugger** follows a program's steps, **Tools > Internal Debugger** the firmware's

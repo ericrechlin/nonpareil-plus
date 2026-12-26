@@ -38,9 +38,9 @@ JavaScript frontend.
   double-click restores it); open panels and widths are remembered. **Reset** offers the power-on reset and
   **Factory Reset**, which clears continuous memory. Zoom defaults
   to **Fit**, using the largest scale that fits the available viewport width
-  and height. The 0.5×/0.75×/1×/1.5×/2×/2.5×/3× presets and the corner
-  handle (or its arrow keys) set a fixed scale from 0.5× to 6×, remembered
-  per viewer. Double-click the handle, or press Home on it, to return to Fit. Taps hit-test through the on-screen size. The
+  and height. Zoom offers 0.5×, 0.75× and half steps from 1× to 3× or more,
+  as far as the face fits the screen. The corner handle sets any scale, with its
+  arrow keys in steps of 0.1×. The scale is remembered per viewer. Double-click the handle, or press Home on it, to return to Fit. Taps hit-test through the on-screen size. The
   printer paper fits the panel width (never scrolls sideways) and scrolls only
   when it is taller than the Printer panel.
   `python3 tools/test_web_layout.py` checks the layout and
@@ -150,7 +150,7 @@ JavaScript frontend.
   Firefox may keep it for their developer tools) and Ctrl+Alt+C (image, the
   display's rectangle as a PNG). `python3 tools/test_web_copy_display.py`
   checks it. **Ctrl+C** copies the display as a value and **Ctrl+V** pastes a
-  number into X (Cmd on a Mac), without a question by the browser; selected
+  number into X, or one line in EDIT mode on the HP-75C (Cmd on a Mac), without a question by the browser; selected
   text, text fields and open dialogs keep the browser's own copy and paste.
   `lite/clipboard_replay.py` checks both, on this page and in Nonpareil-Lite.
 - Program Library: under it, HP's application books for the
