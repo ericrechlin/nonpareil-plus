@@ -1,8 +1,8 @@
 # Nonpareil+ changelog
 
-## 1.1
+## 1.1 (not released yet)
 
-Everything saved with 1.0 opens.
+Everything saved with 1.0 opens. Programs built from this source still call themselves 1.0.
 
 - **Windows and Linux: Auto Save On Exit is on by default.** The calculator is saved when the window closes. If you have ever pressed OK in the Settings window of 1.0, the switch stays as it was there, also when it was off: look at Settings if you want it.
 - **Ctrl+Tab no longer runs the calculator at 16×.** Hold F12 on Windows and Linux, or Ctrl+Shift+Period on the web. Tab and Shift+Tab stay the calculator's shift keys.
