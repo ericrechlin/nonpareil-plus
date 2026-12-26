@@ -2676,6 +2676,31 @@ static void checkReplacedInFront(const QString &root) {
   w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
 }
 
+// The same calculator opened again has a window of the same size, also when that is taller than two thirds of the screen.
+static void checkSizeOpenedAgain(const QString &root) {
+  const QString p41 = catalogPath("/41cx-adaptive/41cx.kml");
+  const auto settle = [] { QElapsedTimer t; t.start(); while (t.elapsed() < 700) { QApplication::processEvents(); QThread::msleep(5); } };
+  for (bool hold : {true, false}) {
+    npq::settings().setValue("proportions", hold);
+    npq::MainWindow w(root);
+    CHECK(w.openDocument(p41), "no HP-41CX");
+    w.zoomTo(w.screen()->availableGeometry().height() * .72 / (w.face()->sizeHint().height() / w.face()->zoom()));
+    w.show();
+    settle();
+    const QSize first = w.size(), face = w.face()->size();
+    CHECK(first.height() > w.screen()->availableGeometry().height() * 2 / 3, "the window is only %d tall: nothing is tested", first.height());
+    CHECK(face == w.face()->sizeHint(), "the face is %dx%d, not %dx%d", face.width(), face.height(), w.face()->sizeHint().width(), w.face()->sizeHint().height());
+    for (int i = 0; i < 2; i++) {
+      npq_set_saved(w.face()->app());
+      CHECK(w.openDocument(p41), "the HP-41CX does not open again");
+      settle();
+      CHECK(w.size() == first, "opened again, the window is %dx%d, not %dx%d", w.width(), w.height(), first.width(), first.height());
+    }
+  }
+  npq::settings().remove("proportions");
+  npq::settings().remove("zoom/41cx");
+}
+
 // Alt+F and a letter opens an entry at once only when no other entry of that menu has the same letter.
 static void checkMenuLetters(const QString &root) {
   npq::MainWindow w(root);
@@ -6093,6 +6118,7 @@ int main(int argc, char **argv) {
   checkReplacedInFront(root);
   checkFileOpenEvent(root);
   checkMenuLetters(root);
+  checkSizeOpenedAgain(root);
   checkReplacedState(root);
   checkHpilDevices(root);
   checkPaperFolder(root);

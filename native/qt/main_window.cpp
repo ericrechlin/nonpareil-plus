@@ -2178,7 +2178,7 @@ void MainWindow::chooseSkin(const QString &kml, bool remember) {
   }
   applyOrientation();
   applySavedZoom();
-  adjustSize();
+  sizeToFace();
   refreshModelMenus();
 }
 
@@ -2811,7 +2811,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
     if (settings().contains("display/hp75Hints")) npq_hp75_set_key_hints(face_->app(), settings().value("display/hp75Hints").toBool());
   }
   // adjustSize() clears the maximized state and can replace the saved normal size.
-  if (!isMaximized() && !isFullScreen()) adjustSize();
+  if (!isMaximized() && !isFullScreen()) sizeToFace();
   remember(path);
   refreshModelMenus();
   return true;
@@ -2956,12 +2956,20 @@ void MainWindow::setSpeed(int index) {
   settings().setValue(QString("speed/%1").arg(QString::fromUtf8(npq_model(face_->app()))), value);
 }
 
+// adjustSize() makes no window larger than two thirds of the screen. The zoom is already one that fits the screen
+// (applySavedZoom, the Zoom menu), and a face cut off that way was then drawn smaller to keep its proportions.
+void MainWindow::sizeToFace() {
+  ensurePolished();
+  layout()->activate();
+  resize(sizeHint());   // in one step: the proportions would be kept from a step between
+}
+
 void MainWindow::zoomTo(double zoom) {
   if (!face_->app()) return;
   face_->setZoom(zoom);
   refreshShape();
   settings().setValue(QString("zoom/%1").arg(QString::fromUtf8(npq_model(face_->app()))), zoom);
-  adjustSize();
+  sizeToFace();
 }
 
 double MainWindow::zoom() const { return face_->zoom(); }

@@ -10,6 +10,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Keep Proportions is on by default on Windows, Linux and macOS.** The window keeps the calculator's proportions when you resize it. Your choice in the View menu stays as you last set it in 1.0, even if you turned it off. Hold Ctrl while dragging to reverse the setting for that drag.
 - **Resizing on Linux no longer turns the calculator by accident.** With Keep Proportions on, the window fits the calculator when you release the mouse. X11 window managers that support aspect hints also keep the border in proportion during the drag. On Wayland, a large drag can move some keys offscreen until you release the mouse.
 - **On Linux and macOS, a maximized or full-screen window shows the orientation that fills it better.** This applies when Keep Proportions is on and Lock Orientation is off. Restoring the window brings back its earlier size and orientation.
+- **On Linux and macOS, the window keeps its size when the same calculator is opened again.** One taller than two thirds of the screen became smaller.
 - **On Linux, tones start sooner and sound returns after the sound service restarts.** If the service starts for the first time after you open the calculator, reopen the program. The Mac version uses the same sound code, but we have not tested it on a Mac.
 - **Ctrl+Tab no longer runs the calculator at 16×.** Hold F12 on Windows and Linux, or Ctrl+Shift+Period on the web. Tab and Shift+Tab stay the calculator's shift keys.
 - **Licenses.** What comes from Eric Smith's Nonpareil is now under GPL version 3, the new code of Nonpareil+ stays GPL version 2 or later, and six calculator definitions made for Nonpareil+ say who made them and what they are based on.
@@ -42,7 +43,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Keys on a slow computer or phone.** The HP-75C no longer drops a key typed right after RTN, CLR or ATTN, a key pressed right after another is seen at a quarter of the speed, and a short tap is no longer taken for a long press.
 - **HP-75C by touch: SHIFT and CTL stay down while your finger is on them.** After half a second the next key used to release them, so SHIFT held with A and B gave Ab.
 - **Android: a calculator narrower than the screen is drawn sharp** in landscape. It could be half a pixel off.
-- **Windows: every entry of the File menu has a letter of its own**, so that Alt+F and the letter opens it at once.
+- **Windows and Linux: every entry of the File menu has a letter of its own**, so that Alt+F and the letter opens it at once.
 - **The Debian package is called `nonpareil-plus-1.1-amd64.deb`**, with the same hyphens as the other downloads.
 - **HP-41 overlays:** the lettering stands clear and beside its own key in landscape too, and FIRE on the PINBALL overlay is larger.
 - **HP-35 Version 4:** SIN, LN and R on the keys are as large as the other words, and the x of CLx is as tall as CL.
