@@ -218,8 +218,51 @@ def drag_keeps_proportions(model, name):
         d.stop()
 
 
+def off_shape(w, h, face_w, face_h):   # how many pixels the size is away from the proportions, at the nearer side
+    return min(abs(w * face_h / face_w - h), abs(h * face_w / face_h - w))
+
+
+def border(model, case):
+    """The window's border keeps the proportions while it is dragged, and only where it is to."""
+    d = Desktop(model, keep=case != "Keep Proportions off")
+    try:
+        bar = d.place()[3] - d.drawn()[-1][3]
+        wrong, before = [], shape(*d.drawn()[-1][2:])
+        if case == "turned":
+            d.turn(); time.sleep(1.5)
+            face, window = d.drawn()[-1], d.place()
+            if shape(*face[2:]) == before: wrong.append("Rotate Orientation did not turn it")
+            if (window[2], window[3] - bar) != face[:2]: wrong.append("turned, the window has %dx%d for a face of %dx%d" % (window[2], window[3] - bar, *face[2:]))
+        if case == "without the menu bar":
+            d.program.terminate(); d.program.wait(timeout=20)
+            with open(os.path.join(d.home, "config", "nonpareil-plus", "nonpareil-plus.conf")) as f: text = f.read()
+            with open(os.path.join(d.home, "config", "nonpareil-plus", "nonpareil-plus.conf"), "w") as f: f.write(text.replace("[options]\n", "[options]\n%d=false\n" % MENU))
+            time.sleep(1); d.start(); bar = d.place()[3] - d.drawn()[-1][3]
+        width, height = d.place()[2:]
+        face_w, face_h = d.drawn()[-1][2:]
+        if case == "without the menu bar" and bar: wrong.append("there is still a bar of %d" % bar)
+        if case == "as it is":
+            with open(d.log) as f: opened = tuple(map(int, re.search(r"resize -1x-1 -> (\d+)x(\d+)", f.read()).groups()))
+            if (width, height) != opened: wrong.append("opened with %dx%d, the window became %dx%d" % (*opened, width, height))
+        end = d.drag(.9, .9, 150, 60, key="Control_L" if case == "Ctrl in the middle" else None)
+        d.seen.append(tuple(end[2:]))   # the last step may have come after the look at it
+        free = {"Keep Proportions off": d.seen, "Ctrl in the middle": d.seen[-8:]}.get(case, [])
+        held = d.seen[5:18] if case == "Ctrl in the middle" else [] if free else d.seen[2:]
+        far = [(w, h) for w, h in held if off_shape(w, h - bar, face_w, face_h) > 2]
+        if far: wrong.append("%d of %d sizes on the way are out of proportion, as %dx%d" % (len(far), len(held), *far[-1]))
+        if len(set(d.seen)) < 5: wrong.append("the window took only %d sizes" % len(set(d.seen)))
+        if free and off_shape(free[-1][0], free[-1][1] - bar, face_w, face_h) <= 2: wrong.append("the proportions were held")
+        if free and abs(d.place()[2] - free[-1][0]) + abs(d.place()[3] - free[-1][1]) > 0: wrong.append("dragged freely to %dx%d, it ended with %dx%d" % (*free[-1], *d.place()[2:]))
+        return "%dx%d to %dx%d" % (width, height, *d.place()[2:]), wrong
+    finally:
+        d.stop()
+
+
+MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
+TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
+         for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Keep Proportions off")]
           for case in ("maximized", "full screen", "turned there", "closed and started again")]
-TESTS = [("%s, %s" % (model, name), drag_keeps_proportions, (model, name)) for model in ("15c", "41cx") for name in DRAGS
+TESTS += [("%s, %s" % (model, name), drag_keeps_proportions, (model, name)) for model in ("15c", "41cx") for name in DRAGS
          if name != ("to a wide shape" if model == "15c" else "to a tall shape")]
 
 

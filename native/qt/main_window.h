@@ -185,6 +185,7 @@ protected:
   void dropEvent(QDropEvent *) override;
   void changeEvent(QEvent *) override;
   void resizeEvent(QResizeEvent *) override;
+  bool nativeEvent(const QByteArray &type, void *message, qintptr *result) override;
 private slots:
   void tick();
   void programReplaced();   // an open Program Memory window reads the program again
@@ -211,7 +212,7 @@ private:
   QString movedFace(const QString &path) const;
   void openRecent(const QString &path);   // a Recent Calculators entry: opens it, or offers to drop an entry whose file is gone
   void refreshEnabled();
-  void snapToProportions();   // the window takes the face's proportions once a drag has ended
+  void snapToProportions(bool resizing = false);   // the window takes the face's proportions: on each step of a drag, and once it has ended
   QSize proportionalSize(const QSize &now, const QSize &from) const;   // the size that has them, for a window resized from there; now: they are not kept
   void checkRealSize();       // X11: the window ends a drag with the size that was asked for
   void showMenusAt(const QPoint &global);
@@ -347,6 +348,9 @@ private:
   QTimer snapTimer_;       // fires when the window has stopped being resized
   QSize settled_;          // the size the window had when the last resize ended
   QTimer realTimer_;       // checkRealSize, until the real window and Qt's agree
+  void updateAspect();     // X11: the window manager holds the face's proportions while it resizes the window
+  QTimer aspectTimer_;
+  QSize beside_;           // what the window holds beside the face: the menu bar
   QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
   int realTries_ = 0, pointerWaits_ = 0;
   bool dragged_ = false;   // that resizing is one with the mouse

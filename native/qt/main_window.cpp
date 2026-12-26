@@ -129,6 +129,8 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
         std::fprintf(stderr, "NPQ_DEBUG_RESIZE: 300 ms after the snap the window is %dx%d\n", width(), height());
       });
   });
+  aspectTimer_.setSingleShot(true);
+  connect(&aspectTimer_, &QTimer::timeout, this, &MainWindow::updateAspect);
   realTimer_.setSingleShot(true);
   connect(&realTimer_, &QTimer::timeout, this, &MainWindow::checkRealSize);
   connect(face_, &FaceWidget::userInput, this, [this] { cancelPaste(false); });
@@ -1867,6 +1869,21 @@ void MainWindow::updateBoxing() {
   const bool aspect = face_->app() && !face_->designSize().isEmpty() &&
                       (turnedInPlace_ || ((boxed_ || isMaximized() || isFullScreen()) && npq_keep_proportions(face_->adaptive(), keepProportions(), false)));
   face_->setLetterbox(aspect);
+  aspectTimer_.start(100);
+}
+
+// Only while the window is dragged: a window manager that found the proportions there at any other time would hold them when it
+// maximizes the window (KWin), or change its size by itself (Metacity).
+void MainWindow::updateAspect() {
+  const bool held = dragged_ && !isMaximized() && !isFullScreen() && proportionsHeld() && !face_->designSize().isEmpty() && debugResize() <= 1;
+  if (!dragged_ || !beside_.isValid()) beside_ = size() - face_->size();   // in a drag the face may not have been laid out yet
+  x11::setAspect(this, held ? face_->designSize() : QSize(), (QSizeF(beside_) * devicePixelRatioF()).toSize(),
+                 (QSizeF(size() - beside_) * devicePixelRatioF()).toSize());
+}
+
+bool MainWindow::nativeEvent(const QByteArray &type, void *message, qintptr *result) {
+  if (dragged_ && x11::hintsWritten(type, message) && !aspectTimer_.isActive()) aspectTimer_.start(20);   // Qt writes them anew, without the proportions
+  return QMainWindow::nativeEvent(type, message, result);
 }
 
 bool MainWindow::keepProportions() const { return settings().value("proportions", false).toBool(); }
@@ -1891,9 +1908,9 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
   // Some window systems take the size set here (X11); Wayland takes one only once the drag is over, so the
   // snap is also made 120 ms after the last resize.
   if (!realTimer_.isActive()) resizedFrom_ = settled_;
-  if (snapInEvent_) snapToProportions();
+  if (snapInEvent_) snapToProportions(true);
   snapTimer_.start(120);
-  realTimer_.start(150);
+  if (!realTimer_.isActive()) realTimer_.start(150);
 }
 
 // Ctrl as the window system has it now. keyboardModifiers() is the state at the last key or mouse event this program
@@ -1918,17 +1935,28 @@ QSize MainWindow::proportionalSize(const QSize &now, const QSize &from) const {
   return QSize(int(w), int(h));
 }
 
-void MainWindow::snapToProportions() {
+void MainWindow::snapToProportions(bool resizing) {
   if (debugResize() > 1) return;
   if (fitting_ || !face_->app() || isMaximized() || isFullScreen()) return;
+  x11::Window real;
+  const bool x = x11::read(this, &real);
+  // Under X11 a new size may come from being maximized, and be told before that is: only a held mouse button means a drag.
+  if (x && (real.large || (resizing && !real.pointerDown))) return;
+  if (resizing && x) {
+    dragged_ = true;
+    updateAspect();   // also when Ctrl was pressed or let go
+  }
   if (face_->designSize().isEmpty() || !proportionsHeld()) { settled_ = size(); return; }
   const QSize to = proportionalSize(size(), settled_);
-  if (to == size()) return;
+  // The window manager that holds the proportions rounds its own way, which is no reason to pull at a drag.
+  const int dw = std::abs(to.width() - width()), dh = std::abs(to.height() - height()), slack = x && real.pointerDown ? 3 : 1;
+  if (dw <= slack && dh <= slack) return;
   fitting_ = true;
   if (debugResize())
     std::fprintf(stderr, "NPQ_DEBUG_RESIZE: snap %dx%d -> %dx%d\n", width(), height(), to.width(), to.height());
   resize(to);
   fitting_ = false;
+  if (dragged_) updateAspect();   // Qt has just written the hints without them
 }
 
 // While the window manager resizes the window with the mouse it drops the sizes asked for from here, and Qt goes on
@@ -1938,12 +1966,13 @@ void MainWindow::snapToProportions() {
 void MainWindow::checkRealSize() {
   constexpr int kTries = 12, kPointerWaits = 600;   // about two seconds; about a minute, should a button never seem to be let go
   x11::Window real;
-  const auto done = [this] { realTries_ = pointerWaits_ = 0; dragged_ = false; };
-  if (debugResize() > 1 || !face_->app() || !isVisible() || isMinimized() || isMaximized() || isFullScreen() || !x11::read(this, &real)) return done();
+  const auto done = [this] { realTries_ = pointerWaits_ = 0; dragged_ = false; updateAspect(); };
+  if (debugResize() > 1 || !face_->app() || !isVisible() || isMinimized() || isMaximized() || isFullScreen() || !x11::read(this, &real) || real.large) return done();
   if (real.pointerDown && pointerWaits_ < kPointerWaits) {
     pointerWaits_++;
     realTries_ = 0;
     dragged_ = true;
+    updateAspect();   // Ctrl may have been pressed or let go
     realTimer_.start(100);
     return;
   }
