@@ -228,6 +228,27 @@ public class ActivitySessionTest {
         assertEquals("30", lcd75(a));
     }
 
+    @Test public void pickerTimeStaysWithOldClock() throws Exception {
+        ActivityController<MainActivity> c = prepared("41cx");
+        MainActivity a = c.get();
+        a.getPreferences(0).edit().putBoolean(MainActivity.HOST_CLOCK, false).commit();
+        c.create().start().resume();
+        java.io.File file = new java.io.File(a.getFilesDir(), "picked.nst");
+        assertTrue(MainActivity.state(a.registerHandle(), file.getPath(), true));
+        Intent data = new Intent().setData(Uri.fromFile(file));
+        for (int result : new int[]{Activity.RESULT_CANCELED,Activity.RESULT_OK}) {
+            c.pause();
+            a.getPreferences(0).edit().putLong(TimeContinuity.WALL, System.currentTimeMillis() - 120000)
+                    .putLong(TimeContinuity.REALTIME, android.os.SystemClock.elapsedRealtime() - 120000).commit();
+            a.lastContinuity = null;
+            a.onActivityResult(141, result, data);
+            c.resume();
+            if (result == Activity.RESULT_CANCELED)
+                assertTrue(a.lastContinuity, a.lastContinuity != null && a.lastContinuity.startsWith("applied=120."));
+            else assertNull("picker time went to the replacement", a.lastContinuity);
+        }
+    }
+
     private static void fromFile(HP41Modules modules, int port) {
         Spinner choice = modules.choices[port - 1];
         choice.setSelection(choice.getCount() - 1);

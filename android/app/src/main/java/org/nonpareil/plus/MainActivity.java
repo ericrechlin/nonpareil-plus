@@ -1288,6 +1288,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   try{return java.nio.file.Files.readAllBytes(file.toPath());}catch(IOException ex){return null;}
  }
  private void stateOpened(byte[] state,File backup){
+  stampContinuity(false);   // Time in the picker belonged to the calculator it replaced.
   view.clearVirtual();
   holdsSaved=true;openedState=state;setSaved(handle);
   StateBackups.prune(getFilesDir(),model,backup);modulesChanged();showStateNotice(stateNotice());
