@@ -4030,11 +4030,11 @@ void modulesChanged(){
  private int hp75Devices(){return getPreferences(0).getInt("hp75/devices",HP75_DISC|HP75_PRINTER);}
  private int hp75ReadOnly(){return getPreferences(0).getInt("hp75/readonly",0);}
  private String hp75DosIn(){return getPreferences(0).getString("hp75/dosin","");}
- private void hp75HpilApply(){hp75HpilApply(-1);}
+ private void hp75HpilApply(){hp75HpilApply(-1,false);}
  /** The devices as chosen, with no image in drive empty (-1: none is emptied). */
- private void hp75HpilApply(int empty){
+ private void hp75HpilApply(int empty,boolean detachInput){
   File doslink=hp75Folder("doslink");
-  String in=hp75DosIn().isEmpty()?"":new File(doslink,"EMU_IN.DAT").getPath();
+  String in=detachInput||hp75DosIn().isEmpty()?"":new File(doslink,"EMU_IN.DAT").getPath();
   hp75HpilSet(handle,hp75Devices(),hp75ReadOnly(),empty==0?"":hp75Disc(0),empty==1?"":hp75Disc(1),in,new File(doslink,"EMU_OUT.DAT").getPath());
  }
  private void hp75HpilChange(android.content.SharedPreferences.Editor edit,String done){
@@ -4217,7 +4217,8 @@ void modulesChanged(){
    if(request==REQUEST_HP75_DOS_IN){
     try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(new File(hp75Folder("doslink"),"EMU_IN.DAT"))){hp75Copy(in,out,64L<<20);}
     String name=displayName(uri);
-    hp75DoslinkClear(handle);
+    // The private path stays the same. Rewind just the input, keeping the output open.
+    if(!hp75DosIn().isEmpty())hp75HpilApply(-1,true);
     hp75HpilChange(getPreferences(0).edit().putString("hp75/dosin",name==null?"a file":name),"DOSLINK reads "+(name==null?"the file":name)+".");
     return;
    }
@@ -4248,7 +4249,7 @@ void modulesChanged(){
  private void hp75Mount(int i,File staged,File image,boolean readOnly){
   try{
    if(staged!=null){
-    hp75HpilApply(i);   /* out of the drive first: the same name again is a new medium only then */
+    hp75HpilApply(i,false);   /* out of the drive first: the same name again is a new medium only then */
     if(!staged.renameTo(image)){hp75HpilApply();throw new IOException("Cannot keep "+image.getName());}
    }
    String about=hp75CheckImage(image.getPath());

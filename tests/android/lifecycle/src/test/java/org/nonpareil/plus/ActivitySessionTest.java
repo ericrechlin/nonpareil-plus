@@ -139,6 +139,25 @@ public class ActivitySessionTest {
         org.junit.Assert.assertArrayEquals(image, Files.readAllBytes(copy));
     }
 
+    @Test public void doslinkInputKeepsPrintedLines() throws Exception {
+        MainActivity a = hp75(MainActivity.HP75_DOSLINK).get();
+        command75(a, "ASSIGN IO ':DL'");
+        command75(a, "PRINTER IS ':DL'");
+        command75(a, "PRINT \"A\"");
+        Path source = Files.write(a.getFilesDir().toPath().resolve("test.txt"), new byte[]{65,13,10});
+        Path out = source.resolveSibling("hp75/doslink/EMU_OUT.DAT");
+        assertEquals("A", new String(Files.readAllBytes(out)).trim());
+        Intent picked = new Intent().setData(Uri.fromFile(source.toFile()));
+        a.onActivityResult(MainActivity.REQUEST_HP75_DOS_IN, Activity.RESULT_OK, picked);
+        command75(a, "PRINT \"B\"");
+        a.onActivityResult(MainActivity.REQUEST_HP75_DOS_IN, Activity.RESULT_OK, picked);
+        command75(a, "PRINT \"C\"");
+        assertEquals("A\r\nB\r\nC", new String(Files.readAllBytes(out)).trim());
+        MainActivity.hp75DoslinkClear(a.registerHandle());
+        command75(a, "PRINT \"D\"");
+        assertEquals("D", new String(Files.readAllBytes(out)).trim());
+    }
+
     private static void fromFile(HP41Modules modules, int port) {
         Spinner choice = modules.choices[port - 1];
         choice.setSelection(choice.getCount() - 1);
