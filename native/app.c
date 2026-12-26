@@ -775,6 +775,13 @@ bool np_state_restore_copy(np_app *a, const char *path, const char *original) {
   }
   bool ok = np_reconfigure(a, restore_xml, &source);
   if (ok) {
+    /* The HP-75 does not always request the destination's status after a
+       drive-to-drive copy. Tell the user when a restored write was blocked.
+       A busy calculator alone need not be writing to either drive. */
+    const capricorn_reg_t *r = capricorn_reg(a->sim);
+    if (r && (hp75_ilper_write_interrupted(&r->disc[0], &r->disc[1]) ||
+              hp75_ilper_write_interrupted(&r->disc[1], &r->disc[0])))
+      np_state_notice_set("A copy to the disc was interrupted. Copy the file again.");
     np_clocks_activated(a);   /* The clock from the computer, when that is on */
     a->slot = source.slot;
     a->shown = source.shown;

@@ -87,6 +87,7 @@ void hp75_ilper_rest(hp75_ilper *d);
    the image). A transfer that was under way goes on when the medium is the
    one the state was saved with, as it was then; otherwise it is a new one. */
 void hp75_ilper_medium_back(hp75_ilper *d, const char *path, bool read_only, bool busy);
+bool hp75_ilper_write_interrupted(const hp75_ilper *d, const hp75_ilper *other);
 /* CDosLinkDev::CDosLinkDev */
 void hp75_ilper_doslink_init(hp75_ilper *d);
 /* CDosLinkDev::SetInFile and SetOutFile; NULL or "" for none */

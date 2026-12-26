@@ -1107,6 +1107,7 @@ async function restoreState(data, supplied = [], interactive = false) {
   }
   const hadPaper = interactive && printer && engine._lite_paper_lines() > 0 && engine._lite_paper(1);
   if (!openCore(true)) throw new Error(message() || "This state could not be opened.");
+  if (hp75 && message()) notice(message(), 0);
   if (hadPaper) engine._lite_paper(0);
   for (const file of moduleFiles.values())
     if (!file.builtIn && !restored.has(file.path)) engine.FS.unlink(file.path);
@@ -1129,7 +1130,7 @@ $("state-open").addEventListener("click", async () => {
     if (is41) refreshPorts();
     fit();
     changed();
-    settingsMessage("State opened." + (opened === "save" ?
+    settingsMessage((hp75 && message() || "State opened.") + (opened === "save" ?
       " Look in your downloads for " + payload.model + ".nst, the calculator before it." : ""));
   } catch (error) {
     settingsMessage(error.message);

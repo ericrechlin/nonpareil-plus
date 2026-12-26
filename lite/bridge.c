@@ -110,6 +110,8 @@ int lite_open(const char *kml, int restore) {
     np_close(candidate);
     return 1;
   }
+  if (np_lite_hp75 && restore)
+    snprintf(message, sizeof message, "%s", np_state_notice());
   if (restore) np_set_saved(candidate);   /* stored as it is, unless a program runs in it */
 #ifndef NP_LITE_NO_PROGRAMS
   np_editor_close(&editor);

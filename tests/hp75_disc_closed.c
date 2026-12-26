@@ -25,6 +25,7 @@ static const char *kml;
 static char dir[] = "/tmp/np-hp75-closed-XXXXXX";
 static np_hp75_hpil loop = {.devices = NP_HP75_DISC | NP_HP75_DISC2};
 static char state_file[64];
+static const char interrupted[] = "A copy to the disc was interrupted. Copy the file again.";
 
 static void read_discs(discs *d) {
   memset(d, 0, sizeof *d);
@@ -223,6 +224,7 @@ static void same_discs(const char *what, const discs *end) {
     put_state(&moments[i]);
     write_discs(&moments[i].disc);
     np_app *a = opened(state_file);
+    CHECK(!*np_state_notice(), "%s: spurious warning at moment %d: %s", what, i, np_state_notice());
     bool error = false;
     const bool ends = finish(a, &error);
     np_hp75_set_hpil(a, &loop);   /* the same discs set once more */
@@ -248,6 +250,7 @@ static void other_discs(const char *what, const discs *other, const discs *files
     put_state(&moments[i]);
     write_discs(with);
     np_app *a = opened(state_file);
+    const bool warned = !strcmp(np_state_notice(), interrupted);
     const bool busy = hp75_busy(capricorn_machine(a->sim));
     bool error = false;
     hang += !finish(a, &error);
@@ -265,7 +268,11 @@ static void other_discs(const char *what, const discs *other, const discs *files
     if (!error && !same_but_dates(&now, end)) {
       if (memcmp(&now, with, sizeof now)) {
         if (!silent++) strcpy(first_silent, shown);
-      } else if (busy && !untouched++) strcpy(first_untouched, shown);
+      } else if (busy) {
+        if (!untouched++) strcpy(first_untouched, shown);
+        if (files(moments[i].disc.at[1]) > files(files_of->at[1]) && !same_but_dates(&moments[i].disc, end))
+          CHECK(warned, "%s: interrupted copy to D2 at moment %d went unreported", what, i);
+      }
     }
     if (error && !first_error[0]) strcpy(first_error, shown);
   }
@@ -281,6 +288,29 @@ static void other_discs(const char *what, const discs *other, const discs *files
   CHECK(!silent, "%s: %d times the disc is not complete and no error is shown [%s]", what, silent, first_silent);
 }
 
+/* Only the source of the copy changed. The destination can still accept
+   records, so check both the previous files and the warning on opening. */
+static void changed_source(const discs *foreign, const discs *older, const discs *end) {
+  static discs before, want, got;
+  want = *end;
+  memcpy(want.at[0], foreign->at[0], DISC);
+  for (int i = 0; i < count; i++) {
+    before = moments[i].disc;
+    memcpy(before.at[0], foreign->at[0], DISC);
+    put_state(&moments[i]);
+    write_discs(&before);
+    np_app *a = opened(state_file);
+    const bool warned = !strcmp(np_state_notice(), interrupted);
+    bool error = false;
+    CHECK(finish(a, &error), "changed source: stopped at moment %d", i);
+    np_close(a);
+    read_discs(&got);
+    CHECK(!memcmp(before.at[0], got.at[0], DISC) && older_whole(older->at[1], got.at[1]),
+          "changed source: earlier file damaged at moment %d", i);
+    CHECK(error || warned || same_but_dates(&got, &want), "changed source: incomplete copy without warning at moment %d", i);
+  }
+}
+
 /* A state another version saved while it wrote to the disc: the files of the disc stay whole. */
 static int left_pair(const char *state, const char *disc) {
   static uint8_t older[DISC], now[DISC];
@@ -290,6 +320,7 @@ static int left_pair(const char *state, const char *disc) {
       if (!f || fwrite(older, 1, DISC, f) != DISC || fclose(f)) stop("cannot write the disc", disc);
       loop.devices = NP_HP75_DISC | NP_HP75_PRINTER;
       np_app *a = opened(state);
+      CHECK(!strcmp(np_state_notice(), interrupted), "missing interrupted copy notice: %s", np_state_notice());
       printf("opened [%s]\n", lcd(a));
       bool error = false;
       CHECK(finish(a, &error), "the HP-75 does not come back");
@@ -437,6 +468,7 @@ int main(int argc, char **argv) {
   if (files(end.at[1]) != 2 || records() < 2 || !older_whole(older.at[0], end.at[0]) || !older_whole(older.at[1], end.at[1]))
     stop("COPY from drive to drive did not leave the expected files", "");
   same_discs("COPY from drive to drive", &end);
+  changed_source(&foreign, &older, &end);
   other_discs("COPY from drive to drive, older copies", &older, &older, &end, false);
   other_discs("COPY from drive to drive, a state of version 1.0", NULL, &older, &end, false);
   end = run_command(&start, "PURGE 'REG:D1'");
@@ -454,6 +486,7 @@ int main(int argc, char **argv) {
   put_state(&start);
   write_discs(&older);
   a = opened(state_file);
+  CHECK(!*np_state_notice(), "drive at rest: spurious warning: %s", np_state_notice());
   finish(a, NULL);
   for (int i = 0; i < 2; i++) {
     bool error = false;
@@ -521,6 +554,7 @@ int main(int argc, char **argv) {
       np_close(a);
       put_state(&moments[i - 1]);
       a = opened(state_file);
+      CHECK(!*np_state_notice(), "%s: spurious warning: %s", how[i], np_state_notice());
     }
     run(a, 1);
     CHECK(strstr(lcd(a), "OTHER DISC") && !np_hp75_has_file(a, "X2"), "%s: not waiting for the disc", how[i]);

@@ -650,6 +650,19 @@ void hp75_ilper_medium_back(hp75_ilper *d, const char *path, bool read_only, boo
     hp75_ilper_set_hdisc(d, path, read_only, busy);
 }
 
+bool hp75_ilper_write_interrupted(const hp75_ilper *d, const hp75_ilper *other)
+{
+  /* A drive-to-drive copy needs both media, even if just the source changed. */
+  if ((!d->lost && !other->lost) || d->saved_idle || !d->valid_filename)
+    return false;
+  if ((d->fstate & 0xC0) == 0x80 && (d->devl == 0 || d->devl == 2 || d->devl == 6))
+    return true;  /* the listener is receiving data for wrec (drive_in_data) */
+  /* Between writing the directory and receiving file data the destination
+     has set the offset and reported its position. It may be the talker
+     itself, or be waiting for the source drive to finish talking. */
+  return d->devl == 3 && d->devt == 3;
+}
+
 /* The image, and the medium's size. */
 static void set_image(hp75_ilper *d, const char *path, bool read_only)
 {
