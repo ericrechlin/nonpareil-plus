@@ -45,7 +45,7 @@ rm -rf build/linux build/linux-packages
 # program, and a checkout gives them the time it was made. So two builds of one commit are the same, byte for byte.
 SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
 export SOURCE_DATE_EPOCH
-cmake -S . -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=Release -DNP_QT=ON -DNP_FETCH_XML=OFF
+cmake -S . -B build/linux -G Ninja -DCMAKE_BUILD_TYPE=Release -DNP_QT=ON -DNP_FETCH_XML=OFF -DNP_FAST_LINKER=OFF
 cmake --build build/linux --parallel "$jobs" --target nonpareil-plus
 python3 tools/package_linux.py --exe build/linux/native/qt/nonpareil-plus --calculators build/all-calculators \
   --qt-plugins "$(qmake6 -query QT_INSTALL_PLUGINS)" --appimage-runtime "$runtime" --output-dir build/linux-packages

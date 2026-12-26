@@ -39,10 +39,8 @@ if(NOT NP_NO_CCACHE AND NOT CMAKE_C_COMPILER_LAUNCHER AND "$ENV{CMAKE_C_COMPILER
   endif()
 endif()
 # mold links the host build's ~200 test and tool executables in a fraction of
-# GNU ld's time: a one-file change relinks every one of them. Host builds only
-# (nothing they link ships; the cross, web and Android builds keep their
-# linkers), when the compiler accepts -fuse-ld=mold; -DNP_FAST_LINKER=OFF to
-# turn it off.
+# GNU ld's time: a one-file change relinks every one of them. Host builds only.
+# The Linux package sets NP_FAST_LINKER=OFF so installing mold cannot change it.
 option(NP_FAST_LINKER "Link host builds with mold when it is installed" ON)
 if(NP_FAST_LINKER AND NOT CMAKE_CROSSCOMPILING AND NOT ANDROID AND NOT EMSCRIPTEN AND NOT WIN32)
   include(CheckLinkerFlag)
