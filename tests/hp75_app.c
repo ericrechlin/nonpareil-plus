@@ -388,6 +388,26 @@ static void check_hpil_devices(np_app *a) {
   CHECK(np_hp75_check_image(h.disc[1], about, sizeof about) && strstr(about, "128 KB"),
         "the new cassette image [%s]", about);
   CHECK(!np_hp75_check_image(dir, about, sizeof about), "a read error is not a blank medium");
+  {   /* A short final sector still holds the start of the file. */
+    uint8_t sector[256], back[256];
+    memset(sector, 0xff, sizeof sector);
+    for (unsigned i = 0; i < 246; i++) sector[i] = (uint8_t)i;
+    FILE *last = fopen(h.dos_out, "wb");
+    CHECK(last && fseek(last, 20 * 256, SEEK_SET) == 0 && fwrite(sector, 1, 246, last) == 246, "short sector");
+    if (last) fclose(last);
+    hp75_ilper drive;
+    hp75_ilper_drive_init(&drive, "HDRIVE1", 125, 8, 64);
+    hp75_ilper_set_hdisc(&drive, h.dos_out, true, false);
+    const int read20[] = {0x49a, 0x422, 0x4a4, 0, 20, 0x43f, 0x442, 0x4c2};
+    for (unsigned j = 0; j < sizeof read20 / sizeof read20[0]; j++) hp75_ilper_frame(&drive, read20[j]);
+    int frame = 0x560;
+    for (unsigned i = 0; i < sizeof back; i++) back[i] = (uint8_t)(frame = hp75_ilper_frame(&drive, frame));
+    CHECK(!drive.status && !memcmp(back, sector, sizeof back), "the last sector was not padded from byte 246");
+    hp75_ilper_set_hdisc(&drive, dir, true, false);
+    for (unsigned j = 0; j < sizeof read20 / sizeof read20[0]; j++) hp75_ilper_frame(&drive, read20[j]);
+    CHECK(drive.status, "the drive hid a read error");
+    remove(h.dos_out);
+  }
   CHECK(np_hp75_check_image(h.disc[0], about, sizeof about) && strstr(about, "blank medium"),
         "a missing image is blank until INITIALIZE");
   FILE *f = fopen(h.dos_in, "wb");

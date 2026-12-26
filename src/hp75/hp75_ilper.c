@@ -310,12 +310,11 @@ static void rrec(hp75_ilper *d)
   }
   FILE *f = d->valid_filename ? fopen(d->path, "rb") : NULL;
   if (f) {
-    size_t count = 0;
-    if (fseek(f, (long)d->pe * 256, SEEK_SET) == 0)
-      count = fread(d->buf0, 1, sizeof d->buf0, f);
-    if (count < sizeof d->buf0)
-      memset(d->buf0, 0xFF, sizeof d->buf0);
-    d->status = 0; /* reading successful, clear disk status */
+    bool seek = fseek(f, (long)d->pe * 256, SEEK_SET) == 0;
+    size_t count = seek ? fread(d->buf0, 1, sizeof d->buf0, f) : 0;
+    /* A compact LIF image may omit padding even within its last sector. */
+    memset(d->buf0 + count, 0xFF, sizeof d->buf0 - count);
+    d->status = !seek || ferror(f) ? 25 : 0;
     fclose(f);
   } else
     d->status = d->valid_filename ? 24 /* blank, a foreign or unformatted medium */
