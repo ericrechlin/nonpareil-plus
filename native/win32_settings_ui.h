@@ -65,6 +65,7 @@ static void factory_reset_dialog(HWND w) {
     last_tick=GetTickCount64();
     return;
   }
+  autosave_from[0]=0;
   np_win32_program_memory_close();
   np_cl_clear_active();
   np_win32_registers_changed();
@@ -175,7 +176,7 @@ static void keeper_timer(ULONGLONG now) {
       if(n<0||n>=(int)sizeof copy||!CopyFileA(path,copy,TRUE))goto leave;
     }
   }
-  companion=false;autosave_not_own=true; /* another name, perhaps with an earlier calculator of this session */
+  companion=false;autosave_from[0]=0;autosave_not_own=true; /* another name, perhaps with an earlier calculator of this session */
   paper_kept_app=app;paper_kept_revision=paper_saved_revision;paper_changed_at=0;
   keeper_model_name(app,name,sizeof name);
   snprintf(text,sizeof text,"This window now keeps the %s's %s.",name,
@@ -393,12 +394,185 @@ static bool files_equal(const char *one,const char *other) {
   if(b)fclose(b);
   return same;
 }
-/* Nothing in the Autosave folder is deleted, except a file made in the same action when that action then fails: a name
-   does not tell whether the program or the user put a file there. */
+/* What the program deletes in the Autosave folder. A name does not tell who made a file, so each one it makes is written
+   down: its name, size, time in milliseconds since 1970 and SHA-256, a line each, the oldest first. Only a file in the list
+   is ever deleted, and only while all of that still holds, looked at through a handle that keeps others from writing to it.
+   So files of version 1.0, those the user put there or saved over, and all of them when a list cannot be read, stay.
+   MODEL-saved.list has the copies made before a state file replaced a calculator, as on Linux: the newest five stay.
+   MODEL-autosave.list has the automatic saves. Each session writes its own, and its line also has the SHA-256 of the
+   content it went on from ("-": none) and whether nothing was done in it. The newest ten stay of those that a save came from:
+   by content, not by name, because another window can have saved into the file meanwhile. All others stay. */
+enum { SAVED_FILES = 5, AUTOSAVE_FILES = 10, OWN_FILES = 64 };
+typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;long long time;int same;} own_file;
+static bool own_time(HANDLE file,own_file *e) {
+  BY_HANDLE_FILE_INFORMATION d;
+  if(!GetFileInformationByHandle(file,&d)||(d.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)))return false;
+  e->size=(unsigned long long)d.nFileSizeHigh<<32|d.nFileSizeLow;
+  e->time=(long long)(((unsigned long long)d.ftLastWriteTime.dwHighDateTime<<32|d.ftLastWriteTime.dwLowDateTime)/10000)-11644473600000LL;
+  return true;
+}
+static bool own_hash(HANDLE file,char text[65]) {
+  static BYTE bytes[65536];BYTE hash[32];DWORD got=0,size=sizeof hash;
+  HCRYPTPROV provider=0;HCRYPTHASH sum=0;
+  bool ok=CryptAcquireContextA(&provider,NULL,NULL,PROV_RSA_AES,CRYPT_VERIFYCONTEXT)&&CryptCreateHash(provider,CALG_SHA_256,0,0,&sum);
+  while(ok&&(ok=ReadFile(file,bytes,sizeof bytes,&got,NULL))&&got)ok=CryptHashData(sum,bytes,got,0);
+  ok=ok&&CryptGetHashParam(sum,HP_HASHVAL,hash,&size,0)&&size==sizeof hash;
+  if(sum)CryptDestroyHash(sum);
+  if(provider)CryptReleaseContext(provider,0);
+  for(int i=0;i<32&&ok;i++)snprintf(text+2*i,3,"%02x",hash[i]);
+  return ok;
+}
+/* The file as it is now, open for reading, or alone and to be deleted. */
+static HANDLE own_open(const char *path,own_file *e,bool alone) {
+  HANDLE file=CreateFileA(path,GENERIC_READ|(alone?DELETE:0),alone?0:FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+  if(file!=INVALID_HANDLE_VALUE&&(!own_time(file,e)||!own_hash(file,e->hash))){CloseHandle(file);return INVALID_HANDLE_VALUE;}
+  return file;
+}
+static bool own_look(const char *path,own_file *e) {
+  const char *name=strrchr(path,'\\');
+  HANDLE file=name&&strlen(name+1)<sizeof e->name&&!strchr(name,' ')?own_open(path,e,false):INVALID_HANDLE_VALUE;
+  if(file==INVALID_HANDLE_VALUE)return false;
+  CloseHandle(file);strcpy(e->name,name+1);
+  return true;
+}
+/* The state file the user last saved or opened for the model (state_remember). */
+static bool own_is_users(const char *model,const char *path) {
+  HKEY key;char user[4096];DWORD type=0,length=sizeof user-1;bool same=false;
+  LONG result=RegOpenKeyExA(HKEY_CURRENT_USER,"Software\\NonpareilPlus\\LastState",0,KEY_QUERY_VALUE,&key);
+  if(result!=ERROR_SUCCESS)return result!=ERROR_FILE_NOT_FOUND;
+  result=RegQueryValueExA(key,model,NULL,&type,(BYTE*)user,&length);
+  if(result==ERROR_SUCCESS&&type==REG_SZ){user[length]=0;same=!_stricmp(user,path);}
+  else same=result!=ERROR_FILE_NOT_FOUND;   /* not known: the file stays */
+  RegCloseKey(key);return same;
+}
+static void own_delete(const char *folder,const char *model,const own_file *e) {
+  char path[4400];own_file now;
+  if(snprintf(path,sizeof path,"%s\\%s",folder,e->name)>=(int)sizeof path||own_is_users(model,path))return;
+  HANDLE file=own_open(path,&now,true);
+  if(file==INVALID_HANDLE_VALUE)return;
+  FILE_DISPOSITION_INFO gone={TRUE};
+  if(now.size==e->size&&now.time==e->time&&!strcmp(now.hash,e->hash))SetFileInformationByHandle(file,FileDispositionInfo,&gone,sizeof gone);
+  CloseHandle(file);
+}
+/* MODEL-saved-DIGITS-DIGITS.nst */
+static bool own_saved_name(const char *model,const char *name) {
+  size_t n=strlen(model);
+  if(strncmp(name,model,n)||strncmp(name+n,"-saved-",7))return false;
+  name+=n+7;
+  for(int part=0;part<2;part++) {
+    size_t digits=strspn(name,"0123456789");
+    if(!digits||(!part&&name[digits]!='-'))return false;
+    name+=digits+!part;
+  }
+  return !strcmp(name,".nst");
+}
+static bool own_hex(const char *text) { return strlen(text)==64&&strspn(text,"0123456789abcdef")==64; }
+/* How many lines the list has; -1: it is there and cannot be read. Nothing is known when it is damaged. */
+static int own_read(const char *file,const char *model,bool saves,own_file rows[OWN_FILES]) {
+  FILE *f=fopen(file,"r");int count=0;char line[600];
+  if(!f)return GetFileAttributesA(file)==INVALID_FILE_ATTRIBUTES&&GetLastError()==ERROR_FILE_NOT_FOUND?0:-1;
+  while(fgets(line,sizeof line,f)) {
+    own_file e={0};int end=0;
+    if(count==OWN_FILES||
+       (saves?sscanf(line,"%259s %llu %lld %64s %64s %d %n",e.name,&e.size,&e.time,e.hash,e.from,&e.same,&end)!=6
+             :sscanf(line,"%259s %llu %lld %64s %n",e.name,&e.size,&e.time,e.hash,&end)!=4)||line[end]||!own_hex(e.hash)||
+       (saves&&!own_hex(e.from)&&strcmp(e.from,"-"))||strpbrk(e.name,"\\/:")||
+       !(saves?np_autosave_for_model(e.name,model):own_saved_name(model,e.name))){count=0;break;}
+    rows[count++]=e;
+  }
+  bool bad=ferror(f);fclose(f);
+  return bad?-1:count;
+}
+static bool own_write(const char *file,bool saves,const own_file *rows,int count) {
+  static char text[OWN_FILES*600];size_t n=0;
+  for(int i=0;i<count;i++) {
+    n+=(size_t)snprintf(text+n,sizeof text-n,"%s %llu %lld %s",rows[i].name,rows[i].size,rows[i].time,rows[i].hash);
+    n+=(size_t)(saves?snprintf(text+n,sizeof text-n," %s %d\n",rows[i].from,rows[i].same):snprintf(text+n,sizeof text-n,"\n"));
+  }
+  return np_write_file_atomic(file,text,n);
+}
+static int own_take(own_file *rows,int count,int i) { memmove(rows+i,rows+i+1,(size_t)(count-i-1)*sizeof *rows);return count-1; }
+static int own_add(own_file *rows,int count,const own_file *e) {
+  for(int i=count;i-->0;)if(!_stricmp(rows[i].name,e->name))count=own_take(rows,count,i);
+  if(count==OWN_FILES)count=own_take(rows,count,0);   /* no longer known: it stays */
+  rows[count]=*e;
+  return count+1;
+}
+/* As it was written, by its size and time. */
+static bool own_there(const char *folder,const own_file *e) {
+  char path[4400];own_file is;bool same=false;
+  if(snprintf(path,sizeof path,"%s\\%s",folder,e->name)>=(int)sizeof path)return false;
+  HANDLE file=CreateFileA(path,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,0,NULL);
+  if(file==INVALID_HANDLE_VALUE)return false;
+  same=own_time(file,&is)&&is.size==e->size&&is.time==e->time;
+  CloseHandle(file);return same;
+}
+/* An automatic save was written. */
+static void autosave_listed(const char *path) {
+  static own_file rows[OWN_FILES],gone[OWN_FILES];
+  own_file now={0};int count,drop=0,held=1;
+  char folder[4096],file[4200];const char *slash=strrchr(path,'\\'),*model=app->kml->model;
+  if(!slash||snprintf(folder,sizeof folder,"%.*s",(int)(slash-path),path)>=(int)sizeof folder||
+     snprintf(file,sizeof file,"%s\\%s-autosave.list",folder,model)>=(int)sizeof file||!own_look(path,&now)||
+     !np_autosave_for_model(now.name,model)||(count=own_read(file,model,true,rows))<0)return;
+  strcpy(now.from,*autosave_from?autosave_from:"-");
+  now.same=*autosave_from&&!autosave_touched;
+  count=own_add(rows,count,&now);
+  /* From the newest back, each time to the one whose content it went on from. */
+  for(int child=count-1,i=child-1;i>=0;i--) {
+    if(strcmp(rows[i].hash,rows[child].from))continue;
+    int before=i-1;
+    while(rows[i].same&&before>=0&&(strcmp(rows[before].hash,rows[i].from)||!own_there(folder,&rows[before])))before--;
+    if(rows[i].same&&before>=0) {   /* nothing was done in it: the one before it holds the same */
+      strcpy(rows[child].from,rows[i].from);
+      if(child==count-1)strcpy(autosave_from,rows[i].from);
+    } else {
+      held+=own_there(folder,&rows[i]);
+      if(held<=AUTOSAVE_FILES){child=i;continue;}
+      strcpy(rows[child].from,rows[i].from);
+    }
+    gone[drop++]=rows[i];count=own_take(rows,count,i);child--;
+  }
+  if(!own_write(file,true,rows,count))return;   /* before anything is deleted */
+  for(int i=0;i<drop;i++)own_delete(folder,model,&gone[i]);
+}
+/* The calculator in front was resumed from a copy of this automatic save. */
+static void autosave_resumed(const char *state,const char *copy) {
+  char directory[4096],folder[4096];const char *name=strrchr(state,'\\');own_file is;
+  autosave_from[0]=0;autosave_touched=false;
+  if(name&&settings_directory("LOCALAPPDATA",directory,sizeof directory)&&
+     snprintf(folder,sizeof folder,"%s\\Autosave",directory)<(int)sizeof folder&&strlen(folder)==(size_t)(name-state)&&
+     !_strnicmp(folder,state,(size_t)(name-state))&&np_autosave_for_model(name+1,app->kml->model)&&own_look(copy,&is))
+    strcpy(autosave_from,is.hash);
+}
+/* The copies of what state files replaced. The file just opened may be one of them: it is not counted, and stays. */
+static bool settings_same_file(HANDLE selected,const char *path);
+static void replaced_prune(const char *model,HANDLE opened,const char *made) {
+  static own_file rows[OWN_FILES],gone[OWN_FILES];
+  own_file now={0};int count,drop=0,held=0;
+  char directory[4096],folder[4200],file[4300],path[4400];
+  if(!settings_directory("LOCALAPPDATA",directory,sizeof directory)||
+     snprintf(folder,sizeof folder,"%s\\Autosave",directory)>=(int)sizeof folder||
+     snprintf(file,sizeof file,"%s\\%s-saved.list",folder,model)>=(int)sizeof file||
+     (count=own_read(file,model,false,rows))<0)return;
+  if(*made&&own_look(made,&now)&&own_saved_name(model,now.name))count=own_add(rows,count,&now);
+  for(int i=count;i-->0;) {
+    snprintf(path,sizeof path,"%s\\%s",folder,rows[i].name);
+    if(!own_look(path,&now)||now.size!=rows[i].size||now.time!=rows[i].time||strcmp(now.hash,rows[i].hash)) {
+      if(!settings_same_file(opened,path))count=own_take(rows,count,i);   /* gone, or the user's now */
+      continue;
+    }
+    if(settings_same_file(opened,path)||++held<=SAVED_FILES)continue;
+    gone[drop++]=rows[i];count=own_take(rows,count,i);
+  }
+  if(!own_write(file,false,rows,count))return;
+  for(int i=0;i<drop;i++)own_delete(folder,model,&gone[i]);
+}
 /* Every write of the session's autosave. When the earlier file cannot be renamed nothing is written, and when the save
    fails it gets its name back. Nothing is written either as long as nothing was done with the new calculator. */
 static bool autosave_write(const char *path,bool automatic) {
   char kept[4200]="";bool noted=true;
+  autosave_touched|=np_changed(app);
   if(GetFileAttributesA(path)==INVALID_FILE_ATTRIBUTES&&np_blank(app))return true;
   if(autosave_not_own&&GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES) {
     if(!np_used(app))return true;
@@ -418,6 +592,7 @@ static bool autosave_write(const char *path,bool automatic) {
     return false;
   }
   autosave_not_own=false;
+  if(!companion)autosave_listed(path);
   return true;
 }
 /* At the start, once for each model: what was put aside. */
@@ -503,7 +678,8 @@ static bool replaced_name(const char *model,char *copy,size_t size) {
              t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,t.wMilliseconds);
   return n>0&&(size_t)n<size;
 }
-/* What a calculator held before a state file opens it: a copy of this session's autosave of it, in the same folder. An earlier session's autosave has a name of its own and stays anyway. The name does not
+/* What a calculator held before a state file opens it: a copy of this session's autosave of it, in the same folder,
+   the newest five of each calculator. An earlier session's autosave has a name of its own and stays anyway. The name does not
    begin as an autosave's (np_autosave_for_model), so it is never resumed by itself. copy is empty when there is nothing
    to keep, or when the file being opened is that autosave. */
 static bool replaced_keep(const char *model,HANDLE opening,char *copy,size_t size) {
@@ -569,10 +745,11 @@ static bool state_restore_from(HWND w,const char *selected_path) {
                 "Restore state",MB_OK|MB_ICONERROR);
     return false;
   }
-  if(app){np_release(app);ok=np_state_restore(app,selected_path);if(ok)np_set_saved(app);}
+  if(app){np_release(app);ok=np_state_restore(app,selected_path);if(ok){autosave_from[0]=0;np_set_saved(app);}}
   char own[4096];
   if(ok&&autosave_path(own,sizeof own)&&settings_same_file(selected,own))autosave_not_own=false;
-  if(*replaced&&!ok)DeleteFileA(replaced);   /* made a moment ago, above */
+  if(ok)replaced_prune(app->kml->model,selected,replaced);
+  else if(*replaced)DeleteFileA(replaced);   /* made a moment ago, above */
   if(!ok) {
     char why[1024]="";
     if(app)snprintf(why,sizeof why,"%s",np_state_notice());
@@ -587,7 +764,8 @@ static bool state_restore_from(HWND w,const char *selected_path) {
         return false;
       }
       ok=load_state(w,item->path,selected_path);
-      if(!ok&&*copy)DeleteFileA(copy);
+      if(ok)replaced_prune(model,selected,copy);
+      else if(*copy)DeleteFileA(copy);
       CloseHandle(selected);
       return ok;
     }
@@ -616,6 +794,8 @@ static bool dump_import(HWND w,const char *path) {
     MessageBoxA(w,"Cannot import dump. Select the matching HP-41 memory configuration and a valid DM41 file.","DM41 import",MB_ICONERROR);
     return false;
   }
+  autosave_from[0]=0;
+  if(*kept)replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,kept);
   return true;
 }
 /* Choose Calculator resumes a model's latest saved state.
