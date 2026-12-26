@@ -1043,6 +1043,19 @@ static void checkRunningChange(const QString &root) {
   const double back = ui_running_41_count(w->face()->app());
   run(w->face(), 3);
   CHECK(ui_running_41_goes_on(before, saved, back, ui_running_41_count(w->face()->app())), "the running HP-41CV did not come back as it was");
+  // Even after the last save, Qt can deliver timers before destroying the window.
+  const bool exitSaveWas = w->option(NPQ_OPT_EXIT_SAVE);
+  w->setOption(NPQ_OPT_EXIT_SAVE, false);   // keep just the Auto Save file under test
+  CHECK(w->close(), "the window did not close");
+  const double closed = ui_running_41_count(w->face()->app());
+  QElapsedTimer elapsed;
+  elapsed.start();
+  while (elapsed.elapsed() < 500) {
+    QThread::msleep(20);
+    QCoreApplication::processEvents();
+  }
+  CHECK(ui_running_41_count(w->face()->app()) == closed, "the calculator kept running after close");
+  w->setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
   w->setOption(NPQ_OPT_AUTOSAVE, false);
   QFile::remove(path);
   w->setOption(NPQ_OPT_AUTOSAVE, autosaveWas);

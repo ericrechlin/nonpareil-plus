@@ -629,6 +629,9 @@ void MainWindow::closeEvent(QCloseEvent *e) {
     e->ignore();
     return;
   }
+  // The close is final. A tick while the window closes could write another
+  // HP-75 disc sector after the calculator's record pointer has been saved.
+  timer_.stop();
   keepForExit();
   // As on Windows: with Auto Save On Exit, a companion says where its calculator went. Not when the session or a signal ends the program.
   if (companion_ && face_->app() && !ended_ && option(NPQ_OPT_EXIT_SAVE) && (e->spontaneous() || exitAsked_))
