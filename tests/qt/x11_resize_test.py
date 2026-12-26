@@ -250,6 +250,10 @@ def border(model, case):
         d.seen.append(tuple(end[2:]))   # the last step may have come after the look at it
         free = {"Keep Proportions off": d.seen, "Ctrl in the middle": d.seen[-8:]}.get(case, [])
         held = d.seen[5:18] if case == "Ctrl in the middle" else [] if free else d.seen[2:]
+        # Openbox can start resizing on the second move. The third sample may
+        # still show that first size while the program sets the aspect hint.
+        if not free and d.seen[0] == (width, height) and d.seen[1] != d.seen[0] and d.seen[2] == d.seen[1]:
+            held = held[1:]
         far = [(w, h) for w, h in held if off_shape(w, h - bar, face_w, face_h) > 2]
         if far: wrong.append("%d of %d sizes on the way are out of proportion, first %dx%d, last %dx%d" % (len(far), len(held), *far[0], *far[-1]))
         if held and not free:
