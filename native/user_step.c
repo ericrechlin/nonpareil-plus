@@ -355,18 +355,29 @@ bool sim_program_arm(sim_t *sim, sim_program_command command, sim_program_positi
   return true;
 }
 
+/* The firmware is about to carry out a program step: PC is where it dispatches one. */
+static bool dispatching(sim_t *sim, const step_firmware *f, addr_t pc) {
+  if (!f || !pc) return false;
+  int site = pc==f->pc[0] ? 0 : pc==f->pc[1] ? 1 : pc==f->pc[2] ? 2 : -1;
+  if (site < 0 || sim_effective_rom_bank(sim,pc)!=f->bank) return false;
+  rom_word_t word;
+  if (!sim_read_rom(sim,f->bank,pc,&word) || word != f->opcode[site])
+    return false;
+  unsigned family = f->family;
+  return (family != STEP_11 && family != STEP_15C && family != STEP_34) ||
+         (cpu_value(sim,"s") & 7) == 2 || (cpu_value(sim,"s") & 7) == 4;
+}
+
+/* From the processor alone, so it also holds for a state saved at a breakpoint and opened again. */
+bool sim_program_at_step(sim_t *sim) {
+  addr_t pc;
+  return !np_lp_present(sim) && sim_current_pc(sim,&pc) && dispatching(sim,profile(sim),pc);
+}
+
 static sim_program_position fetched(sim_t *sim, addr_t pc) {
   sim_debug_record *r = sim_record_current(sim);
   const step_firmware *f = r ? r->step_firmware : NULL;
-  if (!f || !pc) return (sim_program_position){0};
-  int site = pc==f->pc[0] ? 0 : pc==f->pc[1] ? 1 : pc==f->pc[2] ? 2 : -1;
-  if (site < 0 || sim_effective_rom_bank(sim,pc)!=f->bank) return (sim_program_position){0};
-  rom_word_t word;
-  if (!sim_read_rom(sim,f->bank,pc,&word) || word != f->opcode[site])
-    return (sim_program_position){0};
-  if ((f->family == STEP_11 || f->family == STEP_15C || f->family == STEP_34) &&
-      ((cpu_value(sim,"s") & 7) != 2 && (cpu_value(sim,"s") & 7) != 4)) return (sim_program_position){0};
-  return position(sim,f,true);
+  return dispatching(sim,f,pc) ? position(sim,f,true) : (sim_program_position){0};
 }
 
 unsigned sim_debug_user_step_hit(sim_t *sim, addr_t pc) {

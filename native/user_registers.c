@@ -3,6 +3,7 @@
 #include "power_switch.h"
 #include "arch.h"
 #include "debug.h"
+#include "debug_record.h"
 #include "flag_info.h"
 #include "dm_font.h"
 #include "keymap.h"
@@ -24,6 +25,7 @@ typedef struct {
   int platform;
   np_y_state display;
   bool group, floating, stack, program;
+  bool at_step; /* stopped, or passing, where the firmware begins a program step */
   int window;
   char kind;
   bool fields;
@@ -130,15 +132,30 @@ static void trim(char *s) {
 }
 
 /* The HP-65 exchanges M (status) with C (X) during key scanning. The status word is the small one: a number in the
-   other register reaches above digit 2, and a zero X is all zeros. Its digit 0 is the angle mode (RAD 0, DEG 1,
+   other register has its first digit in digit 12, where the status word has none, and a zero X is all zeros. Its digit 0 is the angle mode (RAD 0, DEG 1,
    GRD 2), digit 2 the places of DSP, so with RAD and DSP 0 it is zero as well. Where X is: "m", "c", or NULL when
-   both are zero and nothing tells them apart. */
+   both are zero and nothing tells them apart. A running program keeps flags above digit 2 of the status word, and has X in M
+   at each step. */
 static const char *x_register_65(listing *l) {
-  uint64_t m = cpu(l, "m"), c = cpu(l, "c");
-  if (m >> 12)
+  if (l->at_step)
     return "m";
-  if (c >> 12)
+  uint64_t m = cpu(l, "m"), c = cpu(l, "c");
+  /* After SST the status word can have a 1 or 2 in digit 12 too. It has nothing else above digit 2, and as a number its
+     exponent, which begins with the places, would often be none. */
+  const uint64_t rest = UINT64_C(0xfffffffff) << 12;
+  bool m_number = digit(m, 12) && digit(m, 2) % 9 == 0, c_number = digit(c, 12) && digit(c, 2) % 9 == 0;
+  if (m_number && c_number) {
+    m_number = (m & rest) != 0;
+    c_number = (c & rest) != 0;
+    if (m_number && c_number)
+      return "m"; /* never seen: one of them is the status word */
+  }
+  if (m_number)
+    return "m";
+  if (c_number)
     return "c";
+  if (digit(m, 12) && digit(c, 12))
+    return NULL;
   return m ? "c" : c ? "m" : NULL;
 }
 static uint64_t status_65(listing *l) {
@@ -180,7 +197,8 @@ static void display_mode(listing *l) {
   } else if (model(l, "45") || model(l, "70") || model(l, "65")) {
     v = model(l, "65") ? status_65(l) : cpu(l, "m");
     places = digit(v, 2);
-    mode = model(l, "65") ? (cpu(l, "b") & 0xfff) == 0 : digit(v, 1) != 0;
+    /* At a program step the HP-65 uses B for other work; its status word tells the same. */
+    mode = !model(l, "65") ? digit(v, 1) != 0 : l->at_step ? digit(v, 1) < 2 : (cpu(l, "b") & 0xfff) == 0;
   } else if (model(l, "55")) {
     v = cpu(l, timer_55(l) ? "m" : "c");
     places = digit(v, 7);
@@ -209,6 +227,8 @@ static void display_mode(listing *l) {
       mode = status & 4 ? 0 : cpu(l, "m2") & 0x100 ? 1 : 2;
     else if (model(l, "31e")) /* FIX or SCI only: bit 14 is its GRD */
       mode = status & 1;
+    else if (l->at_step && (model(l, "33e") || model(l, "33c")))
+      mode = digit(ram(l, 8), 2); /* the status bits follow when the display is made */
     else if (model(l, "32e") || model(l, "33e") || model(l, "33c"))
       mode = !(status & 1) ? 0 : status & (model(l, "32e") ? 2 : 0x4000) ? 2 : 1;
     else if (model(l, "91"))
@@ -270,7 +290,7 @@ static const char *angle_mode(listing *l) {
   } else if (model(l, "65")) {
     uint64_t v = status_65(l);
     int d = digit(v, 0);
-    code = !(v >> 12) && (v || x_register_65(l)) ? d == 1 ? 0 : d == 0 ? 1 : d == 2 ? 2 : -1 : -1;
+    code = !digit(v, 12) && (v || x_register_65(l)) ? d == 1 ? 0 : d == 0 ? 1 : d == 2 ? 2 : -1 : -1;
   }
   return code >= 0 && code < 3 ? names[code] : NULL;
 }
@@ -289,7 +309,7 @@ static bool led_exponent(listing *l, np_y_register *word, char text[160]) {
   bool small = x.digit[0] && (keep < 0 || (keep == 0 && x.digit[0] < 5));
   int lead = 1;
   bool hp41 = l->platform == PLATFORM_COCONUT;
-  int width = l->platform == PLATFORM_WOODSTOCK || hp41 ? 8 : 10;
+  int width = l->platform == PLATFORM_WOODSTOCK || hp41 || model(l, "19c") ? 8 : 10;
   bool full = !model(l, "19c") && !model(l, "29c");
   if (l->display.notation == NP_Y_FIX) {
     if (small && (model(l, "45") || model(l, "65") || model(l, "70") || model(l, "80"))) {
@@ -821,6 +841,26 @@ static void x_65(listing *l) {
   else
     number(l, "X", 0);
 }
+/* The number a Classic has in its display registers, also while the display is dark: A has its sign, ten digits and the
+   exponent, and a 2 in B is at the last digit before the point, at A's sign when the point comes first. */
+static uint64_t classic_shown(listing *l) {
+  uint64_t a = cpu(l, "a"), b = cpu(l, "b"), x = a & (UINT64_C(15) << 52);
+  int before = 0, zeros = 0;
+  while (before < 10 && digit(b, 13 - before) != 2)
+    before++;
+  uint64_t digits = (a >> 12) & UINT64_C(0xffffffffff);
+  while (digits && !(digits >> 36)) {
+    digits <<= 4;
+    zeros++;
+  }
+  if (!digits)
+    return 0;
+  int exponent = 10 * digit(a, 1) + digit(a, 0);
+  exponent = (digit(a, 2) == 9 ? -exponent : exponent) + before - 1 - zeros;
+  exponent = exponent > 99 ? 99 : exponent < -99 ? -99 : exponent;
+  unsigned e = (unsigned)(exponent < 0 ? 1000 + exponent : exponent);
+  return x | digits << 12 | (uint64_t)(e / 100) << 8 | (uint64_t)(e / 10 % 10) << 4 | e % 10;
+}
 /* X of a calculator that is switched off. */
 static void off_x(listing *l) {
   if (model(l, "65")) {
@@ -828,31 +868,48 @@ static void off_x(listing *l) {
     return;
   }
   const char *name = x_register(l);
-  if (!name) {
-    /* A number still being typed into the HP-55 is only in the display: A has its sign, ten digits and the exponent, and a 2
-       in B is at the last digit before the point, at A's sign when the point comes first. */
-    uint64_t a = cpu(l, "a"), b = cpu(l, "b"), x = a & (UINT64_C(15) << 52);
-    int before = 0, zeros = 0;
-    while (before < 10 && digit(b, 13 - before) != 2)
-      before++;
-    uint64_t digits = (a >> 12) & UINT64_C(0xffffffffff);
-    while (digits && !(digits >> 36)) {
-      digits <<= 4;
-      zeros++;
-    }
-    int exponent = 10 * digit(a, 1) + digit(a, 0);
-    exponent = (digit(a, 2) == 9 ? -exponent : exponent) + before - 1 - zeros;
-    if (!digits)
-      x = 0;
-    else {
-      exponent = exponent > 99 ? 99 : exponent < -99 ? -99 : exponent;
-      unsigned e = (unsigned)(exponent < 0 ? 1000 + exponent : exponent);
-      x |= digits << 12 | (uint64_t)(e / 100) << 8 | (uint64_t)(e / 10 % 10) << 4 | e % 10;
-    }
-    number(l, "X", x);
-    return;
+  if (name)
+    number_cpu(l, "X", name);
+  else /* a number still being typed into the HP-55 is only in the display */
+    number(l, "X", classic_shown(l));
+}
+/* X where an LED calculator begins a program step. The firmware uses the display registers for its own work there, so
+   the display is dark or shows a pattern that only looks like a number. */
+static void step_x(listing *l) {
+  static const char *const b[] = {"19c", "29c", "67", "97", "95c"};
+  const char *name = x_register(l);
+  for (size_t i = 0; i < sizeof b / sizeof *b; i++)
+    if (model(l, b[i]))
+      name = "b";
+  if (name)
+    number_cpu(l, "X", name);
+  else
+    number(l, "X", classic_shown(l));
+}
+/* Whether an LED display that is lit shows X, whose register has word: the number in the calculator's format, or as it
+   is being typed. PSE shows it while the register is busy: then the text is a number just as the calculator writes it. */
+static bool shows_x(listing *l, uint64_t word, const char *screen) {
+  char text[160], spaced[72];
+  /* The LED displays have a point in every number. */
+  if (!strchr(screen, '.'))
+    return false;
+  value_text(l, (np_y_register){.low = word}, text);
+  if (!strcmp(text, screen))
+    return true;
+  uint64_t typed = 0;
+  if (strpbrk(screen, "0123456789")) {
+    /* "1.234567891-03" has no room for a space. */
+    const char *minus = strchr(screen + 1, '-');
+    int mantissa = minus ? (int)(minus - screen) : (int)strlen(screen);
+    snprintf(spaced, sizeof spaced, "%.*s%s%s", mantissa, screen, minus ? " " : "", minus ? minus : "");
+    if (!np_register_parse_real(spaced, l->display.comma, &typed, text, sizeof text))
+      return false;
   }
-  number_cpu(l, "X", name);
+  const uint64_t mantissa = UINT64_C(0xffffffffff) << 12;
+  if (typed == word || (!(typed & mantissa) && !(word & mantissa)))
+    return true;
+  value_text(l, (np_y_register){.low = typed}, text);
+  return !strcmp(text, screen);
 }
 static bool program_mode(listing *l) {
   np_mode_switch at;
@@ -864,6 +921,10 @@ static bool program_mode(listing *l) {
   return sim_get_switch(l->app->sim, (uint8_t)at.number, &position) && position == at.prgm;
 }
 static void legacy_x(listing *l, const legacy_map *map, const char *screen) {
+  if (l->at_step) {
+    step_x(l);
+    return;
+  }
   bool numeric = strspn(screen, "0123456789 -.,") == strlen(screen);
   /* The time is in no register as a number. */
   if (timer_55(l)) {
@@ -871,7 +932,10 @@ static void legacy_x(listing *l, const legacy_map *map, const char *screen) {
     return;
   }
   bool program = map && map->program_x && program_mode(l);
-  if (map && map->program_x && (program || !numeric)) {
+  /* Digits lit by chance while a program runs can have the shape of a letter. The HP-95C spells Error as 5EE 5. */
+  bool message = !numeric && (np_lp_present(l->app->sim) || strstr(screen, "Err") || strstr(screen, "Crd") ||
+                              strstr(screen, "5EE"));
+  if (map && map->program_x && (program || message)) {
     if (model(l, "65"))
       x_65(l);
     else if (!strcmp(map->program_x, "ram") && program)
@@ -887,18 +951,32 @@ static void legacy_x(listing *l, const legacy_map *map, const char *screen) {
     off_x(l);
     return;
   }
-  const char *name = numeric ? x_register(l) : NULL;
-  if (name) {
-    /* After Set the display shows the old X until the next key. */
-    const np_app *a = l->app;
-    if (a->set_x.valid && a->set_x.word == cpu(l, name) && !strcmp(a->set_x.screen, np_display_text(l->app))) {
-      number_cpu(l, "X", name);
-      return;
-    }
-    place_cpu(l, name);
-    l->pending.value = true;
+  const char *name = x_register(l);
+  uint64_t word = name ? cpu(l, name) : classic_shown(l);
+  /* After Set the display shows the old X until the next key. */
+  const np_app *a = l->app;
+  if (numeric && name && a->set_x.valid && a->set_x.word == word &&
+      !strcmp(a->set_x.screen, np_display_text(l->app))) {
+    number_cpu(l, "X", name);
+    return;
   }
-  row(l, "X", numeric ? screen : "Unavailable");
+  /* An error blinks a Classic's display, and C counts the time. */
+  if (!np_lp_present(l->app->sim) && calcdef_get_arch(sim_get_calcdef(l->app->sim)) == ARCH_CLASSIC &&
+      (cpu(l, "s") & 0x20)) {
+    number(l, "X", classic_shown(l));
+    return;
+  }
+  /* The other firmware of a Panamatik board keeps X elsewhere. */
+  if (numeric && (np_lp_present(l->app->sim) ? *screen != 0 : shows_x(l, word, screen))) {
+    if (name) {
+      place_cpu(l, name);
+      l->pending.value = true;
+    }
+    row(l, "X", screen);
+  } else {
+    /* Between two steps, or inside a function, the firmware also calculates with the register that holds X at rest. */
+    row(l, "X", "Unavailable");
+  }
 }
 static const struct {
   const char *model;
@@ -1238,6 +1316,7 @@ static char *report(np_app *app, bool fields, listing *capture) {
       row(&l, "This calculator has no RPN stack.", NULL);
     return finish(&l, capture);
   }
+  l.at_step = sim_program_at_step(app->sim);
   display_mode(&l);
   l.stack = true;
   const char *const names[] = {"Y", "Z", "T", "Last X"};
@@ -1245,13 +1324,15 @@ static char *report(np_app *app, bool fields, listing *capture) {
     np_y_model m = l.display.model;
     bool hp41 = l.platform == PLATFORM_COCONUT;
     uint64_t upper = hp41 ? 0 : ram(&l, 7);
-    /* Numeric entry comes directly from the LCD, including the cursor.
-       In PRGM, ALPHA or an error prompt, or switched off, it no longer represents X. */
-    bool off = !*screen && np_x_idle(&l);
-    bool stored_x =
-        hp41 ? (!strpbrk(screen, "0123456789") ||
-                strspn(screen, "0123456789-., _") != strlen(screen) || (ram(&l, 14) & 0x88))
-             : off || l.program || strspn(screen, "0123456789-., AbCdEFhdob") != strlen(screen);
+    /* While a number is typed, X is the LCD as it is, with the cursor. Everything else comes from the X register:
+       the LCD of a running program is dark, or says "running", or still has what VIEW or PSE put there, and at rest
+       it can show a message, a program line or a part of X. */
+    bool typing = hp41 ? (ram(&l, 14) & 0x400) != 0 : (cpu(&l, "s") & 0x80) != 0;
+    bool number_shown =
+        hp41 ? strpbrk(screen, "0123456789") &&
+                   strspn(screen, "0123456789-., _") == strlen(screen) && !(ram(&l, 14) & 0x88)
+             : *screen && !l.program && strspn(screen, "0123456789-., AbCdEFhdob") == strlen(screen);
+    bool stored_x = !typing || !np_x_idle(&l) || !number_shown;
     const int levels[] = {2, 1, 0, -1, 3}; /* T, Z, Y, X, Last X */
     for (int level = 0; level < 5; level++) {
       int i = levels[level];
@@ -1260,8 +1341,7 @@ static char *report(np_app *app, bool fields, listing *capture) {
         a = m == NP_Y_10C ? 0xff : m == NP_Y_12C ? 0xea : m == NP_Y_15C ? 0x13 : 3;
       np_y_register word = {.low = !hp41 && i < 0 ? cpu(&l, "n") : ram(&l, a)};
       if (i < 0 && !stored_x) {
-        /* An idle display that shows exactly the stored
-           X is X, and Set can change it; during entry X is the display. */
+        /* A display that shows exactly the stored X is X, and Set can change it. */
         char text[160];
         np_y_register shown = word;
         if (l.display.integer) {
@@ -1270,7 +1350,7 @@ static char *report(np_app *app, bool fields, listing *capture) {
             shown.high = ram(&l, 0x11) | ((ram(&l, 0x16) & 255) << 56);
         }
         value_text(&l, shown, text);
-        if (!np_x_idle(&l) || strcmp(text, screen)) {
+        if (strcmp(text, screen)) {
           row(&l, "X", screen);
           continue;
         }
