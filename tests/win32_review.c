@@ -2731,10 +2731,11 @@ static int back_window_case(HWND w) {
   return 0;
 }
 
+/* An HP-25: two digits. */
 static void check_step_cell(int row) {
   char number[24] = "", expected[24];
   ListView_GetItemText(np_pm.list, row, 0, number, sizeof number);
-  snprintf(expected, sizeof expected, "%d", row + 1);
+  snprintf(expected, sizeof expected, "%02d", row + 1);
   require(!strcmp(number, expected), "visible Step column agrees with row number");
 }
 
@@ -3265,9 +3266,141 @@ static int program_memory_formats(HWND w) {
 }
 
 
-/* the HP-16C file from JRPN: Program Memory lists it and its text in DejaVu Sans Mono, and exports the
-   16C's simulator file. Screenshots (NP_REVIEW_SCREENSHOTS): the step list and the listing being edited. */
+/* the HP-16C file from JRPN: Program Memory lists it as the Program Debugger does, its text in DejaVu
+   Sans Mono, and exports the 16C's simulator file. Screenshots (NP_REVIEW_SCREENSHOTS): the step list and the listing being edited. */
 static void program_memory_pump(void);
+/* Program Memory and the Program Debugger: one frame, one header row, the same text in each row, one font. */
+static void program_windows_alike(HWND w, const char *model, const WCHAR *code, const WCHAR *first) {
+  SendMessage(w,WM_COMMAND,PROGRAM_DEBUGGER,0);
+  require(IsWindow(pd.window) && IsWindowVisible(pd.window), "open the Program Debugger");
+  const LONG_PTR frame = WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
+  LONG_PTR style = GetWindowLongPtr(pd.window, GWL_STYLE) & frame;
+  require(style == (GetWindowLongPtr(np_pm.window, GWL_STYLE) & frame) &&
+          !(style & (WS_MINIMIZEBOX | WS_MAXIMIZEBOX)) && (style & WS_THICKFRAME) &&
+          (GetWindowLongPtr(pd.window, GWL_EXSTYLE) & WS_EX_TOOLWINDOW) &&
+          !SendMessage(pd.window, WM_GETICON, ICON_SMALL, 0), "the debugger has the sizable frame of Program Memory");
+  HWND header = ListView_GetHeader(np_pm.list);
+  const WCHAR *want[] = {L"Step", code, L"Mnemonic"};
+  for (int i = 0; i < 3; i++) {
+    WCHAR one[64] = L"", two[64] = L"";
+    HDITEMW a = {.mask = HDI_TEXT, .pszText = one, .cchTextMax = 64}, b = {.mask = HDI_TEXT, .pszText = two, .cchTextMax = 64};
+    SendMessageW(header, HDM_GETITEMW, i, (LPARAM)&a);
+    SendMessageW(pd.header, HDM_GETITEMW, i + 1, (LPARAM)&b);
+    require(!wcscmp(one, want[i]) && !wcscmp(two, want[i]), "both windows have the same header row");
+  }
+  int rows = (int)SendMessage(pd.list, LB_GETCOUNT, 0, 0);
+  require(rows == np_pm_count() && rows > 0, "both windows list the same steps");
+  for (int i = 0; i < rows; i++) {
+    WCHAR listed[512] = L"";
+    SendMessageW(pd.list, LB_GETTEXT, i, (LPARAM)listed);
+    const WCHAR *field = listed;
+    for (int c = 0; c < 3; c++) {
+      WCHAR cell[1024] = L"";
+      LVITEMW item = {.iSubItem = c, .pszText = cell, .cchTextMax = 1024};
+      SendMessageW(np_pm.list, LVM_GETITEMTEXTW, i, (LPARAM)&item);
+      size_t length = wcscspn(field, L"\t");
+      /* On an HP-41 the debugger shows the bytes in memory, with links and distances; the editor what Apply writes. */
+      if ((c != 1 || wcscmp(code, L"Opcode (hex)")) && (wcslen(cell) != length || wcsncmp(cell, field, length))) {
+        fprintf(stderr, "step %d column %d: \"%ls\" and \"%.*ls\"\n", i + 1, c, cell, (int)length, field);
+        require(false, "a step reads the same in both windows");
+      }
+      field += length + (field[length] == L'\t');
+    }
+    if (!i) require(!wcsncmp(listed, first, wcslen(first)) && listed[wcslen(first)] == L'\t', "the first step number");
+  }
+  LOGFONTW memory, debugger_face;
+  GetObjectW((HFONT)SendMessageW(np_pm.list, WM_GETFONT, 0, 0), sizeof memory, &memory);
+  GetObjectW((HFONT)SendMessageW(pd.list, WM_GETFONT, 0, 0), sizeof debugger_face, &debugger_face);
+  require(!wcscmp(memory.lfFaceName, debugger_face.lfFaceName) && memory.lfHeight == debugger_face.lfHeight,
+          "both windows have one font");
+  /* A breakpoint is still set from a clicked row. */
+  if (np_theme.dark) np_theme_window(pd.window, 0);
+  int row = rows > 3 ? 3 : rows - 1;
+  RECT item;
+  SendMessage(pd.list, LB_GETITEMRECT, row, (LPARAM)&item);
+  LPARAM at = MAKELPARAM(item.left + 6, (item.top + item.bottom) / 2);
+  SendMessage(pd.list, WM_LBUTTONDOWN, MK_LBUTTON, at);
+  SendMessage(pd.list, WM_LBUTTONUP, 0, at);
+  SendMessage(pd.window, WM_COMMAND, DB_TOGGLE, 0);
+  sim_program_position target = {pd.program, (unsigned)row + 1};
+  require(sim_program_breakpoint(app->sim, target) == 1, "a breakpoint on the clicked step");
+  char name[80];
+  program_memory_pump();
+  snprintf(name, sizeof name, "win-program-debugger-%s", model);
+  save_screen(name, pd.window, 0);
+  RECT area;
+  GetWindowRect(pd.window, &area);
+  SetWindowPos(pd.window, NULL, 0, 0, 360, 420, SWP_NOMOVE | SWP_NOZORDER);
+  program_memory_pump();
+  snprintf(name, sizeof name, "win-program-debugger-%s-narrow", model);
+  save_screen(name, pd.window, 0);
+  SetWindowPos(pd.window, NULL, 0, 0, area.right - area.left, area.bottom - area.top, SWP_NOMOVE | SWP_NOZORDER);
+  SendMessage(pd.window, WM_COMMAND, DB_TOGGLE, 0);
+  SendMessage(pd.window, WM_COMMAND, DB_TOGGLE, 0);
+  DestroyWindow(pd.window);
+}
+/* The two program windows on an HP-41 whose program has run, so that its GTO carries a distance, on an HP-65,
+   whose memory ends in NOP, on an HP-95C and with the 224 steps of an HP-67. */
+static int program_windows_case(HWND w) {
+  sim_advance(app->sim, 300000);
+  bool hp41 = !strncmp(app->kml->model, "41", 2);
+  if (hp41) {
+    static const uint8_t code[] = {0xc0,0,0xf4,0,'G','C','D', 0x01, 0x67, 0xb2,0x50, 0x4b, 0x76, 0x71, 0xb1,0x04,
+                                   0x02, 0x40, 0xc0,0,0x0d};
+    char error[160] = "";
+    require(np_hp41_append_program(app, code, sizeof code, true, error, sizeof error), error);
+    /* XEQ ALPHA GCD ALPHA */
+    static const int keys[] = {32, 4, 'G', 'C', 'D', 4};
+    for (size_t i = 0; i < sizeof keys / sizeof *keys; i++)
+      for (int down = 1; down >= 0; down--) {
+        if (keys[i] > 64) np_key(app, keys[i], down); else sim_key(app->sim, keys[i], down);
+        sim_advance(app->sim, down ? 1000 : 5000);
+      }
+    sim_advance(app->sim, 30000);
+    uint8_t stored[64] = {0};
+    size_t length = np_hp41_program_bytes(app, 0, stored, sizeof stored), at = 0;
+    while (at + 1 < length && stored[at] != 0xb2) at++;
+    if (at + 1 >= length || !stored[at + 1]) {
+      fprintf(stderr, "display \"%s\", bytes", np_display_text(app));
+      for (size_t i = 0; i < length; i++) fprintf(stderr, " %02X", stored[i]);
+      fputc('\n', stderr);
+    }
+    require(at + 1 < length && stored[at + 1], "the run stored the distance of GTO 01");
+  }
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  require(IsWindow(np_pm.window) && np_pm.ready, "open Program Memory");
+  if (np_pm.editor.kind == NP_PROGMEM_HP95C_SLOTS) {
+    require(np_editor_import(&np_pm.editor, "model: 95c\nA-001  1\nA-002  2\n") && np_editor_apply(&np_pm.editor, ""),
+            np_pm.editor.message);
+    SendMessage(np_pm.window, WM_COMMAND, NP_PM_RELOAD, 0);
+  }
+  if (hp41)
+    require(!strcmp(np_pm.editor.draft->row[3].mnemonic, "GTO 01") && strstr(np_pm.editor.message, "11 steps"),
+            np_pm.editor.message);
+  if (!strcmp(app->kml->model, "65"))
+    require(np_pm_count() == 100 && !strstr(np_pm.editor.message, "100 steps") &&
+            strstr(np_pm.editor.message, "then NOP to the end"), np_pm.editor.message);
+  program_memory_pump();
+  char name[80];
+  snprintf(name, sizeof name, "win-program-memory-%s", app->kml->model);
+  save_screen(name, np_pm.window, 0);
+  program_windows_alike(w, app->kml->model, hp41 ? L"Opcode (hex)" : L"Key code",
+                        hp41 || !strcmp(app->kml->model, "65") ? L"01" : *app->kml->model == '9' ? L"A-001" : L"001");
+  if (np_theme.panel && np_theme.field) {
+    np_theme_mode(true);
+    np_theme_window(np_pm.window, 0);
+    snprintf(name, sizeof name, "%s-dark", app->kml->model);
+    program_windows_alike(w, name, hp41 ? L"Opcode (hex)" : L"Key code",
+                          hp41 || !strcmp(app->kml->model, "65") ? L"01" : *app->kml->model == '9' ? L"A-001" : L"001");
+    ShowWindow(np_pm.window, SW_HIDE); /* repaint what the debugger covered */
+    ShowWindow(np_pm.window, SW_SHOW);
+    program_memory_pump();
+    snprintf(name, sizeof name, "win-program-memory-%s-dark", app->kml->model);
+    save_screen(name, np_pm.window, 0);
+  }
+  printf("PASS %s Program Memory and Program Debugger alike\n", app->kml->model);
+  return 0;
+}
 static int program_memory_16c(HWND w) {
   sim_advance(app->sim,300000);
   FILE *sample = fopen("tests/jrpn-16c-towers.txt", "rb");
@@ -3287,7 +3420,7 @@ static int program_memory_16c(HWND w) {
   require(np_pm_count() == 91, "the 91 steps are listed");
   LOGFONTW face;
   require(GetObjectW((HFONT)SendMessageW(np_pm.list, WM_GETFONT, 0, 0), sizeof face, &face) &&
-          !wcscmp(face.lfFaceName, L"DejaVu Sans Mono"), "the step list is in DejaVu Sans Mono");
+          !wcscmp(face.lfFaceName, L"Consolas"), "the step list has the font of the Program Debugger");
   require(GetObjectW((HFONT)SendMessageW(np_pm.listing, WM_GETFONT, 0, 0), sizeof face, &face) &&
           !wcscmp(face.lfFaceName, L"DejaVu Sans Mono"), "the listing is in DejaVu Sans Mono");
   /* The font is fixed-width: an i and an M take as many pixels, symbols included. */
@@ -3302,6 +3435,7 @@ static int program_memory_16c(HWND w) {
   require(narrow.cx == wide.cx && arrow.cx == wide.cx, "one width for i, M and R-down-arrow");
   program_memory_pump();
   save_screen("win-program-list-16c", np_pm.window, 0);
+  program_windows_alike(w, "16c", L"Key code", L"001");
   SendMessage(np_pm.window,WM_COMMAND,NP_PM_TEXT,0);
   require(IsWindowVisible(np_pm.listing),"edit listing");
   program_memory_pump();
@@ -5622,6 +5756,10 @@ static const struct review_case {
   {"program-text",L"build/all-calculators/25/25.kml",program_memory_text},
   {"program-formats",L"build/all-calculators/15c/15c.kml",program_memory_formats},
   {"program-16c",L"build/all-calculators/16c-adaptive/16c.kml",program_memory_16c},
+  {"program-windows-41",L"build/all-calculators/41cx-adaptive/41cx.kml",program_windows_case},
+  {"program-windows-65",L"build/all-calculators/65-adaptive/65.kml",program_windows_case},
+  {"program-windows-67",L"build/all-calculators/67-adaptive/67.kml",program_windows_case},
+  {"program-windows-95c",L"build/all-calculators/95c-adaptive/95c.kml",program_windows_case},
   {"checkpoint",L"build/all-calculators/35/35.kml",cancelled_resume},
   {"lost-key-25",L"build/all-calculators/25/25.kml",lost_key},
   {"paste-repeat",L"build/all-calculators/35/35.kml",paste_repeat},

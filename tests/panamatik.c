@@ -1731,7 +1731,7 @@ static bool active_tools(const char *root, const char *manifest, const char *pac
                   imported.count == draft.count;
             free(listing);
             char *rows = np_debug_report_text(a, true, NP_DB_ROWS, 0, -1, false);
-            ok &= rows && strstr(rows, "035\t");
+            ok &= rows && strstr(rows, "35\t35\t");
             free(rows);
             printf("HP-25 text round trip and debugger rows %s\n", ok ? "PASS" : "FAIL");
           }

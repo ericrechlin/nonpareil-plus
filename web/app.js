@@ -4705,6 +4705,7 @@ function setAudio(on) {
 
 /* The CPU can remain awake at the keyboard while a user program is idle.
  * Take command availability and the displayed position from the simulator. */
+const codeHeading = hp41 => hp41 ? 'Opcode (hex)' : 'Key code'; /* also in Program Memory */
 function executionPanel(program) {
   const tab = $(program ? 'tab-program-debugger' : 'tab-debugger');
   const panel = tab.querySelector('.execution');
@@ -4851,7 +4852,7 @@ function executionPanel(program) {
     }
     version = storage;
     programs.value = String(scope);
-    if (program) panel.querySelector('thead th:last-child').textContent = currentModel.startsWith('41') ? 'Opcode' : 'Key code';
+    if (program) panel.querySelector('thead th:nth-child(3)').textContent = codeHeading(currentModel.startsWith('41'));
     if (!program && $('machine-inspect').open) {
       for (const b of $('inspect-tools').children) {
         const target = $(b.dataset.target);
@@ -4876,7 +4877,7 @@ function executionPanel(program) {
           for (const cls of ['execution-pc','execution-mark']) {
             const marker = document.createElement('span'); marker.className = cls; markers.append(marker);
           }
-          for (const value of [location,op,code]) tr.insertCell().textContent = value;
+          for (const value of program ? [location,code,op] : [location,op,code]) tr.insertCell().textContent = value;
           tr.onclick = () => {
             cursor = boundary === '1' ? +id : -1; cursorBank = +tr.dataset.bank;
             panel.focus({preventScroll:true}); update();
@@ -4931,7 +4932,7 @@ function executionPanel(program) {
     setDisabled(master, !(mask & (1 << 7)));
     panel.querySelector('.execution-status').textContent = listingError ? 'Program listing unavailable' :
       program && !rows.length ? 'No stored steps' : (active === '1' ? 'Running' : 'Stopped') +
-      (program ? ' · Step ' + pc.padStart(3,'0') + (+pc ? '' : ' (top of program)') + ' · ' + elapsed :
+      (program ? ' · Step ' + pc.padStart(rows.length ? /\d+$/.exec(rows[0][1])[0].length : 1,'0') + (+pc ? '' : ' (top of program)') + ' · ' + elapsed :
                  ' · ' + (location || (+bank+1) + '#' + (+pc).toString(16).toUpperCase().padStart(4,'0')) + ' · Cycle ' + cycles + ' (+' + delta + ')') + (reason ? ' · ' + reason : '');
     if (stack?.open) stack.querySelector('pre').textContent = text('user_registers');
   }
@@ -7664,14 +7665,12 @@ function progmemMessage(text) {
 
 function progmemRender() {
   const tbody = $('progmem-rows');
-  const slot = progmemState.mode === 'hp95c' ? Number(editorCommand('draft-index')) : 0;
+  const numbers = progmemState.steps.length ? (editorCommand('numbers') || '').split('\n') : [];
   const fragment = document.createDocumentFragment();
   for (const step of progmemState.steps) {
     const row = document.createElement('tr');
     const number = document.createElement('td');
-    number.textContent = progmemState.mode === 'hp95c'
-      ? String.fromCharCode(65 + slot) + '-' + String(step.number).padStart(3, '0')
-      : String(step.number).padStart(progmemState.mode === 'hp65' ? 3 : 2, '0');
+    number.textContent = numbers[step.number - 1];
     const codes = document.createElement('td');
     codes.textContent = step.codes.join(' ') + (step.user ? ' u' : '');
     const mnemonic = document.createElement('td');
@@ -7884,7 +7883,7 @@ function programReset(mode) {
   $('hp41-programs').replaceChildren();
   progmemMessage('');
   const codeHeader = document.querySelector('#tab-programs thead th:nth-child(2)');
-  codeHeader.textContent = mode === 'hp41' ? 'Opcode (hex)' : 'Key code';
+  codeHeader.textContent = codeHeading(mode === 'hp41');
 }
 
 function refreshProgramNames() {

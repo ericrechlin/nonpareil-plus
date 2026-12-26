@@ -88,7 +88,7 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
   openTool();
   ui(()->{
    check(instructions()!=null && programs()==null,"HP-65 editor without program selector");
-   check(rows().getCount()==100 && rows().getItemAtPosition(0).toString().startsWith("001  35 01 ") &&
+   check(rows().getCount()==100 && rows().getItemAtPosition(0).toString().startsWith("01  35 01 ") &&
          rows().getItemAtPosition(99).toString().startsWith("100  35 01 "),"cleared HP-65 shows all NOPs");
    memory().close();
    File card=new File(activity.getCacheDir(),"program-memory-test.prog");
@@ -100,9 +100,9 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
   ui(()->before[0]=MainActivity.displayText(h()));
   openTool();
   ui(()->{
-   check(rows().getCount()==100 && rows().getItemAtPosition(0).toString().startsWith("001  23 ") &&
-         rows().getItemAtPosition(6).toString().startsWith("007  24 ") &&
-         rows().getItemAtPosition(7).toString().startsWith("008  35 01 "),"card and trailing NOP steps");
+   check(rows().getCount()==100 && rows().getItemAtPosition(0).toString().startsWith("01  23 ") &&
+         rows().getItemAtPosition(6).toString().startsWith("07  24 ") &&
+         rows().getItemAtPosition(7).toString().startsWith("08  35 01 "),"card and trailing NOP steps");
    check(!MainActivity.running(h())&&Arrays.equals(before[0],MainActivity.displayText(h())),
     "reading preserves the paused HP-65 and its display");
    memory().close();
@@ -813,7 +813,102 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
   log("PASS frame times measured");
  }
 
- /** The step list is set in DejaVu Sans Mono (fixed width, with the calculators' symbols), on a 16C program. */
+ /** Program Memory and the Program Debugger list a program alike: the heading, the text of each step and the fonts. */
+ private void programWindows(String model,String first,boolean hp41)throws Exception{
+  openTool();
+  Thread.sleep(1200);
+  shot("android-program-memory-"+model);
+  java.util.List<String[]> listed=new java.util.ArrayList<>();
+  java.util.List<android.graphics.Typeface> faces=new java.util.ArrayList<>();
+  String[] names={"Step",hp41?"Opcode (hex)":"Key code","Mnemonic"};
+  ui(()->{
+   android.widget.LinearLayout heading=(android.widget.LinearLayout)field(memory(),"heading");
+   for(int i=0;i<3;i++)check(names[i].contentEquals(((android.widget.TextView)heading.getChildAt(i)).getText()),"Program Memory heading "+i);
+   ListView list=rows();
+   for(int i=0;i<list.getCount();i++){
+    ViewGroup row=(ViewGroup)list.getAdapter().getView(i,null,list);
+    String[] cells=new String[3];
+    for(int j=0;j<3;j++){android.widget.TextView cell=(android.widget.TextView)row.getChildAt(j);cells[j]=cell.getText().toString();if(i==0)faces.add(cell.getTypeface());}
+    listed.add(cells);
+   }
+   memory().close();
+  });
+  check(listed.get(0)[0].equals(first),model+" first step "+listed.get(0)[0]);
+  check(faces.get(0)==android.graphics.Typeface.MONOSPACE&&faces.get(1)==faces.get(0)&&faces.get(2)!=faces.get(0),"fonts of the step list");
+  ui(()->selectMenu(90));
+  Thread.sleep(1500);
+  ui(()->{
+   DebuggerListing debugger=(DebuggerListing)field(activity,activity.sidePaneOpen()?"paneProgramDebugger":"programDebugger");
+   debugger.refresh(h());
+   ViewGroup heading=(ViewGroup)field(debugger,"heading");
+   ListView list=(ListView)field(debugger,"list");
+   check(list.getCount()==listed.size(),model+": "+list.getCount()+" steps in the debugger, "+listed.size()+" in Program Memory");
+   for(int j=0;j<3;j++)check(names[j].contentEquals(((android.widget.TextView)heading.getChildAt(j+2)).getText()),"debugger heading "+j);
+   for(int i=0;i<listed.size();i++){
+    ViewGroup row=(ViewGroup)list.getAdapter().getView(i,null,list);
+    for(int j=0;j<3;j++){
+     android.widget.TextView cell=(android.widget.TextView)row.getChildAt(j+2);
+     // The debugger shows an HP-41's bytes with the links and distances in memory.
+     if(j==1&&hp41&&i==3)check(cell.getText().toString().matches("B2 (?!00)..")&&listed.get(i)[2].equals("GTO 01"),"the run stored a distance: "+cell.getText());
+    check((j==1&&hp41)||listed.get(i)[j].contentEquals(cell.getText()),model+" step "+(i+1)+": "+listed.get(i)[j]+" and "+cell.getText());
+     check(cell.getTypeface()==faces.get(j),"font of column "+j);
+    }
+   }
+   // A breakpoint on a tapped step keeps its mark.
+   check(list.performItemClick(list.getAdapter().getView(1,null,list),1,1),"tap step 2");
+   ((Button[])field(debugger,"actions"))[6].performClick();
+   ViewGroup row=(ViewGroup)list.getAdapter().getView(1,null,list);
+   check(((android.widget.TextView)row.getChildAt(1)).getText().length()>0,"breakpoint mark");
+  });
+  Thread.sleep(600);
+  shot("android-program-debugger-"+model);
+  log("PASS "+model+" Program Memory and Program Debugger alike");
+ }
+ private void programWindows()throws Exception{
+  output=new File(activity.getCacheDir(),"final-artifact");
+  check(output.isDirectory()||output.mkdirs(),"screenshot folder");
+  select("16c");
+  Thread.sleep(2500);
+  ui(()->{String r=MainActivity.programLoad(h(),"model: 16c\n01  43 22 A\n02  8\n03  42 44\n04  33\n05  43 48\n06  34\n07  30\n",true);check(MainActivity.programStatus()==0,r);});
+  programWindows("16c","001",false);
+  select("67");
+  Thread.sleep(2000);
+  programWindows("67","001",false);
+  select("65");
+  Thread.sleep(2000);
+  programWindows("65","01",false);
+  ui(()->memory().show());
+  ui(()->check(memory().lastMessage.contains("then NOP to the end")&&!memory().lastMessage.startsWith("100 "),memory().lastMessage));
+  ui(()->memory().close());
+  select("95c");
+  Thread.sleep(2000);
+  openTool();
+  ui(()->{
+   java.lang.reflect.Method perform=ProgramMemory.class.getDeclaredMethod("perform",String.class,int.class,String.class);
+   perform.setAccessible(true);
+   check((boolean)perform.invoke(memory(),"import",0,"model: 95c\nA-001  1\nA-002  2\n"),memory().lastMessage);
+   ((Button)field(memory(),"applyButton")).performClick();
+  });
+  ui(()->memory().close());
+  programWindows("95c","A-001",false);
+  select("41cx");
+  Thread.sleep(2500);
+  ui(()->importRaw("ran",new byte[]{(byte)0xc0,0,(byte)0xf4,0,'G','C','D',1,0x67,(byte)0xb2,0x50,0x4b,0x76,0x71,(byte)0xb1,4,2,0x40,(byte)0xc0,0,0x0d}));
+  // XEQ ALPHA GCD ALPHA: the run stores the distance to LBL 01 in GTO 01.
+  press(32);press(4);
+  for(int letter:new int[]{'G','C','D'}){
+   ui(()->MainActivity.key(h(),letter,true));Thread.sleep(150);
+   ui(()->MainActivity.key(h(),letter,false));Thread.sleep(250);
+  }
+  press(4);
+  Thread.sleep(2000);
+  openTool();
+  ui(()->check(rows().getItemAtPosition(3).toString().endsWith(" GTO 01"),rows().getItemAtPosition(3).toString()));
+  ui(()->memory().close());
+  programWindows("41cx","01",true);
+ }
+
+ /** An edited listing is in DejaVu Sans Mono (fixed width, with the calculators' symbols), here a 16C program. */
  private void editorFont()throws Exception{
   output=new File(activity.getCacheDir(),"final-artifact");
   check(output.isDirectory()||output.mkdirs(),"screenshot folder");
@@ -826,10 +921,6 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
    ListView list;try{list=rows();}catch(Exception e){throw new AssertionError(e);}
    check(list.getChildCount()>=5,"the step list shows rows");
    android.graphics.Typeface want=EditorFont.get(activity);
-   for(int i=0;i<list.getChildCount();i++){
-    android.widget.TextView row=(android.widget.TextView)list.getChildAt(i);
-    check(row.getTypeface()==want,"row "+i+" is set in DejaVu Sans Mono");
-   }
    android.graphics.Paint paint=new android.graphics.Paint();paint.setTypeface(want);paint.setTextSize(40);
    float i=paint.measureText("i"),m=paint.measureText("M"),arrow=paint.measureText("\u2b07"),unequal=paint.measureText("\u2260");
    check(Math.abs(i-m)<.01&&Math.abs(arrow-m)<.01&&Math.abs(unequal-m)<.01,"one width for i, M, the down arrow and the unequal sign: "+i+" "+m+" "+arrow+" "+unequal);
@@ -1490,6 +1581,7 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
    else if(phase.equals("unread"))unread();
    else if(phase.equals("draw-times"))drawTimes();
    else if(phase.equals("editor-font"))editorFont();
+   else if(phase.equals("program-windows"))programWindows();
    else if(phase.equals("idle-draw"))idleDraw();
    else if(phase.equals("idle-draw-ui"))idleDrawUi();
   else if(phase.equals("idle-draw-lp"))idleDrawLp();

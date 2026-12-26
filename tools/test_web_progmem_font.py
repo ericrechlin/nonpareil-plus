@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The program editor uses one fixed-width font with the calculators' symbols, and the web page reads a
+"""The program editor's text uses one fixed-width font with the calculators' symbols, and the web page reads a
 JRPN HP-16C file and writes it back."""
 from pathlib import Path
 from web_test_support import arguments, chromium, new_page, open_model, served
@@ -18,7 +18,7 @@ def main():
             page.click('#pm-import')
         chooser.value.set_files({'name': 'towers.16c', 'mimeType': 'text/plain', 'buffer': SAMPLE.read_bytes()})
         page.wait_for_function("document.querySelectorAll('#progmem-rows tr').length === 91", timeout=30000)
-        for selector in ('#progmem-rows td', '#progmem-codes', '#pm-text'):
+        for selector in ('#progmem-codes', '#pm-text'):
             family = page.evaluate('s => getComputedStyle(document.querySelector(s)).fontFamily', selector)
             assert family.startswith('"%s"' % MONO), (selector, family)
         page.evaluate('async f => { await document.fonts.load(`14px "${f}"`, "R⬇ x≠ 0 ↔"); }', MONO)

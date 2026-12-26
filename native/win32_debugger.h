@@ -753,9 +753,15 @@ static void db_end_preview(void) {
   debugger.paint_width = debugger.paint_height = 0;
   RedrawWindow(debugger.window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
 }
+/* The columns of a program listing: their header, and the fonts of a mnemonic. */
+typedef struct {
+  const np_mnemonic_fonts *mnemonics;
+  HWND header;
+} db_step_columns;
+enum { DB_CELL_PAD = 6 };
 /* Draw the three signs directly so the debugger also works with the stock
  * fixed-pitch fonts on Windows and Wine that lack the Unicode glyphs. */
-static void db_marked_row(DRAWITEMSTRUCT *d, const WCHAR *text, bool current, char mark, const np_mnemonic_fonts *columns) {
+static void db_marked_row(DRAWITEMSTRUCT *d, const WCHAR *text, bool current, char mark, const db_step_columns *columns) {
   HDC dc = d->hDC;
   RECT box = d->rcItem;
   int saved = SaveDC(dc);
@@ -787,24 +793,19 @@ static void db_marked_row(DRAWITEMSTRUCT *d, const WCHAR *text, bool current, ch
   SetBkMode(dc, TRANSPARENT);
   SetTextColor(dc, np_theme.dark ? NP_THEME_TEXT : GetSysColor(COLOR_WINDOWTEXT));
   int left=x+size+6;
-  const WCHAR *operation=columns ? wcschr(text,L'\t') : NULL;
-  if (operation) {
-    TEXTMETRIC tm; GetTextMetrics(dc,&tm);
-    RECT number=box; number.left=left; number.right=left+4*tm.tmAveCharWidth;
-    UINT flags=DT_SINGLELINE|DT_NOPREFIX|DT_VCENTER;
-    DrawTextW(dc,text,operation-text,&number,flags|DT_RIGHT);
-    operation++;
-    const WCHAR *codes=wcschr(operation,L'\t');
-    RECT name=box; name.left=number.right+10;
-    int code_width=min(14*tm.tmAveCharWidth,(box.right-name.left)/2);
-    name.right=box.right-code_width-12;
-    int length=codes ? (int)(codes-operation) : lstrlenW(operation);
-    np_mnemonic_select(dc,columns,operation,length);
-    DrawTextW(dc,operation,length,&name,flags|DT_END_ELLIPSIS);
-    if (codes) {
-      RECT code=box; code.left=name.right+8; code.right-=4;
-      SelectObject(dc,font);
-      DrawTextW(dc,codes+1,-1,&code,flags|DT_RIGHT);
+  if (columns) {   /* step, key code and mnemonic under their headers */
+    const WCHAR *field=text;
+    for (int i=1;i<4;i++) {
+      int length=(int)wcscspn(field,L"\t");
+      RECT cell={0};
+      Header_GetItemRect(columns->header,i,&cell);
+      cell.left+=box.left+DB_CELL_PAD; cell.right+=box.left-DB_CELL_PAD;
+      cell.top=box.top; cell.bottom=box.bottom;
+      if (i==3) np_mnemonic_select(dc,columns->mnemonics,field,length);
+      if (cell.right>cell.left)
+        DrawTextW(dc,field,length,&cell,DT_SINGLELINE|DT_NOPREFIX|DT_VCENTER|DT_LEFT|DT_END_ELLIPSIS);
+      field+=length;
+      if (*field) field++;
     }
   } else TextOutW(dc,left,box.top,text,lstrlenW(text));
   if (d->itemState & ODS_FOCUS) DrawFocusRect(dc, &box);

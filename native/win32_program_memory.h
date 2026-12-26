@@ -9,6 +9,7 @@
 #ifndef NP_WIN32_PROGRAM_MEMORY_H
 #define NP_WIN32_PROGRAM_MEMORY_H
 #include "win32_ux.h"
+#include "win32_mnemonic_font.h"
 #include "program_mnemonic_catalog.h"
 #include "program_editor.h"
 #include "program_formats.h"
@@ -54,7 +55,8 @@ static struct {
   np_program_editor editor;
   HWND tips;
   WCHAR history_tip[2][96];
-  HFONT font;
+  HFONT font, value_font;         /* the window's, and the step and key code columns' */
+  np_mnemonic_fonts mnemonics;
   np_app **app;
 
   char model[16];                  /* the model the rows were built for */
@@ -156,10 +158,9 @@ static void np_pm_rows(void) {
   for (int i = 0; i < np_pm_count(); i++) {
     np_editor_row *r = &np_pm.editor.draft->row[i];
     WCHAR number[24], codes[3072], name[1024];
-    if (np_pm.editor.kind == NP_PROGMEM_HP95C_SLOTS)
-      swprintf(number, 24, L"%c-%03d", 'A' + np_editor_draft_index(&np_pm.editor), i + 1);
-    else
-      swprintf(number, 24, L"%d", i + 1);
+    char step[24];
+    np_editor_step_number(&np_pm.editor, i, step, sizeof step);
+    np_pm_wide(step, number, 24);
     char shifted[96];
     np_pm_wide(r->codes, codes, 3072);
     np_pm_wide(np_pm_label(r, np_pm_hp55_shift(np_pm_model(), i), shifted), name, 1024);
@@ -1079,6 +1080,22 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       if (h->code == LVN_BEGINSCROLL && np_pm.inline_edit)
         np_pm_finish_inline(true);
     }
+    if (h->idFrom == NP_PM_LIST && h->code == NM_CUSTOMDRAW) {
+      /* The fonts of the Program Debugger: its fixed-width one for the step and the key code,
+         the window's for the mnemonic. */
+      NMLVCUSTOMDRAW *draw = (NMLVCUSTOMDRAW *)lp;
+      if (draw->nmcd.dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW;
+      if (draw->nmcd.dwDrawStage == CDDS_ITEMPREPAINT) return CDRF_NOTIFYSUBITEMDRAW;
+      if (draw->nmcd.dwDrawStage != (CDDS_ITEMPREPAINT | CDDS_SUBITEM)) return CDRF_DODEFAULT;
+      if (draw->iSubItem == 2) {
+        WCHAR name[256] = L"";
+        LVITEMW item = {.iSubItem = 2, .pszText = name, .cchTextMax = ARRAYSIZE(name)};
+        int length = (int)SendMessageW(np_pm.list, LVM_GETITEMTEXTW, draw->nmcd.dwItemSpec, (LPARAM)&item);
+        np_mnemonic_select(draw->nmcd.hdc, &np_pm.mnemonics, name, length);
+      } else
+        SelectObject(draw->nmcd.hdc, np_pm.value_font);
+      return CDRF_NEWFONT;
+    }
     if (h->idFrom == NP_PM_LIST && h->code == LVN_ITEMCHANGED) {
       int at = np_pm_selected();
       if (np_pm.mnemonic_picker) {
@@ -1110,6 +1127,9 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     np_pm.program_label = np_pm.catalog = np_pm.mnemonic_picker = NULL;
     np_pm.draft_catalog_item = false;
     np_editor_close(&np_pm.editor);
+    np_mnemonic_fonts_close(&np_pm.mnemonics);
+    if (np_pm.value_font != listing_font) DeleteObject(np_pm.value_font);
+    np_pm.value_font = NULL;
     np_pm.tips = NULL;
     np_pm.listing = np_pm.inline_edit = NULL;
     memset(np_pm.separator, 0, sizeof np_pm.separator);
@@ -1282,7 +1302,10 @@ static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
                      np_pm.mnemonic_picker};
   for (unsigned i = 0; i < sizeof children / sizeof children[0]; i++)
     if (children[i]) SendMessage(children[i], WM_SETFONT, (WPARAM)font, FALSE);
-  SendMessage(np_pm.list, WM_SETFONT, (WPARAM)np_pm_mono_font(font), FALSE);
+  np_pm.value_font = calculator_value_font();
+  np_mnemonic_fonts_open(&np_pm.mnemonics, font);
+  SendMessage(np_pm.list, WM_SETFONT, (WPARAM)np_pm.value_font, FALSE);
+  SendMessage(ListView_GetHeader(np_pm.list), WM_SETFONT, (WPARAM)font, FALSE);
   SendMessage(np_pm.listing, WM_SETFONT, (WPARAM)np_pm_mono_font(font), FALSE);
   np_pm.tips = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, NULL, WS_POPUP | TTS_ALWAYSTIP,
                                CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT,

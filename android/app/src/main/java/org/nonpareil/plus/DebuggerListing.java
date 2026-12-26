@@ -23,6 +23,7 @@ final class DebuggerListing extends LinearLayout {
     private final StackRegisters stack;
     private final ListView list;
     private final TextView status;
+    private LinearLayout heading;
     private final Rows adapter = new Rows();
     private final List<String[]> rows = new ArrayList<>(), programs = new ArrayList<>();
     private final Map<Integer, String> marks = new HashMap<>();
@@ -121,6 +122,7 @@ final class DebuggerListing extends LinearLayout {
         status = new TextView(activity);
         status.setTextColor(activity.getColor(R.color.tool_text));
         addView(status);
+        if (program) addView(heading = ProgramSteps.heading(activity, true));
         list = new ListView(activity);
         list.setAdapter(adapter);
         addView(list, new LayoutParams(-1, 0, 2));
@@ -439,12 +441,13 @@ final class DebuggerListing extends LinearLayout {
                 cursor = -1;
             adapter.notifyDataSetChanged();
         }
+        if (program) ProgramSteps.name(heading, (MainActivity.capabilities(handle) & 1) != 0);
         int mask = Integer.parseInt(report(0).split("\t")[3]);
         for (int i = 0; i < actions.length; i++) actions[i].setEnabled((mask & (1 << i)) != 0);
         master.setChecked("1".equals(fields[4]));
         master.setEnabled((mask & (1 << 7)) != 0);
         String location = program
-            ? String.format(java.util.Locale.ROOT, "Step %03d%s", pc, pc == 0 ? " (top of program)" : "") + " · " + fields[10]
+            ? "Step " + ProgramSteps.number(pc, rows.isEmpty() ? "" : rows.get(0)[1]) + (pc == 0 ? " (top of program)" : "") + " · " + fields[10]
             : (fields.length > 10 && !fields[10].isEmpty() ? fields[10]
                    : String.format(java.util.Locale.ROOT, "%d#%04X", bank + 1, pc))
                   + " · Cycle " + fields[7] + " (+" + fields[8] + ")";
@@ -466,11 +469,14 @@ final class DebuggerListing extends LinearLayout {
         }
         public View getView(int i, View convert, ViewGroup parent) {
             LinearLayout line = (LinearLayout) convert;
-            if (line == null) {
+            if (line == null && program) {
+                line = ProgramSteps.row(activity, true);
+                line.setMinimumHeight(activity.dp(48));
+            } else if (line == null) {
                 line = new LinearLayout(activity);
                 line.setGravity(Gravity.CENTER_VERTICAL);
                 line.setMinimumHeight(activity.dp(48));
-                int[] widths = {20, 20, program ? 42 : 72, 0, 72};
+                int[] widths = {20, 20, 72, 0, 72};
                 for (int j = 0; j < widths.length; j++) {
                     TextView cell = new TextView(activity);
                     if (j == 2 || j == 4) {
@@ -489,7 +495,7 @@ final class DebuggerListing extends LinearLayout {
                 "*".equals(mark)       ? "⬤"
                     : "-".equals(mark) ? "◯"
                                          : "",
-                row[1], row[2], row[3]};
+                row[1], row[program ? 3 : 2], row[program ? 2 : 3]};
             for (int j = 0; j < values.length; j++) {
                 TextView cell = (TextView) line.getChildAt(j);
                 cell.setText(values[j]);

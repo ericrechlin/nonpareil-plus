@@ -614,9 +614,10 @@ static char *editor_views(size_t index) {
   return out.s;
 }
 
-static void debugger_name(unsigned line, const char *name, const char *codes, void *ctx) {
+static void debugger_name(unsigned line, const char *step, const char *name, const char *codes, void *ctx) {
+  (void)line;
   (void)codes;
-  np_listing_append(ctx, "%02u %s\n", line, name);
+  np_listing_append(ctx, "%s %s\n", step, name);
 }
 
 /* The ROM compiles the distance of a numeric GTO or XEQ into its bytes on the

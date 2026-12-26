@@ -107,6 +107,12 @@ the same calculator. The listing is read-only. Use Program Memory to edit it.
 | To cursor | F6 | Run until the selected line in the selected program is reached. |
 | Breakpoint | F2 | Set, disable, then clear a breakpoint on the selected line. |
 
+The columns after the marks are those of Program Memory: Step, Key code (Opcode
+(hex) on an HP-41) and Mnemonic, with the step numbers of the
+[program listing format](program-listing-format.md). On an HP-41 the debugger
+shows the bytes in memory, including the distances a GTO or XEQ gets when it
+runs. Program Memory shows the bytes it would write.
+
 The green triangle marks the current step. Click another row to select a target.
 A solid red circle marks an enabled breakpoint and a red outline marks a disabled
 one. **Enable breakpoints** temporarily suspends the entire list while preserving

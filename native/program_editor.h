@@ -46,6 +46,8 @@ bool np_editor_open(np_program_editor *e, np_app *app, int index);
 /* The steps of the program without that padding: a last run of filler steps with no
    comment. Every row of the draft stays in the list. */
 int np_editor_steps(const np_program_editor *e);
+/* The number of a 0-based row as the listing writes it. */
+void np_editor_step_number(const np_program_editor *e, int row, char *out, size_t size);
 int np_editor_draft_index(const np_program_editor *e);
 bool np_editor_edit(np_program_editor *e, const char *action, int row, const char *value);
 const char *np_editor_new_name(const np_program_editor *e);

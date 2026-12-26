@@ -229,6 +229,11 @@ int np_editor_steps(const np_program_editor *e) {
   return !e->draft ? 0 : e->draft->padded ? steps_before_filler(e, e->draft) : e->draft->count;
 }
 
+void np_editor_step_number(const np_program_editor *e, int row, char *out, size_t size) {
+  char slot = e->kind == NP_PROGMEM_HP95C_SLOTS ? (char)('A' + np_editor_draft_index(e)) : 0;
+  np_listing_step_number(out, size, np_firmware_listing_model(e->app), slot, row + 1, np_editor_steps(e));
+}
+
 /* The draft's size, and the filler that follows it in memory. HP-41 steps are one or more bytes each, so its count names
    the bytes too, as Apply would store them: the draft assembled, with the nulls that keep
    consecutive numbers apart. Every other model's step is one fixed program position. */
@@ -1291,7 +1296,15 @@ char *np_editor_command(np_program_editor *e, np_app *app, const char *cmd, int 
     return strdup(e->draft && e->draft->import_by_name ? "yes" : "no");
   else if (!strcmp(cmd, "new"))
     ok = np_editor_new_program(e, value);
-  else if (!strcmp(cmd, "choices"))
+  else if (!strcmp(cmd, "numbers")) {
+    np_listing_text list = {0};
+    for (int i = 0; e->draft && i < e->draft->count; i++) {
+      char number[24];
+      np_editor_step_number(e, i, number, sizeof number);
+      np_listing_append(&list, "%s\n", number);
+    }
+    return list.s ? list.s : strdup("");
+  } else if (!strcmp(cmd, "choices"))
     return rows_text(&e->choices);
   else if (!strcmp(cmd, "export") || !strcmp(cmd, "edit-text")) {
     char *text = np_editor_export_file(e);

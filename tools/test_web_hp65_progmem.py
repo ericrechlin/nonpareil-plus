@@ -21,8 +21,11 @@ def main():
               and page.locator('#progmem-program-picker').is_hidden()
               and page.locator('#hp65-progmem-hint').is_visible())
         check('cleared memory exposes all 100 NOP steps',
-              rows.count() == 100 and rows.first.locator('td').all_text_contents() == ['001', '35 01', 'NOP']
+              rows.count() == 100 and rows.first.locator('td').all_text_contents() == ['01', '35 01', 'NOP']
               and rows.last.locator('td').all_text_contents() == ['100', '35 01', 'NOP'])
+
+        status = page.locator('#progmem-status').inner_text()
+        check('cleared memory has no steps', status.startswith('0 steps, then NOP to the end.'), status)
 
         before, after = page.evaluate("""() => {
           const m = window.nonpareilTest.module();
@@ -53,6 +56,8 @@ def main():
         check('card program and trailing NOPs',
               actual == ['23', '11', '02', '41', '03', '61', '24', '35 01']
               and rows.count() == 100, actual)
+        status = page.locator('#progmem-status').inner_text()
+        check('the card program has seven steps', status.startswith('7 steps, then NOP to the end.'), status)
         check('paused display and held input preserved',
               before == after and not after['running'] and after['owners'] == 1,
               (before, after))

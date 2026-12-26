@@ -8,6 +8,8 @@
 #include "v41_format.h"
 #include "module_info.h"
 #include "program_memory.h"
+#include "program_listing.h"
+#include "firmware.h"
 #include "panamatik.h"
 #include "program_translate.h"
 #include "program_mnemonic_catalog.h"
@@ -258,6 +260,7 @@ static void display_utf8(const char *bytes, char *out, size_t size) {
 
 int np_debug_program_rows(np_app *app, unsigned program, np_debug_row_fn visit, void *ctx) {
   np_progmem_catalog_kind kind = np_progmem_catalog_for(app);
+  const char *model = np_firmware_listing_model(app);
   if (kind == NP_PROGMEM_HP41_CATALOG && program < NP_HP41_ROM_PROGRAM) {
     np_hp41_listing *listing = malloc(sizeof *listing);
     if (!listing)
@@ -273,11 +276,12 @@ int np_debug_program_rows(np_app *app, unsigned program, np_debug_row_fn visit, 
       count = -1;
     for (int i = 0; i < count; i++) {
       np_hp41_step *step = &listing->step[i];
-      char name[256];
+      char name[256], shown[24];
+      np_listing_step_number(shown, sizeof shown, model, 0, step->number, count);
       for (int j = 0; j < step->length; j++)
         sprintf(codes + 3 * j, "%02X%s", bytes[step->offset + j], j + 1 < step->length ? " " : "");
       display_utf8(step->display, name, sizeof name);
-      visit(step->number, name, codes, ctx);
+      visit(step->number, shown, name, codes, ctx);
     }
     free(codes);
     free(listing);
@@ -288,12 +292,23 @@ int np_debug_program_rows(np_app *app, unsigned program, np_debug_row_fn visit, 
                       : np_program_debug_readback(app, sim_debug_user_step_limit(app->sim));
   if (!rows)
     return -1;
+  /* The steps that count for the width of the number, as in Program Memory. */
+  const char *filler_name = NULL, *filler = np_progmem_filler(model, &filler_name);
+  int total = 0, lines = 0;
+  for (const char *line = rows; *line; line += strcspn(line, "\n"), line += *line == '\n') {
+    const char *codes = line + strspn(line, "0123456789");
+    codes += strspn(codes, " ");
+    size_t length = filler ? strlen(filler) : 0;
+    lines++;
+    if (!filler || strncmp(codes, filler, length) || (codes[length] && codes[length] != '\n'))
+      total = lines;
+  }
   int count = 0;
   char previous[64] = "", *save;
   for (char *line = strtok_r(rows, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
     if (kind == NP_PROGMEM_HP95C_SLOTS && line[1] == '-')
       line += 2;
-    char *codes;
+    char *codes, shown[24];
     long number = strtol(line, &codes, 10);
     if (number <= 0 || codes == line)
       continue;
@@ -321,12 +336,16 @@ int np_debug_program_rows(np_app *app, unsigned program, np_debug_row_fn visit, 
         for (int i = 0; i < step.count; i++)
           snprintf(stored.code[i], sizeof stored.code[i], "%s", step.code[i]);
         np_hp95c_label(&stored, name);
+      } else if (kind == NP_PROGMEM_HP65_MEMORY && filler && !strcmp(codes, filler)) {
+        snprintf(name, sizeof name, "%s", filler_name); /* NOP without its g, as in Program Memory */
       } else if (strcmp(np_active_model(app), "55") ||
                  !np_progmem_hp55_shift_label(codes, previous, name, sizeof name))
         np_progmem_mnemonic_label(np_active_model(app), &step, name, sizeof name);
       snprintf(previous, sizeof previous, "%s", codes);
     }
-    visit(number, name, codes, ctx);
+    np_listing_step_number(shown, sizeof shown, model, kind == NP_PROGMEM_HP95C_SLOTS ? (char)('A' + program) : 0,
+                           (int)number, total);
+    visit(number, shown, name, codes, ctx);
     count++;
   }
   free(rows);
@@ -450,8 +469,8 @@ static void append(report_buffer *b, const char *format, ...) {
   va_end(args);
   b->used += n;
 }
-static void program_row(unsigned line, const char *op, const char *codes, void *ctx) {
-  append(ctx, "%u\t%03u\t%s\t%s\t1\n", line, line, op, codes);
+static void program_row(unsigned line, const char *step, const char *op, const char *codes, void *ctx) {
+  append(ctx, "%u\t%s\t%s\t%s\t1\n", line, step, op, codes);
 }
 static void catalog_entry(unsigned key, const char *name, void *ctx) {
   char utf8[180];

@@ -159,6 +159,7 @@ const char *npq_pm_message(const npq_pm *p);
 const char *npq_pm_errors(const npq_pm *p);   /* every bad line of the last text, or "" */
 int npq_pm_index(const npq_pm *p);
 int npq_pm_rows(const npq_pm *p);
+const char *npq_pm_row_number(const npq_pm *p, int row);  /* the step number as an exported listing writes it */
 const char *npq_pm_row_codes(const npq_pm *p, int row);
 const char *npq_pm_row_label(const npq_pm *p, int row);   /* the mnemonic as the Windows list shows it */
 int npq_pm_choices(const npq_pm *p);
