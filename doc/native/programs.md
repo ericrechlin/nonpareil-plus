@@ -61,7 +61,32 @@ when no calculator is supplied or its RAM layout is not inspectable. The
 importer itself accepts `NATIVE` and `FOREIGN` files and rejects `INVALID`
 ones.
 
+## Read Card
+
+`np_hp41_read_card` (Read Card on Windows, Linux and Android) takes the same
+files, but leaves program memory as the 82104A's ROM does after it has read a
+program card:
+
+- the END of the program on the card becomes the permanent `.END.`; nothing
+  follows it, and Write Card or `GTO ..` gives the program its END again;
+- the program takes the place of the last program in memory when that one is
+  open, that is, has no END of its own. `GTO ..` first keeps it (HP 82104A
+  Owner's Handbook, pp. 14 and 15);
+- the program pointer is at the top of the new program.
+
+While a user program runs or waits for a card, the last program is closed with
+an END and kept, as RSUB does for the program that holds it. The `.raw` format
+is ours, so three things a real card has are missing: it does not make a program
+private, restores no key assignments and does not start by flag 11.
+
+A translated HP-65 or HP-67/97 card from the Card Library also ends at `.END.`,
+but is always added after the last program, as its preview says. Import, the
+Program Library and `--program` always add complete programs with their END.
+
 ## Tests
+
+`tests/hp41_prgm_card.c` has the 82104A's ROM record and read cards, and
+compares program memory byte by byte with Read Card's.
 
 `tests/hp41_program.c` covers:
 

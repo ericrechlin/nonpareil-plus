@@ -275,14 +275,14 @@ static void card41_read(HWND w) {
   char path[4096] = "";
   if (!app || !(np_capabilities(app) & NP_CAP_HP41)) return;
   if (!choose(w, path, false, "HP-41 program card dump (*.raw)\0*.raw\0All files\0*.*\0\0")) return;
-  np_raw_info info; np_hp41_raw_probe(app, path, &info);
+  np_raw_info info; bool read = np_hp41_read_card(app, path, &info);
   const char *title = "Read Card";
   if (info.kind == NP_RAW_INVALID) { MessageBoxA(w, "This file holds no HP-41 program. Only program cards can be read.", title, MB_ICONERROR); return; }
   if (info.missing_registers > 0) {
     char message[160]; snprintf(message, sizeof message, "Not enough program memory: %d more register(s) needed.", info.missing_registers);
     MessageBoxA(w, message, title, MB_ICONERROR); return;
   }
-  if (!np_hp41_import_raw(app, path)) { MessageBoxA(w, "The program could not be added to memory.", title, MB_ICONERROR); return; }
+  if (!read) { MessageBoxA(w, "The program could not be added to memory.", title, MB_ICONERROR); return; }
   np_cl_clear_active(); np_win32_registers_changed(); debug_refresh();
   if (IsWindow(module_window)) modules_status(module_window, "Program card read into program memory.");
   if (info.kind == NP_RAW_FOREIGN)

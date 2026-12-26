@@ -246,7 +246,7 @@ static np_card_hp41_status staged_card_offer(np_app *app, const np_card_library 
     snprintf(message, size, "The translated card needs %zu bytes and %d are free.", *length, room.room);
     return NP_CARD_HP41_BLOCKED;
   }
-  if (!np_hp41_append_program(app, code, *length, false, message, size)) return NP_CARD_HP41_BLOCKED;
+  if (!np_hp41_append_card(app, code, *length, false, message, size)) return NP_CARD_HP41_BLOCKED;
   if (!hp41_card_ticket(app, digest, NULL, code, *length, ticket)) {
     snprintf(message, size, "The calculator's program memory could not be read.");
     return NP_CARD_HP41_BLOCKED;
@@ -326,7 +326,7 @@ static np_card_hp41_status hp41_card_offer(np_app *app, const np_card_library *l
              *length, room.room);
     return NP_CARD_HP41_BLOCKED;
   }
-  if (!np_hp41_append_program(app, code, *length, false, message, size)) return NP_CARD_HP41_BLOCKED;
+  if (!np_hp41_append_card(app, code, *length, false, message, size)) return NP_CARD_HP41_BLOCKED;
   if (!hp41_card_ticket(app, source_hash, reader_hash, code, *length, ticket)) {
     snprintf(message, size, "The calculator's program memory could not be read.");
     return NP_CARD_HP41_BLOCKED;
@@ -403,7 +403,7 @@ bool np_card_hp41_load(np_app *app, const np_card_library *library, size_t index
     snprintf(message, size, "The card, reader or program memory changed. Preview the translation again.");
     return false;
   }
-  if (!np_hp41_append_program(app, code, length, true, message, size)) return false;
+  if (!np_hp41_append_card(app, code, length, true, message, size)) return false;
   app->programs_read++;
   app->dirty = true;
   const np_card_entry *entry = np_card_entry_at(library, index);

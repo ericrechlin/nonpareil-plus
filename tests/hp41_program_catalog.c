@@ -6,6 +6,7 @@
  */
 #include "app.h"
 #include "arch.h"
+#include "hp41_program.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -61,6 +62,30 @@ int main(int argc, char **argv) {
   CHECK(strstr(np_display_text(a), "42"));
   remove(path);
   np_close(a);
+
+  /* The last step's own bytes are kept: GTO 01 ends with its jump byte, a null, and a
+     text line can reach up to .END. with no null after it. */
+  static const struct { bool go; const char *text; size_t length; uint8_t bytes[16]; } last[] = {
+    {true, "", 11, {0xc0, 0, 0xf3, 0, 'A', 'B', 0xb2, 0, 0xc0, 0, 0x0d}},
+    {false, "abcd", 14, {0xc0, 0, 0xf3, 0, 'A', 'B', 0xf4, 'A', 'B', 'C', 'D', 0xc0, 0, 0x0d}},
+  };
+  for (size_t i = 0; i < sizeof last / sizeof last[0]; i++) {
+    fresh(argv[1]);
+    key(3); run(0.3);
+    shift_key(33); alpha("ab"); run(0.3);
+    if (last[i].go) { shift_key(34); text("01"); }
+    else alpha(last[i].text);
+    run(0.3); key(3); run(0.5);
+    uint8_t got[64];
+    size_t want = last[i].length;
+    size_t n41 = np_hp41_program_bytes(a, 0, got, sizeof got);
+    fprintf(stderr, "ends in %s:", last[i].go ? "GTO 01" : "a text");
+    for (size_t k = 0; k < n41; k++) fprintf(stderr, " %02x", got[k]);
+    fprintf(stderr, "\n");
+    CHECK(np_hp41_programs(a, NULL, 0) == 1);
+    CHECK(n41 == want && !memcmp(got, last[i].bytes, want));
+    np_close(a);
+  }
   puts("PASS a program typed on the keyboard (ending at .END.) is listed, exported with END, re-imported and run");
   return 0;
 }

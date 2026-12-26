@@ -426,7 +426,9 @@ bool np_hp41_import_raw(np_app *a, const char *path) {
 }
 static size_t read_code_open(np_app *a, uint8_t code[8192], bool hold_input, bool *open);
 static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
-                        bool closed_previous);
+                        bool closed_previous, bool replace_last);
+static int remove_open_program(ram_image *r, int *previous);
+static bool user_program_runs(np_app *a);
 bool np_hp41_import_raw_report(np_app *a, const uint8_t *code, size_t len, char *message,
                                size_t size) {
   np_raw_info info;
@@ -511,7 +513,8 @@ bool np_hp41_startup_raw(np_app *a, const char *path, bool *changed, char *messa
 bool np_hp41_import_raw_file_report(np_app *a, const char *path, char *message, size_t size) {
   return np_hp41_startup_raw(a, path, NULL, message, size);
 }
-static bool import_raw_bytes(np_app *a, const uint8_t *code, size_t len, bool write) {
+static bool import_raw_bytes(np_app *a, const uint8_t *code, size_t len, bool write, bool card,
+                             bool replace) {
   if (!code || !len || len > 8192)
     return false;
   np_raw_info info;
@@ -520,6 +523,11 @@ static bool import_raw_bytes(np_app *a, const uint8_t *code, size_t len, bool wr
   if (info.kind == NP_RAW_INVALID)
     return false;
   len = info.program_bytes;
+  /* The 82104A's ROM turns the END of the program on a card into the permanent .END. */
+  if (card)
+    len -= 3;
+  if (replace)
+    return import_code(a, code, len, write, false, true);
   /* As GTO .. does before a card is read, an open last program gets its END first, so the
      imported programs follow it instead of joining it. */
   bool open = false;
@@ -535,15 +543,38 @@ static bool import_raw_bytes(np_app *a, const uint8_t *code, size_t len, bool wr
     code = closed;
     len += 3;
   }
-  bool ok = import_code(a, code, len, write, open);
+  bool ok = import_code(a, code, len, write, open, false);
   free(closed);
   return ok;
 }
 bool np_hp41_import_raw_bytes(np_app *a, const uint8_t *code, size_t len) {
-  return import_raw_bytes(a, code, len, true);
+  return import_raw_bytes(a, code, len, true, false, false);
+}
+bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info) {
+  uint8_t code[8192];
+  size_t len = read_program_file(path, code, NULL, 0);
+  memset(info, 0, sizeof *info);
+  info->kind = NP_RAW_INVALID;
+  info->missing_registers = -1;
+  if (!np_hp41_probe_bytes(a, code, len, info) || info->kind == NP_RAW_INVALID)
+    return false;
+  bool replace = !user_program_runs(a);
+  if (replace) {
+    /* The program that makes way leaves its room too. */
+    ram_image *r = read_ram(a);
+    if (r && valid_layout(r)) {
+      int previous, floor = free_address(r);
+      int left = remove_open_program(r, &previous) + 1 - floor * 7;
+      int need = (int)info->program_bytes;   /* the last three bytes are .END.'s */
+      int over = need - left;
+      info->missing_registers = over > 0 ? (over + 6) / 7 : 0;
+    }
+    free(r);
+  }
+  return info->missing_registers <= 0 && import_raw_bytes(a, code, len, true, true, replace);
 }
 static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
-                        bool closed_previous) {
+                        bool closed_previous, bool replace_last) {
   ram_image *r = read_ram(a);
   if (!r)
     return false;
@@ -553,7 +584,7 @@ static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
   }
   ram_image original = *r;
   int end = end_address(r), floor = free_address(r);
-  if ((int)len > (end - floor) * 7) {
+  if (!replace_last && (int)len > (end - floor) * 7) {
     free(r);
     return false;
   }
@@ -565,8 +596,11 @@ static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
     free(r);
     return false;
   }
-  while (current % 7 < 6 && !r->bytes[current + 1])
-    current++;
+  if (replace_last)
+    current = remove_open_program(r, &previous);
+  else
+    while (current % 7 < 6 && !r->bytes[current + 1])
+      current++;
   const int start = current + 1 - (closed_previous ? 3 : 0);
   decoder d = {FIRST, 0};
   int link = 0;
@@ -606,6 +640,10 @@ static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
       return false;
     }
     r->bytes[current] = value;
+  }
+  if (current < floor * 7 + 2) {   /* no room for .END. */
+    free(r);
+    return false;
   }
   int reg = current / 7;
   memset(r->bytes + reg * 7, 0, current % 7 + 1);
@@ -660,27 +698,27 @@ static size_t read_code_open(np_app *a, uint8_t code[8192], bool hold_input, boo
     return 0;
   }
   int first = data_address(r) * 7 - 1, last = end_address(r) * 7 + 3;
-  size_t n = 0, complete = 0;
+  size_t n = 0, complete = 0, used = 0;
   decoder d = {FIRST, 0};
   for (int i = first; i >= last; i--) {
     if (!n && !r->bytes[i])
       continue;
     code[n++] = r->bytes[i];
-    if (decode(&d, r->bytes[i]) == GLOBAL_END)
+    int state = decode(&d, r->bytes[i]);
+    if (state == GLOBAL_END)
       complete = n;
+    if (r->bytes[i] || state != SINGLE)
+      used = n;
   }
   free(r);
   /* The last program in memory ends at the permanent .END. (outside the
      range read above), not at an END: a program keyed in without GTO ..
      is exactly that. Close it with an END so the catalog lists it and the
      exports carry it as a complete program. */
-  bool tail = false;
-  for (size_t i = complete; i < n; i++)
-    tail |= code[i] != 0;
-  if (tail && d.state != TEXT && d.state != GLOBAL_KEYCODE && n + 3 <= 8192) {
-    /* Nulls between the last step and .END. are unused room, not the program's bytes. */
-    while (n > complete && !code[n - 1])
-      n--;
+  if (used > complete && !d.text && used + 3 <= 8192) {
+    /* Nulls between the last step and .END. are unused room, not the program's bytes. A
+       null that belongs to the last step (the jump byte of GTO 01) is one of its bytes. */
+    n = used;
     code[n++] = 0xc0;
     code[n++] = 0x00;
     code[n++] = 0x0d;
@@ -806,8 +844,8 @@ static bool valid_new_label(np_app *a, const uint8_t *code, size_t len,
 
 /* New programs share the same append path as RAW imports. A dry run stages
    the RAM image without releasing a key or writing any of that image. */
-bool np_hp41_append_program(np_app *a, const uint8_t *code, size_t len, bool write,
-                            char *error, size_t size) {
+static bool append_program(np_app *a, const uint8_t *code, size_t len, bool write, bool card,
+                           char *error, size_t size) {
   if (!a || !a->sim || !code || len < 3 || len > 8192) {
     snprintf(error, size, "Missing or oversized HP-41 program.");
     return false;
@@ -837,10 +875,18 @@ complete:
       return false;
     }
   }
-  if (import_raw_bytes(a, code, len, write))
+  if (import_raw_bytes(a, code, len, write, card, false))
     return true;
   snprintf(error, size, "Cannot append the program. Check that the calculator is initialized and has room.");
   return false;
+}
+bool np_hp41_append_program(np_app *a, const uint8_t *code, size_t len, bool write,
+                            char *error, size_t size) {
+  return append_program(a, code, len, write, false, error, size);
+}
+bool np_hp41_append_card(np_app *a, const uint8_t *code, size_t len, bool write,
+                         char *error, size_t size) {
+  return append_program(a, code, len, write, true, error, size);
 }
 
 void np_hp41_free_label(np_app *a, const char prefix[3], unsigned suffix, char label[8]) {
@@ -1719,6 +1765,35 @@ static void update_assignments(ram_image *r, const resident_program *p, uint8_t 
     }
     keymap_bit(r, k, assigned);
   }
+}
+
+/* Take the last program, open up to the permanent .END., out of the image, as the 82104A does
+   before it reads a program card. Its room is cleared down to .END.'s register. Returns the first
+   free byte, the one after the last END, with that END's address in *PREVIOUS (0 without one). */
+static int remove_open_program(ram_image *r, int *previous) {
+  const int top = data_address(r) * 7 - 1;
+  resident_program p = {0};
+  p.length = top - end_address(r) * 7 + 1;
+  for (int i = 0; i < p.length; i++)
+    p.bytes[i] = r->bytes[top - i];
+  p.limit = p.length;
+  *previous = 0;
+  for (int at = 0, n; at < p.length && (n = instruction_bytes(p.bytes, at, p.length)); at += n)
+    if (global_op(p.bytes[at]) && p.bytes[at + 2] < 0xf0 && at + n < p.length) {
+      p.start = at + n;
+      *previous = top - at;
+    }
+  update_assignments(r, &p, p.bytes, p.start, 0);
+  memset(r->bytes + end_address(r) * 7, 0, p.length - p.start);
+  return top - p.start;
+}
+
+/* Status bit 13: a program is running, also while a function of it waits for a card. */
+static bool user_program_runs(np_app *a) {
+  chip_t *cpu = sim_get_next_chip(a->sim, NULL);
+  int reg = cpu ? sim_find_register(a->sim, cpu, "s") : -1;
+  uint64_t status;
+  return reg >= 0 && sim_read_register(a->sim, cpu, reg, 0, &status) && (status & (1u << 13));
 }
 
 static bool edit_program(np_app *a, size_t index, const uint8_t *code, size_t n, char *error,

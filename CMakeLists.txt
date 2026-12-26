@@ -3375,6 +3375,16 @@ foreach(model 41c 41cv 41cx)
  endif()
 endforeach()
 
+add_executable(np-hp41-prgm-card-test tests/hp41_prgm_card.c)
+target_link_libraries(np-hp41-prgm-card-test PRIVATE nonpareil_core)
+foreach(model 41cv 41cx)
+ if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/${model}/${model}.kml")
+  np_batch(hp41-checks prgm-card-${model} COMMAND np-hp41-prgm-card-test
+   "${CMAKE_SOURCE_DIR}/build/all-calculators/${model}/${model}.kml"
+   "${CMAKE_SOURCE_DIR}/roms/41-modules/CARD-RDR.MOD")
+ endif()
+endforeach()
+
 add_executable(np-hp41-card-table-test tests/hp41_card_table.c)
 target_link_libraries(np-hp41-card-table-test PRIVATE nonpareil_core)
 if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cv/41cv.kml")

@@ -48,6 +48,8 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **The Debian package is called `nonpareil-plus-1.1-amd64.deb`**, with the same hyphens as the other downloads.
 - **The source also compiles with libxml2 2.15**, which some Linux distributions already have.
 - **HP-41 overlays:** the lettering stands clear and beside its own key in landscape too, and FIRE on the PINBALL overlay is larger.
+- **HP-41: Read Card leaves program memory as the HP 82104A card reader does**, on Windows, Linux and Android. The program ends at the permanent .END. and no longer gets an END of its own. As HP's handbook says, it replaces the last program in memory if that one has no END: press GTO .. first to keep it. Import in Program Memory still adds programs and replaces none.
+- **HP-41: a program keyed in without END is saved and listed when it ends in GTO or in a text.** One ending in GTO 01, for example, or in a text that reached up to .END., was missing from the list of programs, and Write Card and Export did not offer it.
 - **HP-35 Version 4:** SIN, LN and R on the keys are as large as the other words, and the x of CLx is as tall as CL.
 
 ## 1.0
