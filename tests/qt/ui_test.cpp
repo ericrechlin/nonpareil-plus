@@ -2096,26 +2096,28 @@ static void checkSettingsFile() {
   CHECK(start() == second, "said again, or not written after an empty file");
 }
 
-// Without a setting, Auto Save On Exit is on and Keep Proportions off. A choice made with 1.0 stays, also off.
+// Without a setting, Auto Save On Exit and Keep Proportions are on. A choice made with 1.0 stays, also off.
 static void checkDefaults(const QString &root) {
   const QString exitSave = QString("options/%1").arg(NPQ_OPT_EXIT_SAVE);
   QSettings &s = npq::settings();
   const QVariant exitSaveWas = s.value(exitSave), proportionsWas = s.value("proportions");
-  const auto check = [&](bool on, const char *what) {
+  const auto both = [&](bool on, const char *what) {
     npq::MainWindow w(root);
     QAction *keep = w.action("Keep Proportions (adaptive faces; hold Ctrl to switch)");
     CHECK(w.option(NPQ_OPT_EXIT_SAVE) == on, "%s: Auto Save On Exit", what);
-    CHECK(keep && !keep->isChecked(), "%s: Keep Proportions must start off", what);
+    CHECK(keep && keep->isChecked() == on, "%s: Keep Proportions", what);
   };
   s.remove(exitSave);
   s.remove("proportions");
-  check(true, "without settings");
+  both(true, "without settings");
   s.setValue(exitSave, false);
-  check(false, "switched off");
+  s.setValue("proportions", false);
+  both(false, "switched off");
   s.setValue(exitSave, true);
-  check(true, "switched on");
+  s.setValue("proportions", true);
+  both(true, "switched on");
   s.setValue(exitSave, exitSaveWas);
-  if (proportionsWas.isValid()) s.setValue("proportions", proportionsWas);
+  s.setValue("proportions", proportionsWas);
 }
 
 // A calculator that is started new never replaces what was saved before: that is renamed, and stays.
@@ -3678,8 +3680,9 @@ int main(int argc, char **argv) {
   {   // Choose Calculator resumes a saved state without asking, unless a section says otherwise (the default is to ask, as on Windows)
     QSettings &prefs = npq::settings();
     prefs.setValue(QString("options/%1").arg(NPQ_OPT_KNOWN_RESUME), true);
-    // The sections were written with it off; checkDefaults has what holds without a setting.
+    // The sections were written with these two off; checkDefaults has what holds without a setting.
     prefs.setValue(QString("options/%1").arg(NPQ_OPT_EXIT_SAVE), false);
+    prefs.setValue("proportions", false);
   }
   if (!QFileInfo::exists(root + "/models.json")) {   // the prepared calculators are a build product (prepared-assets)
     std::printf("skipped: no prepared calculators in %s\n", qPrintable(root));
@@ -4165,7 +4168,7 @@ int main(int argc, char **argv) {
             const QRect box = f->faceRect(), all(QPoint(0, 0), f->size());
             const QSize shown = f->image().size();
             CHECK(all.contains(box), "%s: the face (%d,%d %dx%d) is not inside the window %dx%d", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
-            const bool keeps = npq::settings().value("proportions", false).toBool() && boxed;
+            const bool keeps = npq::settings().value("proportions", true).toBool() && boxed;
             if (npq_adaptive(f->app()) && !keeps) {   // Keep Proportions is off here: the face fills the window, with no margin, as on Windows
               CHECK(box == all, "%s: an adaptive face with Keep Proportions off does not fill the window (%d,%d %dx%d in %dx%d)", qPrintable(what), box.x(), box.y(), box.width(), box.height(), f->width(), f->height());
             } else {   // a bitmap face, or an adaptive one kept in its proportions: as large as fits, in the design's proportions

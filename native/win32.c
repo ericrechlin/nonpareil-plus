@@ -530,10 +530,10 @@ static void forget_scale(void) {
   char name[96];scale_name(name,current_pack());RegDeleteValueA(key,name);RegCloseKey(key);
 }
 static void fit_scale(HWND w,double scale);
-/* View > Keep Proportions for adaptive faces, off by
-   default (free stretch is their point), remembered in
+/* View > Keep Proportions for adaptive faces, on by
+   default, remembered in
    HKCU\Software\NonpareilPlus\KeepProportions. */
-static bool keep_proportions;
+static bool keep_proportions = true;
 static void resize_adaptive_client(HWND w) {
   if (!app || !np_is_adaptive(app) || IsIconic(w)) return;
   if (maximized_turn && (!IsZoomed(w) || !np_orientation_lock(app))) {   /* the window's own shape decides again */

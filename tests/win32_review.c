@@ -238,6 +238,8 @@ static unsigned review_back_value_count;
 #define NP_REVIEW_ROOT_HKEY ((HKEY)(UINT_PTR)3)
 static DWORD review_stack_edit_mode;
 static int review_stack_edit_mode_saved;
+static DWORD review_keep;
+static int review_keep_saved;
 /* View > Compact Mode's per-model values. */
 #define NP_REVIEW_COMPACT_KEY "Software\\NonpareilPlus\\CompactMode"
 #define NP_REVIEW_COMPACT_HKEY ((HKEY)(UINT_PTR)4)
@@ -334,6 +336,13 @@ static LSTATUS fixture_value(HKEY key,const char *name,DWORD *type,BYTE *out,DWO
     *type = REG_DWORD; *size = sizeof review_browser_split;
     return ERROR_SUCCESS;
   }
+  if (key == NP_REVIEW_ROOT_HKEY && name && !strcmp(name,"KeepProportions")) {
+    if (!review_keep_saved) return ERROR_FILE_NOT_FOUND;
+    if (*size < sizeof review_keep) return ERROR_MORE_DATA;
+    memcpy(out,&review_keep,sizeof review_keep);
+    *type = REG_DWORD; *size = sizeof review_keep;
+    return ERROR_SUCCESS;
+  }
   if (key == NP_REVIEW_ROOT_HKEY) {
     if (strcmp(name,"StackEditMode") || !review_stack_edit_mode_saved) return ERROR_FILE_NOT_FOUND;
     if (*size < sizeof review_stack_edit_mode) return ERROR_MORE_DATA;
@@ -404,6 +413,12 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
     if (type != REG_DWORD || size != sizeof review_browser_split) return ERROR_ACCESS_DENIED;
     memcpy(&review_browser_split,data,size);
     review_browser_split_saved = 1;
+    return ERROR_SUCCESS;
+  }
+  if (key == NP_REVIEW_ROOT_HKEY && name && !strcmp(name,"KeepProportions")) {
+    if (type != REG_DWORD || size != sizeof review_keep) return ERROR_ACCESS_DENIED;
+    memcpy(&review_keep,data,size);
+    review_keep_saved = 1;
     return ERROR_SUCCESS;
   }
   if (key == NP_REVIEW_ROOT_HKEY) {
@@ -2326,10 +2341,18 @@ static int state_dump(HWND w) {
   printf("789 in %d of %d copies%s\n", with, count, with == 1 && count == 1 ? "" : ": WRONG");
   return with != 1 || count != 1;
 }
-/* Without a setting, Auto Save On Exit is on and Keep Proportions off. A choice made with 1.0 stays, also off. */
+/* Without a setting, Auto Save On Exit and Keep Proportions are on. A choice made with 1.0 stays, also off. */
 static int defaults(HWND w) {
-  (void)w;
-  require((window_settings.flags & NP_WS_EXIT_SAVE) && !keep_proportions, "without settings: Auto Save On Exit on, Keep Proportions off");
+  require((window_settings.flags & NP_WS_EXIT_SAVE) && keep_proportions, "both are on without settings");
+  SendMessage(w, WM_COMMAND, KEEP_PROPORTIONS, 0);
+  require(!keep_proportions, "Keep Proportions switched off");
+  keep_proportions = true;
+  keep_proportions_load();
+  require(!keep_proportions, "off, as stored");
+  SendMessage(w, WM_COMMAND, KEEP_PROPORTIONS, 0);
+  keep_proportions = false;
+  keep_proportions_load();
+  require(keep_proportions, "on, as stored");
   /* 1.0 with only Always On Top chosen: its file has every switch. */
   np_window_settings released = {0x4e505753u, 2, NP_WS_TOP | NP_WS_TITLE | NP_WS_MENU, 0, 0, 0};
   released.checksum = np_ws_checksum(&released);
@@ -5608,8 +5631,8 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
   known_refresh();
   rebuild_recent_menu(w);
   require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument")), "own main window opened");
-  /* The cases were written with it off; "defaults" has what holds without a setting. */
-  if (strcmp(scenario, "defaults")) window_settings.flags &= ~NP_WS_EXIT_SAVE;
+  /* The cases were written with these two off; "defaults" has what holds without a setting. */
+  if (strcmp(scenario, "defaults")) { window_settings.flags &= ~NP_WS_EXIT_SAVE; keep_proportions = false; }
   result = selected->run(w);
   DestroyWindow(w);
   msg->wParam = result;

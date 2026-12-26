@@ -1902,7 +1902,7 @@ bool MainWindow::nativeEvent(const QByteArray &type, void *message, qintptr *res
   return QMainWindow::nativeEvent(type, message, result);
 }
 
-bool MainWindow::keepProportions() const { return settings().value("proportions", false).toBool(); }
+bool MainWindow::keepProportions() const { return settings().value("proportions", true).toBool(); }
 bool MainWindow::proportionsHeld() const {
   return face_->app() && npq_keep_proportions(face_->adaptive(), keepProportions(), ctrlHeld());
 }

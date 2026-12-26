@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# On Windows: resizing an adaptive face stretches freely by
-# default; View > Keep Proportions keeps the
-# face's natural (design) proportions. A bitmap skin always keeps its aspect.
+# On Windows: resizing an adaptive face keeps the face's natural (design)
+# proportions by default; with View > Keep Proportions off it stretches freely. A bitmap skin always keeps its aspect.
 #   test_windows_keep_proportions.ps1 -Root DIR -Output DIR
 # DIR holds nonpareil.exe and calculators\ (15c-adaptive). Since 0.16 the package
 # ships no bitmap skins: the bitmap check (5) opens the source tree's stock 15C,
@@ -84,14 +83,15 @@ $env:APPDATA=Join-Path $Output 'appdata';$env:LOCALAPPDATA=Join-Path $Output 'lo
 New-Item -ItemType Directory -Force $env:APPDATA,$env:LOCALAPPDATA|Out-Null
 $status='PASS';$process=$null
 try {
- # A known starting point: the toggle off (the guard restores whatever was there).
+ # A known starting point: nothing stored, so the toggle is on (the guard restores whatever was there).
  Remove-ItemProperty 'HKCU:\Software\NonpareilPlus' 'KeepProportions' -ErrorAction SilentlyContinue
  $process=Start-Process (Join-Path $Root 'nonpareil.exe') -ArgumentList ('"'+(Join-Path $Root 'calculators\15c-adaptive\15c.kml')+'"') -PassThru
  $h=[IntPtr]::Zero;for($i=0;$i -lt 100 -and $h -eq [IntPtr]::Zero;$i++){Start-Sleep -Milliseconds 200;$process.Refresh();$h=$process.MainWindowHandle}
  Check 'window' ($h -ne [IntPtr]::Zero) 'adaptive 15C opened';Wait-Painted $h -What 'launch'|Out-Null
  $item=ViewItem $h '&Keep Proportions'
  Check 'menu-text' ($item.text -eq '&Keep Proportions (adaptive faces; hold Ctrl to switch)') $item.text
- $s=State $h $item;Check 'menu-default-off' (!$s.checked -and !$s.grayed) ("checked={0} grayed={1}" -f $s.checked,$s.grayed)
+ $s=State $h $item;Check 'menu-default-on' ($s.checked -and !$s.grayed) ("checked={0} grayed={1}" -f $s.checked,$s.grayed)
+ Command $h $item.id;$s=State $h $item;Check 'switched-off' (!$s.checked) ''
  Command $h (ViewItem $h '1x Size').id
  $design=Client $h;$natural=$design[0]/$design[1]
  Check 'one-x-size' ($design[0] -gt 0) ("client at 1x Size {0}x{1} (natural aspect {2:N4})" -f $design[0],$design[1],$natural)

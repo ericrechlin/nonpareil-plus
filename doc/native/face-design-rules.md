@@ -18,7 +18,7 @@ breaks. `face-assets-<model>` compares every legend, switch label and bracket he
 | Legends are transcribed independently (handbook keyboard figure or press photograph) and must match string for string | `face-assets-<model>` for every adaptive face |
 | No more work on bitmap faces; every model gets an adaptive face built the way the Voyagers are, and bitmap fixes go into the adaptive faces | process |
 | Rotated (portrait) versions once a face's original orientation is right; a two-face skin switches by window shape | `face-pair-15c`, Windows `adaptive-rotate-15c` |
-| Adaptive faces stretch freely, and Ctrl (or View > Keep Proportions) keeps their proportions | Windows `test_windows_keep_proportions.ps1`, web `test_web_adaptive_resize_proportions.py` |
+| Adaptive faces can stretch to any shape. On Windows, Linux and macOS, View > Keep Proportions is on by default. Ctrl reverses the choice during a drag. | Windows `test_windows_keep_proportions.ps1`, web `test_web_adaptive_resize_proportions.py` |
 
 ## HP logo
 

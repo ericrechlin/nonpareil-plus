@@ -67,18 +67,15 @@ fills the screen in either orientation. Beyond very wide or very tall shapes
 (more than about twice the normal proportions) the face stops stretching and
 leaves bars, rather than distorting.
 
-**Keeping the proportions on Windows.** Free stretch is
-the default. To keep the face's natural proportions instead:
-- **hold Ctrl** while dragging an edge or corner. The other side then follows,
-  as it does for a bitmap skin;
-- or turn on **View → Keep Proportions (adaptive faces; hold Ctrl to switch)**.
-  Every drag then keeps the proportions, and Ctrl held during a drag gives the
-  free stretch instead. Turning it on brings a stretched face back to its
-  natural proportions, at the smaller of its current scales.
+**Keeping the proportions on Windows, Linux and macOS.** A window keeps
+the face's natural proportions by default. Some window managers apply
+the final size when you release the mouse. To stretch the face freely,
+hold **Ctrl** while dragging or turn off **View → Keep Proportions**.
+With the setting off, holding Ctrl keeps the proportions for that drag.
 
-The setting is remembered for all adaptive faces (the `KeepProportions` value
-under `HKCU\Software\NonpareilPlus`). It is greyed for bitmap skins, which
-always keep their aspect.
+The setting is remembered for all adaptive faces. Windows stores it in
+`KeepProportions` under `HKCU\Software\NonpareilPlus`. Bitmap skins
+always keep their proportions.
 
 ## What it is
 
