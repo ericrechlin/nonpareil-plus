@@ -937,6 +937,7 @@ static void checkCloseQuestion(const QString &root) {
     if (!box || box->objectName() != "changesAsk") return;
     if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + shot);
     CHECK(box->defaultButton() && box->defaultButton()->text().remove('&') == "Save...", "Save is not the default");
+    w->autosaveDue();   // a timer tick while the user is deciding must leave the previous snapshot alone
     if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
     for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
     CHECK(false, "the question has no button '%s'", qPrintable(answer));
@@ -970,7 +971,17 @@ static void checkCloseQuestion(const QString &root) {
   CHECK(!exitWith("Cancel") && !w->isVisible(), "asked about a state just opened");
   again();
   press(w->face(), Qt::Key_7, "7", 16);
+  w->setOption(NPQ_OPT_AUTOSAVE, true);
+  run(w->face(), 0.3);
+  CHECK(w->autosaveNow(), "no recovery file before Don't Save");
+  const auto recovery = [&] { QFile f(w->autosavePath("25")); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  const QByteArray saved = recovery();
+  press(w->face(), Qt::Key_4, "4", 16);
+  run(w->face(), 0.3);
   CHECK(exitWith("Don't Save") == 1 && !w->isVisible(), "Don't Save: %d questions", asked);
+  CHECK(!saved.isEmpty() && recovery() == saved, "Don't Save replaced the last recovery file");
+  w->setOption(NPQ_OPT_AUTOSAVE, false);
+  QFile::remove(w->autosavePath("25"));
   again();
   press(w->face(), Qt::Key_7, "7", 16);
   w->setOption(NPQ_OPT_EXIT_SAVE, true);

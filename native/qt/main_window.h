@@ -124,7 +124,7 @@ public:
   bool stateMayGo();                                // the same for the save of Auto Save On Exit
   bool stateAsking_ = false;
   bool paperMayGo();                                // before the calculator is closed or changed: asks when its paper cannot be written; false: stay
-  bool changesMayGo(bool closing, bool autosave = true);   // before the window closes, or another calculator or state takes its place: asks when the calculator changed; false: stay
+  bool changesMayGo(bool closing, bool autosave = true, bool *discarded = nullptr);   // before the window closes, or another calculator or state takes its place: asks when the calculator changed; false: stay
   void refreshModelMenus();   // every menu mark that belongs to the open calculator, read from it now
   QAction *compactAction() const { return compact_; }
   QMenu *variantMenuForTest() const { return variantMenu_; }
@@ -167,7 +167,7 @@ public:
   static bool mayReplace(const QString &path);   // asks when the file exists; false: keep it
   void sessionEnds();                          // keeps the same at the end of the session, and nothing is asked on the way out
   void endNow();                               // a signal ends the program: keeps the same and closes, also while a question is open
-  void keepForExit();                          // all that closing the window keeps: the state (by the settings), the paper, the window's place
+  void keepForExit(bool discarded = false);                          // all that closing the window keeps: the state (by the settings), the paper, the window's place
   // Settings > Auto Save Files: the open calculator's state is kept every 60 seconds and before another calculator replaces it.
   QString autosavePath(const QString &model) const;
   bool autosaveNow();

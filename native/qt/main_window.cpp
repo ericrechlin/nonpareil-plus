@@ -438,7 +438,7 @@ bool MainWindow::paperMayGo() {
 
 // Closing the window without Auto Save On Exit, or changing the calculator without Auto Save Files, after a change that is in no
 // file. A save that is cancelled or fails keeps the calculator too.
-bool MainWindow::changesMayGo(bool closing, bool autosave) {
+bool MainWindow::changesMayGo(bool closing, bool autosave, bool *discarded) {
   if (changesAsking_ || paperAsking_) return false;
   if (changesSettled_ && !closing) return true;
   npq_app *const a = face_->app();
@@ -460,6 +460,7 @@ bool MainWindow::changesMayGo(bool closing, bool autosave) {
   const bool saved = box.clickedButton() == save && face_->app() == a && !ended_ && saveStateAs(model + ".nst");
   changesAsking_ = false;
   if (face_->app() != a || ended_) return false;
+  if (discarded) *discarded = box.clickedButton() == without;
   return saved || box.clickedButton() == without;
 }
 
@@ -479,7 +480,7 @@ QString MainWindow::autosavePath(const QString &model) const {
 
 // The periodic save waits while a key is held, ten seconds at most (np_state_save_free), and while a card is in use.
 void MainWindow::autosaveDue() {
-  if (!option(NPQ_OPT_AUTOSAVE) || !face_->app()) return;
+  if (changesAsking_ || paperAsking_ || stateAsking_ || !option(NPQ_OPT_AUTOSAVE) || !face_->app()) return;
   if (npq_save_free(face_->app(), static_cast<unsigned long long>(clock_.elapsed()))) autosaveNow();
   else autosaveAgain_.start();
 }
@@ -640,10 +641,10 @@ void MainWindow::endNow() {
   close();
 }
 
-void MainWindow::keepForExit() {
+void MainWindow::keepForExit(bool discarded) {
   rememberShownOrientation();
   keepPaper(false);   // the window is going
-  if (option(NPQ_OPT_AUTOSAVE)) autosaveNow();
+  if (!discarded && option(NPQ_OPT_AUTOSAVE)) autosaveNow();
   saveOnExit();
   settings().setValue("window/geometry", saveGeometry());
   settings().sync();
@@ -652,7 +653,8 @@ void MainWindow::keepForExit() {
 void MainWindow::closeEvent(QCloseEvent *e) {
   // The user closes it, not the end of the session (its close can come soon after it asked) or a signal: only then is there someone to ask.
   const bool ending = sessionEndAt_ >= 0 && clock_.elapsed() - sessionEndAt_ < 30000;
-  if ((e->spontaneous() || exitAsked_) && !ending && !(changesMayGo(true) && paperMayGo() && stateMayGo()) && !ended_) {
+  bool discarded = false;
+  if ((e->spontaneous() || exitAsked_) && !ending && !(changesMayGo(true, true, &discarded) && paperMayGo() && stateMayGo()) && !ended_) {
     exitAsked_ = false;
     e->ignore();
     return;
@@ -660,7 +662,7 @@ void MainWindow::closeEvent(QCloseEvent *e) {
   // The close is final. A tick while the window closes could write another
   // HP-75 disc sector after the calculator's record pointer has been saved.
   timer_.stop();
-  keepForExit();
+  keepForExit(discarded);
   // As on Windows: with Auto Save On Exit, a companion says where its calculator went. Not when the session or a signal ends the program.
   if (companion_ && face_->app() && !ended_ && option(NPQ_OPT_EXIT_SAVE) && (e->spontaneous() || exitAsked_))
     QMessageBox::information(this, tr("Auto Save On Exit"),
