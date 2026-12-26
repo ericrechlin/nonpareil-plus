@@ -6,7 +6,7 @@ import hashlib
 import json
 import xml.etree.ElementTree as ET
 
-from web_test_support import Checks, arguments, chromium, fetch, served
+from web_test_support import Checks, arguments, chromium, fetch, pin_test_listing, served
 
 
 PAC = 'cards-hp65-ee1'
@@ -41,6 +41,25 @@ def card_label(page, card):
       .cards.find(c => c.id === id).labels[0]""", ['pac:' + PAC, card])
 
 
+def serve_older(context, base, older, path, data):
+    digest = hashlib.sha256(data).hexdigest()
+    older['card_pacs']['collections'][0]['files'][path.rsplit('/', 1)[1]] = digest
+    if 'web_assets' in older:
+        listing = fetch(base + '/assets-' + older['web_assets'][:16] + '.txt')
+        row = ('  ' + path.lstrip('/') + '\n').encode()
+        assert listing.count(row) == 1
+        start = listing.index(row) - 64
+        listing = listing[:start] + digest.encode() + listing[start + 64:]
+        older['web_assets'] = pin_test_listing(context, base, '/index.html', listing)
+    context.route('**/models.json', lambda r: r.fulfill(json=older))
+    context.route('**' + path + '*', lambda r: r.fulfill(body=data))
+
+
+def serve_current(context, catalog):
+    context.unroute_all(behavior='wait')
+    context.route('**/models.json', lambda r: r.fulfill(json=catalog))
+
+
 def added_card(check, context, base, catalog):
     # Start with one card, then serve the real two-card package at the same URL.
     older = copy.deepcopy(catalog)
@@ -51,16 +70,12 @@ def added_card(check, context, base, catalog):
     new_file = pac['cards'].pop()['file']
     pac['files'] = {k: v for k, v in pac['files'].items() if not k.startswith(new_file)}
     manifest = ET.tostring(old_xml, encoding='utf-8')
-    pac['files']['manifest.xml'] = hashlib.sha256(manifest).hexdigest()
-    context.route('**/models.json', lambda r: r.fulfill(json=older))
-    context.route('**' + ROOT + 'manifest.xml*', lambda r: r.fulfill(body=manifest))
+    serve_older(context, base, older, ROOT + 'manifest.xml', manifest)
     first = open_cards(context, base)
     assert first.locator('#library-list option').count() == len(pac['cards'])
     card = seed_label(first, 'My bench label')
     first.close()
-    context.unroute('**' + ROOT + 'manifest.xml*')
-    context.unroute('**/models.json')
-    context.route('**/models.json', lambda r: r.fulfill(json=catalog))
+    serve_current(context, catalog)
     fresh = open_cards(context, base)
     assert fresh.locator('#library-list option').count() == len(pac['cards']) + 1
     label = card_label(fresh, card)
@@ -76,13 +91,9 @@ def revised_card(check, context, base, catalog):
     revised = fetch(base + ROOT + name)
     prior = fetch(base + ROOT + pac['cards'][1]['file'])
     assert revised != prior
-    pac['files'][name] = hashlib.sha256(prior).hexdigest()
-    context.route('**/models.json', lambda r: r.fulfill(json=older))
-    context.route('**' + ROOT + name + '*', lambda r: r.fulfill(body=prior))
+    serve_older(context, base, older, ROOT + name, prior)
     open_cards(context, base).close()
-    context.unroute('**' + ROOT + name + '*')
-    context.unroute('**/models.json')
-    context.route('**/models.json', lambda r: r.fulfill(json=catalog))
+    serve_current(context, catalog)
     page = open_cards(context, base)
     staged = bytes(page.evaluate("""([key, name]) => {
       const lib = cardLibraries.find(l => l.storageKey === key);
@@ -104,9 +115,7 @@ def standard_revision(check, context, base, catalog):
         assert name is not None and name.text == new_name, card_id
         name.text = old_name
     old_xml = ET.tostring(manifest, encoding='utf-8')
-    older['card_pacs']['collections'][0]['files']['manifest.xml'] = hashlib.sha256(old_xml).hexdigest()
-    context.route('**/models.json', lambda r: r.fulfill(json=older))
-    context.route('**' + root + 'manifest.xml*', lambda r: r.fulfill(body=old_xml))
+    serve_older(context, base, older, root + 'manifest.xml', old_xml)
     page = open_cards(context, base)
     states = page.evaluate("""([key, revisions]) => {
       const lib = cardLibraries.find(l => l.storageKey === key);
@@ -124,9 +133,7 @@ def standard_revision(check, context, base, catalog):
     }""", [key, revisions])
     page.evaluate('cardStoreQueue')
     page.close()
-    context.unroute('**/models.json')
-    context.unroute('**' + root + 'manifest.xml*')
-    context.route('**/models.json', lambda r: r.fulfill(json=catalog))
+    serve_current(context, catalog)
     page = open_cards(context, base)
     restored = page.evaluate("""async states => {
       const cards = await Promise.all(states.map(xml => restoreStateCard(new TextEncoder().encode(xml))));

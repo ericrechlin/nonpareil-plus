@@ -19,10 +19,10 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.request
 from pathlib import Path
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
+from web_test_support import fetch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'wasm'
@@ -157,8 +157,8 @@ def keys(base):
     """Every face the model's KML names, as [(key rects, geometry)]: since 0.16
     one skin holds both faces and the page shows the one that fits its shape."""
     folder = f'{base}/faceplates/{MODEL}-adaptive'
-    kml = urllib.request.urlopen(f'{folder}/{PARENT.get(MODEL, MODEL)}.kml', timeout=30).read().decode('latin-1')
-    out = [parse_face(urllib.request.urlopen(f'{folder}/{name}', timeout=30).read().decode())
+    kml = fetch(f'{folder}/{PARENT.get(MODEL, MODEL)}.kml').decode('latin-1')
+    out = [parse_face(fetch(f'{folder}/{name}').decode())
            for name in re.findall(r'face\s+"([^"]+)"', kml)]
     FACE.update(out[0][1])
     return out

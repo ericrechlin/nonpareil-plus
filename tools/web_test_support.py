@@ -7,6 +7,8 @@ records PASS/FAIL checks and writes screenshots under --output.
 """
 import argparse
 import contextlib
+import functools
+import hashlib
 import math
 import re
 import socket
@@ -17,6 +19,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from web_assets import original  # noqa: E402
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,9 +31,20 @@ def without_hashes(site, runtime=True):
     """Plant a fault in an unpacked web archive: its page asks for every file by its plain name, without
     the hash that makes a browser fetch a changed file. With runtime=False the two runtime files keep
     their hash: a page that gets an old one of those does not start at all."""
-    app = Path(site) / 'app.js'
+    site = Path(site)
+    page = (site / 'index.html').read_text()
+    script = re.search(r'src="(app-[a-f0-9]{16}\.js)"', page)
+    app = site / (script[1] if script else 'app.js')
     text = app.read_text()
     line = "resolved.searchParams.set('v', hash.slice(0, 16));"
+    if script:
+        # Supply the same plain paths the control asks for, in both versions.
+        for row in (site / 'SHA256SUMS').read_text().splitlines():
+            name = row.split('  ', 1)[1]
+            logical = original(name)
+            if name != logical and (runtime or not logical.startswith('nonpareil_js.')):
+                (site / logical).write_bytes((site / name).read_bytes())
+        line = next(s.strip() for s in text.splitlines() if 'resolved.pathname = resolved.pathname.replace(' in s)
     if text.count(line) != 1:
         raise ValueError('app.js no longer adds the hash in the line this test takes out; adapt without_hashes')
     app.write_text(text.replace(line, '' if runtime else "if (name.startsWith('nonpareil_js.')) " + line))
@@ -66,7 +80,7 @@ def served(url=None, build=BUILD):
     if url:
         yield url.rstrip('/')
         return
-    if not (build / 'nonpareil_js.wasm').is_file():
+    if not any(original(p.name) == 'nonpareil_js.wasm' for p in build.glob('nonpareil_js*.wasm')):
         sys.exit(f'{build}/nonpareil_js.wasm missing; see README-web.md')
     with socket.socket() as s:
         s.bind(('127.0.0.1', 0))
@@ -161,9 +175,33 @@ def mirror(page):
     return page.locator('#display-text').text_content()
 
 
+@functools.lru_cache(maxsize=8)
+def published_names(base):
+    """Resolve logical paths for tests that inspect an installed release directly."""
+    with urllib.request.urlopen(base + '/SHA256SUMS', timeout=30) as response:
+        paths = [line.split('  ', 1)[1] for line in response.read().decode().splitlines() if '  ' in line]
+    return {original(name): name for name in paths}
+
+
 def fetch(url):
+    match = re.fullmatch(r'(.+)/((?:faceplates|calculators)/.+|nonpareil_js\.(?:wasm|js))', url)
+    if match:
+        base, name = match.groups()
+        url = base + '/' + published_names(base).get(name, name)
     with urllib.request.urlopen(url, timeout=30) as response:
         return response.read()
+
+
+def pin_test_listing(routes, base, path, listing):
+    """Serve a consistent test release after intentionally changing a file."""
+    digest = hashlib.sha256(listing).hexdigest()
+    html, count = re.subn(r'data-assets="[a-f0-9]{64}"', f'data-assets="{digest}"',
+                          fetch(base + '/index.html').decode())
+    assert count == 1
+    routes.route(base + path, lambda r: r.fulfill(body=html, content_type='text/html'))
+    routes.route(base + '/assets-' + digest[:16] + '.txt',
+                 lambda r: r.fulfill(body=listing, content_type='text/plain'))
+    return digest
 
 
 _FACES = {}

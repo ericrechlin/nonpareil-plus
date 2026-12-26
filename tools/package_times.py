@@ -11,6 +11,7 @@ import sys
 from prepare_models import MODULE_SOURCES
 from release_notices import WEB_SDK, app_sources, pac_sources
 from source_policy import LIBXML_DIR, STOCK_ART_NOTICE
+from web_assets import original
 
 ROOT = Path(__file__).resolve().parents[1]
 # Each faceplate pac's version: in its companion APK's manifest and in the web page's version.js.
@@ -300,6 +301,20 @@ class PackageTimes:
         return name
 
     def files(self, names, kind):
+        if kind == 'web' and any(original(n) == 'assets.txt' for n in names):
+            # Resolve each renamed file through exactly the same sources as its
+            # original. The generated list names all the runtime and model data.
+            paths = {n: original(n) for n in names}
+            sources = self.files([p for p in paths.values() if p != 'assets.txt'], kind)
+            packer = max(self.epochs[p] for p in ('tools/package_web.py', 'tools/web_assets.py'))
+            sources['style.css'] = max(sources['style.css'], sources['DejaVuSansMono.ttf'], packer)
+            listed = [sources[p] for n, p in paths.items() if n != p and p != 'assets.txt'
+                      or p.startswith(('cards/', 'programs/', 'modules/'))]
+            sources['assets.txt'] = max(listed)
+            for p in ('index.html', 'models.json'):
+                sources[p] = max(sources[p], sources['assets.txt'])
+            sources['SHA256SUMS'] = max(sources.values())
+            return {n: sources[p] for n, p in paths.items()}
         stamps = {}
         for name in names:
             if kind == 'photo' and (name.endswith('/face.png') or name.endswith('/SOURCE-COMMIT')):

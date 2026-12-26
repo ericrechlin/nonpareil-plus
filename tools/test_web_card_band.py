@@ -12,12 +12,12 @@ import json
 import re
 import traceback
 from pathlib import Path
-from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
+from web_test_support import fetch  # noqa: E402
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--url', required=True)
@@ -32,10 +32,10 @@ def faces(model):
     KML has no button lines: the controls are the face's key, switch and
     display lines. One skin holds both orientations since 0.16."""
     folder = a.url + '/faceplates/' + model + '-adaptive/'
-    kml = urlopen(folder + model + '.kml').read().decode('latin1')
+    kml = fetch(folder + model + '.kml').decode('latin1')
     out = []
     for name in re.findall(r'face\s+"([^"]+)"', kml):
-        text = urlopen(folder + name).read().decode('utf-8')
+        text = fetch(folder + name).decode('utf-8')
         size = tuple(map(int, re.search(r'^size\s+(\d+)\s+(\d+)', text, re.M).groups()))
         rectangles = [[*map(lambda v: int(float(v)), m.groups())] for m in re.finditer(
             r'^(?:key\s+-?\d+|switch\s+\d+|display)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)', text, re.M)]

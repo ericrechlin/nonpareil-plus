@@ -210,11 +210,17 @@ to recover a deleted manifest without relinking.
 
 The helper publishes a complete manifest by rename. Missing or empty runtime
 files fail the build and remove stale checksum files. Do not serve a directory
-while it is being rebuilt: this is a pairing check, not an atomic deployment of
-the entire runtime or an authenticity signature. Release `tools/package_web.py`
-continues to generate its own manifest covering every packaged file except the
-manifest itself; loaders accept those extra entries
-([card-pac-packaging.md](doc/native/card-pac-packaging.md)).
+while it is being rebuilt. For a deployment use the complete archive from
+`tools/package_web.py`. Its `SHA256SUMS` covers every file except itself.
+
+In the archive each script, stylesheet, font, icon, calculator and face file
+has the first 16 digits of its SHA-256 sum in its name. The page names its
+own list of these files, `assets-<sum>.txt`, and verifies it before loading
+the runtime. An older page can load its own files or ask for a reload.
+Keep the names intact when installing the site. Cards, programs and modules
+keep their published paths and are checked against the same list.
+The browser fetches `models.json`, overlays and optional faceplate pacs again
+so you can still edit them or run `serve.py --index-pacs`.
 
 `python3 tests/test_web_checksums.py` (host CTest `web-build-checksums`) exercises
 the production CMake hooks with a small host-compiled fixture: clean builds,

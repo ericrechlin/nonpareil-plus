@@ -605,16 +605,15 @@ function cardAssetUrl(collection, file) {
   return 'cards/' + encodeURIComponent(collection) + '/' + encodeURIComponent(file);
 }
 
-/* Release cache-busting. A web package's SHA256SUMS lists every file it ships, and the page
- * revalidates that list on each boot. Each listed file is then requested under a URL carrying its
- * hash (?v=), so a browser keeps using its cached copy until a release changes that file, whatever
- * cache lifetime the host sends (Apache commonly sends a week for scripts, styles and images).
- * A hashed URL names exact content, so the cached copy is used without asking the host again; a
- * cached error or HTML fallback (say, from a half-finished upload) is fetched once more from the host.
- * Files the list does not name, and the folders users add to (overlays/ and faceplate-pacs/), are
- * revalidated on every request instead, so a user's own files are always read as they are now. */
-let assetVersions = new Map();   // package path -> SHA-256 hex, from SHA256SUMS
+/* A release page pins its own list of files, even when the host has moved on.
+ * Only their URLs change. KML, modules and saved sessions keep using the original names.
+ * An ordinary CMake build has just the runtime checksums in SHA256SUMS. */
+const assetList = document.currentScript?.getAttribute('data-assets');
+let assetVersions = new Map();   // logical path -> SHA-256 hex
 const USER_FOLDERS = /^(?:overlays|faceplate-pacs)\//;
+function integrityOf(hash) {
+  return 'sha256-' + btoa(String.fromCharCode(...hash.match(/../g).map(byte => parseInt(byte, 16))));
+}
 /** @param {string} url @returns {{url: string, init: RequestInit, hashed: boolean}} */
 function assetRequest(url) {
   const base = new URL('.', document.baseURI);
@@ -624,11 +623,17 @@ function assetRequest(url) {
     try { name = decodeURIComponent(resolved.pathname.slice(base.pathname.length)); } catch (_) { /* unlisted */ }
     const hash = name && !USER_FOLDERS.test(name) ? assetVersions.get(name) : undefined;
     if (hash) {
-      resolved.searchParams.set('v', hash.slice(0, 16));
+      if (!assetList) resolved.searchParams.set('v', hash.slice(0, 16));
+      else if (/^(?:modules|cards|programs)\//.test(name)) {
+        // Published libraries can also be read directly, under their canonical names.
+        return {url, init: {cache: 'no-store', integrity: integrityOf(hash)}, hashed: false};
+      } else {
+        resolved.pathname = resolved.pathname.replace(/(\.[^./]+)?$/, '-' + hash.slice(0, 16) + '$1');
+      }
       return {url: resolved.href, init: {cache: 'force-cache'}, hashed: true};
     }
   }
-  return {url, init: {cache: 'no-cache'}, hashed: false};
+  return {url, init: {cache: 'no-store'}, hashed: false};
 }
 
 /** check(bytes) returns why the bytes are unusable, or null.
@@ -768,12 +773,14 @@ async function discoverStaticPac(models, searched, id, title, archiveName) {
 }
 
 async function loadManifest() {
-  // Revalidate the catalog on boot so a deployment can add models and variants.
-  let response = await fetch('models.json', {cache: 'no-cache'});
-  if (!response.ok) response = await fetch('calculators/models.json', {cache: 'no-cache'});
+  // A catalog edited by --index-pacs may have the same date as the previous one.
+  let response = await fetch('models.json', {cache: 'no-store'});
+  if (!response.ok && !assetList) response = await fetch('calculators/models.json', {cache: 'no-store'});
   if (!response.ok)
     throw new Error('models.json: HTTP ' + response.status);
   const manifest = await response.json();
+  if (assetList && manifest.web_assets !== assetList)
+    throw new Error('The calculator list belongs to another version. Reload the page.');
   splitLayout = manifest.layout_version === 1;
   /* Every model that can open here: its adaptive face, or a stock skin that
    * this deployment carries (listed by its adaptive folder, never
@@ -2258,7 +2265,7 @@ function closeModel() {
    taken from the frames painted as a calculator or a skin opens; the last
    of them shows the adaptive face laid out at the canvas's size. */
 const faviconLink = /** @type {HTMLLinkElement|null} */ (document.querySelector('link[rel="icon"]'));
-const FAVICON_DEFAULT = 'favicon.ico';
+const FAVICON_DEFAULT = faviconLink?.getAttribute('href') || 'favicon.ico';
 let faviconPending = false;
 let faviconUpdates = 0;
 function updateFavicon() {
@@ -6055,7 +6062,16 @@ async function loadWebRuntime() {
   if (typeof Request !== 'function' || typeof new Request(document.baseURI).integrity !== 'string' ||
       !('integrity' in document.createElement('script')))
     throw new Error('This browser cannot verify web runtime integrity. Use a browser supporting Fetch integrity and script SRI.');
-  const response = await fetch(new URL('SHA256SUMS', document.baseURI).href, {cache: 'no-cache'});
+  let response;
+  if (assetList) {
+    const path = 'assets-' + assetList.slice(0, 16) + '.txt';
+    const integrity = integrityOf(assetList);
+    response = await fetch(path, {cache: 'force-cache', integrity}).catch(() => null);
+    if (!response?.ok) response = await fetch(path, {cache: 'reload', integrity}).catch(() => null);
+    if (!response?.ok) throw new Error(RUNTIME_MISMATCH + ' Cannot verify ' + path + '.');
+  } else {
+    response = await fetch(new URL('SHA256SUMS', document.baseURI).href, {cache: 'no-cache'});
+  }
   if (!response.ok) throw new Error('Cannot verify web runtime: SHA256SUMS HTTP ' + response.status +
     '. Serve the complete web archive, including SHA256SUMS.');
   const manifest = await response.text();
@@ -6069,7 +6085,7 @@ async function loadWebRuntime() {
   for (const name of ['nonpareil_js.js', 'nonpareil_js.wasm']) {
     if (duplicated.has(name)) throw new Error('Cannot verify web runtime: duplicate SHA256SUMS entry for ' + name);
     if (!versions.has(name)) throw new Error('Cannot verify web runtime: SHA256SUMS is missing ' + name + '.');
-    hashes.set(name, 'sha256-' + btoa(String.fromCharCode(...versions.get(name).match(/../g).map(byte => parseInt(byte, 16)))));
+    hashes.set(name, integrityOf(versions.get(name)));
   }
   assetVersions = versions;
   const runtimeURL = name => assetRequest(name).url;

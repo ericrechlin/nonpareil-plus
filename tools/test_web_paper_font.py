@@ -35,7 +35,6 @@ import base64
 import io
 import re
 import sys
-import urllib.request
 from pathlib import Path
 
 try:
@@ -45,7 +44,7 @@ except ImportError:
     sys.exit(77)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from web_test_support import Printer, chromium, served, open_model  # noqa: E402
+from web_test_support import Printer, chromium, fetch as fetch_bytes, served, open_model  # noqa: E402
 
 MODELS = ('97', '19c', '91', '92', '95c', '10')
 PASSES, FAILURES = [], []
@@ -57,7 +56,7 @@ def check(name, ok, detail=''):
 
 
 def fetch(url):
-    return urllib.request.urlopen(url, timeout=30).read().decode('latin-1')
+    return fetch_bytes(url).decode('latin-1')
 
 
 def parse_face(text):

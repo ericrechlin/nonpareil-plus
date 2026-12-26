@@ -100,7 +100,12 @@ def check(names, read):
 
 def check_zip(path):
     with zipfile.ZipFile(path) as archive:
-        return check((i.filename for i in archive.infolist() if not i.is_dir()), archive.read)
+        from web_assets import original
+        names = [i.filename for i in archive.infolist() if not i.is_dir()]
+        if any(original(n) == 'assets.txt' for n in names):
+            actual = {original(n): n for n in names}
+            return check(actual, lambda n: archive.read(actual[n]))
+        return check(names, archive.read)
 
 
 def check_payload(files):

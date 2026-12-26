@@ -20,6 +20,7 @@ import threading
 import time
 from pathlib import Path
 
+from web_assets import original
 from web_test_support import BUILD, Checks, chromium, firefox
 
 check = Checks()
@@ -320,8 +321,8 @@ def starts(browser, folder, output):
     """Each file whose absence stops the start."""
     server = SlowServer(folder, 2000000)
     for name, pattern, text in (
-            ('script', r'/app\.js', r'app\.js could not be loaded'),
-            ('checksums', r'SHA256SUMS', r'SHA256SUMS'),
+            ('script', r'/app(?:-[a-f0-9]{16})?\.js', r'app(?:-[a-f0-9]{16})?\.js could not be loaded'),
+            ('checksums', r'SHA256SUMS|assets-[a-f0-9]{16}\.txt', r'SHA256SUMS|assets-[a-f0-9]{16}\.txt'),
             ('engine', r'\.wasm', r'^The calculator could not be started\. .*nonpareil_js\.wasm'),
             ('models', r'models\.json', r'models\.json: HTTP 503'),
             ('face', r'15c.*\.face', r'^The HP-15C could not be loaded\. .*\.face: HTTP 503'),
@@ -482,7 +483,7 @@ def main():
         if args.lite:
             lite(browser, args.lite, args.output)
         else:
-            if not (args.web / 'nonpareil_js.wasm').is_file():
+            if not any(original(p.name) == 'nonpareil_js.wasm' for p in args.web.glob('nonpareil_js*.wasm')):
                 sys.exit(f'{args.web}/nonpareil_js.wasm missing; see README-web.md')
             if args.part in (None, 'starts'):
                 starts(browser, args.web, args.output)

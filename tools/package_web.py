@@ -19,6 +19,7 @@ from program_library import validate as validate_program_library
 from package_native import keyboard_overlays
 from runtime_layout import runtime_files
 from native_version import asset_names
+from web_assets import named
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ('index.html', 'favicon.ico', 'app.js', 'style.css', 'version.js', 'nonpareil_js.js', 'nonpareil_js.wasm',
@@ -50,11 +51,10 @@ SHA256SUMS lists every packaged file except itself. Verify with:
 
     sha256sum -c SHA256SUMS
 
-The page also reads SHA256SUMS to ask for each file by its hash, so after you
-replace a release with a newer one, a browser picks up every changed file with
-one reload, however long the web server lets it cache files. To update a site,
-replace all of its files together, SHA256SUMS included. Files in overlays and
-faceplate-pacs, where you add your own, are checked for changes on every load.
+The page names its scripts, style and list of calculator files by their content.
+Keep those names when uploading the archive. Replace the whole site together.
+If a browser still has an older page and its files are gone, reload the page.
+The editable catalog, overlays and faceplate pacs are read again on each load.
 
 See COPYING, CREDITS and LICENSES for licensing. The matching source
 distribution contains the firmware and artwork provenance. Distribute it
@@ -126,22 +126,42 @@ def bundle_pacs(files, pacs, source=ROOT):
         files['models.json'] = (json.dumps(catalog, indent=2) + '\n').encode()
 
 
-# The files index.html names. A host may let browsers keep them for days without asking
-# (Apache commonly sends max-age=604800 for scripts, styles and icons). The page names each one
-# with its content hash, so the release's own copies load after one reload; app.js does the same
-# for every other file through SHA256SUMS.
 PAGE_FILES = ('style.css', 'favicon.ico', 'version.js', 'app.js')
 
 
+def checksums(files):
+    return ''.join(f'{hashlib.sha256(data).hexdigest()}  {name}\n'
+                   for name, data in sorted(files.items())).encode()
+
+
 def stamp_page(files):
+    """The page pins the list it was built with. A cached page can load its own
+    files or report a missing file, even on a host that ignores URL queries."""
+    font = 'DejaVuSansMono.ttf'
+    files['style.css'] = files['style.css'].replace(font.encode(), named(font, files[font]).encode())
+    # Keep the logical paths used by KML and by the virtual filesystem in the list.
+    # The card, program and module libraries have public filenames of their own.
+    assets = {name: data for name, data in files.items()
+              if name in RUNTIME and name not in ('serve.py', 'index.html') or
+              name.startswith(('calculators/', 'faceplates/', 'modules/', 'cards/', 'programs/'))}
+    listing = checksums(assets)
+    digest = hashlib.sha256(listing).hexdigest()
+    files[named('assets.txt', listing)] = listing
+    # serve.py and --index-pacs may add faces to this catalog.
+    catalog = json.loads(files['models.json'])
+    catalog['web_assets'] = digest
+    files['models.json'] = (json.dumps(catalog, indent=2) + '\n').encode()
     page = files['index.html'].decode()
     for name in PAGE_FILES:
         pattern = re.compile(r'((?:src|href)=")' + re.escape(name) + '(")')
-        page, count = pattern.subn(lambda match: match[1] + name + '?v=' +
-                                   hashlib.sha256(files[name]).hexdigest()[:16] + match[2], page)
+        extra = f' data-assets="{digest}"' if name == 'app.js' else ''
+        page, count = pattern.subn(lambda match: match[1] + named(name, files[name]) + match[2] + extra, page)
         if count != 1:
             raise ValueError(f'index.html must name {name} once; found {count}')
     files['index.html'] = page.encode()
+    for name, data in assets.items():
+        if name in RUNTIME or name.startswith(('calculators/', 'faceplates/')):
+            files[named(name, data)] = files.pop(name)
 
 
 def package(build, calculators, output, source=ROOT, pacs=()):
@@ -152,9 +172,7 @@ def package(build, calculators, output, source=ROOT, pacs=()):
         bundle_pacs(files, pacs, source)
     files['README.txt'] = README.encode()
     stamp_page(files)
-    files['SHA256SUMS'] = ''.join(
-        f'{hashlib.sha256(data).hexdigest()}  {name}\n'
-        for name, data in sorted(files.items())).encode()
+    files['SHA256SUMS'] = checksums(files)
     write_zip(output, files, kind='web', root=source, executables={'serve.py'}, level=9)
     verify_archive(output, app_notices("web", source, build))
     try:

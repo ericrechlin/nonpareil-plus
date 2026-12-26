@@ -35,6 +35,7 @@ from package_web import MODULES, RUNTIME, package  # noqa: E402
 from verify_android_assets import ROOT, validate_assets  # noqa: E402
 import adaptive_only  # noqa: E402
 import package_web  # noqa: E402
+from web_assets import named  # noqa: E402
 
 ADAPTIVE = ['x.face', 'x.kml', 'x.ncd', 'Font-x.ttf', 'Font-Bold-x.ttf']
 
@@ -139,7 +140,8 @@ class PackageSkinsTest(SkinPackageFixture):
         with zipfile.ZipFile(output) as archive:
             names = set(archive.namelist())
         for name in ADAPTIVE:
-            self.assertIn('calculators/x/x.ncd' if name == 'x.ncd' else 'faceplates/x-adaptive/' + name, names)
+            path = 'calculators/x/x.ncd' if name == 'x.ncd' else 'faceplates/x-adaptive/' + name
+            self.assertIn(named(path, (self.assets / 'x-adaptive' / name).read_bytes()), names)
         self.assertEqual(check_zip(output), ([], 3))
 
     def test_windows_payload_carries_notices_and_only_user_documents(self):

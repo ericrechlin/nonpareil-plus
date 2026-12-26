@@ -12,9 +12,8 @@ been for a while.
 2. The directory is replaced by CANDIDATE, its 15C faces given a magenta block (and
    their SHA256SUMS lines updated, as a release's would be). After one reload the
    block must show.
-3. A second reload with nothing changed must download nothing: every request is
-   answered from the browser cache or with 304 Not Modified, and no file asked for by
-   its hash reaches the host at all.
+3. A second reload keeps the immutable files. Files opened by the script under
+   their content hashes stay in the cache. Editable files are fetched again.
 
 4. Files a user adds and then changes are read as they are now: a faceplate pac (the
    candidate's own 15C faces as one) is put beside index.html (and indexed with serve.py --index-pacs, as the
@@ -49,6 +48,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
 from web_test_support import without_hashes  # noqa: E402
+from web_assets import named, original  # noqa: E402
 
 WEEK = ('.js', '.css', '.ico', '.png', '.jpg', '.gif', '.svg', '.webp')
 FACES = ('faceplates/15c-adaptive/15c.face', 'faceplates/15c-adaptive/15c-portrait.face')
@@ -79,16 +79,31 @@ def deploy(archive, site, age, mark, control):
         shutil.rmtree(site)
     with zipfile.ZipFile(archive) as z:
         z.extractall(site)
+    if mark:
+        # Make the changed files a consistent new release, including the pinned list.
+        index = site / 'index.html'
+        catalog = site / 'models.json'
+        digest = json.loads(catalog.read_bytes())['web_assets']
+        asset_file = site / f'assets-{digest[:16]}.txt'
+        listing = asset_file.read_text()
+        paths = {original(n): n for n in z.namelist()}
+        for name in FACES:
+            path = site / paths[name]
+            old = path.read_bytes()
+            data = old + MARK
+            path.unlink()
+            (site / named(name, data)).write_bytes(data)
+            listing = listing.replace(hashlib.sha256(old).hexdigest() + '  ' + name,
+                                      hashlib.sha256(data).hexdigest() + '  ' + name)
+        asset_file.unlink()
+        (site / named('assets.txt', listing.encode())).write_text(listing)
+        for path in (catalog, index):
+            path.write_text(path.read_text().replace(digest, hashlib.sha256(listing.encode()).hexdigest()))
+        (site / 'SHA256SUMS').write_text(''.join(
+            f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(site).as_posix()}\n'
+            for p in sorted(site.rglob('*')) if p.is_file() and p != site / 'SHA256SUMS'))
     if control:
         without_hashes(site, runtime=False)
-    if mark:
-        sums = (site / 'SHA256SUMS').read_text()
-        for name in FACES:
-            path = site / name
-            old = hashlib.sha256(path.read_bytes()).hexdigest()
-            path.write_bytes(path.read_bytes() + MARK)
-            sums = sums.replace(old + '  ' + name, hashlib.sha256(path.read_bytes()).hexdigest() + '  ' + name)
-        (site / 'SHA256SUMS').write_text(sums)
     stamp = time.time() - age
     for path in site.rglob('*'):
         os.utime(path, (stamp, stamp))
@@ -124,6 +139,8 @@ def user_files(page, site, args, record):
         return menu, cyan(page, args.work / f'user-{step}.png')
 
     shutil.copytree(site / 'faceplates/15c-adaptive', site / PAC)
+    for path in (site / PAC).iterdir():
+        path.rename(path.with_name(original(path.name)))
     for name in FACES:      # as before the mark
         face = site / PAC / Path(name).name
         face.write_bytes(face.read_bytes().removesuffix(MARK))
@@ -217,22 +234,22 @@ def main():
                 record('new-face-after-one-reload', shown > 10000, magenta_pixels=shown,
                        downloaded=len(downloaded))
                 record('changed-face-asked-by-hash',
-                       any(path.endswith('/15c.face') and query.startswith('v=') and code == 200
+                       any(original(path[1:]) == FACES[0] and path[1:] != FACES[0] and not query and code == 200
                            for path, query, code in Host.log),
                        face_requests=[e for e in Host.log if e[0].endswith('.face')])
 
-                # Nothing changed: nothing may be downloaded again.
+                # User-editable files are always fetched. Immutable assets stay in the cache.
                 Host.log.clear()
                 page.reload()
                 ready()
                 again = magenta(page, args.work / 'after-second-reload.png')
-                record('second-reload-downloads-nothing',
-                       not [e for e in Host.log if e[2] == 200] and again > 10000,
+                record('second-reload-keeps-cached-assets',
+                       not [e for e in Host.log if e[2] == 200 and original(e[0][1:]) != e[0][1:]] and again > 10000,
                        requests=Host.log[:], magenta_pixels=again)
                 # A URL that carries its hash is answered from the cache without asking the host.
-                record('second-reload-hashed-files-not-requested',
-                       not [e for e in Host.log if e[1].startswith('v=')],
-                       hashed_requests=[e for e in Host.log if e[1].startswith('v=')])
+                from_page = ('app.js', 'style.css', 'favicon.ico', 'version.js', 'DejaVuSansMono.ttf')
+                asked = [e for e in Host.log if original(e[0][1:]) != e[0][1:] and original(e[0][1:]) not in from_page]
+                record('second-reload-hashed-files-not-requested', not asked, hashed_requests=asked)
                 user_files(page, site, args, record)
             record('no-page-errors', not errors, errors=errors[:5])
             context.close()

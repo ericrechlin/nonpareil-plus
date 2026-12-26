@@ -20,10 +20,10 @@ import socket
 import subprocess
 import sys
 import time
-import urllib.request
 from pathlib import Path
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
+from web_test_support import fetch as fetch_bytes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'wasm'
@@ -36,7 +36,7 @@ def check(name, ok, detail=''):
 
 
 def fetch(url):
-    return urllib.request.urlopen(url, timeout=30).read().decode('latin-1')
+    return fetch_bytes(url).decode('latin-1')
 
 
 def parse_face(text):

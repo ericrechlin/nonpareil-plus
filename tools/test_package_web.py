@@ -51,6 +51,7 @@ class PackageTest(unittest.TestCase):
                 put(build / name)
             put(build / 'index.html', b'<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico">'
                                       b'<script src="version.js"></script><script src="app.js"></script>')
+            put(build / 'style.css', b'src: url("DejaVuSansMono.ttf")')
             put(source / 'doc/native/back-labels-sources.txt')
             put(source / 'doc/native/alpha-reference.md')
             put(source / 'ncd/16c-extended/README.md')
@@ -76,15 +77,27 @@ class PackageTest(unittest.TestCase):
                 self.assertNotIn('FACEPLATE-PACS.md', archive.namelist())
                 self.assertNotIn('np-native-test.wasm', archive.namelist())
                 self.assertNotIn('calculators/secret.tmp', archive.namelist())
-                self.assertIn('faceplates/x-landscape/face.png', archive.namelist())
                 self.assertIn('programs/library.xml', archive.namelist())
-                self.assertEqual(archive.read('card-reader-worker.js'), (build / 'card-reader-worker.js').read_bytes())
-                self.assertEqual(archive.read('favicon.ico'), (build / 'favicon.ico').read_bytes())
-                # The page names its own files by their content hash.
                 page = archive.read('index.html').decode()
-                for name in ('style.css', 'favicon.ico', 'version.js', 'app.js'):
-                    stamp = hashlib.sha256(archive.read(name)).hexdigest()[:16]
-                    self.assertIn(f'"{name}?v={stamp}"', page)
+                digest = json.loads(archive.read('models.json'))['web_assets']
+                self.assertIn(f'data-assets="{digest}"', page)
+                listing = archive.read(f'assets-{digest[:16]}.txt')
+                self.assertEqual(hashlib.sha256(listing).hexdigest(), digest)
+                hashes = {n: h for h, n in (line.split('  ', 1) for line in listing.decode().splitlines())}
+                for name in ('style.css', 'favicon.ico', 'version.js', 'app.js', 'card-reader-worker.js',
+                             'nonpareil_js.js', 'nonpareil_js.wasm', 'HPprinter.ttf', 'DejaVuSansMono.ttf',
+                             'faceplates/x-landscape/face.png', 'calculators/x/x.ncd'):
+                    base, suffix = name.rsplit('.', 1)
+                    actual = f'{base}-{hashes[name][:16]}.{suffix}'
+                    self.assertNotIn(name, archive.namelist())
+                    data = archive.read(actual)
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), hashes[name])
+                    if name in ('style.css', 'favicon.ico', 'version.js', 'app.js'):
+                        self.assertIn(f'"{actual}"', page)
+                    if name == 'style.css':
+                        self.assertIn('DejaVuSansMono-' + hashes['DejaVuSansMono.ttf'][:16] + '.ttf', data.decode())
+                    elif name in RUNTIME:
+                        self.assertEqual(data, (build / name).read_bytes())
                 self.assertIn('LICENSES/HPprinter-provenance.txt', archive.namelist())
                 self.assertFalse(any(name.startswith(('provenance/', 'back-labels/'))
                                      for name in archive.namelist()))

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The web runtime guard and the model selector's focus rules, in a real browser.
 
-The page checks nonpareil_js.js and nonpareil_js.wasm against SHA256SUMS before it
+The page checks nonpareil_js.js and nonpareil_js.wasm against its file list before it
 runs them (web/app.js RUNTIME_MISMATCH): a stale or mixed pair, a missing or
 duplicated manifest, an unverified wrapper, a malformed or hung factory must each end
 in a "Web runtime files do not match" or "Cannot verify web runtime" boot message,
@@ -22,9 +22,8 @@ import sys
 import time
 from pathlib import Path
 from urllib.parse import urlparse
-from urllib.request import urlopen
-
-from web_test_support import Checks, arguments, served
+from web_assets import named
+from web_test_support import Checks, arguments, fetch, pin_test_listing, published_names, served
 
 check = Checks()
 BOOT = ("(window.nonpareilTest && window.nonpareilTest.currentModel) || "
@@ -47,6 +46,9 @@ def sha(data):
 
 
 def run_case(browser, base, case, glue, wasm):
+    names = published_names(base)
+    packed = 'assets.txt' in names
+    manifest_url = '**/' + names.get('assets.txt', 'SHA256SUMS') + '*'
     context = browser.new_context(viewport={'width': 1300, 'height': 1000})
     context.add_init_script(
         "window.__wasmInstances=0;WebAssembly.Instance=new Proxy(WebAssembly.Instance,"
@@ -62,24 +64,31 @@ def run_case(browser, base, case, glue, wasm):
         page.route(pattern, lambda route: route.fulfill(body=body, content_type=kind))
 
     if case in ('mismatched-glue', 'mismatched-pair', 'plain-http-mixed'):
-        serve('**/nonpareil_js.js*', glue + b'\n//changed', 'application/javascript')
+        serve('**/nonpareil_js*.js*', glue + b'\n//changed', 'application/javascript')
     if case in ('mismatched-wasm', 'mismatched-pair'):
-        serve('**/nonpareil_js.wasm*', wasm + b'\0', 'application/wasm')
+        serve('**/nonpareil_js*.wasm*', wasm + b'\0', 'application/wasm')
     if case in ('stale-manifest', 'duplicate-manifest'):
         manifest = sha(b'old glue') + '  nonpareil_js.js\n' + sha(b'old wasm') + '  nonpareil_js.wasm\n'
-        serve('**/SHA256SUMS*', (manifest * (2 if case == 'duplicate-manifest' else 1)).encode(), 'text/plain')
+        listing = (manifest * (2 if case == 'duplicate-manifest' else 1)).encode()
+        if packed and case == 'duplicate-manifest':
+            pin_test_listing(page, base, '/', listing)
+        else:
+            serve(manifest_url, listing, 'text/plain')
     if case == 'missing-manifest':
-        page.route('**/SHA256SUMS*', lambda route: route.fulfill(status=404, body='missing'))
+        page.route(manifest_url, lambda route: route.fulfill(status=404, body='missing'))
     if case in ('unverified-sentinel', 'bad-imports', 'hung-factory', 'missing-factory'):
         wrapper = {
             'unverified-sentinel': b'window.__unexpectedWrapperEvaluated=true;' + glue,
             'bad-imports': b'var Nonpareil=o=>new Promise(r=>setTimeout(()=>o.instantiateWasm({invalid:{}},()=>r({})),0));',
             'hung-factory': b'var Nonpareil=()=>new Promise(()=>{});',
             'missing-factory': b'window.__verifiedMalformedFactory=true;'}[case]
-        serve('**/nonpareil_js.js*', wrapper, 'application/javascript')
+        serve('**/nonpareil_js*.js*', wrapper, 'application/javascript')
         if case != 'unverified-sentinel':       # a manifest that vouches for the odd wrapper
-            serve('**/SHA256SUMS*', (sha(wrapper) + '  nonpareil_js.js\n' + sha(wasm) + '  nonpareil_js.wasm\n').encode(),
-                  'text/plain')
+            listing = (sha(wrapper) + '  nonpareil_js.js\n' + sha(wasm) + '  nonpareil_js.wasm\n').encode()
+            if packed:
+                pin_test_listing(page, base, '/', listing)
+            else:
+                serve(manifest_url, listing, 'text/plain')
     if case == 'fresh-subdirectory':
         path = '/nested/release/'
 
@@ -94,7 +103,7 @@ def run_case(browser, base, case, glue, wasm):
     state = page.evaluate("({model: " + MODEL + ", status: document.getElementById('status').textContent,"
                           " instances: window.__wasmInstances, secure: isSecureContext,"
                           " sentinel: !!window.__unexpectedWrapperEvaluated})")
-    runtime = [u for u in requests if 'nonpareil_js.' in u]
+    runtime = [u for u in requests if '/nonpareil_js' in u]
     if case in REFUSE:
         check(case + '-refused', state['model'] is None and any(m in state['status'] for m in REFUSED), state)
         check(case + '-no-instance', state['instances'] == (1 if case == 'bad-imports' else 0), state)
@@ -105,7 +114,8 @@ def run_case(browser, base, case, glue, wasm):
         check(case + '-loads', state['model'] == '15c', state)
         # Each runtime file is asked for by its own hash (app.js assetRequest), so the browser
         # cache can keep it until a release changes it.
-        expected = {'nonpareil_js.js': 'v=' + sha(glue)[:16], 'nonpareil_js.wasm': 'v=' + sha(wasm)[:16]}
+        expected = {named(name, data) if packed else name: '' if packed else 'v=' + sha(data)[:16]
+                    for name, data in [('nonpareil_js.js', glue), ('nonpareil_js.wasm', wasm)]}
         check(case + '-runtime-urls-carry-their-hash',
               sorted((urlparse(u).path.rsplit('/', 1)[-1], urlparse(u).query) for u in runtime) ==
               sorted(expected.items()), runtime)
@@ -119,7 +129,7 @@ def run_case(browser, base, case, glue, wasm):
         selector = page.locator('#model-select')
         selector.focus()
         blocked = []
-        page.route('**/faceplates/16c-adaptive/16c.kml*', lambda route: blocked.append(route))
+        page.route('**/faceplates/16c-adaptive/16c*.kml*', lambda route: blocked.append(route))
         selector.click()
         selector.select_option('16c')                # a pointer selection that is held up...
         for _ in range(200):
@@ -158,8 +168,8 @@ def main():
     with served(args.url) as base, sync_playwright() as pw:
         exe = sorted((Path.home() / '.cache/ms-playwright').glob('chromium-*/chrome-linux*/chrome'))[-1]
         browser = pw.chromium.launch(executable_path=str(exe), args=HOSTS)
-        glue = urlopen(base + '/nonpareil_js.js').read()
-        wasm = urlopen(base + '/nonpareil_js.wasm').read()
+        glue = fetch(base + '/nonpareil_js.js')
+        wasm = fetch(base + '/nonpareil_js.wasm')
         for case in CASES:
             run_case(browser, base, case, glue, wasm)
         browser.close()
