@@ -170,6 +170,8 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
   applyIcon();
   refreshEnabled();
   restoreGeometry(settings().value("window/geometry").toByteArray());
+  // Reopening maximized, remember the normal window before the manager resizes it.
+  if (isMaximized() || isFullScreen()) normalSize_ = normalGeometry().size();
   applyOptions();
 }
 
@@ -631,7 +633,10 @@ void MainWindow::changeEvent(QEvent *e) {
     const bool large = isMaximized() || isFullScreen();
     const bool wasLarge = static_cast<QWindowStateChangeEvent *>(e)->oldState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
     npq_app *a = face_->app();
-    if (large && !wasLarge && a) normalShown_ = npq_shown_orientation(a);
+    if (large && !wasLarge && a) {
+      normalShown_ = npq_shown_orientation(a);
+      if (normalSize_.isEmpty()) normalSize_ = settled_;
+    }
     if (wasLarge && !large) {   // restored: the face it had, also when it was turned meanwhile; a lock keeps the face it holds
       const bool turned = std::exchange(turnedInPlace_, false);
       if (a && !npq_orientation_lock(a) && (turned || npq_keep_proportions(face_->adaptive(), keepProportions(), false)) && npq_show_orientation(a, normalShown_))
@@ -1953,6 +1958,18 @@ void MainWindow::snapToProportions(bool resizing) {
   // Under X11 a new size may come from being maximized, and be told before that is: only a held mouse button means a drag.
   if (x && (real.large || (resizing && !real.pointerDown))) return;
   if (x && dragged_ && !real.pointerDown) return;   // checkRealSize removes the hint before correcting the size
+  if (!normalSize_.isEmpty()) {
+    // A window manager can report the normal state while Qt still has the full
+    // screen size. Never fit the restored face to that transient rectangle.
+    const QSize normal = std::exchange(normalSize_, QSize());
+    if (x && !real.pointerDown && screen() && normal.boundedTo(screen()->availableGeometry().size()) == normal) {
+      const QSize pixels = (QSizeF(normal) * devicePixelRatioF()).toSize();
+      if (size() != normal) resize(normal);
+      else if (real.size != pixels) x11::ask(this, pixels);
+      settled_ = normal;
+      return;
+    }
+  }
   if (resizing && x) {
     dragged_ = true;
     updateAspect();   // also when Ctrl was pressed or let go
@@ -2715,7 +2732,8 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
     if (size.size() == 2) npq_hp75_set_size(face_->app(), size[0].toInt(), size[1].toInt());
     if (settings().contains("display/hp75Hints")) npq_hp75_set_key_hints(face_->app(), settings().value("display/hp75Hints").toBool());
   }
-  adjustSize();
+  // adjustSize() clears the maximized state and can replace the saved normal size.
+  if (!isMaximized() && !isFullScreen()) adjustSize();
   remember(path);
   refreshModelMenus();
   return true;

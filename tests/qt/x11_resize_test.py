@@ -268,9 +268,14 @@ def large(model, case):
     d = Desktop(model, screen={"15c": (900, 1500), "41cx": (1600, 1000)}[model])   # the other shape than the face starts in
     states = "fullscreen" if case == "full screen" else "maximized_vert,maximized_horz"
     try:
-        wrong, place, face = [], d.place(), d.drawn()[-1]
+        wrong = []
+        if case == "closed after resizing":
+            start = d.place()[2:]
+            d.drag(*DRAGS["corner"])
+            if d.place()[2:] == start: wrong.append("the first drag did not resize the window")
+        place, face = d.place(), d.drawn()[-1]
         d.sh("wmctrl -ir %s -b add,%s" % (d.id, states)); time.sleep(1.5)
-        if case == "closed and started again":
+        if case in ("closed and started again", "closed after resizing"):
             d.sh("wmctrl -ic " + d.id); d.program.wait(20)
             d.start(place=False)
             if "MAXIMIZED" not in d.sh("xprop -id %s _NET_WM_STATE" % d.id): wrong.append("it did not start maximized")
@@ -295,7 +300,7 @@ MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
 TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
          for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Keep Proportions off")]
 TESTS += [("large: %s, %s" % (model, case), large, (model, case)) for model in ("15c", "41cx")
-          for case in ("maximized", "full screen", "turned there", "closed and started again")]
+          for case in ("maximized", "full screen", "turned there", "closed and started again", "closed after resizing")]
 TESTS += [("%s, %s" % (model, name), drag_keeps_proportions, (model, name)) for model in ("15c", "41cx") for name in DRAGS
          if name != ("to a wide shape" if model == "15c" else "to a tall shape")]
 

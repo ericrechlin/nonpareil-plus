@@ -348,6 +348,7 @@ private:
   QActionGroup *printerModes_ = nullptr;
   QTimer snapTimer_;       // fires when the window has stopped being resized
   QSize settled_;          // the size the window had when the last resize ended
+  QSize normalSize_;       // X11: the size before maximizing, including a window opened maximized
   QTimer realTimer_;       // checkRealSize, until the real window and Qt's agree
   void updateAspect();     // X11: the window manager holds the face's proportions while it resizes the window
   QTimer aspectTimer_;
