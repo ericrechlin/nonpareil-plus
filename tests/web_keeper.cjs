@@ -107,6 +107,17 @@ async function discs() {
   delete store.set;
   await c('keepHp75Disc()');
   assert.equal(store.get(name)[0], 4, 'failed saves retry even without Web Locks');
+  const full = new Map(), f = discTab(full, locks);
+  full.set = async () => { throw Error('out of space'); };
+  await f('applyHp75Hpil()');
+  await f("M.FS.writeFile('/hp75/HDRIVE1.DAT', [5]); keepHp75Disc()");
+  await f("$('hp75-new-1').onclick()");
+  assert.equal(f('hp75Hpil.disc[0]'), name, 'do not unmount an unsaved disc');
+  assert.equal(f("M.FS.readFile('/hp75/HDRIVE1.DAT')[0]"), 5, 'New keeps the only copy after a failed save');
+  delete full.set;
+  await f('changeHp75Hpil(h => h.devices = 0)');
+  await settle();
+  assert.equal(full.get(name)[0], 5);
   const blank = new Map(), d = discTab(blank, locks), e = discTab(blank, locks);
   await d('applyHp75Hpil()');
   await e("$('hp75-new-1').onclick()");

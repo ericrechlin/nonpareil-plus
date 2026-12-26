@@ -6907,6 +6907,15 @@ function changeHp75Hpil(change, done, emptied) {
   }).catch(error => note('HP-75 HP-IL: ' + error.message));
   return hp75Changes;
 }
+/* A failed write can leave the only copy of a disc in this tab. */
+function hp75CanReplace(name) {
+  const held = hp75Held.get(name);
+  if (!held) return true;
+  const stamp = hp75Stamp(hp75ImagePath(name));
+  if (stamp === held.stamp || stamp === held.downloaded) return true;
+  note(name + ' has not been saved. Download the image before changing discs.');
+  return false;
+}
 /* New image and Upload both write before mounting, even on a drive that
  * is off the loop or write protected. Take the same claim as a writer. */
 function replaceHp75Disc(i, name, medium, bytes, done, expected = undefined) {
@@ -6924,6 +6933,8 @@ function replaceHp75Disc(i, name, medium, bytes, done, expected = undefined) {
         note(name + ' changed in the meantime. Choose the image again.');
         return false;
       }
+      if (h.disc[i] !== name && !hp75CanReplace(h.disc[i])) return false;
+      if (mounted && !hp75CanReplace(name)) return false;
       if (bytes) {
         M.FS.writeFile(path, bytes);
       } else {
@@ -6968,7 +6979,10 @@ for (const n of [1, 2]) {
       refreshHp75Hpil();
       return;
     }
-    changeHp75Hpil(h => { h.disc[i] = name; }, name ? name + ' is in HDRIVE' + n + '.' : 'HDRIVE' + n + ' is empty.');
+    changeHp75Hpil(h => {
+      if (!hp75CanReplace(h.disc[i])) { $('hp75-disc-' + n).value = h.disc[i]; return false; }
+      h.disc[i] = name;
+    }, name ? name + ' is in HDRIVE' + n + '.' : 'HDRIVE' + n + ' is empty.');
   };
   $('hp75-ro-' + n).onchange = () => changeHp75Hpil(h => { h.readOnly[i] = $('hp75-ro-' + n).checked; });
   $('hp75-upload-' + n).onclick = () => { hp75FileUse = { drive: i }; $('hp75-file').value = ''; $('hp75-file').click(); };
@@ -6976,14 +6990,20 @@ for (const n of [1, 2]) {
     const medium = parseInt($('hp75-medium-' + n).value, 10);
     const images = await hp75StoredImages();
     let k = 1, name;
-    do name = 'HDRIVE' + n + (k > 1 ? '-' + k : '') + '.DAT'; while ((images.includes(name) || name === hp75Hpil.disc[1 - i]) && ++k);
+    do name = 'HDRIVE' + n + (k > 1 ? '-' + k : '') + '.DAT';
+    while ((images.includes(name) || hp75Held.has(name) && hp75Stamp(hp75ImagePath(name)) ||
+            name === hp75Hpil.disc[1 - i]) && ++k);
     return replaceHp75Disc(i, name, medium, null,
       'HDRIVE' + n + ' has a new ' + $('hp75-medium-' + n).selectedOptions[0].textContent + ' image, ' + name + '.');
   };
   $('hp75-download-' + n).onclick = () => {
     const name = hp75Hpil.disc[i];
     keepHp75Disc(name);
-    try { download(name, M.FS.readFile(hp75ImagePath(name))); }
+    try {
+      download(name, M.FS.readFile(hp75ImagePath(name)));
+      const held = hp75Held.get(name);
+      if (held) held.downloaded = hp75Stamp(hp75ImagePath(name));
+    }
     catch (e) { note(name + ' is a blank medium: INITIALIZE prepares it.'); }
   };
 }
@@ -7032,7 +7052,10 @@ $('hp75-file').onchange = async () => {
     const answer = same ? 'keep' : await confirmAction('HDRIVE' + n, name + ' is already in this browser, and the HP-75 may have written to it. ' +
         'Replace it with the file you chose?', [{ id: 'hp75-replace', label: 'Replace', value: 'replace' }, { id: 'hp75-keep', label: 'Keep it', value: 'keep' }]);
     if (!answer) return;
-    if (answer === 'keep') return changeHp75Hpil(h => { h.disc[use.drive] = name; }, same ? done : name + ' is in HDRIVE' + n + '.');
+    if (answer === 'keep') return changeHp75Hpil(h => {
+      if (!hp75CanReplace(h.disc[use.drive])) return false;
+      h.disc[use.drive] = name;
+    }, same ? done : name + ' is in HDRIVE' + n + '.');
   }
   return replaceHp75Disc(use.drive, name, null, bytes, done, kept);
 };
