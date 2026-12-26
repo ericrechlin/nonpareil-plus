@@ -1157,6 +1157,17 @@ static void checkStartupPrograms(const QString &root) {
     QFile::remove(copy);
     CHECK(npq_state_restore(a, qPrintable(saved)), "resume after blocked backup");
     CHECK(!w.loadStartup({}, {dir.filePath("missing")}) && copies().isEmpty() && listing(a) == first, "failed import changed %s", qPrintable(id));
+    const QByteArray header = "model: " + id.toUtf8() + "\n";
+    for (const QByteArray &bad : {QByteArray(), header, QByteArray::fromHex("c000f7004e"), QByteArray(262145, 'A')}) {
+      QFile damaged(dir.filePath(hp41 ? "bad.raw" : "bad.txt"));
+      CHECK(damaged.open(QIODevice::WriteOnly) && damaged.write(bad) == bad.size(), "write damaged file");
+      damaged.close();
+      CHECK(!w.loadStartup({}, {damaged.fileName()}), "accepted %d bytes on %s", int(bad.size()), qPrintable(id));
+      CHECK(copies().isEmpty() && listing(a) == first && bytes(saved) == original,
+            "damaged input (%d bytes) changed %s", int(bad.size()), qPrintable(id));
+      QFile::remove(copy);
+      CHECK(npq_state_restore(a, qPrintable(saved)), "resume original on %s", qPrintable(id));
+    }
     CHECK(w.loadStartup({}, {path}) && bytes(copy) == original, "no exact backup on %s", qPrintable(id));
     const auto code = [&] {
       if (!hp41) return listing(a);

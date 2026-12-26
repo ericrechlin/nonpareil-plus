@@ -145,6 +145,12 @@ int main(int argc, char **argv) {
       char *a[] = {"15c", "--mod", "TIME.MOD", "--show"};
       expect_status(faces, "15c --mod refused", a, 4, 2);
     }
+    f = fopen(list_path, "w");
+    if (!f || fclose(f)) return 2;
+    {
+      char *a[] = {"15c", "--program", list_path, "--show"};
+      expect_status(faces, "15c empty listing refused", a, 4, 2);
+    }
     remove(raw_path);
     remove(list_path);
   }

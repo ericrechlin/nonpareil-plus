@@ -1409,6 +1409,10 @@ bool np_program_file_load(np_app *a, const char *path, bool *changed, char *mess
   if (ok)
     ok = np_editor_import(&editor, listing);
   free(listing);
+  /* Clearing a program is an editor action. An empty startup file must
+     never clear the saved calculator, even if the file has a header. */
+  if (ok && !editor.draft->count && !(editor.draft->other_slots && *editor.draft->other_slots))
+    ok = fail(&editor, "Invalid listing.");
   if (before) {
     char *after = ok ? startup_listing(&editor) : NULL;
     bool same = after && !strcmp(before, after);
