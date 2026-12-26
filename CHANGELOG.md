@@ -45,6 +45,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Android: a calculator narrower than the screen is drawn sharp** in landscape. It could be half a pixel off.
 - **Windows and Linux: every entry of the File menu has a letter of its own**, so that Alt+F and the letter opens it at once.
 - **The Debian package is called `nonpareil-plus-1.1-amd64.deb`**, with the same hyphens as the other downloads.
+- **The source also compiles with libxml2 2.15**, which some Linux distributions already have.
 - **HP-41 overlays:** the lettering stands clear and beside its own key in landscape too, and FIRE on the PINBALL overlay is larger.
 - **HP-35 Version 4:** SIN, LN and R on the keys are as large as the other words, and the x of CLx is as tall as CL.
 

@@ -286,8 +286,7 @@ cmake --build build/qt-macos
 `python`, `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
 The `brew-deps` target does the same after the project has configured. Homebrew’s `bison`
 and `flex` are keg-only; CMake finds them from `brew --prefix`. The host build uses the
-Command Line Tools SDK libxml2: Homebrew’s 2.15 no longer provides the SAX header this
-tree includes. The program is
+Command Line Tools SDK libxml2. The program is
 `nonpareil-plus` under `build/qt-macos/native/qt/`. Open a calculator with
 `--faceplates build/all-calculators`.
 `ctest -R '^qt-'` runs the headless tests

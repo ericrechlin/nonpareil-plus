@@ -37,7 +37,7 @@ MA 02111, USA.
 typedef void GsfInfile;
 #endif
 #include <libxml/xmlwriter.h>
-#include <libxml/SAX.h>
+#include <libxml/parser.h>
 
 #include "util.h"
 #include "xmlutil.h"
