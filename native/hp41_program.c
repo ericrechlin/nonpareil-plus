@@ -387,6 +387,20 @@ int np_hp41_user_registers(np_app *a) {
   free(r);
   return n;
 }
+/* Where the next program begins: the byte below the last instruction, in the register of the permanent .END. at the
+   lowest. A null is free only when no instruction owns it: the jump byte of GTO 01 is null until the GTO has run. */
+static int append_address(const ram_image *r) {
+  int current = end_address(r) * 7 + 2, used = data_address(r) * 7;
+  decoder d = {FIRST, 0};
+  for (int i = used - 1; i > current; i--) {
+    int state = decode(&d, r->bytes[i]);
+    if (r->bytes[i] || state != SINGLE)
+      used = i;
+  }
+  while (current % 7 < 6 && current + 1 < used)
+    current++;
+  return current;
+}
 /* An HP-41's program memory as it is, in one read of the layout:
    room, the bytes free for programs now (what SIZE, the buffers and the programs in memory
    leave: np_hp41_import_raw's own check is len <= room); most, the bytes free with SIZE 000
@@ -402,14 +416,12 @@ bool np_hp41_room_for(np_app *a, int len, np_hp41_room *out) {
     return false;
   bool ok = valid_layout(r);
   if (ok) {
-    int end = end_address(r), free = free_address(r), top = end, current = end * 7 + 2;
+    int end = end_address(r), free = free_address(r), top = end, current = append_address(r);
     while (top + 1 < 0x200 && r->exists[top + 1])
       top++;
     out->room = (end - free) * 7;
     out->most = (top - free) * 7;
     out->size = top - data_address(r) + 1;
-    while (current % 7 < 6 && !r->bytes[current + 1])
-      current++;
     current -= len;
     int reg = current / 7;
     if (current % 7 < 2)
@@ -599,8 +611,7 @@ static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
   if (replace_last)
     current = remove_open_program(r, &previous);
   else
-    while (current % 7 < 6 && !r->bytes[current + 1])
-      current++;
+    current = append_address(r);
   const int start = current + 1 - (closed_previous ? 3 : 0);
   decoder d = {FIRST, 0};
   int link = 0;

@@ -86,6 +86,47 @@ int main(int argc, char **argv) {
     CHECK(n41 == want && !memcmp(got, last[i].bytes, want));
     np_close(a);
   }
+
+  /* Read Card leaves the program open at .END.; the next import closes and follows it. Every ending whose last bytes
+     are null, at each place in the register. */
+  static const struct { size_t length; uint8_t bytes[4]; } endings[] = {
+    {2, {0xb2, 0}}, {3, {0xe0, 0, 0}}, {2, {0xa8, 0}}, {2, {0xf1, 0}}, {3, {0xf2, 0, 0}}, {1, {0x40}}};
+  static const uint8_t next[] = {0xc0, 0, 0xf3, 0, 'C', 'D', 0x12, 0xc0, 0, 0x0d};
+  int wrong = 0;
+  for (size_t e = 0; e < sizeof endings / sizeof endings[0]; e++)
+    for (int pad = 0; pad < 7; pad++) {
+      uint8_t card[64] = {0xc0, 0, 0xf3, 0, 'A', 'B'}, want[128], got[8192];
+      size_t length = 6;
+      while (length < 6 + (size_t)pad) card[length++] = 0x41;
+      memcpy(card + length, endings[e].bytes, endings[e].length);
+      length += endings[e].length;
+      memcpy(card + length, "\xc0\x00\x0d", 3);
+      length += 3;
+      FILE *file = fopen(path, "wb"); CHECK(file && fwrite(card, 1, length, file) == length && !fclose(file));
+      fresh(argv[1]);
+      np_raw_info info;
+      CHECK(np_hp41_read_card(a, path, &info));
+      CHECK(np_hp41_import_raw_bytes(a, next, sizeof next));
+      memcpy(want, card, length);
+      memcpy(want + length, next, sizeof next);
+      size_t total = np_hp41_all_program_bytes(a, got, sizeof got), place = 0;
+      bool same = total == length + sizeof next;
+      for (; same && place < total; place++) {   /* the distance to the label before is the calculator's */
+        const bool link = place + 1 >= length - 3 && (want[place] & 0xf0) == 0xc0 && place + 2 < total;
+        if (link) { same = (got[place] & 0xf0) == 0xc0 && got[place + 2] == want[place + 2]; place += 2; }
+        else same = got[place] == want[place];
+      }
+      if (!same || np_hp41_programs(a, NULL, 0) != 2) {
+        wrong++;
+        fprintf(stderr, "card ending %02x, %d before it, then an import:", endings[e].bytes[0], pad);
+        for (size_t k = 0; k < total && k < 40; k++) fprintf(stderr, " %02x", got[k]);
+        fprintf(stderr, ": WRONG\n");
+      }
+      np_close(a);
+    }
+  remove(path);
+  if (wrong) { fprintf(stderr, "FAIL %d of 42\n", wrong); return 1; }
+  puts("PASS a program imported after Read Card changes no byte of the one before it");
   puts("PASS a program typed on the keyboard (ending at .END.) is listed, exported with END, re-imported and run");
   return 0;
 }
