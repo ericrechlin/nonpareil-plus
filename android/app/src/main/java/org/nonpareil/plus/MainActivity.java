@@ -1274,9 +1274,35 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   }
   return paperFile(handle,path,true);
  }
+ private byte[] lastAuto;
+ private static byte[] fingerprint(File file){
+  try(InputStream in=new FileInputStream(file)){
+   java.security.MessageDigest digest=java.security.MessageDigest.getInstance("SHA-256");
+   byte[] chunk=new byte[65536];int n;
+   while((n=in.read(chunk))!=-1)digest.update(chunk,0,n);
+   return digest.digest();
+  }catch(IOException ex){return null;}
+  catch(java.security.NoSuchAlgorithmException ex){throw new AssertionError(ex);}
+ }
+ /** A file may have changed behind a live calculator, even with the same size and date. */
+ private boolean saveAutomatic(boolean held,boolean reset){
+  File file=new File(statePath());
+  boolean refused=getPreferences(0).getBoolean(refusedKey(file),false);
+  if(file.exists()&&(refused||lastAuto==null||!Arrays.equals(lastAuto,fingerprint(file)))){
+   try{StateBackups.setAside(getFilesDir(),model,file);}
+   catch(IOException ex){return false;}
+   Toast.makeText(this,"The previous state file was kept under Open state…",Toast.LENGTH_LONG).show();
+  }
+  boolean ok=reset?factoryReset(handle,file.getPath()):held?stateHeld(handle,file.getPath()):state(handle,file.getPath(),true);
+  if(ok){
+   lastAuto=fingerprint(file);
+   if(refused)getPreferences(0).edit().remove(refusedKey(file)).apply();
+  }
+  return ok;
+ }
  private boolean saveFor(String forModel){
   if(handle==0)return true;
-  if(!state(handle,statePathFor(forModel),true)){
+  if(!saveAutomatic(false,false)){
    Toast.makeText(this,"Cannot save state. The previous state file was preserved.",Toast.LENGTH_LONG).show();
    return false;
   }
@@ -1449,7 +1475,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   boolean held=!inputsIdle(handle);
   if(!quiet.free(now,held))return;
   long started=System.nanoTime();
-  boolean ok=held?stateHeld(handle,statePath()):state(handle,statePath(),true);
+  boolean ok=saveAutomatic(held,false);
   int paper=paperRevision(handle);
   if(ok&&(quietPaperHandle!=handle||quietPaper!=paper)){
    ok=savePaper(model);
@@ -1507,6 +1533,7 @@ private boolean selectTimed(String next){
      until the user explicitly chooses a fresh session. */
   String nextState=statePathFor(next);
   boolean restored=true,stateFile=new File(nextState).isFile();
+  byte[] candidateBytes=stateFile?fingerprint(new File(nextState)):null;
   if(stateFile)
    restored=state(candidate,nextState,false);
   String notice=stateFile&&restored?stateNotice():"";
@@ -1540,6 +1567,7 @@ private boolean selectTimed(String next){
    close(handle);
   }
   model=next;skin=proposedSkin;handle=candidate;
+  lastAuto=candidateBytes;
   if(had&&resumed)prepareSaveNote();
   previousToolModel=toolModel();
   applyBeepPreference();
@@ -3987,7 +4015,7 @@ void modulesChanged(){
     "The current firmware, appearance and other calculators’ saved sessions are kept.")
    .setPositiveButton("Reset",(d,w)->{
     if(!resumed)return;
-    if(!factoryReset(current,statePathFor(target))){
+    if(!saveAutomatic(false,true)){
      message("Factory reset could not save a fresh state. Release any key, finish any card transaction, "+
       "and check available storage. Your calculator and saved state were kept.");
      return;

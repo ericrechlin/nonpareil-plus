@@ -463,6 +463,24 @@ public class ActivitySessionTest {
         }
     }
 
+    @Test public void autosaveKeepsUnexpectedBytesEvenWithIdenticalDateAndSize() throws Exception {
+        ActivityController<MainActivity> c = prepared("41cv").create().start().resume();
+        MainActivity a = c.get();
+        Path slot = a.getFilesDir().toPath().resolve("41cv.nst");
+        c.pause().resume();
+        java.nio.file.attribute.FileTime stamp = Files.getLastModifiedTime(slot);
+        byte[] other = Files.readAllBytes(slot);
+        other[0] = '!';
+        Files.write(slot, other);
+        Files.setLastModifiedTime(slot, stamp);
+        c.pause().resume();
+        java.io.File[] kept = StateBackups.list(a.getFilesDir(), "41cv");
+        assertEquals("unexpected autosave overwritten", 1, kept.length);
+        org.junit.Assert.assertArrayEquals(other, Files.readAllBytes(kept[0].toPath()));
+        c.pause();
+        assertEquals("own save backed up again", 1, StateBackups.list(a.getFilesDir(), "41cv").length);
+    }
+
     @Test public void refusedManualStateSurvivesNextSave() throws Exception {
         MainActivity a = prepared("41cx").create().start().resume().get();
         Path files = a.getFilesDir().toPath(), module = Files.copy(PRINTER, files.resolve("user.mod"));
