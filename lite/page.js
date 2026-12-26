@@ -466,9 +466,13 @@ document.addEventListener("paste", event => {
   draw();
 });
 
-window.addEventListener("pagehide", checkpoint);
+// Closing can also fire visibilitychange. Advance once so the calculator and its disc
+// are left at the same instant even if the first write is still in flight.
+let pageClosing = false;
+window.addEventListener("pagehide", () => { pageClosing = true; checkpoint(); });
+window.addEventListener("pageshow", () => { pageClosing = false; });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) checkpoint();
+  if (document.hidden && !pageClosing) checkpoint();
   if (ready) syncHiddenClock();
 });
 canvas.addEventListener("blur", releaseInputs);

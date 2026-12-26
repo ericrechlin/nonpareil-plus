@@ -2,11 +2,7 @@
 const hp75Media = [null, null, null];
 const hp75Output = "/hp75-dos-output";
 const hp75Stamps = new Map();
-// The media as last stored, and the number of that save. The number is also in localStorage, where a
-// closing page can still see at once whether another window has saved since.
-const hp75RevisionKey = stateKey + ":hp75";
-let hp75Kept = {revision: 0, slots: [null, null, null]};
-let hp75Database, hp75Revision = 0, hp75StorageBlocked = false, hp75Saving = false;
+let hp75Database, hp75Revision = 0, hp75StorageBlocked = false, hp75Saving = "", hp75Closing = null;
 let hp75Seen = "", hp75SeenAt = 0, hp75ChangedAt = 0;
 let hp75Books, hp75Rows = [];
 const hp75Text = (name, ...args) => call("hp75_" + name, "string", ...args);
@@ -50,6 +46,39 @@ function hp75StorageError(message) {
   hp75Notice(message + " Download any media you want to keep.");
 }
 
+// A closing page can commit a write but cannot wait for a read. Leave only the changes,
+// under the revision they started from. The next reader checks them in the same write
+// transaction that updates the shared record. A save still in flight in this window can
+// have committed first, so identify that particular save as well as its revision.
+function readHp75Media(store, use) {
+  const current = store.get(stateKey);
+  const range = IDBKeyRange.bound([stateKey], [stateKey, []]);
+  const pending = store.getAll(range);
+  pending.onsuccess = () => {
+    let saved = current.result || {revision: 0, slots: [null, null, null]};
+    for (const entry of pending.result) {
+      if (entry.base === saved.revision ||
+          (entry.after && saved.saveId === entry.after + "/" + saved.revision))
+        saved = hp75Record(saved, entry.changes, entry.id);
+    }
+    if (pending.result.length) {
+      if (saved !== current.result && saved.revision) store.put(saved, stateKey);
+      store.delete(range);
+    }
+    use(saved);
+  };
+}
+
+function storedHp75Media() {
+  return new Promise((resolve, reject) => {
+    const transaction = hp75Database.transaction("media", "readwrite");
+    let record;
+    readHp75Media(transaction.objectStore("media"), saved => { record = saved; });
+    transaction.oncomplete = () => resolve(record);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
 async function restoreHp75Media() {
   try {
     hp75Database = await new Promise((resolve, reject) => {
@@ -60,13 +89,8 @@ async function restoreHp75Media() {
       request.onblocked = () => reject(new Error("Storage is busy."));
     });
     hp75Database.onversionchange = () => hp75Database.close();
-    const saved = await new Promise((resolve, reject) => {
-      const request = hp75Database.transaction("media").objectStore("media").get(stateKey);
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-    if (saved) {
-      hp75Kept = saved;
+    const saved = await storedHp75Media();
+    if (saved.revision) {
       hp75Revision = saved.revision;
       saved.slots.forEach((media, index) => {
         if (!media) return;
@@ -83,18 +107,7 @@ async function restoreHp75Media() {
   } catch {
     hp75StorageError("The browser could not restore HP-75 media.");
   }
-  if (!(hp75NotedRevision() >= hp75Revision)) noteHp75Revision();
   applyHp75Media();
-}
-
-function noteHp75Revision(revision = hp75Revision) {
-  try { localStorage.setItem(hp75RevisionKey, revision); } catch {
-    try { localStorage.removeItem(hp75RevisionKey); } catch {}
-  }
-}
-
-function hp75NotedRevision() {
-  try { return Number(localStorage.getItem(hp75RevisionKey) ?? NaN); } catch { return NaN; }
 }
 
 function hp75Stamp(media) {
@@ -117,8 +130,9 @@ function hp75Changes(contents) {
   return changes;
 }
 
-function hp75Record(saved, changes) {
-  const record = {...saved, revision: hp75Revision + 1, slots: [...saved.slots]};
+function hp75Record(saved, changes, saveId) {
+  const revision = saved.revision + 1;
+  const record = {...saved, revision, saveId: saveId + "/" + revision, slots: [...saved.slots]};
   for (const [index, {value}] of changes) {
     if (index === 3) record.output = value?.data;
     else record.slots[index] = value || null;
@@ -126,61 +140,65 @@ function hp75Record(saved, changes) {
   return record;
 }
 
-// closing: the page has no time left to read the store first, so the whole record goes in one
-// committed write, on the word of the number in localStorage. The new number is noted before it: the
-// page may never hear that the write arrived, and another window must not take the old one for the last.
-// Should the write fail, the number is too high, and every window reads the store first.
 function saveHp75Media(closing = false) {
-  if (hp75StorageBlocked || !hp75Database) return;
-  closing = closing && hp75NotedRevision() === hp75Revision;
-  if (hp75Saving && !closing) return;
+  if (hp75StorageBlocked || !hp75Database || ((hp75Saving || hp75Closing) && !closing)) return;
   const changes = hp75Changes(true);
   if (!changes.size) return;
-  hp75Saving = true;
   hp75ChangedAt = 0;
   try {
+    const id = crypto.getRandomValues(new Uint32Array(4)).join("-");
     const transaction = hp75Database.transaction("media", "readwrite");
     const store = transaction.objectStore("media");
-    let record;
+    const conflict = () => hp75StorageError("Another window saved this HP-75’s media.");
+    const failed = () => hp75StorageError("The browser could not save HP-75 media.");
+    const kept = record => {
+      if (record.saveId !== id + "/" + record.revision) return conflict();
+      hp75Revision = record.revision;
+      for (const [index, {stamp}] of changes) hp75Stamps.set(index, stamp);
+    };
     if (closing) {
-      record = hp75Record(hp75Kept, changes);
-      noteHp75Revision(record.revision);
-      store.put(record, stateKey);
+      // A hidden program can keep writing before pagehide. Queue that later
+      // image after our own pending write, never over another window's.
+      const after = hp75Closing?.id || hp75Saving;
+      const order = (hp75Closing?.order || 0) + 1;
+      hp75Closing = {id, order};
+      store.add({base: hp75Revision, after, changes, id}, [stateKey, hp75Revision, order, after]);
+      transaction.onabort = () => {
+        if (hp75Closing?.id === id) hp75Closing = null;
+        if (transaction.error?.name === "ConstraintError") conflict();
+        else failed();
+      };
+      transaction.oncomplete = async () => {
+        // A hidden page is still alive. Check its save now, as reopening would.
+        if (hp75Closing?.id !== id) return;
+        try {
+          const saved = await storedHp75Media();
+          if (hp75Closing?.id === id) kept(saved);
+        } catch { failed(); }
+        if (hp75Closing?.id === id) hp75Closing = null;
+      };
       transaction.commit?.();
     } else {
-      const request = store.get(stateKey);
-      request.onsuccess = () => {
-        const saved = request.result || {revision: 0, slots: [null, null, null]};
-        if (saved.revision !== hp75Revision) {
-          hp75StorageError("Another window saved this HP-75’s media.");
-          transaction.abort();
-          return;
-        }
-        record = hp75Record(saved, changes);
+      hp75Saving = id;
+      let record;
+      readHp75Media(store, saved => {
+        if (saved.revision !== hp75Revision) return conflict();
+        record = hp75Record(saved, changes, id);
         store.put(record, stateKey);
+      });
+      transaction.oncomplete = () => {
+        hp75Saving = "";
+        if (record && record.revision > hp75Revision) kept(record);
       };
+      transaction.onabort = () => { hp75Saving = ""; failed(); };
     }
-    transaction.oncomplete = () => {
-      hp75Kept = record;
-      hp75Revision = record.revision;
-      noteHp75Revision();
-      for (const [index, {stamp}] of changes) hp75Stamps.set(index, stamp);
-      hp75Saving = false;
-    };
-    transaction.onabort = () => {
-      hp75Saving = false;
-      if (closing) return;   // a page that is still there tries again, and says so if that fails too
-      if (!hp75StorageBlocked) hp75StorageError("The browser could not save HP-75 media.");
-    };
   } catch {
-    hp75Saving = false;
     hp75StorageError("The browser could not save HP-75 media.");
   }
 }
-
 // Save as soon as the HP-75 pauses its writing; while it never does, every 750 ms.
 function hp75MediaTimer() {
-  if (hp75StorageBlocked || hp75Saving || !hp75Database) return;
+  if (hp75StorageBlocked || hp75Saving || hp75Closing || !hp75Database) return;
   const now = performance.now();
   const seen = JSON.stringify([...hp75Changes(false)].map(([index, {stamp}]) => [index, stamp]));
   if (seen === "[]") { hp75ChangedAt = 0; return; }
