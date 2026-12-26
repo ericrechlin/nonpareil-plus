@@ -65,6 +65,7 @@ const char *np_card_slot_field(const np_app *a, unsigned field) {
 
 bool np_card_remove(np_app *a) {
   if (!a || a->card_busy) return false;
+  if (np_card_band(a)) np_set_changed(a, true);
   free(a->card);
   a->card = NULL;
   a->slot = (np_card_slot){0};
@@ -79,13 +80,16 @@ bool np_card_label(np_app *a, const char *title, const char *labels[5]) {
   np_card_slot *target = a && *a->shown.id ? &a->shown : a && a->card ? &a->slot : NULL;
   if (!target || !np_card_valid_text(title, sizeof target->title, false))
     return false;
+  bool changed = !target->labelled || strcmp(title, target->title);
   np_card_slot next = *target;
   for (int i = 0; i < 5; i++) {
     if (!np_card_valid_label(labels[i], np_card_band_hp65(a))) return false;
+    if (strcmp(target->labels[i], labels[i])) changed = true;
     strcpy(next.labels[i], labels[i]);
   }
   strcpy(next.title, title);
   next.labelled = true;
+  if (changed) np_set_changed(a, true);
   a->card_revision++;
   *target = next;
   a->dirty = true;

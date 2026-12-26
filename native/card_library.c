@@ -955,6 +955,13 @@ bool np_card_show(np_app *a, const np_card_library *library, size_t index,
       track_protected(path, entry->kind, &opposite);
     s.clipped = ((unsigned)active << (side-1)) | ((unsigned)opposite << (2-side));
   }
+  const np_card_slot *old = &a->shown;
+  bool changed = old->side != s.side || old->clipped != s.clipped || old->source_hp65 != s.source_hp65 ||
+                 old->labelled != s.labelled || strcmp(old->pac, s.pac) || strcmp(old->id, s.id) ||
+                 strcmp(old->file, s.file) || strcmp(old->name, s.name) || strcmp(old->title, s.title);
+  for (int i = 0; i < 5; i++)
+    if (strcmp(old->labels[i], s.labels[i])) changed = true;
+  if (changed) np_set_changed(a, true);
   a->shown = s;
   a->card_revision++;
   a->dirty = true;

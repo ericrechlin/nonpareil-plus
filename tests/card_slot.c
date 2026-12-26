@@ -74,12 +74,16 @@ int main(int argc,char **argv) {
   /* Show works the same before or after the program loads. */
   size_t other=hp65 ? index : card_index(lib,"SD12A");
   char message[512];
-  CHECK(np_card_show(a,lib,other,message,sizeof message));               /* after the load */
+  np_set_saved(a);
+  CHECK(!np_changed(a));
+  CHECK(np_card_show(a,lib,other,message,sizeof message) && np_changed(a)); /* after the load */
   np_card_slot shown=a->shown;
   CHECK(!strcmp(np_card_slot_field(a,8),np_card_entry_at(lib,other)->card) && shown.clipped==3);
   CHECK(!memcmp(&original,&a->slot,sizeof original));                     /* the reader's card is untouched */
   CHECK(np_state_save(a,"shown.nst"));
-  CHECK(np_card_remove(a) && !np_card_band(a) && !np_card_slot_field(a,0));
+  np_set_saved(a);
+  CHECK(np_card_show(a,lib,other,message,sizeof message) && !np_changed(a));
+  CHECK(!np_changed(a) && np_card_remove(a) && np_changed(a) && !np_card_band(a) && !np_card_slot_field(a,0));
   CHECK(np_card_show(a,lib,other,message,sizeof message) && !a->card);   /* before the load: no read */
   CHECK(np_card_load_report(a,lib,index,message,sizeof message) && strstr(message,"stays shown"));
   CHECK(!memcmp(&shown,&a->shown,sizeof shown) && np_card_band(a)==&a->shown);
@@ -246,7 +250,10 @@ int main(int argc,char **argv) {
      card just loaded; Label Card letters the shown card while it is there. */
   CHECK(np_card_show(a,lib,1,message,sizeof message) && !strcmp(np_card_slot_field(a,7),"survey"));
   const char *relabel[]={"a","b","c","d","e"};
-  CHECK(np_card_label(a,"Shown card",relabel) && !strcmp(a->shown.title,"Shown card"));
+  np_set_saved(a);
+  CHECK(!np_changed(a) && np_card_label(a,"Shown card",relabel) && np_changed(a) && !strcmp(a->shown.title,"Shown card"));
+  np_set_saved(a);
+  CHECK(np_card_label(a,"Shown card",relabel) && !np_changed(a));
   CHECK(!strcmp(a->slot.title,"Survey & grade"));
   np_card_library *application=np_card_library_open(argv[2]);
   CHECK(application && np_card_load(a,application,index));

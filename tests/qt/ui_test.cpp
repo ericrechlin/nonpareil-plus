@@ -982,6 +982,25 @@ static void checkCloseQuestion(const QString &root) {
   CHECK(!exitWith("Cancel") && !w->isVisible(), "asked at the end of the session");
   delete w;
 
+  // No calculator key between the save and a change to the card on the band.
+  w = new npq::MainWindow(root);
+  w->show();
+  CHECK(w->openFresh(catalogPath("/67/67.kml")), "no HP-67");
+  run(w->face(), 1.0);
+  CHECK(w->cardInsertBlank(), "no blank card");
+  run(w->face(), 3.0);
+  npq_app *card = w->face()->app();
+  const QString cardState = files.filePath("card.nst");
+  CHECK(npq_state_save(card, cardState.toUtf8().constData()), "cannot save the HP-67");
+  npq_set_saved(card);
+  CHECK(!npq_changed(card) && w->cardLabel("Only edit", {"A", "B", "C", "D", "E"}), "cannot label the saved card");
+  CHECK(npq_changed(card) && exitWith("Cancel") == 1 && w->isVisible(), "no save question after Label Card");
+  CHECK(npq_state_save(card, cardState.toUtf8().constData()) && npq_state_restore(card, cardState.toUtf8().constData()) &&
+        QString::fromUtf8(npq_card_field(card, 0)) == "Only edit", "the label was not restored");
+  CHECK(!npq_changed(card) && npq_card_remove(card), "could not remove the saved card");
+  CHECK(npq_changed(card) && exitWith("Cancel") == 1 && w->isVisible(), "no save question after Remove Card");
+  delete w;
+
   // Another calculator or a state file in its place, with Auto Save Files off.
   w = new npq::MainWindow(root);
   shot = "/lin-change-question.png";
