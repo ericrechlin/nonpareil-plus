@@ -38,6 +38,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QSet>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QGuiApplication>
 #include <QDragEnterEvent>
 #include <QDropEvent>
@@ -1124,7 +1125,7 @@ static void checkSignalDuringQuestion(const QString &root) {
 
 // The same calculator in two windows. The other window is another process (claims are shared inside one): it holds the
 // claim as a keeper does, while this window saves everything it keeps.
-static void checkTwoWindows(const QString &root) {
+static void checkTakeOver(const QString &root, bool printed) {
   const QString p97 = catalogPath("/97/97.kml");
   CHECK(!p97.isEmpty(), "the HP-97 face is needed");
   if (p97.isEmpty()) return;
@@ -1138,6 +1139,8 @@ static void checkTwoWindows(const QString &root) {
   w.setOption(NPQ_OPT_AUTOSAVE, false);
   w.setOption(NPQ_OPT_EXIT_SAVE, false);
   const QStringList kept = {w.autosavePath("97"), w.savedStatePath("97"), w.paperPath("97")};
+  const QDir autosaves(QFileInfo(kept[0]).absolutePath());
+  for (const QString &old : autosaves.entryList({"*-97.companion.nst"})) QFile::remove(autosaves.filePath(old));
   const QByteArray theirs("the other window's");
   for (const QString &path : kept) {
     QDir().mkpath(QFileInfo(path).absolutePath());
@@ -1154,11 +1157,10 @@ static void checkTwoWindows(const QString &root) {
   w.keepPaper();
   const char *names[] = {"Auto Save file", "exit state", "printed paper"};
   for (int i = 0; i < 3; i++) CHECK(read(kept[i]) == theirs, "a second window replaced the %s of the first", names[i]);
-  const QDir autosaves(QFileInfo(kept[0]).absolutePath());
-  CHECK(!autosaves.entryList({"*-97.companion.nst"}).isEmpty(), "the second window kept nothing of its own");
+  CHECK(autosaves.entryList({"*-97.companion.nst"}).size() == 1, "expected one companion state");
   {   // Its own file is one its next save replaces: opened when it cannot be restored, it is set aside like the others.
     const QString own = autosaves.filePath(autosaves.entryList({"*-97.companion.nst"}).value(0));
-    const QByteArray junk("not a saved state");
+    const QByteArray junk(printed ? "not a saved state after printing" : "not a saved state");
     QFile f(own);
     CHECK(f.open(QIODevice::WriteOnly | QIODevice::Truncate) && f.write(junk) == junk.size(), "cannot damage %s", qPrintable(own));
     f.close();
@@ -1168,6 +1170,18 @@ static void checkTwoWindows(const QString &root) {
     CHECK(!QFileInfo::exists(own) && keptAside, "the second window's own damaged state was not set aside");
     for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
   }
+  const QByteArray roll(168, 'R');
+  {
+    QFile f(kept[2]);
+    CHECK(f.open(QIODevice::WriteOnly) && f.write(roll) == roll.size(), "the other window could not print");
+  }
+  const QByteArray mine(336, 'M');
+  if (printed) {
+    QTemporaryFile local;
+    CHECK(local.open() && local.write(mine) == mine.size() && local.flush() &&
+          npq_paper_file(w.face()->app(), local.fileName().toUtf8().constData(), false), "the second window could not print");
+    CHECK(w.keepPaper() && read(kept[2]) == roll, "the companion wrote over the first roll");
+  }
   other.closeWriteChannel();   // the first window goes
   CHECK(other.waitForFinished(20000), "the other window did not end");
   QElapsedTimer t;
@@ -1176,14 +1190,23 @@ static void checkTwoWindows(const QString &root) {
   CHECK(w.autosaveNow() && read(kept[0]) != theirs, "the remaining window did not take the Auto Save file over");
   w.saveOnExit();
   w.keepPaper();
-  CHECK(read(kept[1]) != theirs && read(kept[2]) != theirs, "the remaining window did not take the exit state and the paper over");
+  CHECK(read(kept[1]) != theirs, "the remaining window did not take the exit state over");
+  if (printed) {
+    const QDir folder(QFileInfo(kept[2]).absolutePath());
+    const QStringList copies = folder.entryList({"97-other-window-*.paper"});
+    CHECK(read(kept[2]) == mine && copies.size() == 1 && read(folder.filePath(copies.value(0))) == roll,
+          "the two windows printed independently but both rolls did not survive");
+    for (const QString &copy : copies) QFile::remove(folder.filePath(copy));
+  } else {
+    CHECK(npq_paper_lines(w.face()->app()) == 1 && read(kept[2]) == roll, "the idle window lost the first window's printout");
+  }
   for (int i = 0; i < 2; i++) {   // what the first window left is still there, under a name of its own
     const QDir folder(QFileInfo(kept[i]).absolutePath());
     const QStringList copies = folder.entryList({"97-other-window-*.nst"});
     CHECK(copies.size() == 1 && read(folder.filePath(copies.value(0))) == theirs, "the first window's %s was not kept at the takeover", names[i]);
     for (const QString &copy : copies) QFile::remove(folder.filePath(copy));
   }
-  {   // The first window goes and this one loads its calculator again before the 5 s are over: what the first one saved comes
+  if (!printed) {   // The first window goes and this one loads its calculator again before the 5 s are over: what the first one saved comes
       // back, not the calculator that has just been opened.
     const QString p35 = catalogPath("/35/35.kml");
     for (const QString &path : kept) QFile::remove(path);
@@ -1216,6 +1239,11 @@ static void checkTwoWindows(const QString &root) {
   w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
   w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
   for (const QString &path : kept) QFile::remove(path);
+}
+
+static void checkTwoWindows(const QString &root) {
+  checkTakeOver(root, false);
+  checkTakeOver(root, true);
 }
 
 // What the Windows front end does and keeps, item by item.

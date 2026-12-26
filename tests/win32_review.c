@@ -1934,6 +1934,29 @@ static int paper_folder(HWND w) {
     require(paper_size(path) == (round ? 7 : 8) * NP_PAPER_WIDTH, "written by the next print, and as the calculator closes");
   }
   require(paper_messages == 1, "nothing more is said");
+  /* A companion opened before the first window's last print. */
+  np_claim_release(keeper);
+  keeper = NULL;
+  companion = true;
+  np_paper_clear(app);
+  paper_saved_revision = paper_kept_revision = app->paper_revision;
+  keeper_timer(keeper_retry + 5001);
+  require(!companion && paper_keep(app) && app->paper_lines == 7 && app->paper[0] == 0x15 &&
+          paper_size(path) == 7 * NP_PAPER_WIDTH, "an idle companion keeps the last printout");
+  np_claim_release(keeper);
+  keeper = NULL;
+  companion = true;
+  paper_print(9);
+  keeper_timer(keeper_retry + 5001);
+  require(!companion && paper_keep(app) && paper_size(path) == 9 * NP_PAPER_WIDTH,
+          "the companion's own printout becomes the current roll");
+  char pattern[4096];
+  snprintf(pattern, sizeof pattern, "%s\\97-other-window-*.paper", folder);
+  WIN32_FIND_DATAA found;
+  HANDLE match = FindFirstFileA(pattern, &found);
+  require(match != INVALID_HANDLE_VALUE && found.nFileSizeLow == 7 * NP_PAPER_WIDTH,
+          "both windows printed, the first roll is still beside the second");
+  FindClose(match);
   return 0;
 }
 

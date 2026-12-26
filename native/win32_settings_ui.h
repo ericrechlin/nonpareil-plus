@@ -155,11 +155,34 @@ static void keeper_timer(ULONGLONG now) {
   char claim[96],name[64],text[300];
   snprintf(claim,sizeof claim,"keeper:%s",app->kml->model);
   if(!(keeper=np_claim_name(claim)))return;
+  /* Follow the first window's final roll unless this one printed too.
+     In that case keep the other roll beside it before replacing anything. */
+  char path[4096],copy[4096]="";
+  if(app->paper) {
+    if(!paper_keep_path(app,path,sizeof path))goto leave;
+    bool exists=GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES;
+    if(!exists&&GetLastError()!=ERROR_FILE_NOT_FOUND)goto leave;
+    if(app->paper_revision==paper_saved_revision) {
+      if(exists) {
+        if(!np_paper_file(app,path,false))goto leave;
+      } else if(app->paper_lines)np_paper_clear(app);
+      paper_saved_revision=app->paper_revision;
+    } else if(exists) {
+      SYSTEMTIME t;GetLocalTime(&t);
+      int n=snprintf(copy,sizeof copy,"%.*s-other-window-%04u%02u%02u-%02u%02u%02u%03u.paper",
+                     (int)strlen(path)-6,path,t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond,t.wMilliseconds);
+      if(n<0||n>=(int)sizeof copy||!CopyFileA(path,copy,TRUE))goto leave;
+    }
+  }
   companion=false;autosave_not_own=true; /* another name, perhaps with an earlier calculator of this session */
-  paper_kept_app=app;paper_saved_revision=paper_kept_revision=app->paper_revision;paper_changed_at=0; /* nothing written until it prints */
+  paper_kept_app=app;paper_kept_revision=paper_saved_revision;paper_changed_at=0;
   keeper_model_name(app,name,sizeof name);
   snprintf(text,sizeof text,"This window now keeps the %s's autosave and paper.",name);
+  if(*copy)snprintf(text+strlen(text),sizeof text-strlen(text)," The other window's paper was kept in %s.",copy);
   keeper_say(text);
+  return;
+leave:
+  np_claim_release(keeper);keeper=NULL;
 }
 /* WM_CLOSE with Auto Save On Exit, after the save: where a companion's went. */
 static void keeper_closing_note(HWND w) {
@@ -177,6 +200,7 @@ static bool paper_keep(np_app *a) {
   paper_changed_at=0;
   if(!a||!a->paper||!a->kml||!a->kml->model||!np_known_id(a->kml->model))return true;
   const unsigned revision=a->paper_revision;
+  if(a==paper_kept_app&&revision==paper_saved_revision)return true;
   bool kept=paper_keep_path(a,path,sizeof path)&&np_paper_file(a,path,true);
   bool news=a==paper_kept_app&&revision!=paper_kept_revision;
   /* A failed write waits for the next print, another calculator or the end: not for the next tick. */

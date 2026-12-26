@@ -370,6 +370,7 @@ bool MainWindow::keepPaper(bool tell) {
   paperChangedAt_ = -1;
   if (!a || !npq_has_paper(a) || !npq_known_model(npq_loaded_model(a))) return true;
   const unsigned revision = npq_paper_revision(a);
+  if (paperSaved_ == revision) return true;
   if (companion_) { paperKept_ = revision; return true; }   // the keeper's roll is not this window's to replace
   const QString path = paperPath(QString::fromUtf8(npq_loaded_model(a)));
   QDir().mkpath(QFileInfo(path).absolutePath());
@@ -507,7 +508,7 @@ void MainWindow::keeperFollow() {
   keeperTried_ = clock_.elapsed();
   companion_ = !model.isEmpty() && !next;
   // A companion that loads its own calculator again after the keeper has gone takes over, as on the timer.
-  if (was && next) { companion_ = true; takeOver(model); }
+  if (was && next) { companion_ = true; takeOver(model, true); }
   if (companion_ && !was)
     notice(tr("Also open in another window"),
            tr("The HP-%1 is also open in another window, which keeps its autosave and paper. Changes here are saved separately; "
@@ -526,7 +527,7 @@ void MainWindow::keeperRetry(qint64 now) {
 
 // The window that has gone saved its calculator under the names this one writes from now on: a copy of each stays. When a
 // copy cannot be made, this window stays a companion and writes neither file.
-bool MainWindow::takeOver(const QString &model) {
+bool MainWindow::takeOver(const QString &model, bool reopening) {
   const QString stamp = QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz");
   QStringList copies;
   for (const QString &path : {autosavePath(model), savedStatePath(model)}) {
@@ -540,10 +541,35 @@ bool MainWindow::takeOver(const QString &model) {
     }
     copies << copy;
   }
+  // A newly opened calculator reads the roll in resumePaper. A running one
+  // either follows the latest roll or keeps both if it printed independently.
+  QString paperCopy;
+  npq_app *a = face_->app();
+  if (!reopening && npq_has_paper(a)) {
+    const QString path = paperPath(model);
+    const bool printed = npq_paper_revision(a) != paperSaved_;
+    bool ok = true;
+    if (printed && QFileInfo::exists(path)) {
+      paperCopy = QFileInfo(path).absolutePath() + "/" + model + "-other-window-" + stamp + ".paper";
+      ok = QFile::copy(path, paperCopy);
+    } else if (!printed) {
+      if (QFileInfo::exists(path)) ok = npq_paper_file(a, path.toUtf8().constData(), false);
+      else if (npq_paper_lines(a)) npq_paper_clear(a);   // torn off in the other window
+      if (ok) paperSaved_ = npq_paper_revision(a);
+    }
+    if (!ok) {
+      for (const QString &made : copies) QFile::remove(made);
+      npq_claim_release(keeper_);
+      keeper_ = nullptr;
+      return false;
+    }
+    paperKept_ = paperSaved_;
+    paperChangedAt_ = -1;
+  }
   companion_ = false;
   unopened_.clear();
-  paperSaved_ = paperKept_ = npq_paper_revision(face_->app());   // nothing is written until it prints
   QString text = tr("This window now keeps the HP-%1's autosave and paper.").arg(model.toUpper());
+  if (!paperCopy.isEmpty()) text += "\n\n" + tr("The other window's paper was kept in %1.").arg(QDir::toNativeSeparators(paperCopy));
   if (!copies.isEmpty())
     text += "\n\n" + tr("What the other window saved was kept. File > Open State opens it:") + "\n" + copies.join("\n");
   notice(tr("Also open in another window"), text);

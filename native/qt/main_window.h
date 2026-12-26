@@ -353,7 +353,7 @@ private:
   // companion) saves to a file of its own, leaves the paper's file alone and says so, and takes over when the keeper has gone.
   void keeperFollow();                       // on every change of calculator
   void keeperRetry(qint64 now);
-  bool takeOver(const QString &model);       // the keeper has gone: what it saved is kept under names of its own first
+  bool takeOver(const QString &model, bool reopening = false);       // the keeper has gone: what it saved is kept under names of its own first
   QString companionPath(const QString &model) const;
   npq_claim *keeper_ = nullptr;
   QString keeperModel_;
