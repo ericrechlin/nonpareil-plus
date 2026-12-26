@@ -2118,7 +2118,7 @@ async function stageAndOpen(id, skin, options) {
     replaceModelHash(id);
     if (hasState) showStateNotice('Saved state restored');
     askBlockedSession(id);
-    listKeptStates(id);
+    listKeptStates(id, options.backup);
     return true;
   } catch (error) {
     /* The preserved calculator must keep ticking after a failed load. */
@@ -8356,7 +8356,7 @@ $('state-restore').onclick = async () => {
       }
       const first = generation === modelGeneration;
       try {
-        changed = first && await openModel(other, variantFor(other) || skinFor(other), {state: file.data});
+        changed = first && await openModel(other, variantFor(other) || skinFor(other), {state: file.data, backup: copy});
       } catch (error) { /* the calculator in front runs on */ }
       if (!changed && copy) dropKeptState(copy);
       if (!changed && (!first || generation + 1 !== modelGeneration)) return;   // another choice came between

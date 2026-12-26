@@ -87,6 +87,7 @@ def main():
         page.wait_for_timeout(1000)
         keys(page, '6')
         newer = display(page)
+        open_model(page, '34c')
         page.evaluate("() => { const now = Date.now; Date.now = () => now() - 1e11; }")
         open_state(page, state)
         page.evaluate("() => { const now = Date.now; Date.now = () => now() + 1e11; }")
