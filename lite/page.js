@@ -249,6 +249,61 @@ function currentModules(state) {
   return [...moduleFiles.values()].filter(file => paths.has(file.path) && !file.builtIn);
 }
 
+/* Chromium can show a page that was opened from a file an empty localStorage, although a session is stored: for
+   as long as that page is open, and what it writes is not kept. IndexedDB notes that this file has a session. */
+let noted = false;
+function saveNote(change) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("nonpareil-lite-saves", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("saves");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result, transaction = database.transaction("saves", "readwrite");
+      const store = transaction.objectStore("saves"), read = store.get(stateKey);
+      read.onsuccess = () => {
+        const note = change(read.result);
+        if (note) store.put(note, stateKey);
+        else store.delete(stateKey);
+      };
+      transaction.oncomplete = () => { database.close(); resolve(read.result); };
+      transaction.onabort = () => { database.close(); reject(transaction.error); };
+    };
+  });
+}
+// The note before the change; none when IndexedDB fails or takes longer than two seconds.
+function noteInTime(change) {
+  return Promise.race([saveNote(change), new Promise(resolve => setTimeout(resolve, 2000))]).catch(() => undefined);
+}
+
+/* Before the calculator is shown. False: the page loads again. It does so by itself once in ten minutes;
+   after that the user decides. */
+async function findSession() {
+  if (storageBase === null) {
+    if (storageBlocked) return true;
+    const now = Date.now();
+    const note = await noteInTime(note => note?.stored && {...note, reloaded: now, startNew: false});
+    if (!note?.stored || note.startNew) {
+      if (note) await noteInTime(() => undefined);
+      return true;
+    }
+    if (Math.abs(now - note.reloaded) < 600000 && await confirmChoice("Saved Calculator",
+        "Your saved calculator could not be read. Reloading the page usually brings it back.", "Start New", "Reload"))
+      await noteInTime(note => ({...note, startNew: true}));
+    location.reload();
+    return false;
+  }
+  const note = await noteInTime(note => ({stored: true, aside: note?.aside}));
+  noted = Boolean(note);
+  if (note?.startNew && saved?.state && await confirmChoice("Saved Calculator",
+      "Your saved calculator can be read again. Save it as a file and start a new one, or open it.",
+      "Save It as a File", "Open It")) {
+    downloadStored("-before");
+    await noteInTime(note => ({...note, aside: storageBase}));
+    saved = null;
+  }
+  return true;
+}
+
 function save() {
   if (!ready || !dirty || heldBack || cards?.pending) return;
   dirty = false;
@@ -270,6 +325,10 @@ function save() {
     }
     localStorage.setItem(stateKey, value);
     storageBase = value;
+    if (!noted) {
+      noted = true;
+      saveNote(note => ({...note, stored: true})).catch(() => { noted = false; });
+    }
   } catch {
     storageFailure();
   }
@@ -890,11 +949,12 @@ function paperFontCoverage(first, lines, samples, columns, output) {
   return 1;
 }
 
-async function confirmChoice(title, text, action) {
+async function confirmChoice(title, text, action, other = "Cancel") {
   const dialog = $("confirm");
   $("confirm-title").textContent = title;
   $("confirm-text").textContent = text;
   $("confirm-action").textContent = action;
+  dialog.querySelector("[value=cancel]").textContent = other;
   dialog.returnValue = "";
   dialog.showModal();
   await new Promise(resolve => dialog.addEventListener("close", resolve, {once: true}));
@@ -902,27 +962,29 @@ async function confirmChoice(title, text, action) {
 }
 
 // The stored session as a file: its state, and all of it when that is damaged or has modules with it.
-function downloadHeldBack() {
+function downloadStored(name) {
   let whole = true;
   try {
     const session = JSON.parse(storageBase), state = bytes(session.state);
     if (state.length) {
-      download(payload.model + "-not-opened.nst", state);
+      download(payload.model + name + ".nst", state);
       whole = session.modules?.length > 0;
     }
   } catch { /* the whole of it, then */ }
-  if (whole) download(payload.model + "-not-opened.json", storageBase, "application/json");
+  if (whole) download(payload.model + name + ".json", storageBase, "application/json");
 }
 
 async function offerHeldBack(reason) {
   if (await confirmChoice("The saved calculator could not be opened", reason + " It stays stored, and this new " +
       "calculator is not saved as long as it is there. Reload the page to try again.", "Save It as a File"))
-    downloadHeldBack();
+    downloadStored("-not-opened");
   notice("This new calculator is not saved. Settings → New Calculator deletes the old one and saves again.", 0);
 }
 
 async function resetSession() {
   if (!await confirmChoice("New Calculator", "This clears this file’s state, programs, modules and settings.", "Start Fresh")) return;
+  await noteInTime(() => undefined);   // first: a note without a session would ask about one
+  noted = false;
   if (!openCore(false)) {
     settingsMessage(message() || "Could not start a new calculator.");
     return;
@@ -1078,6 +1140,7 @@ for (const dialog of document.querySelectorAll("dialog")) {
 }
 
 async function start() {
+  if (!await findSession()) return;
   const stackLink = $("stack-link");
   if (programmable) $("program-picker").hidden = !is41 && !programSlots;
   if (is41) populateModules();
