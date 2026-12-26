@@ -22,6 +22,11 @@ const char *lite_hp75_read(const char *path) {
 }
 
 EMSCRIPTEN_KEEPALIVE
+int lite_hp75_present(unsigned index) {
+  return index < hp75_load_set.count && np_hp75_has_file(app, hp75_load_set.files[index].name);
+}
+
+EMSCRIPTEN_KEEPALIVE
 const char *lite_hp75_load(const char *chosen) {
   bool *pick = calloc(hp75_load_set.count ? hp75_load_set.count : 1, sizeof *pick);
   if (!pick) return "!Out of memory.";

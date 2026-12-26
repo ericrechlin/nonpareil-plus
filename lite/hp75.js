@@ -269,15 +269,23 @@ function hp75Stage(name, data) {
   hp75Fs().unlink(path);
   if (result.startsWith("!")) throw new Error(result.slice(1));
   const [source, ...rows] = result.trimEnd().split("\n");
-  return {source, rows: rows.map(row => row.split("\t"))};
+  hp75Rows = rows.map(row => row.split("\t"));
+  return {source, rows: hp75Rows};
 }
 
 async function hp75LoadRows(rows, selected) {
   const choice = rows.map((row, index) => selected.includes(index) && row[4] === "1" ? "1" : "0");
   if (!choice.includes("1")) return hp75Notice("Select a file to load.");
-  const replace = rows.filter((row, i) => choice[i] === "1" && row[5] === "1");
-  if (replace.length && !await confirmChoice("Replace files in calculator memory?",
-      replace.map(row => row[0]).join(", "), "Replace")) return;
+  // The calculator can change while the checklist or a question is open.
+  const confirmed = new Set();
+  for (;;) {
+    const replace = selected.filter(i => choice[i] === "1" && !confirmed.has(i) && engine._lite_hp75_present(i));
+    if (!replace.length) break;
+    if (!await confirmChoice("Replace files in calculator memory?",
+        replace.map(i => rows[i][0]).join(", "), "Replace")) return;
+    if (rows !== hp75Rows) return;
+    for (const i of replace) confirmed.add(i);
+  }
   const result = hp75Text("load", choice.join(""));
   changed();
   hp75ListFiles();
@@ -350,7 +358,6 @@ function setupHp75() {
   $("hp75-import-cancel").onclick = () => { checklist.hidden = true; $("hp75-import").focus(); };
   input.onchange = () => hp75Pick(input, (name, data) => {
     const {source, rows} = hp75Stage(name, data);
-    hp75Rows = rows;
     $("hp75-import-source").textContent = source;
     $("hp75-import-choices").replaceChildren(...rows.map(([name, type, size, , ok, exists, note], index) => {
       const label = document.createElement("label"), checkbox = document.createElement("input");

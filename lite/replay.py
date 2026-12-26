@@ -1430,6 +1430,27 @@ def run_hp75(browser, playwright, base, file, reference, output, model):
         about.get_by_text("HP-75 LEX file provenance", exact=True).wait_for()
         about.get_by_role("button", name="Close").click()
         page.locator("#hp75-link").click()
+        # The list stays open across an edit made on the calculator.
+        page.locator("#hp75-file").set_input_files(
+            {"name": "HELLO.txt", "mimeType": "text/plain", "buffer": b"10 DISP 1\n20 END\n"})
+        page.locator("#hp75-checklist").wait_for()
+        page.locator("#hp75-close").click()
+        for line in ("EDIT 'HELLO'", "10 DISP 12345", "20 END"):
+            hp75_type(page, "main canvas", line + "\n")
+            page.wait_for_timeout(500)  # EDIT shows the directory entry until ATTN.
+        hp75_type(page, "main canvas", "")
+        page.locator("#hp75-link").click()
+        page.locator("#hp75-load").click()
+        assert page.locator("#confirm").is_visible(), "No question before replacing HELLO"
+        assert page.locator("#confirm-text").inner_text() == "HELLO"
+        page.locator("#confirm").get_by_role("button", name="Cancel").click()
+        page.locator("#hp75-import-cancel").click()
+        page.locator("#hp75-close").click()
+        hp75_type(page, "main canvas", "RUN 'HELLO'\n")
+        expect_display(page, LITE, r"12345")
+        hp75_type(page, "main canvas", "PURGE 'HELLO'\n")
+        expect_display(page, LITE, r">")
+        page.locator("#hp75-link").click()
         import_file(page, "HELLO.txt", b'10 DISP "HELLO LITE"\n20 END\n')
         resident = page.locator("#hp75-resident")
         resident.select_option(label="HELLO (BASIC)")
