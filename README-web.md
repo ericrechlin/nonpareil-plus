@@ -189,10 +189,11 @@ JavaScript frontend.
   at the foot of **Stack and Registers**. After Restore state or a V41 import, the page
   shows the core's notice when a file's modules had to be re-placed or left
   out (`tools/test_web_module_memory.py`).
-- HP-41 beeps and HP-01 finite-duration alarm tones through WebAudio: the page pumps the portable
-  square-wave renderer (`np_audio_render`) into a script-processor
-  node, so the tone matches the Win32/Android output. Audio starts
-  only from the Sound button (browser autoplay policy).
+- On models with sound, **Settings → Allow beep** is on by default.
+  Click, tap or press a key to let the browser start audio. HP-41 beeps
+  and HP-01 alarms use the same square-wave renderer (`np_audio_render`)
+  as the desktop and Android apps. The page uses an AudioWorklet when
+  available and falls back to a ScriptProcessorNode.
 
 The model-agnostic bridge (`native/web.c`) exposes card, printer and module
 capabilities. HP-01 includes its production Cricket watch firmware; HP-10 uses
