@@ -67,3 +67,10 @@ if(NOT APPLE)
   add_test(NAME qt-x11-resize COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/qt/x11_resize_test.py $<TARGET_FILE:nonpareil-plus> ${NP_QT_FACES})
   set_tests_properties(qt-x11-resize PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77)
 endif()
+
+# CMake lists tests per directory. Give the Qt tests the same setup as the parent tests.
+get_property(np_qt_tests DIRECTORY PROPERTY TESTS)
+if("prepared-assets-current" IN_LIST np_all_tests)
+  set_property(TEST ${np_qt_tests} APPEND PROPERTY FIXTURES_REQUIRED prepared-assets)
+endif()
+set_property(TEST ${np_qt_tests} APPEND PROPERTY ENVIRONMENT NP_STRICT_ASSERTS=1)
