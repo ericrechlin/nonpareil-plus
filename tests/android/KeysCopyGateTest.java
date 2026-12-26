@@ -27,7 +27,12 @@ public final class KeysCopyGateTest extends FinalArtifactTest {
  void awaitApp()throws Exception{
   String pkg=getTargetContext().getPackageName();
   for(int i=0;i<100;i++){android.view.accessibility.AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
-   if(root!=null&&pkg.contentEquals(String.valueOf(root.getPackageName())))return;Thread.sleep(100);}
+   if(root!=null&&pkg.contentEquals(String.valueOf(root.getPackageName()))){
+    boolean[] focused={false};ui(()->focused[0]=activity.hasWindowFocus()&&activity.getCurrentFocus()==view());
+    if(focused[0])return;
+   }
+   Thread.sleep(100);}
+  throw new AssertionError("calculator did not regain keyboard focus");
  }
  void send(int code,int meta)throws Exception{
   awaitApp();
@@ -158,6 +163,9 @@ public final class KeysCopyGateTest extends FinalArtifactTest {
   copyCase("Ctrl+Shift+Alt+C copies nothing",0,null,new int[][]{{CL,DOWN,ctrl,0},{KeyEvent.KEYCODE_SHIFT_LEFT,DOWN,cs,0},{KeyEvent.KEYCODE_ALT_LEFT,DOWN,csa,0},{KeyEvent.KEYCODE_C,DOWN,csa,0},{KeyEvent.KEYCODE_C,UP,csa,0},{KeyEvent.KEYCODE_ALT_LEFT,UP,cs,0},{KeyEvent.KEYCODE_SHIFT_LEFT,UP,ctrl,0},{CL,UP,0,0}});
   check(lcd().equals(before),"no copy chord pressed the calculator's C key");
   copyCase("Ctrl+V chord",0,null,new int[][]{{CL,DOWN,ctrl,0},{KeyEvent.KEYCODE_V,DOWN,ctrl,0},{KeyEvent.KEYCODE_V,UP,ctrl,0},{CL,UP,0,0}});
+  // Ctrl+V tries to paste the nonnumeric sentinel. Its warning belongs to
+  // our package too, and would take the remaining chords and the 15C's ON.
+  shot("invalid-paste");clickText("OK");awaitApp();
   copyCase("Ctrl+A chord",0,null,new int[][]{{CL,DOWN,ctrl,0},{KeyEvent.KEYCODE_A,DOWN,ctrl,0},{KeyEvent.KEYCODE_A,UP,ctrl,0},{CL,UP,0,0}});
   copyCase("Ctrl+Tab chord",0,null,new int[][]{{CL,DOWN,ctrl,0},{KeyEvent.KEYCODE_TAB,DOWN,ctrl,0},{KeyEvent.KEYCODE_TAB,UP,ctrl,0},{CL,UP,0,0}});
   copyCase("Ctrl then Shift (modifier-only chord)",0,null,new int[][]{{CL,DOWN,ctrl,0},{KeyEvent.KEYCODE_SHIFT_LEFT,DOWN,cs,0},{KeyEvent.KEYCODE_SHIFT_LEFT,UP,ctrl,0},{CL,UP,0,0}});
@@ -174,12 +182,13 @@ public final class KeysCopyGateTest extends FinalArtifactTest {
   String[] last={null};ui(()->last[0]=activity.lastCopiedDisplay);check(lcd().equals(last[0]),"lastCopiedDisplay");
   shot("copy-menu");
   // Android 15 shows a clipboard overlay after a copy (the image preview): input is injected into the app only when its window has the focus again.
-  for(int i=0;i<100;i++){boolean[] f={false};ui(()->f[0]=activity.hasWindowFocus());if(f[0])break;Thread.sleep(100);}
+  awaitApp();
   // Copy works for other models too (decoded display text).
   select("15c");Thread.sleep(800);if(lcd().trim().isEmpty())key(KeyEvent.KEYCODE_ESCAPE); // fresh Voyager is off: ON (Esc is the ON key on every model, keyboard-mapping.md; a touch at the key would land under Android 15's clipboard preview)
   Thread.sleep(500);clear();digits("7");key(KeyEvent.KEYCODE_ENTER);expect("\\s*7\\.0000\\s*","HP-15C 7 ENTER");
   setClip("np-sentinel-5");menu(45,"Copy display text");Thread.sleep(300);
   check(clipped("HP-15C menu copy").contains("7"),"15C copy value");
+  shot("copy-15c");
   log("PASS keyboard parity and Copy LCD");
   Files.write(new File(output,"keys-copy.txt").toPath(),log.toString().getBytes("UTF-8"));
   result.putString("stream",log+"KEYS COPY GATE PASS\n");
