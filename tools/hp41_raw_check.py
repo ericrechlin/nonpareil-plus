@@ -4,8 +4,8 @@
 
 The RAW file is imported into an emulated 41CV and stepped in PRGM mode
 (tests/hp41_listing.c); the text the real ROM shows for each step must equal
-the listing line (the ROM's display form: '?' for the quote mark and any
-glyph outside ASCII, step number dropped, truncated to the 12-character
+the listing line (the ROM's display form: '^' for the up arrow, '?' for the
+quote mark and other non-ASCII glyphs, step number dropped, truncated to the 12-character
 display). The compile is therefore checked by the ROM's own byte decoding,
 not by the compiler's tables.
 
@@ -29,14 +29,14 @@ def display_form(line):
     """The ROM's display text for one listing line (without the step number)."""
     line = line.strip().lstrip("\u25c6\u2666 ")
     m = re.fullmatch(r"(\u22a2|\|-)?\s*[\"\u201c\u201f](.*)[\"\u201d]", line)
-    if m:                                            # text: the opening quote and every glyph outside ASCII show as '?'
+    if m:                                            # text: the opening quote shows as '?'
         body = (("\u22a2" if m.group(1) else "") + m.group(2)).replace("|-", "\u22a2")
         body = re.sub(r"\\x([0-9A-Fa-f]{2})", lambda g: chr(int(g.group(1), 16)), body)
-        return "?" + "".join(c if 32 <= ord(c) < 127 else "?" for c in body)
+        return "?" + "".join(c if 32 <= ord(c) < 127 else "?" for c in body.replace("↑", "^"))
     gl = re.fullmatch(r'(LBL|GTO|XEQ)\s+"(.*)"', line.strip(), re.I)
     if gl:                                           # global names keep their case; the quote shows as '?'
         name = re.sub(r"\\x([0-9A-Fa-f]{2})", lambda g: chr(int(g.group(1), 16)), gl.group(2))
-        return gl.group(1).upper() + "?" + "".join(c if 32 <= ord(c) < 127 else "?" for c in name)
+        return gl.group(1).upper() + "?" + "".join(c if 32 <= ord(c) < 127 else "?" for c in name.replace("↑", "^"))
     s = normalise(line)
     if s.upper().startswith("BYTES"):
         return None                                  # synthetic: no mnemonic to compare
@@ -51,9 +51,7 @@ def display_form(line):
         if local:
             s = local.group(1) + " " + local.group(2)
         s = s.replace("SIGMA+", "?+").replace("SIGMA-", "?-").replace("SIGMAREG", "?REG").replace("CLSIGMA", "CL?")
-        s = s.replace("X^2", "X?2").replace("Y^X", "Y?X").replace("E^X-1", "E?X-1").replace("E^X", "E?X")
-        s = s.replace("10^X", "10?X").replace("ENTER^", "ENTER?").replace("X#", "X?")
-        s = re.sub(r"\bR\^", "R?", s)
+        s = s.replace("X#", "X?")
         s = re.sub(r"^(GTO|XEQ|LBL) \?", r"\1?", s)
         s = s.replace("SQRT(X)", "SQRT")
         s = re.sub(r"^(-?[\d.]*)E(-?\d*)$", r"\1 E\2", s)

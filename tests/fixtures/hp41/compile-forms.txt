@@ -30,6 +30,12 @@ FIX 2
 SF 21
 CLRG
 ENTER↑
+X^2
+Y^X
+E^X
+E^X-1
+10^X
+R^
 Σ+
 X≠Y?
 XEQ IND 07
@@ -49,6 +55,9 @@ CLK24
 ADV
 ◆LBL A
 "Z↑"
+LBL "Z↑"
+XEQ "Z↑"
+GTO "Z↑"
 "⊢="
 "A\x0DB"
 END
