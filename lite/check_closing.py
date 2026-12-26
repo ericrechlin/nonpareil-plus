@@ -77,6 +77,43 @@ def drive(page, button, index=0):
     page.click('#hp75-close')
 
 
+def reconnect(context, file, check, kind):
+    """A lost connection must neither stop later saves nor bypass revision checks."""
+    page = opened(context, file)
+    other = opened(context, file)
+    page.evaluate("hp75Database.close()")  # a closed handle with no close event
+    drive(page, '[data-new]')
+    wait_for(page, "!hp75Saving", 10)
+    saved = image(page)
+    check(f'{kind}: save a new disc after losing the connection', saved and page.evaluate('hp75Revision === 1'))
+    if page.evaluate('hp75StorageBlocked'):
+        return
+    # A browser can also notify the page before the next timed write.
+    page.evaluate("""() => {
+      const db = hp75Database;
+      db.close();
+      db.dispatchEvent(new Event('close'));
+      engine.FS.writeFile(hp75Output, new Uint8Array([65, 66]));
+    }""")
+    wait_for(page, 'hp75Revision === 2 || hp75StorageBlocked', 10)
+    check(f'{kind}: timed save after a close event', page.evaluate('!hp75StorageBlocked'))
+    check(f'{kind}: read back after another disconnect', page.evaluate("""async () => {
+      hp75Database.close();
+      const record = await storedHp75Media();
+      return record.revision === 2 && record.output.join() === '65,66';
+    }"""))
+    other.evaluate("hp75Database.close()")
+    drive(other, '[data-new]', 1)
+    wait_for(other, "!hp75Saving", 10)
+    check(f'{kind}: a stale window still gets the conflict warning after reconnecting',
+          other.evaluate('hp75StorageBlocked') and 'Another window' in other.locator('#hp75-status').text_content())
+    other.close()
+    page.reload()
+    ready(page)
+    check(f'{kind}: only the first disc survives reload',
+          image(page) == saved and page.evaluate('hp75Revision === 2 && !hp75Media[1]'))
+
+
 def no_timer(context, file):
     """Leave the next write for the page's hide handler."""
     page = context.new_page()
@@ -178,6 +215,9 @@ def main():
     with sync_playwright() as pw:
         for kind in (pw.chromium, pw.firefox):
             browser = kind.launch()
+            context = browser.new_context(viewport={'width': 1300, 'height': 850})
+            reconnect(context, file, check, kind.name)
+            context.close()
             context = browser.new_context(viewport={'width': 1300, 'height': 850})
             page = opened(context, file)
             drive(page, '[data-new]')

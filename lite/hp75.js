@@ -2,7 +2,7 @@
 const hp75Media = [null, null, null];
 const hp75Output = "/hp75-dos-output";
 const hp75Stamps = new Map();
-let hp75Database, hp75Revision = 0, hp75StorageBlocked = false, hp75Saving = "", hp75Closing = null;
+let hp75Database, hp75Opening, hp75Revision = 0, hp75StorageBlocked = false, hp75Saving = "", hp75Closing = null;
 let hp75Seen = "", hp75SeenAt = 0, hp75ChangedAt = 0;
 let hp75Books, hp75Rows = [];
 const hp75Text = (name, ...args) => call("hp75_" + name, "string", ...args);
@@ -69,26 +69,50 @@ function readHp75Media(store, use) {
   };
 }
 
+function openHp75Database() {
+  return hp75Opening ||= new Promise((resolve, reject) => {
+    const request = indexedDB.open("nonpareil-lite-hp75", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("media");
+    request.onsuccess = () => {
+      const db = request.result;
+      hp75Database = db;
+      const forget = () => { if (hp75Database === db) hp75Database = null; };
+      db.onclose = forget;
+      db.onversionchange = () => { forget(); db.close(); };
+      resolve(db);
+    };
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error("Storage is busy."));
+  }).finally(() => { hp75Opening = null; });
+}
+
+// A healthy connection must reach commit synchronously on pagehide. If the browser
+// dropped it, repeat the whole transaction once, including the revision check.
+async function hp75Transaction(action) {
+  for (let attempt = 0; ; attempt++) {
+    const db = hp75Database || await openHp75Database();
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction("media", "readwrite");
+        let result;
+        tx.oncomplete = () => resolve(result);
+        tx.onabort = () => reject(tx.error);
+        action(tx.objectStore("media"), value => { result = value; });
+      });
+    } catch (error) {
+      if (attempt || (error?.name !== "InvalidStateError" && error?.name !== "UnknownError")) throw error;
+      if (hp75Database === db) hp75Database = null;
+      db.close();
+    }
+  }
+}
+
 function storedHp75Media() {
-  return new Promise((resolve, reject) => {
-    const transaction = hp75Database.transaction("media", "readwrite");
-    let record;
-    readHp75Media(transaction.objectStore("media"), saved => { record = saved; });
-    transaction.oncomplete = () => resolve(record);
-    transaction.onabort = () => reject(transaction.error);
-  });
+  return hp75Transaction(readHp75Media);
 }
 
 async function restoreHp75Media() {
   try {
-    hp75Database = await new Promise((resolve, reject) => {
-      const request = indexedDB.open("nonpareil-lite-hp75", 1);
-      request.onupgradeneeded = () => request.result.createObjectStore("media");
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-      request.onblocked = () => reject(new Error("Storage is busy."));
-    });
-    hp75Database.onversionchange = () => hp75Database.close();
     const saved = await storedHp75Media();
     if (saved.revision) {
       hp75Revision = saved.revision;
@@ -192,18 +216,16 @@ function hp75Record(saved, changes, saveId) {
   return record;
 }
 
-function saveHp75Media(closing = false) {
-  if (hp75StorageBlocked || !hp75Database || ((hp75Saving || hp75Closing) && !closing)) return;
+async function saveHp75Media(closing = false) {
+  if (hp75StorageBlocked || ((hp75Saving || hp75Closing) && !closing)) return;
   const changes = hp75Changes(true);
   if (!changes.size) return;
   if (!closing) savedForClose = false;
   hp75ChangedAt = 0;
+  const conflict = () => hp75StorageError("Another window saved this HP-75’s media.");
   try {
     const id = crypto.getRandomValues(new Uint32Array(4)).join("-");
-    const transaction = hp75Database.transaction("media", "readwrite");
-    const store = transaction.objectStore("media");
-    const conflict = () => hp75StorageError("Another window saved this HP-75’s media.");
-    const failed = () => hp75StorageError("The browser could not save HP-75 media.");
+    const base = hp75Revision;
     const kept = record => {
       if (record.saveId !== id + "/" + record.revision) return conflict();
       hp75Revision = record.revision;
@@ -215,38 +237,35 @@ function saveHp75Media(closing = false) {
       const after = hp75Closing?.id || hp75Saving;
       const order = (hp75Closing?.order || 0) + 1;
       hp75Closing = {id, order};
-      store.add({base: hp75Revision, after, changes, id}, [stateKey, hp75Revision, order, after]);
-      transaction.onabort = () => {
-        if (hp75Closing?.id === id) hp75Closing = null;
-        if (transaction.error?.name === "ConstraintError") conflict();
-        else failed();
-      };
-      transaction.oncomplete = async () => {
+      try {
+        await hp75Transaction(store => {
+          store.add({base, after, changes, id}, [stateKey, base, order, after]);
+          store.transaction.commit?.();
+        });
         // A hidden page is still alive. Check its save now, as reopening would.
         if (hp75Closing?.id !== id) return;
-        try {
-          const saved = await storedHp75Media();
-          if (hp75Closing?.id === id) kept(saved);
-        } catch { failed(); }
+        const saved = await storedHp75Media();
+        if (hp75Closing?.id === id) kept(saved);
+      } finally {
         if (hp75Closing?.id === id) hp75Closing = null;
-      };
-      transaction.commit?.();
+      }
     } else {
       hp75Saving = id;
-      let record;
-      readHp75Media(store, saved => {
-        if (saved.revision !== hp75Revision) return conflict();
-        record = hp75Record(saved, changes, id);
-        store.put(record, stateKey);
-      });
-      transaction.oncomplete = () => {
-        hp75Saving = "";
+      try {
+        const record = await hp75Transaction((store, done) => readHp75Media(store, saved => {
+          if (saved.revision !== base) return conflict();
+          const next = hp75Record(saved, changes, id);
+          store.put(next, stateKey);
+          done(next);
+        }));
         if (record && record.revision > hp75Revision) kept(record);
-      };
-      transaction.onabort = () => { hp75Saving = ""; failed(); };
+      } finally {
+        hp75Saving = "";
+      }
     }
-  } catch {
-    hp75StorageError("The browser could not save HP-75 media.");
+  } catch (error) {
+    if (error?.name === "ConstraintError") conflict();
+    else hp75StorageError("The browser could not save HP-75 media.");
   }
 }
 // Save as soon as the HP-75 pauses its writing; while it never does, every 750 ms.
@@ -256,7 +275,7 @@ function hp75MediaTimer() {
     hp75Notice(message);
     notice(message);
   }
-  if (hp75StorageBlocked || hp75Saving || hp75Closing || !hp75Database) return;
+  if (hp75StorageBlocked || hp75Saving || hp75Closing) return;
   const now = performance.now();
   const seen = JSON.stringify([...hp75Changes(false)].map(([index, {stamp}]) => [index, stamp]));
   if (seen === "[]") { hp75ChangedAt = 0; return; }
