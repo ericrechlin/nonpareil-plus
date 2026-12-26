@@ -9,9 +9,9 @@ The DMG name is fixed. VERSION is written into the app's Info.plist. The payload
 Windows ZIP's (tools/package_native.py): README, the notices of tools/release_notices.py,
 the faceplates and calculators of runtime_layout.py, the card pacs, the Program Library
 and the keyboard overlays. Data lives in Contents/Resources so the bundled program finds
-it at ../Resources/faceplates. Qt is copied in by macdeployqt from the official universal
-kit. The bundle is ad-hoc signed so it runs on this Mac; Developer ID and notarization
-are out of scope.
+it at ../Resources/faceplates. The app icon is generated from native/macos/icon.png. Qt is copied
+in by macdeployqt from the official universal kit. The bundle is ad-hoc signed so it runs
+on this Mac; Developer ID and notarization are out of scope.
 
 While the official kit and the toolchain still provide x86_64, the program and the
 bundled Qt must be universal (arm64 and x86_64). When they no longer do, a host-arch
@@ -41,6 +41,7 @@ from package_native import keyboard_overlays  # noqa: E402
 
 PROGRAM = 'nonpareil-plus'
 APP_NAME = 'Nonpareil+'
+ICON_FILE = 'Nonpareil+.icns'
 DMG_NAME = 'nonpareil-plus.dmg'
 BUNDLE_ID = 'com.nonpareil-plus'
 MIN_MACOS = '14.4'
@@ -169,6 +170,7 @@ def info_plist(source=ROOT):
         'CFBundleDevelopmentRegion': 'en',
         'CFBundleDisplayName': APP_NAME,
         'CFBundleExecutable': PROGRAM,
+        'CFBundleIconFile': 'Nonpareil+',
         'CFBundleIdentifier': BUNDLE_ID,
         'CFBundleInfoDictionaryVersion': '6.0',
         'CFBundleName': APP_NAME,
@@ -228,6 +230,16 @@ def assemble_app(exe, files, app, universal=True):
     (app / 'Contents' / 'Info.plist').write_bytes(plistlib.dumps(info_plist(), sort_keys=True))
     (app / 'Contents' / 'PkgInfo').write_bytes(b'APPL????')
     write_tree(files, resources)
+    master = ROOT / 'native' / 'macos' / 'icon.png'
+    if not master.is_file():
+        raise ValueError(f'Missing macOS icon master: {master}')
+    with tempfile.TemporaryDirectory(prefix='np-macos-icon-') as icon_tmp:
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'macos_iconset.py'),
+                        '--out', icon_tmp], check=True)
+        icon = Path(icon_tmp) / ICON_FILE
+        if not icon.is_file():
+            raise ValueError(f'Missing macOS icon: {icon}')
+        shutil.copyfile(icon, resources / ICON_FILE)
     check_exe(program, universal)
     return app
 
