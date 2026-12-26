@@ -481,8 +481,18 @@ QString MainWindow::autosavePath(const QString &model) const {
 // The periodic save waits while a key is held, ten seconds at most (np_state_save_free), and while a card is in use.
 void MainWindow::autosaveDue() {
   if (changesAsking_ || paperAsking_ || stateAsking_ || !option(NPQ_OPT_AUTOSAVE) || !face_->app()) return;
-  if (npq_save_free(face_->app(), static_cast<unsigned long long>(clock_.elapsed()))) autosaveNow();
-  else autosaveAgain_.start();
+  if (!npq_save_free(face_->app(), static_cast<unsigned long long>(clock_.elapsed()))) {
+    autosaveAgain_.start();
+    return;
+  }
+  if (!autosaveNow() && !autosaveFailed_) {
+    autosaveFailed_ = true;
+    const QString model = modelId();
+    const QString path = companion_ ? companionPath(model) : autosavePath(model);
+    notice(tr("Autosave"), tr("Automatic recovery save failed. The previous snapshot is preserved. "
+                              "Check the free space and the folder %1. Saving will be tried again in one minute.")
+                              .arg(QDir::toNativeSeparators(QFileInfo(path).absolutePath())), true);
+  }
 }
 
 // A key that is held stays so, and is not down in the file; the previous file is kept when a save fails.
@@ -490,6 +500,7 @@ bool MainWindow::autosaveNow() {
   if (!face_->app() || !npq_save_ready(face_->app())) return false;
   const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   if (!saveUnder(companion_ ? companionPath(model) : autosavePath(model), true)) return false;
+  autosaveFailed_ = false;
   if (!companion_) npq_set_saved(face_->app());   // a companion's file is not offered again: the question at close stays
   return true;
 }
@@ -2571,6 +2582,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
   applyOrientation();
   applyViewChoices();
   const QString id = QString::fromUtf8(npq_loaded_model(face_->app()));
+  autosaveFailed_ = false;
   unopened_ = QStringList{autosavePath(id), savedStatePath(id), companionPath(id)};
   unopened_.removeIf([](const QString &held) { return !QFileInfo::exists(held); });
   resumePaper();

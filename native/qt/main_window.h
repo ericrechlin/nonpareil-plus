@@ -294,6 +294,7 @@ private:
   QString currentKml_;
   QTimer timer_;
   QTimer autosaveTimer_;
+  bool autosaveFailed_ = false;   // warned once, until a save succeeds
   QTimer autosaveAgain_;   // a key was held when it was due
   bool debugPacs_ = false;
   QElapsedTimer clock_;

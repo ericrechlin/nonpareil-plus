@@ -3075,6 +3075,7 @@ static void checkResetStays(const QString &root) {
 }
 
 static void checkFirmwareSaves(const QString &root) {
+  const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   {   // The LP board can run an HP-25 or an HP-27. Its files still belong to the HP-25C.
     npq::MainWindow w(root);
     const bool automatic = w.option(NPQ_OPT_AUTOSAVE), exit = w.option(NPQ_OPT_EXIT_SAVE);
@@ -3082,7 +3083,6 @@ static void checkFirmwareSaves(const QString &root) {
     w.setOption(NPQ_OPT_EXIT_SAVE, true);
     const QString host = catalogPath("/25c-adaptive/25c.kml");
     const QString plain = catalogPath("/25-adaptive/25.kml");
-    const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
     w.show();
     CHECK(w.openFresh(plain), "no HP-25");
     run(w.face(), 0.5);
@@ -3146,8 +3146,43 @@ static void checkFirmwareSaves(const QString &root) {
   m.chooseFirmware(now == "15c-ce" ? "15c" : "15c-ce", false);
   g_expectSettings = false;
   CHECK(QString::fromUtf8(npq_firmware_current(m.face()->app())) == now, "the firmware changed though the Auto Save failed");
-  QFile::remove(folder);
-  QDir().rename(folder + ".away", folder);
+  const QString saved35 = m.savedStatePath("35");
+  const QByteArray previous = read(saved35);
+  for (int i = 0; i < 2; i++) {
+    m.autosaveDue();
+    m.autosaveDue();
+    const auto warnings = m.findChildren<QMessageBox *>("Autosave");
+    CHECK(warnings.size() == 1, "two failed periodic saves gave %d warnings", int(warnings.size()));
+    for (auto *box : warnings) delete box;
+    if (i) {
+      m.setOption(NPQ_OPT_AUTOSAVE, false);
+      CHECK(m.openFresh(catalogPath("/35/35.kml")), "cannot open a different calculator");
+      // An unused fresh calculator leaves an earlier session alone and has nothing to save.
+      run(m.face(), 0.5);
+      press(m.face(), Qt::Key_4, "4", 13);
+      run(m.face(), 0.3);
+      CHECK(npq_used(m.face()->app()), "the HP-35 missed the key");
+      m.setOption(NPQ_OPT_AUTOSAVE, true);
+      m.autosaveDue();
+      const auto other = m.findChildren<QMessageBox *>("Autosave");
+      CHECK(other.size() == 1, "the other calculator's first failed save was silent");
+      for (auto *box : other) delete box;
+    }
+    CHECK(QFile::remove(folder) && QDir().rename(folder + ".away", folder), "could not restore the autosave folder");
+    m.autosaveDue();
+    CHECK(QFileInfo(m.autosavePath(i ? "35" : "15c")).size() > 0, "periodic saving did not resume");
+    if (i && !previous.isEmpty()) {
+      const QDir dir = QFileInfo(saved35).dir();
+      bool kept = false;
+      for (const QString &name : dir.entryList({"35-kept-*.nst"}, QDir::Files))
+        if (read(dir.filePath(name)) == previous) kept = true;
+      CHECK(kept, "the earlier HP-35 session was lost");
+    }
+    if (!i) {
+      CHECK(QDir().rename(folder, folder + ".away") && block.open(QIODevice::WriteOnly), "could not block autosave again");
+      block.close();
+    }
+  }
   m.setOption(NPQ_OPT_AUTOSAVE, autosave);
   m.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
 }
