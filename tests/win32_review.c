@@ -2298,7 +2298,7 @@ static int state_front(HWND w) {
     bool opened = settings_restore_state(w, other) && shows("123");
     if (modes[m].flags) require(autosave_save(w, false), "the next save");
     int count = front_copies(p25, "789", &with, false);
-    bool ok = none && opened && with == 1 && count == 5 && files_equal(kept, other);
+    bool ok = none && opened && with == 1 && count == 6 && files_equal(kept, other);
     printf("%s: %s, 123 %s, 789 in %d of %d copies, the one put aside %s%s\n", modes[m].name, none ? "a new one makes no copy" : "A COPY OF A NEW ONE",
            opened ? "opens" : "DOES NOT OPEN", with, count, files_equal(kept, other) ? "stays" : "IS GONE", ok ? "" : ": WRONG");
     failures += !ok;

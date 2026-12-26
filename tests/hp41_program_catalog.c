@@ -109,7 +109,11 @@ int main(int argc, char **argv) {
       CHECK(np_hp41_import_raw_bytes(a, next, sizeof next));
       memcpy(want, card, length);
       memcpy(want + length, next, sizeof next);
-      size_t total = np_hp41_all_program_bytes(a, got, sizeof got), place = 0;
+      size_t total = np_hp41_all_program_bytes(a, got, sizeof got), place = 0, spare = 0;
+      /* Nulls that no instruction owns may stay before the END; the calculator skips them until it packs. */
+      while (length - 3 + spare < total && !got[length - 3 + spare]) spare++;
+      memmove(got + length - 3, got + length - 3 + spare, total - (length - 3 + spare));
+      total -= spare;
       bool same = total == length + sizeof next;
       for (; same && place < total; place++) {   /* the distance to the label before is the calculator's */
         const bool link = place + 1 >= length - 3 && (want[place] & 0xf0) == 0xc0 && place + 2 < total;
