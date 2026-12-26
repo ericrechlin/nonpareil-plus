@@ -1286,11 +1286,19 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
  }
  /** What Save state wrote, for Restore state. The automatic save has a file of its own and never writes here. */
  private File savedStateFile(String forModel){return new File(getFilesDir(),"saved-states/"+forModel+".nst");}
+ private String refusedKey(File file){return "refused-state/"+file.getAbsolutePath();}
  private void saveState(){
   File file=savedStateFile(model);
+  if(file.exists()&&getPreferences(0).getBoolean(refusedKey(file),false)){
+   try{
+    StateBackups.setAside(getFilesDir(),model,file);
+    message("The state that could not be restored is kept under Open state…");
+   }catch(IOException ex){message("Cannot keep the previous state. Save as a file instead.");return;}
+  }
   if(!file.getParentFile().isDirectory()&&!file.getParentFile().mkdirs()||!state(handle,file.getPath(),true)){
    Toast.makeText(this,"Cannot save state. The previous state file was preserved.",Toast.LENGTH_LONG).show();return;
   }
+  getPreferences(0).edit().remove(refusedKey(file)).apply();
   save();
  }
  /** The calculator in front opened with what was saved of it, or with a state file. */
@@ -1306,8 +1314,11 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
  private void savedReplacement(){
   if(pendingBackups.isEmpty())return;
   // state() has flushed, synced and renamed the file. Check that we can read it back for this model.
-  if(model.equals(stateCalculator(new File(statePath()))))
+  if(model.equals(stateCalculator(new File(statePath())))){
+   for(File file:StateBackups.list(getFilesDir(),model))
+    if(getPreferences(0).getBoolean(refusedKey(file),false))pendingBackups.add(file);
    StateBackups.prune(getFilesDir(),model,pendingBackups.toArray(new File[0]));
+  }
   pendingBackups.clear();
  }
  private void stateOpened(byte[] state,File backup,File source){
@@ -1318,6 +1329,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   holdsSaved=true;openedState=state;setSaved(handle);
   if(backup!=null)pendingBackups.add(backup);
   if(getFilesDir().equals(source.getParentFile()))pendingBackups.add(source);
+  getPreferences(0).edit().remove(refusedKey(source)).apply();
   modulesChanged();showStateNotice(stateNotice());
  }
  /** What the calculator in front holds, before a file takes its place: a backup, which Open state… offers.
@@ -1556,6 +1568,7 @@ private boolean selectTimed(String next){
  /** A state this app keeps for itself has no other way out: it can be saved as a file. */
  private void restoreFailed(File file){
   if(!file.getPath().startsWith(getFilesDir().getPath()+"/")){restoreFailed();return;}
+  getPreferences(0).edit().putBoolean(refusedKey(file),true).commit();
   dialogs.builder().setMessage(RESTORE_FAILED).setPositiveButton("OK",null)
    .setNeutralButton("Save it as a file…",(d,w)->{
     try{

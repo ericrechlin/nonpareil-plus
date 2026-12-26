@@ -463,6 +463,30 @@ public class ActivitySessionTest {
         }
     }
 
+    @Test public void refusedManualStateSurvivesNextSave() throws Exception {
+        MainActivity a = prepared("41cx").create().start().resume().get();
+        Path files = a.getFilesDir().toPath(), module = Files.copy(PRINTER, files.resolve("user.mod"));
+        long h = a.registerHandle();
+        assertNull(MainActivity.moduleInstall(h, module.toString(), 1));
+        MainActivity.pause(h, true);
+        MainActivity.memoryAction(h, 5, 0, 0, "KEEP");
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(2));
+        Path manual = files.resolve("saved-states/41cx.nst");
+        byte[] original = Files.readAllBytes(manual);
+        assertNull(MainActivity.moduleRemoveChecked(h, 1));
+        Path offline = Files.move(module, files.resolve("offline.mod"));
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(3));
+        assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing());
+        ShadowAlertDialog.getLatestAlertDialog().dismiss();
+        MainActivity.memoryAction(h, 5, 0, 0, "NEW");
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(2));
+        Files.move(offline, module);
+        java.io.File[] kept = StateBackups.list(a.getFilesDir(), "41cx");
+        assertEquals("missing refused manual save", 1, kept.length);
+        org.junit.Assert.assertArrayEquals(original, Files.readAllBytes(kept[0].toPath()));
+        assertEquals("KEEP", savedAlpha(files.resolve("faceplates/41cx-adaptive/41cx.kml"), kept[0].toPath()));
+    }
+
     @Test public void recoverableSessionSurvivesFailedStartupAndPause() throws Exception {
         ActivityController<MainActivity> controller = prepared("41cx");
         Path files = controller.get().getFilesDir().toPath();

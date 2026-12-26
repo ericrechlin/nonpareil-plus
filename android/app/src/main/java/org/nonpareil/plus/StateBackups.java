@@ -13,6 +13,16 @@ final class StateBackups {
  private static final String SAVED="-saved-",REPLACED="-replaced-";
  static File ofStartFresh(File folder,String model)throws IOException{return reserve(folder,model,SAVED);}
  static File ofOpenState(File folder,String model)throws IOException{return reserve(folder,model,REPLACED);}
+ static void setAside(File folder,String model,File source)throws IOException{
+  File copy=ofStartFresh(folder,model);
+  try(java.io.FileInputStream in=new java.io.FileInputStream(source);
+      java.io.FileOutputStream out=new java.io.FileOutputStream(copy)){
+   byte[] buffer=new byte[65536];int count;
+   while((count=in.read(buffer))!=-1)out.write(buffer,0,count);
+   out.getFD().sync();
+   if(copy.length()!=source.length())throw new IOException("Incomplete backup");
+  }catch(IOException ex){copy.delete();throw ex;}
+ }
 
  // Older versions used random decimal suffixes. Only n followed by our serial is ordered.
  private static long number(File file,String model){
