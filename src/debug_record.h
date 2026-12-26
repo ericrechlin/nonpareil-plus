@@ -92,6 +92,7 @@ bool sim_program_cycle(sim_t *sim, sim_program_position at);
 uint64_t sim_program_storage_version(sim_t *sim);
 sim_program_position sim_program_position_now(sim_t *sim);
 sim_program_position sim_program_display_position(sim_t *sim);
+bool sim_program_at_step(sim_t *sim);
 bool sim_program_has_return(sim_t *sim);
 bool sim_program_arm(sim_t *sim, sim_program_command command, sim_program_position target);
 bool sim_program_observe(sim_t *sim, addr_t pc);
