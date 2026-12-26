@@ -652,6 +652,24 @@ static void op_goto (sim_t *sim, int opcode)
 
 // ---- per-instruction hardware update ---------------------------------
 
+/* The last occurrence of the daily alarm must lie in (previous, now].
+   A pause can skip its exact second, even across midnight. */
+static bool alarm_due (const cricket_cpu_reg_t *r, int64_t previous, int64_t now)
+{
+  for (int i = 0; i < 6; i++)
+    if (r->al[i] > 9)
+      return false;
+  int hour = 10 * r->al[5] + r->al[4];
+  int minute = 10 * r->al[3] + r->al[2];
+  int second = 10 * r->al[1] + r->al[0];
+  if (hour >= 24 || minute >= 60 || second >= 60)
+    return false;
+  int64_t since = (now - (hour * 3600 + minute * 60 + second)) % 86400;
+  if (since < 0)
+    since += 86400;
+  return now - since > previous;
+}
+
 /* runs every cycle: keeps the clock, wakeup, alarm compare and
  * stopwatch live even while the core sleeps */
 static void cricket_update_hardware (sim_t *sim)
@@ -663,6 +681,9 @@ static void cricket_update_hardware (sim_t *sim)
       int64_t second = (int64_t) floor (watch_seconds (sim, r));
       if (second != REG (last_second))
 	{
+	  /* On the first sample after setting a test clock or restoring a
+	     watch there is no earlier sample to compare. */
+	  int64_t previous = REG (last_hour) == -1 ? second - 1 : REG (last_second);
 	  REG (last_second) = second;
 	  /* keep the serialized frozen origin current so a state save
            mid-run resumes from this second, not the original freeze */
@@ -678,20 +699,13 @@ static void cricket_update_hardware (sim_t *sim)
 	    REG (wakeup_pending) = true;    /* armed: WAKEUP every second */
 	  if (REG (c) [11] == 3)
 	    clock_to_display (r);           /* clock displayed: refresh */
-	  if (REG (alarm_active))
+	  if (REG (alarm_active) && alarm_due (r, previous, second))
 	    {
-	      bool match = true;
-	      for (int i = 0; i < 6; i++)
-		if (REG (cl) [i] != REG (al) [i])
-		  { match = false; break; }
-	      if (match)
-		{
-		  REG (alarm_active) = false;
+	      REG (alarm_active) = false;
 #ifdef NP_NATIVE
-                  sim_debug_event(sim, SIM_WATCH_ALARM);
+	      sim_debug_event(sim, SIM_WATCH_ALARM);
 #endif
-		  cricket_beep (sim);
-		}
+	      cricket_beep (sim);
 	    }
 	}
     }

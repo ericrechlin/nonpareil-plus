@@ -124,6 +124,22 @@ int main(int argc,char**argv) {
     CHECK(r->sw[2]==6 && r->beep_count==beeps+1);
     r->sw_started=false;
   }
+  /* Advance the existing sample, as after a brief suspension. */
+  for(int hour=0;hour<=11;hour+=11) {
+    cricket_set_frozen_clock(a->sim,86400+hour*3600-1);
+    sim_advance(a->sim,1);
+    digits(r->al,hour ? 0x110000 : 0);
+    r->alarm_active=true;
+    unsigned beeps=r->beep_count;
+    r->frozen_base_seconds+=2;sim_advance(a->sim,1);
+    CHECK(!r->alarm_active && r->beep_count==beeps+1);
+    r->frozen_base_seconds+=86399;sim_advance(a->sim,1);
+    CHECK(!r->alarm_active && r->beep_count==beeps+1);
+    r->alarm_active=true;
+    r->frozen_base_seconds-=86400;sim_advance(a->sim,1);
+    CHECK(r->alarm_active && r->beep_count==beeps+1);
+    r->alarm_active=false;
+  }
   sim_debug_record *record=sim_record_open(a->sim);
   CHECK(record);
   record->event_mask=SIM_WATCH_WAKE;
