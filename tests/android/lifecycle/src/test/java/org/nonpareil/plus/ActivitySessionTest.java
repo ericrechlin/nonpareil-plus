@@ -289,6 +289,19 @@ public class ActivitySessionTest {
         assertEquals("NOTES", MainActivity.memoryAction(h, 7, 0, 0, null));
     }
 
+    @Test public void revokedCardAccessLeavesCalculatorIntact() throws Exception {
+        MainActivity a = prepared("41cv").create().start().resume().get();
+        MainActivity.pause(a.registerHandle(), true);
+        MainActivity.memoryAction(a.registerHandle(), 5, 0, 0, "KEEP");
+        Uri bad = Uri.parse("content://test/program.raw");
+        Shadows.shadowOf(a.getContentResolver()).registerInputStream(bad, new java.io.InputStream() {
+            @Override public int read() { throw new SecurityException("revoked"); }
+        });
+        a.onActivityResult(113, Activity.RESULT_OK, new Intent().setData(bad));
+        assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing());
+        assertEquals("KEEP", MainActivity.memoryAction(a.registerHandle(), 7, 0, 0, null));
+    }
+
     @Test public void readCardWarnsBeforePickingEvenWithoutAReader() throws Exception {
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));

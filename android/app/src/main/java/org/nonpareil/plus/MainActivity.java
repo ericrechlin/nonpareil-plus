@@ -4708,6 +4708,11 @@ private void installBundle(android.net.Uri uri){
    message("No app here opens or saves files.");
   }
  }
+ private InputStream pickedInput(Intent data)throws IOException{
+  InputStream in=getContentResolver().openInputStream(data.getData());
+  if(in==null)throw new IOException("Cannot open the selected file.");
+  return in;
+ }
  @Override protected void onActivityResult(int request,int result,Intent data){
   // A single BASIC listing can start typing into the ROM without another dialog.
   if(handle==0||request==REQUEST_HP75_LOAD&&!resumed){
@@ -4732,7 +4737,7 @@ private void installBundle(android.net.Uri uri){
    if(request==REQUEST_SAVE_STATE||request==REQUEST_OPEN_STATE){statePicked(request,data.getData());return;}
    if(request==100||request==103||request==105||request==107){
     File target=new File(getCacheDir(),"insert-card.xml");
-    try(InputStream in=getContentResolver().openInputStream(data.getData());OutputStream out=new FileOutputStream(target)){
+    try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(target)){
      byte[] b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>(request==107?64*1024*1024:65536))throw new IOException("File too large");out.write(b,0,n);}
     }
     if(request==107){importV41(target);}
@@ -4741,7 +4746,7 @@ private void installBundle(android.net.Uri uri){
     else {cardLibrary.clearActive(model);if(!card(handle,target.getPath(),0))message("Cannot insert this card: invalid format or reader busy. The transaction may have changed calculator state.");}
    }else if(request==115){   // Browse... for an overlay file
     ByteArrayOutputStream bytes=new ByteArrayOutputStream();
-    try(InputStream in=getContentResolver().openInputStream(data.getData())){
+    try(InputStream in=pickedInput(data)){
      byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){if(bytes.size()+n>8*1024*1024)throw new IOException("An overlay file is at most 8 MB of text.");bytes.write(b,0,n);}
     }
     String error=overlayChooseText(handle,bytes.toByteArray());
@@ -4749,7 +4754,7 @@ private void installBundle(android.net.Uri uri){
     if(view!=null)view.invalidate();
    }else if(request==116){
     File track=new File(getCacheDir(),"hp41-insert-track.xml");
-    try(InputStream in=getContentResolver().openInputStream(data.getData());OutputStream out=new FileOutputStream(track)){
+    try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(track)){
      byte[] b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>65536)throw new IOException("Data track file too large");out.write(b,0,n);}
     }
     String trackResult=hp41DataTrack(handle,track.getPath(),false);
@@ -4758,11 +4763,12 @@ private void installBundle(android.net.Uri uri){
    }else if(request==117){
     try(InputStream in=new FileInputStream(new File(getCacheDir(),"hp41-data-track.xml"));
         OutputStream out=getContentResolver().openOutputStream(data.getData(),"wt")){
+     if(out==null)throw new IOException("Cannot open destination");
      byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);
     }
    }else if(request==113){
     File raw=new File(getCacheDir(),"card-read.raw");
-    try(InputStream in=getContentResolver().openInputStream(data.getData());OutputStream out=new FileOutputStream(raw)){
+    try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(raw)){
      byte[] b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>1024*1024)throw new IOException("File too large for a program card dump");out.write(b,0,n);}
     }
     finishReadCard41(raw);
@@ -4775,16 +4781,16 @@ private void installBundle(android.net.Uri uri){
     String name=displayName(data.getData());
     boolean rom=name!=null&&name.toLowerCase(Locale.ROOT).endsWith(".rom");
     File target=rom?File.createTempFile("picked-",".rom",getCacheDir()):File.createTempFile("module-",".mod",getFilesDir());
-    try(InputStream in=getContentResolver().openInputStream(data.getData());OutputStream out=new FileOutputStream(target)){
+    try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(target)){
       byte[]b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>8*1024*1024)throw new IOException("Module too large");out.write(b,0,n);}
-    }
+    }catch(IOException|SecurityException ex){target.delete();throw ex;}
     if(rom)modules.installRom(port,target.getPath(),name,0);
     else modules.install(port,target.getPath(),true);
    }else if(request==102){
     File target=File.createTempFile("module-",".mod",getFilesDir());
-    try(InputStream in=getContentResolver().openInputStream(data.getData());OutputStream out=new FileOutputStream(target)){
+    try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(target)){
       byte[]b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>8*1024*1024)throw new IOException("Module too large");out.write(b,0,n);}
-    }
+    }catch(IOException|SecurityException ex){target.delete();throw ex;}
     String error=moduleLoadChecked(handle,target.getPath());
     if(error!=null){target.delete();message(error);}
     else modulesChanged();
@@ -4793,7 +4799,7 @@ private void installBundle(android.net.Uri uri){
      if(out==null)throw new IOException("Cannot open destination");byte[]b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);
     }
    }
-  }catch(IOException ex){message(ex.toString());}
+  }catch(IOException|SecurityException ex){message("Cannot access the selected file. "+ex.getMessage());}
  }
 /** Panamatik's voltage and temperature displays show the battery's, from the system's sticky
  *  battery broadcast (no permission). EXTRA_VOLTAGE is in millivolts (a few old devices give
