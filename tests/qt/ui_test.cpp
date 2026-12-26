@@ -2691,6 +2691,18 @@ static void checkLaunchExtras(const QString &root) {
 
 // Tools > HP-75 HP-IL Devices: the drives, the printer and DOSLINK, applied at once to the open HP-75 and kept for the next.
 static void checkHpilDevices(const QString &root) {
+  QKeyEvent upper(QEvent::KeyPress, Qt::Key_A, Qt::ShiftModifier, "A");
+  QKeyEvent lower(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, "a");
+  CHECK(npq::hostKey(&upper, true) == 'A' && npq::hostKey(&lower, true) == 'a', "the HP-75 lost the case of Aa");
+  CHECK(npq::hostKey(&upper, false) == 'a', "other calculators still need their lowercase key codes");
+#ifdef Q_OS_MACOS
+  QKeyEvent on(QEvent::KeyPress, Qt::Key_CapsLock, Qt::NoModifier, 0, 57, 0x10000);
+  QKeyEvent off(QEvent::KeyRelease, Qt::Key_CapsLock, Qt::NoModifier, 0, 57, 0);
+#else
+  QKeyEvent on(QEvent::KeyPress, Qt::Key_CapsLock, Qt::NoModifier, 66, 0, 0);
+  QKeyEvent off(QEvent::KeyPress, Qt::Key_CapsLock, Qt::NoModifier, 66, 0, 2);
+#endif
+  CHECK(npq::hostKey(&on, true) == 0x1302 && npq::hostKey(&off, true) == 0x1303, "Caps Lock did not send both LOCK commands");
   const QString p75 = catalogPath("/75c-adaptive/75c.kml"), p15 = catalogPath("/15c-adaptive/15c.kml");
   CHECK(!p75.isEmpty() && !p15.isEmpty(), "the HP-75 and HP-15C faces are needed");
   if (p75.isEmpty() || p15.isEmpty()) return;

@@ -588,6 +588,16 @@ void FaceWidget::keyReleaseEvent(QKeyEvent *e) {
   if (!app_ || e->isAutoRepeat()) { e->accept(); return; }
   if (speedHoldKey(e, false)) { e->accept(); return; }
   const int source = keySource(e);
+#ifdef Q_OS_MACOS
+  if (e->key() == Qt::Key_CapsLock && npq_is_hp75(app_)) {
+    // A release is the second toggle on macOS. Send LOCK as a separate stroke.
+    if (down_.remove(source)) npq_key_release(app_, source);
+    npq_key(app_, source, hostKey(e, true), true);
+    npq_key_release(app_, source);
+    e->accept();
+    return;
+  }
+#endif
   if (down_.remove(source)) npq_key_release(app_, source);
   else QWidget::keyReleaseEvent(e);
 }

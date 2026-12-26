@@ -32,7 +32,15 @@ int hostKey(const QKeyEvent *e, bool hp75) {
 #else
     if (key == Qt::Key_Control) return HostCtrl;
 #endif
-    if (key == Qt::Key_CapsLock) return HostCapsLock;
+    if (key == Qt::Key_CapsLock) {
+#ifdef Q_OS_MACOS
+      // Cocoa sends a press when Caps Lock becomes active and a release when it clears.
+      return e->type() == QEvent::KeyRelease ? HostCapsLockOff : HostCapsLock;
+#else
+      // The XKB Lock modifier describes the state *before* this press.
+      return (e->nativeModifiers() & 2u) ? HostCapsLockOff : HostCapsLock;
+#endif
+    }
     if (shift && !ctrl && key >= Qt::Key_F1 && key <= Qt::Key_F11) return HostShiftF1 + (key - Qt::Key_F1);
     if (ctrl && key == Qt::Key_Delete) return HostCtrlDelete;
     if (ctrl && key == Qt::Key_Backspace) return HostCtrlBackspace;
@@ -64,8 +72,8 @@ int hostKey(const QKeyEvent *e, bool hp75) {
   const QString text = e->text();
   if (!text.isEmpty()) {
     const ushort c = text.at(0).unicode();
-    // Printable keys are their character, letters lowercase (a Ctrl chord arrives as a control code).
-    if (c >= 33 && c < 127) return (c >= 'A' && c <= 'Z') ? c + 32 : c;
+    // The HP-75 types text as delivered. Other models map letters to key names.
+    if (c >= 33 && c < 127) return (!hp75 && c >= 'A' && c <= 'Z') ? c + 32 : c;
   }
   return 0;
 }
