@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "x11_window.h"
-#ifdef NPQ_XCB
+// A machine with libxcb may still have a Qt build without its X11 interface.
+#if defined(NPQ_XCB) && defined(QT_FEATURE_xcb) && QT_FEATURE_xcb == 1
 #include <QGuiApplication>
 #include <algorithm>
 #include <cstdlib>
