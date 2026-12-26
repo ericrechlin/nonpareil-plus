@@ -159,6 +159,8 @@ static int start(QApplication *gui) {
   }
   npq::MainWindow window(root);
   window.setSoundEnabled(!parser.isSet(quiet));
+  npq::FileOpener opener(&window);
+  app.installEventFilter(&opener);
   QStringList args = parser.positionalArguments();
   if (parser.isSet(model)) args.prepend(parser.value(model));
   if (!args.isEmpty()) {

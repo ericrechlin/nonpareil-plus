@@ -163,11 +163,22 @@ def payload(exe, calculators, source=ROOT, universal=True):
     return files
 
 
+def document_types():
+    """What the Finder offers this program for, as the Linux package does (tools/package_linux.py). Never the default for
+    a .kml, which is Google Earth's too."""
+    return [{'CFBundleTypeName': name, 'CFBundleTypeExtensions': [extension], 'CFBundleTypeRole': 'Editor',
+             'LSHandlerRank': rank}
+            for name, extension, rank in (('Nonpareil+ calculator state', 'nst', 'Owner'),
+                                          ('Nonpareil+ calculator skin', 'kml', 'Alternate'),
+                                          ('Nonpareil+ calculator configuration', 'lod', 'Alternate'))]
+
+
 def info_plist(source=ROOT):
     name, code = version_pair(source)
     return {
         'CFBundleDevelopmentRegion': 'en',
         'CFBundleDisplayName': APP_NAME,
+        'CFBundleDocumentTypes': document_types(),
         'CFBundleExecutable': PROGRAM,
         'CFBundleIdentifier': BUNDLE_ID,
         'CFBundleInfoDictionaryVersion': '6.0',

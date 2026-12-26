@@ -16,6 +16,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 }
 #include "host_keys.h"
 #include "settings.h"
+#include "instance.h"
 #include "main_window.h"
 #include "back_label_window.h"
 #include "program_memory_window.h"
@@ -45,6 +46,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QFileDialog>
+#include <QFileOpenEvent>
 #include <QMessageBox>
 #include <QPushButton>
 #include <csignal>
@@ -2669,6 +2671,34 @@ static void checkReplacedInFront(const QString &root) {
   for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
   QFile::remove(w.autosavePath("25"));
   QFile::remove(w.savedStatePath("25"));
+  w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
+  w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+}
+
+// A file opened in the macOS Finder arrives as an event: the window opens it, whatever has the focus.
+static void checkFileOpenEvent(const QString &root) {
+  const QString p35 = catalogPath("/35/35.kml"), p25 = catalogPath("/25/25.kml");
+  QTemporaryDir files;
+  const QString state = files.path() + "/from the finder.nst";
+  npq::MainWindow w(root);
+  w.show();
+  const bool autosaveWas = w.option(NPQ_OPT_AUTOSAVE), exitSaveWas = w.option(NPQ_OPT_EXIT_SAVE);
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  w.setOption(NPQ_OPT_EXIT_SAVE, false);
+  CHECK(w.openDocument(p35), "no HP-35");
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);
+  run(w.face(), 1);
+  CHECK(npq_state_save(w.face()->app(), state.toUtf8().constData()), "no state");
+  npq_set_saved(w.face()->app());
+  CHECK(w.openDocument(p25), "no HP-25");
+  npq::FileOpener opener(&w);
+  qApp->installEventFilter(&opener);
+  QFileOpenEvent event(state);
+  QApplication::sendEvent(qApp, &event);
+  for (int i = 0; i < 5; i++) QApplication::processEvents();
+  CHECK(!qstrcmp(npq_model(w.face()->app()), "35") && display(w.face()).contains("9"), "the file of the event is not open: '%s'", qPrintable(display(w.face())));
+  npq_set_saved(w.face()->app());
   w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
   w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
 }
@@ -6037,6 +6067,7 @@ int main(int argc, char **argv) {
   checkDefaults(root);
   checkFreshStart(root);
   checkReplacedInFront(root);
+  checkFileOpenEvent(root);
   checkReplacedState(root);
   checkHpilDevices(root);
   checkPaperFolder(root);

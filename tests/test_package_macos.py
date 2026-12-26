@@ -45,6 +45,8 @@ check(plist['CFBundleShortVersionString'] == name, 'Info.plist short version com
 check(plist['CFBundleVersion'] == str(code), 'Info.plist bundle version comes from VERSION code')
 check(plist['LSMinimumSystemVersion'] == '14.4', 'minimum macOS is 14.4')
 check(plist['CFBundleExecutable'] == 'nonpareil-plus', 'bundle executable name')
+check({t['CFBundleTypeExtensions'][0]: t['LSHandlerRank'] for t in plist['CFBundleDocumentTypes']} ==
+      {'nst': 'Owner', 'kml': 'Alternate', 'lod': 'Alternate'}, 'the Finder offers the app for its files')
 
 notices = pm.qt_notices()
 check(notices['LICENSES/Qt-LGPL-3.0.txt'] == pm.LGPL.read_bytes(), 'LGPL text is the vendored file')
