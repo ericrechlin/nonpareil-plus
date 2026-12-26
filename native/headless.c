@@ -23,6 +23,7 @@
 #define strncasecmp _strnicmp
 #else
 #include <strings.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #endif
 
@@ -840,6 +841,36 @@ static int clear_keycode(np_app *a, const key_profile_t *prof) {
   return 0;
 }
 
+static bool same_module_file(const char *left, const char *right) {
+  if (!left || !right) return false;
+  if (!strcmp(left, right)) return true;
+#ifdef _WIN32
+  char x[4096], y[4096];
+  DWORD nx = GetFullPathNameA(left, sizeof x, x, NULL);
+  DWORD ny = GetFullPathNameA(right, sizeof y, y, NULL);
+  return nx && nx < sizeof x && ny && ny < sizeof y && !strcasecmp(x, y);
+#else
+  struct stat x, y;
+  return !stat(left, &x) && !stat(right, &y) && x.st_dev == y.st_dev && x.st_ino == y.st_ino;
+#endif
+}
+
+/* The command line requests a configuration. Unlike the port editor, it must
+   neither replace another module nor move one that came back with a state. */
+static bool install_module(np_app *a, const mod_arg_t *mod, char *why, size_t size) {
+  for (int port = 1; port <= 4; port++) {
+    plugin_module_t *m = plugin_module_get_by_port(a->sim, port);
+    if (!m || !same_module_file(plugin_module_get_path(m), mod->path)) continue;
+    if (!mod->port || mod->port == port) return true;
+  }
+  int port = mod->port ? mod->port : next_free_port(a->sim);
+  if (port >= 1 && port <= 4 && plugin_module_get_by_port(a->sim, port)) {
+    if (why && size) snprintf(why, size, "Port %d is already in use.", port);
+    return false;
+  }
+  return port >= 1 && np_module_install(a, mod->path, port, why, size);
+}
+
 bool np_mod_install(np_app *a, const char *faces, const char *spec, char *why, size_t size) {
   mod_arg_t mod;
   memset(&mod, 0, sizeof mod);
@@ -856,8 +887,7 @@ bool np_mod_install(np_app *a, const char *faces, const char *spec, char *why, s
     free(mod.path);
     return false;
   }
-  int port = mod.port ? mod.port : next_free_port(a->sim);
-  bool ok = port >= 1 && np_module_install(a, mod.path, port, why, size);
+  bool ok = install_module(a, &mod, why, size);
   if (!ok && why && size && !why[0])
     snprintf(why, size, "Failed to load module '%s'.", spec);
   free(mod.path);
@@ -1068,14 +1098,13 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   }
 
   for (int i = 0; i < nmods; i++) {
-    int port = mods[i].port ? mods[i].port : next_free_port(a->sim);
     char why[160] = "";
     if (!resolve_mod_path(faces, &mods[i].path)) {
       fprintf(stderr, "headless: cannot find module '%s'\n", mods[i].path ? mods[i].path : "");
       status = 2;
       goto done;
     }
-    if (port < 1 || !np_module_install(a, mods[i].path, port, why, sizeof why)) {
+    if (!install_module(a, &mods[i], why, sizeof why)) {
       fprintf(stderr, "headless: failed to load module '%s'%s%s\n", mods[i].path,
               why[0] ? ": " : "", why);
       status = 2;

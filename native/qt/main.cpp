@@ -147,8 +147,7 @@ int main(int argc, char **argv) {
     window.openLastOrDefault();
   }
   window.setDebugPacs(parser.isSet(debugPacs));
-  if (!window.loadStartup(parser.values(startupMod), parser.values(startupProgram)))
-    return 2;
+  window.loadStartup(parser.values(startupMod), parser.values(startupProgram));
   window.show();
   if (parser.isSet(console)) window.startInDebugger();
   if (pipe(endPipe) == 0) {

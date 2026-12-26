@@ -63,5 +63,31 @@ r, png = shot("--console")   # alone: the HP-41CV, paused, with the debugger
 check(r.returncode == 0 and "Cannot open" not in r.stderr and len(png) > 5000, "--console alone: exit %d, %s" % (r.returncode, r.stderr.strip()[:200]))
 r, png = shot("--debug-pacs", "15c")
 check(r.returncode == 0 and len(png) > 5000, "--debug-pacs: exit %d, %s" % (r.returncode, r.stderr.strip()[:200]))
+
+
+with tempfile.TemporaryDirectory() as temp:
+    for option in ("--mod", "--program"):
+        for kind, data in (("folder", None), ("missing", None), ("empty", b""), ("cut", b"\xc0\0\xf7\0N"), ("large", b"A" * 262145)):
+            path = os.path.join(temp, kind + (".raw" if option == "--program" else ".mod"))
+            if kind == "folder":
+                os.mkdir(path)
+            elif data is not None:
+                with open(path, "wb") as f:
+                    f.write(data)
+            r = run("41cv", option, path, "--show")
+            check(r.returncode == 2 and r.stderr, "headless %s %s: %d" % (option, kind, r.returncode))
+            r, png = shot("41cv", option, path)
+            check(r.returncode == 0 and len(png) > 5000 and "nonpareil-plus:" in r.stderr,
+                  "window %s %s: %d %s" % (option, kind, r.returncode, r.stderr[:150]))
+# The 41CV above already has TIME. Repeating a launch must keep one copy of it.
+for module in ("TIME.MOD", "TIME.MOD:1", "TIME.MOD:2", "MATH.MOD:1"):
+    r, png = shot("41cv", "--mod", module)
+    refused = module in ("TIME.MOD:2", "MATH.MOD:1")
+    check(r.returncode == 0 and len(png) > 5000 and ("nonpareil-plus:" in r.stderr) == refused,
+          "repeat --mod %s: exit %d, %s" % (module, r.returncode, r.stderr[:200]))
+r = run("41cv", "--mod", "TIME.MOD:1", "--mod", "TIME.MOD", "--show")
+check(r.returncode == 0, "duplicate headless module: " + r.stderr)
+r = run("41c", "--mod", "MEM.MOD:1", "--mod", "MEM.MOD:2", "--mod", "MEM.MOD:2", "--show")
+check(r.returncode == 0, "two memory modules and a repeated second port: " + r.stderr)
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)

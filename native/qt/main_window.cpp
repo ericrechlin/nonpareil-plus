@@ -1143,8 +1143,9 @@ void MainWindow::startInDebugger() {
 
 bool MainWindow::loadStartup(const QStringList &mods, const QStringList &programs) {
   npq_app *a = face_->app();
-  auto fail = [](const QString &text) {
+  auto fail = [this](const QString &text) {
     std::fprintf(stderr, "nonpareil-plus: %s\n", qPrintable(text));
+    notice(tr("Command line"), text, true);
     return false;
   };
   if (!a) {
