@@ -250,7 +250,7 @@ QString MainWindow::savedStatePath(const QString &model) const {
 // Auto Save On Exit: the open calculator's state is kept per model and comes back when that model is opened.
 bool MainWindow::saveOnExit() {
   if (!face_->app() || !option(NPQ_OPT_EXIT_SAVE)) return true;
-  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   return saveUnder(companion_ ? companionPath(model) : savedStatePath(model), false);
 }
 
@@ -259,7 +259,7 @@ bool MainWindow::stateMayGo() {
   if (stateAsking_) return false;
   while (!saveOnExit()) {
     npq_app *const a = face_->app();
-    const QString model = QString::fromUtf8(npq_model(a));
+    const QString model = QString::fromUtf8(npq_loaded_model(a));
     QMessageBox box(QMessageBox::Warning, tr("Auto Save On Exit"),
                     tr("The HP-%1 cannot be saved in %2. Check the folder and the free space.\n\n"
                        "If you close without saving, its programs and data are lost.")
@@ -287,7 +287,7 @@ bool MainWindow::stateMayGo() {
 // a name of its own, which is never deleted: when it cannot be renamed, nothing is written. Nothing is written either as long
 // as nothing was done with the new calculator.
 bool MainWindow::saveUnder(const QString &path, bool automatic) {
-  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   const QString stamp = QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz");
   QStringList kept;
   QDir().mkpath(QFileInfo(path).absolutePath());
@@ -351,7 +351,7 @@ void MainWindow::savesOpened(const QString &path, const QDateTime &when) {
 QString MainWindow::newestKept() const {
   QFileInfo newest;
   if (!face_->app()) return QString();
-  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   for (const QString &path : {autosavePath(model), savedStatePath(model)})
     for (const QFileInfo &info : QFileInfo(path).dir().entryInfoList({model + "-kept-*.nst"}, QDir::Files))
       if (newest.filePath().isEmpty() || info.fileName() > newest.fileName()) newest = info;
@@ -368,10 +368,10 @@ QString MainWindow::paperPath(const QString &model) const {
 bool MainWindow::keepPaper(bool tell) {
   npq_app *a = face_->app();
   paperChangedAt_ = -1;
-  if (!a || !npq_has_paper(a) || !npq_known_model(npq_model(a))) return true;
+  if (!a || !npq_has_paper(a) || !npq_known_model(npq_loaded_model(a))) return true;
   const unsigned revision = npq_paper_revision(a);
   if (companion_) { paperKept_ = revision; return true; }   // the keeper's roll is not this window's to replace
-  const QString path = paperPath(QString::fromUtf8(npq_model(a)));
+  const QString path = paperPath(QString::fromUtf8(npq_loaded_model(a)));
   QDir().mkpath(QFileInfo(path).absolutePath());
   const bool kept = npq_paper_file(a, path.toUtf8().constData(), true), news = paperKept_ != revision;
   // A failed write waits for the next print, another calculator or the end: not for the next tick.
@@ -394,7 +394,7 @@ bool MainWindow::paperMayGo() {
     npq_app *const a = face_->app();
     if (keepPaper(false)) return true;
     paperFailed_ = true;   // said here
-    const QString model = QString::fromUtf8(npq_model(a));
+    const QString model = QString::fromUtf8(npq_loaded_model(a));
     QMessageBox box(QMessageBox::Warning, tr("Printer Paper"),
                     tr("The HP-%1's printer paper cannot be saved in %2. Check the folder and the free space.\n\n"
                        "If you continue without the paper, what is printed on it is lost.")
@@ -444,7 +444,7 @@ bool MainWindow::changesMayGo(bool closing, bool autosave) {
   if (!a || (closing && option(NPQ_OPT_EXIT_SAVE)) || !npq_changed(a)) return true;
   // A program that is running stays a change, but the file is of this moment. A second window's file is not offered again.
   if (!closing && autosave && option(NPQ_OPT_AUTOSAVE) && autosaveNow() && !companion_) return true;
-  const QString model = QString::fromUtf8(npq_model(a));
+  const QString model = QString::fromUtf8(npq_loaded_model(a));
   QMessageBox box(QMessageBox::Question, tr("Save Changes"),
                   tr("Do you want to save the changes to the HP-%1?\n\nIf you don't save, its programs and data are lost.\n\n"
                      "Settings > %2 saves without asking.").arg(model.toUpper(), closing ? tr("Auto Save On Exit") : tr("Auto Save Files")), QMessageBox::NoButton, this);
@@ -467,8 +467,8 @@ void MainWindow::resumePaper() {
   npq_app *a = face_->app();
   paperChangedAt_ = -1;
   if (!a) return;
-  if (npq_has_paper(a) && npq_known_model(npq_model(a)))
-    npq_paper_file(a, paperPath(QString::fromUtf8(npq_model(a))).toUtf8().constData(), false);
+  if (npq_has_paper(a) && npq_known_model(npq_loaded_model(a)))
+    npq_paper_file(a, paperPath(QString::fromUtf8(npq_loaded_model(a))).toUtf8().constData(), false);
   paperSaved_ = paperKept_ = npq_paper_revision(a);
 }
 
@@ -486,7 +486,7 @@ void MainWindow::autosaveDue() {
 // A key that is held stays so, and is not down in the file; the previous file is kept when a save fails.
 bool MainWindow::autosaveNow() {
   if (!face_->app() || !npq_save_ready(face_->app())) return false;
-  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   if (!saveUnder(companion_ ? companionPath(model) : autosavePath(model), true)) return false;
   if (!companion_) npq_set_saved(face_->app());   // a companion's file is not offered again: the question at close stays
   return true;
@@ -498,7 +498,7 @@ QString MainWindow::companionPath(const QString &model) const {
 
 void MainWindow::keeperFollow() {
   npq_app *a = face_->app();
-  const QString model = a && npq_known_model(npq_model(a)) ? QString::fromUtf8(npq_model(a)) : QString();
+  const QString model = a && npq_known_model(npq_loaded_model(a)) ? QString::fromUtf8(npq_loaded_model(a)) : QString();
   const bool was = companion_ && model == keeperModel_;
   npq_claim *next = model.isEmpty() ? nullptr : npq_claim_keeper(model.toUtf8().constData());
   npq_claim_release(keeper_);
@@ -1127,7 +1127,7 @@ void MainWindow::showCardLibrary() {
   cardLibrary_->activateWindow();
 }
 
-QString MainWindow::modelId() const { return face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString(); }
+QString MainWindow::modelId() const { return face_->app() ? QString::fromUtf8(npq_loaded_model(face_->app())) : QString(); }
 
 void MainWindow::bringForward() {
   if (isMinimized()) showNormal();
@@ -2193,8 +2193,8 @@ QString MainWindow::factoryResetFolder() const {
 // A fresh state of the model, kept as a recovery file first (np_factory_reset saves it before clearing anything).
 void MainWindow::factoryReset(bool ask) {
   npq_app *a = face_->app();
-  if (!a || !npq_known_model(npq_model(a))) return;
-  const QString model = QString::fromUtf8(npq_model(a));
+  if (!a || !npq_known_model(npq_loaded_model(a))) return;
+  const QString model = QString::fromUtf8(npq_loaded_model(a));
   if (ask && QMessageBox::warning(this, tr("Factory Reset"),
         tr("Clear programs, registers and plug-in modules on the HP-%1?\n\nThe current firmware, appearance and explicit state files are kept.")
           .arg(model.toUpper()), QMessageBox::Ok | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Ok) return;
@@ -2350,7 +2350,7 @@ void MainWindow::importDump() {
 
 bool MainWindow::importDumpFile(const QString &path) {
   // What is in the calculator is kept first, as for a state file; here also what is in no file yet, since nothing asks.
-  const QString model = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
+  const QString model = face_->app() ? QString::fromUtf8(npq_loaded_model(face_->app())) : QString();
   QString kept;
   if (face_->app() && (npq_used(face_->app()) || !latestState(model).isEmpty())) {
     const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
@@ -2405,7 +2405,7 @@ void MainWindow::applyTitle() {
 // The open calculator's own Auto Save or exit file when path is that file, which its next save replaces; empty for a file of the user's.
 QString MainWindow::ownStateFile(const QString &path) const {
   if (!face_->app()) return QString();
-  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   QStringList owned = {autosavePath(model), savedStatePath(model)};
   if (companion_) owned << companionPath(model);   // where a second window saves
   for (const QString &own : std::as_const(owned))
@@ -2421,7 +2421,7 @@ bool MainWindow::openDocument(const QString &path) {
     const QScopedValueRollback<bool> settled(changesSettled_, true);
     QString kept;   // of the calculator in front, when the state is for it: the next save replaces its files
     char stateKml[4096] = "", stateModel[64] = "";
-    const QString front = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
+    const QString front = face_->app() ? QString::fromUtf8(npq_loaded_model(face_->app())) : QString();
     const bool others = npq_state_calculator(path.toUtf8().constData(), stateKml, sizeof stateKml) &&
                         npq_kml_model(stateKml, stateModel, sizeof stateModel) && front != stateModel;
     if (face_->app() && !others && !keepReplaced(front, path, &kept)) {
@@ -2443,7 +2443,7 @@ bool MainWindow::openDocument(const QString &path) {
     char kml[4096] = "", model[64] = "";
     scanCatalog();
     if (!npq_state_calculator(path.toUtf8().constData(), kml, sizeof kml) || !npq_kml_model(kml, model, sizeof model) ||
-        (face_->app() && !qstrcmp(model, npq_model(face_->app())))) {
+        (face_->app() && !qstrcmp(model, npq_loaded_model(face_->app())))) {
       if (const QString own = ownStateFile(path); !own.isEmpty()) { setStateAside(tr("Open State"), own, why, false); return false; }
       error(tr("Open State"), face_->app() ? tr("Cannot open that state file: %1").arg(why)
                                            : tr("Cannot open that state file: its calculator is not among the installed ones."));
@@ -2489,7 +2489,7 @@ bool MainWindow::openDocument(const QString &path) {
 bool MainWindow::keepReplaced(const QString &model, const QString &opening, QString *copy) const {
   copy->clear();
   // While another window keeps this model, a window's own file is the companion's, and only that one is replaced.
-  const bool front = face_->app() && model == QString::fromUtf8(npq_model(face_->app()));   // then this window knows it
+  const bool front = face_->app() && model == QString::fromUtf8(npq_loaded_model(face_->app()));   // then this window knows it
   npq_claim *keeper = front ? nullptr : npq_claim_keeper(model.toUtf8().constData());
   const bool shared = front ? companion_ : !keeper;
   npq_claim_release(keeper);
@@ -2536,7 +2536,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
   currentKml_ = skin;
   applyOrientation();
   applyViewChoices();
-  const QString id = QString::fromUtf8(npq_model(face_->app()));
+  const QString id = QString::fromUtf8(npq_loaded_model(face_->app()));
   unopened_ = QStringList{autosavePath(id), savedStatePath(id), companionPath(id)};
   unopened_.removeIf([](const QString &held) { return !QFileInfo::exists(held); });
   resumePaper();
@@ -2547,7 +2547,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
   if (restoreSaved && option(NPQ_OPT_EXIT_SAVE)) {
     // With Auto Save Files on as well, the newer of the two: after a crash or a power cut that is the recovery autosave, and the
     // next periodic save would replace it. A Factory Reset after the exit save counts in either case.
-    const QString model = QString::fromUtf8(npq_model(face_->app()));
+    const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
     const QString saved = latestState(model, nullptr, nullptr, option(NPQ_OPT_AUTOSAVE));
     if (!saved.isEmpty() && QFileInfo::exists(saved)) {
       if (npq_state_restore(face_->app(), saved.toUtf8().constData())) {

@@ -82,7 +82,8 @@ bool npq_fit(npq_app *a, int width, int height);
    proportions): the faceplate is rendered at that size, so it stays sharp instead of being resampled afterwards. */
 bool npq_fit_stretched(npq_app *a, int width, int height);
 bool npq_draw(npq_app *a);                          /* true when the pixels changed and were repainted */
-const char *npq_model(const npq_app *a);
+const char *npq_model(const npq_app *a);         /* running model, including an LP guest */
+const char *npq_loaded_model(const npq_app *a);  /* model that owns the window and saved files */
 const char *npq_display_text(npq_app *a);           /* never NULL */
 /* Edit > Copy Display as Value, as Windows copies it: the display read as a number ('.' for the radix, E before an
    exponent, no digit grouping), or its text when it shows text. Returns 1 for a number, 2 for text, 0 for an empty

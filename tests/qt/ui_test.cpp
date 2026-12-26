@@ -2956,6 +2956,38 @@ static void checkResetStays(const QString &root) {
 }
 
 static void checkFirmwareSaves(const QString &root) {
+  {   // The LP board can run an HP-25 or an HP-27. Its files still belong to the HP-25C.
+    npq::MainWindow w(root);
+    const bool automatic = w.option(NPQ_OPT_AUTOSAVE), exit = w.option(NPQ_OPT_EXIT_SAVE);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    w.setOption(NPQ_OPT_EXIT_SAVE, true);
+    const QString host = catalogPath("/25c-adaptive/25c.kml");
+    const QString plain = catalogPath("/25-adaptive/25.kml");
+    const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+    w.show();
+    CHECK(w.openFresh(plain), "no HP-25");
+    run(w.face(), 0.5);
+    setR1(w, "7.25");
+    CHECK(w.saveOnExit(), "HP-25 did not save");
+    const QByteArray first = read(w.savedStatePath("25")), other = read(w.autosavePath("27"));
+    CHECK(!first.isEmpty() && w.openFresh(host), "no HP-25C");
+    w.chooseFirmware("25c-lp", false);
+    run(w.face(), 0.5);
+    press(w.face(), Qt::Key_4, "4", 16);
+    run(w.face(), 0.3);
+    CHECK(w.saveOnExit() && !read(w.savedStatePath("25c")).isEmpty() && read(w.savedStatePath("25")) == first,
+          "the HP-25C LP exit state replaced the HP-25's");
+    CHECK(npq_lp_switch_for_test(w.face()->app(), "HP-27E LP", false), "cannot switch to the HP-27E");
+    run(w.face(), 0.5);
+    CHECK(w.autosaveNow() && !read(w.autosavePath("25c")).isEmpty() && read(w.autosavePath("27")) == other,
+          "the HP-25C LP recovery file followed its guest calculator");
+    CHECK(w.openDocument(plain) && holds(w, "7.25"), "the HP-25's R1 was lost");
+    CHECK(w.openDocument(host) && QString::fromUtf8(npq_firmware_current(w.face()->app())) == "25c-lp",
+          "the HP-25C did not resume its LP firmware");
+    for (const QString &path : {w.savedStatePath("25"), w.savedStatePath("25c"), w.autosavePath("25c")}) QFile::remove(path);
+    w.setOption(NPQ_OPT_AUTOSAVE, automatic);
+    w.setOption(NPQ_OPT_EXIT_SAVE, exit);
+  }
   const QString p15 = catalogPath("/15c/15c.kml");
   npq::MainWindow m(root);
   const bool autosave = m.option(NPQ_OPT_AUTOSAVE), exitSave = m.option(NPQ_OPT_EXIT_SAVE);

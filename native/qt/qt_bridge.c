@@ -176,6 +176,7 @@ bool npq_fit_stretched(npq_app *a, int width, int height) {
 }
 bool npq_draw(npq_app *a) { return np_needs_draw(APP(a)) && np_render(APP(a)); }
 const char *npq_model(const npq_app *a) { return np_active_model(CAPP(a)); }
+const char *npq_loaded_model(const npq_app *a) { return CAPP(a)->kml->model; }
 const char *npq_display_text(npq_app *a) { const char *t = np_display_text(APP(a)); return t ? t : ""; }
 int npq_display_value(npq_app *a, char *out, size_t size) { return a ? (int)np_display_value(APP(a), out, size) : -1; }
 unsigned npq_capabilities(npq_app *a) { return np_capabilities(APP(a)); }
