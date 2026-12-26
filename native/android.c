@@ -2342,10 +2342,10 @@ JNIEXPORT jobjectArray JNICALL JNI(cardRead41)(JNIEnv *e, jclass c, jlong h, jst
   if (!(np_capabilities(a) & NP_CAP_HP41))   /* No 82104A needed */
     snprintf(message, sizeof message, "Program cards are for the HP-41.");
   else {
-    np_raw_info info; np_hp41_raw_probe(a, p, &info);
+    np_raw_info info; bool read = np_hp41_read_card(a, p, &info);
     if (info.kind == NP_RAW_INVALID) snprintf(message, sizeof message, "This file holds no HP-41 program. Only program cards can be read.");
     else if (info.missing_registers > 0) snprintf(message, sizeof message, "Not enough program memory: %d more register(s) needed.", info.missing_registers);
-    else if (!np_hp41_import_raw(a, p)) snprintf(message, sizeof message, "The program could not be added to memory.");
+    else if (!read) snprintf(message, sizeof message, "The program could not be added to memory.");
     else if (info.kind == NP_RAW_FOREIGN) { status = "foreign"; snprintf(message, sizeof message, "Read a program written by another calculator or tool; its jump offsets were normalized."); }
     else { status = "ok"; snprintf(message, sizeof message, "Program card read into program memory."); }
   }

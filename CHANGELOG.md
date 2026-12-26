@@ -38,6 +38,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Web: a state with a module of your own opens in another browser.** The page asks for the module's file by name.
 - **Keys on a slow computer or phone.** The HP-75C no longer drops a key typed right after RTN, CLR or ATTN, a key pressed right after another is seen at a quarter of the speed, and a short tap is no longer taken for a long press.
 - **HP-41 overlays:** the lettering stands clear and beside its own key in landscape too, and FIRE on the PINBALL overlay is larger.
+- **HP-41: Read Card leaves program memory as the HP 82104A card reader does**, on Windows, Linux and Android. The program ends at the permanent .END. and no longer gets an END of its own. As HP's handbook says, it replaces the last program in memory if that one has no END: press GTO .. first to keep it. Import in Program Memory still adds programs and replaces none.
 - **HP-41: a program keyed in without END is saved and listed when it ends in GTO or in a text.** One ending in GTO 01, for example, or in a text that reached up to .END., was missing from the list of programs, and Write Card and Export did not offer it.
 - **HP-35 Version 4:** SIN, LN and R on the keys are as large as the other words, and the x of CLx is as tall as CL.
 

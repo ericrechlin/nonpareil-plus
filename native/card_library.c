@@ -725,7 +725,7 @@ static bool load_82104a(np_app *a, const np_card_library *library, const np_card
   const char *keys = np_hp41_card_entry_keys(code + label_bytes, length);
   char label[8];
   length = card_entry_label(a, entry, sides[0].word[33], code, length, label);
-  if (!np_hp41_append_program(a, code, length, false, message, capacity)) {
+  if (!np_hp41_append_card(a, code, length, false, message, capacity)) {
     *blocked = true;
     snprintf(message, capacity, "The program needs %zu bytes and %d are free. Remove programs or reduce SIZE to at least 026.",
              length, room.room);
@@ -750,7 +750,7 @@ static bool load_82104a(np_app *a, const np_card_library *library, const np_card
              length, count, count == 1 ? "" : "s", room.room, label, keys, settings, indirect);
     return true;
   }
-  if (!np_hp41_append_program(a, code, length, true, message, capacity)) return false;
+  if (!np_hp41_append_card(a, code, length, true, message, capacity)) return false;
   a->programs_read++;
   snprintf(message, capacity, "The 82104A read %zu track%s and appended the program. Position with GTO \"%s\".%s%s%s",
            count, count == 1 ? "" : "s", label, settings, notice, indirect);

@@ -59,6 +59,14 @@ size_t np_hp41_all_program_bytes(np_app *a, uint8_t *out, size_t capacity);
 /* Import a complete, unsigned RAW byte stream through the usual RAM checks. */
 bool np_hp41_append_program(np_app *a, const uint8_t *code, size_t len, bool write,
                             char *error, size_t size);
+/* The same for a program from a card: as after the 82104A's ROM, its END becomes the
+   permanent .END., so nothing follows it in memory. */
+bool np_hp41_append_card(np_app *a, const uint8_t *code, size_t len, bool write,
+                         char *error, size_t size);
+/* Read Card for a program card dump (.raw), as the 82104A's ROM leaves program memory:
+   the program on the card ends at the permanent .END. INFO tells why not when it returns
+   false: no program in the file, registers missing, or (neither) no access to the memory. */
+bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info);
 bool np_hp41_import_raw_bytes(np_app *a, const uint8_t *code, size_t len);
 size_t np_hp41_program_bytes(np_app *a, size_t index, uint8_t *out, size_t capacity);
 enum { NP_HP41_ENTRY_LABEL_BYTES = 11 };

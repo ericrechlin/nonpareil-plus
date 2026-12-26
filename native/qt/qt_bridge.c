@@ -1209,7 +1209,7 @@ npq_card41_result npq_card41_read(npq_app *an, const char *path, char *message, 
   np_app *a = APP(an);
   if (!a || !(np_capabilities(a) & NP_CAP_HP41)) { snprintf(message, size, "This is not an HP-41."); return NPQ_CARD41_FAILED; }
   np_raw_info info;
-  np_hp41_raw_probe(a, path, &info);
+  const bool read = np_hp41_read_card(a, path, &info);
   if (info.kind == NP_RAW_INVALID) {
     snprintf(message, size, "This file holds no HP-41 program. Only program cards can be read.");
     return NPQ_CARD41_FAILED;
@@ -1218,8 +1218,7 @@ npq_card41_result npq_card41_read(npq_app *an, const char *path, char *message, 
     snprintf(message, size, "Not enough program memory: %d more register(s) needed.", info.missing_registers);
     return NPQ_CARD41_FAILED;
   }
-  np_release(a);
-  if (!np_hp41_import_raw(a, path)) { snprintf(message, size, "The program could not be added to memory."); return NPQ_CARD41_FAILED; }
+  if (!read) { snprintf(message, size, "The program could not be added to memory."); return NPQ_CARD41_FAILED; }
   if (info.kind == NP_RAW_FOREIGN) {
     snprintf(message, size, "Read a program written by another calculator or tool; its jump offsets were normalized.");
     return NPQ_CARD41_READ_FOREIGN;
