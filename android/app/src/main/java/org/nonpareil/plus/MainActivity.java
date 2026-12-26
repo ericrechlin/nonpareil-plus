@@ -5272,6 +5272,8 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
  if(!adaptive(handle)&&bottom-top-h>=reserve)top+=reserve;
  areaLeft=left;areaTop=top;areaRight=right;areaBottom=bottom;
  if(!held){fitLeft=left+(right-left-w)/2;fitTop=top+(bottom-top-h)/2;}fitWidth=w;fitHeight=h;
+ // A raster as large as it is shown goes on whole pixels: half a pixel off, it is drawn soft.
+ if(w==bitmap.getWidth()&&h==bitmap.getHeight()){fitLeft=Math.round(fitLeft);fitTop=Math.round(fitTop);}
  if(zoom<=1.001f){   // at fit, centred exactly as before
   zoom=1;panX=fitLeft;panY=fitTop;
   dst.set(fitLeft,fitTop,fitLeft+w,fitTop+h);

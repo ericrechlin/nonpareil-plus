@@ -255,9 +255,35 @@ public class AdaptiveFaceTest extends FinalArtifactTest {
   check(shows(m[2]),model+": 3 + by touch after rotating back shows \""+shown()+"\", want "+m[2]);
   log("PASS "+model+" rotation keeps X; touch 3 + = "+shown()+" ("+first+" "+back[2]+"x"+back[3]+")");shot(model+"_"+first+"-8");
  }
+ /** With its own proportions a face can be narrower than the window by an odd number of pixels: it is still drawn on
+  *  whole pixels, so the screen shows the raster unchanged, and a key is where it is drawn. */
+ void wholePixels()throws Exception{
+  boolean turned=activity.getResources().getConfiguration().orientation!=2;if(turned)rotate();
+  int odd=0;
+  for(String model:new String[]{"35","25","34c","11c","45","67","41cv","10c"}){
+   ui(()->{activity.getPreferences(0).edit().putString("skin/"+model,"adaptive").remove(MainActivity.PROPORTIONS+model+"/L").commit();check((boolean)call("select",new Class[]{String.class},model),"select "+model);});
+   Thread.sleep(1200);waitForIdleSync();int[] rest={0};
+   ui(()->{
+    View v=view();Bitmap shown=Bitmap.createBitmap(v.getWidth(),v.getHeight(),Bitmap.Config.ARGB_8888);v.draw(new android.graphics.Canvas(shown));
+    RectF dst=(RectF)field(v,"dst");Bitmap b=bitmap();int w=b.getWidth(),hh=b.getHeight();
+    rest[0]=Math.round(((Float)field(v,"areaRight")-(Float)field(v,"areaLeft"))-w);
+    check(dst.width()==w&&dst.height()==hh,model+" landscape: drawn 1:1, "+dst+" for "+w+"x"+hh);
+    check(dst.left==Math.round(dst.left)&&dst.top==Math.round(dst.top),model+" landscape: on whole pixels, "+dst+", "+rest[0]+" pixels wider");
+    int[] p=new int[w],q=new int[w];int differ=0;
+    for(int y=0;y<hh;y++){b.getPixels(p,0,w,0,y,w,1);shown.getPixels(q,0,w,(int)dst.left,(int)dst.top+y,w,1);for(int x=0;x<w;x++)if(p[x]>>>24==255&&p[x]!=q[x])differ++;}
+    check(differ*200L<(long)w*hh,model+" landscape: "+differ+" pixels of "+w+"x"+hh+" are not the raster's");
+    log("PASS "+model+" landscape at "+dst+" of a window "+rest[0]+" pixels wider, "+differ+" pixels differ");
+   });
+   if((rest[0]&1)!=0)odd++;
+   if(rest[0]>0)shot(model+"_landscape-narrow");
+  }
+  check(odd>0,"no face is narrower by an odd number of pixels: nothing was tested");
+  if(turned)rotate();
+ }
  @Override public void onStart(){Bundle result=new Bundle();try{
   activity=(MainActivity)startActivitySync(new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));ready();
   output=new File(activity.getCacheDir(),"adaptive-face");check(output.mkdir()||output.isDirectory(),"output");
+  wholePixels();
   for(String[] m:MODELS)model(m);
   log("ANR dialogs answered with Wait: "+anrDismissals);
   Files.write(new File(output,"results.txt").toPath(),log.toString().getBytes("UTF-8"));
