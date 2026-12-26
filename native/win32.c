@@ -66,6 +66,8 @@ static void breakpoint_refresh(HWND w);
 #include <commdlg.h>
 #include <shellapi.h>
 #include <stdio.h>
+#include <io.h>
+#include <fcntl.h>
 #include <stdlib.h>
 #include <windowsx.h>
 static np_app *app;
@@ -3999,6 +4001,19 @@ static void startup_arguments(startup_request *r) {
   }
   if(path[0]&&!GetFullPathNameA(path,sizeof r->document,r->document,NULL))snprintf(r->document,sizeof r->document,"%s",path);
 }
+static bool redirected_stream(DWORD stream) {
+  DWORD type=GetFileType(GetStdHandle(stream));
+  return type==FILE_TYPE_DISK || type==FILE_TYPE_PIPE;
+}
+static void command_streams(void) {
+  bool out=redirected_stream(STD_OUTPUT_HANDLE),err=redirected_stream(STD_ERROR_HANDLE);
+  if((!out||!err) && AttachConsole(ATTACH_PARENT_PROCESS)) {
+    if(!out)freopen("CONOUT$","w",stdout);
+    if(!err)freopen("CONOUT$","w",stderr);
+  }
+  if(out)_setmode(_fileno(stdout),_O_BINARY);
+  if(err)_setmode(_fileno(stderr),_O_BINARY);
+}
 static int win32_headless(void) {
   int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
   static char storage[64][4096];char *argv[64];
@@ -4010,9 +4025,7 @@ static int win32_headless(void) {
   }
   if(wide)LocalFree(wide);
   if(!converted||!np_headless_requested(argc,argv))return -1;
-  AttachConsole(ATTACH_PARENT_PROCESS);
-  freopen("CONOUT$","w",stdout);
-  freopen("CONOUT$","w",stderr);
+  command_streams();
   known_find_root();
   return np_headless_run(argc,argv,calculators_root[0]?calculators_root:NULL);
 }

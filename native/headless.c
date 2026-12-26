@@ -14,6 +14,7 @@
 #include "arch.h"
 #include "platform.h"
 #include <ctype.h>
+#include <stdarg.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,6 +35,27 @@
 #define MAX_SWITCHES 16
 #define MAX_KEY_SEQ 512
 #define LCD_BUF 80
+
+/* Windows paths and arguments use the local code page. A pipe or file gets
+   UTF-8, like the display (all of whose characters are ASCII). */
+static void headless_error(const char *format, ...) {
+  va_list args;
+  va_start(args, format);
+#ifdef _WIN32
+  DWORD type = GetFileType(GetStdHandle(STD_ERROR_HANDLE));
+  if (GetACP() != CP_UTF8 && (type == FILE_TYPE_DISK || type == FILE_TYPE_PIPE)) {
+    char local[9216], utf8[3 * sizeof local];
+    wchar_t wide[sizeof local];
+    vsnprintf(local, sizeof local, format, args);
+    if (MultiByteToWideChar(CP_ACP, 0, local, -1, wide, sizeof wide / sizeof *wide) &&
+        WideCharToMultiByte(CP_UTF8, 0, wide, -1, utf8, sizeof utf8, NULL, NULL))
+      fputs(utf8, stderr);
+    else fputs(local, stderr);
+  } else
+#endif
+    vfprintf(stderr, format, args);
+  va_end(args);
+}
 
 typedef struct {
   const char *name;
@@ -386,7 +408,7 @@ static bool press_step(np_app *a, key_step_t step, int timeout_s) {
 
 static int append_step(key_step_t *seq, int *n, int keycode, int shift, int host) {
   if (*n >= MAX_KEY_SEQ) {
-    fprintf(stderr, "headless: --keys sequence too long\n");
+    headless_error("headless: --keys sequence too long\n");
     return -1;
   }
   seq[*n].keycode = keycode;
@@ -514,7 +536,7 @@ static int append_alpha_string(key_step_t *seq, int *n, const char *s) {
     }
     kc = alpha_keycode(*p);
     if (kc < 0) {
-      fprintf(stderr, "headless: unsupported alpha character '%c'\n", *p);
+      headless_error("headless: unsupported alpha character '%c'\n", *p);
       return -1;
     }
     if (append_step(seq, n, kc, (*p >= '0' && *p <= '9') ? 31 : 0, 0) < 0) return -1;
@@ -549,7 +571,7 @@ static int parse_raw_keycode(calcdef_t *calcdef, const char *tok, int *out) {
   val = strtol(tok + 1, &end, 10);
   if (*end) return 0;
   if (!calcdef_get_key(calcdef, (int)val, &hw, &chip, &ret_line, &extra, &extra_ret)) {
-    fprintf(stderr, "headless: no mapping for user keycode %ld\n", val);
+    headless_error("headless: no mapping for user keycode %ld\n", val);
     return -1;
   }
   *out = (int)val;
@@ -582,11 +604,11 @@ static int append_number(const key_profile_t *prof, const char *model, key_step_
   }
   if (!seen_digit) return 0;
   if (seen_dot && !dot) {
-    fprintf(stderr, "headless: this model has no decimal point key\n");
+    headless_error("headless: this model has no decimal point key\n");
     return -1;
   }
   if (neg && !chs) {
-    fprintf(stderr, "headless: this model has no CHS key\n");
+    headless_error("headless: this model has no CHS key\n");
     return -1;
   }
   p = neg ? tok + 1 : tok;
@@ -616,7 +638,7 @@ static int parse_keys(np_app *a, const key_profile_t *prof, const char *text, ke
           p++;
         }
         if (*p != '"') {
-          fprintf(stderr, "headless: unterminated string in --keys\n");
+          headless_error("headless: unterminated string in --keys\n");
           return -1;
         }
         p++;
@@ -627,7 +649,7 @@ static int parse_keys(np_app *a, const key_profile_t *prof, const char *text, ke
       while (*p && !isspace((unsigned char)*p) && *p != '"') p++;
       size_t len = (size_t)(p - start);
       if (len >= sizeof tok) {
-        fprintf(stderr, "headless: key token too long\n");
+        headless_error("headless: key token too long\n");
         return -1;
       }
       memcpy(tok, start, len);
@@ -648,21 +670,21 @@ static int parse_keys(np_app *a, const key_profile_t *prof, const char *text, ke
     if (*p == '"') {
       const char *start;
       if (!prof || !prof->has_alpha) {
-        fprintf(stderr, "headless: this model does not support ALPHA strings\n");
+        headless_error("headless: this model does not support ALPHA strings\n");
         return -1;
       }
       p++;
       start = p;
       while (*p && *p != '"') p++;
       if (*p != '"') {
-        fprintf(stderr, "headless: unterminated string in --keys\n");
+        headless_error("headless: unterminated string in --keys\n");
         return -1;
       }
       {
         char str[256];
         size_t len = (size_t)(p - start);
         if (len >= sizeof str) {
-          fprintf(stderr, "headless: ALPHA string too long\n");
+          headless_error("headless: ALPHA string too long\n");
           return -1;
         }
         memcpy(str, start, len);
@@ -680,7 +702,7 @@ static int parse_keys(np_app *a, const key_profile_t *prof, const char *text, ke
       while (*p && !isspace((unsigned char)*p) && *p != '"') p++;
       size_t len = (size_t)(p - start);
       if (len >= sizeof tok) {
-        fprintf(stderr, "headless: key token too long\n");
+        headless_error("headless: key token too long\n");
         return -1;
       }
       memcpy(tok, start, len);
@@ -706,7 +728,7 @@ static int parse_keys(np_app *a, const key_profile_t *prof, const char *text, ke
       rc = append_number(prof, model, seq, n, tok);
       if (rc < 0) return -1;
       if (rc > 0) continue;
-      fprintf(stderr, "headless: unknown key '%s'\n", tok);
+      headless_error("headless: unknown key '%s'\n", tok);
       return -1;
     }
   }
@@ -1011,54 +1033,54 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
     if (flag_eq(arg, "faceplates") || (!strcmp(arg, "-f"))) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --faceplates needs a folder\n");
+        headless_error("headless: --faceplates needs a folder\n");
         return 2;
       }
       faces = value;
     } else if (flag_eq(arg, "model") || !strcmp(arg, "-m")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --model needs a calculator name\n");
+        headless_error("headless: --model needs a calculator name\n");
         return 2;
       }
       model = value;
     } else if (flag_eq(arg, "mod")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --mod needs PATH or PATH:PORT\n");
+        headless_error("headless: --mod needs PATH or PATH:PORT\n");
         return 2;
       }
       if (nmods >= MAX_MODS) {
-        fprintf(stderr, "headless: too many --mod arguments\n");
+        headless_error("headless: too many --mod arguments\n");
         return 2;
       }
       specs[nmods++] = value;
     } else if (flag_eq(arg, "program")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --program needs a path\n");
+        headless_error("headless: --program needs a path\n");
         return 2;
       }
       if (nprograms >= MAX_PROGRAMS) {
-        fprintf(stderr, "headless: too many --program arguments\n");
+        headless_error("headless: too many --program arguments\n");
         return 2;
       }
       programs[nprograms++] = value;
     } else if (flag_eq(arg, "switch")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --switch needs N=POS\n");
+        headless_error("headless: --switch needs N=POS\n");
         return 2;
       }
       if (nswitches >= MAX_SWITCHES || !parse_switch_arg(value, &switches[nswitches])) {
-        fprintf(stderr, "headless: bad --switch '%s' (expected N=POS)\n", value);
+        headless_error("headless: bad --switch '%s' (expected N=POS)\n", value);
         return 2;
       }
       nswitches++;
     } else if (flag_eq(arg, "keys")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --keys needs a string\n");
+        headless_error("headless: --keys needs a string\n");
         return 2;
       }
       keys_text = value;
@@ -1067,7 +1089,7 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
     else if (flag_eq(arg, "expect")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --expect needs a string\n");
+        headless_error("headless: --expect needs a string\n");
         return 2;
       }
       expect_text = value;
@@ -1075,38 +1097,38 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
     } else if (flag_eq(arg, "timeout")) {
       const char *value = np_option_value(argc, argv, &i);
       if (!value) {
-        fprintf(stderr, "headless: --timeout needs seconds\n");
+        headless_error("headless: --timeout needs seconds\n");
         return 2;
       }
       timeout_s = atoi(value);
       if (timeout_s <= 0) {
-        fprintf(stderr, "headless: --timeout must be positive\n");
+        headless_error("headless: --timeout must be positive\n");
         return 2;
       }
     } else if (flag_eq(arg, "no-sound") || flag_eq(arg, "debug-pacs") || flag_eq(arg, "help") ||
                !strcmp(arg, "-h")) {
       continue;
     } else if (flag_name(arg)) {
-      fprintf(stderr, "headless: unrecognized option '%s'\n", arg);
+      headless_error("headless: unrecognized option '%s'\n", arg);
       return 2;
     } else if (!model)
       model = arg;
     else {
-      fprintf(stderr, "headless: unexpected argument '%s'\n", arg);
+      headless_error("headless: unexpected argument '%s'\n", arg);
       return 2;
     }
   }
 
   if (!model) {
-    fprintf(stderr, "headless: name a calculator (e.g. 41cx, 12c, 15c)\n");
+    headless_error("headless: name a calculator (e.g. 41cx, 12c, 15c)\n");
     return 2;
   }
   if (!keys_text && !show) {
-    fprintf(stderr, "headless: needs --keys and/or --show\n");
+    headless_error("headless: needs --keys and/or --show\n");
     return 2;
   }
   if (!resolve_calculator(faces, model, kml, sizeof kml, firmware, sizeof firmware)) {
-    fprintf(stderr, "headless: cannot find calculator '%s'\n", model);
+    headless_error("headless: cannot find calculator '%s'\n", model);
     return 2;
   }
 
@@ -1114,14 +1136,14 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
     np_hp75_set_host_clock(true);
   a = np_open_for_keyboard(kml);
   if (!a) {
-    fprintf(stderr, "headless: %s\n", np_open_error());
+    headless_error("headless: %s\n", np_open_error());
     status = 2;
     goto done;
   }
   np_set_speed(a, 1);
   if (np_is_hp75(a)) np_hp75_set_host_clock(true);
   if (firmware[0] && !np_firmware_select(a, firmware)) {
-    fprintf(stderr, "headless: cannot select firmware '%s'\n", firmware);
+    headless_error("headless: cannot select firmware '%s'\n", firmware);
     status = 2;
     goto done;
   }
@@ -1129,7 +1151,7 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   calcdef_t *calcdef = sim_get_calcdef(a->sim);
   const key_profile_t *prof = select_profile(calcdef);
   if (nmods && calcdef_get_platform(calcdef) != PLATFORM_COCONUT) {
-    fprintf(stderr, "headless: --mod is for the HP-41 family\n");
+    headless_error("headless: --mod is for the HP-41 family\n");
     status = 2;
     goto done;
   }
@@ -1140,18 +1162,18 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
 
   for (int i = 0; i < nmods; i++) {
     if (!parse_mod_arg(specs[i], &mods[i])) {
-      fprintf(stderr, "headless: bad --mod '%s'\n", specs[i]);
+      headless_error("headless: bad --mod '%s'\n", specs[i]);
       status = 2;
       goto done;
     }
     char why[160] = "";
     if (!resolve_mod_path(faces, &mods[i].path)) {
-      fprintf(stderr, "headless: cannot find module '%s'\n", mods[i].path ? mods[i].path : "");
+      headless_error("headless: cannot find module '%s'\n", mods[i].path ? mods[i].path : "");
       status = 2;
       goto done;
     }
     if (!install_module(a, &mods[i], why, sizeof why, false)) {
-      fprintf(stderr, "headless: failed to load module '%s'%s%s\n", mods[i].path,
+      headless_error("headless: failed to load module '%s'%s%s\n", mods[i].path,
               why[0] ? ": " : "", why);
       status = 2;
       goto done;
@@ -1159,14 +1181,14 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   }
   for (int i = 0; i < nswitches; i++) {
     if (!sim_set_switch(a->sim, (uint8_t)switches[i].number, (uint8_t)switches[i].pos)) {
-      fprintf(stderr, "headless: invalid switch %d=%d\n", switches[i].number, switches[i].pos);
+      headless_error("headless: invalid switch %d=%d\n", switches[i].number, switches[i].pos);
       status = 2;
       goto done;
     }
   }
 
   if (!np_calculator_ready(a, timeout_s)) {
-    fprintf(stderr, "headless: timeout waiting for power-on ready\n");
+    headless_error("headless: timeout waiting for power-on ready\n");
     status = 1;
     goto done;
   }
@@ -1174,7 +1196,7 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
   for (int i = 0; i < nprograms; i++) {
     char message[256] = "";
     if (!np_program_file_load(a, programs[i], NULL, message, sizeof message)) {
-      fprintf(stderr, "headless: failed to load program '%s'%s%s\n", programs[i],
+      headless_error("headless: failed to load program '%s'%s%s\n", programs[i],
               message[0] ? ": " : "", message);
       status = 2;
       goto done;
@@ -1183,14 +1205,14 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
 
   for (int i = 0; i < nseq; i++) {
     if (!press_step(a, seq[i], timeout_s)) {
-      fprintf(stderr, "headless: timeout waiting for ready after keys\n");
+      headless_error("headless: timeout waiting for ready after keys\n");
       status = 1;
       goto done;
     }
   }
 
   if (!wait_ready(a, timeout_s)) {
-    fprintf(stderr, "headless: timeout waiting for ready after keys\n");
+    headless_error("headless: timeout waiting for ready after keys\n");
     status = 1;
     goto done;
   }
@@ -1201,7 +1223,7 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
     trim_copy(lcd, got, sizeof got);
     trim_copy(expect_text, want, sizeof want);
     if (strcmp(got, want)) {
-      fprintf(stderr, "headless: expect failed: got %s want %s\n", got, want);
+      headless_error("headless: expect failed: got %s want %s\n", got, want);
       status = 1;
     }
   }

@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Run the Windows executable in an isolated Wine prefix with prepared calculators."""
+import subprocess
+import sys
+import tempfile
+
+exe, faces = sys.argv[1:]
+cmd = ["wine", exe, "/faceplates", faces]
+failures = 0
+
+def check(ok, label, info):
+    global failures
+    if not ok:
+        failures += 1
+    print("PASS" if ok else "FAIL", label, str(info)[:180], flush=True)
+
+def run(args, files=False):
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        try:
+            p = subprocess.run(cmd + args, stdout=out if files else subprocess.PIPE,
+                               stderr=err if files else subprocess.PIPE, timeout=5)
+        except subprocess.TimeoutExpired:
+            return None, b"", b""
+        if not files:
+            return p.returncode, p.stdout, p.stderr
+        out.seek(0)
+        err.seek(0)
+        return p.returncode, out.read(), err.read()
+
+for files in (False, True):
+    label = "files" if files else "pipes"
+    result = run(["15c", "/keys", "2 ENTER 3 +", "/show"], files)
+    code, out, err = result
+    check(code == 0 and out.strip() == b"5.0000" and out.endswith(b"\n") and not err, "stdout " + label, result)
+    result = run(["café", "/show"], files)
+    code, out, err = result
+    check(code == 2 and not out and "café".encode() in err, "stderr " + label, result)
+sys.exit(bool(failures))

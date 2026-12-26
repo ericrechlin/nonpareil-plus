@@ -302,6 +302,7 @@ nonpareil-plus 41cv --faceplates build/all-calculators --mod TIME.MOD --program 
 
 `--switch N=POS` overrides a face switch; `--timeout` is in seconds. Windows
 uses the same flags with a slash: `nonpareil.exe 15c /keys "2 ENTER 3 +" /show`.
+In cmd.exe, use `start /wait "" nonpareil.exe 15c /show` to wait for the exit status.
 `/console` remains the debugger.
 
 ## Build from source
