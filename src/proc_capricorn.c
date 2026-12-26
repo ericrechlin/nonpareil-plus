@@ -380,9 +380,13 @@ static bool rebuild_ports(capricorn_reg_t *r, char *why, size_t size)
 {
   hp75_t *m = &r->m;
   bool ok = true;
-  for (int i = HP75_MAX_MODULES - 1; i >= 0; i--)
-    if (m->device75[i].type && m->device75[i].port > 0)
-      hp75_remove_module(m, i);
+  /* Keep the mapped images until every file has loaded. A file in an
+     unchanged port may have moved, so a second read cannot undo a failure. */
+  hp75_module_t old[HP75_MAX_MODULES];
+  memcpy(old, m->device75, sizeof old);
+  for (int i = 0; i < HP75_MAX_MODULES; i++)
+    if (old[i].port > 0)
+      m->device75[i] = (hp75_module_t){0};
   for (int p = 1; p <= CAPRICORN_PORTS; p++) {
     const char *file = r->port_file[p - 1];
     if (p == CAPRICORN_POD_PORT && m->pod_kb) {
@@ -412,11 +416,17 @@ static bool rebuild_ports(capricorn_reg_t *r, char *why, size_t size)
         snprintf(why, size, "Port %d: %s", p,
                  err[0] ? err : "the module file cannot be read");
       ok = false;
-      r->port_file[p - 1][0] = 0;
     }
     free(data);
   }
-  hp75_map_modules(m);
+  hp75_module_t *discard = ok ? old : m->device75;
+  for (int i = 0; i < HP75_MAX_MODULES; i++)
+    if (discard[i].port > 0)
+      free(discard[i].data);
+  if (ok)
+    hp75_map_modules(m);
+  else
+    memcpy(m->device75, old, sizeof old);
   return ok;
 }
 
@@ -505,9 +515,6 @@ bool capricorn_port_set(sim_t *sim, int port, const char *file, char *why,
   snprintf(r->port_file[port - 1], CAPRICORN_PORT_PATH, "%s", file ? file : "");
   if (!rebuild_ports(r, why, size)) {
     memcpy(r->port_file[port - 1], old, sizeof old);
-    rebuild_ports(r, NULL, 0);
-    if (replacing_diagnostic)
-      hp75_select_slot(&r->m, r->m.regROMslt);
     return false;
   }
   if (replacing_diagnostic) {
@@ -568,12 +575,13 @@ bool capricorn_pod_set(sim_t *sim, int kb, char *why, size_t size)
   }
   if (kb == r->m.pod_kb)
     return true;
-  hp75_set_pod(&r->m, kb);
+  int old_kb = r->m.pod_kb;
+  r->m.pod_kb = kb;
   if (!rebuild_ports(r, why, size)) {
-    hp75_set_pod(&r->m, 0);
-    rebuild_ports(r, NULL, 0);
+    r->m.pod_kb = old_kb;
     return false;
   }
+  hp75_set_pod(&r->m, kb); /* only clear the Pod after its ROM is in place */
   return true;
 }
 
@@ -862,7 +870,9 @@ static void event_fn(sim_t *sim, chip_t *chip UNUSED, event_id_t event,
         hp75_set_pod(&r->m, 0);
       if (r->m.pod_kb)
         r->port_file[CAPRICORN_POD_PORT - 1][0] = 0;
-      rebuild_ports(r, NULL, 0);
+      r->rom_error[0] = 0;
+      if (!rebuild_ports(r, r->rom_error, sizeof r->rom_error))
+        break; /* restore_xml rejects the replacement calculator */
       hp75_map_ram(&r->m);
       if (had_diagnostic && !r->m.fdiag)
         leave_diagnostic(r);

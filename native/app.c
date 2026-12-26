@@ -744,10 +744,17 @@ static bool restore_xml(sim_t *sim, void *context) {
   free(source->media);
   source->media = NULL;
   source->slot = source->shown = (np_card_slot){0};
-  return source->path && np_state_read_checked(sim, source->path, source->original,
-                                               &source->overlay_id, &source->overlay_text, &source->dm41_views,
-                                               source->model, &source->slot, &source->shown,
-                                               &source->media, &source->notes);
+  if (!source->path || !np_state_read_checked(sim, source->path, source->original,
+                                              &source->overlay_id, &source->overlay_text, &source->dm41_views,
+                                              source->model, &source->slot, &source->shown,
+                                              &source->media, &source->notes))
+    return false;
+  capricorn_reg_t *r = capricorn_reg(sim);
+  if (r && r->rom_error[0]) {
+    np_state_notice_set(r->rom_error);
+    return false;
+  }
+  return true;
 }
 /* The state's own firmware runs it (15C original, CE or Max; 16C or Extended),
    so a state saved on 15c-192 loads into Max whichever 15C firmware is open.

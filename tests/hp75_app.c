@@ -1723,6 +1723,27 @@ int main(int argc, char **argv) {
     type(a, "DISP FACT(6)\n");
     printf("FACT, restored [%s]\n", lcd(a));
     CHECK(shows(a, " 720"), "FACT after restoring the state");
+    /* An external ROM can move while the calculator is closed. */
+    char folder[] = "/tmp/np-hp75-port-XXXXXX", external[128];
+    CHECK(mkdtemp(folder), "temporary module folder");
+    snprintf(external, sizeof external, "%s/MATH.BIN", folder);
+    CHECK(!symlink(NP_SOURCE_DIR "/roms/hp75/MATH.BIN", external), "temporary module");
+    CHECK(np_hp75_port_change(a, 1, external, why, sizeof why), "file in port 1: %s", why);
+    CHECK(np_state_save(a, state) && !unlink(external), "save and move the module");
+    CHECK(!np_hp75_port_change(a, 2, "IOROM.BIN", why, sizeof why) && strstr(why, "Port 1"),
+          "changing a second port with a missing ROM: %s", why);
+    CHECK(!strcmp(capricorn_port(a->sim, 1), external) && !*capricorn_port(a->sim, 2),
+          "failed change did not preserve both ports");
+    command(a, "DISP FACT(6)\n");
+    CHECK(shows(a, " 720"), "failed change removed the live Math ROM");
+    CHECK(np_hp75_port_change(a, 1, NULL, why, sizeof why), "empty port 1: %s", why);
+    sim_t *live = a->sim;
+    CHECK(!np_state_restore(a, state) && strstr(np_state_notice(), "Port 1"), "missing module: %s", np_state_notice());
+    CHECK(a->sim == live && !*capricorn_port(a->sim, 1), "failed restore replaced the calculator");
+    CHECK(!symlink(NP_SOURCE_DIR "/roms/hp75/MATH.BIN", external), "bring module back");
+    CHECK(np_state_restore(a, state) && !strcmp(capricorn_port(a->sim, 1), external), "restore with module back");
+    unlink(external);
+    rmdir(folder);
     remove(state);
     /* Replace, as the window does on an occupied port: one change, no
        Remove first. */
