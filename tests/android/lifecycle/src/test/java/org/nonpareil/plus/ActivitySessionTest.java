@@ -211,6 +211,23 @@ public class ActivitySessionTest {
         org.junit.Assert.assertArrayEquals(Files.readAllBytes(good), Files.readAllBytes(chosen));
     }
 
+    @Test public void hp75KeyboardLongCommit() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        MainActivity a = hp75(MainActivity.HP75_DISC).get();
+        View view = ReflectionHelpers.getField(a, "view");
+        android.view.inputmethod.InputConnection keyboard = view.onCreateInputConnection(new android.view.inputmethod.EditorInfo());
+        String text = "DISP 1" + String.join("", java.util.Collections.nCopies(29, "+1"));
+        assertEquals(64, text.length());
+        assertTrue(keyboard.commitText(text, 1));
+        assertTrue(keyboard.performEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_DONE));
+        for (int i = 0; i < 24; i++) {
+            for (int k = 0; k < 10; k++) MainActivity.tick(a.registerHandle(), 0.05);
+            ShadowLooper.idleMainLooper(20, TimeUnit.MILLISECONDS);
+        }
+        assertEquals("30", lcd75(a));
+    }
+
     private static void fromFile(HP41Modules modules, int port) {
         Spinner choice = modules.choices[port - 1];
         choice.setSelection(choice.getCount() - 1);

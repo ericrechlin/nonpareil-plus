@@ -166,6 +166,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean pointerHold(long h,int id);
  static native void releaseInput(long h);
  static native void keyIdentity(long h,int source,int key,boolean down);
+ private static native int hp75KeyRoom(long h);
  /** When the next press was made (its event's time, ms); 0: not known. */
  static native void inputTime(long h,long ms);
  static native void pause(long h,boolean paused);
@@ -690,6 +691,7 @@ static native int[] faceRect(long h,int width,int height);
      message("DOSLINK could not write the complete output file. Check free space, use Clear pointer and send again.");
     lpGuiseUpdate(handle);   /* the board's calculator changed: the face is laid out again */
     refreshActiveModel();
+    view.drainVirtual();
     if(pasteActive){
      String result=pasteFrame(handle,android.os.SystemClock.elapsedRealtime());
      if(result!=null){
@@ -1286,6 +1288,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   try{return java.nio.file.Files.readAllBytes(file.toPath());}catch(IOException ex){return null;}
  }
  private void stateOpened(byte[] state,File backup){
+  view.clearVirtual();
   holdsSaved=true;openedState=state;setSaved(handle);
   StateBackups.prune(getFilesDir(),model,backup);modulesChanged();showStateNotice(stateNotice());
  }
@@ -3947,6 +3950,7 @@ void modulesChanged(){
      clearStamp(editor);editor.commit();
     }
     programMemory.close();
+    view.clearVirtual();
     modulesChanged();
     if(sidePaneShowing(PANE_PROGRAMS))sidePane.refresh();
     if(page==PANE_PROGRAMS){toolPage.removeAllViews();showPage(page);}
@@ -5005,7 +5009,7 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
 
  Calculator(){super(MainActivity.this);setFocusableInTouchMode(true);requestFocus();}
  /* View > Virtual keyboard (the HP-75C): the device's keyboard types as a computer's does. A character
-    goes to the HP-75 as typed (its key buffer takes it at once, as Emu75's keyboard gives it); Enter,
+    goes to the HP-75 as space becomes available in its key buffer. Enter,
     Backspace and the other keys come as key events, through onKeyDown. No suggestions and no composing,
     so each key goes in as it is pressed, and no full-screen editor in landscape. */
  private boolean hp75(){return handle!=0&&(capabilities(handle)&CAP_HP75)!=0;}
@@ -5018,16 +5022,37 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
    android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN;
   return new android.view.inputmethod.BaseInputConnection(this,false){
    @Override public boolean commitText(CharSequence text,int cursor){
-    for(int i=0;text!=null&&i<text.length();)
-     {int c=Character.codePointAt(text,i);i+=Character.charCount(c);typeVirtual(c=='\n'?13:c);}
+    if(text!=null)virtualText.append(text);
+    drainVirtual();
     return true;
    }
    @Override public boolean deleteSurroundingText(int before,int after){
-    for(int i=0;i<before;i++)typeVirtual(8);    /* Backspace: BACK */
+    for(int i=0;i<before;i++)virtualText.append('\b');
+    drainVirtual();
     return true;
    }
-   @Override public boolean performEditorAction(int action){typeVirtual(13);return true;}
+   @Override public boolean performEditorAction(int action){virtualText.append('\r');drainVirtual();return true;}
+   @Override public boolean sendKeyEvent(KeyEvent e){
+    int key=e.getKeyCode();
+    if(key!=KeyEvent.KEYCODE_ENTER&&key!=KeyEvent.KEYCODE_DEL)return super.sendKeyEvent(e);
+    if(e.getAction()==KeyEvent.ACTION_DOWN){virtualText.append(key==KeyEvent.KEYCODE_ENTER?'\r':'\b');drainVirtual();}
+    return true;
+   }
   };
+ }
+ private final StringBuilder virtualText=new StringBuilder();
+ private int virtualAt;
+ private void clearVirtual(){virtualText.setLength(0);virtualAt=0;}
+ private void drainVirtual(){
+  if(virtualText.length()==0)return;
+  if(view!=this||!hp75()){clearVirtual();return;}
+  int room=hp75KeyRoom(handle);
+  while(virtualAt<virtualText.length()&&room-->0){
+   int c=virtualText.codePointAt(virtualAt);
+   virtualAt+=Character.charCount(c);
+   typeVirtual(c=='\n'?13:c);
+  }
+  if(virtualAt==virtualText.length())clearVirtual();
  }
  /** One character from the device's keyboard, pressed and released (the source is the virtual keyboard's). */
  private void typeVirtual(int c){
@@ -5287,7 +5312,7 @@ void forgetPaperCaches(){if(paperFontLayer!=null)paperFontLayer.recycle();paperF
      in the same instant would be missed. A new touch flushes it first. */
   private final ArrayList<Runnable> delayedReleases=new ArrayList<>();
   /** A touched key is still to be pressed or let go. */
-  boolean keyWaiting(){return keyPending||!delayedReleases.isEmpty();}
+  boolean keyWaiting(){return keyPending||!delayedReleases.isEmpty()||virtualText.length()!=0;}
   private void releaseAfter(int id,long delay){
    cancelLongPress(id);
    Runnable r=new Runnable(){@Override public void run(){delayedReleases.remove(this);releasePointer(id);}};

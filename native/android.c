@@ -884,6 +884,11 @@ JNIEXPORT void JNICALL JNI(releaseInput)(JNIEnv *e, jclass c, jlong h) {
 JNIEXPORT void JNICALL JNI(inputTime)(JNIEnv *e, jclass c, jlong h, jlong ms) {
   np_input_time((np_app *)(intptr_t)h, (double)ms / 1000);
 }
+JNIEXPORT jint JNICALL JNI(hp75KeyRoom)(JNIEnv *e, jclass c, jlong h) {
+  np_app *a = (np_app *)(intptr_t)h;
+  hp75_t *m = a && np_is_hp75(a) ? capricorn_machine(a->sim) : NULL;
+  return m ? (m->keyq_head + HP75_KEYQ - 1 - m->keyq_tail) % HP75_KEYQ : 0;
+}
 JNIEXPORT void JNICALL JNI(keyIdentity)(JNIEnv *e, jclass c, jlong h, jint source,
                                       jint key, jboolean down) {
   if (down) cancel_paste((np_app *)(intptr_t)h);
