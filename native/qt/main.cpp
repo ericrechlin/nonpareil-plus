@@ -17,14 +17,14 @@
 #include "qt_bridge.h"
 
 // Where the faceplates are: next to the program, in the install's share folder, or the build tree's.
-static QString findFaces() {
-  const QString exe = QCoreApplication::applicationDirPath();
+static QString findFacesBeside(const QString &exe) {
   const QStringList roots = {exe + "/faceplates", exe + "/all-calculators", exe + "/../share/nonpareil-plus/faceplates",
                              exe + "/../Resources/faceplates", exe + "/../faceplates", exe + "/../all-calculators"};
   for (const QString &r : roots)
     if (QFileInfo(r).isDir()) return QDir::cleanPath(r);
   return QString();
 }
+static QString findFaces() { return findFacesBeside(QCoreApplication::applicationDirPath()); }
 
 // The end of the session (logout, shutdown) and kill reach the program as a signal. The handler only writes a byte to a pipe; the event
 // loop reads it and closes the window as File > Exit does, so the state, the paper and the window's place are kept.
@@ -34,7 +34,25 @@ static void endSignal(int) {
   if (write(endPipe[1], &byte, 1) < 0) _exit(1);
 }
 
+static int start(QApplication *gui);
+
 int main(int argc, char **argv) {
+  if (npq_headless_requested(argc, argv)) {
+    std::signal(SIGPIPE, SIG_IGN);   // report a closed pipe like any other write failure
+    for (int i = 1; i < argc; ++i) {
+      if (!std::strcmp(argv[i], "--help") || !std::strcmp(argv[i], "-h")) {
+        QCoreApplication app(argc, argv);   // the same Qt help without a display server
+        return start(nullptr);
+      }
+    }
+    QString path;
+#ifdef Q_OS_LINUX
+    path = QFileInfo("/proc/self/exe").symLinkTarget();
+#endif
+    if (path.isEmpty()) path = QString::fromLocal8Bit(argv[0]);
+    const QByteArray root = findFacesBeside(QFileInfo(path).absolutePath()).toLocal8Bit();
+    return npq_headless_run(argc, argv, root.isEmpty() ? nullptr : root.constData());
+  }
 #ifndef Q_OS_MACOS
   // In a Wayland session run as a Wayland client, not through XWayland: a translucent window and its resizing behave
   // properly only there. Without the Wayland plugin Qt falls back to X11 (the list names the second choice).
@@ -42,12 +60,30 @@ int main(int argc, char **argv) {
     qputenv("QT_QPA_PLATFORM", "wayland;xcb");
 #endif
   QApplication app(argc, argv);
+  return start(&app);
+}
+
+static int start(QApplication *gui) {
   QApplication::setApplicationName("Nonpareil+");
   QApplication::setOrganizationName("nonpareil-plus");
   // The catalog is read first so the help can name the calculators, and a name on the command line can be told from a file.
+  QStringList arguments = QCoreApplication::arguments();
   QString facesFolder;
-  for (int i = 1; i + 1 < argc; i++)
-    if (!std::strcmp(argv[i], "-f") || !std::strcmp(argv[i], "--faceplates")) facesFolder = QString::fromLocal8Bit(argv[i + 1]);
+  for (int i = 1; i < arguments.size(); i++) {
+    QString &arg = arguments[i];
+    if (arg == "--") break;
+    if (arg.startsWith('/') && QFileInfo::exists(arg)) continue;
+    for (const QString option : {"model", "mod", "program", "faceplates"}) {
+      if (arg.startsWith("/" + option + ":") || arg.startsWith("/" + option + "="))
+        arg = "--" + option + "=" + arg.mid(option.size() + 2);
+      if (arg.startsWith("--" + option + ":")) arg[option.size() + 2] = '=';
+      if (arg == "/" + option) arg = "--" + option;
+    }
+    if (arg.startsWith("--faceplates=")) facesFolder = arg.mid(13);
+    if ((arg == "-f" || arg == "--faceplates") && i + 1 < arguments.size()) facesFolder = arguments[++i];
+    else if ((arg == "-m" || arg == "--model" || arg == "--program" || arg == "--mod" || arg == "--screenshot" ||
+              arg == "--screenshot-after") && i + 1 < arguments.size()) ++i;
+  }
   if (facesFolder.isEmpty()) facesFolder = findFaces();
   char names[8192] = "";
   if (!facesFolder.isEmpty()) {
@@ -68,13 +104,33 @@ int main(int argc, char **argv) {
   parser.addOption(debugPacs);
   QCommandLineOption faces({"f", "faceplates"}, "The folder with the calculators.", "folder");
   QCommandLineOption quiet("no-sound", "Do not open the sound device.");
+  QCommandLineOption startupMod("mod", "Plug an HP-41 module (PATH or PATH:PORT).", "path");
+  QCommandLineOption startupProgram("program", "Load a program file (HP-41 .raw, or a Program Memory listing).", "path");
+  QCommandLineOption headlessSwitch("switch", "Headless: set switch N to position POS.", "n=pos");
+  QCommandLineOption headlessKeys("keys", "Headless: press these keys, then quit.", "keys");
+  QCommandLineOption headlessShow("show", "Headless: print the display and quit.");
+  QCommandLineOption headlessExpect("expect", "Headless: fail unless the display matches.", "text");
+  QCommandLineOption headlessTimeout("timeout", "Headless: seconds to wait for the calculator.", "seconds");
+  parser.addOption(startupMod);
+  parser.addOption(startupProgram);
+  parser.addOption(headlessSwitch);
+  parser.addOption(headlessKeys);
+  parser.addOption(headlessShow);
+  parser.addOption(headlessExpect);
+  parser.addOption(headlessTimeout);
   QCommandLineOption shot("screenshot", "Save the window as a PNG after a moment and quit (for tests).", "png");
   QCommandLineOption shotAfter("screenshot-after", "Milliseconds to wait before the screenshot (default 600).", "ms", "600");
   parser.addOption(shot);
   parser.addOption(shotAfter);
   parser.addOption(faces);
   parser.addOption(quiet);
-  parser.process(app);
+  if (!gui) {
+    parser.parse(arguments);
+    std::fputs(qPrintable(parser.helpText()), stdout);
+    return 0;
+  }
+  QApplication &app = *gui;
+  parser.process(arguments);
   const QString root = parser.isSet(faces) ? parser.value(faces) : findFaces();
   // Single Instance, or Single Instance per Calculator (Settings): hand this launch to a window that is running, as on Windows.
   QSettings &prefs = npq::settings();
@@ -95,7 +151,11 @@ int main(int argc, char **argv) {
   if (single || perModel) {
     char id[64] = "";
     if (target.endsWith(".kml", Qt::CaseInsensitive)) npq_kml_model(target.toUtf8().constData(), id, sizeof id);
-    if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) return 0;
+    if (npq::handOverLaunch(single, perModel, target, QString::fromUtf8(id))) {
+      if (parser.isSet(startupMod) || parser.isSet(startupProgram))
+        std::fputs("nonpareil-plus: Single Instance skipped --program and --mod.\n", stderr);
+      return 0;
+    }
   }
   npq::MainWindow window(root);
   window.setSoundEnabled(!parser.isSet(quiet));
@@ -122,6 +182,7 @@ int main(int argc, char **argv) {
     window.openLastOrDefault();
   }
   window.setDebugPacs(parser.isSet(debugPacs));
+  window.loadStartup(parser.values(startupMod), parser.values(startupProgram));
   window.show();
   if (parser.isSet(console)) window.startInDebugger();
   if (pipe(endPipe) == 0) {

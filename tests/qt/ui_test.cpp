@@ -7,6 +7,8 @@ extern "C" {
 }
 #include "face_widget.h"
 extern "C" {   // running_41.c
+void ui_startup_key(npq_app *a, int key);
+bool ui_startup_stack(npq_app *a, uint64_t stack[4]);
 bool ui_running_41_start(npq_app *a);
 double ui_running_41_count(npq_app *a);
 double ui_running_41_saved(const char *kml, const char *file);
@@ -1104,6 +1106,180 @@ static void checkCloseQuestion(const QString &root) {
   w->setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
   w->setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
   delete w;
+}
+
+// A program in PAUSE shows a steady value even though it is still executing.
+static void checkStartupPause(const QString &root) {
+  QTemporaryDir dir;
+  for (const QString id : {"25", "67"}) {
+    npq::MainWindow w(root);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    CHECK(w.openDocument(catalogPath(qPrintable("/" + id + "/" + id + ".kml"))), "open %s", qPrintable(id));
+    npq_app *a = w.face()->app();
+    if (!a) continue;
+    run(w.face(), 2);
+    QFile file(dir.filePath("loop.txt"));
+    const QByteArray loop = id == "25" ? "model: 25\n01 1 01\n02 f PAUSE 14 74\n03 GTO 01 13 01\n"
+                                       : "HP67\nPROGRAM\nLBL 1\n1\nPAUSE\nGTO 1\nEND\n";
+    CHECK(file.open(QIODevice::WriteOnly) && file.write(loop) == loop.size(), "write loop");
+    file.close();
+    CHECK(w.loadStartup({}, {file.fileName()}), "load loop on %s", qPrintable(id));
+    ui_startup_key(a, id == "25" ? 74 : 84);
+    const QByteArray path = dir.filePath(id + ".nst").toUtf8();
+    CHECK(npq_state_save(a, path.constData()) && npq_state_restore(a, path.constData()), "restore %s", qPrintable(id));
+    const QString before = display(w.face());
+    CHECK(before.contains("1.00"), "expected a pause on %s, got '%s'", qPrintable(id), qPrintable(before));
+    const QByteArray other = "model: " + id.toUtf8() + "\n001 2 2\n";
+    CHECK(file.open(QIODevice::WriteOnly) && file.write(other) == other.size(), "write replacement");
+    file.close();
+    CHECK(!w.loadStartup({}, {file.fileName()}) && before == display(w.face()), "interrupted %s", qPrintable(id));
+  }
+}
+
+// Startup files must not type on a restored calculator, even to clear an error or turn it on.
+static void checkStartupKeys(const QString &root) {
+  QTemporaryDir dir;
+  for (const QString id : {"15c", "12c", "41cx", "41cv"}) {
+    npq::MainWindow w(root);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    CHECK(w.openDocument(catalogPath(qPrintable("/" + id + "/" + id + ".kml"))), "open %s", qPrintable(id));
+    npq_app *a = w.face()->app();
+    if (!a) continue;
+    run(w.face(), 2);
+    if (id == "15c") {
+      if (!displayLit(w.face())) ui_startup_key(a, 41);
+      for (int key : {35, 37, 36, 47, 10}) ui_startup_key(a, key);
+      CHECK(display(w.face()).contains("Error"), "expected Error, got %s", qPrintable(display(w.face())));
+    } else if (id == "12c") {
+      if (displayLit(w.face())) ui_startup_key(a, 41);
+      CHECK(!displayLit(w.face()), "the 12C is still on");
+    } else if (id == "41cx") {
+      for (int key : {44, 72, 41, 73, 41, 74, 41, 62, 41, 82, 81}) ui_startup_key(a, key);
+    } else {
+      CHECK(ui_running_41_start(a), "the counting program did not start");
+    }
+    const QByteArray path = dir.filePath(id + ".nst").toUtf8();
+    CHECK(npq_state_save(a, path.constData()) && npq_state_restore(a, path.constData()), "restore %s", qPrintable(id));
+    const QString before = display(w.face());
+    uint64_t stack[4], after[4];
+    if (id.startsWith("41")) CHECK(ui_startup_stack(a, stack), "read stack");
+    QElapsedTimer timer;
+    timer.start();
+    if (id.startsWith("41")) {
+      CHECK(w.loadStartup({"MATH.MOD"}, {}), "plug MATH");
+    } else {
+      QFile file(dir.filePath("program.txt"));
+      const QByteArray data = "model: " + id.toUtf8() + "\n001 1 1\n";
+      CHECK(file.open(QIODevice::WriteOnly) && file.write(data) == data.size(), "write program");
+      file.close();
+      CHECK(!w.loadStartup({}, {file.fileName()}), "loaded on a dark or error display");
+    }
+    CHECK(timer.elapsed() < 1000, "startup waited %lld ms on %s", (long long)timer.elapsed(), qPrintable(id));
+    CHECK(display(w.face()) == before, "%s startup changed '%s' to '%s'", qPrintable(id), qPrintable(before), qPrintable(display(w.face())));
+    if (id.startsWith("41"))
+      CHECK(ui_startup_stack(a, after) && !memcmp(stack, after, sizeof stack), "%s startup changed the stack", qPrintable(id));
+  }
+}
+
+// A second launch can replace a saved program, or append another copy on an HP-41.
+static void checkStartupPrograms(const QString &root) {
+  const auto bytes = [](const QString &name) { QFile f(name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  const auto listing = [](npq_app *a) {
+    npq_pm *p = npq_pm_create();
+    char *s = npq_pm_open(p, a, 0) ? npq_pm_export_file(p) : nullptr;
+    QByteArray data(s ? s : "");
+    npq_free(s);
+    npq_pm_destroy(p);
+    return data;
+  };
+  QTemporaryDir dir;
+  for (bool automatic : {false, true}) for (const QString id : {"15c", "67", "41cx"}) {
+    class Start : public npq::MainWindow {
+    public:
+      using MainWindow::MainWindow;
+      QString stamp = "20260101-000000001";
+      QString backupStamp() const override { return stamp; }
+    } w(root);
+    w.setOption(NPQ_OPT_AUTOSAVE, automatic);
+    w.setOption(NPQ_OPT_EXIT_SAVE, true);
+    const QString saved = automatic ? w.autosavePath(id) : w.savedStatePath(id);
+    const QDir folder = QFileInfo(w.autosavePath(id)).dir();
+    const auto copies = [&] { return folder.entryList({id + "-saved-*.nst"}, QDir::Files); };
+    QDir().mkpath(folder.path());
+    QDir().mkpath(QFileInfo(saved).absolutePath());
+    const bool hp41 = id == "41cx";
+    const QString path = dir.filePath(id + (hp41 ? ".raw" : ".txt"));
+    const auto write = [&](int digit) {
+      QByteArray data;
+      if (hp41) {
+        data = QByteArray::fromHex("c000f400434e5411c0000d");
+        data[7] = char(0x10 + digit);
+      } else data = QString("model: %1\n001 %2 %2\n").arg(id).arg(digit).toUtf8();
+      QFile f(path);
+      CHECK(f.open(QIODevice::WriteOnly) && f.write(data) == data.size(), "write program");
+    };
+    const QString kml = catalogPath(qPrintable("/" + id + "/" + id + ".kml"));
+    CHECK(w.openDocument(kml), "open %s", qPrintable(id));
+    npq_app *a = w.face()->app();
+    if (!a) continue;
+    run(w.face(), 2);
+    write(1);
+    CHECK(w.loadStartup({}, {path}), "first program on %s", qPrintable(id));
+    CHECK(npq_state_save(a, qPrintable(saved)), "save original");
+    const QByteArray original = bytes(saved), first = listing(a);
+    CHECK(!original.isEmpty() && !first.isEmpty(), "empty original on %s", qPrintable(id));
+    CHECK(npq_state_restore(a, qPrintable(saved)), "resume original");
+    const QString copy = folder.filePath(id + "-saved-" + w.stamp + ".nst");
+    write(2);
+    QFile blocker(copy);
+    CHECK(blocker.open(QIODevice::WriteOnly) && blocker.write("held") == 4, "block backup");
+    blocker.close();
+    CHECK(!w.loadStartup({}, {path}) && bytes(copy) == "held" && listing(a) == first, "loaded without a backup on %s", qPrintable(id));
+    QFile::remove(copy);
+    CHECK(npq_state_restore(a, qPrintable(saved)), "resume after blocked backup");
+    CHECK(!w.loadStartup({}, {dir.filePath("missing")}) && copies().isEmpty() && listing(a) == first, "failed import changed %s", qPrintable(id));
+    const QByteArray header = "model: " + id.toUtf8() + "\n";
+    for (const QByteArray &bad : {QByteArray(), header, QByteArray::fromHex("c000f7004e"), QByteArray(262145, 'A')}) {
+      QFile damaged(dir.filePath(hp41 ? "bad.raw" : "bad.txt"));
+      CHECK(damaged.open(QIODevice::WriteOnly) && damaged.write(bad) == bad.size(), "write damaged file");
+      damaged.close();
+      CHECK(!w.loadStartup({}, {damaged.fileName()}), "accepted %d bytes on %s", int(bad.size()), qPrintable(id));
+      CHECK(copies().isEmpty() && listing(a) == first && bytes(saved) == original,
+            "damaged input (%d bytes) changed %s", int(bad.size()), qPrintable(id));
+      QFile::remove(copy);
+      CHECK(npq_state_restore(a, qPrintable(saved)), "resume original on %s", qPrintable(id));
+    }
+    CHECK(w.loadStartup({}, {path}) && bytes(copy) == original, "no exact backup on %s", qPrintable(id));
+    const auto code = [&] {
+      if (!hp41) return listing(a);
+      unsigned char buf[8192];
+      size_t n = npq_hp41_all_program_bytes(a, buf, sizeof buf);
+      return QByteArray((const char *)buf, n);
+    };
+    const QByteArray second = code();
+    CHECK(hp41 ? second.count("CNT") == 2 : second != first, "changed program was ignored on %s", qPrintable(id));
+    CHECK(npq_state_save(a, qPrintable(saved)) && npq_state_restore(a, qPrintable(saved)), "resume replacement");
+    w.stamp = "20260101-000000002";
+    CHECK(w.loadStartup({}, {path}), "repeat refused on %s", qPrintable(id));
+    CHECK(code() == second, "repeat changed the program on %s", qPrintable(id));
+    CHECK(copies().size() == 1, "extra backup on %s", qPrintable(id));
+    const auto messages = [&] { return w.findChildren<QMessageBox *>("Command line"); };
+    CHECK(messages().isEmpty(), "startup notice shown before calculator on %s", qPrintable(id));
+    w.show();
+    QApplication::processEvents();
+    int backups = 0, warnings = 0;
+    for (auto *box : messages()) {
+      if (box->isVisible() && box->icon() == QMessageBox::Warning) ++warnings;
+      if (box->isVisible() && box->icon() == QMessageBox::Information && box->text().contains(copy)) ++backups;
+      delete box;
+    }
+    CHECK(backups == 1 && warnings > 0, "missing startup notices on %s", qPrintable(id));
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    for (const QString &name : copies()) QFile::remove(folder.filePath(name));
+    QFile::remove(saved);
+  }
 }
 
 // A program that is running when another calculator comes, with Auto Save Files on: the save made for the change is of that moment.
@@ -3722,6 +3898,15 @@ int main(int argc, char **argv) {
     checkReplacedInFront(root);
     checkReplacedState(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-startup-programs") {
+    checkStartupPrograms(root);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-startup") {
+    checkStartupKeys(root);
+    checkStartupPause(root);
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-running") {

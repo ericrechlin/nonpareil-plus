@@ -40,6 +40,7 @@
 #include <QFontDatabase>
 #include <QScopedValueRollback>
 #include <QScreen>
+#include <cstdio>
 #include <QSaveFile>
 #include <QFormLayout>
 #include <QLineEdit>
@@ -1204,6 +1205,55 @@ void MainWindow::startInDebugger() {
   if (!face_->app()) return;
   if (!npq_paused(face_->app())) togglePause();   // stopped before the first instruction, like /console on Windows
   showDebugger(false);
+}
+
+bool MainWindow::loadStartup(const QStringList &mods, const QStringList &programs) {
+  npq_app *a = face_->app();
+  auto fail = [this](const QString &text) {
+    std::fprintf(stderr, "nonpareil-plus: %s\n", qPrintable(text));
+    QTimer::singleShot(0, this, [this, text] { notice(tr("Command line"), text, true); });
+    return false;
+  };
+  if (!a) {
+    if (!mods.isEmpty() || !programs.isEmpty())
+      return fail(tr("No calculator is open."));
+    return true;
+  }
+  if (!programs.isEmpty() && !npq_startup_can_load(a))
+    return fail(tr("Switch the calculator on or stop the running program, then use File > Program Memory."));
+  for (const QString &mod : mods) {
+    char why[200] = "";
+    if (!npq_mod_install(a, facesRoot_.toUtf8().constData(), mod.toUtf8().constData(), why, sizeof why))
+      return fail(why[0] ? QString::fromUtf8(why) : tr("The module could not be plugged in."));
+  }
+  QString copy;
+  const QString model = modelId();
+  if (!programs.isEmpty() && !keepReplaced(model, QString(), &copy))
+    return fail(tr("Cannot keep the state of the HP-%1. Check the free space.").arg(model.toUpper()));
+  bool loaded = false;
+  QString error;
+  for (const QString &program : programs) {
+    char message[256] = "";
+    bool changed = false;
+    if (!npq_program_file_load(a, program.toUtf8().constData(), &changed, message, sizeof message)) {
+      error = message[0] ? QString::fromUtf8(message) : tr("The program could not be loaded.");
+      break;
+    }
+    loaded |= changed;
+  }
+  if (!copy.isEmpty()) {
+    if (!loaded) QFile::remove(copy);
+    else {
+      pruneReplaced(model, QString(), copy);
+      const QString text = tr("The saved state was kept as:\n%1\n\nFile > Open State opens it.").arg(copy);
+      QTimer::singleShot(0, this, [this, text] { notice(tr("Command line"), text); });
+    }
+  }
+  if (!mods.isEmpty() || !programs.isEmpty()) {
+    face_->refresh();
+    if (programMemory_ && programMemory_->isVisible()) programMemory_->refresh();
+  }
+  return error.isEmpty() || fail(error);
 }
 
 void MainWindow::dragEnterEvent(QDragEnterEvent *e) {

@@ -247,7 +247,7 @@ Install the Qt 6 development files (`qt6-base-dev` and `qt6-multimedia-dev`) and
 `-DNP_QT=ON`; the program is `nonpareil-plus` in the build folder, next to the prepared faces
 (`build/all-calculators`, found with `--faceplates FOLDER`). `make run` builds it
 with these options and starts it (`tools/make_run.sh`); `make run ARGS="15c"` opens a model
-or a state file, and a symlink to the script named for a model opens that calculator. `ctest -R qt-ui` runs the headless tests
+or a state file, and a symlink to the script named for a model opens that calculator. `ctest -R qt-ui` runs the offscreen window tests
 (`QT_QPA_PLATFORM=offscreen`). `ctest -R qt-audio` uses `pulseaudio` and `pulseaudio-utils` to record a tone before and after restarting a private server. `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
 The Qt front end is in `native/qt/`; it reaches the core only through `native/qt/qt_bridge.h`.
 
@@ -281,6 +281,29 @@ downloads the official Qt 6.12.1 kit and puts it into the app. The app is signed
 ad hoc only, so macOS may refuse its first start on another Mac.
 `make deploy` runs the existing tests, then publishes that DMG with
 `gh release upload`. Everyday `make` stays the Homebrew development build.
+
+`--mod PATH[:PORT]` plugs an HP-41 module and `--program PATH` loads a
+Program Memory file (an HP-41 `.raw`, or a listing on the other programmable
+models). Either flag may be repeated. Modules are plugged first, then the
+programs are loaded, so one launch can start an HP-41 with both. On their
+own they open the desktop window. With Single Instance on, a second launch
+only raises the running window. Firmware names such as `15c-192` and
+`25c-lp` open that firmware.
+
+Headless mode types keys and prints the display, with no window. Any of
+`--keys`, `--show` or `--expect` selects it. On Linux, invoke the built
+program:
+
+```sh
+nonpareil-plus 15c --faceplates build/all-calculators --keys "2 ENTER 3 +" --show
+nonpareil-plus 15c --faceplates build/all-calculators --keys "2 ENTER 3 +" --expect "5.0000"
+nonpareil-plus 41cv --faceplates build/all-calculators --mod TIME.MOD --program myprog.raw
+```
+
+`--switch N=POS` overrides a face switch; `--timeout` is in seconds. Windows
+uses the same flags with a slash: `nonpareil.exe 15c /keys "2 ENTER 3 +" /show`.
+In cmd.exe, use `start /wait "" nonpareil.exe 15c /show` to wait for the exit status.
+`/console` remains the debugger.
 
 ## Build from source
 

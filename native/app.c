@@ -916,7 +916,7 @@ static bool ports_fail(char *why, size_t size, const char *text) {
   if (why && size) snprintf(why, size, "%s", text);
   return false;
 }
-bool np_module_install(np_app *a, const char *path, int port, char *why, size_t size) {
+static bool module_install(np_app *a, const char *path, int port, char *why, size_t size, bool startup) {
   if (!a || !a->sim || !a->kml || calcdef_get_platform(sim_get_calcdef(a->sim)) != PLATFORM_COCONUT)
     return ports_fail(why, size, "Modules plug into an HP-41.");
   if (port < 1 || port > 4) return ports_fail(why, size, "Choose a port from 1 to 4.");
@@ -927,10 +927,10 @@ bool np_module_install(np_app *a, const char *path, int port, char *why, size_t 
   if (!np_port_accepts(np_hp41_model_of(a->kml->model), ports, port, &candidate, why, size)) return false;
   plugin_module_t *existing = plugin_module_get_by_port(a->sim, port);
   remaining_modules plan;
-  if (!current_plan(a, &plan)) {
+  if (startup || !current_plan(a, &plan)) {
     if (existing) return ports_fail(why, size, "This configuration cannot be rebuilt. Nothing changed.");
-    /* A module without a port (extended memory from an import) cannot be
-       re-placed: plug in place, as before 0.16. */
+    /* An import can have memory without a port. A startup file must not
+       power-cycle the saved calculator. In both cases plug in place. */
     np_release(a);
     bool running = sim_running(a->sim);
     sim_stop(a->sim);
@@ -957,6 +957,12 @@ bool np_module_install(np_app *a, const char *path, int port, char *why, size_t 
   if (!existing && np_port_module_fixed_page_in_use(a, path, why, size)) return false;
   return ports_fail(why, size, existing ? "The calculator refused this module in that port. Nothing changed."
                                         : "The calculator refused this module (its pages may clash with a module already plugged in). Nothing changed.");
+}
+bool np_module_install(np_app *a, const char *path, int port, char *why, size_t size) {
+  return module_install(a, path, port, why, size, false);
+}
+bool np_module_install_startup(np_app *a, const char *path, int port, char *why, size_t size) {
+  return module_install(a, path, port, why, size, true);
 }
 bool np_module_move_to(np_app *a, int from, int to, char *why, size_t size) {
   if (!a || !a->sim || !a->kml || calcdef_get_platform(sim_get_calcdef(a->sim)) != PLATFORM_COCONUT)
@@ -3968,10 +3974,12 @@ const char *np_display_text(np_app *a) {
   /* HP-41 display ROM codes are not ASCII: @ and A-Z are 0x00-0x1a.
      Keep canonical letters before punctuation where segment shapes coincide
      (notably C/[), and v before w. Goose and special-symbol codes are not
-     guessed as punctuation or seven-segment digits. */
+     guessed as punctuation or seven-segment digits; the 0x1e slanted arrow
+     (the y^x mark) is the exception, spelled ^ as the stock Nonpareil
+     headless table does. */
   static const char coconut_order[] =
       " -0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-      "@!\"#$%&'()*+/;<=>?[\\]_{}";
+      "@!\"#$%&'()*+/;<=>?[\\]^_{}";
 #if defined(__EMSCRIPTEN__)
   static char text[40];
 #else
