@@ -110,7 +110,7 @@ public class AdaptiveFaceTest extends FinalArtifactTest {
   use(chosen);return chosen;
  }
  void selectAdaptive(String model)throws Exception{
-  ui(()->{new File(activity.getFilesDir(),model+".nst").delete();activity.getPreferences(0).edit().putString("skin/"+model,"adaptive").putFloat(MainActivity.speedPref(model),1f).commit();check((boolean)call("select",new Class[]{String.class},model),"select "+model+" adaptive");});
+  ui(()->{new File(activity.getFilesDir(),model+".nst").delete();activity.getPreferences(0).edit().putString("skin/"+model,"adaptive").putFloat(MainActivity.speedPref(model),1f).putBoolean(MainActivity.PROPORTIONS+model+"/L",false).putBoolean(MainActivity.PROPORTIONS+model+"/P",false).commit();check((boolean)call("select",new Class[]{String.class},model),"select "+model+" adaptive");});
   Thread.sleep(800);waitForIdleSync();
   check(field(activity,"model").equals(model)&&field(activity,"skin").equals("adaptive"),"selected "+model+" adaptive");
  }
