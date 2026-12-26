@@ -270,6 +270,25 @@ public class ActivitySessionTest {
         assertEquals("calculator restored from the task", "15c", restored.currentModel());
     }
 
+    @Test public void newSessionQuestionExpiresOnRestoreWithTheSameHandle() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        MainActivity a = prepared("41cv").create().start().resume().visible().get();
+        long h = a.registerHandle();
+        MainActivity.pause(h, true);
+        MainActivity.memoryAction(h, 5, 0, 0, "NOTES");
+        java.io.File original = new java.io.File(a.getFilesDir(), "original.nst");
+        assertTrue(MainActivity.state(h, original.getPath(), true));
+        a.newSessionDialog();
+        AlertDialog old = ShadowAlertDialog.getLatestAlertDialog();
+        a.openState(original);
+        assertEquals(h, a.registerHandle());
+        assertFalse("question survived replacing the session", old.isShowing());
+        old.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertEquals("NOTES", MainActivity.memoryAction(h, 7, 0, 0, null));
+    }
+
     @Test public void documentResultRetainsItsModulePort() throws Exception {
         ActivityController<MainActivity> first = prepared("41cx").create().start().resume();
         HP41Modules modules = first.get().modules;

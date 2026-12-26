@@ -156,7 +156,7 @@ final class DebuggerListing extends LinearLayout {
         return MainActivity.debugResolve(handle, field.getText().toString().trim());
     }
     private void inspect() {
-        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(activity).create();
+        android.app.AlertDialog dialog = activity.dialogs.builder().create();
         ScrollView scroll = new ScrollView(activity);
         LinearLayout content = new LinearLayout(activity);
         content.setPadding(activity.dp(12), 0, activity.dp(12), 0);
@@ -209,6 +209,7 @@ final class DebuggerListing extends LinearLayout {
             if (i == 3 || i == 5)
                 b.setEnabled(!MainActivity.running(handle) && (i != 3 || selected != null));
             b.setOnClickListener(v -> {
+                if (!activity.dialogs.current(dialog)) return;
                 int at = hex(address);
                 if ((action == 0 || action == 4 || action == 5) && at < 0) {
                     address.setError(bytes ? "Enter a hexadecimal address or a known name" : "Enter a hexadecimal address");
@@ -246,7 +247,7 @@ final class DebuggerListing extends LinearLayout {
                     activity.debuggerExecuted();
                     int kind = action == 6 ? 5 : 6;
                     String snapshot = report(kind);
-                    new android.app.AlertDialog.Builder(activity)
+                    activity.dialogs.builder()
                         .setTitle(labels[action])
                         .setItems(snapshot.split("\n"),
                             (d, index) -> {
@@ -276,8 +277,10 @@ final class DebuggerListing extends LinearLayout {
                 b.setText(command);
                 b.setAllCaps(false);
                 watches.addView(b, new LayoutParams(0, -2, 1));
-                b.setOnClickListener(v -> output.setText(MainActivity.debugWatch(handle,
-                    command.equals("Clear watches") ? "clear" : address.getText().toString().trim())));
+                b.setOnClickListener(v -> {
+                    if (activity.dialogs.current(dialog)) output.setText(MainActivity.debugWatch(handle,
+                        command.equals("Clear watches") ? "clear" : address.getText().toString().trim()));
+                });
             }
         }
         int pages = (Integer.parseInt(options[3]) + pageSize - 1) / pageSize;
@@ -292,6 +295,7 @@ final class DebuggerListing extends LinearLayout {
                 b.setAllCaps(false);
                 navigation.addView(b, new LayoutParams(0,-2,1));
                 b.setOnClickListener(v -> {
+                    if (!activity.dialogs.current(dialog)) return;
                     int index;
                     try { index = Integer.parseInt(page.getText().toString()); }
                     catch (NumberFormatException ex) { page.setError("Enter a decimal page"); return; }
@@ -313,8 +317,10 @@ final class DebuggerListing extends LinearLayout {
             CheckBox box = new CheckBox(activity);
             box.setText(events[i]);
             box.setChecked((Integer.parseInt(options[1]) & bit) != 0);
-            box.setOnClickListener(
-                v -> MainActivity.debugAction(handle, false, 10, bit, box.isChecked() ? 1 : 0));
+            box.setOnClickListener(v -> {
+                if (activity.dialogs.current(dialog))
+                    MainActivity.debugAction(handle, false, 10, bit, box.isChecked() ? 1 : 0);
+            });
             content.addView(box);
         }
         String[] tools = {"RAM listing", "Stack and registers", "Program memory", "HP-41 memory editor", "ROM pages"};

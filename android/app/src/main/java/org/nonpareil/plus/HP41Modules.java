@@ -83,7 +83,7 @@ final class HP41Modules {
  String lastConfirmation;
  void confirm(String question,String loss,String button,Runnable go,Runnable cancel){
   lastConfirmation=question+"\n\n"+loss+"\n\n"+POWER;
-  new AlertDialog.Builder(activity).setMessage(lastConfirmation).setPositiveButton(button,(d,w)->go.run())
+  activity.dialogs.builder().setMessage(lastConfirmation).setPositiveButton(button,(d,w)->go.run())
    .setNegativeButton("Cancel",(d,w)->cancel.run()).setOnCancelListener(d->cancel.run()).show();
  }
  final MainActivity activity;
@@ -108,7 +108,7 @@ final class HP41Modules {
  boolean present(int port){return ports!=null&&"1".equals(ports[3*(port-1)]);}
  void show(){
   if(dialog!=null&&dialog.isShowing()){refresh();return;}
-  dialog=new AlertDialog.Builder(activity).setTitle("HP-41 modules").setView(content(false)).setPositiveButton("Close",null).create();
+  dialog=activity.dialogs.builder().setTitle("HP-41 modules").setView(content(false)).setPositiveButton("Close",null).create();
   dialog.setOnDismissListener(d->{if(dialog==d)dialog=null;});
   dialog.show();
   dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);
@@ -271,7 +271,7 @@ ScrollView content(boolean pane){
   Runnable discard=()->new File(rom).delete();
   if(r!=null&&r.length==4&&r[0].equals("2")){
    lastRomQuestion=r[1];
-   new AlertDialog.Builder(activity).setTitle("Load ROM image").setMessage(r[1])
+   activity.dialogs.builder().setTitle("Load ROM image").setMessage(r[1])
     .setPositiveButton(r[2],(d,w)->installRom(port,rom,name,1)).setNegativeButton(r[3],(d,w)->installRom(port,rom,name,2))
     .setNeutralButton("Cancel",(d,w)->discard.run()).setOnCancelListener(d->discard.run()).show();
    return;
@@ -296,7 +296,7 @@ ScrollView content(boolean pane){
  void chooseTarget(int port){
   ArrayList<String> items=new ArrayList<>();int[] to=new int[3];int n=0;
   for(int q=1;q<=4;q++)if(q!=port){items.add(portLine(q));to[n++]=q;}
-  new AlertDialog.Builder(activity).setTitle("Move port "+port+" to").setItems(items.toArray(new String[0]),(d,w)->move(port,to[w]))
+  activity.dialogs.builder().setTitle("Move port "+port+" to").setItems(items.toArray(new String[0]),(d,w)->move(port,to[w]))
    .setNegativeButton("Cancel",null).show();
  }
  void move(int port,int to){

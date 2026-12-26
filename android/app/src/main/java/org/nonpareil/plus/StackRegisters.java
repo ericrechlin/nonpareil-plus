@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 package org.nonpareil.plus;
 
-import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -82,7 +81,7 @@ final class StackRegisters extends LinearLayout {
     private boolean set(char kind, String label, String value) {
         String why = MainActivity.registerSet(handle, kind, label, value);
         if (why.isEmpty()) return true;
-        new AlertDialog.Builder(activity).setTitle("Stack and registers").setMessage(why)
+        activity.dialogs.builder().setTitle("Stack and registers").setMessage(why)
             .setPositiveButton("OK", null).show();
         return false;
     }
@@ -578,7 +577,7 @@ final class StackRegisters extends LinearLayout {
                         return;
                     }
                     check.setChecked(!on); /* unchanged until the answer */
-                    new AlertDialog.Builder(activity).setTitle("Stack and registers").setMessage(question)
+                    activity.dialogs.builder().setTitle("Stack and registers").setMessage(question)
                         .setPositiveButton("Yes", (d, w) -> { set('F', name, on ? "1" : "0"); reread(); })
                         .setNegativeButton("No", null).show();
                 });

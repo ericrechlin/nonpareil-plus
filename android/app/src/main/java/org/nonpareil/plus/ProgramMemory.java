@@ -105,7 +105,7 @@ final class ProgramMemory {
   if(programs!=null)reloadCatalog();else reload();
   EditText listing=new EditText(activity);
   listing.setText(text);listing.setKeyListener(null);listing.setTextIsSelectable(true);
-  new AlertDialog.Builder(activity).setTitle("Program draft")
+  activity.dialogs.builder().setTitle("Program draft")
    .setMessage("The draft could not be restored to this program. Copy the listing to keep your edits.")
    .setView(listing).setCancelable(false)
    .setPositiveButton("Discard draft",(d,w)->pendingDraft=null).show();
@@ -321,7 +321,7 @@ final class ProgramMemory {
   View pane=paneContent();
   if(pendingDraft!=null)return;   // Keep the recovery listing in front.
   if(pane.getParent() instanceof ViewGroup)((ViewGroup)pane.getParent()).removeView(pane);
-  dialog=new AlertDialog.Builder(activity).setTitle("Program memory").setView(pane)
+  dialog=activity.dialogs.builder().setTitle("Program memory").setView(pane)
    .setPositiveButton("Close",null).create();
   dialog.show();
   dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);
@@ -443,7 +443,7 @@ final class ProgramMemory {
   names.add("Listing (.txt)");
   for(int i=1;i<formats.size();i++)names.add(formats.get(i)[1]+" (."+formats.get(i)[2]+")");
   if(hp41())names.add("HP-41 program (.raw)");
-  new AlertDialog.Builder(activity).setTitle("Export this program as")
+  activity.dialogs.builder().setTitle("Export this program as")
    .setItems(names.toArray(new String[0]),(d,which)->{
     if(hp41() && which==names.size()-1)exportRaw(false);
     else document(true,which==0?null:formats.get(which));
@@ -458,7 +458,7 @@ final class ProgramMemory {
   // Every bad line; the status line holds the first.
   String errors=command("errors",0,"");
   if(errors!=null&&!errors.isEmpty())
-   new AlertDialog.Builder(activity).setTitle("Listing errors").setMessage(errors.trim()).setPositiveButton("OK",null).show();
+   activity.dialogs.builder().setTitle("Listing errors").setMessage(errors.trim()).setPositiveButton("OK",null).show();
   return false;
  }
  private void editText(){
@@ -468,12 +468,13 @@ final class ProgramMemory {
   if(text==null){setStatus(command("message",0,""));return;}
   EditText input=new EditText(activity);
   input.setTypeface(EditorFont.get(activity));input.setMinLines(6);input.setMaxLines(16);input.setText(text);
-  AlertDialog editor=new AlertDialog.Builder(activity).setTitle("Edit as text").setView(input)
+  AlertDialog editor=activity.dialogs.builder().setTitle("Edit as text").setView(input)
    .setPositiveButton("Convert Text to Steps",null).setNegativeButton("Cancel",null).create();
   if(hp41())editor.setMessage("Text line \"ABC\", append |-\"ABC\", raw bytes BYTES F2 41 42.");
   textDialog=editor;
   editor.show();
   editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   if(!activity.dialogs.current(editor))return;
    if(content!=target || program!=index() || !java.util.Objects.equals(text,command("edit-text",0,""))){
     setStatus("Program changed. Reopen the listing to edit it.");editor.dismiss();return;
    }
@@ -600,7 +601,7 @@ final class ProgramMemory {
       byte[] raw=bytes.toByteArray();
       String undo=command("undo-label",0,"");
       if(undo!=null&&!undo.isEmpty())
-       new AlertDialog.Builder(activity).setMessage("Importing a .raw file adds its programs to calculator memory and discards the unapplied edits here. Continue?")
+       activity.dialogs.builder().setMessage("Importing a .raw file adds its programs to calculator memory and discards the unapplied edits here. Continue?")
         .setPositiveButton("Import",(d,w)->{try{importRaw(raw);}catch(java.io.IOException ex){setStatus(ex.getMessage());}})
         .setNegativeButton("Cancel",null).show();
       else importRaw(raw);
@@ -615,7 +616,7 @@ final class ProgramMemory {
  private void listingMenu(){
   String[] names=hp41()?new String[]{"Edit as text","Import...","Export...","Export all...","Copy","Paste"}
                        :new String[]{"Edit as text","Import...","Export...","Copy","Paste"};
-  new AlertDialog.Builder(activity).setItems(names,(dialog,which)->{
+  activity.dialogs.builder().setItems(names,(dialog,which)->{
    android.content.ClipboardManager clipboard=(android.content.ClipboardManager)activity.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
    if(!hp41()&&which>=3)which++;
    switch(which){
@@ -654,9 +655,10 @@ final class ProgramMemory {
   EditText name=new EditText(activity);
   name.setSingleLine(true);
   name.setHint("Program name (optional)");
-  AlertDialog prompt=new AlertDialog.Builder(activity).setTitle("New Program").setView(name)
+  AlertDialog prompt=activity.dialogs.builder().setTitle("New Program").setView(name)
    .setNegativeButton("Cancel",null).setPositiveButton("Create",null).create();
   prompt.setOnShowListener(d->prompt.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   if(!activity.dialogs.current(prompt))return;
    if(perform("new",1,name.getText().toString())){mnemonicPicker.setSelection(0);prompt.dismiss();}
    else name.setError(command("message",0,""));
   }));

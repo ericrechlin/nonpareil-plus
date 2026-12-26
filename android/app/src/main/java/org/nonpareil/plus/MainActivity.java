@@ -15,6 +15,8 @@ import java.nio.charset.StandardCharsets;
 
 /** All JNI access is confined to the UI thread, including lifecycle calls. */
 public final class MainActivity extends Activity {
+ final CalculatorDialogs dialogs=new CalculatorDialogs(this);
+ private void closeSessionDialogs(){dialogs.close();closeSettings();}
  private FaceplatePacs faceplatePacs = new FaceplatePacs();
  static { System.loadLibrary("nonpareil_android"); }
  static native long open(String path);
@@ -302,7 +304,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
    public void onTextChanged(CharSequence s,int start,int before,int count){cardLibrary.prefs.edit().putString("capture-title",s.toString()).commit();}
    public void afterTextChanged(android.text.Editable text){}
   });
-  new AlertDialog.Builder(this).setTitle("Capture returned program card").setMessage("Captures the returned card snapshot. To record a newly entered program, first write it to a blank card in W/PRGM mode.").setView(title)
+  dialogs.builder().setTitle("Capture returned program card").setMessage("Captures the returned card snapshot. To record a newly entered program, first write it to a blank card in W/PRGM mode.").setView(title)
    .setPositiveButton("Capture",(d,w)->{
     File dir=new File(getFilesDir(),"pacs/user-created");if(!dir.isDirectory()&&!dir.mkdirs()){message("Cannot create user library.");return;}
     String name=UUID.randomUUID().toString().replace("-","").substring(0,16)+(model.equals("65")?".prog":".xml");
@@ -422,9 +424,10 @@ static native int[] faceRect(long h,int width,int height);
    input.setHint(label);input.setContentDescription(label);input.setText(i==0?insertedCard[0]:editableCardLabel(insertedCard[i+1]));fields.addView(input);
   }
   ScrollView scroll=new ScrollView(this);scroll.addView(fields);
-  AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Label card").setView(scroll)
+  AlertDialog dialog=dialogs.builder().setTitle("Label card").setView(scroll)
    .setNegativeButton("Cancel",null).setPositiveButton("Save",null).create();
   dialog.setOnShowListener(x->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   if(!dialogs.current(dialog))return;
    byte[][] values=new byte[6][];
    for(int i=0;i<6;i++)values[i]=edits[i].getText().toString().getBytes(StandardCharsets.UTF_8);
    if(cardLetter(handle,values)){refreshCardLabels();dialog.dismiss();}
@@ -649,6 +652,7 @@ static native int[] faceRect(long h,int width,int height);
   previousToolModel=runningModel;
   boolean memoryDialog=programMemory.modelChanged();
   boolean libraryDialog=programLibrary.modelChanged();
+  closeSessionDialogs();
   invalidateOptionsMenu();
   if(sidePaneShowing(PANE_PROGRAMS))sidePane.refresh();
   else if(sidePane!=null)sidePane.refreshTabs();
@@ -807,7 +811,7 @@ static native int[] faceRect(long h,int width,int height);
    &&new File(getFilesDir(),"overlays/overlays.xml").isFile();
  }
  private void startupError(Exception ex){
-  new AlertDialog.Builder(this).setMessage(ex.toString()).setPositiveButton("Close",(d,w)->finish()).show();
+  dialogs.builder().setMessage(ex.toString()).setPositiveButton("Close",(d,w)->finish()).show();
  }
  private void finishStartup()throws IOException{
    /* The HP-75C's HP-IL devices (doc/native/hp75.md), as last chosen, for every HP-75 opened from
@@ -1293,6 +1297,8 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   pendingBackups.clear();
  }
  private void stateOpened(byte[] state,File backup,File source){
+  closeSessionDialogs();
+  previousToolModel=toolModel();
   stampContinuity(false);   // Time in the picker belonged to the calculator it replaced.
   view.clearVirtual();
   holdsSaved=true;openedState=state;setSaved(handle);
@@ -1311,6 +1317,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
  private void importDump(File file)throws IOException{
   File backup=keepFront();
   if(dump(handle,file.getPath(),false)){
+   closeSessionDialogs();
    openedState=null;
    if(backup!=null)pendingBackups.add(backup);
    message("Dump imported. Standard extended RAM was configured as needed. Press ON to resume. HP-41C/CV X-functions ROMs remain separate.");
@@ -1379,9 +1386,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   names[0]="Choose a file…";
   for(int i=0;i<backups.length;i++)
    names[i+1]="Backup, "+java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,java.text.DateFormat.SHORT).format(new Date(backups[i].lastModified()));
-  final long current=handle;
-  new AlertDialog.Builder(this).setTitle("Open state").setItems(names,(d,w)->{
-   if(handle!=current)return;
+  dialogs.builder().setTitle("Open state").setItems(names,(d,w)->{
    if(w==0)pickState();else openState(backups[w-1]);
   }).setNegativeButton("Cancel",null).show();
  }
@@ -1465,7 +1470,7 @@ private boolean selectTimed(String next){
   long candidate=openSkin(next,proposedKml);
   if(candidate==0){
    if(had)message(openError());
-   else new AlertDialog.Builder(this).setMessage(openError()).setPositiveButton("Close",(d,w)->finish()).show();
+   else dialogs.builder().setMessage(openError()).setPositiveButton("Close",(d,w)->finish()).show();
    return false;
   }
   /* Save the old calculator's live state first, while its handle is still
@@ -1484,7 +1489,7 @@ private boolean selectTimed(String next){
   if(!restored){
    close(candidate);
    if(had)restoreFailed(new File(nextState));
-   else new AlertDialog.Builder(this).setTitle("Cannot restore "+calculatorName(next))
+   else dialogs.builder().setTitle("Cannot restore "+calculatorName(next))
     .setMessage("Check the saved file and its modules, then retry. Starting fresh keeps a backup of the original session, which Open state… in the menu can open.")
     .setNegativeButton("Close",(d,w)->finish()).setNeutralButton("Retry",(d,w)->recreate())
     .setPositiveButton("Start fresh",(d,w)->{
@@ -1503,12 +1508,14 @@ private boolean selectTimed(String next){
    emptyPaperRevision=paperRevision(candidate);
    paperNotice("Cannot restore printer paper. The previous paper file is kept.");
   }
+  closeSessionDialogs();
   if(had){
    hideVirtualKeyboard();   /* it typed on the HP-75C; no other calculator has the command that closes it */
    programMemory.close();
    close(handle);
   }
   model=next;skin=proposedSkin;handle=candidate;
+  previousToolModel=toolModel();
   applyBeepPreference();
   audioOpen();
   setSpeed(handle,savedSpeed(next));
@@ -1535,7 +1542,7 @@ private boolean selectTimed(String next){
  /** A state this app keeps for itself has no other way out: it can be saved as a file. */
  private void restoreFailed(File file){
   if(!file.getPath().startsWith(getFilesDir().getPath()+"/")){restoreFailed();return;}
-  new AlertDialog.Builder(this).setMessage(RESTORE_FAILED).setPositiveButton("OK",null)
+  dialogs.builder().setMessage(RESTORE_FAILED).setPositiveButton("OK",null)
    .setNeutralButton("Save it as a file…",(d,w)->{
     try{
      java.nio.file.Files.copy(file.toPath(),new File(getCacheDir(),STATE_EXPORT).toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -1552,7 +1559,7 @@ private boolean selectTimed(String next){
  void showStateNotice(String notice){
   if(notice==null||notice.isEmpty())return;
   lastStateNotice=notice;
-  new AlertDialog.Builder(this).setTitle("Saved state adapted").setMessage(notice).setPositiveButton("OK",null).show();
+  dialogs.builder().setTitle("Saved state adapted").setMessage(notice).setPositiveButton("OK",null).show();
  }
  private void rebuildCalculatorView(){
  splitterDragging=false;   /* a drag cannot outlive the calculator view it resized */
@@ -2282,7 +2289,7 @@ void pinCalculator(String m){
 void openFromIntent(Intent intent){
  String m=intent==null?null:intent.getStringExtra(EXTRA_MODEL);
  if(m==null)return;
- if(handle==0){model=m;return;}   /* still preparing: finishStartup opens it */
+ if(handle==0&&models==null){model=m;return;}   /* still preparing: finishStartup opens it */
  if(m.equals(model)||models==null||!Arrays.asList(models).contains(m))return;
  if(drawer!=null)drawer.closeNow();
  if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("opening the "+calculatorName(m),()->select(m));
@@ -3240,14 +3247,14 @@ private void breakpointDialog(){
  EditText address=new EditText(this);address.setHint("Hex, 50400o, 2#5100 or HP-41 name");address.setSingleLine();fields.addView(address);
  CheckBox master=new CheckBox(this);master.setText("Enable breakpoints");master.setChecked(breakpointsEnabled(handle,-1));fields.addView(master);
  master.setOnCheckedChangeListener((b,on)->breakpointsEnabled(handle,on?1:0));
- new AlertDialog.Builder(this).setTitle("Breakpoints (blank = current PC)").setView(fields)
+ dialogs.builder().setTitle("Breakpoints (blank = current PC)").setView(fields)
  .setPositiveButton("Set",(d,w)->{if(!breakpointText(handle,address.getText().toString()))message("Invalid address/name, or breakpoint list is full.");})
  .setNeutralButton("Manage existing",(d,w)->manageBreakpoints()).setNegativeButton("Close",null).show();
 }
 private void manageBreakpoints(){
  String[] entries=breakpointList(handle);if(entries==null||entries.length==0){message("No breakpoints set.");return;}
- new AlertDialog.Builder(this).setTitle("Breakpoints").setItems(entries,(d,index)->{
-  new AlertDialog.Builder(this).setTitle(entries[index])
+ dialogs.builder().setTitle("Breakpoints").setItems(entries,(d,index)->{
+  dialogs.builder().setTitle(entries[index])
    .setPositiveButton("Enable / disable",(dialog,which)->{breakpointAction(handle,index,false);manageBreakpoints();})
    .setNeutralButton("Remove",(dialog,which)->{breakpointAction(handle,index,true);manageBreakpoints();})
    .setNegativeButton("Cancel",null).show();
@@ -3264,7 +3271,7 @@ void traceStart(boolean[] options,int bank,int first,int last){
 }
 void traceStopExport(){
  String status=traceStop(handle);if(!traceFile().isFile()){message(status);return;}
- new AlertDialog.Builder(this).setTitle("Trace finished").setMessage(status).setPositiveButton("Export",(confirm,button)->startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"instruction-trace.txt"),109)).setNegativeButton("Close",null).show();
+ dialogs.builder().setTitle("Trace finished").setMessage(status).setPositiveButton("Export",(confirm,button)->startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"instruction-trace.txt"),109)).setNegativeButton("Close",null).show();
 }
 void inspectTool(int tool){
  if(tool==0){
@@ -3276,7 +3283,7 @@ void inspectTool(int tool){
  else{
   TextView report=new TextView(this);report.setTypeface(Typeface.MONOSPACE);report.setTextIsSelectable(true);
   report.setText(moduleInfo(handle,false));ScrollView scroll=new ScrollView(this);scroll.addView(report);
-  new AlertDialog.Builder(this).setTitle("ROM pages").setView(scroll).setPositiveButton("Close",null).show();
+  dialogs.builder().setTitle("ROM pages").setView(scroll).setPositiveButton("Close",null).show();
  }
 }
 private void refreshDebugger(){
@@ -3553,20 +3560,20 @@ private static final Object[][] MENU={
   case 42:openCardLibrary();break;
   case MENU_HP75_GRID:{
    int grid=hp75ScreenGrid(handle,-1);if(grid<0)break;
-   new AlertDialog.Builder(this).setTitle("Large Screen grid")
+   dialogs.builder().setTitle("Large Screen grid")
     .setSingleChoiceItems(HP75_GRIDS,grid-1,(d,index)->{hp75ScreenGrid(handle,index+1);if(view!=null)view.invalidate();d.dismiss();})
     .setNegativeButton("Cancel",null).show();break;
   }
   case MENU_HP41_FONT:{
    String[] fonts=hp41FontNames();
-   new AlertDialog.Builder(this).setTitle("HP-41 display font")
+   dialogs.builder().setTitle("HP-41 display font")
     .setSingleChoiceItems(fonts,hp41Font(handle,-1),(d,index)->{hp41Font(handle,index);
      getPreferences(0).edit().putString(HP41_DISPLAY_FONT,fonts[index]).apply();if(view!=null)view.invalidate();d.dismiss();})
     .setNegativeButton("Cancel",null).show();break;
   }
   case MENU_HP75_FONT:{
    String[] fonts=hp75ScreenFontNames();
-   new AlertDialog.Builder(this).setTitle("Large Screen font")
+   dialogs.builder().setTitle("Large Screen font")
     .setSingleChoiceItems(fonts,hp75ScreenFont(handle,-1),(d,index)->{hp75ScreenFont(handle,index);
      getPreferences(0).edit().putString(HP75_SCREEN_FONT,fonts[index]).apply();if(view!=null)view.invalidate();d.dismiss();})
     .setNegativeButton("Cancel",null).show();break;
@@ -3582,13 +3589,13 @@ private static final Object[][] MENU={
   case 36:{
    int mode=printerMode(handle,-1);if(mode<0){message("Load the 82143A printer module first.");break;}
    int[] modes={0,2,1};int selected=mode==0?0:mode==2?1:2;
-   new AlertDialog.Builder(this).setTitle("82143A physical mode switch")
+   dialogs.builder().setTitle("82143A physical mode switch")
     .setSingleChoiceItems(new String[]{"Manual (MAN)","Normal (NORM)","Trace (TRACE)"},selected,(d,index)->{printerMode(handle,modes[index]);d.dismiss();})
     .setNegativeButton("Cancel",null).show();break;
   }
   case 34:memoryTools();break;
-  case 32:case 33:{TextView report=new TextView(this);report.setTypeface(Typeface.MONOSPACE);report.setTextSize(12);report.setTextIsSelectable(true);report.setText(moduleInfo(handle,item.getItemId()==33));ScrollView container=new ScrollView(this);container.addView(report);new AlertDialog.Builder(this).setTitle(item.getItemId()==33?"Module information":"ROM pages").setView(container).setPositiveButton("Close",null).show();break;}
-  case 31:{int idy=hpilAutoIdy(handle,-1);if(idy<0){message("Load the HP-IL module first.");break;}new AlertDialog.Builder(this).setTitle("Automatic HP-IL IDY frames").setSingleChoiceItems(new String[]{"Enabled","Disabled"},idy!=0?0:1,(d,index)->{hpilAutoIdy(handle,index==0?1:0);d.dismiss();}).setNegativeButton("Cancel",null).show();break;}
+  case 32:case 33:{TextView report=new TextView(this);report.setTypeface(Typeface.MONOSPACE);report.setTextSize(12);report.setTextIsSelectable(true);report.setText(moduleInfo(handle,item.getItemId()==33));ScrollView container=new ScrollView(this);container.addView(report);dialogs.builder().setTitle(item.getItemId()==33?"Module information":"ROM pages").setView(container).setPositiveButton("Close",null).show();break;}
+  case 31:{int idy=hpilAutoIdy(handle,-1);if(idy<0){message("Load the HP-IL module first.");break;}dialogs.builder().setTitle("Automatic HP-IL IDY frames").setSingleChoiceItems(new String[]{"Enabled","Disabled"},idy!=0?0:1,(d,index)->{hpilAutoIdy(handle,index==0?1:0);d.dismiss();}).setNegativeButton("Cancel",null).show();break;}
   case 30:{
    float[] ratios=SPEED_RATIOS;String[] labels=SPEED_LABELS;
    float current=savedSpeed(model);int selected=2;for(int i=0;i<ratios.length;i++)if(ratios[i]==current)selected=i;
@@ -3596,17 +3603,17 @@ private static final Object[][] MENU={
    RadioGroup speeds=new RadioGroup(this);
    menu.addView(speeds);
    ScrollView scroll=new ScrollView(this);scroll.addView(menu);
-   AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Emulation speed")
+   AlertDialog dialog=dialogs.builder().setTitle("Emulation speed")
      .setView(scroll).setNegativeButton("Close",null).create();
    for(int i=0;i<labels.length;i++){
     float ratio=ratios[i];RadioButton button=new RadioButton(this);
     button.setText(labels[i]);speeds.addView(button);button.setChecked(i==selected);
-    button.setOnClickListener(v->{setSpeed(handle,ratio);getPreferences(0).edit().putFloat(speedPref(model),ratio).apply();dialog.dismiss();});
+    button.setOnClickListener(v->{if(!dialogs.current(dialog))return;setSpeed(handle,ratio);getPreferences(0).edit().putFloat(speedPref(model),ratio).apply();dialog.dismiss();});
    }
    dialog.show();break;
   }
   /* Step multiple and trace are in the Debugging tab. */
- case 1:new AlertDialog.Builder(this).setTitle("Calculator").setItems(displayModels(),(d,w)->select(models[w])).show();break;
+ case 1:dialogs.builder().setTitle("Calculator").setItems(displayModels(),(d,w)->select(models[w])).show();break;
   case 2:saveState();break;
   case MENU_SAVE_STATE_AS:
    if(state(handle,new File(getCacheDir(),STATE_EXPORT).getPath(),true))
@@ -3616,7 +3623,7 @@ private static final Object[][] MENU={
   case MENU_OPEN_STATE:openStateDialog();break;
   case 3:{File kept=savedStateFile(model);if(!kept.isFile())kept=new File(statePath());if(kept.isFile())openState(kept);break;}
   case 4:paused=running(handle);pause(handle,paused);item.setChecked(paused);if(page==2)refreshDebugger();break;
-  case 5:new AlertDialog.Builder(this).setMessage("Reset calculator?").setPositiveButton("Reset",(d,w)->{reset(handle);cardLibrary.clearActive(model);}).setNegativeButton("Cancel",null).show();break;
+  case 5:dialogs.builder().setMessage("Reset calculator?").setPositiveButton("Reset",(d,w)->{reset(handle);closeSessionDialogs();cardLibrary.clearActive(model);}).setNegativeButton("Cancel",null).show();break;
   case MENU_FACTORY_RESET:factoryResetDialog();break;
   case MENU_PASTE_X:pasteFromClipboard();break;
   case 6:startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),100);break;
@@ -3634,7 +3641,7 @@ private static final Object[][] MENU={
    if(paneRoute(PANE_PRINTER))break;
    PrinterPane printer=new PrinterPane();
    if(printer.empty.getVisibility()==View.VISIBLE){message("No printer output yet.");break;}
-   new AlertDialog.Builder(this).setTitle("Printer paper").setView(printer).setPositiveButton("Close",null)
+   dialogs.builder().setTitle("Printer paper").setView(printer).setPositiveButton("Close",null)
     .setNeutralButton("Copy as Text",(dialog,which)->copyPaperText()).setNegativeButton("Save as Text…",(dialog,which)->savePaperText()).show();break;
   }
   case 20:if(!paneRoute(PANE_MODULES)&&page!=PANE_MODULES)modules.show();break;
@@ -3650,7 +3657,7 @@ private static final Object[][] MENU={
    EditText peer=new EditText(this);peer.setHint("Peer IPv4 address");peer.setText("127.0.0.1");fields.addView(peer);
    EditText out=new EditText(this);out.setHint("Outgoing TCP port");out.setInputType(2);out.setText("60001");fields.addView(out);
    EditText in=new EditText(this);in.setHint("Incoming TCP port");in.setInputType(2);in.setText("60000");fields.addView(in);
-   new AlertDialog.Builder(this).setTitle("Virtual HP-IL").setView(fields).setPositiveButton("Connect",(d,w)->{
+   dialogs.builder().setTitle("Virtual HP-IL").setView(fields).setPositiveButton("Connect",(d,w)->{
     try{int op=Integer.parseInt(out.getText().toString()),ip=Integer.parseInt(in.getText().toString());if(!hpilConnect(handle,peer.getText().toString(),op,ip))message("Cannot connect. Load the HP-IL module and check the IPv4 address and ports.");}
     catch(NumberFormatException ex){message("Enter valid TCP port numbers.");}
    }).setNegativeButton("Cancel",null).show();break;
@@ -3661,8 +3668,8 @@ private static final Object[][] MENU={
    android.widget.LinearLayout irFields=new android.widget.LinearLayout(this);irFields.setOrientation(1);irFields.setPadding(32,16,32,16);
    android.widget.EditText host=new android.widget.EditText(this);host.setHint("Printer IPv4 address");host.setText("127.0.0.1");irFields.addView(host);
    android.widget.EditText port=new android.widget.EditText(this);port.setHint("UDP port");port.setInputType(2);port.setText("5025");irFields.addView(port);
-   new AlertDialog.Builder(this).setTitle(thermal?"82143A printer UDP":"Infrared printer UDP").setMessage(thermal?thermalStatus(handle):infraredStatus(handle)).setView(irFields).setPositiveButton("Connect",(d,w)->{try{if(!(thermal?thermalConnect(handle,host.getText().toString(),Integer.parseInt(port.getText().toString())):infraredConnect(handle,host.getText().toString(),Integer.parseInt(port.getText().toString()))))message("Load the matching printer module and enter a valid IPv4 address and port.");}catch(NumberFormatException ex){message("Invalid UDP port.");}}).setNegativeButton("Disconnect",(d,w)->{if(thermal)thermalDisconnect(handle);else infraredDisconnect(handle);}).setNeutralButton("Close",null).show();break;}
-  case 19:new AlertDialog.Builder(this).setTitle("HP-IL").setMessage(hpilStatus(handle)).setPositiveButton("Close",null).setNegativeButton("Disconnect",(d,w)->hpilDisconnect(handle)).show();break;
+   dialogs.builder().setTitle(thermal?"82143A printer UDP":"Infrared printer UDP").setMessage(thermal?thermalStatus(handle):infraredStatus(handle)).setView(irFields).setPositiveButton("Connect",(d,w)->{try{if(!(thermal?thermalConnect(handle,host.getText().toString(),Integer.parseInt(port.getText().toString())):infraredConnect(handle,host.getText().toString(),Integer.parseInt(port.getText().toString()))))message("Load the matching printer module and enter a valid IPv4 address and port.");}catch(NumberFormatException ex){message("Invalid UDP port.");}}).setNegativeButton("Disconnect",(d,w)->{if(thermal)thermalDisconnect(handle);else infraredDisconnect(handle);}).setNeutralButton("Close",null).show();break;}
+  case 19:dialogs.builder().setTitle("HP-IL").setMessage(hpilStatus(handle)).setPositiveButton("Close",null).setNegativeButton("Disconnect",(d,w)->hpilDisconnect(handle)).show();break;
   case 16:startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),105);break;
   case 17:
    if(dump(handle,new File(getCacheDir(),"dump.d41").getPath(),true))startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"dump.d41"),106);
@@ -3672,7 +3679,7 @@ private static final Object[][] MENU={
   case MENU_COPY_PAPER_TEXT:copyPaperText();break;
   case MENU_SAVE_PAPER_TEXT:savePaperText();break;
   case 10:confirmPaperTear(null);break;
-  case 11:new AlertDialog.Builder(this).setTitle("HP-41 module").setItems(new String[]{"82143A printer","82160A HP-IL","82242A infrared printer","Choose MOD file…"},(d,w)->{
+  case 11:dialogs.builder().setTitle("HP-41 module").setItems(new String[]{"82143A printer","82160A HP-IL","82242A infrared printer","Choose MOD file…"},(d,w)->{
    if(w==3)startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),102);
    else{
     String error=moduleLoadChecked(handle,new File(getFilesDir(),"modules/"+(w==0?"82143a.mod":w==1?"HPIL.MOD":"IR-PRINT.MOD")).getPath());
@@ -3789,7 +3796,7 @@ private static final Object[][] MENU={
  }return true;}
  private void memoryTools(){
   paused=true;pause(handle,true);
-  new AlertDialog.Builder(this).setTitle("HP-41 memory tools (paused)")
+  dialogs.builder().setTitle("HP-41 memory tools (paused)")
    .setItems(new String[]{"Read / write RAM register","Set / clear flag","Edit ALPHA","Flags and extended-memory files","Repair program checksum","RAM blocks"},(d,index)->{
     if(index==5){
      LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
@@ -3797,15 +3804,15 @@ private static final Object[][] MENU={
      TextView text=new TextView(this);text.setTypeface(Typeface.MONOSPACE);text.setTextSize(12);text.setTextIsSelectable(true);text.setText(memoryAction(handle,9,0,0,null));
      ScrollView scroll=new ScrollView(this);scroll.addView(text);content.addView(scroll,new LinearLayout.LayoutParams(-1,getResources().getDisplayMetrics().heightPixels/2));
      hide.setOnCheckedChangeListener((button,checked)->text.setText(memoryAction(handle,checked?9:8,0,0,null)));
-     new AlertDialog.Builder(this).setTitle("RAM blocks").setView(content).setPositiveButton("Close",null).show();return;
+     dialogs.builder().setTitle("RAM blocks").setView(content).setPositiveButton("Close",null).show();return;
     }
-    if(index==3){TextView text=new TextView(this);text.setTypeface(Typeface.MONOSPACE);text.setTextIsSelectable(true);text.setText(memoryAction(handle,0,0,0,null));ScrollView scroll=new ScrollView(this);scroll.addView(text);new AlertDialog.Builder(this).setTitle("Memory report").setView(scroll).setPositiveButton("Close",null).show();return;}
+    if(index==3){TextView text=new TextView(this);text.setTypeface(Typeface.MONOSPACE);text.setTextIsSelectable(true);text.setText(memoryAction(handle,0,0,0,null));ScrollView scroll=new ScrollView(this);scroll.addView(text);dialogs.builder().setTitle("Memory report").setView(scroll).setPositiveButton("Close",null).show();return;}
     LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(24,8,24,8);
     EditText address=new EditText(this);address.setSingleLine();address.setHint(index==1?"Flag (decimal 0–55)":index==4?"File header register (hex)":"RAM address (hex)");
     EditText value=new EditText(this);value.setSingleLine();value.setHint("56-bit value (hex, up to 14 digits)");
     if(index==2){value.setHint("ALPHA (up to 24 ASCII characters)");value.setText(memoryAction(handle,7,0,0,null));fields.addView(value);}
     else{fields.addView(address);if(index==0)fields.addView(value);}
-    AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle(index==0?"RAM register":index==1?"Flag":index==2?"ALPHA":"Repair checksum").setView(fields).setNegativeButton("Cancel",null);
+    AlertDialog.Builder dialog=dialogs.builder().setTitle(index==0?"RAM register":index==1?"Flag":index==2?"ALPHA":"Repair checksum").setView(fields).setNegativeButton("Cancel",null);
     dialog.setPositiveButton(index==1?"Set":index==4?"Repair":"Write",(confirm,which)->{
      try{
       int at=index==2?0:parseMemoryAddress(address.getText().toString(),index==1);
@@ -3840,7 +3847,7 @@ private static final Object[][] MENU={
    }else if(source.length()>1024*1024)throw new IOException("LOD file too large");
    backup=keepFront();
    imported=lod(handle,configuration.getPath(),false);
-   if(imported){openedState=null;if(backup!=null)pendingBackups.add(backup);modulesChanged();showStateNotice(stateNotice());}
+   if(imported){closeSessionDialogs();openedState=null;if(backup!=null)pendingBackups.add(backup);modulesChanged();showStateNotice(stateNotice());}
    if(!imported){String why=lodError();throw new IOException("Cannot import configuration. Select the matching HP-41 model and include its modules. The current calculator was preserved."+(why.isEmpty()?"":"\n\n"+why));}
   }finally{
    if(backup!=null&&!imported)backup.delete();
@@ -3851,10 +3858,10 @@ private static final Object[][] MENU={
  void programCatalog(String title){
   pause(handle,true);String[] names=programNames(handle);
   if(names==null||names.length==0){pause(handle,paused);message("No complete HP-41 user programs are available.");return;}
-  AlertDialog catalog=new AlertDialog.Builder(this).setTitle(title).setItems(names,(d,index)->{
+  AlertDialog catalog=dialogs.builder().setTitle(title).setItems(names,(d,index)->{
    if(exportProgram(handle,new File(getCacheDir(),"programs.raw").getPath(),index))startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"program.raw"),104);
    else message("Cannot export this program.");
-  }).setNegativeButton("Cancel",null).create();catalog.setOnDismissListener(d->{if(handle!=0)pause(handle,paused);});catalog.show();
+  }).setNegativeButton("Cancel",null).create();catalog.setOnDismissListener(d->{if(dialogs.current(d))pause(handle,paused);});catalog.show();
  }
  /** 82104A Read card for program card dumps (.raw), as on Win32. */
  void pickHp41DataTrack(){
@@ -3910,7 +3917,7 @@ private static final Object[][] MENU={
   body.setText(readback.isEmpty()?result:result+"\n\nRead back from the calculator:\n"+readback);
   if(!ok)body.setTypeface(Typeface.MONOSPACE);
   ScrollView scroll=new ScrollView(this);scroll.addView(body);
-  listingResult=new AlertDialog.Builder(this).setTitle(ok?"Program loaded":"Program not loaded").setView(scroll).setPositiveButton("OK",null).show();
+  listingResult=dialogs.builder().setTitle(ok?"Program loaded":"Program not loaded").setView(scroll).setPositiveButton("OK",null).show();
  }
  /** The name the document picker shows for uri, or null. */
  String displayName(android.net.Uri uri){
@@ -3942,11 +3949,11 @@ void modulesChanged(){
   final long current=handle;
   final String target=model;
   if(current==0)return;
-  AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Factory reset")
+  AlertDialog dialog=dialogs.builder().setTitle("Factory reset")
    .setMessage("Clear the "+calculatorName(target)+"’s programs, registers and plug-in modules?\n\n"+
     "The current firmware, appearance and other calculators’ saved sessions are kept.")
    .setPositiveButton("Reset",(d,w)->{
-    if(!resumed||handle!=current||!model.equals(target))return;
+    if(!resumed)return;
     if(!factoryReset(current,statePathFor(target))){
      message("Factory reset could not save a fresh state. Release any key, finish any card transaction, "+
       "and check available storage. Your calculator and saved state were kept.");
@@ -3958,6 +3965,7 @@ void modulesChanged(){
      android.content.SharedPreferences.Editor editor=prefs.edit();
      clearStamp(editor);editor.commit();
     }
+    closeSessionDialogs();
     programMemory.close();
     view.clearVirtual();
     modulesChanged();
@@ -3971,20 +3979,18 @@ void modulesChanged(){
  }
  /** V41 File/New: clear memory and ask whether to remove the plug-in modules. */
  void newSessionDialog(){
-  new AlertDialog.Builder(this).setTitle("New HP-41 session").setMessage("Calculator memory will be cleared. Remove the plug-in modules too?")
+  dialogs.builder().setTitle("New HP-41 session").setMessage("Calculator memory will be cleared. Remove the plug-in modules too?")
    .setPositiveButton("Remove modules",(d,w)->newSession(true)).setNeutralButton("Keep modules",(d,w)->newSession(false))
    .setNegativeButton("Cancel",null).show();
  }
  private void newSession(boolean remove){
   if(!hp41New(handle,remove))message("Cannot start a new session: a module file is unavailable. Nothing changed.");
-  else modulesChanged();
+  else{closeSessionDialogs();modulesChanged();}
  }
  private void confirmPaperTear(Runnable afterClear){
-  long printer=handle;
-  if(printer==0)return;
-  new AlertDialog.Builder(this).setMessage("Tear off the printed paper?")
+  if(handle==0)return;
+  dialogs.builder().setMessage("Tear off the printed paper?")
    .setNegativeButton("Cancel",null).setPositiveButton("Tear off",(dialog,which)->{
-    if(handle!=printer)return;
     clearPaper(handle);
     if(afterClear!=null)afterClear.run();
    }).show();
@@ -4004,19 +4010,19 @@ void modulesChanged(){
   rows[3]="Memory slot: "+(hp75Ram(handle)==1?"8 KB memory module (24 KB)":"empty (16 KB built in)");
   rows[4]="Expansion Pod: "+(pod>0?pod+" KB electronic disc, in port 3":pod==-2?"its ROM is missing":"not attached");
   final String[] mods=bundled;
-  new AlertDialog.Builder(this).setTitle("HP-75 modules")
+  dialogs.builder().setTitle("HP-75 modules")
    .setItems(rows,(d,which)->{
     if(which<3){
      int port=which+1;
      if(port==3&&hp75Pod(handle)>0){message("The Expansion Pod is in port 3. Take the Pod away first.");return;}
      String[] names=new String[mods.length+1];names[0]="Empty";
      for(int i=0;i<mods.length;i++){String[] f=mods[i].split("\t",2);names[i+1]=f.length==2?f[1]:f[0];}
-     new AlertDialog.Builder(this).setTitle("Port "+port)
+     dialogs.builder().setTitle("Port "+port)
       .setItems(names,(d2,i)->{
        String selected=i==0?"":mods[i-1].split("\t",2)[0];
        Runnable change=()->hp75ModuleResult(hp75PortSet(handle,port,selected),
          i==0?"Port "+port+" is empty.":names[i]+" is in port "+port+".");
-       if(selected.equals("DIAG75.BIN"))new AlertDialog.Builder(this).setTitle("Start the Diagnostic ROM?")
+       if(selected.equals("DIAG75.BIN"))dialogs.builder().setTitle("Start the Diagnostic ROM?")
         .setMessage("The Diagnostic ROM takes over the calculator and uses its memory for tests. Removing it restores the memory from before the tests.")
         .setPositiveButton("Start",(d3,j)->change.run()).setNegativeButton("Cancel",null).show();
        else change.run();
@@ -4025,7 +4031,7 @@ void modulesChanged(){
     }else if(which==3){
      boolean in=hp75Ram(handle)!=1;
      if(in)hp75ModuleResult(hp75RamSet(handle,true),"The 8 KB memory module is in: 24 KB of memory.");
-     else new AlertDialog.Builder(this).setTitle("Take the memory module out?")
+     else dialogs.builder().setTitle("Take the memory module out?")
       .setMessage("The HP-75 loses its memory, as a real one does: its programs and files are cleared.")
       .setPositiveButton("Take out",(d2,i)->hp75ModuleResult(hp75RamSet(handle,false),"The memory module is out: 16 KB of memory, cleared."))
       .setNegativeButton("Cancel",null).show();
@@ -4033,12 +4039,12 @@ void modulesChanged(){
      int now=hp75Pod(handle);
      if(now==-2){message("The Expansion Pod's ROM (EXPPOD.BIN) is not installed.");return;}
      int[] sizes={0,32,64};
-     new AlertDialog.Builder(this).setTitle("Expansion Pod (HP 82718A)")
+     dialogs.builder().setTitle("Expansion Pod (HP 82718A)")
       .setSingleChoiceItems(new String[]{"Not attached","32 KB electronic disc","64 KB electronic disc"},now==64?2:now==32?1:0,(d2,i)->{
        d2.dismiss();
        int kb=sizes[i];if(kb==now)return;
        Runnable apply=()->hp75ModuleResult(hp75PodSet(handle,kb),kb>0?"The Expansion Pod is attached in port 3 with "+kb+" KB. INITIALIZE \":XMEM\" prepares its disc.":"The Expansion Pod is away: port 3 is empty.");
-       if(now>0)new AlertDialog.Builder(this).setTitle("Change the Expansion Pod?")
+       if(now>0)dialogs.builder().setTitle("Change the Expansion Pod?")
         .setMessage("The files on its electronic disc (\":XMEM\") are lost. The HP-75's own memory is kept.")
         .setPositiveButton("Change",(d3,j)->apply.run()).setNegativeButton("Cancel",null).show();
        else apply.run();
@@ -4052,7 +4058,7 @@ void modulesChanged(){
   if(view!=null)view.invalidate();
   message(why==null||why.isEmpty()?done:why);
  }
- private void message(String text){new AlertDialog.Builder(this).setMessage(text).setPositiveButton("OK",null).show();}
+ private void message(String text){dialogs.builder().setMessage(text).setPositiveButton("OK",null).show();}
  /* Calculator > HP-75 HP-IL devices (doc/native/hp75.md): the loop in order, HDRIVE1,
     HDRIVE2, the printer and DOSLINK; either drive can be taken off the loop. A drive's image is a copy in this app's storage
     (Mount image… copies a file in, Export image… copies it out); DOSLINK, off until
@@ -4094,7 +4100,7 @@ void modulesChanged(){
    "HDRIVE2, a drive: "+hp75DriveAbout(1),
    "LPRTER1, the printer: "+((devices&HP75_PRINTER)!=0?"on the loop, on the printer paper":"off the loop"),
    "DOSLINK, files: "+((devices&HP75_DOSLINK)==0?"off":"on, input "+(hp75DosIn().isEmpty()?"none":hp75DosIn()))};
-  new AlertDialog.Builder(this).setTitle("HP-75 HP-IL devices")
+  dialogs.builder().setTitle("HP-75 HP-IL devices")
    .setItems(rows,(d,which)->{
     if(which==0||which==1)hp75DriveDialog(which);
     else if(which==2)hp75HpilChange(getPreferences(0).edit().putInt("hp75/devices",hp75Devices()^HP75_PRINTER),
@@ -4113,7 +4119,7 @@ void modulesChanged(){
   if(!disc.isEmpty())items.add("Eject");
   items.add((hp75Devices()&bit)!=0?"Take off the loop":"Put on the loop");
   String[] labels=items.toArray(new String[0]);
-  new AlertDialog.Builder(this).setTitle(name+": "+hp75DriveAbout(i))
+  dialogs.builder().setTitle(name+": "+hp75DriveAbout(i))
    .setItems(labels,(d,which)->{
     String item=labels[which];
     hp75Drive=i;
@@ -4143,7 +4149,7 @@ void modulesChanged(){
   String[] media=hp75Media();if(media==null)return;
   String[] labels=new String[media.length];int chosen=0;
   for(int k=0;k<media.length;k++){if(media[k].startsWith("*")){chosen=k;labels[k]=media[k].substring(1);}else labels[k]=media[k];}
-  new AlertDialog.Builder(this).setTitle("New blank image for HDRIVE"+(i+1))
+  dialogs.builder().setTitle("New blank image for HDRIVE"+(i+1))
    .setSingleChoiceItems(labels,chosen,(d,which)->{
     d.dismiss();
     File folder=hp75Folder("images");File file;int k=1;
@@ -4159,7 +4165,7 @@ void modulesChanged(){
   boolean on=(hp75Devices()&HP75_DOSLINK)!=0;
   String[] labels=on?new String[]{"Input file…","No input file","Save output…","Clear pointer","Turn off"}:new String[]{"Turn on"};
   /* the title only: a message would hide the list (PRINTER IS ':DL' writes the output, the I/O ROM's ENTER ':DL' reads the input) */
-  new AlertDialog.Builder(this).setTitle(on?"DOSLINK: on, input "+(hp75DosIn().isEmpty()?"none":hp75DosIn()):"DOSLINK: off")
+  dialogs.builder().setTitle(on?"DOSLINK: on, input "+(hp75DosIn().isEmpty()?"none":hp75DosIn()):"DOSLINK: off")
    .setItems(labels,(d,which)->{
     switch(labels[which]){
      case "Turn on":hp75HpilChange(getPreferences(0).edit().putInt("hp75/devices",hp75Devices()|HP75_DOSLINK),"DOSLINK is on the loop.");break;
@@ -4214,7 +4220,7 @@ void modulesChanged(){
   }
   if(n==0){message("The file holds no HP-75 file.");return;}
   if(!list){hp75LoadReplace(names,chosen,present,0);return;}
-  AlertDialog dialog=new AlertDialog.Builder(this).setTitle(name+": "+lines[0])
+  AlertDialog dialog=dialogs.builder().setTitle(name+": "+lines[0])
    .setMultiChoiceItems(labels,chosen,(d,which,on)->{
     if(on&&!loadable[which]){((AlertDialog)d).getListView().setItemChecked(which,false);chosen[which]=false;
      Toast.makeText(this,"Only the HP-75's files can be loaded.",Toast.LENGTH_SHORT).show();}
@@ -4226,10 +4232,10 @@ void modulesChanged(){
  private void hp75LoadReplace(String[] names,boolean[] chosen,boolean[] present,int from){
   for(int i=from;i<names.length;i++)if(chosen[i]&&present[i]){
    final int k=i;
-   new AlertDialog.Builder(this).setTitle("Load HP-75 program").setMessage(names[k]+" is already in the HP-75's memory. Replace it?")
+   dialogs.builder().setTitle("Load HP-75 program").setMessage(names[k]+" is already in the HP-75's memory. Replace it?")
     .setPositiveButton("Replace",(d,w)->hp75LoadReplace(names,chosen,present,k+1))
     .setNegativeButton("Keep it",(d,w)->{chosen[k]=false;hp75LoadReplace(names,chosen,present,k+1);})
-    .setOnCancelListener(d->{chosen[k]=false;hp75LoadReplace(names,chosen,present,k+1);}).show();
+    .setOnCancelListener(d->{if(dialogs.current(d)){chosen[k]=false;hp75LoadReplace(names,chosen,present,k+1);}}).show();
    return;
   }
   StringBuilder pick=new StringBuilder();int count=0;
@@ -4241,7 +4247,7 @@ void modulesChanged(){
   TextView body=new TextView(this);body.setTextIsSelectable(true);body.setPadding(dp(20),dp(12),dp(20),dp(8));
   body.setText(result==null?"":ok?result:result.substring(1));
   ScrollView scroll=new ScrollView(this);scroll.addView(body);
-  new AlertDialog.Builder(this).setTitle(ok?"Program loaded":"Program not loaded").setView(scroll).setPositiveButton("OK",null).show();
+  dialogs.builder().setTitle(ok?"Program loaded":"Program not loaded").setView(scroll).setPositiveButton("OK",null).show();
  }
  private void hp75HpilPicked(int request,android.net.Uri uri){
   try{
@@ -4274,7 +4280,7 @@ void modulesChanged(){
    if(!image.exists()){hp75Mount(i,staged,image,readOnly);return;}
    if(sameBytes(staged,image)){staged.delete();hp75Mount(i,null,image,readOnly);return;}
    /* What the HP-75 wrote to this app's copy is nowhere else until Export image…. */
-   new AlertDialog.Builder(this).setTitle("HDRIVE"+(i+1))
+   dialogs.builder().setTitle("HDRIVE"+(i+1))
     .setMessage(image.getName()+" is already in this app, and the HP-75 may have written to it. Replace it with the file you chose?")
     .setPositiveButton("Replace",(d,w)->hp75Mount(i,staged,image,readOnly))
     .setNegativeButton("Keep it",(d,w)->{staged.delete();hp75Mount(i,null,image,readOnly);})
@@ -4309,13 +4315,14 @@ private void chooseFirmware(){
   int count=firmwareCount(handle);if(count<2)return;
   String[] names=new String[count],labels=new String[count];String current=firmwareCurrent(handle);int selected=0;
   for(int i=0;i<count;i++){names[i]=firmwareName(handle,i);labels[i]=firmwareLabel(handle,i);if(names[i].equals(current))selected=i;}
-  new AlertDialog.Builder(this).setTitle("Firmware for "+calculatorName(model)).setSingleChoiceItems(labels,selected,(d,which)->{
+  dialogs.builder().setTitle("Firmware for "+calculatorName(model)).setSingleChoiceItems(labels,selected,(d,which)->{
    d.dismiss();
    if(names[which].equals(current))return;
-   new AlertDialog.Builder(this).setTitle("Switch to "+labels[which]+"?")
+   dialogs.builder().setTitle("Switch to "+labels[which]+"?")
     .setMessage("This clears the calculator's memory (as a battery change) and starts it afresh.")
     .setPositiveButton("Switch",(d2,w)->{
      if(!firmwareSelect(handle,names[which])){message("The firmware could not be loaded. Nothing changed.");return;}
+     closeSessionDialogs();
      applyBeepPreference();
      paused=!running(handle);saveFor(model);message("Firmware: "+labels[which]+".");
     }).setNegativeButton("Cancel",null).show();
@@ -4368,7 +4375,7 @@ private void chooseFirmware(){
   }
   labels.add("");actions.add(-3);
   labels.add("Browse\u2026");actions.add(-2);
-  new AlertDialog.Builder(this).setTitle("Keyboard overlay").setSingleChoiceItems(dividedChoices(labels,actions),selected,(d,which)->{
+  dialogs.builder().setTitle("Keyboard overlay").setSingleChoiceItems(dividedChoices(labels,actions),selected,(d,which)->{
    if(actions.get(which)==-3)return;
    d.dismiss();int action=actions.get(which);
    if(action==-2)startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),115);
@@ -4397,7 +4404,7 @@ private void chooseFirmware(){
  private void chooseOverlayGroup(final String group){
   final ArrayList<String> labels=new ArrayList<>();final ArrayList<Integer> indexes=new ArrayList<>();int selected=-1;final int choice=overlayChoice(handle);
   for(int i=0;i<overlayCount();i++)if(overlayGroup(i).equals(group)&&overlayFits(handle,i)){if(choice==i)selected=labels.size();labels.add(overlayName(i));indexes.add(i);}
-  new AlertDialog.Builder(this).setTitle(group).setSingleChoiceItems(labels.toArray(new String[0]),selected,(d,which)->{d.dismiss();showOverlay(indexes.get(which));})
+  dialogs.builder().setTitle(group).setSingleChoiceItems(labels.toArray(new String[0]),selected,(d,which)->{d.dismiss();showOverlay(indexes.get(which));})
    .setNegativeButton("Cancel",null).show();
  }
  private void chooseVariant(){
@@ -4409,7 +4416,7 @@ private void chooseFirmware(){
   ArrayList<String> items=new ArrayList<>();items.add(hasAdaptive(model)?variantName(model,"adaptive"):"Standard");
   int selected=0;
   for(int i=0;i<variants.length;i++){if(variants[i].equals(stored))selected=i+1;items.add(variantName(model,variants[i]));}
-  new AlertDialog.Builder(this).setTitle("Variant for "+calculatorName(model))
+  dialogs.builder().setTitle("Variant for "+calculatorName(model))
    .setSingleChoiceItems(items.toArray(new String[0]),selected,(d,which)->{
     d.dismiss();
     String label=which==0?"":variants[which-1];
@@ -4433,7 +4440,7 @@ private void chooseFirmware(){
    String label=kmlLabel(resolveKml(model,ids.get(i)));
    items.add(label!=null?label:i==0?"Default":variantName(model,ids.get(i)));
   }
-  new AlertDialog.Builder(this).setTitle("Variant for "+calculatorName(model))
+  dialogs.builder().setTitle("Variant for "+calculatorName(model))
    .setSingleChoiceItems(items.toArray(new String[0]),selected,(d,which)->{
     d.dismiss();
     if(ids.get(which).equals(skin))return;
@@ -4467,7 +4474,7 @@ private void docsDialog(int menu,String title){
   labels.add(sub>0?f[3]+" \u203A":f[3]);urls.add(f[4]);subs.add(sub);
  }
  if(labels.isEmpty()){message("No HP documentation is listed for this calculator.");return;}
- new AlertDialog.Builder(this).setTitle(title)
+ dialogs.builder().setTitle(title)
   .setItems(labels.toArray(new String[0]),(d,i)->{
    if(subs.get(i)>0){docsDialog(subs.get(i),labels.get(i).replace(" \u203A",""));return;}
    try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(urls.get(i))));}
@@ -4478,7 +4485,7 @@ private void docsDialog(int menu,String title){
 private void aboutDialog(){
  String version="";
  try{String name=getPackageManager().getPackageInfo(getPackageName(),0).versionName;version=name==null?"":name;}catch(Exception ignored){}
- new AlertDialog.Builder(this).setTitle("About Nonpareil+")
+ dialogs.builder().setTitle("About Nonpareil+")
   .setMessage("Nonpareil+ "+version+"\nUpstream emulator: Eric Smith and contributors\n"+
    "HP-75C: Emu75 by J-F Garnier\n"+
    "HP-41: parts adapted from V41 by Warren Furlow, Christoph Gießelink and contributors\n"+
@@ -4505,7 +4512,7 @@ private void licenseList(){
    titles.add(entry[0]);
    paths.add(entry[1]);
   }
-  new AlertDialog.Builder(this).setTitle("Licenses and credits")
+  dialogs.builder().setTitle("Licenses and credits")
    .setItems(titles.toArray(new String[0]),(d,i)->showLicense(titles.get(i),paths.get(i)))
    .setNegativeButton("Back",(d,i)->aboutDialog()).show();
  } catch(IOException e){ message("The bundled license list could not be opened."); }
@@ -4513,7 +4520,7 @@ private void licenseList(){
 
 private void showLicense(String title,String path){
  try {
-  new AlertDialog.Builder(this).setTitle(title).setMessage(licenseAsset(path))
+  dialogs.builder().setTitle(title).setMessage(licenseAsset(path))
    .setPositiveButton("Back",(d,i)->licenseList()).show();
  } catch(IOException e){ message("The bundled license text could not be opened."); }
 }
@@ -4555,7 +4562,7 @@ private boolean defaultSkinSelected(){
    ids.add("stock");items.add(describeSkin("Stock","natural",stockPair[1]!=null&&stockPair[2]!=null,0));
    if(CalculatorBundle.skinFamily(skin).isEmpty())selected=items.size()-1;
   }
-  new AlertDialog.Builder(this).setTitle("Skin for "+calculatorName(model)).setSingleChoiceItems(items.toArray(new String[0]),selected,(d,which)->{
+  dialogs.builder().setTitle("Skin for "+calculatorName(model)).setSingleChoiceItems(items.toArray(new String[0]),selected,(d,which)->{
    d.dismiss();
    String prior=getPreferences(0).getString("skin/"+model,"auto");
    getPreferences(0).edit().putString("skin/"+model,ids.get(which)).apply();
@@ -4818,7 +4825,7 @@ private void batteryWatch(boolean on){
  if(page!=0){showPage(0);return;}
  if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve("closing the calculator",()->super.onBackPressed());else super.onBackPressed();
 }
-@Override protected void onDestroy(){closeSettings();programMemory.close();programLibrary.close();releaseCardArt();if(registerEditor!=null)registerEditor.close();if(cardLibrary!=null)cardLibrary.close();if(handle!=0){close(handle);handle=0;}super.onDestroy();}
+@Override protected void onDestroy(){closeSessionDialogs();programMemory.close();programLibrary.close();releaseCardArt();if(registerEditor!=null)registerEditor.close();if(cardLibrary!=null)cardLibrary.close();if(handle!=0){close(handle);handle=0;}super.onDestroy();}
 private final Configuration screenConfig=new Configuration();
 /** Rotation without recreating the Activity (manifest configChanges): the
  *  native core, its handle, open dialogs, register drafts, paper and
