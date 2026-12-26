@@ -1460,7 +1460,7 @@ void MainWindow::setPrinterMode(int mode) {
 void MainWindow::showProgramMemory() {
   if (!face_->app()) return;
   if (!programMemory_) programMemory_ = new ProgramMemoryWindow(face_, this);
-  programMemory_->refresh();
+  if (!programMemory_->isVisible()) programMemory_->refresh();
   programMemory_->show();
   programMemory_->raise();
   programMemory_->activateWindow();

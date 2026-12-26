@@ -3109,6 +3109,12 @@ static void checkTypedTextKept(const QString &root) {
     if (b->text().remove('&') == "Edit as Text") edit = b;
   }
   CHECK(text && paste && edit, "Program Memory lacks its text, Paste or Edit as Text");
+  const int start = pm->rowCount();
+  CHECK(pm->insertChoice(5) && pm->insertChoice(9) && pm->insertChoice(12), "could not draft three steps");
+  const QString draft = pm->listing();
+  m.action("Program Memory...")->trigger();
+  CHECK(pm->rowCount() == start + 3 && pm->listing() == draft, "raising Program Memory lost the draft");
+  CHECK(pm->undo() && pm->rowCount() == start + 2 && pm->undo() && pm->undo(), "raising Program Memory lost Undo");
   if (!text || !paste || !edit) return;
   QApplication::clipboard()->setText(pm->listing());
   g_expectSettings = true;   // the questions are answered here
