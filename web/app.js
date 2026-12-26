@@ -1553,12 +1553,12 @@ async function restoreHp75Disc() {
   } catch (e) { /* the defaults */ }
   try { M.FS.mkdir(HP75_DIR); } catch (e) { /* exists */ }
   try { M.FS.mkdir(HP75_DIR + '/doslink'); } catch (e) { /* exists */ }
-  if (hp75Hpil.dosIn) {
-    try {
-      const bytes = await hp75StoreGet(HP75_DOS_IN_KEY);
-      if (bytes) M.FS.writeFile(HP75_DOS_IN, bytes); else hp75Hpil.dosIn = '';
-    } catch (e) { hp75Hpil.dosIn = ''; }
-  }
+  try {
+    const input = await hp75StoreGet(HP75_DOS_IN_KEY);
+    // Version 1.0 kept just the bytes and used the name in the settings.
+    hp75Hpil.dosIn = input?.name ?? (input ? hp75Hpil.dosIn : '');
+    if (hp75Hpil.dosIn) M.FS.writeFile(HP75_DOS_IN, input.bytes ?? input);
+  } catch (e) { hp75Hpil.dosIn = ''; }
   await applyHp75Hpil();
 }
 /* The image as it is now, sent to the store at once. Writes finish in the order they were
@@ -7101,11 +7101,11 @@ for (const n of [1, 2]) {
 $('hp75-printer').onchange = () => changeHp75Hpil(h => { h.devices ^= HP75_PRINTER; });
 $('hp75-doslink').onchange = () => changeHp75Hpil(h => { h.devices ^= HP75_DOSLINK; });
 $('hp75-dos-in').onclick = () => { hp75FileUse = { dos: true }; $('hp75-file').value = ''; $('hp75-file').click(); };
-$('hp75-dos-in-none').onclick = () => {
+$('hp75-dos-in-none').onclick = () => changeHp75Hpil(async h => {
+  await hp75StoreDelete(HP75_DOS_IN_KEY);
   try { M.FS.unlink(HP75_DOS_IN); } catch (e) { /* none */ }
-  hp75StoreDelete(HP75_DOS_IN_KEY).catch(() => {});
-  changeHp75Hpil(h => { h.dosIn = ''; }, 'DOSLINK has no input file.');
-};
+  h.dosIn = '';
+}, 'DOSLINK has no input file.');
 $('hp75-dos-out').onclick = () => {
   let bytes;
   try { bytes = M.FS.readFile(HP75_DOS_OUT); } catch (e) { bytes = new Uint8Array(0); }
@@ -7118,10 +7118,11 @@ $('hp75-file').onchange = async () => {
   if (!file || !use) return;
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (use.dos) {
-    M.FS.writeFile(HP75_DOS_IN, bytes);
-    await hp75StorePut(HP75_DOS_IN_KEY, bytes).catch(() => {});
-    changeHp75Hpil(h => { h.dosIn = file.name; }, 'DOSLINK reads ' + file.name + '.');
-    return;
+    return changeHp75Hpil(async h => {
+      await hp75StorePut(HP75_DOS_IN_KEY, {name: file.name, bytes});
+      M.FS.writeFile(HP75_DOS_IN, bytes);
+      h.dosIn = file.name;
+    }, 'DOSLINK reads ' + file.name + '.');
   }
   const n = use.drive + 1, name = hp75FreeName(file.name, use.drive);
   const scratch = HP75_DIR + '/doslink/.upload';

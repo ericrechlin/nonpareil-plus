@@ -105,12 +105,40 @@ def off_loop(check, browser, base):
     first.context.close()
 
 
+def doslink(check, browser, base):
+    def choose(page, text):
+        with page.expect_file_chooser() as chosen:
+            page.evaluate("document.getElementById('hp75-dos-in').click()")
+        chosen.value.set_files({'name': text + '.txt', 'mimeType': 'text/plain', 'buffer': text.encode()})
+        page.wait_for_timeout(500)
+
+    first = new_page(browser, base)
+    open_model(first, '75c')
+    first.evaluate("document.getElementById('hp75-doslink').click()")
+    first.wait_for_timeout(300)
+    choose(first, 'OLD')
+    second = other_tab(first, base)
+    choose(first, 'NEW')
+    second.evaluate("document.getElementById('hp75-printer').click()")
+    second.wait_for_timeout(300)
+    first.close()
+    second.reload()
+    second.wait_for_function("window.nonpareilTest?.currentModel === '75c'")
+    second.wait_for_timeout(500)
+    label = second.locator('#hp75-dos-in-name').text_content()
+    data = second.evaluate("nonpareilTest.module().FS.readFile('/hp75/doslink/EMU_IN.DAT', {encoding:'utf8'})")
+    check('DOSLINK input keeps its own name with its contents',
+          label == 'Input: NEW.txt' and data == 'NEW', [label, data])
+    second.context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base, chromium() as browser:
         without_locks(check, browser, base)
         off_loop(check, browser, base)
+        doslink(check, browser, base)
         first = new_page(browser, base)
         open_model(first, '75c')
         upload(first, disc(2))
