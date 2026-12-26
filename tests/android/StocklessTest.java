@@ -11,7 +11,7 @@ import java.util.*;
  *  folders and open the adaptive face by default, with no dependence on a
  *  stock folder. Run on an APK built without stock folders
  *  (tests/android/build_stockless_apk.py) and on the normal one:
- *  - the models are exactly those with calculators/<id>-adaptive/<id>.kml;
+ *  - the models are exactly those with faceplates/<id>-adaptive/<id>.kml;
  *  - each one opens its adaptive face under Auto (no skin stored), from its
  *    adaptive folder, drawn (not blank);
  *  - "natural" and "stock" open the stock face where the package has it and
@@ -29,9 +29,9 @@ public final class StocklessTest extends FinalArtifactTest {
   output=new File(activity.getCacheDir(),"final-artifact");check(output.mkdir()||output.isDirectory(),"output");
   AssetManager assets=getTargetContext().getAssets();
   TreeSet<String> adaptive=new TreeSet<>(),stock=new TreeSet<>();
-  for(String dir:assets.list("calculators")){
+  for(String dir:assets.list("faceplates")){
    String id=MainActivity.modelOfFolder(dir);
-   try(InputStream in=assets.open("calculators/"+dir+"/"+id+".kml")){(dir.endsWith("-adaptive")?adaptive:stock).add(id);}catch(IOException notModel){}
+   try(InputStream in=assets.open("faceplates/"+dir+"/"+id+".kml")){(dir.endsWith("-adaptive")?adaptive:stock).add(id);}catch(IOException notModel){}
   }
   boolean stockless=stock.isEmpty();
   log("APK assets: "+adaptive.size()+" adaptive folders, "+stock.size()+" stock folders"+(stockless?" (stockless package)":""));
@@ -43,7 +43,7 @@ public final class StocklessTest extends FinalArtifactTest {
    open(m,null);
    check("adaptive".equals(skin()),m+": Auto opens the adaptive face, not "+skin());
    File kml=(File)call("resolveKml",new Class[]{String.class,String.class},m,"adaptive");
-   check(kml.getPath().endsWith("calculators/"+m+"-adaptive/"+m+".kml")&&kml.isFile(),m+": from its adaptive folder: "+kml);
+   check(kml.getPath().endsWith("faceplates/"+m+"-adaptive/"+m+".kml")&&kml.isFile(),m+": from its adaptive folder: "+kml);
    boolean[] drawn={false};ui(()->{check(MainActivity.adaptive(h()),m+": adaptive core");Bitmap b=bitmap();int[] px=new int[b.getWidth()];
     for(int y=b.getHeight()/4;y<b.getHeight()*3/4&&!drawn[0];y+=b.getHeight()/8){b.getPixels(px,0,b.getWidth(),0,y,b.getWidth(),1);for(int x=1;x<px.length;x++)if(px[x]!=px[0]){drawn[0]=true;break;}}});
    check(drawn[0],m+": the adaptive face is drawn");
@@ -54,7 +54,7 @@ public final class StocklessTest extends FinalArtifactTest {
    }
    open(m,null);
   }
-  log("PASS all "+adaptive.size()+" models open their adaptive face under Auto, from calculators/<id>-adaptive; "
+  log("PASS all "+adaptive.size()+" models open their adaptive face under Auto, from faceplates/<id>-adaptive; "
    +(stockless?"natural and stock fall back to it (no stock folders)":"natural and stock open the stock faces"));
   result.putString("stream",log+"ALL STOCKLESS CHECKS PASS\n");finish(Activity.RESULT_OK,result);
  }catch(Throwable t){StringWriter trace=new StringWriter();t.printStackTrace(new PrintWriter(trace));try{shot("FAIL-stockless");}catch(Throwable ignored){}result.putString("stream",log.toString()+trace);finish(Activity.RESULT_CANCELED,result);}}
