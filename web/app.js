@@ -2007,7 +2007,7 @@ async function stageAndOpen(id, skin, options) {
       if (generation !== modelGeneration) return false;
     }
 
-    if (!await resolveRegisterDrafts('changing calculators')) {
+    if (!await resolveRegisterDrafts('changing calculators') || !await allowProgramSwitch()) {
       $('model-select').value = currentModel || '';
       return false;
     }
@@ -7806,6 +7806,13 @@ function pmEditorShow(editing) {
   }
 }
 function pmEditing() { return !$('pm-editor').hidden; }
+let originalListing = '';
+async function allowProgramSwitch() {
+  if ((!pmEditing() || $('pm-text').value === originalListing) &&
+      (!progmemState.ready || !editorCommand('undo-label'))) return true;
+  return await confirmAction('Discard program edits?', 'Changing calculators will discard the unapplied program edits.',
+    [{id: 'discard-program', label: 'Discard edits', value: true}]);
+}
 function pmPendingRaw(what) {
   if (!progmemState.ready || !editorCommand('undo-label')) return false;
   progmemMessage('Apply or Reload first: ' + what + ' holds the programs as they are in calculator memory.');
@@ -7919,6 +7926,7 @@ $('pm-paste').onclick = async () => {
 $('pm-edit-text').onclick = () => {
   try {
     $('pm-text').value = programListingText(true);
+    originalListing = $('pm-text').value;
     $('pm-error').textContent = '';
     pmEditorShow(true);
   } catch (e) { progmemMessage(e.message); }

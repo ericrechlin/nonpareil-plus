@@ -19,6 +19,12 @@ def main():
         def edit():
             page.click('#pm-edit-text')
             return page.locator('#pm-text')
+        def cancel_switch():
+            page.evaluate("() => { window.switching = nonpareilTest.openModel('34c', 'adaptive'); }")
+            page.wait_for_function("document.querySelector('#confirm-dialog').open || nonpareilTest.currentModel !== '25'")
+            assert page.locator('#confirm-dialog').is_visible(), 'Model switch lost a program draft'
+            page.click('#confirm-cancel')
+            assert not page.evaluate('switching') and page.evaluate('nonpareilTest.currentModel') == '25'
         def accept():
             page.click('#pm-accept')
             assert not page.locator('#pm-editor').is_visible(), page.locator('#pm-error').text_content()
@@ -36,6 +42,8 @@ def main():
         box = edit()
         assert box.input_value() == value
         box.fill('model: 25\n01  99 99\n')
+        cancel_switch()
+        assert box.input_value() == 'model: 25\n01  99 99\n'
         page.click('#pm-accept')
         refused = page.locator('#pm-error').text_content()
         assert refused.startswith('Error: ') and refused.count('Error: ') == 1, refused
@@ -50,6 +58,8 @@ def main():
         page.click('#pm-errors-close')
         box.fill('model: 55\n01  51\n')
         accept()
+        assert rows.first.locator('td').nth(1).text_content() == '41'
+        cancel_switch()
         assert rows.first.locator('td').nth(1).text_content() == '41'
         page.click('#pause')
         page.click('#progmem-apply')
@@ -145,7 +155,9 @@ def main():
         page.click('#pm-cancel')
         print('PASS export format list: Panamatik, UTF-16 simulator file, NutEm and typed RLM',flush=True)
 
-        open_model(page,'41cv')
+        page.evaluate("() => { window.switching = nonpareilTest.openModel('41cv', 'adaptive'); }")
+        page.click('#discard-program')
+        assert page.evaluate('switching') and page.evaluate('nonpareilTest.currentModel') == '41cv'
         page.wait_for_timeout(1500)
         import_raws(page,programs=(FIXTURES/'two-programs.raw').read_bytes())
         tab()
@@ -258,6 +270,7 @@ def main():
         assert box.input_value() == listing
         page.click('#pm-cancel')
         print('PASS HP-65 card text round trip and invalid code refusal', flush=True)
+        page.click('#progmem-reload')
 
         open_model(page,'41cx')
         page.wait_for_timeout(1500)
