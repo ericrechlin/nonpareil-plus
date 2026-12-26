@@ -183,7 +183,10 @@ are both off.
 - **Windows.** In `%LOCALAPPDATA%\NonpareilPlus\Autosave`, sort by date
   modified. Each session has its own files named `TIME-PID-MODEL.nst`.
   For example, look for names ending in `-15c.nst` for an HP-15C. Earlier
-  sessions keep their names even if you decline to resume. A second window
+  sessions keep their names even if you decline to resume. Of the sessions
+  that each resumed the one before, the newest ten files stay. If you start a
+  new calculator instead, or open another file, all files from before stay, and
+  so do the files of version 1.0. A second window
   can have a file ending in `.companion.nst`. If you open the current
   autosave itself with **Auto Save Files** on, look for `-before-restore-`
   in the recovery file's name.

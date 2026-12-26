@@ -450,7 +450,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -2360,6 +2360,143 @@ static int state_front(HWND w) {
   printf("On Exit alone, 789 of an earlier session, no key: %s\n", still ? "still in its file" : "LOST: WRONG");
   failures += !still;
   DeleteFileA(earlier);
+  return failures;
+}
+/* The automatic saves of the HP-25 after one session after the other: each writes a file of its own, and the newest ten of
+   a row stay. Deleted is only what this version wrote and a later session went on from. */
+static int saves_of_25(char paths[64][4400], bool companions) {
+  char folder[4096], pattern[4200];
+  WIN32_FIND_DATAA found;
+  int count = 0;
+  require(settings_directory("LOCALAPPDATA", folder, sizeof folder), "recovery folder");
+  strcat(folder, "\\Autosave");
+  snprintf(pattern, sizeof pattern, "%s\\*.nst", folder);
+  HANDLE find = FindFirstFileA(pattern, &found);
+  if (find == INVALID_HANDLE_VALUE) return 0;
+  do if (count < 64 && (np_autosave_for_model(found.cFileName, "25") || (companions && strstr(found.cFileName, "-25.companion.nst"))))
+    snprintf(paths[count++], 4400, "%s\\%s", folder, found.cFileName);
+  while (FindNextFileA(find, &found));
+  FindClose(find);
+  return count;
+}
+static int saves_with(int first, int last) {   /* how many of the values are in a file */
+  static char paths[64][4400];
+  int count = saves_of_25(paths, false), held = 0;
+  for (int v = first; v <= last; v++) {
+    char value[16];
+    snprintf(value, sizeof value, "1.%02d", v);
+    for (int i = 0; i < count; i++) if (file_holds(paths[i], value)) { held++; break; }
+  }
+  return held;
+}
+static void set_25(int value) {
+  const char *labels[] = {"R0", "R00", "0", "00"};
+  char text[16], why[256];
+  bool set = false;
+  snprintf(text, sizeof text, "1.%02d", value);
+  for (int k = 0; k < 4 && !set; k++) set = np_register_set(app, 'R', labels[k], text, why, sizeof why);
+  require(set, "a value in a register");
+}
+/* One start of the program: the HP-25 resumed or new, a value (0: nothing is done), Auto Save On Exit. */
+static void session_25(HWND w, int value, bool fresh) {
+  autosave_identity[0] = 0;
+  window_settings.flags = (window_settings.flags & ~(NP_WS_KNOWN_RESUME | NP_WS_KNOWN_FRESH)) | (fresh ? NP_WS_KNOWN_FRESH : NP_WS_KNOWN_RESUME);
+  recent_pick(w, "25-adaptive");
+  require(!strcmp(app->kml->model, "25"), "the HP-25 opens");
+  close_run(50);   /* as a window that is open for a second: the display is lit */
+  if (value) set_25(value);
+  Sleep(20);
+  require(autosave_save(w, true), "the save at exit");
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the end of the session");
+}
+static int report(const char *what, int is, int wanted) {
+  printf("%s: %d%s\n", what, is, is == wanted ? "" : ": WRONG");
+  return is != wanted;
+}
+static int autosave_files(HWND w) {
+  static char paths[64][4400];
+  char folder[4096], file[4400], other[4400];
+  int failures = 0;
+  window_settings.flags &= ~(NP_WS_AUTOSAVE | NP_WS_EXIT_SAVE);
+  require(load(w, "build/all-calculators/25-adaptive/25.kml") && settings_directory("LOCALAPPDATA", folder, sizeof folder), "the HP-25");
+  strcat(folder, "\\Autosave");
+  require(CreateDirectoryA(folder, NULL) || GetLastError() == ERROR_ALREADY_EXISTS, "recovery folder");
+  for (int i = 1; i <= 3; i++) {   /* three sessions of version 1.0 */
+    set_25(i);
+    snprintf(file, sizeof file, "%s\\01d000000000000%d-%d-25.nst", folder, i, i);
+    require(np_state_save(app, file), "a file of version 1.0");
+    Sleep(20);
+  }
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the HP-35");
+  for (int i = 4; i <= 17; i++) session_25(w, i, false);
+  failures += report("fourteen sessions after three of 1.0, files", saves_of_25(paths, false), 13);
+  failures += report("  the three of 1.0", saves_with(1, 3), 3);
+  failures += report("  the newest ten", saves_with(8, 17), 10);
+  for (int i = 0; i < 6; i++) session_25(w, 0, false);
+  failures += report("six sessions in which nothing is done, files", saves_of_25(paths, false), 13);
+  failures += report("  the newest nine values", saves_with(9, 17), 9);
+  failures += report("  the three of 1.0", saves_with(1, 3), 3);
+
+  /* A new calculator, and the sessions after it: what was there before it stays. */
+  session_25(w, 21, true);
+  for (int i = 22; i <= 33; i++) session_25(w, i, false);
+  failures += report("a new calculator and twelve sessions, files", saves_of_25(paths, false), 23);
+  failures += report("  of the earlier calculator", saves_with(9, 17), 9);
+  failures += report("  the newest ten", saves_with(24, 33), 10);
+
+  /* The user saved another calculator over the oldest of the row: it is the user's file now. */
+  int count = saves_of_25(paths, false);
+  *other = 0;
+  for (int i = 0; i < count; i++) if (file_holds(paths[i], "1.24")) snprintf(other, sizeof other, "%s", paths[i]);
+  require(*other && CopyFileA(file, other, FALSE), "a file saved over");
+  require(load(w, "build/all-calculators/25-adaptive/25.kml"), "a new HP-25");
+  set_25(99);
+  require(np_state_save(app, other), "99 saved over it");
+  /* It is newer than the calculator's own, and is resumed: the row ends there. */
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the HP-35");
+  for (int i = 41; i <= 52; i++) session_25(w, i, false);
+  failures += report("resumed from a file saved over: that file", saves_with(99, 99), 1);
+  failures += report("  the others of its row", saves_with(25, 33), 9);
+  failures += report("  the newest ten", saves_with(43, 52), 10);
+
+  /* Two windows. The second one's files have a name of their own, and none is deleted by it. */
+  count = saves_of_25(paths, false);
+  for (int i = 61; i <= 63; i++) {
+    autosave_identity[0] = 0;
+    recent_pick(w, "25-adaptive");
+    companion = true;
+    set_25(i);
+    Sleep(20);
+    require(autosave_save(w, true), "the second window saves");
+    companion = false;
+    np_set_saved(app);
+    require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the second window ends");
+  }
+  failures += report("a second window: files", saves_of_25(paths, false), count);
+  failures += report("  and its own", saves_of_25(paths, true), count + 3);
+  /* The first window writes its file again after it was resumed here: this is no longer what this one goes on from. */
+  autosave_identity[0] = 0;
+  recent_pick(w, "25-adaptive");
+  char *newest = NULL;
+  int now = saves_of_25(paths, false);
+  for (int i = 0; i < now; i++) if (file_holds(paths[i], "1.52")) newest = paths[i];
+  require(newest != NULL, "the first window's file");
+  snprintf(other, sizeof other, "%s", newest);
+  set_25(53);
+  require(np_state_save(app, other), "the first window saves again");
+  set_25(54);
+  require(autosave_save(w, true), "and this one");
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the end");
+  for (int i = 55; i <= 66; i++) session_25(w, i, false);
+  failures += report("written again by another window: its file", saves_with(53, 53), 1);
+  failures += report("  its row", saves_with(43, 51), 9);
+  failures += report("  the newest ten", saves_with(57, 66), 10);
+
+  puts(failures ? "FAILED" : "PASS the automatic saves of many sessions");
   return failures;
 }
 /* The import of a DM41 dump replaces the memory of the HP-41 in front. */
@@ -5676,6 +5813,7 @@ static const struct review_case {
   {"fresh-start",L"build/all-calculators/35-adaptive/35.kml",fresh_start},
   {"state-replaced",L"build/all-calculators/35-adaptive/35.kml",state_replaced},
   {"state-front-25",L"build/all-calculators/25/25.kml",state_front},
+  {"autosave-files",L"build/all-calculators/25-adaptive/25.kml",autosave_files},
   {"state-dump-41",L"build/all-calculators/41cv/41cv.kml",state_dump},
   {"startup-off",L"build/np-start-off.nst /program build/np-start-off.txt",startup_keys},
   {"startup-error",L"build/np-start-error.nst /program build/np-start-error.txt",startup_keys},
