@@ -172,16 +172,28 @@ selection. In the browser, export a state file to keep a portable copy.
 A state file (`.nst`) opens on Windows, Linux, macOS, Android and in the browser,
 whichever of them saved it, and brings its calculator to the front. The
 printed paper is a file of its own and does not travel in the state file.
-When a state file opens another calculator, the last automatic save of that
-calculator is kept, the newest five of each. In the browser and on Android,
-Open state lists them. On Windows, Linux and macOS there are automatic saves unless
-**Auto Save On Exit** and **Auto Save Files** are both off; the ones kept are
-called `MODEL-saved-TIME.nst`, in the folder of the automatic saves
-(`%LOCALAPPDATA%\NonpareilPlus\Autosave`, or `autosave` in the application's
-data folder), and Open State opens them.
-On Windows, Linux and macOS a calculator that is started new does not replace what was
-saved before: that is kept beside it as `MODEL-kept-TIME.nst`, which Open State
-opens and the program never deletes.
+
+To recover a calculator after opening another state, look in **Open state**
+on Android or in the browser. It lists backups for the current model,
+including up to five from opening state files.
+On the desktop, use **File → Open State** and look for the model and date.
+Automatic saves are on unless **Auto Save On Exit** and **Auto Save Files**
+are both off.
+
+- **Windows.** In `%LOCALAPPDATA%\NonpareilPlus\Autosave`, sort by date
+  modified. Each session has its own files named `TIME-PID-MODEL.nst`.
+  For example, look for names ending in `-15c.nst` for an HP-15C. Earlier
+  sessions keep their names even if you decline to resume. A second window
+  can have a file ending in `.companion.nst`. If you open the current
+  autosave itself, look for `-before-restore-` in the recovery file's name.
+- **Linux and macOS.** Look in `autosave` and `state` in the application's
+  data folder.
+
+When opening a state would replace a desktop save, look for a backup named
+`MODEL-saved-TIME.nst` in the autosave folder. The five newest such backups
+per model are kept. If starting fresh would overwrite an earlier save, the
+program puts it aside as `MODEL-kept-TIME.nst` in the same folder as the
+original and never deletes that copy.
 
 **Program Debugger** follows calculator program steps. **Internal Debugger**
 follows firmware instructions. Open either from Tools on Windows, from the
