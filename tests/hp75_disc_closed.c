@@ -113,7 +113,7 @@ static void put_state(const moment *m) {
   CHECK(f && fwrite(m->state, 1, m->size, f) == m->size, "cannot write the state");
   if (f) fclose(f);
 }
-/* As version 1.0 wrote it: without the four bytes that know the disc, for both drives. */
+/* As version 1.0 wrote it: without the medium sum and idle flag, for both drives. */
 static void forget_disc(moment *m) {
   char *at = m->state;
   int drives = 0;
@@ -126,7 +126,7 @@ static void forget_disc(moment *m) {
     if (sscanf(line, " <loc addr=\"%x\"", &address) != 1 || !p ||
         sscanf(p + 1, " <loc addr=\"%x\" data=\"%x\"", &next, &byte) != 2 || next != address + 1 || byte != 0x50) continue;
     for (int i = 1; p && i < 23; i++) p = strchr(p + 1, '\n');
-    for (int i = 23; p && i < 27; i++, p = strchr(p + 1, '\n'))
+    for (int i = 23; p && i < 28; i++, p = strchr(p + 1, '\n'))
       if (sscanf(p + 1, " <loc addr=\"%x\" data=\"%x\"", &next, &byte) == 2 && next == address + (unsigned)i) {
         char *data = strstr(p + 1, "data=\"") + 6;
         for (; *data != '"'; data++) *data = '0';
@@ -385,6 +385,28 @@ int main(int argc, char **argv) {
   fflush(stdout);
   if (argc > 2) return 0;   /* the preparation only */
   same_discs("COPY to the disc", &end);
+  /* A drive may be disabled when the state opens, for example while another
+     calculator holds it. Saving again must not forget the interrupted transfer. */
+  for (int i = 0; i < count; i++) {
+    if (!moments[i].record) continue;
+    put_state(&moments[i]);
+    np_hp75_hpil off = loop;
+    off.devices &= ~NP_HP75_DISC;
+    a = np_open(kml);
+    if (!a) stop("cannot open with the first drive disabled", "");
+    np_hp75_set_hpil(a, &off);
+    CHECK(np_state_restore(a, state_file) && np_state_save(a, state_file), "cannot save with drive disabled");
+    np_close(a);
+    for (int changed = 0; changed < 2; changed++) {
+      write_discs(changed ? &foreign : &moments[i].disc);
+      a = opened(state_file);
+      CHECK(finish(a, NULL), "reopening after a disabled drive does not finish");
+      np_close(a);
+      read_discs(&now);
+      CHECK(changed ? !memcmp(&foreign, &now, sizeof now) : same_but_dates(&now, &end),
+            "after saving with D1 disabled, moment %d: %s", i, changed ? "another disc was written" : "copy did not finish");
+    }
+  }
   other_discs("COPY, the disc is an older copy", &older, &older, &end, false);
   other_discs("COPY, another disc", &foreign, &foreign, &copied, false);
   /* Another disc put in while it runs, without closing. */
@@ -485,14 +507,32 @@ int main(int argc, char **argv) {
   np_key(a, 13, false);
   run(a, 20);
   CHECK(strstr(lcd(a), "OTHER DISC") && hp75_busy(capricorn_machine(a->sim)), "the program does not wait: %s", lcd(a));
+  /* A program waiting for the user to change discs can be saved with the old disc still
+     in the drive or with the drive empty. In either case it must read the new one. */
+  count = 0;
+  save(a, &older, false);
   np_hp75_set_hpil(a, &taken);
+  save(a, &older, false);
   write_discs(&foreign);
   np_hp75_set_hpil(a, &loop);
-  run(a, 1);
-  np_key(a, 'A', true);
-  np_key(a, 'A', false);
-  run(a, 10);
-  CHECK(finish(a, NULL) && strstr(lcd(a), "READ"), "a program that waits for another disc does not read it: %s", lcd(a));
+  static const char *const how[] = {"live", "restored with old disc", "restored with empty drive"};
+  for (int i = 0; i < 3; i++) {
+    if (i) {
+      np_close(a);
+      put_state(&moments[i - 1]);
+      a = opened(state_file);
+    }
+    run(a, 1);
+    CHECK(strstr(lcd(a), "OTHER DISC") && !np_hp75_has_file(a, "X2"), "%s: not waiting for the disc", how[i]);
+    np_key(a, 'A', true);
+    np_key(a, 'A', false);
+    run(a, 10);
+    bool read = finish(a, NULL) && strstr(lcd(a), "READ") && np_hp75_has_file(a, "X2");
+    printf("Waiting for another disc, %s: [%s], X2 %s\n", how[i], lcd(a), np_hp75_has_file(a, "X2") ? "present" : "absent");
+    CHECK(read, "%s: the waiting program does not read the new disc: %s", how[i], lcd(a));
+    read_discs(&now);
+    CHECK(!memcmp(&now, &foreign, sizeof now), "%s: a disc changed while reading", how[i]);
+  }
   /* A blank disc put in: INITIALIZE is the first command. */
   np_hp75_hpil none = loop;
   none.disc[0][0] = 0;

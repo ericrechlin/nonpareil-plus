@@ -756,7 +756,7 @@ void hp75_ilper_clear(hp75_ilper *d)
 /* state                                                              */
 /* ------------------------------------------------------------------ */
 
-void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES])
+void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES], bool idle, bool pending)
 {
   uint8_t *p = out;
   memset(out, 0, HP75_ILPER_STATE_BYTES);
@@ -768,8 +768,10 @@ void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES])
   *p++ = (uint8_t)(d->pe >> 8); *p++ = (uint8_t)d->pe;
   *p++ = (uint8_t)(d->pe0 >> 8); *p++ = (uint8_t)d->pe0;
   *p++ = d->fpt; *p++ = d->flpwr; *p++ = d->ptout;
-  if (d->kind == HP75_ILPER_DRIVE)   /* 0 in a state of version 1.0, which does not read it */
-    set_dword(p, medium_sum(d));
+  if (d->kind == HP75_ILPER_DRIVE) {   /* zero in version 1.0, which ignores these five bytes */
+    set_dword(p, pending ? d->medium : medium_sum(d));
+    p[4] = (pending ? d->saved_idle : idle) && !d->lost && !d->used;
+  }
   p = out + 4 + 24;
   memcpy(p, d->buf0, 256);
   memcpy(p + 256, d->buf1, 256);
@@ -790,6 +792,8 @@ bool hp75_ilper_load(hp75_ilper *d, const uint8_t in[HP75_ILPER_STATE_BYTES])
   d->pe0 = (uint16_t)(p[14] << 8 | p[15]);
   d->fpt = p[16] != 0; d->flpwr = p[17]; d->ptout = p[18];
   d->medium = get_dword(p + 19);
+  d->saved_idle = p[23] == 1;
+  d->used = false;
   d->lost = false;
   memcpy(d->buf0, in + 4 + 24, 256);
   memcpy(d->buf1, in + 4 + 24 + 256, 256);

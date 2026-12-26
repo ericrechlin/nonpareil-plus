@@ -59,6 +59,7 @@ typedef struct {
   bool lost;             /* another medium in the middle of a command (an adaptation) */
   bool used;             /* a frame came while the device was addressed; whoever looks clears it */
   uint32_t medium;       /* the medium a restored state was saved with, 0: unknown */
+  bool saved_idle;       /* the state says the drive was idle, even if a program was running */
   uint8_t buf0[256], buf1[256];
   /* CDosLinkDev */
   char in_path[1024], out_path[1024]; /* m_strInFile, m_strOutFile */
@@ -94,7 +95,7 @@ int hp75_ilper_frame(hp75_ilper *d, int frame);
 
 /* The device's HP-IL and drive state, for the calculator's state file. */
 #define HP75_ILPER_STATE_BYTES (4 + 24 + 512)
-void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES]);
+void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES], bool idle, bool pending);
 /* false (and nothing changed) when the bytes are not this kind's */
 bool hp75_ilper_load(hp75_ilper *d, const uint8_t in[HP75_ILPER_STATE_BYTES]);
 

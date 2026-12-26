@@ -1271,13 +1271,19 @@ static bool same_path(const char *a, const char *b)
 
 /* Seconds of the calculator's own time: no command leaves a drive alone for so long. */
 #define DISC_PAUSE 2.0
+static const int disc_index[2] = {CAPRICORN_DEV_DISC1, CAPRICORN_DEV_DISC2};
+
+static bool disc_in_use(const sim_t *sim, const capricorn_reg_t *r, int i)
+{
+  return r->disc[i].used || (r->disc_used[i] &&
+         (double)(sim->cycle_count + 1 - r->disc_used[i]) * r->cycle_seconds < DISC_PAUSE);
+}
 
 void capricorn_hpil_devices(sim_t *sim, const capricorn_hpil_config *c)
 {
   capricorn_reg_t *r = reg_of(sim);
   if (!r)
     return;
-  static const int disc_index[2] = {CAPRICORN_DEV_DISC1, CAPRICORN_DEV_DISC2};
   const bool busy = r->rom_ok && hp75_busy(&r->m);
   for (int i = 0; i < 2; i++) {
     hp75_ilper *d = &r->disc[i];
@@ -1286,13 +1292,12 @@ void capricorn_hpil_devices(sim_t *sim, const capricorn_hpil_config *c)
       drive_init(r, i);
     /* A program may wait for the user to change the disc, with KEY$ or WAIT: only a drive in use just now is in the
        middle of a command. */
-    const bool in_use = r->disc_used[i] && (double)(sim->cycle_count + 1 - r->disc_used[i]) * r->cycle_seconds < DISC_PAUSE;
     if (c->disc_on[i] && restored) {
-      if (busy)
-        r->disc_used[i] = sim->cycle_count + 1;
-      hp75_ilper_medium_back(d, c->disc[i], c->disc_read_only[i], busy);
+      const bool interrupted = busy && !d->saved_idle;
+      r->disc_used[i] = interrupted ? sim->cycle_count + 1 : 0;
+      hp75_ilper_medium_back(d, c->disc[i], c->disc_read_only[i], interrupted);
     } else if (c->disc_on[i] && (!same_path(d->path, c->disc[i]) || d->read_only != c->disc_read_only[i]))
-      hp75_ilper_set_hdisc(d, c->disc[i], c->disc_read_only[i], busy && (d->lost || in_use));
+      hp75_ilper_set_hdisc(d, c->disc[i], c->disc_read_only[i], busy && (d->lost || disc_in_use(sim, r, i)));
     r->disc_on[i] = c->disc_on[i];
   }
   if (c->printer && device_joins(r, r->printer_on, CAPRICORN_DEV_PRINTER))
@@ -1467,9 +1472,13 @@ static bool read_ram(sim_t *sim, addr_t addr, uint64_t *val)
     if (addr == CAP_DEV_BASE) {
       memset(r->dev_image, 0, sizeof r->dev_image);
       hp75_ildev_save(&r->printer, r->dev_image);
-      hp75_ilper_save(&r->disc[0], r->dev_image + CAP_DEV_ILPER(0));
-      hp75_ilper_save(&r->disc[1], r->dev_image + CAP_DEV_ILPER(1));
-      hp75_ilper_save(&r->doslink, r->dev_image + CAP_DEV_ILPER(2));
+      /* A restored drive that has not joined the loop still belongs to the saved
+         transfer. Carry its original medium sum and idle flag through another save. */
+      for (int i = 0; i < 2; i++) {
+        bool pending = (r->devices_restored & (1u << disc_index[i])) != 0;
+        hp75_ilper_save(&r->disc[i], r->dev_image + CAP_DEV_ILPER(i), !disc_in_use(sim, r, i), pending);
+      }
+      hp75_ilper_save(&r->doslink, r->dev_image + CAP_DEV_ILPER(2), false, false);
     }
     *val = r->dev_image[addr - CAP_DEV_BASE];
     return true;
