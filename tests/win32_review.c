@@ -730,6 +730,7 @@ static int state_other(HWND w) {
   const char *ways[] = {"Open State", "dropped on the window", "from a second start"};
   for (int way = 0; way < 3; way++) {
     DeleteFileA(kept);
+    np_set_changed(app, true);   /* used: there is something to save */
     if (way == 0) settings_restore_state(w,path);
     else if (way == 1) {
       size_t n = strlen(path);
@@ -2496,6 +2497,19 @@ static int autosave_files(HWND w) {
   failures += report("  its row", saves_with(43, 51), 9);
   failures += report("  the newest ten", saves_with(57, 66), 10);
 
+  /* A new calculator with nothing done to it leaves no file, and a state opened in it no copy. */
+  count = saves_of_25(paths, false);
+  for (int i = 0; i < 3; i++) session_25(w, 0, true);
+  failures += report("three new calculators, nothing done: new files", saves_of_25(paths, false) - count, 0);
+  autosave_identity[0] = 0;
+  recent_pick(w, "25-adaptive");
+  require(autosave_save(w, true) && load(w, "build/all-calculators/35-adaptive/35.kml"), "saved when the calculator changes");
+  require(settings_restore_state(w, file), "a state opened");
+  char copies[4400];
+  autosave_newest(copies, sizeof copies, "saved");
+  failures += report("a state opened after an unused calculator: empty copies", *copies != 0, 0);
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the HP-35");
   puts(failures ? "FAILED" : "PASS the automatic saves of many sessions");
   return failures;
 }

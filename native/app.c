@@ -590,6 +590,9 @@ static bool runs_on(np_app *a) {
   return awake >= 0 && sim_read_register(a->sim, cpu, awake, 0, &on) && on;
 }
 bool np_used(const np_app *a) { return a && (a->used || (a->sim && sim_changed(a->sim))); }
+bool np_blank(const np_app *a) {
+  return a && a->sim && !np_used(a) && np_overlay_choice(a) == -1 && !sim_breakpoint_count(a->sim) && sim_breakpoints_enabled(a->sim);
+}
 void np_set_saved(np_app *a) {
   if (!np_used(a) || !a->sim) return;   /* one that is still starting runs on, too */
   free(a->saved_registers);

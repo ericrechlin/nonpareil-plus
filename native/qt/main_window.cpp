@@ -304,6 +304,7 @@ bool MainWindow::stateMayGo() {
 bool MainWindow::saveUnder(const QString &path, bool automatic) {
   const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   const QString stamp = QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz");
+  if (!QFileInfo::exists(path) && npq_blank(face_->app())) return true;
   QStringList kept;
   QDir().mkpath(QFileInfo(path).absolutePath());
   const QStringList own = companion_ ? QStringList{companionPath(model)} : QStringList{autosavePath(model), savedStatePath(model)};
@@ -704,7 +705,7 @@ void MainWindow::closeEvent(QCloseEvent *e) {
   timer_.stop();
   keepForExit(discarded);
   // As on Windows: with Auto Save On Exit, a companion says where its calculator went. Not when the session or a signal ends the program.
-  if (companion_ && face_->app() && !ended_ && option(NPQ_OPT_EXIT_SAVE) && (e->spontaneous() || exitAsked_))
+  if (companion_ && face_->app() && !ended_ && option(NPQ_OPT_EXIT_SAVE) && QFileInfo::exists(companionPath(keeperModel_)) && (e->spontaneous() || exitAsked_))
     QMessageBox::information(this, tr("Auto Save On Exit"),
         tr("The HP-%1 is also open in another window, which keeps its autosave.\n\nThis window's calculator was saved to:\n%2\n\n"
            "File > Open State opens it.").arg(keeperModel_.toUpper(), companionPath(keeperModel_)));

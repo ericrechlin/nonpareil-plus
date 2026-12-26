@@ -124,6 +124,7 @@ bool npq_changed(const npq_app *a);                     /* np_changed: since it 
 void npq_set_unchanged(npq_app *a);
 void npq_set_saved(npq_app *a);   // a program that is running goes on changing it
 bool npq_used(const npq_app *a);   /* np_used */
+bool npq_blank(const npq_app *a);  /* np_blank */
 const char *npq_state_notice(void);
 /* The calculator a saved state was made on, from the firmware its first line names: the default face of that model in
    the catalog. false for a file that is no state, or a model that is not installed. */

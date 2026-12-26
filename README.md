@@ -178,7 +178,7 @@ on Android or in the browser. It lists backups for the current model,
 including up to five from opening state files.
 On the desktop, use **File → Open State** and look for the model and date.
 Automatic saves are on unless **Auto Save On Exit** and **Auto Save Files**
-are both off.
+are both off. A new calculator that nobody used is not saved.
 
 - **Windows.** In `%LOCALAPPDATA%\NonpareilPlus\Autosave`, sort by date
   modified. Each session has its own files named `TIME-PID-MODEL.nst`.

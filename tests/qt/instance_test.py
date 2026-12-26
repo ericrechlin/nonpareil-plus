@@ -148,9 +148,12 @@ def kept_states(env):
                      if name == "15c.nst" and os.path.basename(folder) == "state")
     return list(dict.fromkeys(found))
 
+listing = os.path.join(tmp, "program.txt")   # a calculator that no one used is not saved
+with open(listing, "w") as f:
+    f.write("model: 15c\nLBL A\n1\nRTN\n")
 for name, number in (("SIGTERM", signal.SIGTERM), ("SIGHUP", signal.SIGHUP), ("SIGINT", signal.SIGINT)):
     env = environment([16])   # Auto Save On Exit
-    ended = start(env, "15c")
+    ended = start(env, "15c", "--program", listing)
     check(wait_listening(env), "the window to be ended never listened (%s)" % name)
     ended.send_signal(number)
     check(finishes(ended, 30), "%s did not end the program" % name)

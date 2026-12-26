@@ -674,6 +674,8 @@ static void checkSettings(const QString &root) {
   QFile::remove(w.autosavePath("35"));
   w.setOption(NPQ_OPT_AUTOSAVE, false);
   w.openDocument(p35);
+  run(w.face(), 0.3);
+  press(w.face(), Qt::Key_9, "9", 14);   // one that no one used is not saved
   w.setAutosaveInterval(150);
   wait(600);
   CHECK(!QFileInfo::exists(w.autosavePath("35")), "Auto Save wrote a file with the option off");
@@ -1431,7 +1433,8 @@ static void checkTakeOver(const QString &root, bool printed) {
   w.openDocument(p97);
   auto *notice = w.findChild<QMessageBox *>("Also open in another window");
   CHECK(notice && notice->text().contains("paper"), "the HP-97 notice should mention its printer paper");
-  run(w.face(), 0.3);
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);
   w.setOption(NPQ_OPT_AUTOSAVE, true);
   w.setOption(NPQ_OPT_EXIT_SAVE, true);
   CHECK(w.autosaveNow(), "the second window could not save its own autosave");
@@ -2203,6 +2206,8 @@ static void checkExitSaveFails(const QString &root) {
   QDir().mkpath(folder);
   CHECK(QDir().rename(folder, folder + "-aside"), "cannot move the folder of the exit save");
   { QFile block(folder); CHECK(block.open(QIODevice::WriteOnly), "cannot block the folder of the exit save"); }
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);   // one that no one used is not saved
   CHECK(close("Cancel") == 1 && w.isVisible(), "the save failed: %d questions, the window is %s", asked, w.isVisible() ? "open" : "closed");
   CHECK(text.contains(QDir::toNativeSeparators(folder)), "the message does not name the folder: '%s'", qPrintable(text));
   CHECK(close("Close Without Saving") == 1 && !w.isVisible(), "Close Without Saving: %d questions, the window is %s", asked, w.isVisible() ? "open" : "closed");
@@ -2641,6 +2646,26 @@ static void checkReplacedInFront(const QString &root) {
   QFile::remove(w.savedStatePath("25"));
   for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-saved-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
   CHECK(w.openDocument(p25) && w.openDocument(other) && QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "a copy of a new calculator");
+  const QString p35 = catalogPath("/35/35.kml");
+  // Nor does one that was saved, unused, before another calculator and by the save of every minute.
+  npq_set_saved(w.face()->app());
+  CHECK(w.openDocument(p35), "the HP-35 does not open");
+  for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+  QFile::remove(w.savedStatePath("25"));
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  CHECK(w.openDocument(p25), "the HP-25 does not open");
+  w.autosaveDue();
+  CHECK(w.openDocument(p35) && w.openDocument(p25), "the HP-25 does not open again");
+  w.autosaveDue();
+  CHECK(!QFileInfo::exists(w.autosavePath("25")), "a new calculator no one used was saved");
+  CHECK(w.openDocument(other) && QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "an empty copy of a new calculator that was saved");
+  npq_set_saved(w.face()->app());
+  w.setOption(NPQ_OPT_AUTOSAVE, false);
+  CHECK(w.openDocument(p35), "the HP-35 does not open");
+  for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25*.nst"}, QDir::Files)) QFile::remove(old.filePath());
+  w.setOption(NPQ_OPT_AUTOSAVE, true);
+  CHECK(w.openDocument(p25) && w.openDocument(p35) && w.openDocument(other) &&
+          QFileInfo(w.autosavePath("25")).dir().entryList({"25-saved-*.nst"}, QDir::Files).isEmpty(), "an empty copy when the state opens its calculator");
   for (const QFileInfo &old : QFileInfo(w.autosavePath("25")).dir().entryInfoList({"25-*.nst"}, QDir::Files)) QFile::remove(old.filePath());
   QFile::remove(w.autosavePath("25"));
   QFile::remove(w.savedStatePath("25"));
@@ -2757,7 +2782,10 @@ static void checkReplacedState(const QString &root) {
   for (const QString &old : folder.entryList({"41cv-saved-*.nst"}, QDir::Files)) QFile::remove(folder.filePath(old));
   char why[256] = "";
   QFile::remove(w.savedStatePath("41cv"));
-  CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41) && w.autosaveNow(), "no HP-41CV or no module");
+  CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41), "no HP-41CV or no module");
+  run(w.face(), 1);
+  press(w.face(), Qt::Key_9, "9", 14);
+  CHECK(w.autosaveNow() && QFileInfo::exists(own41), "the HP-41CV is not saved");
   const QByteArray held41 = bytes(own41);
   w.setOption(NPQ_OPT_AUTOSAVE, false);
   CHECK(npq_module_install(w.face()->app(), module.toUtf8().constData(), 2, why, sizeof why) &&

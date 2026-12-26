@@ -190,7 +190,7 @@ leave:
 /* WM_CLOSE with Auto Save On Exit, after the save: where a companion's went. */
 static void keeper_closing_note(HWND w) {
   char path[4096],name[64],text[4600];
-  if(!autosave_path(path,sizeof path))return;
+  if(!autosave_path(path,sizeof path)||GetFileAttributesA(path)==INVALID_FILE_ATTRIBUTES)return;
   keeper_model_name(app,name,sizeof name);
   snprintf(text,sizeof text,"The %s is also open in another window, which keeps its autosave.\n\n"
            "This window's calculator was saved to:\n%s\n\nFile > Open State opens it.",name,path);
@@ -476,6 +476,7 @@ static void autosave_resumed(const char *path) {
 static bool autosave_write(const char *path,bool automatic) {
   char kept[4200]="";bool noted=true;
   autosave_touched|=np_changed(app);
+  if(GetFileAttributesA(path)==INVALID_FILE_ATTRIBUTES&&np_blank(app))return true;
   if(autosave_not_own&&GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES) {
     if(!np_used(app))return true;
     autosave_newest(kept,sizeof kept,"kept");
