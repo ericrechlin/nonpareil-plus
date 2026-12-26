@@ -81,7 +81,7 @@ try{
  Tap 8 14;Tap 8 14;Tap 48 11
  Down 50 3;Start-Sleep -Milliseconds 250;Down 51 4;Start-Sleep -Milliseconds 100
  Up 51 4;Start-Sleep -Milliseconds 100;Up 50 3;Start-Sleep -Milliseconds 300
- Value 2 'reverse-release'
+ Value 23 'reverse-release'
  Tap 8 14;Tap 8 14;Tap 48 11
  Down 50 3;Start-Sleep -Milliseconds 250;Down 51 4;Start-Sleep -Milliseconds 100
  Up 57 10;Down 50 3;Up 50 3;Start-Sleep -Milliseconds 150;Up 51 4;Start-Sleep -Milliseconds 300

@@ -2367,15 +2367,23 @@ static void checkReplacedState(const QString &root) {
   CHECK(first.waitForStarted() && first.waitForReadyRead(20000) && first.readLine().startsWith("held"), "the first window did not take the HP-25");
   const QStringList files25 = folder.entryList({"*-25.companion.nst"}, QDir::Files);
   CHECK(w.openDocument(p25), "no HP-25 in the second window");
-  press(w.face(), Qt::Key_5, "5", 12);   // held apart from the keeper's HP-25, whose Auto Save is 25.nst
-  run(w.face(), 0.2);
+  // Held apart from the keeper's HP-25, whose Auto Save is 25.nst. The first key after a start can be lost.
+  run(w.face(), 0.5);
+  const struct { int key; const char *text; int scan; } number[] = {{Qt::Key_7, "7", 16}, {Qt::Key_Period, ".", 60}, {Qt::Key_8, "8", 17}, {Qt::Key_9, "9", 18}};
+  for (const auto &k : number) { press(w.face(), k.key, k.text, k.scan); run(w.face(), 0.3); }
+  CHECK(display(w.face()).contains("7.89"), "the second window's HP-25 shows '%s' after 7.89", qPrintable(display(w.face())));
   CHECK(w.autosaveNow(), "no save of the second window");
   QString second;
   for (const QString &f : folder.entryList({"*-25.companion.nst"}, QDir::Files)) if (!files25.contains(f)) second = folder.filePath(f);
-  const QByteArray secondHeld = bytes(second);
+  CHECK(!bytes(second).isEmpty() && bytes(second) != bytes(own) && w.openDocument(p35), "the second window did not save");
+  const QByteArray secondHeld = bytes(second);   // read here: choosing the HP-35 saved the HP-25 once more
   const QStringList earlier = copies();
-  CHECK(!secondHeld.isEmpty() && secondHeld != bytes(own) && w.openDocument(p35) && w.openDocument(carried), "the second window did not save, or not open the state");
+  CHECK(secondHeld != bytes(own) && w.openDocument(carried), "the second window did not open the state");
   CHECK(!copies().isEmpty() && copies() != earlier && bytes(folder.filePath(copies().last())) == secondHeld, "what the second window's HP-25 held is not kept");
+  CHECK(!display(w.face()).contains("7.89"), "the state did not replace the 7.89");
+  const bool copyOpens = !copies().isEmpty() && w.openDocument(folder.filePath(copies().last()));
+  run(w.face(), 0.3);
+  CHECK(copyOpens && display(w.face()).contains("7.89"), "the copy shows '%s', not the second window's 7.89", qPrintable(display(w.face())));
   for (int i = 0; i < 5; i++) QApplication::processEvents();
   for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
   CHECK(w.openDocument(p35), "no HP-35");

@@ -280,7 +280,7 @@ def restore_main_modules(page, state):
 
 def replace_state(page):
     """Open State, up to its message or the choice of a module; a calculator in use is replaced."""
-    wait_for(page, """() => document.querySelector('#replace').open || document.querySelector('#missing').open ||
+    wait_for(page, """() => document.querySelector('#replace')?.open || document.querySelector('#missing')?.open ||
         document.querySelector('#settings-status').textContent""")
     if page.locator("#replace").is_visible():
         page.locator("#replace").get_by_role("button", name="Open Without Saving").click()
@@ -649,6 +649,7 @@ def check_views(page, model, output, size, dimension):
     about = page.locator("#about")
     assert about.locator(":scope > p").all_text_contents() == [
         "Based on Nonpareil by Eric Smith and Nonpareil+ by Eric Rechlin.",
+        "Code from Nonpareil: GPL version 3. New code of Nonpareil+: GPL version 2 or later.",
         "This emulator is a single self-contained file. Save it to a .html file and use it anywhere, "
         "offline or online, and it will remember the calculator's state as long as you always access it from the same path."]
     capture(page, output, model, size, "about")

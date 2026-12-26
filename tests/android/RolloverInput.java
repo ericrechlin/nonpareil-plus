@@ -66,7 +66,7 @@ public final class RolloverInput extends UiAutomatorTestCase {
    key(KeyEvent.KEYCODE_3,false,0,t);SystemClock.sleep(100);
    key(KeyEvent.KEYCODE_2,false,0,t);SystemClock.sleep(250);
   } finally {key(KeyEvent.KEYCODE_2,false,0,t);key(KeyEvent.KEYCODE_3,false,0,t);}
-  expect(2); // B released before A is not a queued keystroke.
+  expect(23); // The press of B ended A: both arrive, whichever is let go first.
   clear();t=SystemClock.uptimeMillis();
   try {
    key(KeyEvent.KEYCODE_2,true,0,t);SystemClock.sleep(250);

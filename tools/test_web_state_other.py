@@ -110,33 +110,93 @@ def main():
             keys(page, '789')
             held = display(page)
             check(f'{kind}: a number is keyed in', held != empty and '789' in held, repr(held))
+            there = []
+            if number:   # the backup of the dump's row, and what was open when that one was opened
+                there = labels()
+                page.keyboard.press('Escape')
+                check(f'{kind}: opening the backup made one too', len(there) == 4, there)
             for bad in (name, 'bad.' + ('dmp' if kind == 'dump' else 'lod')):
                 bring(kind, bad, exported[:len(exported) // 2] if bad == name else b'no import')
-            shown = []
             if number:
                 shown = labels()
                 page.keyboard.press('Escape')
             else:   # no backup, so the page does not ask
+                shown = there
                 with page.expect_file_chooser():
                     page.evaluate("document.getElementById('state-restore').click()")
             check(f'{kind}: a file that cannot be read changes nothing and leaves no backup',
-                  display(page) == held and len(shown) == (0 if not number else 3), (display(page), shown))
+                  display(page) == held and shown == there, (display(page), shown, there))
             bring(kind, name, exported)
             shown = labels()
-            check(f'{kind}: what the HP-41CX held is a backup', len(shown) == 3 + number, shown)
+            check(f'{kind}: what the HP-41CX held is a backup', len(shown) == (len(there) + 1 if number else 3), (shown, there))
             if len(shown) > 1:
                 page.locator('#confirm-buttons button').nth(1).click()
             page.wait_for_timeout(2000)
             check(f'{kind}: and opens', display(page) == held, (display(page), held))
             page.keyboard.press('Backspace')
             page.wait_for_timeout(500)
+        # The backup cannot be stored, refused at once or when the browser writes it down: nothing opens.
+        for how, body in (('refused at once', "throw new DOMException('no room', 'QuotaExceededError');"),
+                          ('refused at the end', "const request = put.call(this, ...given); request.addEventListener('success', () => this.transaction.abort()); return request;")):
+            open_model(page, '34c')
+            page.wait_for_timeout(1000)
+            page.evaluate('''body => {
+              const put = IDBObjectStore.prototype.put, refuse = new Function('put', 'given', body);
+              window.putRefused = 0;
+              window.putAgain = () => { IDBObjectStore.prototype.put = put; };
+              IDBObjectStore.prototype.put = function (...given) {
+                if (this.transaction.db.name !== 'nonpareil-kept-states') return put.apply(this, given);
+                window.putRefused++;
+                return refuse.call(this, put, given);
+              };
+            }''', body)
+            open_model(page, '25')
+            page.wait_for_timeout(1000)
+            before = display(page)
+            open_model(page, '34c')
+            page.wait_for_timeout(1000)
+            open_state(page, state)
+            check(f'Backup {how}: the calculator in front stays', page.evaluate(model) == '34c' and page.evaluate('window.putRefused') > 0,
+                  (page.evaluate(model), page.evaluate('window.putRefused')))
+            open_model(page, '25')
+            page.wait_for_timeout(1000)
+            open_state(page, state)
+            asked = page.locator('#open-without-backup').is_visible()
+            check(f'Backup {how}: for the same calculator the page asks first', asked, (display(page), before))
+            if asked:
+                page.click('#confirm-cancel')
+                page.wait_for_timeout(500)
+            check(f'Backup {how}: and Cancel changes nothing', display(page) == before, (display(page), before))
+            page.evaluate('window.putAgain()')
         # The browser has no room for the backup: nothing opens.
         open_model(page, '34c')
         page.wait_for_timeout(1000)
         storage = page.context.new_cdp_session(page)
         storage.send('Storage.overrideQuotaForOrigin', {'origin': page.evaluate('location.origin'), 'quotaSize': 1})
+        # The browser may let writes through for a while after it has last counted the room: until one is refused.
+        refused = page.evaluate('''async () => {
+          const wait = request => new Promise((done, failed) => { request.onsuccess = () => done(request.result); request.onerror = () => failed(request.error); });
+          const open = indexedDB.open('no-room', 1);
+          open.onupgradeneeded = () => open.result.createObjectStore('files');
+          let base;
+          try { base = await wait(open); } catch (error) { return error.name; }
+          for (let i = 0; i < 90; i++) {
+            const reason = await new Promise(done => {
+              const write = base.transaction('files', 'readwrite');
+              write.oncomplete = () => done('');
+              write.onabort = () => done(write.error ? write.error.name : 'aborted');
+              write.objectStore('files').put('x', i);
+            });
+            if (reason) { base.close(); return reason; }
+            await new Promise(done => setTimeout(done, 1000));
+          }
+          base.close();
+          return '';
+        }''')
+        check('The browser refuses a write', refused == 'QuotaExceededError', repr(refused))
         open_state(page, state)
-        check('No room for a backup: the calculator in front stays', page.evaluate(model) == '34c', page.evaluate(model))
+        opened = page.evaluate(model)
+        check('No room for a backup: the calculator in front stays', opened == '34c', opened if opened == '34c' else (opened, 'backups', labels()))
         open_model(page, '25')
         page.wait_for_timeout(1000)
         before = display(page)

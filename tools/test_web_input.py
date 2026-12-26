@@ -34,12 +34,14 @@ def run(page, base):
         page.keyboard.down('3'); page.wait_for_timeout(150)
         page.keyboard.up('4')  # unrelated release must not clear either owner
         page.keyboard.down('2')  # browser marks physical repeat
-        check('rollover-overlap-owners-' + str(reverse), counts() == (2, 2), str(counts()))
+        # The press of the 3 ended the 2: one key is down, whichever goes up first.
+        check('rollover-overlap-owners-' + str(reverse), counts() == (1, 1), str(counts()))
         page.keyboard.up('3' if reverse else '2'); page.wait_for_timeout(350)
+        check('rollover-overlap-release-' + str(reverse), counts() == ((0, 0) if reverse else (1, 1)), str(counts()))
         page.keyboard.up('2' if reverse else '3'); page.wait_for_timeout(350)
+        check('rollover-overlap-end-' + str(reverse), counts() == (0, 0), str(counts()))
         press('Enter')
-        expected = r'^\s*2\.0+' if reverse else r'^\s*23\.0+'
-        ok, display = suite.display_settled(page, expected)
+        ok, display = suite.display_settled(page, r'^\s*23\.0+')
         check('rollover-reverse' if reverse else 'rollover-forward', ok, display)
     press('2'); press('+')
     ok, display = suite.display_settled(page, r'^\s*25\.0+')
@@ -90,9 +92,12 @@ def run(page, base):
         if kind == 'touchStart':   # the calculator reads a new press on its next step; stay inside the 500 ms long press
             page.wait_for_timeout(100)
     touches('touchStart', [two]); touches('touchStart', [two, three])
-    check('rollover-two-real-touches', counts() == (2, 2), str(counts()))
+    check('rollover-two-real-touches', counts() == (1, 1), str(counts()))
     touches('touchEnd', [three])
-    check('rollover-touch-release-one', counts() == (1, 1), str(counts()))
+    check('rollover-touch-release-one', counts() == (0, 0), str(counts()))
+    touches('touchCancel', [])
+    touches('touchStart', [two])
+    check('rollover-touch-again', counts() == (1, 1), str(counts()))
     touches('touchCancel', [])
     check('rollover-touch-cancel', counts() == (0, 0), str(counts()))
     touches('touchStart', [two]); page.keyboard.down('2')
@@ -105,6 +110,13 @@ def run(page, base):
     other = page.context.new_page(); other.bring_to_front(); page.wait_for_timeout(200)
     check('rollover-real-focus-loss', counts() == (0, 0), str(counts()))
     other.close(); page.bring_to_front(); page.keyboard.up('4'); native('start')
+    cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': True})
+    # ON with another key is the HP-41's own chord: both are down, once 0.15 s tell it from quick typing.
+    on = touch(43, 1)
+    touches('touchStart', [on]); touches('touchStart', [on, three]); page.wait_for_timeout(250)
+    check('chord-on-and-a-key', counts() == (2, 2), str(counts()))
+    touches('touchCancel', []); page.wait_for_timeout(100)
+    check('chord-ends', counts() == (0, 0), str(counts()))
     suite.open_model(page, '15c'); suite.wake_model(page, base, '15c', 'voyager')
     page.evaluate('document.activeElement.blur()')
     for key in ('2', 'Enter', '3', '+'): press(key)

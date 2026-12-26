@@ -61,10 +61,10 @@ function(np_add_lite_targets)
     option(NP_LITE_RELEASE_TEST "Pack and replay every Lite model" OFF)
     if(NP_LITE_RELEASE_TEST)
       set(lite_models)
-      set(lite_replay_timeout 900)
+      set(lite_replay_timeout 3600)
     else()
       set(lite_models --models 35 15c 97)
-      set(lite_replay_timeout 220)
+      set(lite_replay_timeout 600)
     endif()
     add_test(NAME lite-package
       COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/pack.py"

@@ -63,8 +63,9 @@ def disc(check, name, browser, base, output):
     typed(page, "EDIT 'PROG'", '10 PRINT 12345', "ASSIGN IO ':D1,:PR'", "INITIALIZE ':D1'")
     until(page, lambda: image(page)[:2] == b'\x80\x00', 20)
     page.wait_for_timeout(4000)
-    for file, delay, how in (('A0', 0, 'close'), ('B300', 300, 'close'), ('C1000', 1000, 'close'),
-                             ('D2000', 2000, 'close'), ('E300', 300, 'reload'), ('F0', 0, 'reload')):
+    # IndexedDB cannot guarantee a write when the page closes in the same instant that the file appears.
+    for file, delay, how in (('A300', 300, 'close'), ('B1000', 1000, 'close'), ('C2000', 2000, 'close'),
+                             ('D300', 300, 'reload'), ('E1000', 1000, 'reload'), ('F2000', 2000, 'reload')):
         page.keyboard.press('Escape')
         page.wait_for_timeout(400)
         page.keyboard.type(f"COPY 'PROG' TO '{file}:D1'", delay=120)

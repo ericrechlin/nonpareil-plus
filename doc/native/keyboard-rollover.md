@@ -44,7 +44,8 @@ The isolated implementation passed 17 targeted sanitizer tests, including all
 three HP-41 models and representative Voyager/Woodstock regression cases.
 The Windows executable and test built with MinGW; actual Windows GUI input
 produced X=2 for reverse release and X=23 for forward rollover with a repeated
-first-key event and an unrelated key-up.
+first-key event and an unrelated key-up. (These runs, here and on Android, are
+from before a press ended the key held before it: reverse release gives 23 now.)
 
 The Android APK compiled for ARM64 and x86_64. Emulator acceptance used real
 injected physical KeyEvents and multi-pointer MotionEvents, checking native X

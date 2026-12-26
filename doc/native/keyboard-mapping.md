@@ -163,6 +163,8 @@ mouse button, a touch pointer, or a latch.
     typed quickly after ON is not a chord: the second key has to be let go first, or
     both held 0.15 s after the first went down.
   - HP-75C: SHIFT and CTL with any key, and with every key typed while they are down.
+    On a touch screen they latch after half a second like any key, and then hold for
+    the next key only.
   - HP-67E on Panamatik's board: f held with a top-row key is A to E.
   - HP-45: CHS with 7 and 8, 4 and 5 or 1 and 2 at the same moment is the stopwatch.
   - A latched key (below) stays down with any key.
