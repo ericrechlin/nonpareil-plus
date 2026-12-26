@@ -7,14 +7,16 @@ const source = fs.readFileSync(process.argv[2] || 'web/app.js', 'utf8');
 const a = source.indexOf('const SESSION_QUIET_MS'), b = source.indexOf("window.addEventListener('pagehide'");
 assert(a >= 0 && b > a, 'the page keeps its session only when it is hidden or closed');
 const t = vm.createContext({
-  clock: 5000, saves: [], idle: 1, stored: null, notes: 0,
+  clock: 5000, saves: [], idle: 1, stored: null, notes: 0, runs: 0, changed: 0,
   performance: { now: () => t.clock }, document: { addEventListener() {} },
   pointers: new Map(), keyboardOwners: new Map(), SESSION_KEY: 'session.',
   readPreference: () => t.stored, sessionBase: () => null, sessionNotKept: () => { t.notes++; },
   cStr: (s, f) => f(s), stagedResult: (name, produce) => produce(name) ? 'state' : null,
-  stateWithCardLibrary: s => s, keepSession: id => t.saves.push(id + '@' + t.clock),
+  stateWithCardLibrary: s => s, keepSession: id => !t.full && t.saves.push(id + '@' + t.clock),
   /* the core's rule: with a key down, ten seconds from the first time it is asked (tests/held_key_state.c) */
   cCall: (name, now) => {
+    if (name === 'session_changed') return t.changed;
+    if (name === 'session_kept') { t.changed = t.runs; return; }   // np_set_saved: a running program goes on changing it
     if (name !== 'state_save_free') return 1;
     if (t.idle) { t.heldFrom = 0; return 1; }
     t.heldFrom ||= now;
@@ -49,8 +51,19 @@ let n = 0;
 for (let i = 0; i < 40; i++) { key(); n += pass(0.4); }
 assert.equal(n, 1, 'steady typing is kept every ten seconds');
 pass(3); key();
-assert.equal(pass(120, String), 1, 'a running program: once for its R/S, then nothing');
-assert.equal(pass(2, () => 'result'), 1, 'its result');
+t.runs = 1;
+assert.equal(pass(1.2, String), 1, 'a running program: once for its R/S');
+assert.equal(pass(299, String), 4, 'then once a minute');
+t.runs = 0;
+assert.equal(pass(2, () => 'result'), 1, 'its result, at once');
+assert.equal(pass(300, () => 'result'), 0, 'then nothing: a stopped program is as it was kept');
+t.full = true; t.changed = 1;
+assert.equal(pass(60, () => 'result'), 0, 'a transient storage error');
+t.full = false;
+assert.equal(pass(60, () => 'result'), 1, 'retry the stopped result at the next minute');
+assert.equal(pass(300, String), 0, 'a clock on the display is no program');
+t.changed = 1; pass(50); key();
+assert.equal(pass(60), 1, 'a key shortly before the minute: one save, not two');
 key(); pass(1.2, () => 'result');
 n = pass(300, now => String(Math.floor(now / 3000)));
 assert(n >= 2 && n <= 11, 'a program that pauses to show numbers: twice a minute at most, not ' + n);

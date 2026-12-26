@@ -1013,6 +1013,7 @@ function keepSession(id, state) {
     const value = sessionValue(state, id === '75c');
     if (!writePreference(key, value)) return sessionNotKept(id);
     storedSessions.set(id, value);
+    return true;
   } catch (error) {
     sessionNotKept(id);
   }
@@ -1212,17 +1213,18 @@ function checkpointSession() {
   // the matching calculator state, while the browser still accepts writes.
   keepHp75Disc();
   const state = stagedResult('checkpoint.nst', path => cStr(path, p => cCall('state_save', p)));
-  if (state) keepSession(currentModel, stateWithCardLibrary(state));
-  else sessionNotKept(currentModel);
+  unkept.storedAt = now;
+  if (!state) return sessionNotKept(currentModel);
+  if (keepSession(currentModel, stateWithCardLibrary(state))) cCall('session_kept');
 }
 
 /* A crash sends neither event below, so the session is also kept after each quiet
  * moment: a second without a key, click or change (or ten seconds into steady typing).
  * What a program or a clock does is noticed by the display, which must have changed and
- * then stood still for a second. So a running program costs nothing; one that pauses
- * now and then to show a number is kept once, then twice a minute at most. */
-const SESSION_QUIET_MS = 1000, SESSION_TYPING_MS = 10000, SESSION_SHOWN_MS = 30000;
-let unkept = { model: null, shown: '', used: false, inputAt: 0, inputFrom: 0, shownAt: 0, keptAt: 0 };
+ * then stood still for a second. One that pauses now and then to show a number is kept
+ * once, then twice a minute at most. A program that only runs is kept once a minute. */
+const SESSION_QUIET_MS = 1000, SESSION_TYPING_MS = 10000, SESSION_SHOWN_MS = 30000, SESSION_RUNNING_MS = 60000;
+let unkept = { model: null, shown: '', used: false, inputAt: 0, inputFrom: 0, shownAt: 0, keptAt: 0, storedAt: 0 };
 function sessionInput(event) {
   if (!event.isTrusted || unkept.model !== currentModel) return;
   const now = performance.now();
@@ -1234,24 +1236,30 @@ for (const type of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'change', 'p
   document.addEventListener(type, sessionInput, true);
 function sessionTimer(display) {
   const now = performance.now();
-  if (unkept.model !== currentModel)
-    unkept = { model: currentModel, shown: display, used: false, inputAt: 0, inputFrom: 0, shownAt: 0, keptAt: 0 };
+  if (unkept.model !== currentModel) {
+    unkept = { model: currentModel, shown: display, used: false, inputAt: 0, inputFrom: 0, shownAt: 0, keptAt: 0, storedAt: now };
+    cCall('session_kept');                       // opened as it is stored; a program in it runs on
+  }
   if (display !== unkept.shown) {
     unkept.shown = display;
     if (unkept.used) unkept.shownAt = now;       // a calculator nobody touched is as it was kept
   }
   const input = unkept.inputAt && (now - unkept.inputAt >= SESSION_QUIET_MS || now - unkept.inputFrom >= SESSION_TYPING_MS);
   const shown = unkept.shownAt && now - unkept.shownAt >= SESSION_QUIET_MS && now - unkept.keptAt >= SESSION_SHOWN_MS;
-  if (!input && !shown) return;
+  const minute = !unkept.inputAt && now - unkept.storedAt >= SESSION_RUNNING_MS, runs = minute && cCall('session_changed');
+  if (minute && !runs) unkept.storedAt = now;
+  if (!input && !shown && !runs) return;
   /* While a key is down it waits, but ten seconds at most: a release can get lost. */
   if (!cCall('state_save_free', now)) return;
   unkept.inputAt = unkept.inputFrom = unkept.shownAt = 0;
-  unkept.keptAt = input ? -Infinity : now;       // the first result after a key is kept at once
+  if (input) unkept.keptAt = -Infinity;          // the first result after a key is kept at once
+  else if (shown) unkept.keptAt = now;
+  unkept.storedAt = now;
   if (blockedSessions.has(currentModel)) return;
   if (readPreference(SESSION_KEY + currentModel) !== sessionBase(currentModel)) return sessionNotKept(currentModel);
   const state = stagedResult('checkpoint.nst', path => cStr(path, p => cCall('state_save_auto', p)));
-  if (state) keepSession(currentModel, stateWithCardLibrary(state));
-  else sessionNotKept(currentModel);
+  if (!state) return sessionNotKept(currentModel);
+  if (keepSession(currentModel, stateWithCardLibrary(state))) cCall('session_kept');
 }
 
 // Firefox can stop a pagehide handler between the disc and the calculator save.

@@ -1023,6 +1023,13 @@ int npw_state_save_free(double now) { return np_state_save_free(app, (uint64_t)n
 EMSCRIPTEN_KEEPALIVE
 int npw_state_save_auto(const char *path) { return np_state_save_auto(app, path); }
 
+/* The session is stored as the calculator is now; and whether a program, or anything else, changed it since. */
+EMSCRIPTEN_KEEPALIVE
+void npw_session_kept(void) { np_set_saved(app); }
+
+EMSCRIPTEN_KEEPALIVE
+int npw_session_changed(void) { return np_changed(app); }
+
 EMSCRIPTEN_KEEPALIVE
 int npw_state_save(const char *path) { return np_state_save(app, path); }
 

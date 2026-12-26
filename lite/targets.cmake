@@ -97,6 +97,11 @@ function(np_add_lite_targets)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/check_packed.py" --file "${lite_review}/75c.html")
       set_tests_properties(lite-packed PROPERTIES FIXTURES_REQUIRED lite-files TIMEOUT 300)
     endif()
+    if(NOT lite_models OR "41cx" IN_LIST lite_models)
+      add_test(NAME lite-running
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/check_running.py" --file "${lite_review}/41cx.html")
+      set_tests_properties(lite-running PROPERTIES FIXTURES_REQUIRED lite-files TIMEOUT 600)
+    endif()
     if(NOT lite_models)   # every model
       add_test(NAME lite-closing
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/check_closing.py" --files "${lite_review}")

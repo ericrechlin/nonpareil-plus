@@ -26,7 +26,7 @@ const encoder = new TextEncoder();
 const keys = new Map();
 const pointers = new Map();
 let engine, frame, dirty = false, lastEdit = 0, lastTick;
-let ready = false, sessionUsed = false, storageWarned = false;
+let ready = false, sessionUsed = false, storageWarned = false, storedAt = 0;
 let openedSession = null;   // the text of the session to open, when it is not the one that is saved over
 let heldBack = false;   // the stored session did not open: it stays, and nothing is saved over it
 let moduleFiles = new Map(), lastPaper = 0, stackAt = 0, stackText = "", stackRows = [];
@@ -308,6 +308,7 @@ async function findSession() {
 function save() {
   if (!ready || !dirty || heldBack || cards?.pending) return;
   dirty = false;
+  storedAt = performance.now();
   try {
     const state = snapshot();
     const modules = currentModules(state).map(file => ({name: file.name, data: base64(file.data)}));
@@ -331,6 +332,7 @@ function save() {
       localStorage.setItem(stateKey, value);
       storageBase = value;
     }
+    engine._lite_kept();
     if (!noted) {
       noted = true;
       saveNote(note => ({...note, stored: true})).catch(() => { noted = false; });
@@ -348,6 +350,13 @@ function advanceTo(now) {
   lastTick = now;
 }
 
+// A program that runs changes the calculator without a key: once a minute that is saved, too.
+function noticeRunning(now) {
+  if (dirty || !sessionUsed || now - storedAt < 60000) return;
+  storedAt = now;
+  dirty = Boolean(engine._lite_changed());
+}
+
 // A hidden page gets no animation frames and slowed timers. A worker's timer
 // keeps a running program or an alarm going; nothing is drawn.
 let hiddenClock;
@@ -356,6 +365,8 @@ function hiddenTick() {
   // The core runs at most 0.1 s per tick: make up a late one in slices.
   for (let n = 0; n < 50 && now - lastTick > 100; n++) advanceTo(lastTick + 50);
   advanceTo(now);
+  noticeRunning(now);
+  save();
 }
 function syncHiddenClock() {
   hiddenClock?.terminate();
@@ -381,6 +392,7 @@ function animate(now) {
     refreshStack();
     stackAt = now + 150;
   }
+  noticeRunning(now);
   if (dirty && !keys.size && !pointers.size && now - lastEdit > 250) save();
   requestAnimationFrame(animate);
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""What was done on the calculator survives a crash of the browser, keeping it costs a
-running program nothing, and a stored session that cannot be opened is reported."""
+"""What was done on the calculator survives a crash of the browser, a program that runs is
+kept once a minute, and a stored session that cannot be opened is reported."""
 import base64
 import concurrent.futures
 import json
@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 from web_test_support import Checks, arguments, chromium, display, new_page, open_model, served
-from test_web_hidden import count_loop, keys
+from test_web_hidden import count_loop, keys, number
 
 RELEASED = Path(__file__).resolve().parents[1] / 'tests/fixtures/states-1.0.zip'
 STORED = "m => localStorage.getItem('nonpareil.session.' + m)"
@@ -112,6 +112,25 @@ def program(check, browser, base, output):
     after = page.evaluate('saves.length')
     check('running-program-is-not-interrupted', running == 0, running)
     check('stopped-program-is-kept', after == running + 1, (running, after))
+
+
+def running(check, browser, base, output):
+    """A program that runs without a key is kept once a minute: a crash costs no more than that."""
+    page = opened(browser, base, '41cx')
+    count_loop(page)
+    keys(page, '0', 'l', '0', '1', 'Tab', 'p', 'F7')
+    page.wait_for_timeout(2500)
+    page.evaluate(COUNT)
+    page.wait_for_timeout(62000)
+    kept = page.evaluate('saves.length')
+    check('running-program-is-kept-once-a-minute', kept == 1, kept)
+    crash(page)
+    page = again(page, base)
+    page.locator('#face').focus()
+    keys(page, 'F7', 'm', '0', '1')             # R/S, RCL 01
+    page.wait_for_timeout(300)
+    count = number(display(page))
+    check('running-program-survives-a-crash', count > 250, count)
 
 
 def damaged(check, browser, base, output):
@@ -233,8 +252,8 @@ def packed(check, browser, base, output):
 
 
 SCENES = {**{model: survives(model) for model in ('15c', '41cx', '75c', '97', '01')},
-          'held-key': held_key, 'program': program, 'damaged': damaged, 'released': released, 'packed': packed, 'two-tabs': two_tabs}
-LIMIT = 100         # seconds for one scene
+          'held-key': held_key, 'program': program, 'running': running, 'damaged': damaged, 'released': released, 'packed': packed, 'two-tabs': two_tabs}
+LIMIT = 200         # seconds for one scene
 
 
 def scene(name, base, output):

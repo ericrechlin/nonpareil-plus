@@ -110,6 +110,7 @@ int lite_open(const char *kml, int restore) {
     np_close(candidate);
     return 1;
   }
+  if (restore) np_set_saved(candidate);   /* stored as it is, unless a program runs in it */
 #ifndef NP_LITE_NO_PROGRAMS
   np_editor_close(&editor);
 #endif
@@ -123,6 +124,13 @@ int lite_open(const char *kml, int restore) {
 
 EMSCRIPTEN_KEEPALIVE
 int lite_save(void) { return np_state_save(app, "/session.nst"); }
+
+/* The session is stored as the calculator is now; and whether a program, or anything else, changed it since. */
+EMSCRIPTEN_KEEPALIVE
+void lite_kept(void) { np_set_saved(app); }
+
+EMSCRIPTEN_KEEPALIVE
+int lite_changed(void) { return np_changed(app); }
 
 EMSCRIPTEN_KEEPALIVE
 const char *lite_error(void) { return message; }
