@@ -84,17 +84,18 @@ def disc(check, name, browser, base, output):
     for file, delay, how in (('ONEA', 300, 'close'), ('ONEB', 1000, 'close'), ('ONEC', 2000, 'close'),
                              ('TWOA', 300, 'reload'), ('TWOB', 1000, 'reload'), ('TWOC', 2000, 'reload'),
                              ('FAST', 0, 'close')):
-        if file == 'FAST':
-            # Only beforeunload gets to finish. Firefox can interrupt pagehide.
-            page.evaluate("""() => {
-              for (const type of ['pagehide', 'visibilitychange'])
-                window.addEventListener(type, e => e.stopImmediatePropagation(), true);
-            }""")
         page.keyboard.press('Escape')
         page.wait_for_timeout(400)
         page.keyboard.type(f"COPY 'PROG' TO '{file}:D1'", delay=120)
         page.keyboard.press('Enter')
         until(page, lambda: file.encode() in image(page), 20, 20)
+        if file == 'FAST':
+            # Firefox can interrupt pagehide. Check what beforeunload alone saves.
+            check(f'{name}: the closing calculator was kept before pagehide', page.evaluate("""() => {
+              const previous = localStorage.getItem('nonpareil.session.75c');
+              window.dispatchEvent(new Event('beforeunload'));
+              return localStorage.getItem('nonpareil.session.75c') !== previous;
+            }"""))
         page = leave(page, base, '75c', delay, how)
         check(f'{name}: HP-75C, {how} {delay} ms later, {file} and the original are complete',
               reference and until(page, lambda: disc_file(image(page), file) == reference, 12) and

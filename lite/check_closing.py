@@ -118,15 +118,16 @@ def hidden_then_closed(context, file):
     typed(page, "COPY 'PROG' TO 'CLOSED:D1'", 3500)
     before = image(page)
     assert b'CLOSED' in before
-    # Firefox may give the closing page only enough time for beforeunload.
-    page.evaluate("""() => {
-      for (const type of ['pagehide', 'visibilitychange'])
-        window.addEventListener(type, e => e.stopImmediatePropagation(), true);
+    # Check beforeunload by itself, before a later event can save the calculator.
+    kept = page.evaluate("""() => {
+      const previous = localStorage.getItem(stateKey);
+      window.dispatchEvent(new Event('beforeunload'));
+      return localStorage.getItem(stateKey) !== previous;
     }""")
     page = leave(page, file, 0, 'close')
     after = image(page)
     page.close(run_before_unload=True)
-    return after == before
+    return kept and after == before
 
 
 def delayed_save(context, file):
