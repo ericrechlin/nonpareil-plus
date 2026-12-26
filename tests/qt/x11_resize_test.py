@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Resizing the window of the Qt front end with a real mouse, under a real X server and window manager.
+Usage: x11_resize_test.py <nonpareil-plus> <calculators folder> [-r ROUNDS] [-w WINDOW-MANAGER -g "KEY BUTTON"]
+Needs Xvfb, dbus-daemon, a window manager (openbox unless named), libXtst, wmctrl, xwininfo and xprop; without them it is skipped (77)."""
+import argparse, concurrent.futures, ctypes, os, re, select, shutil, signal, subprocess, sys, tempfile, threading, time
+
+parser = argparse.ArgumentParser()
+parser.add_argument("exe"); parser.add_argument("faces")
+parser.add_argument("-r", "--rounds", type=int, default=1)
+parser.add_argument("-w", "--wm", default="openbox")
+parser.add_argument("-g", "--grab", default="alt 3", help="the key and the mouse button that resize a window in this window manager")
+parser.add_argument("-k", "--keep", help="a folder for the logs")
+args = parser.parse_args()
+missing = [tool for tool in ("Xvfb", "dbus-daemon", args.wm.split()[0], "wmctrl", "xwininfo", "xprop") if not shutil.which(tool)]
+try:
+    ctypes.CDLL("libXtst.so.6")
+except OSError:
+    missing.append("libXtst")
+if sys.platform != "linux" or missing:
+    print("skipped: this computer has no", ", ".join(missing) or "X11")
+    sys.exit(77)
+SCREEN = (1600, 1200)
+KEY, BUTTON = args.grab.split()
+QUIET = subprocess.DEVNULL
+abort = threading.Event()
+INPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "x11_input.py")
+# name: where in the window the drag starts (parts of its size), and how far it goes
+DRAGS = {"corner a little": (.9, .9, 7, 5), "corner": (.9, .9, 120, 70), "right edge": (.95, .5, 90, 0),
+         "to a tall shape": (.9, .9, -500, 420), "to a wide shape": (.9, .9, 760, 0)}
+
+
+def stop_group(process):
+    """Stop even the children of a wrapper that has itself gone away. Return the last signal sent."""
+    sent = None
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(process.pid, sig)
+            sent = sig
+            for _ in range(40):
+                process.poll()   # reap the leader
+                os.killpg(process.pid, 0)
+                time.sleep(.05)
+        except ProcessLookupError:
+            process.wait(timeout=2)
+            return sent
+    raise RuntimeError(f"process group {process.pid} still alive after stopping {process.args[0]}")
+
+
+class Desktop:
+    """An X server with a window manager and the program in it."""
+    def __init__(self, model, keep=True, screen=SCREEN):
+        self.home = tempfile.mkdtemp(prefix="npq-x11-")
+        conf = os.path.join(self.home, "config", "nonpareil-plus")
+        os.makedirs(conf); os.makedirs(os.path.join(self.home, "run"), mode=0o700)
+        with open(os.path.join(conf, "nonpareil-plus.conf"), "w") as f:
+            f.write("[General]\nproportions=%s\n[options]\n16=false\n" % str(keep).lower())
+        bus = os.path.join(self.home, "run", "bus")
+        self.env = dict(os.environ, DISPLAY="", HOME=self.home, XDG_RUNTIME_DIR=os.path.join(self.home, "run"),
+                        XDG_CONFIG_HOME=os.path.join(self.home, "config"), XDG_DATA_HOME=os.path.join(self.home, "data"),
+                        DBUS_SESSION_BUS_ADDRESS="unix:path=" + bus, QT_QPA_PLATFORM="xcb", NPQ_DEBUG_RESIZE="1",
+                        KWIN_COMPOSE="N", KDE_DEBUG="1")  # no compositing or KDE crash handler on the virtual screen
+        self.command = [args.exe, "-f", args.faces, "--no-sound", os.path.join(args.faces, model + "-adaptive", model + ".kml")]
+        self.log = os.path.join(self.home, "log")
+        self.running, self.services = [], []
+        self.manager = None
+        try:
+            # Let Xvfb pick an unused display. Never send input to a desktop already running.
+            server = self.launch(["Xvfb", "-displayfd", "1", "-nolisten", "tcp", "-noreset", "-screen", "0", "%dx%dx24" % screen],
+                                 stdout=subprocess.PIPE)
+            self.services.append(server)
+            with server.stdout:
+                fd = server.stdout.fileno()
+                self.driver = self.launch([sys.executable, "-I", INPUT, str(fd)], pass_fds=(fd,),
+                                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            self.services.append(self.driver)
+            display = self.reply()
+            if not re.fullmatch(r":\d+", display): raise RuntimeError("no private display")
+            self.env["DISPLAY"] = display
+            self.services.append(self.launch(["dbus-daemon", "--session", "--nofork", "--nopidfile",
+                                              "--address=" + self.env["DBUS_SESSION_BUS_ADDRESS"]]))
+            self.until(lambda: os.path.exists(bus), "the session bus")
+            self.manager = self.launch(args.wm.split())
+            self.services.append(self.manager)
+            self.until(lambda: "Name: " in self.sh("wmctrl -m"), "the window manager")
+            self.start()
+        except BaseException:
+            abort.set()
+            self.stop()
+            raise
+
+    def launch(self, command, stdout=QUIET, **options):
+        with open(self.log, "a") as log:
+            process = subprocess.Popen(command, env=self.env, cwd=self.home, stdout=stdout, stderr=log, start_new_session=True, **options)
+        self.running.append(process)
+        return process
+
+    def reply(self):
+        if not select.select([self.driver.stdout], [], [], 10)[0]: raise RuntimeError("no reply from the input driver")
+        line = self.driver.stdout.readline()
+        self.check_services()
+        return line.strip()
+
+    def send(self, *events):
+        for event in events:
+            self.check_services()
+            print(event, file=self.driver.stdin, flush=True)
+            if self.reply() != "ok": raise RuntimeError("the input driver failed")
+
+    def turn(self):
+        self.send("down alt", "down v", "up v", "up alt")
+        time.sleep(.5)
+        self.send("down r", "up r")
+
+    def check_services(self):
+        for service in self.services:
+            if service.poll() is not None:
+                abort.set()
+                raise RuntimeError(f"{service.args[0]} exited during the test ({service.returncode})")
+
+    def start(self, place=True):
+        self.program = self.launch(self.command)
+        self.until(lambda: self.sh("wmctrl -l").strip(), "the window")
+        time.sleep(2)
+        self.id = self.sh("wmctrl -l").split()[0]
+        self.sh(("wmctrl -ir %s -e 0,20,20,-1,-1; " % self.id if place else "") + "wmctrl -ia " + self.id)
+        time.sleep(1)
+
+    def until(self, ready, what):
+        for _ in range(60):
+            self.check_services()
+            if ready(): return
+            time.sleep(.25)
+        raise RuntimeError("no sign of " + what)
+
+    def sh(self, command):
+        self.check_services()
+        return subprocess.run(command, shell=True, env=self.env, stdout=subprocess.PIPE, stderr=QUIET, text=True, timeout=60).stdout
+
+    def place(self):   # x, y, width, height of the window without its frame
+        text = self.sh("xwininfo -id " + self.id)
+        return [int(re.search(key + r":\s+(-?\d+)", text).group(1)) for key in ("Absolute upper-left X", "Absolute upper-left Y", "Width", "Height")]
+
+    def drawn(self):   # the sizes of the calculator's part of the window and of the face in it, as the program printed them
+        found = re.findall(r"widget (\d+)x(\d+).*the core drew (\d+)x(\d+)", open(self.log).read())
+        return [tuple(map(int, f)) for f in found]
+
+    def drag(self, x, y, dx, dy, key=None, hold=.5, steps=40):
+        left, top, width, height = self.place()
+        x, y = int(left + width * x), int(top + height * y)
+        self.send(f"move {x} {y}", f"down {KEY}", f"press {BUTTON}")   # the nearest corner or edge
+        time.sleep(.2)
+        self.seen = []   # the window's sizes on the way
+        for i in range(1, steps + 1):
+            if key and i == steps // 2: self.send("down " + key)
+            self.send(f"move {x + dx * i // steps} {y + dy * i // steps}")
+            time.sleep(.03)
+            self.seen.append(tuple(self.place()[2:]))
+        time.sleep(hold)
+        held = self.place()
+        self.send(f"release {BUTTON}", f"up {KEY}")
+        time.sleep(2)
+        if key: self.send("up " + key); time.sleep(1)   # let go, it changes nothing any more
+        return held
+
+    def stop(self):
+        errors = []
+        # The manager needs its display and bus until it exits. Never leave the next row a running session.
+        for process in reversed(self.running):
+            if process in self.services and process.poll() is not None:
+                errors.append(f"{process.args[0]} exited during the test ({process.returncode})")
+            try:
+                sent = stop_group(process)
+                # KWin handles TERM itself and returns the signal number as its exit status.
+                handled = process is self.manager and sent == signal.SIGTERM and process.returncode == signal.SIGTERM
+                if process in self.services and process.returncode not in (0, -signal.SIGTERM) and not handled:
+                    errors.append(f"{process.args[0]} failed on shutdown ({process.returncode})")
+            except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
+                errors.append(str(e))
+            finally:
+                if process.stdin:
+                    try: process.stdin.close()
+                    except BrokenPipeError: pass
+                if process.stdout: process.stdout.close()
+        if errors: abort.set()
+        try:
+            if args.keep and os.path.isfile(self.log):
+                os.makedirs(args.keep, exist_ok=True)
+                shutil.copy(self.log, os.path.join(args.keep, os.path.basename(self.home) + ".log"))
+        finally:
+            shutil.rmtree(self.home, ignore_errors=True)
+        if errors: raise RuntimeError(", ".join(errors))
+
+
+def shape(width, height):
+    return "landscape" if width > height else "portrait"
+
+
+def drag_keeps_proportions(model, name):
+    """The window ends with the size of the face, in the orientation it had, whole on the screen."""
+    d = Desktop(model)
+    try:
+        _, _, width, height = d.place()
+        _, _, face_w, face_h = d.drawn()[-1]
+        bar = height - face_h
+        d.drag(*DRAGS[name])
+        _, _, w, h = d.place()
+        widget_w, widget_h, core_w, core_h = d.drawn()[-1]
+        wrong = []
+        if (w, h - bar) != (widget_w, widget_h): wrong.append("the window has %dx%d for the calculator, the program thinks %dx%d" % (w, h - bar, widget_w, widget_h))
+        if (core_w, core_h) != (widget_w, widget_h): wrong.append("the face is %dx%d in %dx%d" % (core_w, core_h, widget_w, widget_h))
+        if shape(core_w, core_h) != shape(face_w, face_h): wrong.append("the face turned")
+        if abs(core_w * face_h / face_w - core_h) > 2 and abs(core_h * face_w / face_h - core_w) > 2: wrong.append("the face is %dx%d, not in the proportions of %dx%d" % (core_w, core_h, face_w, face_h))
+        if w > SCREEN[0] or h > SCREEN[1]: wrong.append("the window is %dx%d on a screen of %dx%d" % (w, h, *SCREEN))
+        if (w, h) == (width, height): wrong.append("the window did not change")
+        return "%dx%d to %dx%d" % (width, height, w, h), wrong
+    finally:
+        d.stop()
+
+
+          for case in ("maximized", "full screen", "turned there", "closed and started again")]
+TESTS = [("%s, %s" % (model, name), drag_keeps_proportions, (model, name)) for model in ("15c", "41cx") for name in DRAGS
+         if name != ("to a wide shape" if model == "15c" else "to a tall shape")]
+
+
+def run(test):
+    if abort.is_set(): return None
+    name, work, given = test
+    try:
+        said, wrong = work(*given)
+    except Exception as e:
+        said, wrong = "", ["%s: %s" % (type(e).__name__, e)]
+    print("%s  %s: %s%s" % ("FAIL" if wrong else "ok  ", name, said, " | " + "; ".join(wrong) if wrong else ""), flush=True)
+    return bool(wrong)
+
+
+with concurrent.futures.ThreadPoolExecutor(4) as pool:
+    results = list(pool.map(run, TESTS * args.rounds))
+failed, skipped = results.count(True), results.count(None)
+print("%s: %d of %d wrong" % (args.wm, failed, len(results) - skipped))
+if skipped: print(f"NOT COMPLETE: {skipped} not run after a desktop failed")
+sys.exit(1 if failed or skipped else 0)

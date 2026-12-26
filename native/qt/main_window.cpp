@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "settings.h"
 #include "main_window.h"
+#include "x11_window.h"
 #include "face_widget.h"
 #include "host_keys.h"
 #include "program_memory_window.h"
@@ -128,6 +129,8 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
         std::fprintf(stderr, "NPQ_DEBUG_RESIZE: 300 ms after the snap the window is %dx%d\n", width(), height());
       });
   });
+  realTimer_.setSingleShot(true);
+  connect(&realTimer_, &QTimer::timeout, this, &MainWindow::checkRealSize);
   connect(face_, &FaceWidget::userInput, this, [this] { cancelPaste(false); });
   connect(face_, &FaceWidget::speedHold, this, [this](bool on) {   // 16x while held; "Maximum" is faster already
     if (!face_->app()) return;
@@ -1887,8 +1890,10 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
   if (!settled_.isValid()) settled_ = e->oldSize().isValid() ? e->oldSize() : e->size();
   // Some window systems take the size set here (X11); Wayland takes one only once the drag is over, so the
   // snap is also made 120 ms after the last resize.
+  if (!realTimer_.isActive()) resizedFrom_ = settled_;
   if (snapInEvent_) snapToProportions();
   snapTimer_.start(120);
+  realTimer_.start(150);
 }
 
 // Ctrl as the window system has it now. keyboardModifiers() is the state at the last key or mouse event this program
@@ -1899,26 +1904,74 @@ bool MainWindow::ctrlHeld() const {
   return calculatorCtrl(QGuiApplication::queryKeyboardModifiers());
 }
 
+QSize MainWindow::proportionalSize(const QSize &now, const QSize &from) const {
+  const QSize design = face_->designSize();
+  if (design.isEmpty() || !proportionsHeld()) return now;
+  int edge = NPQ_EDGE_BOTTOMRIGHT;
+  if (from.isValid()) {
+    if (from.height() == now.height()) edge = NPQ_EDGE_RIGHT;
+    else if (from.width() == now.width()) edge = NPQ_EDGE_BOTTOM;
+  }
+  long w = now.width(), h = now.height();
+  const long frameW = std::max(0, width() - face_->width()), frameH = std::max(0, height() - face_->height());
+  if (!npq_aspect_fit(edge, &w, &h, frameW, frameH, design.width(), design.height(), 60, 60)) return now;
+  return QSize(int(w), int(h));
+}
+
 void MainWindow::snapToProportions() {
   if (debugResize() > 1) return;
   if (fitting_ || !face_->app() || isMaximized() || isFullScreen()) return;
-  const QSize design = face_->designSize();
-  const bool ctrl = ctrlHeld();
-  if (design.isEmpty() || !npq_keep_proportions(face_->adaptive(), keepProportions(), ctrl)) { settled_ = size(); return; }
-  int edge = NPQ_EDGE_BOTTOMRIGHT;
-  if (settled_.isValid()) {
-    if (settled_.height() == height()) edge = NPQ_EDGE_RIGHT;
-    else if (settled_.width() == width()) edge = NPQ_EDGE_BOTTOM;
-  }
-  long w = width(), h = height();
-  const long frameW = std::max(0, width() - face_->width()), frameH = std::max(0, height() - face_->height());
-  if (!npq_aspect_fit(edge, &w, &h, frameW, frameH, design.width(), design.height(), 60, 60) ||
-      (w == width() && h == height())) return;
+  if (face_->designSize().isEmpty() || !proportionsHeld()) { settled_ = size(); return; }
+  const QSize to = proportionalSize(size(), settled_);
+  if (to == size()) return;
   fitting_ = true;
   if (debugResize())
-    std::fprintf(stderr, "NPQ_DEBUG_RESIZE: snap %dx%d -> %ldx%ld (edge %d)\n", width(), height(), w, h, edge);
-  resize(int(w), int(h));
+    std::fprintf(stderr, "NPQ_DEBUG_RESIZE: snap %dx%d -> %dx%d\n", width(), height(), to.width(), to.height());
+  resize(to);
   fitting_ = false;
+}
+
+// While the window manager resizes the window with the mouse it drops the sizes asked for from here, and Qt goes on
+// believing in them: the window then ends with another size than Qt's, and part of the face is cut off. So once the
+// button is up the X server is asked for the real size, and the window for the one it is to have, until both agree. A
+// window manager that gives another size on purpose (a tiling one) is asked a few times, and then its size stands.
+void MainWindow::checkRealSize() {
+  constexpr int kTries = 12, kPointerWaits = 600;   // about two seconds; about a minute, should a button never seem to be let go
+  x11::Window real;
+  const auto done = [this] { realTries_ = pointerWaits_ = 0; dragged_ = false; };
+  if (debugResize() > 1 || !face_->app() || !isVisible() || isMinimized() || isMaximized() || isFullScreen() || !x11::read(this, &real)) return done();
+  if (real.pointerDown && pointerWaits_ < kPointerWaits) {
+    pointerWaits_++;
+    realTries_ = 0;
+    dragged_ = true;
+    realTimer_.start(100);
+    return;
+  }
+  const double scale = devicePixelRatioF();
+  const QSize now(int(std::lround(real.size.width() / scale)), int(std::lround(real.size.height() / scale)));
+  QSize want = proportionalSize(now, resizedFrom_);
+  if (dragged_ && proportionsHeld() && !face_->designSize().isEmpty() && screen()) {   // a corner follows the larger scale, which may be more than the screen holds
+    const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - size());
+    if (want.width() > room.width()) want = proportionalSize(QSize(room.width(), want.height()), QSize(0, want.height()));
+    if (want.height() > room.height()) want = proportionalSize(QSize(want.width(), room.height()), QSize(want.width(), 0));
+  }
+  const auto near = [](const QSize &a, const QSize &b, int by) { return std::abs(a.width() - b.width()) <= by && std::abs(a.height() - b.height()) <= by; };
+  if (near(now, want, 1)) want = now;   // whole pixels: the window manager may round the other way
+  if (debugResize())
+    std::fprintf(stderr, "NPQ_DEBUG_RESIZE: the real window is %dx%d, Qt's %dx%d, wanted %dx%d\n", now.width(), now.height(), width(), height(), want.width(), want.height());
+  const bool agreed = now == want && near(size(), now, scale == 1 ? 0 : 1);
+  if (agreed || ++realTries_ > kTries) {
+    settled_ = size();
+    return done();
+  }
+  if (size() != want) {
+    fitting_ = true;
+    resize(want);
+    fitting_ = false;
+  } else {
+    x11::ask(this, QSize(int(std::lround(want.width() * scale)), int(std::lround(want.height() * scale))));
+  }
+  realTimer_.start(150);
 }
 
 // Right-click on the face (away from the keys): the menus, as Windows offers them, so the menu bar can stay hidden.

@@ -212,6 +212,8 @@ private:
   void openRecent(const QString &path);   // a Recent Calculators entry: opens it, or offers to drop an entry whose file is gone
   void refreshEnabled();
   void snapToProportions();   // the window takes the face's proportions once a drag has ended
+  QSize proportionalSize(const QSize &now, const QSize &from) const;   // the size that has them, for a window resized from there; now: they are not kept
+  void checkRealSize();       // X11: the window ends a drag with the size that was asked for
   void showMenusAt(const QPoint &global);
   void openCalculatorDialog();
   bool saveStateAs(const QString &offered = QString());   // false: not saved
@@ -344,6 +346,10 @@ private:
   QActionGroup *printerModes_ = nullptr;
   QTimer snapTimer_;       // fires when the window has stopped being resized
   QSize settled_;          // the size the window had when the last resize ended
+  QTimer realTimer_;       // checkRealSize, until the real window and Qt's agree
+  QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
+  int realTries_ = 0, pointerWaits_ = 0;
+  bool dragged_ = false;   // that resizing is one with the mouse
   bool snapInEvent_ = true;
   int ctrlOverride_ = -1;
   bool ctrlHeld() const;

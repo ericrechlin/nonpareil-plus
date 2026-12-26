@@ -82,7 +82,7 @@ SO_PACKAGES = {
     'libQt6Core.so.6': 'libqt6core6t64 (>= 6.4)',
     'libQt6Network.so.6': 'libqt6network6t64 (>= 6.4) | libqt6network6 (>= 6.4)',   # Single Instance's local sockets
     'libpulse.so.0': 'libpulse0', 'libpulse-simple.so.0': 'libpulse0',   # libpulse-simple.so.0 is in libpulse0
-    'libxml2.so.2': 'libxml2',
+    'libxml2.so.2': 'libxml2', 'libxcb.so.1': 'libxcb1',   # libxcb: the window's real size under X11
 }
 
 

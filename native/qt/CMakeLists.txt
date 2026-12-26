@@ -28,9 +28,18 @@ else()
 endif()
 target_include_directories(npq_bridge PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-add_library(npq_ui STATIC instance.cpp settings.cpp face_widget.cpp host_keys.cpp main_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
+add_library(npq_ui STATIC instance.cpp settings.cpp face_widget.cpp host_keys.cpp main_window.cpp x11_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
 target_link_libraries(npq_ui PUBLIC npq_bridge Qt6::Widgets Qt6::Network)
 target_include_directories(npq_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+# Under X11 the window asks the X server for the size it really has. libxcb is what Qt itself talks to it with;
+# without its development files the program is built without that.
+if(NOT APPLE)
+  pkg_check_modules(XCB IMPORTED_TARGET xcb)
+  if(XCB_FOUND)
+    target_link_libraries(npq_ui PUBLIC PkgConfig::XCB)
+    target_compile_definitions(npq_ui PRIVATE NPQ_XCB)
+  endif()
+endif()
 
 add_executable(nonpareil-plus main.cpp)
 target_link_libraries(nonpareil-plus PRIVATE npq_ui)
@@ -54,3 +63,7 @@ add_test(NAME qt-cli COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/
 set_tests_properties(qt-cli PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77)
 add_test(NAME qt-instance COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/qt/instance_test.py $<TARGET_FILE:nonpareil-plus> ${NP_QT_FACES})
 set_tests_properties(qt-instance PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77)
+if(NOT APPLE)
+  add_test(NAME qt-x11-resize COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_SOURCE_DIR}/tests/qt/x11_resize_test.py $<TARGET_FILE:nonpareil-plus> ${NP_QT_FACES})
+  set_tests_properties(qt-x11-resize PROPERTIES LABELS "qt" SKIP_RETURN_CODE 77)
+endif()

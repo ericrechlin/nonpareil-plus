@@ -64,9 +64,9 @@ check(b'Exec=nonpareil-plus %f' in pl.desktop_entry('nonpareil-plus') and b'Icon
 # (deb.debian.org), and by installing the .deb in both (tools/test_deb_install.py).
 EXISTS = {
     'ubuntu 24.04': {'libc6', 'libstdc++6', 'libgcc-s1', 'libqt6widgets6t64', 'libqt6gui6t64', 'libqt6core6t64', 'libqt6network6t64',
-                     'libpulse0', 'libxml2'},
+                     'libpulse0', 'libxml2', 'libxcb1'},
     'debian 13': {'libc6', 'libstdc++6', 'libgcc-s1', 'libqt6widgets6', 'libqt6gui6', 'libqt6core6t64', 'libqt6network6',
-                  'libpulse0', 'libxml2'},
+                  'libpulse0', 'libxml2', 'libxcb1'},
 }
 # Names that do not exist on either (libpulse-simple.so.0 is in libpulse0).
 NOT_PACKAGES = {'libpulse-simple0'}
