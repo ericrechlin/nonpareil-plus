@@ -289,6 +289,24 @@ public class ActivitySessionTest {
         assertEquals("NOTES", MainActivity.memoryAction(h, 7, 0, 0, null));
     }
 
+    @Test public void readCardWarnsBeforePickingEvenWithoutAReader() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        MainActivity a = prepared("41cv").create().start().resume().visible().get();
+        a.readCard41();
+        assertNull("picker opened without warning", Shadows.shadowOf(a).getNextStartedActivity());
+        AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
+        String warning = Shadows.shadowOf(question).getMessage().toString();
+        assertTrue(warning, warning.contains("no END") && warning.contains("GTO . ."));
+        question.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertNull(Shadows.shadowOf(a).getNextStartedActivity());
+        a.readCard41();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, Shadows.shadowOf(a).getNextStartedActivity().getAction());
+    }
+
     @Test public void documentResultRetainsItsModulePort() throws Exception {
         ActivityController<MainActivity> first = prepared("41cx").create().start().resume();
         HP41Modules modules = first.get().modules;

@@ -3877,7 +3877,10 @@ private static final Object[][] MENU={
  }
  void readCard41(){
   if(handle==0||(capabilities(handle)&1)==0)return;
-  startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),113);
+  dialogs.builder().setTitle("Read card").setMessage(HP41Modules.READ_WARNING)
+   .setPositiveButton("Choose file…",(d,w)->startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+    .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),113))
+   .setNegativeButton("Cancel",null).show();
  }
  void finishReadCard41(File raw){
   String[] result=cardRead41(handle,raw.getPath());
