@@ -3227,12 +3227,21 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       paper_keep(app);
     }
     return 0;
-  case WM_CLOSE:
+  case WM_CLOSE: {
     clipboard_cancel(w,false);
     if((window_settings.flags&NP_WS_EXIT_SAVE)?!autosave_save(w,true):!changes_may_go(w,true))return 0;
-    if(!paper_may_go(w))return 0;
+    /* A dialog can dispatch WM_TIMER. Do not let the HP-75 write to its
+       disc after saving the calculator that will resume the transfer. */
+    bool was_active=main_timer_active;
+    main_timer_active=true;
+    if(!paper_may_go(w)) {
+      main_timer_active=was_active;
+      last_tick=GetTickCount64();
+      return 0;
+    }
     if((window_settings.flags&NP_WS_EXIT_SAVE)&&app&&companion)keeper_closing_note(w);
     DestroyWindow(w);return 0;
+  }
   case WM_LBUTTONDOWN:
     clipboard_cancel(w,false);
     if(resize_drag_begin(w,(POINT){GET_X_LPARAM(lp),GET_Y_LPARAM(lp)}))return 0;

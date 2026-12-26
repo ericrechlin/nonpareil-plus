@@ -109,7 +109,13 @@ static int state_messages;
 static int recent_questions, recent_warnings, recent_answer;
 static int kept_messages;
 static char kept_message[5000];
+static void closing_timer(HWND w);
+static int closing_note_seen;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
+  if (!strcmp(scenario, "running-change-41") && !strcmp(title, "Auto Save On Exit")) {
+    closing_timer(w);
+    return IDOK;
+  }
   if (!strcmp(title, "Printer Paper")) {
     printf("%s: %s\n", title, text);
     paper_messages++;
@@ -566,6 +572,16 @@ static void open_behind_question(void) {
 }
 #undef ShowWindow
 #undef WinMain
+
+static void closing_timer(HWND w) {
+  uint64_t before = sim_get_cycle_count(app->sim);
+  last_tick = GetTickCount64() - 50;
+  SendMessage(w, WM_TIMER, 1, 0);
+  uint64_t after = sim_get_cycle_count(app->sim);
+  printf("CPU cycles during Auto Save On Exit message: %llu\n", (unsigned long long)(after - before));
+  require(after == before, "a timer ran after the exit save");
+  closing_note_seen++;
+}
 
 static int console_start(HWND w) {
   /* /console opens the Internal Debugger, one window (it used to open Registers). */
@@ -1969,6 +1985,7 @@ static int paper_question(HWND w) {
     paper_answers(i ? 0 : IDCANCEL, IDCANCEL);
     SendMessage(w, WM_CLOSE, 0, 0);
     require(IsWindow(w) && app == first && asked_count == 1, i ? "Escape keeps the window" : "Cancel keeps the window");
+    require(!main_timer_active, "the timer can run again after a cancelled close");
   }
   paper_answers(IDCANCEL, IDCANCEL);
   SendMessage(w, WM_QUERYENDSESSION, 0, 0);
@@ -2107,6 +2124,10 @@ static int running_change(HWND w) {
   const double back = running_41_count(app);
   close_run(150);
   require(running_41_goes_on(before, saved, back, running_41_count(app)), "the running HP-41CV comes back as it was");
+  companion = true;
+  window_settings.flags |= NP_WS_EXIT_SAVE;
+  SendMessage(w, WM_CLOSE, 0, 0);
+  require(closing_note_seen == 1 && !IsWindow(w), "the companion saved and closed");
   puts("PASS a running program when the calculator changes");
   return 0;
 }
