@@ -8350,7 +8350,12 @@ $('state-restore').onclick = async () => {
     /* A state of another calculator opens that one; the one in front is kept as at every change. */
     if (other && other !== currentModel) {
       let copy;
-      try { copy = await keepReplacedState(other); } catch (error) {
+      try {
+        // A normal switch would resume this tab's file, even if another tab won the save.
+        const path = statePath(other);
+        const local = M.FS.analyzePath(path).exists ? sessionValue(M.FS.readFile(path)) : undefined;
+        copy = await keepReplacedState(other, local);
+      } catch (error) {
         note('Cannot keep the state of the ' + modelName(other) + '; calculator unchanged.');
         return;
       }

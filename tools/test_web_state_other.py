@@ -17,11 +17,40 @@ def open_state(page, data):
     page.wait_for_timeout(3000)
 
 
+def conflicted_backup(check, browser, base):
+    first = new_page(browser, base)
+    open_model(first, '25')
+    with first.expect_download() as download:
+        first.evaluate("document.getElementById('state-save').click()")
+    state = download.value.path().read_bytes()
+    second = first.context.new_page()
+    second.goto(base + '/#25')
+    second.wait_for_function("window.nonpareilTest?.currentModel === '25'")
+    keys(first, '22')
+    open_model(first, '34c')
+    first.close()
+    saved = "localStorage.getItem('nonpareil.session.25')"
+    original = second.evaluate(saved)
+    keys(second, '77')
+    before = display(second)
+    open_model(second, '34c')
+    open_state(second, state)
+    second.evaluate("document.getElementById('state-restore').click()")
+    second.locator('#confirm-buttons button').nth(1).click()
+    second.wait_for_timeout(1000)
+    check('A backup after a conflict holds this tab’s calculator', '77' in before and display(second) == before,
+          (before, display(second)))
+    open_model(second, '34c')
+    check('The other tab’s save stays intact', original and second.evaluate(saved) == original)
+    second.context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     model = 'nonpareilTest.currentModel'
     with served(args.url) as base, chromium() as browser:
+        conflicted_backup(check, browser, base)
         page = new_page(browser, base)
         open_model(page, '25')
         page.wait_for_timeout(1500)
