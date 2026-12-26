@@ -191,6 +191,26 @@ public class ActivitySessionTest {
         assertEquals("42", lcd75(a));
     }
 
+    @Test public void failedDoslinkInputKeepsFile() throws Exception {
+        MainActivity a = hp75(MainActivity.HP75_DOSLINK).get();
+        Path good = Files.write(a.getFilesDir().toPath().resolve("A.txt"), new byte[]{65,13,10});
+        a.onActivityResult(MainActivity.REQUEST_HP75_DOS_IN, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(good.toFile())));
+        Path chosen = good.resolveSibling("hp75/doslink/EMU_IN.DAT");
+        org.junit.Assert.assertArrayEquals(Files.readAllBytes(good), Files.readAllBytes(chosen));
+        Uri bad = Uri.parse("content://test/B.txt");
+        Shadows.shadowOf(a.getContentResolver()).registerInputStream(bad, new java.io.InputStream() {
+            boolean first = true;
+            @Override public int read() throws java.io.IOException {
+                if (!first) throw new java.io.IOException("interrupted input");
+                first = false;
+                return 66;
+            }
+        });
+        a.onActivityResult(MainActivity.REQUEST_HP75_DOS_IN, Activity.RESULT_OK, new Intent().setData(bad));
+        assertEquals("A.txt", a.getPreferences(0).getString("hp75/dosin", null));
+        org.junit.Assert.assertArrayEquals(Files.readAllBytes(good), Files.readAllBytes(chosen));
+    }
+
     private static void fromFile(HP41Modules modules, int port) {
         Spinner choice = modules.choices[port - 1];
         choice.setSelection(choice.getCount() - 1);

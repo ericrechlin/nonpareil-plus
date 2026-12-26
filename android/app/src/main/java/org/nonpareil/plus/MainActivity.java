@@ -4239,8 +4239,14 @@ void modulesChanged(){
     return;
    }
    if(request==REQUEST_HP75_DOS_IN){
-    try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(new File(hp75Folder("doslink"),"EMU_IN.DAT"))){hp75Copy(in,out,64L<<20);}
     String name=displayName(uri);
+    File folder=hp75Folder("doslink"),staged=File.createTempFile("input-",".tmp",folder);
+    try{
+     try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(staged)){
+      hp75Copy(in,out,64L<<20);
+     }
+     if(!staged.renameTo(new File(folder,"EMU_IN.DAT")))throw new IOException("Cannot keep the input file.");
+    }finally{staged.delete();}
     // The private path stays the same. Rewind just the input, keeping the output open.
     if(!hp75DosIn().isEmpty())hp75HpilApply(-1,true);
     hp75HpilChange(getPreferences(0).edit().putString("hp75/dosin",name==null?"a file":name),"DOSLINK reads "+(name==null?"the file":name)+".");
