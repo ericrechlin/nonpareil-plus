@@ -240,7 +240,7 @@ cmake --build build/native
 
 # 2. WebAssembly build (Emscripten SDK, see below):
 source ~/opt/np-emsdk/emsdk_env.sh
-emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON
+emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON -DNP_SMALL_BUILD=ON
 cmake --build build/wasm
 
 # 3. Serve the compiled frontend and the linked build/runtime assets:

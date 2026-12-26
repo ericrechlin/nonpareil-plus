@@ -118,7 +118,7 @@ web() {
   # shellcheck disable=SC1090
   source "$emsdk_env" > /dev/null 2>&1
   rm -rf build/wasm
-  emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON
+  emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON -DNP_SMALL_BUILD=ON
   cmake --build build/wasm --target web_frontend --parallel "$J"
 }
 android() {

@@ -353,6 +353,22 @@ def test_state_roundtrip(page, base):
           bool(saved) and bool(restored) and changed.strip().startswith('9')
           and '5.0000' in after,
           f'changed={changed.strip()!r} restored={after.strip()!r}')
+    # Exercise the XML converters that the 1.0 web app supported. Put a
+    # non-ASCII byte in a comment so the rest of the state stays unchanged.
+    if saved:
+        rejected = page.evaluate(r"""() => {
+          const M = window.__np.M();
+          const state = M.FS.readFile('/stage/rt.nst', {encoding:'utf8'});
+          const body = state.replace(/^<\?xml[^>]*\?>/, '');
+          return [1,2,3,4,5,6,7,8,9,10,11,13,14,15,16].filter(n => {
+            const header = '<?xml version="1.0" encoding="ISO-8859-' + n + '"?>';
+            const xml = header + '<!--' + (n === 8 ? '\xe1' : '\xc1') + '-->' + body;
+            const bytes = Uint8Array.from(xml, c => c.charCodeAt(0));
+            return !window.__np.withStaged('iso.nst', bytes, path =>
+              window.__np.withPath(path, p => M._npw_state_restore(p)));
+          });
+        }""")
+        check('state-iso-8859', not rejected, f'rejected ISO-8859 parts {rejected}')
 
 
 def test_speed_preference(page, base):

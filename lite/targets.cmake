@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Include with -DCMAKE_PROJECT_INCLUDE=/path/to/lite/targets.cmake.
+set(NP_LITE_BUILD ON)
 include("${CMAKE_CURRENT_LIST_DIR}/core.cmake")
 # Defer until the shared core target and its generated headers exist.
 function(np_add_lite_targets)

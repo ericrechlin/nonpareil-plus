@@ -393,7 +393,7 @@ your debug key. Android does not install it over the published app.
 build and package the WebAssembly runtime with the prepared assets.
 
 ```sh
-emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON
+emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON -DNP_SMALL_BUILD=ON
 cmake --build build/wasm --target web_frontend
 python3 tools/package_web.py --build build/wasm \
   --calculators build/all-calculators

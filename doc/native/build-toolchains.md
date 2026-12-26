@@ -54,7 +54,7 @@ Start it only with `ANDROID_AVD_HOME` set: `$ANDROID_HOME/emulator/emulator -avd
     mkdir -p ~/opt && git clone https://github.com/emscripten-core/emsdk.git ~/opt/np-emsdk
     cd ~/opt/np-emsdk && ./emsdk install 7.0.0 && ./emsdk activate 7.0.0
     source ~/opt/np-emsdk/emsdk_env.sh
-    emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON
+    emcmake cmake -S . -B build/wasm -G Ninja -DNP_FETCH_XML=ON -DNP_SMALL_BUILD=ON
     cmake --build build/wasm
 
 Delete an old `build/wasm` first if it was configured against another SDK
