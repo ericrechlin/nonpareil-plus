@@ -952,19 +952,46 @@ static void check_auto_display(np_app *a) {
   type(a, "\x1b");          /* back to the prompt */
 }
 
-/* TIME, then the HP-75's LCD: TIME mode shows the clock. */
+#ifdef NP_TEST_HOST_CLOCK
+/* Start the clock check at a fixed local time, keeping the elapsed time
+   during saves and restores. Shift cold start and activation equally. */
+static time_t host_offset;
+time_t __real_time(time_t *out);
+time_t __wrap_time(time_t *out) {
+  time_t now = __real_time(NULL);
+  if (now != (time_t)-1) now += host_offset;
+  if (out) *out = now;
+  return now;
+}
+int __real_gettimeofday(struct timeval *tv, void *zone);
+int __wrap_gettimeofday(struct timeval *tv, void *zone) {
+  int status = __real_gettimeofday(tv, zone);
+  if (!status) tv->tv_sec += host_offset;
+  return status;
+}
+#endif
+
 /* TIME's line drawn to its end: SAT 12/12/2026 08:00:25 PM */
-static bool time_drawn(np_app *b) {
-  const char *s = lcd(b);
+static bool time_drawn(const char *s) {
   return strlen(s) >= 26 && s[17] == ':' && s[20] == ':' && (s[24] == 'A' || s[24] == 'P') && s[25] == 'M';
 }
-/* TIME, until its line is drawn: the HP-75 blanks the display and draws the
-   time at its clock's next second, up to a second later, so a fixed count of
-   ticks catches it blank or half drawn when that second falls late. */
+/* The ROM draws TIME at the next second. On a Large Screen the new digits
+   can still have the old AM or PM for a frame. Wait for two matching lines. */
 static void time_now(np_app *b) {
   capricorn_type(b->sim, 0x81);   /* TIME */
-  for (int i = 0; i < 60 && (i < 4 || !time_drawn(b)); i++) np_tick(b, 0.05);
-  printf("TIME [%s]\n", lcd(b));
+  char previous[26] = {0};
+  for (int i = 1; i <= 60; i++) {
+    np_tick(b, 0.05);
+    if (i < 4) continue;
+    const char *line = lcd(b);
+    if (!time_drawn(line)) { previous[0] = 0; continue; }
+    if (!memcmp(previous, line, sizeof previous)) {
+      printf("TIME [%s]\n", line);
+      return;
+    }
+    memcpy(previous, line, sizeof previous);
+  }
+  CHECK(false, "TIME did not settle [%s]", lcd(b));
 }
 /* The computer's time now, in seconds. */
 static double wall_now(void) {
@@ -1009,6 +1036,13 @@ static bool time_shows_clock(np_app *b, bool leave) {
    the HP-75 is at its EDIT prompt with the computer's time, on a Large
    Screen already its display. Off, the HP-75's own prompt stays. */
 static void check_host_clock(const char *path) {
+#ifdef NP_TEST_HOST_CLOCK
+  /* The one-hour setback below must cross noon, whatever time the test runs. */
+  struct tm noon = {.tm_year = 126, .tm_mon = 11, .tm_mday = 26, .tm_hour = 12, .tm_min = 22, .tm_isdst = -1};
+  time_t start = mktime(&noon);
+  CHECK(start != (time_t)-1, "cannot set the test clock");
+  host_offset = start - time(NULL);
+#endif
   np_hp75_set_host_clock(true);
   double opened = wall_now();
   np_app *b = np_open(path);
@@ -1108,6 +1142,9 @@ static void check_host_clock(const char *path) {
   CHECK(shows(b, "Set Mo/Dy/Year"), "the HP-75's own clock prompt is not shown");
   np_close(b);
   np_hp75_set_host_clock(true);
+#ifdef NP_TEST_HOST_CLOCK
+  host_offset = 0;
+#endif
 }
 
 /* The Large Screen after a variant switch: whenever the Large
