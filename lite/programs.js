@@ -81,11 +81,15 @@ function allowDiscard() {
     confirmChoice("Discard Program Changes?", "Your edits haven’t been applied.", "Discard Changes");
 }
 
-sidebar("programs", () => {
+function refreshProgramEditor() {
   $("program-editor").hidden = false;
   $("program-library").hidden = true;
   programMenu();
   selectProgram(is41 && !engine._lite_program_count() ? -1 : 0);
+}
+
+sidebar("programs", () => {
+  refreshProgramEditor();
   $("program-text").focus();
 }, "program-close");
 

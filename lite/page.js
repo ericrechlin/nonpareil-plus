@@ -1019,8 +1019,10 @@ $("state-open").addEventListener("click", async () => {
     const file = await chooseFile($("state-file"));
     if (!file) return;
     if (file.size > 8 * 1024 * 1024) throw new Error("This state file is too large.");
+    if (programs && !programs.hidden && !await allowDiscard()) return;
     const opened = await restoreState(new Uint8Array(await file.arrayBuffer()), [], true);
     if (!opened) return;
+    if (programs && !programs.hidden) refreshProgramEditor();
     applyPreferences();
     if (is41) refreshPorts();
     fit();

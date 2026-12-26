@@ -466,6 +466,7 @@ def check_programs(page, source, model, output):
     assert accepted.strip() and "bad instruction" not in accepted
     if model == "41cx":
         assert page.locator("#program-select option:checked").inner_text() == "LITE"
+        one_program = lite_state(page)
         page.locator("#program-select").select_option("-1")
         page.locator("#program-name").fill("A")
         page.locator("#program-apply").click()
@@ -478,7 +479,15 @@ def check_programs(page, source, model, output):
         page.locator("#program-apply").click()
         assert page.locator("#program-select option:checked").inner_text() == "(unnamed) #2"
         assert re.search(r"01\s+73\s+02\s+END", area.input_value())
-        page.locator("#program-select").select_option(label="LITE")
+        page.locator("#settings-link").click()
+        open_state(page, one_program)
+        wait_for(page, "() => document.querySelector('#settings-status').textContent === 'State opened.'")
+        page.locator("#settings").get_by_role("button", name="Close").click()
+        assert page.locator("#program-select option:checked").inner_text() == "LITE"
+        assert area.input_value() == accepted
+        page.locator("#program-delete").click()
+        assert "LITE" in page.locator("#confirm-text").inner_text()
+        page.locator("#confirm").get_by_role("button", name="Cancel").click()
     area.fill("another unapplied edit")
     page.locator("#program-close").click()
     page.locator("#confirm-action").click()
