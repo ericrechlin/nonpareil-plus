@@ -1816,6 +1816,23 @@ static void checkNotRestored(const QString &root) {
   QTemporaryDir files;
   const QString module = files.path() + "/own.mod", away = files.path() + "/own.away";
   CHECK(QFile::copy(root + "/modules/82143a.mod", module), "no module to copy");
+  {   // A module moved with the state is beside the original, not beside the temporary copy.
+    npq::MainWindow original(root);
+    char why[256] = "";
+    const QString state = files.filePath("session.nst"), moved = files.filePath("moved");
+    CHECK(original.openFresh(p41) && npq_module_install(original.face()->app(), module.toUtf8().constData(), 2, why, sizeof why)
+          && npq_state_save(original.face()->app(), state.toUtf8().constData()), "no state with own.mod: %s", why);
+    CHECK(QDir().mkpath(moved) && QFile::rename(module, moved + "/own.mod") && QFile::rename(state, moved + "/session.nst"),
+          "could not move state and module");
+    for (bool started : {false, true}) {
+      npq::MainWindow reader(root);
+      if (started) reader.openFresh(catalogPath("/15c/15c.kml"));
+      npq_port ports[4];
+      CHECK(reader.openDocument(moved + "/session.nst") && npq_module_ports(reader.face()->app(), ports) && ports[1].present &&
+            !npq_changed(reader.face()->app()), "opening the moved state %s lost its module", started ? "from another model" : "at startup");
+    }
+    CHECK(QFile::rename(moved + "/own.mod", module), "could not return the module");
+  }
   const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   const auto holder = [&](const QString &folder, const QByteArray &want) {   // the file of a folder with these bytes
     for (const QFileInfo &i : QDir(folder).entryInfoList(QDir::Files)) if (bytes(i.filePath()) == want) return i.filePath();
@@ -2480,6 +2497,8 @@ static void checkReplacedState(const QString &root) {
   // The calculator opens but the state does not (its module is gone): a new calculator is in front, and what the old one held stays.
   const QString p41 = catalogPath("/41cv/41cv.kml"), module = files.path() + "/gone.mod", without = files.path() + "/without.nst";
   const QString own41 = w.autosavePath("41cv");
+  // Other Open State cases can leave a copy in this test profile, just as for the HP-25 above.
+  for (const QString &old : folder.entryList({"41cv-saved-*.nst"}, QDir::Files)) QFile::remove(folder.filePath(old));
   char why[256] = "";
   QFile::remove(w.savedStatePath("41cv"));
   CHECK(QFile::copy(root + "/modules/82143a.mod", module) && w.openDocument(p41) && w.autosaveNow(), "no HP-41CV or no module");

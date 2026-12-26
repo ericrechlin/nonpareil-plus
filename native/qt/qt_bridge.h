@@ -119,6 +119,7 @@ void npq_set_compact(npq_app *a, bool on);
 /* ---- state ---- */
 bool npq_state_save(npq_app *a, const char *path);
 bool npq_state_restore(npq_app *a, const char *path);
+bool npq_state_restore_copy(npq_app *a, const char *copy, const char *original);
 bool npq_changed(const npq_app *a);                     /* np_changed: since it was opened, restored or saved for the user */
 void npq_set_unchanged(npq_app *a);
 void npq_set_saved(npq_app *a);   // a program that is running goes on changing it

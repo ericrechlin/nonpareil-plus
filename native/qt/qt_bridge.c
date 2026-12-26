@@ -214,7 +214,10 @@ npq_claim *npq_claim_keeper(const char *model) {
 void npq_claim_release(npq_claim *claim) { np_claim_release(claim); }
 bool npq_state_save(npq_app *a, const char *path) { np_release(APP(a)); return np_state_save(APP(a), path); }
 bool npq_state_restore(npq_app *a, const char *path) {
-  const bool ok = np_state_restore(APP(a), path);
+  return npq_state_restore_copy(a, path, path);
+}
+bool npq_state_restore_copy(npq_app *a, const char *copy, const char *original) {
+  const bool ok = np_state_restore_copy(APP(a), copy, original);
   if (ok) np_set_saved(APP(a));
   return ok;
 }

@@ -2499,7 +2499,7 @@ bool MainWindow::openDocument(const QString &path) {
     const bool shown = openFresh(face);
     if (shown) unopened_.clear();   // keepReplaced has a copy
     bool restored = shown;
-    if (restored && !(restored = npq_state_restore(face_->app(), (copy.fileName() + ".nst").toUtf8().constData()))) {
+    if (restored && !(restored = npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), path.toUtf8().constData()))) {
       const QString reason = QString::fromUtf8(npq_state_notice()), own = ownStateFile(path);
       if (!own.isEmpty()) setStateAside(tr("Open State"), own, reason);
       else error(tr("Open State"), tr("Cannot open that state file: %1").arg(reason));
@@ -2670,7 +2670,7 @@ void MainWindow::openOrResume(const QString &target, const QString &model) {
   if (!openFresh(target)) { if (resume) QFile::remove(copy.fileName() + ".nst"); return; }
   if (unread) setStateAside(tr("Choose Calculator"), state, tr("It cannot be read."));
   if (resume) {
-    if (!npq_state_restore(face_->app(), (copy.fileName() + ".nst").toUtf8().constData()))
+    if (!npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), state.toUtf8().constData()))
       setStateAside(tr("Choose Calculator"), state, QString::fromUtf8(npq_state_notice()));
     else { savesOpened(state, when); tellLeftOut(tr("Choose Calculator")); programReplaced(); }
     QFile::remove(copy.fileName() + ".nst");
