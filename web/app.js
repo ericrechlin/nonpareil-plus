@@ -1245,9 +1245,13 @@ function keeperFollow(id) {
     state.abort = new AbortController();
     locks.request(name, { signal: state.abort.signal }, () => {
       if (keeper !== state) return null;
+      keepPaper(); // keep any lines printed as a companion separate
       state.companion = false;
       state.abort = null;
-      if (currentModel === id) paperKeptAs(id, cCall('paper_revision'));
+      if (currentModel === id) {
+        paperKeptAs('', -1);
+        resumePaper(id);
+      }
       note(`This tab now keeps ${modelName(id)}'s printed paper.`);
       return hold();
     }).catch(() => { /* aborted: this tab left the model */ });
@@ -1306,16 +1310,16 @@ const KEEP_QUIET_MS = 100, KEEP_BUSY_MS = 2000;
  * and Android: in IndexedDB, one record per model holding the retained lines (np_paper_file's
  * bytes), written when another calculator opens, as soon as the printer pauses and when
  * the page is hidden or closed, and read back whenever the model opens, whichever state it resumes.
- * Tearing the paper off empties the record. paperRolls holds this session's latest roll per
- * model, so a switch back never waits for the database. */
+ * Tearing the paper off empties the record. Only unsaved paper belongs in paperRolls:
+ * once stored, the roll may be continued by a different tab. */
 const PAPER_FILE = '/paper-roll';
 const paperRolls = new Map();
 const paperStore = openDatabase('nonpareil-paper', 'rolls');
 /* The roll last stored or read back; no model while the kept one is still being read, and
  * nothing may be written over it then. */
-let paperKept = { model: '', revision: -1, seen: -1, seenAt: 0, changedAt: 0, failed: false };
-function paperKeptAs(model, revision) {
-  paperKept = { model, revision, seen: revision, seenAt: 0, changedAt: 0, failed: false };
+let paperKept = { model: '', revision: -1, seen: -1, seenAt: 0, changedAt: 0, failed: false, local: false };
+function paperKeptAs(model, revision, local = false) {
+  paperKept = { model, revision, seen: revision, seenAt: 0, changedAt: 0, failed: false, local };
 }
 /* The current calculator's roll: its bytes, null when it is empty, undefined on failure. */
 function paperBytes() {
@@ -1331,35 +1335,53 @@ function keepPaper() {
   if (revision === paperKept.revision && !paperKept.failed) return;
   const bytes = paperBytes();
   if (bytes === undefined) return;
-  paperRolls.set(model, bytes);
-  paperKeptAs(model, revision);
+  const roll = {bytes};
+  paperRolls.set(model, roll);
+  paperKeptAs(model, revision, paperKept.local);
+  if (paperKept.local) {
+    if (!bytes) { paperRolls.delete(model); resumePaper(model); }
+    return;
+  }
   if (keeper.companion && keeper.model === model) return;  /* the keeper tab's roll is not ours */
   const kept = paperKept;
-  paperStore('readwrite', rolls => bytes ? rolls.put(bytes, model) : rolls.delete(model)).catch(() => {
+  paperStore('readwrite', rolls => bytes ? rolls.put(bytes, model) : rolls.delete(model)).then(() => {
+    if (paperRolls.get(model) === roll) paperRolls.delete(model);
+  }).catch(() => {
     kept.failed = true;
     note('The printed paper stays in this session; the browser would not store it.');
   });
 }
 async function storedPaper(model) {
   try { return await paperStore('readonly', rolls => rolls.get(model)) || null; }
-  catch (error) { return null; }
+  catch (error) { return undefined; }
 }
 /* After model `id` opened: its kept roll, unless it has printed or another model opened since. */
 async function resumePaper(id) {
-  const revision = cCall('paper_revision');
-  const bytes = paperRolls.has(id) ? paperRolls.get(id) : await storedPaper(id);
-  if (currentModel !== id) return;
+  const revision = cCall('paper_revision'), reading = paperKept;
+  const stored = await storedPaper(id);
+  if (currentModel !== id || paperKept !== reading) return;
+  const local = paperRolls.get(id), bytes = local ? local.bytes : stored;
+  if (stored === undefined && !local) {
+    paperKeptAs(id, revision, true);
+    note('The kept paper could not be read. New paper stays in this tab.');
+    return;
+  }
   if (cCall('paper_revision') !== revision) {   /* it has printed: that roll is the one to keep */
-    paperKeptAs(id, revision);
+    paperKeptAs(id, revision, !!local || !!stored);
     return;
   }
   if (bytes && bytes.length) {
     M.FS.writeFile(PAPER_FILE, bytes);
     const ok = cStr(PAPER_FILE, p => cCall('paper_file', p, 0));
     M.FS.unlink(PAPER_FILE);
-    if (!ok) note('The kept printer paper could not be restored.');
-  }
-  paperKeptAs(id, cCall('paper_revision'));
+    if (!ok) {
+      paperKeptAs(id, revision, true);
+      note('The kept printer paper could not be restored. New paper stays in this tab.');
+      return;
+    }
+  } else if (cCall('paper_lines')) cCall('paper_clear');
+  paperKeptAs(id, cCall('paper_revision'), !!local);
+  if (local) note('This tab’s unsaved paper stays separate. Save it and tear it off to resume the stored roll.');
 }
 /* With every frame: keep the roll once the printer pauses. */
 function paperKeepTimer() {

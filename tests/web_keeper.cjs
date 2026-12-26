@@ -30,7 +30,9 @@ function tab() {
   const t = vm.createContext({ globalThis: null, AbortController, Promise, notes: [],
     navigator: { locks }, cCall: () => 7, modelName: id => 'HP-' + id.toUpperCase() });
   t.globalThis = t;
-  vm.runInContext('let currentModel = null; function note(m) { notes.push(m); }', t);
+  vm.runInContext(`let currentModel = null; function note(m) { notes.push(m); }
+    function keepPaper() {}
+    function resumePaper(id) { paperKeptAs(id, cCall('paper_revision')); }`, t);
   vm.runInContext(keptSource, t);
   vm.runInContext(keeperSource, t);
   return code => vm.runInContext(code, t);

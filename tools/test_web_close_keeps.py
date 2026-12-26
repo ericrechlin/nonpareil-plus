@@ -106,7 +106,55 @@ def disc(check, name, browser, base, output):
     page.context.close()
 
 
+def pass_paper(check, name, browser, base):
+    page = new_page(browser, base)
+    def print_digit(tab, digit):
+        printer = Printer(tab, base, '97')
+        printer.label(1, 0)
+        before = printer.lines()
+        tab.focus('#face')
+        tab.keyboard.press(digit, delay=80)
+        tab.keyboard.press('Enter', delay=80)
+        printer.key(-14)
+        until(tab, lambda: printer.lines() > before, 8, 20)
+        tab.wait_for_timeout(500)
+        return tape(tab)
+
+    one = print_digit(page, '1')
+    open_model(page, '35')
+    other = page.context.new_page()
+    other.goto(base + '/#35')
+    other.wait_for_function("window.nonpareilTest?.currentModel === '35'")
+    two = print_digit(other, '2')
+    other.close()
+    three = print_digit(page, '3')
+    page = leave(page, base, '97', 500, 'reload')
+    check(f'{name}: taking turns at the printer keeps all three lines',
+          two.startswith(one) and len(two) > len(one) and three.startswith(two) and len(three) > len(two)
+          and tape(page) == three, [len(t) // 168 for t in (one, two, three, tape(page))])
+    open_model(page, '35')
+    page.evaluate("""() => {
+      const get = IDBObjectStore.prototype.get;
+      IDBObjectStore.prototype.get = function (key) {
+        const request = get.call(this, key);
+        if (this.name === 'rolls' && key === '97') {
+          IDBObjectStore.prototype.get = get;
+          window.readFailed = true;
+          this.transaction.abort();
+        }
+        return request;
+      };
+    }""")
+    four = print_digit(page, '4')
+    failed = page.evaluate('window.readFailed')
+    page = leave(page, base, '97', 500, 'reload')
+    check(f'{name}: printing after a failed read leaves the stored paper intact',
+          failed and four and tape(page) == three)
+    page.context.close()
+
+
 def paper(check, name, browser, base, output):
+    pass_paper(check, name, browser, base)
     page = new_page(browser, base)
     printer = Printer(page, base, '97')
     printer.label(1, 0)
