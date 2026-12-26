@@ -827,22 +827,25 @@ static bool resolve_mod_path(const char *faces, char **path) {
   const char *leaf;
   if (path_is_file(*path)) return true;
   leaf = path_leaf(*path);
+  /* Only a bare name may select a bundled module. */
+  if (leaf != *path) return false;
   if (faces && *faces) {
-    snprintf(cand, sizeof cand, "%s/modules/%s", faces, leaf);
-    if (path_is_file(cand)) {
+    int n = snprintf(cand, sizeof cand, "%s/modules/%s", faces, leaf);
+    if (n >= 0 && (size_t)n < sizeof cand && path_is_file(cand)) {
       free(*path);
       *path = malloc(strlen(cand) + 1);
       if (!*path) return false;
       strcpy(*path, cand);
       return true;
     }
-    snprintf(parent, sizeof parent, "%s", faces);
+    n = snprintf(parent, sizeof parent, "%s", faces);
+    if (n < 0 || (size_t)n >= sizeof parent) return false;
     char *slash = strrchr(parent, '/');
     if (!slash) slash = strrchr(parent, '\\');
     if (slash) {
       *slash = 0;
-      snprintf(cand, sizeof cand, "%s/modules/%s", parent, leaf);
-      if (path_is_file(cand)) {
+      n = snprintf(cand, sizeof cand, "%s/modules/%s", parent, leaf);
+      if (n >= 0 && (size_t)n < sizeof cand && path_is_file(cand)) {
         free(*path);
         *path = malloc(strlen(cand) + 1);
         if (!*path) return false;
@@ -851,7 +854,7 @@ static bool resolve_mod_path(const char *faces, char **path) {
       }
     }
   }
-  return path_is_file(*path);
+  return false;
 }
 
 static bool resolve_calculator(const char *faces, const char *name, char *kml, size_t kml_size,

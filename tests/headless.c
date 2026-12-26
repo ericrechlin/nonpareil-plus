@@ -66,6 +66,10 @@ int main(int argc, char **argv) {
     expect_ok(faces, "41cv TIME.MOD", a, 7);
   }
   {
+    char *a[] = {"41cv", "--mod", "no-such/TIME.MOD", "--show"};
+    expect_status(faces, "41cv missing module path", a, 4, 2);
+  }
+  {
     char *a[] = {"35", "--keys", "2 ENTER 3 +", "--expect", "5."};
     expect_ok(faces, "35 classic", a, 5);
   }

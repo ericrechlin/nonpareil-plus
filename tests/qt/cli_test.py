@@ -66,6 +66,9 @@ check(r.returncode == 0 and len(png) > 5000, "--debug-pacs: exit %d, %s" % (r.re
 
 
 with tempfile.TemporaryDirectory() as temp:
+    r, png = shot("41cv", "--mod", os.path.join(temp, "TIME.MOD"))
+    check(r.returncode == 0 and len(png) > 5000 and "Cannot find module" in r.stderr,
+          "missing module path: exit %d, %s" % (r.returncode, r.stderr[:150]))
     for option in ("--mod", "--program"):
         for kind, data in (("folder", None), ("missing", None), ("empty", b""), ("cut", b"\xc0\0\xf7\0N"), ("large", b"A" * 262145)):
             path = os.path.join(temp, kind + (".raw" if option == "--program" else ".mod"))
