@@ -138,13 +138,14 @@ the terms in `third_party/panamatik/LICENSE.txt`. The HP-01 microcode listings
 
 ## Qt (the Linux and macOS front end)
 
-The Linux and macOS versions of Nonpareil+ link Qt 6 (QtCore, QtGui, QtWidgets) as shared libraries under the GNU Lesser
+The Linux and macOS versions of Nonpareil+ link Qt 6 (QtCore, QtGui, QtWidgets, QtNetwork and QtMultimedia) as shared libraries under the GNU Lesser
 General Public License, version 3. The Qt libraries are not modified and can be replaced. The `.deb` uses the
 distribution's Qt; the AppImage carries Qt together with the copyright file of each bundled package. Both ship
 `Qt-notice.txt` and `LICENSES/Qt-LGPL-3.0.txt` (the system's exact text of the LGPL-3, which refers to the GPL-3
-in `LICENSES/GPL-3.0.txt`). The macOS development build uses Homebrew’s Qt (`qtbase`) as shared libraries in the same way.
+in `LICENSES/GPL-3.0.txt`). The macOS development build uses Homebrew’s Qt (`qtbase` and `qtmultimedia`) as shared libraries in the same way.
 The macOS DMG (`nonpareil-plus.dmg`) carries the official universal Qt 6.12 frameworks, unmodified and replaceable,
-with the same notices; `LICENSES/Qt-LGPL-3.0.txt` in the tree is the LGPL-3 text that package ships.
+including QtConcurrent and the Darwin multimedia plugin. The AppImage carries the Qt GStreamer plugin and its dependencies.
+Neither bundle includes FFmpeg. `LICENSES/Qt-LGPL-3.0.txt` in the tree is the LGPL-3 text that package ships.
 
 ## The AppImage runtime
 

@@ -50,6 +50,41 @@ notices = pm.qt_notices()
 check(notices['LICENSES/Qt-LGPL-3.0.txt'] == pm.LGPL.read_bytes(), 'LGPL text is the vendored file')
 check(b'replace' in notices['Qt-notice.txt'], 'the Qt notice says Qt can be replaced')
 
+check(b'QtMultimedia' in notices['Qt-notice.txt'] and b'Darwin' in notices['Qt-notice.txt'],
+      'the notice covers Qt Multimedia and its Darwin plugin')
+check('qtmultimedia' in pm.QT_ARCHIVES, 'the macOS kit includes Qt Multimedia')
+
+# Check the bundle inventory even on a machine without the Apple tools.
+with tempfile.TemporaryDirectory() as tmp:
+    app = Path(tmp)
+    frameworks = app / 'Contents' / 'Frameworks'
+    for module in ('QtCore', 'QtMultimedia', 'QtConcurrent'):
+        folder = frameworks / f'{module}.framework'
+        folder.mkdir(parents=True)
+        (folder / module).touch()
+    plugins = app / 'Contents' / 'PlugIns' / 'multimedia'
+    plugins.mkdir(parents=True)
+    darwin = plugins / 'libdarwinmediaplugin.dylib'
+    darwin.touch()
+    pm.check_bundle_qt(app, False)
+    for item in (darwin, frameworks / 'QtMultimedia.framework' / 'QtMultimedia',
+                 frameworks / 'QtConcurrent.framework' / 'QtConcurrent'):
+        item.unlink()
+        try:
+            pm.check_bundle_qt(app, False)
+            check(False, f'accepted a bundle without {item.name}')
+        except ValueError as error:
+            check(item.name in str(error), f'name the missing {item.name}')
+        item.touch()
+    for item in (plugins / 'libffmpegmediaplugin.dylib', frameworks / 'libavcodec.63.dylib'):
+        item.touch()
+        try:
+            pm.check_bundle_qt(app, False)
+            check(False, f'accepted a bundle with {item.name}')
+        except ValueError:
+            pass
+        item.unlink()
+
 # A stubbed check that fails must not publish.
 class Result:
     def __init__(self, code, stdout='', stderr=''):

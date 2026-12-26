@@ -54,6 +54,11 @@ QT_ARCHIVES = {
         'file': '6.12.1-0-202611180803qtbase-MacOS-MacOS_26-Clang-MacOS-MacOS_26-X86_64-ARM64.7z',
         'sha256': 'e62976c77ce878b1aa04eac204a5e77eafe08cba7aae7fbf545f00b7df12978c',
     },
+    'qtmultimedia': {
+        'base': QT_BASE.replace('6121.clang_64', '6121.addons.qtmultimedia.clang_64'),
+        'file': '6.12.1-0-202611180803qtmultimedia-MacOS-MacOS_26-Clang-MacOS-MacOS_26-X86_64-ARM64.7z',
+        'sha256': 'e0a541f6d39e4f74ffe0baf09d1a336d76b53d5190bb9e2e5f241129c05c689f',
+    },
 }
 LGPL = ROOT / 'LICENSES' / 'Qt-LGPL-3.0.txt'
 FORBIDDEN = (b'/opt/homebrew', b'/usr/local/opt', b'/usr/local/Cellar')
@@ -124,12 +129,13 @@ def qt_notices():
     if not LGPL.is_file():
         raise ValueError('LICENSES/Qt-LGPL-3.0.txt is missing')
     notice = (
-        'Nonpareil+ for macOS uses Qt 6 (QtCore, QtGui, QtWidgets and QtNetwork) under the GNU Lesser\n'
+        'Nonpareil+ for macOS uses Qt 6 (QtCore, QtGui, QtWidgets, QtNetwork, QtConcurrent, QtMultimedia\n'
+        'and the Qt Darwin multimedia plugin) under the GNU Lesser\n'
         'General Public License, version 3 (LICENSES/Qt-LGPL-3.0.txt; it refers to the GNU GPL version 3,\n'
         'LICENSES/GPL-3.0.txt).\n'
         'Copyright (C) The Qt Company Ltd. and other contributors.\n\n'
-        'Qt is linked as shared libraries and is not modified. You may replace the Qt frameworks in\n'
-        'Nonpareil+.app/Contents/Frameworks with another build of the same major version.\n'
+        'Qt is linked as shared libraries and is not modified. You may replace the Qt frameworks and plugins in\n'
+        'Nonpareil+.app/Contents/Frameworks and PlugIns with another build of the same major version.\n'
         'The source of Qt is at https://download.qt.io/official_releases/qt/.\n')
     return {'LICENSES/Qt-LGPL-3.0.txt': LGPL.read_bytes(), 'Qt-notice.txt': notice.encode()}
 
@@ -226,11 +232,32 @@ def assemble_app(exe, files, app, universal=True):
     return app
 
 
+DARWIN_PLUGIN = 'libdarwinmediaplugin.dylib'
+FFMPEG = ('libffmpeg', 'libavcodec.', 'libavformat.', 'libavutil.', 'libavfilter.', 'libavdevice.',
+          'libswscale.', 'libswresample.', 'libpostproc.')
+
+
+def unwanted_codecs(contents):
+    for folder in (contents / 'Frameworks', contents / 'PlugIns'):
+        for path in folder.rglob('*.dylib'):
+            if path.name.startswith(FFMPEG):
+                yield path
+
+
 def deploy_qt(app, macdeployqt):
     macdeployqt = Path(macdeployqt)
     if not macdeployqt.is_file():
         raise ValueError(f'macdeployqt is missing: {macdeployqt}')
     subprocess.run([str(macdeployqt), str(app), '-always-overwrite'], check=True)
+    # macdeployqt may install both backends. Keep only Darwin in our temporary
+    # bundle. Leave the original Qt installation (including NP_QT_ROOT) alone.
+    contents = Path(app) / 'Contents'
+    for path in unwanted_codecs(contents):
+        path.unlink()
+    plugin = contents / 'PlugIns' / 'multimedia' / DARWIN_PLUGIN
+    if not plugin.is_file():
+        plugin.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(macdeployqt.parent.parent / 'plugins' / 'multimedia' / DARWIN_PLUGIN, plugin)
 
 
 def sign_app(app):
@@ -239,15 +266,19 @@ def sign_app(app):
 
 
 def check_bundle_qt(app, universal):
-    frameworks = Path(app) / 'Contents' / 'Frameworks'
-    core = frameworks / 'QtCore.framework' / 'Versions' / 'A' / 'QtCore'
-    if not core.is_file():
-        # macdeployqt may use the unversioned framework binary
-        core = frameworks / 'QtCore.framework' / 'QtCore'
-    if not core.is_file():
-        raise ValueError(f'{app} has no bundled QtCore')
-    if universal and not {'arm64', 'x86_64'} <= set(macho_arches(core)):
-        raise ValueError(f'bundled QtCore is {macho_arches(core)}; the package needs arm64 and x86_64')
+    contents = Path(app) / 'Contents'
+    binaries = [contents / 'PlugIns' / 'multimedia' / DARWIN_PLUGIN]
+    for name in ('QtCore', 'QtConcurrent', 'QtMultimedia'):
+        framework = contents / 'Frameworks' / f'{name}.framework'
+        binary = framework / 'Versions' / 'A' / name
+        binaries.append(binary if binary.is_file() else framework / name)
+    for binary in binaries:
+        if not binary.is_file():
+            raise ValueError(f'{app} has no bundled {binary.name}')
+        if universal and not {'arm64', 'x86_64'} <= set(macho_arches(binary)):
+            raise ValueError(f'bundled {binary.name} needs arm64 and x86_64')
+    for path in unwanted_codecs(contents):
+        raise ValueError(f'unexpected codec in bundle: {path}')
 
 
 def write_dmg(app, output):

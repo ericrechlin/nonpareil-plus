@@ -142,7 +142,7 @@ Everyday `make` stays the Homebrew development build.
 `tools/release_build.sh` ends with `tools/linux_packages.sh DOWNLOADS` where Qt 6 is installed (`NP_SKIP_LINUX=1`
 omits it). It needs Ubuntu 24.04, whose Qt and libraries the AppImage carries, with these packages:
 
-    sudo apt install qt6-base-dev qt6-wayland libpulse-dev libxml2-dev dpkg-dev fakeroot squashfs-tools
+    sudo apt install qt6-base-dev qt6-wayland qt6-multimedia-dev pulseaudio pulseaudio-utils libxml2-dev dpkg-dev fakeroot squashfs-tools
 
 It builds the program with the system's libxml2, `-DCMAKE_BUILD_TYPE=Release -DNP_QT=ON` and never
 `-DNP_FETCH_XML=ON`, which would link a copy of libxml2 into it. Then `tools/package_linux.py`

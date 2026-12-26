@@ -81,7 +81,7 @@ SO_PACKAGES = {
     'libQt6Gui.so.6': 'libqt6gui6t64 (>= 6.4) | libqt6gui6 (>= 6.4)',
     'libQt6Core.so.6': 'libqt6core6t64 (>= 6.4)',
     'libQt6Network.so.6': 'libqt6network6t64 (>= 6.4) | libqt6network6 (>= 6.4)',   # Single Instance's local sockets
-    'libpulse.so.0': 'libpulse0', 'libpulse-simple.so.0': 'libpulse0',   # libpulse-simple.so.0 is in libpulse0
+    'libQt6Multimedia.so.6': 'libqt6multimedia6 (>= 6.4)',
     'libxml2.so.2': 'libxml2', 'libxcb.so.1': 'libxcb1',   # libxcb: the window's real size under X11
 }
 
@@ -155,12 +155,13 @@ def qt_notices():
     if not LGPL.is_file():
         raise ValueError('The system has no LGPL-3 text at ' + str(LGPL))
     notice = (
-        'Nonpareil+ for Linux uses Qt 6 (QtCore, QtGui and QtWidgets) under the GNU Lesser General Public\n'
-        'License, version 3 (LICENSES/Qt-LGPL-3.0.txt; it refers to the GNU GPL version 3, LICENSES/GPL-3.0.txt).\n'
+        'Nonpareil+ for Linux uses Qt 6 (QtCore, QtGui, QtWidgets, QtNetwork and QtMultimedia, including\n'
+        'the Qt GStreamer plugin in the AppImage) under the GNU Lesser General Public License, version 3\n'
+        '(LICENSES/Qt-LGPL-3.0.txt; it refers to the GNU GPL version 3, LICENSES/GPL-3.0.txt).\n'
         'Copyright (C) The Qt Company Ltd. and other contributors.\n\n'
         'Qt is linked as shared libraries and is not modified. You may replace the Qt libraries with\n'
         'another build of the same major version (in the .deb they are the system packages; in the\n'
-        'AppImage they are the files in usr/lib, which can be swapped in an extracted copy:\n'
+        'AppImage they are the files in usr/lib and usr/plugins, which can be swapped in an extracted copy:\n'
         'run the AppImage with --appimage-extract, replace the files, run AppRun).\n'
         'The source of Qt is at https://download.qt.io/official_releases/qt/ and, for the exact build\n'
         'bundled in an AppImage, in the source package named in LICENSES/Qt-bundled-copyright/ (the\n'
@@ -358,6 +359,8 @@ def needed(path, environment):
         match = re.match(r'\s*(\S+) => (/\S+)', line)
         if match:
             result[match.group(1)] = Path(match.group(2))
+        if '=> not found' in line:
+            raise ValueError(f'{path} needs {line.strip()}')
     return result
 
 
@@ -378,8 +381,9 @@ def bundled_copyrights(libs):
     result = {}
     for package in sorted(names):
         copyright = Path('/usr/share/doc') / package / 'copyright'
-        if copyright.is_file():
-            result[f'LICENSES/Qt-bundled-copyright/{package}.txt'] = copyright
+        if not copyright.is_file():
+            raise ValueError(f'Missing copyright for {package}: {copyright}')
+        result[f'LICENSES/Qt-bundled-copyright/{package}.txt'] = copyright
     return result
 
 
@@ -393,6 +397,22 @@ def wayland_missing(platform_plugins, libs):
     return ', '.join(missing)
 
 
+def appimage_plugins(qt_plugins):
+    # Raw PCM does not use a codec. Ship just the Qt GStreamer backend, even if
+    # the distribution installs its FFmpeg backend alongside it.
+    audio = qt_plugins / 'multimedia' / 'libgstreamermediaplugin.so'
+    if not audio.is_file():
+        raise ValueError(f'Missing Qt Multimedia plugin: {audio}')
+    plugin_files = [('multimedia', audio)]
+    for folder in QT_PLUGINS:
+        for plugin in sorted((qt_plugins / folder).glob('*.so')) if (qt_plugins / folder).is_dir() else []:
+            if folder == 'platforms' and plugin.name not in ('libqxcb.so', 'libqoffscreen.so', 'libqwayland-egl.so',
+                                                             'libqwayland-generic.so'):
+                continue
+            plugin_files.append((folder, plugin))
+    return plugin_files
+
+
 def build_appdir(files, stamps, epochs, version, output, work, qt_plugins):
     app = work / 'AppDir'
     base = app / 'usr/lib' / PROGRAM
@@ -402,13 +422,7 @@ def build_appdir(files, stamps, epochs, version, output, work, qt_plugins):
     qt_lib = app / 'usr/lib'
     environment = dict(os.environ)
     made = {f'usr/lib/{PROGRAM}/{name}': stamp for name, stamp in stamps.items()}
-    plugin_files = []
-    for folder in QT_PLUGINS:
-        for plugin in sorted((qt_plugins / folder).glob('*.so')) if (qt_plugins / folder).is_dir() else []:
-            if folder == 'platforms' and plugin.name not in ('libqxcb.so', 'libqoffscreen.so', 'libqwayland-egl.so',
-                                                             'libqwayland-generic.so'):
-                continue
-            plugin_files.append((folder, plugin))
+    plugin_files = appimage_plugins(qt_plugins)
     # ldd lists every library a file needs, transitively. A library the system keeps (the sound client, the
     # C library) brings its own needs with it; those stay the system's too, so bundled and system libraries
     # never mix inside one dependency tree.
@@ -437,7 +451,9 @@ def build_appdir(files, stamps, epochs, version, output, work, qt_plugins):
     missing = wayland_missing([plugin.name for folder, plugin in plugin_files if folder == 'platforms'], libs)
     if missing:
         raise ValueError(f'The AppImage would not run natively on Wayland: {missing} missing')
-    copyrights = bundled_copyrights(libs.values())
+    if 'libQt6Multimedia.so.6' not in libs:
+        raise ValueError('The AppImage needs libQt6Multimedia.so.6')
+    copyrights = bundled_copyrights([*libs.values(), *(plugin for _, plugin in plugin_files)])
     write_tree(copyrights, base)
     made.update({f'usr/lib/{PROGRAM}/{name}': system_time(path) for name, path in copyrights.items()})
     run = ('#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\n'

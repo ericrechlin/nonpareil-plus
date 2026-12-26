@@ -57,14 +57,17 @@ import package_macos as pm
 qt_root, archive_dir, sevenz = map(Path, sys.argv[1:])
 marker = qt_root / 'lib' / 'cmake' / 'Qt6' / 'Qt6Config.cmake'
 deploy = qt_root / 'bin' / 'macdeployqt'
-if marker.is_file() and deploy.is_file():
+multimedia = qt_root / 'lib' / 'cmake' / 'Qt6Multimedia' / 'Qt6MultimediaConfig.cmake'
+plugin = qt_root / 'plugins' / 'multimedia' / pm.DARWIN_PLUGIN
+required = (marker, deploy, multimedia, plugin)
+if all(path.is_file() for path in required):
     raise SystemExit(0)
 archive_dir.mkdir(parents=True, exist_ok=True)
 import subprocess, urllib.request
 for spec in pm.QT_ARCHIVES.values():
     dest = archive_dir / spec['file']
     if not dest.is_file() or pm.sha256(dest) != spec['sha256']:
-        url = f"{pm.QT_BASE}/{spec['file']}"
+        url = f"{spec.get('base', pm.QT_BASE)}/{spec['file']}"
         print('fetch', url)
         urllib.request.urlretrieve(url, dest)
         got = pm.sha256(dest)
@@ -72,8 +75,9 @@ for spec in pm.QT_ARCHIVES.values():
             dest.unlink()
             raise SystemExit(f"{spec['file']}: SHA-256 {got}, expected {spec['sha256']}")
     subprocess.run([str(sevenz), 'x', '-y', f'-o{qt_root}', str(dest)], check=True)
-if not marker.is_file() or not deploy.is_file():
-    raise SystemExit(f'Qt kit at {qt_root} has no Qt6Config.cmake or macdeployqt')
+for path in required:
+    if not path.is_file():
+        raise SystemExit(f'Missing Qt kit file: {path}')
 PY
 }
 

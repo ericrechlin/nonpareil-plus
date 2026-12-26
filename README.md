@@ -243,12 +243,12 @@ its media, independently of the surrounding controls.
 
 ## Build the Linux version
 
-Install Qt 6 development files (`qt6-base-dev`) and `libpulse-dev` as well, then configure with
+Install the Qt 6 development files (`qt6-base-dev` and `qt6-multimedia-dev`) and configure with
 `-DNP_QT=ON`; the program is `nonpareil-plus` in the build folder, next to the prepared faces
 (`build/all-calculators`, found with `--faceplates FOLDER`). `make run` builds it
 with these options and starts it (`tools/make_run.sh`); `make run ARGS="15c"` opens a model
 or a state file, and a symlink to the script named for a model opens that calculator. `ctest -R qt-ui` runs the headless tests
-(`QT_QPA_PLATFORM=offscreen`). `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
+(`QT_QPA_PLATFORM=offscreen`). `ctest -R qt-audio` uses `pulseaudio` and `pulseaudio-utils` to record a tone before and after restarting a private server. `tools/package_linux.py` makes the `.deb` and the AppImage's directory.
 The Qt front end is in `native/qt/`; it reaches the core only through `native/qt/qt_bridge.h`.
 
 ## Build the macOS version
@@ -263,7 +263,7 @@ cmake --build build/qt-macos
 ```
 
 `cmake/brew_deps.cmake` runs `brew install` for `cmake`, `ninja`, `bison`, `flex`, `libxml2`,
-`python`, `pkgconf` and `qtbase`. A formula that is already installed stays installed.
+`python`, `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
 The `brew-deps` target does the same after the project has configured. Homebrew’s `bison`
 and `flex` are keg-only; CMake finds them from `brew --prefix`. The host build uses the
 Command Line Tools SDK libxml2: Homebrew’s 2.15 no longer provides the SAX header this

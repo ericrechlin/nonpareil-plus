@@ -7,7 +7,7 @@
 #                                        tools/package_linux.py names its release and checks its SHA-256)
 #   tools/linux_packages.sh --check      only say what is missing on this machine (status 1), or nothing
 #
-# Needs Ubuntu 24.04 (the AppImage carries its Qt and libraries), with: qt6-base-dev qt6-wayland libpulse-dev
+# Needs Ubuntu 24.04 (the AppImage carries its Qt and libraries), with: qt6-base-dev qt6-wayland qt6-multimedia-dev
 # libxml2-dev dpkg-dev fakeroot squashfs-tools, and the prepared trees (build/all-calculators).
 # HPSLOT_J or NP_JOBS: cores to use (default 2).
 set -euo pipefail
@@ -20,7 +20,8 @@ missing() {
   command -v mksquashfs > /dev/null || echo 'mksquashfs (squashfs-tools)'
   command -v dpkg-deb > /dev/null || echo 'dpkg-deb (dpkg-dev)'
   command -v fakeroot > /dev/null || echo 'fakeroot'
-  pkg-config --exists libpulse-simple || echo 'libpulse-dev'
+  pkg-config --exists Qt6Multimedia || echo 'qt6-multimedia-dev'
+  [[ -f $plugins/multimedia/libgstreamermediaplugin.so ]] || echo 'Qt Multimedia GStreamer plugin'
   pkg-config --exists libxml-2.0 || echo 'libxml2-dev'
 }
 lacks=$(missing)

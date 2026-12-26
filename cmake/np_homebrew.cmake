@@ -39,6 +39,7 @@ endfunction()
 np_brew_keg(bison np_bison_prefix)
 np_brew_keg(flex np_flex_prefix)
 np_brew_keg(qtbase np_qtbase_prefix)
+np_brew_keg(qtmultimedia np_qtmultimedia_prefix)
 
 if(np_bison_prefix AND EXISTS "${np_bison_prefix}/bin/bison")
   set(BISON_EXECUTABLE "${np_bison_prefix}/bin/bison" CACHE FILEPATH "Bison from Homebrew" FORCE)
@@ -51,11 +52,11 @@ endif()
 # Darwin therefore uses the Command Line Tools SDK libxml2. Do not put the
 # Homebrew prefix on CMAKE_PREFIX_PATH: that prefix also holds libxml2.
 # NP_QT_ROOT, when set, is the Qt kit the configure must use (the universal
-# package build points it at the official macOS kit). Otherwise Homebrew qtbase.
+# package build points it at the official macOS kit). Otherwise use Homebrew Qt.
 if(NP_QT_ROOT)
   set(CMAKE_PREFIX_PATH "${NP_QT_ROOT}" CACHE STRING "CMake prefix path" FORCE)
 elseif(np_qtbase_prefix)
-  set(CMAKE_PREFIX_PATH "${np_qtbase_prefix}" CACHE STRING "CMake prefix path" FORCE)
+  set(CMAKE_PREFIX_PATH "${np_qtbase_prefix};${np_qtmultimedia_prefix}" CACHE STRING "CMake prefix path" FORCE)
 endif()
 execute_process(
   COMMAND xcrun --show-sdk-path

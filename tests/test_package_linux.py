@@ -40,7 +40,7 @@ check(b'LICENSES/GPL-3.0.txt' in notices['Qt-notice.txt'] and b'replace' in noti
 for name in ('libc.so.6', 'libm.so.6', 'ld-linux-x86-64.so.2', 'libGL.so.1', 'libEGL.so.1', 'libpulse.so.0',
              'libpulse-simple.so.0', 'libwayland-client.so.0', 'libX11.so.6', 'libxcb.so.1', 'libasound.so.2'):
     check(pl.SYSTEM_LIBS.match(name), f'{name} must stay the system\'s')
-for name in ('libQt6Core.so.6', 'libQt6Widgets.so.6', 'libxcb-cursor.so.0', 'libicuuc.so.74', 'libxml2.so.2',
+for name in ('libQt6Multimedia.so.6', 'libQt6Core.so.6', 'libQt6Widgets.so.6', 'libxcb-cursor.so.0', 'libicuuc.so.74', 'libxml2.so.2',
              'libfreetype.so.6', 'libxkbcommon.so.0', 'libxkbcommon-x11.so.0'):
     check(not pl.SYSTEM_LIBS.match(name), f'{name} must be bundled')
 
@@ -64,11 +64,13 @@ check(b'Exec=nonpareil-plus %f' in pl.desktop_entry('nonpareil-plus') and b'Icon
 # (deb.debian.org), and by installing the .deb in both (tools/test_deb_install.py).
 EXISTS = {
     'ubuntu 24.04': {'libc6', 'libstdc++6', 'libgcc-s1', 'libqt6widgets6t64', 'libqt6gui6t64', 'libqt6core6t64', 'libqt6network6t64',
-                     'libpulse0', 'libxml2', 'libxcb1'},
+                     'libqt6multimedia6', 'libxml2', 'libxcb1'},
     'debian 13': {'libc6', 'libstdc++6', 'libgcc-s1', 'libqt6widgets6', 'libqt6gui6', 'libqt6core6t64', 'libqt6network6',
-                  'libpulse0', 'libxml2', 'libxcb1'},
+                  'libqt6multimedia6', 'libxml2', 'libxcb1'},
 }
-# Names that do not exist on either (libpulse-simple.so.0 is in libpulse0).
+check('libqt6multimedia6' in pl.DEPENDS, 'Linux needs Qt Multimedia for sound')
+check(b'QtMultimedia' in pl.qt_notices()['Qt-notice.txt'], 'Qt Multimedia missing from notice')
+# Names that do not exist on either.
 NOT_PACKAGES = {'libpulse-simple0'}
 
 
@@ -76,7 +78,7 @@ def depends_names(line):
     return [[re.sub(r' \(.*\)', '', alt).strip() for alt in group.split('|')] for group in line.split(',')]
 
 
-for line in (pl.DEPENDS, pl.depends_for(['libpulse-simple.so.0', 'libQt6Core.so.6'])):
+for line in (pl.DEPENDS, pl.depends_for(['libQt6Multimedia.so.6', 'libQt6Core.so.6'])):
     groups = depends_names(line)
     for distro, names in EXISTS.items():
         for group in groups:
@@ -97,6 +99,21 @@ if built.exists():
 check(pl.wayland_missing(['libqxcb.so', 'libqwayland-egl.so'], {'libQt6WaylandClient.so.6': 1}) == '', 'a complete Wayland bundle is refused')
 check('Wayland platform plugin' in pl.wayland_missing(['libqxcb.so'], {'libQt6WaylandClient.so.6': 1}), 'a bundle with no Wayland plugin is accepted')
 check('libQt6WaylandClient' in pl.wayland_missing(['libqwayland-egl.so'], {}), 'a bundle with no Wayland client library is accepted')
+
+# Only the GStreamer backend goes into the AppImage, even when the kit also has FFmpeg.
+with tempfile.TemporaryDirectory() as tmp:
+    plugins = Path(tmp)
+    (plugins / 'multimedia').mkdir()
+    for name in ('libffmpegmediaplugin.so', 'libgstreamermediaplugin.so'):
+        (plugins / 'multimedia' / name).touch()
+    selected = [p.name for folder, p in pl.appimage_plugins(plugins) if folder == 'multimedia']
+    check(selected == ['libgstreamermediaplugin.so'], f'wrong multimedia plugins: {selected}')
+    (plugins / 'multimedia' / 'libgstreamermediaplugin.so').unlink()
+    try:
+        pl.appimage_plugins(plugins)
+        check(False, 'a missing GStreamer plugin must stop the build')
+    except ValueError as error:
+        check('libgstreamermediaplugin.so' in str(error), 'name the missing plugin')
 
 # A .deb from a fixture payload.
 EPOCHS = {pl.SCRIPT: 1660000000, 'VERSION': 1670000000, 'native/nonpareil.ico': 1650000000, 'CHANGELOG.md': 1680000000}

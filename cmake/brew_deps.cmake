@@ -4,7 +4,7 @@
 #   cmake --build BUILD --target brew-deps
 # brew install is idempotent: a formula that is already present stays installed.
 
-set(np_brew_formulae cmake ninja bison flex libxml2 python pkgconf qtbase)
+set(np_brew_formulae cmake ninja bison flex libxml2 python pkgconf qtbase qtmultimedia)
 
 find_program(NP_BREW brew HINTS /opt/homebrew/bin /usr/local/bin)
 if(NOT NP_BREW)
