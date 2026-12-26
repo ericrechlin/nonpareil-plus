@@ -307,14 +307,15 @@ own they open the desktop window. With Single Instance on, a second launch
 only raises the running window. Firmware names such as `15c-192` and
 `25c-lp` open that firmware.
 
-Headless mode types keys and prints the display, with no window. Any of
-`--keys`, `--show` or `--expect` selects it. On Linux, invoke the built
-program:
+To run without a window, use `--keys` to press keys, `--show` to print
+the display, or `--expect` to print it and check the result. The first
+two Linux examples add 2 and 3. In the third, replace `myprog.raw` with
+the path to your HP-41 program.
 
 ```sh
 nonpareil-plus 15c --faceplates build/all-calculators --keys "2 ENTER 3 +" --show
 nonpareil-plus 15c --faceplates build/all-calculators --keys "2 ENTER 3 +" --expect "5.0000"
-nonpareil-plus 41cv --faceplates build/all-calculators --mod TIME.MOD --program myprog.raw
+nonpareil-plus 41cv --faceplates build/all-calculators --mod TIME.MOD --program myprog.raw --show
 ```
 
 `--switch N=POS` overrides a face switch; `--timeout` is in seconds. Windows
