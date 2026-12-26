@@ -591,8 +591,12 @@ def convert(sources, dest, defaults, inputs=None):
         'With slider legend support in the app, tap a printed position to select it. To turn power off,\n'
         'slide the switch to OFF.\n'
         'See COPYING for the layout code license and CREDITS for additional attributions.\n\n'
-        'Extract the ZIP beside the Windows executable or web index.html. On Android, install\n'
-        'the companion APK alongside Nonpareil+. Reopen the app and choose Photo for the model.\n',
+        'Extract the ZIP beside the Windows executable or web index.html. On Linux and\n'
+        'macOS, extract it into the Nonpareil+ data folder. The default locations are\n'
+        '  Linux  ~/.local/share/nonpareil-plus/Nonpareil+\n'
+        '  macOS  ~/Library/Application Support/nonpareil-plus/Nonpareil+\n'
+        'On Android, install the companion APK alongside Nonpareil+.\n'
+        'Reopen the app or reload the page and choose Photo for the model.\n',
         encoding='utf-8')
     (dest / 'SOURCE-COMMIT').write_text(REVISION + '\n')
 
