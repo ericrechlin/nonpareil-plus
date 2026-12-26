@@ -324,6 +324,7 @@ static void rrec(hp75_ilper *d)
 /* CIldrive::wrec: write buf0 to one sector pe (256 bytes) */
 static void wrec(hp75_ilper *d)
 {
+  d->may_have_written = true; /* includes DDL8, which writes the buffer directly */
   if (d->lost) {
     d->status = 25; /* record number error */
     return;
@@ -419,6 +420,7 @@ static void drive_in_data(hp75_ilper *d, uint16_t frame)
   case 0:
   case 2:
   case 6:
+    d->may_have_written = true; /* even before the first full record */
     d->buf0[d->oc] = frame & 255;
     d->oc++;
     if (d->oc > 255) {
@@ -599,6 +601,7 @@ void hp75_ilper_update_hdisc(hp75_ilper *d, const char *path, bool read_only, bo
 
 void hp75_ilper_rest(hp75_ilper *d)
 {
+  d->may_have_written = false;
   if (!d->lost)
     return;
   drive_clear_device(d);
@@ -654,6 +657,9 @@ bool hp75_ilper_write_interrupted(const hp75_ilper *d, const hp75_ilper *other)
 {
   /* A drive-to-drive copy needs both media, even if just the source changed. */
   if ((!d->lost && !other->lost) || d->saved_idle || !d->valid_filename)
+    return false;
+  /* Setting the offset and reporting the position also happen on a read. */
+  if (!d->may_have_written)
     return false;
   if ((d->fstate & 0xC0) == 0x80 && (d->devl == 0 || d->devl == 2 || d->devl == 6))
     return true;  /* the listener is receiving data for wrec (drive_in_data) */
@@ -805,7 +811,12 @@ void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES], b
   *p++ = d->fpt; *p++ = d->flpwr; *p++ = d->ptout;
   if (d->kind == HP75_ILPER_DRIVE) {   /* zero in version 1.0, which ignores these five bytes */
     set_dword(p, pending ? d->medium : medium_sum(d));
-    p[4] = (pending ? d->saved_idle : idle) && !d->lost && !d->used;
+    /* 0 includes older states, 1 alone means idle. A read in progress (2)
+       needs the same protection against a changed disc as a write. */
+    if ((pending ? d->saved_idle : idle) && !d->lost && !d->used)
+      p[4] = 1;
+    else if (!d->may_have_written)
+      p[4] = 2;
   }
   p = out + 4 + 24;
   memcpy(p, d->buf0, 256);
@@ -828,6 +839,7 @@ bool hp75_ilper_load(hp75_ilper *d, const uint8_t in[HP75_ILPER_STATE_BYTES])
   d->fpt = p[16] != 0; d->flpwr = p[17]; d->ptout = p[18];
   d->medium = get_dword(p + 19);
   d->saved_idle = p[23] == 1;
+  d->may_have_written = !d->saved_idle && p[23] != 2;
   d->used = false;
   d->lost = false;
   memcpy(d->buf0, in + 4 + 24, 256);

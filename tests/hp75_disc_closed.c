@@ -138,7 +138,7 @@ static void forget_disc(moment *m) {
 }
 
 /* The command in a calculator opened from the start: every moment, then how it ends. */
-static discs run_command(const moment *start, const char *text) {
+static discs sample_command(const moment *start, const char *text, bool reading) {
   put_state(start);
   write_discs(&start->disc);
   np_app *a = opened(state_file);
@@ -151,7 +151,7 @@ static discs run_command(const moment *start, const char *text) {
   static discs before, now;
   read_discs(&before);
   count = 0;
-  int still = 0, since = 0;
+  int still = 0, since = 0, sample = 0;
   uint64_t last[2] = {0, 0}, pause = 0;
   for (int i = 0; i < 600000 && still < 1000; i++) {
     run(a, 0.0005);
@@ -164,13 +164,20 @@ static discs run_command(const moment *start, const char *text) {
     read_discs(&now);
     const bool record = memcmp(&now, &before, sizeof now) != 0;
     since = record ? 0 : since + 1;
-    if (record || since == 7 || since == 60 || since == 400) save(a, &now, record);
+    /* A read has no changed records to trigger a save. Sample while D1 is talking. */
+    if (reading && last[0] && !still && sample++ % 40 == 0 && (r->disc[0].fstate & 0x40))
+      save(a, &now, record);
+    else if (record || since == 7 || since == 60 || since == 400) save(a, &now, record);
     before = now;
   }
   np_close(a);
   printf("%s: longest pause between two frames for a drive %.3f s\n", text, (double)pause / 100000);
   CHECK(pause < 100000, "%s leaves a drive alone for so long that it is not seen as in use", text);
   return now;
+}
+
+static discs run_command(const moment *start, const char *text) {
+  return sample_command(start, text, false);
 }
 
 static uint32_t word(const uint8_t *p) { return (uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3]; }
@@ -410,6 +417,21 @@ int main(int argc, char **argv) {
   copied = run_command(&on_foreign, "COPY 'PROG' TO 'NEWF:D1'");
   if (files(copied.at[0]) != files(foreign.at[0]) + 1 || files(purged.at[0]) != files(foreign.at[0]) - 1)
     stop("the commands do not work on the other disc", "");
+  /* D1 can report its position in the middle of either a read or a write. */
+  end = sample_command(&start, "COPY 'REF:D1' TO 'READIT'", true);
+  CHECK(!records() && !memcmp(&older, &end, sizeof end), "copy into memory wrote to a disc");
+  int positions = 0;
+  for (int i = 0; i < count; i++) {
+    put_state(&moments[i]);
+    write_discs(&foreign);
+    a = opened(state_file);
+    const hp75_ilper *d = &capricorn_reg(a->sim)->disc[0];
+    if (d->lost && d->devl == 3 && d->devt == 3) positions++;
+    CHECK(!*np_state_notice(), "copy into memory: spurious warning at moment %d", i);
+    np_close(a);
+  }
+  CHECK(positions, "never changed the disc while reading its position");
+  printf("COPY into memory: %d closings, %d while reporting the position\n", count, positions);
   end = run_command(&start, "COPY 'PROG' TO 'NEWF:D1'");
   if (!older_whole(older.at[0], end.at[0]) || files(end.at[0]) != 3 || records() < 2) stop("COPY did not write its file", "");
   printf("COPY: %d records written, %d files on the disc\n", records(), files(end.at[0]));

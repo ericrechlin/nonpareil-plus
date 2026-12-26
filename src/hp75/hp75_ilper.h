@@ -60,6 +60,7 @@ typedef struct {
   bool used;             /* a frame came while the device was addressed; whoever looks clears it */
   uint32_t medium;       /* the medium a restored state was saved with, 0: unknown */
   bool saved_idle;       /* the state says the drive was idle, even if a program was running */
+  bool may_have_written; /* write data since the last prompt, or an older state that cannot tell */
   uint8_t buf0[256], buf1[256];
   /* CDosLinkDev */
   char in_path[1024], out_path[1024]; /* m_strInFile, m_strOutFile */

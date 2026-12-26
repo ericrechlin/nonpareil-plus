@@ -1083,10 +1083,9 @@ static bool execute_cycle(sim_t *sim)
       r->disc[i].used = false;
       r->disc_used[i] = sim->cycle_count + 1;
     }
-  if ((r->disc[0].lost || r->disc[1].lost) && !hp75_busy(&r->m)) {
-    hp75_ilper_rest(&r->disc[0]);
-    hp75_ilper_rest(&r->disc[1]);
-  }
+  for (int i = 0; i < 2; i++)
+    if ((r->disc[i].lost || (r->disc_on[i] && r->disc[i].may_have_written)) && !hp75_busy(&r->m))
+      hp75_ilper_rest(&r->disc[i]);
   r->m.key_now = sim->cycle_count;
   if (r->m.deep_sleep) {
     r->awake = false;
