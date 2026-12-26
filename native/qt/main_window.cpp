@@ -1026,7 +1026,7 @@ void MainWindow::buildCardTools() {
   });
   const auto hp41 = [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41); };
   addToolIn(4, tr("Read Card..."), hp41, [this] {
-    const QString path = QFileDialog::getOpenFileName(this, tr("Read Card"), QString(), tr("HP-41 program card dump (*.raw);;All files (*)"));
+    const QString path = QFileDialog::getOpenFileName(this, tr("Read Card: replaces the last program if it has no END (GTO . . first keeps it)"), QString(), tr("HP-41 program card dump (*.raw);;All files (*)"));
     if (path.isEmpty()) return;
     bool ok = false;
     const QString message = readCard41(path, &ok);

@@ -27,9 +27,9 @@ import java.util.ArrayList;
  *  content in the pane's width (the four ports in one column) or in a page.
  *  There is one content view; whichever surface asked for it last holds it. */
 final class HP41Modules {
- static final String CARD_TEXT="Read card and Write card handle HP-41 RAW program dumps. "
+ static final String CARD_TEXT="Read card and Write card handle HP-41 RAW program dumps. Reading a program card replaces the last program if it has no END. Press GTO . . first to keep it. "
   +"Use Card library for HP-67/97 program cards. For WDTA, record one blank track at each prompt.";
- static final String NO_CARD_TEXT="Plug the 82104A Card Reader into port 4 to read and write program cards and enable loading and automatic translation of HP-67/97 programs.";
+ static final String NO_CARD_TEXT="Read card and Write card in the Tools menu need no module. Plug the 82104A Card Reader into port 4 to use its own functions and to load and translate HP-67/97 programs.";
  /* 0.16 (doc/native/hp41-module-memory.md): changes keep Continuous Memory
     except what the module held; the core words what is lost. */
  static final String POWER="The calculator is turned off for the change and on again, as on a real HP-41.";

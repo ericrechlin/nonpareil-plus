@@ -27,10 +27,11 @@ enum { MW_BROWSE = -3,     /* "Browse Modules...": opens the browser */
        MW_MOVE = 250, MW_CARD_GROUP = 300, MW_CARD_READ = 301, MW_CARD_WRITE = 302,
        MW_CARD_TEXT = 303, MW_DATA_READ = 304, MW_DATA_WRITE = 305, MW_STATUS = 310, MW_CLOSE = 311 };
 static const char modules_card_text[] =
-  "Read Card and Write Card handle HP-41 RAW program dumps. Use Card Library for "
-  "HP-67/97 program cards. For WDTA, record one blank track at each prompt.";
+  "Read Card and Write Card handle HP-41 RAW program dumps. Reading a program card replaces the last program "
+  "if it has no END. Press GTO . . first to keep it. Use Card Library for HP-67/97 program cards. For WDTA, record one blank track at each prompt.";
 static const char modules_no_card_text[] =
-  "Plug the 82104A Card Reader into port 4 to read and write program cards and enable loading and automatic translation of HP-67/97 programs.";
+  "Tools > Read Card and Write Card need no module. Plug the 82104A Card Reader into port 4 to use its own functions and to "
+  "load and translate HP-67/97 programs.";
 static void modules_path(const np_standard_module *m, char *out, size_t size) {
   snprintf(out, size, "%s/../modules/%s", calculators_root, m->file);
   if(!np_known_file(out))snprintf(out,size,"%s/modules/%s",calculators_root,m->file);
@@ -274,6 +275,7 @@ static void modules_move(HWND w, int port) {
 static void card41_read(HWND w) {
   char path[4096] = "";
   if (!app || !(np_capabilities(app) & NP_CAP_HP41)) return;
+  choose_title = "Read Card: replaces the last program if it has no END (GTO . . first keeps it)";
   if (!choose(w, path, false, "HP-41 program card dump (*.raw)\0*.raw\0All files\0*.*\0\0")) return;
   np_raw_info info; bool read = np_hp41_read_card(app, path, &info);
   const char *title = "Read Card";

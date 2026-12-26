@@ -995,8 +995,11 @@ static int ask_calculator(HWND w, const char *text, const char *title, UINT flag
   int answer = MessageBoxA(w, text, title, flags);
   return asked == calculator_number ? answer : IDCANCEL;
 }
+static const char *choose_title;   /* of the next file dialog; NULL: the system's */
 static bool choose(HWND w, char *path, bool save, const char *filter) {
   OPENFILENAMEA o = {0};
+  o.lpstrTitle = choose_title;
+  choose_title = NULL;
   o.lStructSize = sizeof o;
   o.hwndOwner = w;
   o.lpstrFilter = filter;

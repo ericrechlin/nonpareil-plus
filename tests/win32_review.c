@@ -1590,8 +1590,8 @@ static int modules_open(HWND w) {
   HWND note = GetDlgItem(module_window, MW_CARD_TEXT);
   char sentence[256];
   require(note && GetWindowTextA(note, sentence, sizeof sentence) &&
-          !strcmp(sentence, "Plug the 82104A Card Reader into port 4 to read and write program cards "
-                            "and enable loading and automatic translation of HP-67/97 programs."),
+          !strcmp(sentence, "Tools > Read Card and Write Card need no module. Plug the 82104A Card Reader into port 4 "
+                            "to use its own functions and to load and translate HP-67/97 programs."),
           "the card reader note contains the full loading and translation sentence");
   RECT box;
   require(GetClientRect(note, &box), "card reader note bounds");

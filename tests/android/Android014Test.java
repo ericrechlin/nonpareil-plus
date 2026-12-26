@@ -447,7 +447,7 @@ public class Android014Test extends AdaptiveFaceTest {
   ui(()->{mv[0]=(HP41Modules)field(activity,"modules");HP41Modules m=mv[0];check(m.dialog!=null&&m.dialog.isShowing(),"modules view open");
    for(int p=1;p<=4;p++)check(m.labels[p-1].getText().toString().equals("Empty")&&m.load[p-1].getText().toString().equals("Load")&&!m.remove[p-1].isEnabled(),"port "+p+" empty");
    check(m.readCard.getVisibility()==View.GONE&&m.cardText.getText().toString().equals(
-     "Plug the 82104A Card Reader into port 4 to read and write program cards and enable loading and automatic translation of HP-67/97 programs."),"no card reader yet");
+     "Read card and Write card in the Tools menu need no module. Plug the 82104A Card Reader into port 4 to use its own functions and to load and translate HP-67/97 programs."),"no card reader yet");
    List<String> one=choiceNames(m,1),four=choiceNames(m,4);
    check(!contains(one,"82104A")&&contains(four,"82104A"),"82104A offered in port 4 only: "+one+" / "+four);
    check(!contains(one,"82106A")&&!contains(one,"82170A"),"41CV: no 82106A or 82170A (memory built in): "+one);
