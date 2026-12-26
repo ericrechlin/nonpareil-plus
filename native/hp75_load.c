@@ -438,16 +438,22 @@ bool np_hp75_load_image(const np_hp75_load_set *set, const bool *chosen, const c
                         char *why, size_t why_size)
 {
   uint32_t medium = LIF_SECTORS_128K, dir = LifDefaultDirSectors(medium);
-  size_t need = 2 + dir;
+  size_t need = 2, entries = 0;
   for (size_t i = 0; i < set->count; i++)
-    if (set->files[i].data && (chosen ? chosen[i] : set->files[i].loadable))
+    if (set->files[i].data && (chosen ? chosen[i] : set->files[i].loadable)) {
+      entries++;
       need += (set->files[i].size + LIF_SECTOR - 1) / LIF_SECTOR;
-  if (need > LIF_SECTORS_16M) {
-    snprintf(why, why_size, "The files chosen are larger than 16 MB.");
+    }
+  /* A cassette has just 128 directory entries, even for one-sector files. */
+  if (need + dir > medium || entries > dir * LIF_ENTRIES) {
+    medium = LIF_SECTORS_16M;
+    dir = LifDefaultDirSectors(medium);
+  }
+  need += dir;
+  if (need > medium || entries > dir * LIF_ENTRIES) {
+    snprintf(why, why_size, "The files chosen do not fit on a 16 MB disc.");
     return false;
   }
-  if (need > medium)
-    medium = LIF_SECTORS_16M, dir = LifDefaultDirSectors(medium), need += dir;
   uint8_t *volume = calloc(need, LIF_SECTOR);
   uint32_t phys = 2 + dir;
   bool ok = volume && LifCreate(volume, phys, medium, dir, "LOADER", NULL) == LIF_OK;

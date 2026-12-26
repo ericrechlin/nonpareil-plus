@@ -620,6 +620,31 @@ static void check_load_program(np_app *a) {
   CHECK(np_hp75_load_read_file(NP_SOURCE_DIR "/pacs/programs-hp75-lex/HPILCMDS.75", &raw, why, sizeof why) &&
         raw.count == 1 && raw.files[0].kind == 'L' && raw.files[0].bytes == 1252, "HPILCMDS.75: %s", why);
   snprintf(lif, sizeof lif, "%s/LEX.LIF", dir);
+  {   /* 129 one-sector files fit the cassette's data area but not its directory. */
+    np_hp75_load_file small[129] = {0};
+    np_hp75_load_set many = {.files = small};
+    uint8_t data[129][44] = {{0}};
+    for (int i = 0; i < 129; i++) {
+      snprintf(small[i].name, sizeof small[i].name, "E%03d", i);
+      small[i].loadable = true;
+      small[i].lif_type = np_hp75_lif_of_kind('B');
+      small[i].data = data[i];
+      small[i].size = sizeof data[i];
+      data[i][2] = 26;
+      data[i][5] = 'B';
+      memset(data[i] + 10, ' ', 8);
+      memcpy(data[i] + 10, small[i].name, 4);
+    }
+    for (many.count = 128; many.count <= 129; many.count++) {
+      np_hp75_load_set back = {0};
+      CHECK(np_hp75_load_image(&many, NULL, lif, why, sizeof why) &&
+            np_hp75_load_read_file(lif, &back, why, sizeof why) && back.count == many.count,
+            "loader with %zu small files: %s", many.count, why);
+      for (size_t i = 0; i < back.count; i++)
+        CHECK(back.files[i].loadable && !strcmp(back.files[i].name, small[i].name), "file %zu of %zu", i, many.count);
+      np_hp75_load_free(&back);
+    }
+  }
   CHECK(np_hp75_load_image(&raw, NULL, lif, why, sizeof why), "%s", why);
   CHECK(np_hp75_load_read_file(lif, &image, why, sizeof why) && image.count == 1 && image.files[0].loadable &&
         !strcmp(image.files[0].name, "HPILCMDS") && !strncmp(image.source, "LIF image", 9), "the LIF image: %s", why);
