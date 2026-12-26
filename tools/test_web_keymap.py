@@ -95,13 +95,13 @@ def run(page, base):
     page.click('#tabs button[data-tab="keyboard"]')
     page.evaluate('document.activeElement.blur()')
 
-    # Hold 16× temporarily without pressing the calculator shift.
+    # Ctrl+Tab belongs to the browser. Only Ctrl+Shift+Period holds 16× here.
     page.select_option('#speed', '2')
     page.locator('#face').focus()
-    for chord in (('Control', 'Tab'), ('Control', 'Shift', 'Period')):
+    for chord, expected in ((('Control', 'Tab'), 2), (('Control', 'Shift', 'Period'), 16)):
         for key in chord:
             page.keyboard.down(key)
-        check('speed-hold-' + '+'.join(chord), native('speed') == 16 and native('input_owners') == 0,
+        check('speed-during-' + '+'.join(chord), native('speed') == expected and native('input_owners') == 0,
               str(native('speed')))
         for key in reversed(chord):
             page.keyboard.up(key)
@@ -109,7 +109,7 @@ def run(page, base):
     page.keyboard.down('Control')
     page.keyboard.down('Tab')
     page.keyboard.up('Control')
-    check('speed-restored-on-control-release', native('speed') == 2)
+    check('speed-unchanged-on-control-release', native('speed') == 2)
     page.keyboard.down('Tab')  # repeat of the still-held key
     check('released-chord-repeat-does-not-shift', native('input_owners') == 0)
     page.keyboard.up('Tab')
