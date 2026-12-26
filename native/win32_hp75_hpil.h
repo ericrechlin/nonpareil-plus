@@ -74,7 +74,7 @@ static void hp75_hpil_refresh(HWND w) {
   SetDlgItemTextA(w, HP75IL_DOS_IN, h.dos_in[0] ? h.dos_in : "None: the HP-75 reads nothing");
   char out_text[NP_HP75_HPIL_PATH + 80];
   snprintf(out_text, sizeof out_text, "%s%s", h.dos_out[0] ? h.dos_out : "None: what the HP-75 sends is dropped",
-           np_hp75_hpil_refused(app) & NP_HP75_DOSLINK ? " (in use by another window: no DOSLINK here)" : "");
+           np_hp75_hpil_refused(app) & NP_HP75_DOSLINK ? " (output file in use: no DOSLINK here)" : "");
   SetDlgItemTextA(w, HP75IL_DOS_OUT, out_text);
   EnableWindow(GetDlgItem(w, HP75IL_DOS_IN_NONE), h.dos_in[0] != 0);
   EnableWindow(GetDlgItem(w, HP75IL_DOS_OUT_NONE), h.dos_out[0] != 0);
@@ -99,11 +99,17 @@ static bool hp75_hpil_pick(HWND w, char *out, bool save, const char *filter) {
   snprintf(out, NP_HP75_HPIL_PATH, "%s", path);
   return true;
 }
+static bool hp75_hpil_is_output(HWND w, const char *path, const np_hp75_hpil *h) {
+  if (!np_same_file(path, h->dos_out)) return false;
+  MessageBoxA(w, "That file is the DOSLINK output.", hp75_hpil_title, MB_ICONERROR);
+  return true;
+}
 static const char hp75_hpil_lif_filter[] = "LIF disc images (*.dat;*.lif)\0*.dat;*.lif\0All files\0*.*\0\0";
 static void hp75_hpil_drive_choose(HWND w, int i) {
   np_hp75_hpil h; np_hp75_get_hpil(app, &h);
   char path[NP_HP75_HPIL_PATH], about[300], message[400];
   if (!hp75_hpil_pick(w, path, false, hp75_hpil_lif_filter)) return;
+  if (hp75_hpil_is_output(w, path, &h)) return;
   if (!np_hp75_check_image(path, about, sizeof about)) {
     MessageBoxA(w, about, hp75_hpil_title, MB_ICONERROR);
     hp75_hpil_status(w, about);
@@ -126,8 +132,9 @@ static void hp75_hpil_drive_new(HWND w, int i) {
   np_hp75_hpil h; np_hp75_get_hpil(app, &h);
   char path[NP_HP75_HPIL_PATH], error[400], message[400];
   if (!hp75_hpil_pick(w, path, true, "LIF disc images (*.dat)\0*.dat\0All files\0*.*\0\0")) return;
+  if (hp75_hpil_is_output(w, path, &h)) return;
   for (int d = 0; d < 2; d++)
-    if (!_stricmp(path, h.disc[d]) && (d != i || h.read_only[d])) {
+    if (np_same_file(path, h.disc[d]) && (d != i || h.read_only[d])) {
       MessageBoxA(w, "That image is in a drive already: eject it first.", hp75_hpil_title, MB_ICONERROR);
       return;
     }
@@ -183,10 +190,11 @@ static void hp75_hpil_command(HWND w, int id) {
     hp75_hpil_apply(w, &h, message); return;
   case HP75IL_DOS_IN_CHOOSE:
     if (!hp75_hpil_pick(w, h.dos_in, false, "All files\0*.*\0\0")) return;
+    if (hp75_hpil_is_output(w, h.dos_in, &h)) return;
     hp75_hpil_apply(w, &h, "DOSLINK reads this file from its start."); return;
   case HP75IL_DOS_OUT_CHOOSE:
     if (!hp75_hpil_pick(w, h.dos_out, true, "Data files (*.dat;*.txt)\0*.dat;*.txt\0All files\0*.*\0\0")) return;
-    if (!_stricmp(h.dos_out, h.dos_in) || !_stricmp(h.dos_out, h.disc[0]) || !_stricmp(h.dos_out, h.disc[1])) {
+    if (np_same_file(h.dos_out, h.dos_in) || np_same_file(h.dos_out, h.disc[0]) || np_same_file(h.dos_out, h.disc[1])) {
       MessageBoxA(w, "DOSLINK cannot write a file it reads or a drive's image.", hp75_hpil_title, MB_ICONERROR);
       return;
     }

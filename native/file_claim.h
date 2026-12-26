@@ -16,6 +16,8 @@ typedef struct np_claim np_claim;
    lowercased on Windows), so aliases of one file share a claim. The file need
    not exist. NULL when another process holds it. */
 np_claim *np_claim_file(const char *path);
+/* Compare the names before creation, and file identities for existing files. */
+bool np_same_file(const char *a, const char *b);
 /* The same for a name that is not a file. */
 np_claim *np_claim_name(const char *name);
 void np_claim_release(np_claim *claim);

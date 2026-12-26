@@ -582,6 +582,37 @@ static void check_hpil_devices(np_app *a) {
   np_hp75_set_hpil(a, &h);
   CHECK(!np_hp75_hpil_refused(a), "the drive did not come back when the claim was free");
   close(ready[0]); close(ready[1]); close(done[0]); close(done[1]);
+  /* The devices left the loop during the claim check. Give them their
+     addresses again and confirm PRINT reaches the output before the collision. */
+  command(a, video ? "ASSIGN IO ':TV,:D1,:D2,:PR,:DL'\n" : "ASSIGN IO ':D1,:D2,:PR,:DL'\n");
+  command(a, "PRINTER IS ':DL'\n");
+  command(a, "PRINT \"CONTROL\"\n");
+  f = fopen(out, "rb");
+  CHECK(f && fread(got, 1, 9, f) == 9 && !memcmp(got, "CONTROL\r\n", 9), "DOSLINK did not resume after ASSIGN IO");
+  if (f) fclose(f);
+  /* Restored settings from a time when DOSLINK could be assigned first.
+     A second name for the protected image must be refused too. */
+  f = fopen(disc, "rb");
+  CHECK(f && !fseek(f, 0, SEEK_END) && (size = ftell(f)) > 0 && !fseek(f, 0, SEEK_SET), "disc before DOSLINK");
+  uint8_t *before = size > 0 ? malloc((size_t)size) : NULL;
+  CHECK(f && before && fread(before, 1, (size_t)size, f) == (size_t)size, "read disc before DOSLINK");
+  if (f) fclose(f);
+  np_hp75_hpil conflict = h;
+  conflict.read_only[0] = true;
+  snprintf(conflict.dos_out, sizeof conflict.dos_out, "%s/alias.dat", dir);
+  CHECK(!link(disc, conflict.dos_out), "cannot make a second name for the cassette");
+  np_hp75_set_hpil(a, &conflict);
+  CHECK(np_hp75_hpil_refused(a) == NP_HP75_DOSLINK, "DOSLINK can overwrite a write-protected disc");
+  command(a, "PRINTER IS ':DL'\n");
+  command(a, "PRINT \"X\"\n");
+  f = fopen(disc, "rb");
+  uint8_t *after = size > 0 ? malloc((size_t)size) : NULL;
+  CHECK(f && before && after && fread(after, 1, (size_t)size, f) == (size_t)size &&
+        fgetc(f) == EOF && !memcmp(before, after, (size_t)size), "DOSLINK changed the protected drive");
+  if (f) fclose(f);
+  free(before);
+  free(after);
+  remove(conflict.dos_out);
   np_hp75_set_hpil(a, &none);
   remove(h.disc[0]);
   remove(h.disc[1]);

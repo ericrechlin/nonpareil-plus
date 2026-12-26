@@ -471,7 +471,8 @@ typedef struct {
 void npq_hpil_devices_get(const npq_app *a, npq_hpil_devices *h);
 void npq_hpil_devices_set(npq_app *a, const npq_hpil_devices *h);   /* this HP-75 and every one opened after */
 void npq_hpil_devices_defaults(const npq_hpil_devices *h);           /* for HP-75s opened from now on (startup) */
-unsigned npq_hpil_devices_refused(const npq_app *a);                 /* devices left off because another window holds their file */
+unsigned npq_hpil_devices_refused(const npq_app *a);                 /* devices left off because their file is in use */
+bool npq_same_file(const char *a, const char *b);
 bool npq_hpil_check_image(const char *path, char *about, size_t size);
 bool npq_hpil_new_image(const char *path, unsigned medium, char *error, size_t size);
 size_t npq_hpil_media(char *names, size_t each, size_t capacity, unsigned *default_index);

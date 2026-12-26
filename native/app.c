@@ -2633,7 +2633,11 @@ void np_hp75_hpil_apply(np_app *a) {
     if ((on & disc_bit[i]) && h->disc[i][0] && !h->read_only[i] &&
         !(disc_claim[i] = np_claim_file(h->disc[i])))
       refused |= disc_bit[i];
-  if ((on & NP_HP75_DOSLINK) && h->dos_out[0] && !(dos_claim = np_claim_file(h->dos_out)))
+  /* Old settings can give DOSLINK a protected image. Claims alone do not
+     rule this out: they are shared in this process and readers need none. */
+  if ((on & NP_HP75_DOSLINK) && h->dos_out[0] &&
+      (np_same_file(h->dos_out, h->disc[0]) || np_same_file(h->dos_out, h->disc[1]) ||
+       np_same_file(h->dos_out, h->dos_in) || !(dos_claim = np_claim_file(h->dos_out))))
     refused |= NP_HP75_DOSLINK;
   hp75_claims_release(a);
   a->hp75_disc_claim[0] = disc_claim[0];

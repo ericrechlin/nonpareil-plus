@@ -143,7 +143,7 @@ static void keeper_follow(np_app *a) {
       snprintf(files+strlen(files),sizeof files-strlen(files),"%s%s",join,dev[i].file);
       snprintf(devices+strlen(devices),sizeof devices-strlen(devices),"%s%s",join,dev[i].device);
     }
-    snprintf(text+n,sizeof text-(size_t)n,"%s%s %s in use by another window, so this HP-75 has no %s.",n?"\n":"",
+    snprintf(text+n,sizeof text-(size_t)n,"%s%s %s in use, so this HP-75 has no %s.",n?"\n":"",
              files,total==1?"is":"are",devices);
   }
   if(text[0])keeper_say(text);

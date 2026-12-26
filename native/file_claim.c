@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -99,10 +100,10 @@ np_claim *np_claim_name(const char *name) {
   return claim_key(key);
 }
 
-np_claim *np_claim_file(const char *path) {
+static bool file_key(const char *path, char *key, size_t size) {
   if (!path || !*path)
-    return NULL;
-  char key[4200], dir[4096];
+    return false;
+  char dir[4096];
   const char *slash = strrchr(path, '/');
 #ifdef _WIN32
   const char *back = strrchr(path, '\\');
@@ -111,7 +112,7 @@ np_claim *np_claim_file(const char *path) {
   const char *name = slash ? slash + 1 : path;
   size_t dir_length = slash ? (size_t)(slash - path) : 0;
   if (dir_length >= sizeof dir)
-    return NULL;
+    return false;
   memcpy(dir, path, dir_length);
   dir[dir_length] = 0;
   if (!dir_length && slash) strcpy(dir, "/");
@@ -129,14 +130,44 @@ np_claim *np_claim_file(const char *path) {
     DWORD n = GetFullPathNameA(dir, sizeof resolved, resolved, NULL);
     if (!n || n >= sizeof resolved) snprintf(resolved, sizeof resolved, "%s", dir);
   }
-  snprintf(key, sizeof key, "file:%s\\%s", resolved, name);
+  snprintf(key, size, "file:%s\\%s", resolved, name);
   CharLowerA(key);
 #else
   if (!realpath(dir, resolved))
     snprintf(resolved, sizeof resolved, "%s", dir);
-  snprintf(key, sizeof key, "file:%s/%s", resolved, name);
+  snprintf(key, size, "file:%s/%s", resolved, name);
 #endif
-  return claim_key(key);
+  return true;
+}
+
+np_claim *np_claim_file(const char *path) {
+  char key[4200];
+  return file_key(path, key, sizeof key) ? claim_key(key) : NULL;
+}
+
+#ifdef _WIN32
+static bool file_id(const char *path, BY_HANDLE_FILE_INFORMATION *id) {
+  HANDLE h = CreateFileA(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                         NULL, OPEN_EXISTING, 0, NULL);
+  if (h == INVALID_HANDLE_VALUE) return false;
+  bool ok = GetFileInformationByHandle(h, id);
+  CloseHandle(h);
+  return ok;
+}
+#endif
+
+bool np_same_file(const char *a, const char *b) {
+  char left[4200], right[4200];
+  if (!file_key(a, left, sizeof left) || !file_key(b, right, sizeof right)) return false;
+  if (!strcmp(left, right)) return true;
+#ifdef _WIN32
+  BY_HANDLE_FILE_INFORMATION x, y;
+  return file_id(a, &x) && file_id(b, &y) && x.dwVolumeSerialNumber == y.dwVolumeSerialNumber &&
+         x.nFileIndexHigh == y.nFileIndexHigh && x.nFileIndexLow == y.nFileIndexLow;
+#else
+  struct stat x, y;
+  return !stat(a, &x) && !stat(b, &y) && x.st_dev == y.st_dev && x.st_ino == y.st_ino;
+#endif
 }
 
 void np_claim_release(np_claim *claim) {

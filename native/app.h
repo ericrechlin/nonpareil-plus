@@ -435,8 +435,8 @@ unsigned np_hp75_hpil_devices(const np_app *a);
 /* The drives and DOSLINK write files that a second window must not share:
    each is on the loop only while this process holds the claim on
    its file (file_claim.h); a write protected image is not written, so it is
-   not claimed. The NP_HP75_* devices left off because another window holds
-   their file; the HP-75 reports them as not found. */
+   not claimed. A conflicting DOSLINK output also keeps DOSLINK off the
+   loop. The HP-75 reports the refused NP_HP75_* devices as not found. */
 unsigned np_hp75_hpil_refused(const np_app *a);
 /* What every HP-75C opened from now on gets (a frontend sets it at startup,
    and again when the user changes the devices). */

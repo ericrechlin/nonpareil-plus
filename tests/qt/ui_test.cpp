@@ -2631,6 +2631,19 @@ static void checkHpilDevices(const QString &root) {
   CHECK(h->chooseDosIn(in).isEmpty() && h->dosIn() == in, "DOSLINK input: %s", qPrintable(h->status()));
   CHECK(!h->chooseDosOut(in).isEmpty() && !h->chooseDosOut(image).isEmpty(), "DOSLINK was allowed to write a file it reads or a drive's image");
   CHECK(h->chooseDosOut(out).isEmpty() && h->dosOut() == out, "DOSLINK output: %s", qPrintable(h->status()));
+  // Output first, even when the file does not exist yet. New must refuse before writing.
+  CHECK(!h->newImage(1, 0, out).isEmpty() && !QFileInfo::exists(out), "New used DOSLINK's output as a drive");
+  CHECK(QFile::copy(image, out), "could not prepare an existing image");
+  CHECK(!h->chooseImage(1, out).isEmpty(), "Choose mounted DOSLINK's output");
+  CHECK(!h->chooseDosIn(out).isEmpty(), "DOSLINK can read its own output");
+  const QString alias = dir.filePath("alias.dat");
+  CHECK(QFile::link(image, alias) && !h->chooseDosOut(alias).isEmpty(), "a link to a protected drive became DOSLINK output");
+  npq_hpil_devices conflict = core;
+  std::strcpy(conflict.dos_out, conflict.disc[0]);
+  npq_hpil_devices_set(w.face()->app(), &conflict);
+  CHECK(npq_hpil_devices_refused(w.face()->app()) == NPQ_HPIL_DOSLINK, "restored DOSLINK writes to the protected image");
+  npq_hpil_devices_set(w.face()->app(), &core);
+  h->chooseDosOut(out);
   h->clearPointer();
   CHECK(h->status().contains("Clear pointer"), "Clear pointer: %s", qPrintable(h->status()));
   CHECK(h->chooseDosIn(QString()).isEmpty() && h->dosIn().startsWith("None"), "DOSLINK input None: %s", qPrintable(h->dosIn()));

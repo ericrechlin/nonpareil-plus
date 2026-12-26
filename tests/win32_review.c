@@ -103,6 +103,7 @@ static int rotate_dialogs;
 /* Load Program's messages (the result, and Replace?, answered No) */
 static char load_result[1024];
 static int load_replace_questions;
+static int hpil_conflicts;
 static int paper_messages;
 static int paper_message_shown(HWND w, const char *text, const char *title, UINT flags);
 static int state_messages;
@@ -114,6 +115,10 @@ static int closing_note_seen;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
   if (!strcmp(scenario, "running-change-41") && !strcmp(title, "Auto Save On Exit")) {
     closing_timer(w);
+    return IDOK;
+  }
+  if (!strcmp(title, "HP-75 HP-IL Devices") && strstr(text, "DOSLINK")) {
+    hpil_conflicts++;
     return IDOK;
   }
   if (!strcmp(title, "Printer Paper")) {
@@ -521,7 +526,11 @@ static INT_PTR review_dialog_box(HINSTANCE module, LPCDLGTEMPLATEA dialog, HWND 
 }
 #undef DialogBoxIndirectParamA
 #define DialogBoxIndirectParamA review_dialog_box
+/* Pick the first medium when creating a cassette in HP-IL Devices. */
+static bool pick_cassette;
+#define TrackPopupMenu(menu, ...) (pick_cassette ? GetMenuItemID(menu, 0) : TrackPopupMenu(menu, __VA_ARGS__))
 #include "../native/win32.c"
+#undef TrackPopupMenu
 #undef fwrite
 static char live_title[128];
 static HWND live_main;
@@ -4682,6 +4691,26 @@ static int tools_case(HWND w) {
             "HDRIVE1 off the loop, HDRIVE2 first");
     require(!IsWindowEnabled(GetDlgItem(hp75_hpil_window, HP75IL_DRIVE_CHOOSE)), "HDRIVE1's Choose... is grayed");
     save_screen("hp75-hpil-devices-hdrive1-off", hp75_hpil_window, 0);
+    /* DOSLINK output first. Neither Choose nor New may assign it as a drive. */
+    h.disc[0][0] = 0;
+    h.devices |= NP_HP75_DOSLINK;
+    strcpy(h.dos_out, h.disc[1]);
+    h.disc[1][0] = 0;
+    np_hp75_set_hpil(app, &h);
+    strcpy(state_open_path, h.dos_out);
+    hp75_hpil_drive_choose(hp75_hpil_window, 1);
+    state_open_path[0] = 0;
+    strcpy(export_path, h.dos_out);
+    pick_cassette = true;
+    hp75_hpil_drive_new(hp75_hpil_window, 1);
+    pick_cassette = false;
+    export_path[0] = 0;
+    np_hp75_get_hpil(app, &h);
+    require(hpil_conflicts == 2 && !*h.disc[1], "DOSLINK output refused by both drive pickers");
+    strcpy(h.disc[1], h.dos_out);
+    h.read_only[1] = true;
+    np_hp75_set_hpil(app, &h);
+    require(np_hp75_hpil_refused(app) == NP_HP75_DOSLINK, "restored DOSLINK cannot overwrite the cassette");
     DestroyWindow(hp75_hpil_window);
     np_hp75_set_hpil(app, &saved);
     DeleteFileA(h.disc[1]);

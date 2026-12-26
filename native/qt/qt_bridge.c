@@ -405,6 +405,7 @@ int npq_key_centers(npq_app *a, int *x, int *y, int cap) {
 void npq_catalog_pacs(const char *folder) { np_known_pacs(folder, &catalog); }
 size_t npq_catalog_count(void) { return catalog.count; }
 
+bool npq_same_file(const char *a, const char *b) { return np_same_file(a, b); }
 bool npq_same_path(const char *a, const char *b) {
   char x[PATH_MAX], y[PATH_MAX];
   if (!realpath(a, x)) snprintf(x, sizeof x, "%s", a);

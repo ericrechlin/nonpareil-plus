@@ -447,7 +447,7 @@ void Hp75HpilWindow::refresh() {
   dos_->setChecked(dos);
   dosIn_->setText(h.dos_in[0] ? QString::fromUtf8(h.dos_in) : tr("None: the HP-75 reads nothing"));
   dosOut_->setText((h.dos_out[0] ? QString::fromUtf8(h.dos_out) : tr("None: what the HP-75 sends is dropped")) +
-                   ((refused & NPQ_HPIL_DOSLINK) ? tr(" (in use by another window: no DOSLINK here)") : QString()));
+                   ((refused & NPQ_HPIL_DOSLINK) ? tr(" (output file in use: no DOSLINK here)") : QString()));
   inNone_->setEnabled(h.dos_in[0]);
   outNone_->setEnabled(h.dos_out[0]);
   clear_->setEnabled(dos);
@@ -477,6 +477,11 @@ QString Hp75HpilWindow::setOnLoop(unsigned device, bool on) {
   return QString();
 }
 
+static bool sameFile(const QString &path, const char *other) {
+  return *other && (path.compare(QString::fromUtf8(other), Qt::CaseInsensitive) == 0 ||
+                    npq_same_file(path.toUtf8().constData(), other));
+}
+
 QString Hp75HpilWindow::chooseImage(int drive, const QString &path) {
   if (!face_->app()) return tr("No calculator is open.");
   if (path.toUtf8().size() >= NPQ_HPIL_PATH) return tr("The path of that file is too long.");
@@ -487,6 +492,7 @@ QString Hp75HpilWindow::chooseImage(int drive, const QString &path) {
   }
   npq_hpil_devices h;
   npq_hpil_devices_get(face_->app(), &h);
+  if (sameFile(path, h.dos_out)) return tr("That file is the DOSLINK output.");
   copyPath(h.disc[drive], path);
   apply(h, tr("HDRIVE%1 holds %2 (%3).").arg(drive + 1).arg(path, QString::fromUtf8(about)));
   return QString();
@@ -497,8 +503,9 @@ QString Hp75HpilWindow::newImage(int drive, unsigned medium, const QString &path
   if (path.toUtf8().size() >= NPQ_HPIL_PATH) return tr("The path of that file is too long.");
   npq_hpil_devices h;
   npq_hpil_devices_get(face_->app(), &h);
+  if (sameFile(path, h.dos_out)) return tr("That file is the DOSLINK output.");
   for (int d = 0; d < 2; d++)
-    if (QString::fromUtf8(h.disc[d]).compare(path, Qt::CaseInsensitive) == 0 && (d != drive || h.read_only[d]))
+    if (sameFile(path, h.disc[d]) && (d != drive || h.read_only[d]))
       return tr("That image is in a drive already: eject it first.");
   char error[400];
   if (!npq_hpil_new_image(path.toUtf8().constData(), medium, error, sizeof error)) {
@@ -539,6 +546,7 @@ QString Hp75HpilWindow::chooseDosIn(const QString &path) {
   if (path.toUtf8().size() >= NPQ_HPIL_PATH) return tr("The path of that file is too long.");
   npq_hpil_devices h;
   npq_hpil_devices_get(face_->app(), &h);
+  if (sameFile(path, h.dos_out)) return tr("That file is the DOSLINK output.");
   copyPath(h.dos_in, path);
   apply(h, path.isEmpty() ? tr("DOSLINK has no input file.") : tr("DOSLINK reads this file from its start."));
   return QString();
@@ -549,12 +557,8 @@ QString Hp75HpilWindow::chooseDosOut(const QString &path) {
   if (path.toUtf8().size() >= NPQ_HPIL_PATH) return tr("The path of that file is too long.");
   npq_hpil_devices h;
   npq_hpil_devices_get(face_->app(), &h);
-  if (!path.isEmpty()) {
-    const QString p = path;
-    if (p.compare(QString::fromUtf8(h.dos_in), Qt::CaseInsensitive) == 0 || p.compare(QString::fromUtf8(h.disc[0]), Qt::CaseInsensitive) == 0 ||
-        p.compare(QString::fromUtf8(h.disc[1]), Qt::CaseInsensitive) == 0)
-      return tr("DOSLINK cannot write a file it reads or a drive's image.");
-  }
+  if (sameFile(path, h.dos_in) || sameFile(path, h.disc[0]) || sameFile(path, h.disc[1]))
+    return tr("DOSLINK cannot write a file it reads or a drive's image.");
   copyPath(h.dos_out, path);
   apply(h, path.isEmpty() ? tr("DOSLINK has no output file.") : tr("DOSLINK writes this file, from its start, when the HP-75 next sends."));
   return QString();
