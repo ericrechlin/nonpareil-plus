@@ -14,17 +14,32 @@ def tables(page, name, output, hp41=False):
     """Program Memory and the Program Debugger list the same steps, under the same header row and in the same fonts."""
     read = """selector => [...document.querySelectorAll(selector + ' tr')].map(row => [...row.cells].slice(-3)
         .map(cell => [cell.textContent, getComputedStyle(cell).fontFamily, getComputedStyle(cell).textAlign]))"""
+    size = """selector => [...document.querySelectorAll(selector + ' tr')].map(row => {
+        const cell = row.cells[row.cells.length - 1], style = getComputedStyle(cell), box = row.getBoundingClientRect();
+        return [Math.round(box.height * 100) / 100, style.padding, style.verticalAlign, style.fontSize, style.fontWeight]; })"""
     page.locator('[data-tab="programs"]').click()
     page.locator('#progmem-rows tr').first.wait_for()
+    memory_size = page.evaluate(size, '#progmem-table')
     memory = page.evaluate(read, '#progmem-table')
     page.locator('#tab-programs').screenshot(path=str(output / f'web-program-memory-{name}.png'))
     page.locator('[data-tab="program-debugger"]').click()
     page.locator('#tab-program-debugger tbody tr').first.wait_for()
     debugger = page.evaluate(read, '#tab-program-debugger')
+    # A breakpoint's mark does not make its row higher.
+    page.locator('#tab-program-debugger tbody tr').nth(1).click()
+    toggle = page.locator('#tab-program-debugger .execution-actions').get_by_role('button', name='Breakpoint')
+    toggle.click()
+    mark = page.locator('#tab-program-debugger .execution-mark').nth(1)
+    until(page, lambda: mark.text_content() == '⬤', 5)
+    debugger_size = page.evaluate(size, '#tab-program-debugger')
     page.locator('#tab-program-debugger').screenshot(path=str(output / f'web-program-debugger-{name}.png'))
+    toggle.click()
+    toggle.click()
+    until(page, lambda: not mark.text_content(), 5)
     code = 'Opcode (hex)' if hp41 else 'Key code'
     assert [cell[0] for cell in memory[0]] == [cell[0] for cell in debugger[0]] == ['Step', code, 'Mnemonic'], (memory[0], debugger[0])
     assert len(memory) == len(debugger) > 1, (len(memory), len(debugger))
+    assert memory_size == debugger_size, [pair for pair in zip(memory_size, debugger_size) if pair[0] != pair[1]]
     for left, right in zip(memory[1:], debugger[1:]):
         # The debugger shows an HP-41's bytes with the links and distances in memory, the editor what Apply writes.
         same = [0, 2] if hp41 else [0, 1, 2]

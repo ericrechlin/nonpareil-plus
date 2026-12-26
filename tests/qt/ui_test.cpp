@@ -22,6 +22,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include "stack_window.h"
 #include "settings.h"
 #include <functional>
+#include <QHeaderView>
 #include <QTreeWidget>
 #include <QAction>
 #include <QCheckBox>
@@ -193,6 +194,14 @@ static void checkProgramWindows(npq::MainWindow &m, const QString &name, bool hp
       const QString a = left->topLevelItem(i)->text(c), b = right->topLevelItem(i)->text(c + 1);
       CHECK(a == b || (c == 1 && hp41), "%s: step %d reads '%s' and '%s'", qPrintable(name), i + 1, qPrintable(a), qPrintable(b));
     }
+  if (left->topLevelItemCount() > 1 && right->topLevelItemCount() > 1) {   // a row's height, its place under the header, and the header's height
+    QApplication::processEvents();
+    const QRect a = left->visualItemRect(left->topLevelItem(1)), b = right->visualItemRect(right->topLevelItem(1));
+    CHECK(a.height() == b.height() && a.height() > 0, "%s: rows of %d and %d px", qPrintable(name), a.height(), b.height());
+    CHECK(left->header()->height() == right->header()->height() && left->frameWidth() == right->frameWidth() &&
+          left->viewport()->y() == right->viewport()->y(), "%s: headers of %d and %d px, frames %d and %d", qPrintable(name),
+          left->header()->height(), right->header()->height(), left->frameWidth(), right->frameWidth());
+  }
   CHECK(left->font().family() == right->font().family() && left->font().pointSizeF() == right->font().pointSizeF(), "%s: the fonts are %s and %s",
         qPrintable(name), qPrintable(left->font().toString()), qPrintable(right->font().toString()));
   if (const char *shots = std::getenv("NPQ_UI_SHOTS")) {   // to look at, also dark and narrow

@@ -512,6 +512,10 @@ dialog::backdrop { background: #0008; }
 /* The rows look as in the Program Debugger. */
 #progmem-rows td:not(:last-child), .program-steps td:nth-child(2), .program-steps td:nth-child(3) { font-family: monospace; }
 #progmem-rows td:first-child, .program-steps td:nth-child(2), .program-steps td:nth-child(3) { white-space: nowrap; }
+#progmem-table :is(th, td), #tab-program-debugger .program-steps :is(th, td) { padding: .25rem; vertical-align: top; }
+#progmem-table th { font-weight: 600; }
+/* A mark's sign can come from a taller font: it does not make its row higher. */
+.program-steps .execution-pc, .program-steps .execution-mark { line-height: 0; }
 #pm-text { width: 100%; box-sizing: border-box; tab-size: 4; }
 #pm-error:empty { display: none; }
 

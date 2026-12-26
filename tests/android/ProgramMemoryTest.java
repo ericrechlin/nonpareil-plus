@@ -814,17 +814,23 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
  }
 
  /** Program Memory and the Program Debugger list a program alike: the heading, the text of each step and the fonts. */
+ /** The heading's height, the space under it, the height of a row and the line between two rows. */
+ private static int[] stepSizes(android.view.View heading,ListView list){
+  return new int[]{heading.getHeight(),list.getTop()-heading.getBottom(),list.getChildAt(0).getHeight(),list.getDividerHeight()};
+ }
  private void programWindows(String model,String first,boolean hp41)throws Exception{
   openTool();
   Thread.sleep(1200);
   shot("android-program-memory-"+model);
   java.util.List<String[]> listed=new java.util.ArrayList<>();
   java.util.List<android.graphics.Typeface> faces=new java.util.ArrayList<>();
+  int[] sizes=new int[4];
   String[] names={"Step",hp41?"Opcode (hex)":"Key code","Mnemonic"};
   ui(()->{
    android.widget.LinearLayout heading=(android.widget.LinearLayout)field(memory(),"heading");
    for(int i=0;i<3;i++)check(names[i].contentEquals(((android.widget.TextView)heading.getChildAt(i)).getText()),"Program Memory heading "+i);
    ListView list=rows();
+   System.arraycopy(stepSizes(heading,list),0,sizes,0,4);
    for(int i=0;i<list.getCount();i++){
     ViewGroup row=(ViewGroup)list.getAdapter().getView(i,null,list);
     String[] cells=new String[3];
@@ -842,6 +848,8 @@ public final class ProgramMemoryTest extends FinalArtifactTest {
    debugger.refresh(h());
    ViewGroup heading=(ViewGroup)field(debugger,"heading");
    ListView list=(ListView)field(debugger,"list");
+   int[] other=stepSizes(heading,list);
+   check(sizes[0]>0&&java.util.Arrays.equals(sizes,other),model+" heading, gap, row and divider: "+java.util.Arrays.toString(sizes)+" and "+java.util.Arrays.toString(other));
    check(list.getCount()==listed.size(),model+": "+list.getCount()+" steps in the debugger, "+listed.size()+" in Program Memory");
    for(int j=0;j<3;j++)check(names[j].contentEquals(((android.widget.TextView)heading.getChildAt(j+2)).getText()),"debugger heading "+j);
    for(int i=0;i<listed.size();i++){

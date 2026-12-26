@@ -61,6 +61,7 @@ DebuggerWindow::DebuggerWindow(FaceWidget *face, bool program, QWidget *parent) 
   code_->setRootIsDecorated(false);
   code_->setSelectionMode(QAbstractItemView::SingleSelection);
   code_->setFont(mono());
+  code_->setUniformRowHeights(program);   // as in Program Memory, also where a mark's sign comes from a taller font
   if (!program) code_->header()->setSectionResizeMode(2, QHeaderView::Stretch);
   // The marker column holds the current-step arrow and a breakpoint's circle side by side: wide enough for both, so neither is cut off.
   code_->header()->setSectionResizeMode(0, QHeaderView::Fixed);

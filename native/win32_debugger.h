@@ -753,27 +753,21 @@ static void db_end_preview(void) {
   debugger.paint_width = debugger.paint_height = 0;
   RedrawWindow(debugger.window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
 }
-/* The columns of a program listing: their header, and the fonts of a mnemonic. */
-typedef struct {
-  const np_mnemonic_fonts *mnemonics;
-  HWND header;
-} db_step_columns;
-enum { DB_CELL_PAD = 6 };
 /* Draw the three signs directly so the debugger also works with the stock
- * fixed-pitch fonts on Windows and Wine that lack the Unicode glyphs. */
-static void db_marked_row(DRAWITEMSTRUCT *d, const WCHAR *text, bool current, char mark, const db_step_columns *columns) {
+ * fixed-pitch fonts on Windows and Wine that lack the Unicode glyphs.
+ * Paints the row's ground too. LARGEST is the greatest size of a sign.
+ * Returns the place after the signs. */
+static int db_row_marks(DRAWITEMSTRUCT *d, bool current, char mark, int largest) {
   HDC dc = d->hDC;
   RECT box = d->rcItem;
   int saved = SaveDC(dc);
-  bool selected = d->itemState & ODS_SELECTED;
-  COLORREF bg = selected ? (np_theme.dark ? RGB(52,70,85) : RGB(211,229,245)) :
-                np_theme.dark ? NP_THEME_FIELD : GetSysColor(COLOR_WINDOW);
+  COLORREF bg = np_step_row_color((d->itemState & ODS_SELECTED) != 0);
   SelectObject(dc, GetStockObject(DC_BRUSH));
   SelectObject(dc, GetStockObject(DC_PEN));
   SetDCBrushColor(dc, bg);
   FillRect(dc, &box, GetStockObject(DC_BRUSH));
-  int x = box.left + 3, h = box.bottom - box.top;
-  int size = max(6, min(h-4, 12)), y = box.top + (h-size)/2;
+  int x = box.left + 3*largest/12, h = box.bottom - box.top;
+  int size = max(6, min(h-4, largest)), y = box.top + (h-size)/2;
   if (current) {
     POINT triangle[] = {{x,y},{x+size,y+size/2},{x,y+size}};
     COLORREF green = np_theme.dark ? RGB(93,188,122) : RGB(27,118,66);
@@ -781,35 +775,25 @@ static void db_marked_row(DRAWITEMSTRUCT *d, const WCHAR *text, bool current, ch
     SetDCBrushColor(dc, green);
     Polygon(dc, triangle, 3);
   }
-  x += size + 5;
+  x += size + 5*largest/12;
   if (mark == '*' || mark == '-') {
     COLORREF red = np_theme.dark ? RGB(222,106,101) : RGB(166,42,49);
     SetDCPenColor(dc, red);
     SetDCBrushColor(dc, mark == '*' ? red : bg);
     Ellipse(dc, x, y, x+size, y+size);
   }
-  HFONT font=(HFONT)SendMessage(d->hwndItem,WM_GETFONT,0,0);
-  SelectObject(dc, font ? font : listing_font);
-  SetBkMode(dc, TRANSPARENT);
-  SetTextColor(dc, np_theme.dark ? NP_THEME_TEXT : GetSysColor(COLOR_WINDOWTEXT));
-  int left=x+size+6;
-  if (columns) {   /* step, key code and mnemonic under their headers */
-    const WCHAR *field=text;
-    for (int i=1;i<4;i++) {
-      int length=(int)wcscspn(field,L"\t");
-      RECT cell={0};
-      Header_GetItemRect(columns->header,i,&cell);
-      cell.left+=box.left+DB_CELL_PAD; cell.right+=box.left-DB_CELL_PAD;
-      cell.top=box.top; cell.bottom=box.bottom;
-      if (i==3) np_mnemonic_select(dc,columns->mnemonics,field,length);
-      if (cell.right>cell.left)
-        DrawTextW(dc,field,length,&cell,DT_SINGLELINE|DT_NOPREFIX|DT_VCENTER|DT_LEFT|DT_END_ELLIPSIS);
-      field+=length;
-      if (*field) field++;
-    }
-  } else TextOutW(dc,left,box.top,text,lstrlenW(text));
-  if (d->itemState & ODS_FOCUS) DrawFocusRect(dc, &box);
   RestoreDC(dc, saved);
+  return x + size + 6;
+}
+static void db_marked_row(DRAWITEMSTRUCT *d, const WCHAR *text, bool current, char mark) {
+  int left = db_row_marks(d, current, mark, 12), saved = SaveDC(d->hDC);
+  HFONT font=(HFONT)SendMessage(d->hwndItem,WM_GETFONT,0,0);
+  SelectObject(d->hDC, font ? font : listing_font);
+  SetBkMode(d->hDC, TRANSPARENT);
+  SetTextColor(d->hDC, np_theme.dark ? NP_THEME_TEXT : GetSysColor(COLOR_WINDOWTEXT));
+  TextOutW(d->hDC,left,d->rcItem.top,text,lstrlenW(text));
+  if (d->itemState & ODS_FOCUS) DrawFocusRect(d->hDC, &d->rcItem);
+  RestoreDC(d->hDC, saved);
 }
 static void db_draw_row(DRAWITEMSTRUCT *d) {
   if (d->CtlID == DB_CODE) {
@@ -817,7 +801,7 @@ static void db_draw_row(DRAWITEMSTRUCT *d) {
     if (d->itemID != (UINT)-1)
       SendMessageW(d->hwndItem, LB_GETTEXT, d->itemID, (LPARAM)line);
     bool markers = !debugger.history && lstrlenW(line) >= 3;
-    db_marked_row(d, markers ? line+3 : line, markers && line[0] == '>', markers ? (char)line[1] : ' ',NULL);
+    db_marked_row(d, markers ? line+3 : line, markers && line[0] == '>', markers ? (char)line[1] : ' ');
     return;
   }
   bool selected = (d->itemState & ODS_SELECTED) != 0;

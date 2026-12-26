@@ -3285,29 +3285,42 @@ static void program_windows_alike(HWND w, const char *model, const WCHAR *code, 
     WCHAR one[64] = L"", two[64] = L"";
     HDITEMW a = {.mask = HDI_TEXT, .pszText = one, .cchTextMax = 64}, b = {.mask = HDI_TEXT, .pszText = two, .cchTextMax = 64};
     SendMessageW(header, HDM_GETITEMW, i, (LPARAM)&a);
-    SendMessageW(pd.header, HDM_GETITEMW, i + 1, (LPARAM)&b);
+    SendMessageW(ListView_GetHeader(pd.list), HDM_GETITEMW, i + 1, (LPARAM)&b);
     require(!wcscmp(one, want[i]) && !wcscmp(two, want[i]), "both windows have the same header row");
   }
-  int rows = (int)SendMessage(pd.list, LB_GETCOUNT, 0, 0);
+  int rows = ListView_GetItemCount(pd.list);
   require(rows == np_pm_count() && rows > 0, "both windows list the same steps");
-  for (int i = 0; i < rows; i++) {
-    WCHAR listed[512] = L"";
-    SendMessageW(pd.list, LB_GETTEXT, i, (LPARAM)listed);
-    const WCHAR *field = listed;
+  for (int i = 0; i < rows; i++)
     for (int c = 0; c < 3; c++) {
-      WCHAR cell[1024] = L"";
+      WCHAR cell[1024] = L"", listed[1024] = L"";
       LVITEMW item = {.iSubItem = c, .pszText = cell, .cchTextMax = 1024};
       SendMessageW(np_pm.list, LVM_GETITEMTEXTW, i, (LPARAM)&item);
-      size_t length = wcscspn(field, L"\t");
+      item = (LVITEMW){.iSubItem = c + 1, .pszText = listed, .cchTextMax = 1024};
+      SendMessageW(pd.list, LVM_GETITEMTEXTW, i, (LPARAM)&item);
       /* On an HP-41 the debugger shows the bytes in memory, with links and distances; the editor what Apply writes. */
-      if ((c != 1 || wcscmp(code, L"Opcode (hex)")) && (wcslen(cell) != length || wcsncmp(cell, field, length))) {
-        fprintf(stderr, "step %d column %d: \"%ls\" and \"%.*ls\"\n", i + 1, c, cell, (int)length, field);
+      if ((c != 1 || wcscmp(code, L"Opcode (hex)")) && wcscmp(cell, listed)) {
+        fprintf(stderr, "step %d column %d: \"%ls\" and \"%ls\"\n", i + 1, c, cell, listed);
         require(false, "a step reads the same in both windows");
       }
-      field += length + (field[length] == L'\t');
+      if (!i && !c) require(!wcscmp(listed, first), "the first step number");
     }
-    if (!i) require(!wcsncmp(listed, first, wcslen(first)) && listed[wcslen(first)] == L'\t', "the first step number");
-  }
+  /* The header inside the frame, then rows of one height, at the scale of this screen. */
+  RECT memory_row, debugger_row, memory_head, debugger_head;
+  GetWindowRect(header, &memory_head);
+  GetWindowRect(ListView_GetHeader(pd.list), &debugger_head);
+  MapWindowPoints(NULL, np_pm.list, (POINT *)&memory_head, 2);
+  MapWindowPoints(NULL, pd.list, (POINT *)&debugger_head, 2);
+  require(ListView_GetItemRect(np_pm.list, ListView_GetTopIndex(np_pm.list), &memory_row, LVIR_BOUNDS) &&
+          ListView_GetItemRect(pd.list, ListView_GetTopIndex(pd.list), &debugger_row, LVIR_BOUNDS), "a row's place");
+  printf("%d dpi: headers %ld-%ld and %ld-%ld, first rows %ld-%ld and %ld-%ld\n", np_pm_px(96), memory_head.top,
+         memory_head.bottom, debugger_head.top, debugger_head.bottom, memory_row.top, memory_row.bottom,
+         debugger_row.top, debugger_row.bottom);
+  require(memory_head.top == debugger_head.top && memory_head.bottom == debugger_head.bottom && memory_head.top >= 0,
+          "the header is inside the frame in both windows");
+  require(memory_row.top == debugger_row.top && memory_row.bottom == debugger_row.bottom &&
+          memory_row.bottom - memory_row.top == np_step_row_height(pd.window, pd.font, ui_font), "both windows have one row height");
+  require(((GetWindowLongPtr(np_pm.list, GWL_EXSTYLE) ^ GetWindowLongPtr(pd.list, GWL_EXSTYLE)) & (WS_EX_CLIENTEDGE | WS_EX_STATICEDGE)) == 0,
+          "both lists have one frame");
   LOGFONTW memory, debugger_face;
   GetObjectW((HFONT)SendMessageW(np_pm.list, WM_GETFONT, 0, 0), sizeof memory, &memory);
   GetObjectW((HFONT)SendMessageW(pd.list, WM_GETFONT, 0, 0), sizeof debugger_face, &debugger_face);
@@ -3317,7 +3330,8 @@ static void program_windows_alike(HWND w, const char *model, const WCHAR *code, 
   if (np_theme.dark) np_theme_window(pd.window, 0);
   int row = rows > 3 ? 3 : rows - 1;
   RECT item;
-  SendMessage(pd.list, LB_GETITEMRECT, row, (LPARAM)&item);
+  ListView_EnsureVisible(pd.list, row, FALSE);
+  ListView_GetItemRect(pd.list, row, &item, LVIR_BOUNDS);
   LPARAM at = MAKELPARAM(item.left + 6, (item.top + item.bottom) / 2);
   SendMessage(pd.list, WM_LBUTTONDOWN, MK_LBUTTON, at);
   SendMessage(pd.list, WM_LBUTTONUP, 0, at);
@@ -3330,7 +3344,7 @@ static void program_windows_alike(HWND w, const char *model, const WCHAR *code, 
   save_screen(name, pd.window, 0);
   RECT area;
   GetWindowRect(pd.window, &area);
-  SetWindowPos(pd.window, NULL, 0, 0, 360, 420, SWP_NOMOVE | SWP_NOZORDER);
+  SetWindowPos(pd.window, NULL, 0, 0, np_pm_px(360), np_pm_px(420), SWP_NOMOVE | SWP_NOZORDER);
   program_memory_pump();
   snprintf(name, sizeof name, "win-program-debugger-%s-narrow", model);
   save_screen(name, pd.window, 0);

@@ -3,9 +3,9 @@
  * including when the window is closed. */
 #include "program_translate.h"
 
-enum { PD_LIST=600, PD_PROGRAM, PD_STATUS, PD_HEADER };
+enum { PD_LIST=600, PD_PROGRAM, PD_STATUS };
 static struct {
-  HWND window, list, header, programs, status;
+  HWND window, list, programs, status;
   HFONT font;
   np_mnemonic_fonts mnemonics;
   sim_t *sim;
@@ -14,7 +14,7 @@ static struct {
   char last_status[160], model[64];
   uint64_t version, fetch;
   bool multiple;
-  int fitted;   /* the list width the columns were set for */
+  int quiet;   /* the window itself changes the list */
 } pd;
 
 static void pd_calculator_changed(void) { pd.sim = NULL; }
@@ -22,61 +22,48 @@ static void pd_calculator_changed(void) { pd.sim = NULL; }
 static void pd_add_row(unsigned number,const char *step,const char *name,const char *codes,void *ctx) {
   (void)number;
   WCHAR wide[512];
-  char row[600];
-  snprintf(row,sizeof row,"%s\t%.160s%s\t%s",step,codes,strlen(codes)>160?"…":"",name);
-  np_pm_wide(row,wide,ARRAYSIZE(wide));
-  SendMessageW((HWND)ctx,LB_ADDSTRING,0,(LPARAM)wide);
+  char code[520];
+  snprintf(code,sizeof code,"%.160s%s",codes,strlen(codes)>160?"…":"");
+  LVITEMW item={.mask=LVIF_TEXT,.iItem=INT_MAX,.pszText=L""};
+  int row=(int)SendMessageW((HWND)ctx,LVM_INSERTITEMW,0,(LPARAM)&item);
+  const char *cells[]={step,code,name};
+  for (int i=0;i<3;i++) {
+    np_pm_wide(cells[i],wide,ARRAYSIZE(wide));
+    item.iSubItem=i+1;
+    item.pszText=wide;
+    SendMessageW((HWND)ctx,LVM_SETITEMTEXTW,row,(LPARAM)&item);
+  }
+}
+
+static int pd_selected(void) {return ListView_GetNextItem(pd.list,-1,LVNI_SELECTED);}
+/* No row for -1. */
+static void pd_select(int row) {
+  pd.quiet++;
+  ListView_SetItemState(pd.list,-1,0,LVIS_SELECTED|LVIS_FOCUSED);
+  if (row>=0) {
+    ListView_SetItemState(pd.list,row,LVIS_SELECTED|LVIS_FOCUSED,LVIS_SELECTED|LVIS_FOCUSED);
+    ListView_EnsureVisible(pd.list,row,FALSE);
+  }
+  pd.quiet--;
 }
 
 static void pd_rows(void) {
   HWND list = pd.list;
-  int cursor = (int)SendMessage(list,LB_GETCURSEL,0,0);
-  int top = (int)SendMessage(list,LB_GETTOPINDEX,0,0);
+  int cursor = pd_selected(), top = ListView_GetTopIndex(list);
+  pd.quiet++;
   SendMessage(list,WM_SETREDRAW,FALSE,0);
-  SendMessage(list,LB_RESETCONTENT,0,0);
+  ListView_DeleteAllItems(list);
   int count=np_debug_program_rows(app,pd.program,pd_add_row,list);
   pd.last_status[0]=0;
   SetWindowTextA(pd.status,count<0 ? "Program listing unavailable" : !count ? "No stored steps" : "");
-  if (cursor>=0) SendMessage(list,LB_SETCURSEL,cursor,0);
-  if (top>0) SendMessage(list,LB_SETTOPINDEX,top,0);
+  if (cursor>=0 && cursor<count) pd_select(cursor);
+  if (top>0 && top<count) {   /* from the end, so that this row is the first one shown */
+    ListView_EnsureVisible(list,count-1,FALSE);
+    ListView_EnsureVisible(list,top,FALSE);
+  }
   SendMessage(list,WM_SETREDRAW,TRUE,0);
   InvalidateRect(list,NULL,TRUE);
-}
-
-/* The columns of Program Memory, after one for the marks. The user can drag the edges. */
-static void pd_header_labels(void) {
-  bool hp41=np_progmem_catalog_for(app)==NP_PROGMEM_HP41_CATALOG;
-  HDITEMW item={.mask=HDI_TEXT,.pszText=hp41 ? L"Opcode (hex)" : L"Key code"};
-  SendMessageW(pd.header,HDM_SETITEMW,2,(LPARAM)&item);
-}
-static void pd_header_fit(int width) {
-  HDC dc=GetDC(pd.window);
-  HGDIOBJ old=SelectObject(dc,pd.font);
-  TEXTMETRIC tm;
-  GetTextMetrics(dc,&tm);
-  SelectObject(dc,old);
-  ReleaseDC(pd.window,dc);
-  int widths[3]={40,max(46,5*tm.tmAveCharWidth+2*DB_CELL_PAD+4),0};
-  widths[2]=min(150,max(80,(width-widths[0]-widths[1])/2));
-  int rest=width-widths[0]-widths[1]-widths[2];
-  for (int i=0;i<4;i++) {
-    HDITEMW item={.mask=HDI_WIDTH,.cxy=i<3 ? widths[i] : max(60,rest)};
-    SendMessageW(pd.header,HDM_SETITEMW,i,(LPARAM)&item);
-  }
-}
-/* The list's own width: its border and scroll bar are not part of a row. */
-static void pd_place_list(int x,int y,int width,int height) {
-  HDLAYOUT layout;
-  RECT area={0,0,width,height};
-  WINDOWPOS at={0};
-  layout.prc=&area; layout.pwpos=&at;
-  Header_Layout(pd.header,&layout);
-  int edge=GetSystemMetrics(SM_CXEDGE);
-  MoveWindow(pd.header,x+edge,y,width-2*edge,at.cy,TRUE);
-  MoveWindow(pd.list,x,y+at.cy,width,max(20,height-at.cy),TRUE);
-  RECT rows;
-  GetClientRect(pd.list,&rows);
-  if (rows.right!=pd.fitted) {pd.fitted=rows.right;pd_header_fit(rows.right);}
+  pd.quiet--;
 }
 
 static void pd_rom_entry(unsigned key,const char *name,void *unused) {
@@ -130,7 +117,7 @@ static void pd_refresh(void) {
     CharUpperBuffA(model,(DWORD)strlen(model));
     snprintf(title,sizeof title,"HP-%s Program Debugger",model);
     SetWindowTextA(pd.window,title);
-    pd_header_labels();
+    np_step_list_heading(pd.list,true,np_progmem_catalog_for(app)==NP_PROGMEM_HP41_CATALOG);
     np_progmem_catalog_kind kind=np_progmem_catalog_for(app);
     pd.multiple=kind==NP_PROGMEM_HP41_CATALOG || kind==NP_PROGMEM_HP95C_SLOTS;
     ShowWindow(pd.programs,pd.multiple ? SW_SHOW : SW_HIDE);
@@ -152,11 +139,11 @@ static void pd_refresh(void) {
   }
   if (edited || follow) pd_rows();
   if (moved) {
-    SendMessage(pd.list,LB_SETCURSEL,(int)pd.current.number-1,0);
+    pd_select((int)pd.current.number-1);
     InvalidateRect(pd.list,NULL,FALSE);
   }
-  int row=(int)SendMessage(pd.list,LB_GETCURSEL,0,0);
-  bool has_rows=SendMessage(pd.list,LB_GETCOUNT,0,0)>0;
+  int row=pd_selected();
+  bool has_rows=ListView_GetItemCount(pd.list)>0;
   unsigned actions=np_debug_actions(app,true,row>=0,has_rows);
   for (int i=0;i<7;i++) {
     HWND button=GetDlgItem(pd.window,db_actions[i].id);
@@ -168,9 +155,10 @@ static void pd_refresh(void) {
     char status[160], elapsed[80];
     np_program_elapsed_text(app->sim,elapsed);
     int digits=0;   /* as many as the list shows */
-    WCHAR first[512]=L"";
-    SendMessageW(pd.list,LB_GETTEXT,0,(LPARAM)first);
-    for (const WCHAR *c=first;*c && *c!=L'\t';c++) digits=iswdigit(*c) ? digits+1 : 0;
+    WCHAR first[32]=L"";
+    LVITEMW item={.iSubItem=1,.pszText=first,.cchTextMax=ARRAYSIZE(first)};
+    SendMessageW(pd.list,LVM_GETITEMTEXTW,0,(LPARAM)&item);
+    for (const WCHAR *c=first;*c;c++) digits=iswdigit(*c) ? digits+1 : 0;
     snprintf(status,sizeof status,"%s %0*u%s   %s",active ? "Running at step" : "Step",digits,here.number,
              here.number ? "" : " (top of program)",elapsed);
     if (strcmp(status,pd.last_status)) {
@@ -200,20 +188,11 @@ static LRESULT CALLBACK pd_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
       SendMessage(button,WM_SETFONT,(WPARAM)ui_font,FALSE);
     }
     pd.programs=CreateWindowW(L"COMBOBOX",L"",base|CBS_DROPDOWNLIST|WS_VSCROLL,0,0,1,1,w,(HMENU)PD_PROGRAM,h,NULL);
-    pd.header=CreateWindowExW(0,WC_HEADERW,L"",WS_CHILD|WS_VISIBLE|HDS_HORZ|HDS_FULLDRAG,0,0,1,1,w,(HMENU)PD_HEADER,h,NULL);
-    static const WCHAR *const headers[]={L"",L"Step",L"Key code",L"Mnemonic"};
-    for (int i=0;i<4;i++) {
-      HDITEMW item={.mask=HDI_TEXT|HDI_FORMAT|HDI_WIDTH,.fmt=HDF_LEFT|HDF_STRING,.cxy=60,.pszText=(WCHAR*)headers[i]};
-      SendMessageW(pd.header,HDM_INSERTITEMW,i,(LPARAM)&item);
-    }
-    pd.list=CreateWindowExW(WS_EX_CLIENTEDGE,L"LISTBOX",L"",base|WS_VSCROLL|LBS_HASSTRINGS|LBS_OWNERDRAWFIXED|
-                            LBS_NOTIFY|LBS_NOINTEGRALHEIGHT,0,0,1,1,w,(HMENU)PD_LIST,h,NULL);
+    pd.list=np_step_list_create(w,PD_LIST,true,pd.font,ui_font);
     HWND enable=CreateWindowA("BUTTON","Enable breakpoints",base|BS_AUTOCHECKBOX,0,0,1,1,w,(HMENU)DB_ENABLE,h,NULL);
     pd.status=CreateWindowA("STATIC","",WS_CHILD|WS_VISIBLE|SS_NOPREFIX,0,0,1,1,w,(HMENU)PD_STATUS,h,NULL);
     SendMessage(pd.programs,WM_SETFONT,(WPARAM)ui_font,FALSE);
     SendMessage(enable,WM_SETFONT,(WPARAM)ui_font,FALSE);
-    SendMessage(pd.header,WM_SETFONT,(WPARAM)ui_font,FALSE);
-    SendMessage(pd.list,WM_SETFONT,(WPARAM)pd.font,FALSE);
     SendMessage(pd.status,WM_SETFONT,(WPARAM)ui_font,FALSE);
     pd_refresh();
     SetTimer(w,1,200,NULL);
@@ -222,50 +201,50 @@ static LRESULT CALLBACK pd_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
   case WM_SIZE: {
     RECT area; GetClientRect(w,&area);
     int width=area.right, h=area.bottom;
-    int unit=(width-20)/4;
-    for (int i=0;i<7;i++) MoveWindow(GetDlgItem(w,db_actions[i].id),8+i%4*unit,8+i/4*32,unit-4,28,TRUE);
-    MoveWindow(GetDlgItem(w,DB_ENABLE),8,h-28,155,24,TRUE);
-    MoveWindow(pd.status,8,h-52,width-16,22,TRUE);
-    MoveWindow(pd.programs,8,75,width-16,240,TRUE);
-    int y=pd.multiple ? 106 : 75;
-    pd_place_list(8,y,width-16,max(40,h-y-60));
+    int margin=np_pm_px(8), unit=(width-np_pm_px(20))/4;
+    for (int i=0;i<7;i++)
+      MoveWindow(GetDlgItem(w,db_actions[i].id),margin+i%4*unit,margin+i/4*np_pm_px(32),unit-np_pm_px(4),np_pm_px(28),TRUE);
+    MoveWindow(GetDlgItem(w,DB_ENABLE),margin,h-np_pm_px(28),np_pm_px(155),np_pm_px(24),TRUE);
+    MoveWindow(pd.status,margin,h-np_pm_px(52),width-2*margin,np_pm_px(22),TRUE);
+    MoveWindow(pd.programs,margin,np_pm_px(75),width-2*margin,np_pm_px(240),TRUE);
+    int y=np_pm_px(pd.multiple ? 106 : 75);
+    MoveWindow(pd.list,margin,y,width-2*margin,max(np_pm_px(40),h-y-np_pm_px(60)),TRUE);
+    np_step_list_columns(pd.list,true,pd.multiple,width-2*margin);
     return 0;
   }
-  case WM_GETMINMAXINFO: ((MINMAXINFO*)lp)->ptMinTrackSize=(POINT){360,250};return 0;
+  case WM_GETMINMAXINFO: ((MINMAXINFO*)lp)->ptMinTrackSize=(POINT){np_pm_px(360),np_pm_px(250)};return 0;
   case WM_TIMER: pd_refresh();return 0;
-  case WM_NOTIFY:
-    if (((NMHDR*)lp)->hwndFrom==pd.header &&
-        (((NMHDR*)lp)->code==HDN_ITEMCHANGEDW || ((NMHDR*)lp)->code==HDN_ITEMCHANGEDA)) InvalidateRect(pd.list,NULL,FALSE);
+  case WM_NOTIFY: {
+    const NMLISTVIEW *change=(const NMLISTVIEW*)lp;
+    if (change->hdr.idFrom==PD_LIST && change->hdr.code==LVN_ITEMCHANGED && !pd.quiet &&
+        ((change->uOldState^change->uNewState)&LVIS_SELECTED)) pd_refresh();
     break;
-  case WM_MEASUREITEM: {
-    HDC dc=GetDC(w);HGDIOBJ old=SelectObject(dc,pd.font);
-    TEXTMETRIC tm;GetTextMetrics(dc,&tm);SelectObject(dc,old);ReleaseDC(w,dc);
-    ((MEASUREITEMSTRUCT*)lp)->itemHeight=tm.tmHeight+2;
-    return TRUE;
   }
+  case WM_MEASUREITEM:
+    if (wp!=PD_LIST) break;
+    ((MEASUREITEMSTRUCT*)lp)->itemHeight=np_step_row_height(w,pd.font,ui_font);
+    return TRUE;
   case WM_DRAWITEM: {
     DRAWITEMSTRUCT *d=(DRAWITEMSTRUCT*)lp;
     if (d->CtlID!=PD_LIST) break;
-    WCHAR text[512]=L"";
     sim_program_position at={pd.program,d->itemID+1};
-    if (d->itemID!=(UINT)-1) SendMessageW(pd.list,LB_GETTEXT,d->itemID,(LPARAM)text);
     int mark=app ? sim_program_breakpoint(app->sim,at) : 0;
-    db_step_columns columns={&pd.mnemonics,pd.header};
-    db_marked_row(d,text,at.number && at.program==pd.current.program && at.number==pd.current.number,
-                  mark==1 ? '*' : mark==2 ? '-' : ' ',&columns);
+    db_row_marks(d,at.number && at.program==pd.current.program && at.number==pd.current.number,
+                 mark==1 ? '*' : mark==2 ? '-' : ' ',np_pm_px(12));
+    np_step_draw_cells(d,true,pd.font,&pd.mnemonics);
     return TRUE;
   }
   case WM_COMMAND: {
     int id=LOWORD(wp);
     if (!app || pd.sim!=app->sim) {pd_refresh();return 0;}
     sim_debug_record *r=sim_record_current(app->sim);
-    int row=(int)SendMessage(pd.list,LB_GETCURSEL,0,0);
+    int row=pd_selected();
     sim_program_position target={pd.program,row+1};
     if (id==PD_PROGRAM && HIWORD(wp)==CBN_SELCHANGE) {
       int index=(int)SendMessage(pd.programs,CB_GETCURSEL,0,0);
       pd.program=(unsigned)SendMessage(pd.programs,CB_GETITEMDATA,index,0);
       pd_rows();
-      SendMessage(pd.list,LB_SETCURSEL,pd.current.program==pd.program && pd.current.number ? pd.current.number-1 : 0,0);
+      pd_select(pd.current.program==pd.program && pd.current.number ? (int)pd.current.number-1 : 0);
     } else if (id==DB_ENABLE) r->program_disabled=IsDlgButtonChecked(w,id)!=BST_CHECKED;
     else if (id>=DB_RUN && id<=DB_TOGGLE) {
       if (!IsWindowEnabled(GetDlgItem(w,id))) return 0;
@@ -311,7 +290,9 @@ static void pd_show(HWND owner) {
   /* The frame of Program Memory: sizable, without an icon or minimize and maximize buttons. */
   RECT at;
   GetWindowRect(owner,&at);
-  HWND window=tool_create(owner,NP_UX_PROGRAM_MEMORY,cls.lpszClassName,"Program Debugger",at.left+40,at.top+40,450,530,
+  int x=at.left+40,y=at.top+40,width=450,height=530;
+  np_pm_place(&x,&y,&width,&height);
+  HWND window=tool_create(owner,NP_UX_PROGRAM_MEMORY,cls.lpszClassName,"Program Debugger",x,y,width,height,
                           WS_CLIPCHILDREN,NULL);
   if (window) ShowWindow(window,SW_SHOW);
 }
