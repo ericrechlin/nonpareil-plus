@@ -196,6 +196,27 @@ public class ProgramMemoryCatalogTest {
         assertTrue(java.util.Arrays.toString(MainActivity.progmemCatalog(a.registerHandle())).contains("ALPHA"));
     }
 
+    @Test public void failedListingSnapshotDoesNotOpenPicker() throws Exception {
+        MainActivity a = ActivitySessionTest.prepared("25c").create().start().resume().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        assertEquals(MainActivity.programLoad(a.registerHandle(), "model: 25c\n01  01\n02  13 00\n", true),
+                0, MainActivity.programStatus());
+        Files.createDirectory(a.getCacheDir().toPath().resolve("progmem-export.txt"));
+        a.programMemory.paneContent();
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(a.programMemory,
+                "document", org.robolectric.util.ReflectionHelpers.ClassParameter.from(boolean.class, true));
+        assertNull("picker after incomplete export", org.robolectric.Shadows.shadowOf(a).getNextStartedActivity());
+        assertTrue(a.programMemory.lastMessage.contains("listing"));
+    }
+
+    @Test public void missingRawSnapshotLeavesDestinationAlone() throws Exception {
+        MainActivity a = ActivitySessionTest.prepared("41cv").create().start().resume().get();
+        Path destination = Files.write(a.getFilesDir().toPath().resolve("old.raw"), new byte[]{1,2,3});
+        a.onActivityResult(ProgramMemory.SAVE_RAW, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(destination.toFile())));
+        assertArrayEquals(new byte[]{1,2,3}, Files.readAllBytes(destination));
+        assertNotNull("failure visible without editor", getLatestAlertDialog());
+    }
+
     @Test public void changedProgramOffersDraftForCopy() throws Exception {
         useFrameClock();
         org.robolectric.android.controller.ActivityController<MainActivity> controller =

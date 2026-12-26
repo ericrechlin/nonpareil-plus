@@ -550,7 +550,14 @@ final class ProgramMemory {
  private void document(boolean save,String[] format){
   pendingExport=save?exportBytes(format):null;
   if(save && pendingExport==null){setStatus(command("message",0,""));return;}
-  if(save)try{java.nio.file.Files.write(exportFile().toPath(),pendingExport);}catch(java.io.IOException ex){/* the text in memory still serves */}
+  // Android may reclaim this activity behind the picker. The complete listing must survive it.
+  if(save)try{java.nio.file.Files.write(exportFile().toPath(),pendingExport);}
+  catch(java.io.IOException|SecurityException ex){
+   pendingExport=null;
+   if(exportFile().isFile())exportFile().delete();
+   setStatus("Cannot keep the listing for export. Check available storage and try again.");
+   return;
+  }
   documentView=content;documentIndex=index();
   android.content.Intent intent=new android.content.Intent(save?android.content.Intent.ACTION_CREATE_DOCUMENT:android.content.Intent.ACTION_OPEN_DOCUMENT);
   intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
@@ -608,9 +615,10 @@ final class ProgramMemory {
   try{
    if(result!=android.app.Activity.RESULT_OK || data==null || data.getData()==null)return;
    if(request==SAVE_RAW){
+    byte[] raw=java.nio.file.Files.readAllBytes(rawFile().toPath());
     try(java.io.OutputStream out=activity.getContentResolver().openOutputStream(data.getData(),"wt")){
      if(out==null)throw new java.io.IOException("Cannot open destination.");
-     out.write(java.nio.file.Files.readAllBytes(rawFile().toPath()));
+     out.write(raw);
     }
     setStatus("Saved "+displayName(data.getData())+".");
    }else if(request==SAVE_TEXT){
@@ -646,7 +654,10 @@ final class ProgramMemory {
       importText(MainActivity.decodeProgramListing(bytes.toByteArray()));
     }
    }
-  }catch(java.io.IOException|SecurityException ex){setStatus(ex.getMessage());}
+  }catch(java.io.IOException|SecurityException ex){
+   setStatus(ex.getMessage());
+   if(status==null||!status.isShown())activity.cardMessage(request==OPEN_TEXT?"Cannot open the listing.":"Cannot save the program. Export it again.");
+  }
   finally{pendingExport=null;documentView=null;exportFile().delete();}
  }
  /** The top row, Edit as text | Import, Export, Export all (41 series) | Copy, Paste. */
