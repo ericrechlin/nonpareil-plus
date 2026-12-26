@@ -831,7 +831,7 @@ static native int[] faceRect(long h,int width,int height);
     registerEditor.restoreVisibility();
     applyContinuity();
     if(resumed)programMemory.offerDraft();
-    if(resultWaiting!=null){Runnable waiting=resultWaiting;resultWaiting=null;waiting.run();}
+    deliverWaitingResult();
    }
    if(!cardLibrary.unreadable.isEmpty())message("The card library cannot read:\n"+cardLibrary.unreadable+"\n\nThe files are kept.");
  }
@@ -4651,6 +4651,9 @@ private void installBundle(android.net.Uri uri){
   *  calculator is open, when the calculators are prepared on their own thread (a first start, or
   *  with faceplate pacs installed). It waits here for finishStartup. */
  private Runnable resultWaiting;
+ private void deliverWaitingResult(){
+  if(resultWaiting!=null){Runnable waiting=resultWaiting;resultWaiting=null;waiting.run();}
+ }
  /** Every file picker is opened here: a device can be without one. */
  @Override public void startActivityForResult(Intent intent,int request){
   try{super.startActivityForResult(intent,request);}
@@ -4660,7 +4663,10 @@ private void installBundle(android.net.Uri uri){
   }
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
-  if(handle==0){resultWaiting=()->onActivityResult(request,result,data);return;}
+  // A single BASIC listing can start typing into the ROM without another dialog.
+  if(handle==0||request==REQUEST_HP75_LOAD&&!resumed){
+   resultWaiting=()->onActivityResult(request,result,data);return;
+  }
   finishPaste(false);
   super.onActivityResult(request,result,data);
   if(request==ProgramMemory.OPEN_TEXT || request==ProgramMemory.SAVE_TEXT || request==ProgramMemory.SAVE_RAW){
@@ -4670,7 +4676,11 @@ private void installBundle(android.net.Uri uri){
   if(request==REQUEST_SAVE_PAPER_TEXT){finishPaperExport(result,data,PAPER_TEXT_EXPORT);return;}
   if(result!=RESULT_OK||data==null||data.getData()==null)return;
   if(request>=REQUEST_HP75_MOUNT&&request<=REQUEST_HP75_DOS_OUT){hp75HpilPicked(request,data.getData());return;}
-  if(request==REQUEST_HP75_LOAD){hp75LoadPicked(data.getData());return;}
+  if(request==REQUEST_HP75_LOAD){
+   if(hp75Pod(handle)==-1||!running(handle))message("Resume the HP-75 before loading a program.");
+   else hp75LoadPicked(data.getData());
+   return;
+  }
   if(request==110){installBundle(data.getData());return;}
   try {
    if(request==REQUEST_SAVE_STATE||request==REQUEST_OPEN_STATE){statePicked(request,data.getData());return;}
@@ -4776,7 +4786,7 @@ private void batteryWatch(boolean on){
  applySystemBars();
  resumed=true;
  tickLast=System.nanoTime();
- if(handle!=0){applyBeepPreference();pause(handle,paused);view.active=true;view.invalidate();applyContinuity();programMemory.offerDraft();}
+ if(handle!=0){applyBeepPreference();pause(handle,paused);view.active=true;view.invalidate();applyContinuity();programMemory.offerDraft();deliverWaitingResult();}
  android.view.Choreographer.getInstance().postFrameCallback(frameCallback);
 }
 /** The system Back button leaves a tool page (the

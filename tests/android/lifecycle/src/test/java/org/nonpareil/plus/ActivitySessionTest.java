@@ -179,6 +179,18 @@ public class ActivitySessionTest {
         }
     }
 
+    @Test public void hp75ProgramPickedBeforeResume() throws Exception {
+        ActivityController<MainActivity> c = hp75(MainActivity.HP75_DISC);
+        MainActivity a = c.get();
+        Path file = Files.write(a.getFilesDir().toPath().resolve("HELLO.bas"),
+                "10 DISP 42\n20 END\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        c.pause();
+        a.onActivityResult(MainActivity.REQUEST_HP75_LOAD, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(file.toFile())));
+        c.resume();
+        command75(a, "RUN 'HELLO'");
+        assertEquals("42", lcd75(a));
+    }
+
     private static void fromFile(HP41Modules modules, int port) {
         Spinner choice = modules.choices[port - 1];
         choice.setSelection(choice.getCount() - 1);
