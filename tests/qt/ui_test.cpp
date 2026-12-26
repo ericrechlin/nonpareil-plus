@@ -2526,6 +2526,36 @@ static void checkOpenOwnState(const QString &root) {
 // A program file dropped on the HP-75 is loaded into it (and ignored by the others); --console starts paused with the debugger open;
 // --debug-pacs adds the faceplate pack report to About.
 static void checkLaunchExtras(const QString &root) {
+  {   // Export completes the suffix after the picker checked the name as typed.
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openFresh(catalogPath("/41cv/41cv.kml")), "no HP-41CV for export");
+    QTemporaryDir dir;
+    const QString typed = dir.filePath("work.v1");
+    for (const QString &suffix : {QString(".lod"), QString(".d41")}) {
+      QFile old(typed + suffix);
+      CHECK(old.open(QIODevice::WriteOnly) && old.write("keep") == 4, "could not prepare the existing export");
+      old.close();
+      bool asked = false;
+      QTimer answer;
+      QObject::connect(&answer, &QTimer::timeout, [&] {
+        if (auto *dialog = qobject_cast<QFileDialog *>(QApplication::activeModalWidget())) {
+          auto *field = dialog->findChild<QLineEdit *>("fileNameEdit");
+          if (!field) { dialog->reject(); return; }
+          field->setText(typed);
+          QMetaObject::invokeMethod(dialog, "accept");
+        } else if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+          asked = box->text().contains(old.fileName().section('/', -1)) && box->button(QMessageBox::No);
+          if (asked) box->button(QMessageBox::No)->click(); else box->reject();
+        }
+      });
+      answer.start(20);
+      g_expectSettings = true;   // the timer here answers both the picker and the question
+      w.action(suffix == ".lod" ? "Export V41 Configuration..." : "Export HP-41 DM41 Dump...")->trigger();
+      g_expectSettings = false;
+      CHECK(asked && old.open(QIODevice::ReadOnly) && old.readAll() == "keep", "unconfirmed replacement of %s", qPrintable(old.fileName()));
+    }
+  }
   const QString p75 = catalogPath("/75c-adaptive/75c.kml"), p15 = catalogPath("/15c-adaptive/15c.kml"), p41 = catalogPath("/41cv/41cv.kml");
   CHECK(!p75.isEmpty() && !p15.isEmpty(), "the HP-75 and HP-15C faces are needed");
   if (p75.isEmpty() || p15.isEmpty()) return;

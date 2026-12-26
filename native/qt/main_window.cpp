@@ -2290,7 +2290,10 @@ void MainWindow::exportV41() {
   if (!face_->app()) return;
   QString path = QFileDialog::getSaveFileName(this, tr("Export V41 Configuration"), QString(), tr("V41 configuration (*.lod)"));
   if (path.isEmpty()) return;
-  if (!path.endsWith(".lod", Qt::CaseInsensitive)) path += ".lod";
+  if (!path.endsWith(".lod", Qt::CaseInsensitive)) {
+    path += ".lod";
+    if (!mayReplace(path)) return;
+  }
   exportLod(path);
 }
 
@@ -2380,7 +2383,10 @@ void MainWindow::exportDump() {
   if (!face_->app()) return;
   QString path = QFileDialog::getSaveFileName(this, tr("Export HP-41 DM41 Dump"), QString(), tr("DM41 dump (*.d41)"));
   if (path.isEmpty()) return;
-  if (!path.endsWith(".d41", Qt::CaseInsensitive)) path += ".d41";
+  if (!path.endsWith(".d41", Qt::CaseInsensitive)) {
+    path += ".d41";
+    if (!mayReplace(path)) return;
+  }
   exportDumpFile(path);
 }
 
