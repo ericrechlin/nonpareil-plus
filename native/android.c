@@ -645,13 +645,8 @@ JNIEXPORT jstring JNICALL JNI(programLibraryPreview)(JNIEnv *e, jclass c, jlong 
 /* Program Memory (native/program_memory.h): the step
    viewer/editor, as the Win32 Tools window and the web Programs tab.
    progmemRead returns the bridge rows ("NN\tcodes\tmnemonic[\tu]"); its
-   status and message come back through progmemStatus/progmemMessage.
-   progmemMnemonic names one step's codes; progmemMnemonicChoices supplies
-   the ROM-verified picker rows; progmemShift renumbers absolute
-   branch targets after an edit ("ok", rows) or ("error", message);
-   progmemApply parses the rows, snapshots the state to path, keys the
-   program in through the calculator's keyboard and restores the snapshot
-   when the readback verification fails. */
+   status and message come back through progmemStatus/progmemMessage. The
+   program editor (programEditor) changes the steps. */
 static np_progmem_report android_progmem_result;
 JNIEXPORT jboolean JNICALL JNI(progmemSupported)(JNIEnv *e, jclass c, jlong h) {
   np_app *a = (np_app *)(intptr_t)h;
@@ -685,13 +680,6 @@ JNIEXPORT jobjectArray JNICALL JNI(progmemCatalog)(JNIEnv *e, jclass c, jlong h)
   free(programs);
   return result;
 }
-JNIEXPORT jstring JNICALL JNI(progmemView)(JNIEnv *e, jclass c, jlong h, jint index) {
-  if (index < 0) return NULL;
-  char *text = np_progmem_view((np_app *)(intptr_t)h, (size_t)index);
-  jstring result = text ? latin1_string(e, text) : NULL;
-  free(text);
-  return result;
-}
 JNIEXPORT jstring JNICALL JNI(progmemHp55ShiftLabel)(JNIEnv *e, jclass c,
                                                     jstring codes, jstring previous) {
   if (!codes || !previous) return NULL;
@@ -703,42 +691,6 @@ JNIEXPORT jstring JNICALL JNI(progmemHp55ShiftLabel)(JNIEnv *e, jclass c,
   if (shift) (*e)->ReleaseStringUTFChars(e, previous, shift);
   (*e)->ReleaseStringUTFChars(e, codes, code);
   return formatted ? utf8_string(e, label) : NULL;
-}
-JNIEXPORT jobjectArray JNICALL JNI(progmemMnemonicChoices)(JNIEnv *e, jclass c, jlong h) {
-  np_app *a = (np_app *)(intptr_t)h;
-  const char *model = np_active_model(a);
-  size_t count = np_progmem_mnemonic_catalog_count(model);
-  if (!count) return NULL;
-  jclass cls = (*e)->FindClass(e, "java/lang/String");
-  if (!cls) return NULL;
-  jobjectArray choices = (*e)->NewObjectArray(e, (jsize)count, cls, NULL);
-  if (!choices) return NULL;
-  for (size_t i = 0; i < count; i++) {
-    np_progmem_step step;
-    if (!np_progmem_mnemonic_catalog_step(model, i, &step)) return NULL;
-    char row[128];
-    size_t used = (size_t)snprintf(row, sizeof row, "%zu\t", i + 1);
-    for (int k = 0; k < step.count; k++)
-      used += (size_t)snprintf(row + used, sizeof row - used, "%s%s",
-                               k ? " " : "", step.code[k]);
-    snprintf(row + used, sizeof row - used, "\t%s%s", step.mnemonic, step.user ? "\tu" : "");
-    jstring value = utf8_string(e, row);
-    if (!value) return NULL;
-    (*e)->SetObjectArrayElement(e, choices, (jsize)i, value);
-    (*e)->DeleteLocalRef(e, value);
-    if ((*e)->ExceptionCheck(e)) return NULL;
-  }
-  return choices;
-}
-JNIEXPORT jstring JNICALL JNI(progmemCaps)(JNIEnv *e, jclass c, jlong h) {
-  np_app *a = (np_app *)(intptr_t)h;
-  static char text[256];
-  text[0] = 0;
-  np_progmem_caps caps;
-  if (a && a->kml && np_progmem_caps_for(np_active_model(a), &caps) && caps.supported)
-    snprintf(text, sizeof text, "%d\t%s\t%s", caps.max_steps, caps.branches,
-             caps.note);
-  return (*e)->NewStringUTF(e, text);
 }
 static void progmem_editor_rows(np_progmem_program *program, char *rows, size_t size) {
   if (np_progmem_mnemonic_catalog_count(program->model))
@@ -764,66 +716,6 @@ JNIEXPORT jint JNICALL JNI(progmemStatus)(JNIEnv *e, jclass c) {
   return android_progmem_result.status;
 }
 JNIEXPORT jstring JNICALL JNI(progmemMessage)(JNIEnv *e, jclass c) {
-  return (*e)->NewStringUTF(e, android_progmem_result.message);
-}
-JNIEXPORT jstring JNICALL JNI(progmemMnemonic)(JNIEnv *e, jclass c, jlong h,
-                                               jstring codes) {
-  np_app *a = (np_app *)(intptr_t)h;
-  const char *utf = (*e)->GetStringUTFChars(e, codes, NULL);
-  const char *tokens[NP_PROG_MAX_CODES];
-  char buf[64];
-  char mnemonic[72] = "";
-  int count = 0;
-  if (utf && a && a->kml) {
-    snprintf(buf, sizeof buf, "%s", utf);
-    for (char *t = strtok(buf, " ,"); t && count < NP_PROG_MAX_CODES;
-         t = strtok(NULL, " ,"))
-      tokens[count++] = t;
-    np_progmem_mnemonic(np_active_model(a), tokens, count, mnemonic, sizeof mnemonic);
-  }
-  if (utf) (*e)->ReleaseStringUTFChars(e, codes, utf);
-  return (*e)->NewStringUTF(e, mnemonic);
-}
-JNIEXPORT jobjectArray JNICALL JNI(progmemShift)(JNIEnv *e, jclass c, jlong h,
-                                                 jstring text, jint at, jint delta) {
-  static np_progmem_program program;
-  static char rows[NP_PROG_MAX_STEPS * 96];
-  const char *utf = (*e)->GetStringUTFChars(e, text, NULL);
-  char error[256] = "";
-  np_app *a = (np_app *)(intptr_t)h;
-  bool ok = utf && a && a->kml &&
-            np_progmem_parse_rows(np_active_model(a), utf, &program, error, sizeof error) &&
-            np_progmem_shift_branches(np_active_model(a), program.step, program.count,
-                                      at, delta, error, sizeof error);
-  if (utf) (*e)->ReleaseStringUTFChars(e, text, utf);
-  if (ok) {
-    progmem_editor_rows(&program, rows, sizeof rows);
-    const char *fields[2] = {"ok", rows};
-    return strings(e, fields, 2);
-  }
-  const char *fields[2] = {"error", error[0] ? error : "cannot edit these steps"};
-  return strings(e, fields, 2);
-}
-JNIEXPORT jstring JNICALL JNI(progmemApply)(JNIEnv *e, jclass c, jlong h,
-                                            jstring text, jstring path) {
-  static np_progmem_program program;
-  const char *utf = (*e)->GetStringUTFChars(e, text, NULL);
-  const char *state = (*e)->GetStringUTFChars(e, path, NULL);
-  char error[256];
-  memset(&android_progmem_result, 0, sizeof android_progmem_result);
-  android_progmem_result.status = NP_PROG_UNSUPPORTED;
-  snprintf(android_progmem_result.message, sizeof android_progmem_result.message,
-           "No calculator is loaded.");
-  if (utf && state &&
-      np_progmem_parse_rows("", utf, &program, error, sizeof error))
-    np_progmem_apply((np_app *)(intptr_t)h, &program, state, &android_progmem_result);
-  else if (utf && state) {
-    android_progmem_result.status = NP_PROG_BAD_CODE;
-    snprintf(android_progmem_result.message, sizeof android_progmem_result.message,
-             "%s", error);
-  }
-  if (utf) (*e)->ReleaseStringUTFChars(e, text, utf);
-  if (state) (*e)->ReleaseStringUTFChars(e, path, state);
   return (*e)->NewStringUTF(e, android_progmem_result.message);
 }
 
@@ -1459,7 +1351,6 @@ JNIEXPORT void JNICALL JNI(setSaved)(JNIEnv *e, jclass c, jlong h) {
 JNIEXPORT jboolean JNICALL JNI(running)(JNIEnv *e, jclass c, jlong h) {
   return sim_running(((np_app *)(intptr_t)h)->sim);
 }
-
 
 JNIEXPORT jboolean JNICALL JNI(breakpoint)(JNIEnv *e, jclass c, jlong h,
                                            jint address, jboolean set) {
@@ -2460,28 +2351,6 @@ JNIEXPORT jstring JNICALL JNI(progmemExportText)(JNIEnv *e, jclass c, jlong h, j
   jstring value = listing ? utf8_string(e, listing) : NULL;
   free(listing);
   return value;
-}
-
-JNIEXPORT jstring JNICALL JNI(progmemImportText)(JNIEnv *e, jclass c, jlong h, jint index,
-                                                 jstring input) {
-  np_app *a = (np_app *)(intptr_t)h;
-  static np_progmem_program draft;
-  static char rows[NP_PROG_MAX_STEPS * 160];
-  const char *s = input ? (*e)->GetStringUTFChars(e, input, NULL) : NULL;
-  bool catalog = np_progmem_catalog_for(a) != NP_PROGMEM_NO_CATALOG;
-  char error[256] = "Cannot import listing.";
-  bool ok = a && a->kml && s &&
-            (catalog ? np_progmem_import_catalog(a, index, s, error, sizeof error)
-                     : np_progmem_import_listing(np_active_model(a), s, &draft, error, sizeof error));
-  if (s)
-    (*e)->ReleaseStringUTFChars(e, input, s);
-  android_progmem_result.status = ok ? NP_PROG_OK : NP_PROG_BAD_CODE;
-  if (!ok)
-    return utf8_string(e, error);
-  rows[0] = 0;
-  if (!catalog)
-    np_progmem_rows(&draft, rows, sizeof rows);
-  return utf8_string(e, rows);
 }
 
 JNIEXPORT jlong JNICALL JNI(newProgramEditor)(JNIEnv *e, jclass c) {

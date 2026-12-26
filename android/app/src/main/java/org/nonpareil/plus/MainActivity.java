@@ -134,21 +134,14 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean progmemSupported(long h);
  static native boolean progmemReadOnly(long h);
  static native String[] progmemCatalog(long h);
- static native String progmemView(long h,int index);
- static native String progmemCaps(long h);
  static native String progmemRead(long h);
  static native int progmemStatus();
  static native String progmemExportText(long h,int index,String rows);
  static native long newProgramEditor();
  static native void closeProgramEditor(long editor);
  static native String programEditor(long editor,long h,String command,int row,String value);
- static native String progmemImportText(long h,int index,String text);
  static native String progmemMessage();
- static native String progmemMnemonic(long h,String codes);
- static native String[] progmemMnemonicChoices(long h);
  static native String progmemHp55ShiftLabel(String codes,String previous);
- static native String[] progmemShift(long h,String rows,int at,int delta);
- static native String progmemApply(long h,String rows,String statePath);
  /* Back labels from the core (native/back_label.h, back_diagram.c), as on Win32. */
  static native boolean backDiagramAvailable(String model);
  static native int[] backDiagram(String model);
