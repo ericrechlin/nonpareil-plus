@@ -106,6 +106,24 @@ int main(int argc,char**argv) {
     CHECK(np_state_restore(a,argv[2]));r=regs(a);sim_advance(a->sim,1);
     CHECK(r->sw[2]>=2 && r->sw[2]<4);
   }
+  /* Save a countdown with eight seconds left. Open thirteen seconds and
+     one full stopwatch day later, already counting up from zero. */
+  digits(r->a,0x800);op(a,6);op(a,8);op(a,13);
+  CHECK(np_state_save(a,argv[2]));
+  doc=xmlReadFile(argv[2],NULL,XML_PARSE_NONET);CHECK(doc);
+  if(doc) {
+    char older[32];snprintf(older,sizeof older,"%llx",(unsigned long long)(r->sw_saved_at_us-86413000000LL));
+    poison_register(xmlDocGetRootElement(doc),"sw_saved_at_us",older);
+    CHECK(xmlSaveFile(argv[2],doc)>0);xmlFreeDoc(doc);
+    CHECK(np_state_restore(a,argv[2]));r=regs(a);
+    unsigned beeps=r->beep_count;
+    sim_advance(a->sim,1);
+    CHECK(!r->sw_decrement && r->sw[2]==5 && r->sw[3]==0 && r->beep_count==beeps+1);
+    r->clock_offset_us+=1000000;
+    sim_advance(a->sim,1);
+    CHECK(r->sw[2]==6 && r->beep_count==beeps+1);
+    r->sw_started=false;
+  }
   sim_debug_record *record=sim_record_open(a->sim);
   CHECK(record);
   record->event_mask=SIM_WATCH_WAKE;

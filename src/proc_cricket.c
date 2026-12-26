@@ -485,11 +485,11 @@ static void refresh_stopwatch (sim_t *sim, cricket_cpu_reg_t *r)
 			         : REG (sw_base) + elapsed;
   if (REG (sw_decrement) && t <= 0)
     {
-      /* countdown expired: beep, then run up from zero */
+      /* Even after a pause, count up from the deadline itself. */
       REG (sw_decrement) = false;
+      REG (sw_anchor) += REG (sw_base) / 100.0;
       REG (sw_base) = 0;
-      REG (sw_anchor) = watch_seconds (sim, r);
-      t = 0;
+      t = -t;
       cricket_beep (sim);
     }
   /* Original Owner's Guide p.25: running stopwatch wraps at 24h;
