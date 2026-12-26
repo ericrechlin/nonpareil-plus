@@ -142,6 +142,35 @@ static void counts_41(const char *assets, const char *file) {
   np_close(b);
 }
 
+/* An alarm of the HP-41CX starts a program after the save, without a key. Until then nothing changes, nor by the clock in the display. */
+static void alarm_41(const char *assets) {
+  static const uint8_t program[] = {   /* LBL "CNT", 1, +, GTO "CNT"; LBL "SET", "^^CNT", 0, ENTER, ENTER, TIME, .001, HMS+, XYZALM, RTN */
+      0xc0, 0x00, 0xf4, 0x00, 'C', 'N', 'T', 0x11, 0x40, 0x1d, 0xf3, 'C', 'N', 'T',
+      0xc0, 0x00, 0xf4, 0x00, 'S', 'E', 'T', 0xf5, 0x5e, 0x5e, 'C', 'N', 'T', 0x10, 0x83, 0x83, 0xa6, 0x9c,
+      0x1a, 0x10, 0x10, 0x11, 0x49, 0xa6, 0x9d, 0x85, 0xc0, 0x00, 0x0d};
+  static np_script_report started;
+  np_app *a = model(assets, "41cx");
+  if (!a) return;
+  check(np_hp41_import_raw_bytes(a, program, sizeof program), "41cx", "the programs do not load");
+  np_script_run(a, "model: 41cx\nxeq: CLOCK\n", &started);
+  run(a, 3);
+  np_set_saved(a);
+  run(a, 5);
+  check(started.status == NP_PROG_OK && !np_changed(a), "41cx", "changed by the clock in the display");
+  type(a, "\b");
+  np_script_run(a, "model: 41cx\nxeq: SET\n", &started);
+  check(started.status == NP_PROG_OK, "41cx", started.message);
+  run(a, 3);
+  np_set_saved(a);
+  run(a, 2);
+  check(!np_changed(a), "41cx", "changed before its alarm is due");
+  run(a, 25);
+  printf("the HP-41CX's alarm program has counted to %g [%s]\n", running_41_count(a), np_display_text(a));
+  check(running_41_count(a) >= 20, "41cx", "the alarm starts no program");
+  check(np_changed(a), "41cx", "a program that an alarm started does not count");
+  np_close(a);
+}
+
 int main(int argc, char **argv) {
   if (argc != 3) return 2;
   char path[2048];
@@ -159,6 +188,7 @@ int main(int argc, char **argv) {
   for (unsigned i = 0; i < sizeof programs / sizeof *programs; i++) counts(argv[1], programs[i], argv[2]);
 
   counts_41(argv[1], argv[2]);
+  alarm_41(argv[1]);
 
   char kml[2048], rom[2048];
   snprintf(kml, sizeof kml, "%s/faceplates/41cx-adaptive/41cx.kml", argv[1]);

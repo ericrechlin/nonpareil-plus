@@ -589,6 +589,15 @@ static bool runs_on(np_app *a) {
   uint64_t on = 0;
   return awake >= 0 && sim_read_register(a->sim, cpu, awake, 0, &on) && on;
 }
+/* A program that an HP-41's alarm started after the last save changes the calculator as a key does. The operating system
+   keeps S13 up while a program runs; the clock in the display and an alarm that only beeps leave it down. */
+static void alarm_started(np_app *a) {
+  if (!a->used || sim_changed(a->sim) || calcdef_get_platform(sim_get_calcdef(a->sim)) != PLATFORM_COCONUT || !runs_on(a)) return;
+  chip_t *cpu = sim_get_next_chip(a->sim, NULL);
+  int flags = sim_find_register(a->sim, cpu, (char *)"s");
+  uint64_t s = 0;
+  if (flags >= 0 && sim_read_register(a->sim, cpu, flags, 0, &s) && (s >> 13 & 1)) sim_set_changed(a->sim, true);
+}
 bool np_used(const np_app *a) { return a && (a->used || (a->sim && sim_changed(a->sim))); }
 bool np_blank(const np_app *a) {
   return a && a->sim && !np_used(a) && np_overlay_choice(a) == -1 && !sim_breakpoint_count(a->sim) && sim_breakpoints_enabled(a->sim);
@@ -1754,6 +1763,7 @@ static void tick_run(np_app *a, double seconds);
 void np_tick(np_app *a, double seconds) {
   if (a) a->input_time = 0;   /* its press met no key of the HP-75C */
   tick_run(a, seconds);
+  if (a && a->sim) alarm_started(a);
   /* again after the slice ran: a clock prompt or EDIT prompt it brought is
      answered before anything paints it */
   if (a && isfinite(seconds) && seconds > 0 && np_is_hp75(a))

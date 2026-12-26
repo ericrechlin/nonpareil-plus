@@ -252,7 +252,7 @@ bool np_used(const np_app *a);
 /* Nothing in it that a state file would keep: unused, no overlay chosen and no breakpoint set. */
 bool np_blank(const np_app *a);
 /* Whether the calculator was changed since it was opened or last saved, by the user (sim_changed in proc.h) or by a
-   program that was running then (np_set_saved). A new calculator is unchanged. The program that restores a state or
+   program that was running then (np_set_saved) or that an HP-41's alarm started since. A new calculator is unchanged. The program that restores a state or
    saves one for the user clears it: the core cannot tell such a save from a copy it makes for itself. */
 bool np_changed(const np_app *a);
 void np_set_changed(np_app *a, bool changed);
