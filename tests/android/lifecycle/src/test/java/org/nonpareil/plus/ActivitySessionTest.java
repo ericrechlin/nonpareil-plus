@@ -332,6 +332,25 @@ public class ActivitySessionTest {
         assertTrue("port 3 after document result: " + ports[8], ports[8].contains("82143A"));
     }
 
+    @Test public void failedQuietSaveRetriesWithNoMoreInput() throws Exception {
+        MainActivity a = prepared("41cv").create().start().resume().get();
+        Path files = a.getFilesDir().toPath(), session = Files.createDirectory(files.resolve("41cv.nst"));
+        MainActivity.pause(a.registerHandle(), true);
+        MainActivity.memoryAction(a.registerHandle(), 5, 0, 0, "QUIET");
+        QuietSave quiet = ReflectionHelpers.getField(a, "quiet");
+        String shown = new String(MainActivity.displayText(a.registerHandle()), java.nio.charset.StandardCharsets.UTF_8);
+        quiet.due(0, a.registerHandle(), shown);
+        quiet.input(0);
+        long second = 1000000000L;
+        ReflectionHelpers.callInstanceMethod(a, "saveQuietly", ReflectionHelpers.ClassParameter.from(long.class, second));
+        assertTrue((Boolean) ReflectionHelpers.getField(a, "quietFailed"));
+        Files.delete(session);
+        assertFalse("retry delayed", quiet.due(2 * second, a.registerHandle(), shown));
+        assertTrue("idle work retried", quiet.due(12 * second, a.registerHandle(), shown));
+        ReflectionHelpers.callInstanceMethod(a, "saveQuietly", ReflectionHelpers.ClassParameter.from(long.class, 12 * second));
+        assertEquals("QUIET", savedAlpha(files.resolve("faceplates/41cv-adaptive/41cv.kml"), session));
+    }
+
     @Test public void failedBackSaveCanExportRetryOrLeave() throws Exception {
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));

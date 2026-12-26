@@ -1436,7 +1436,6 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   if(pasteActive||view.keyWaiting())return;
   boolean held=!inputsIdle(handle);
   if(!quiet.free(now,held))return;
-  quiet.saved(now);
   long started=System.nanoTime();
   boolean ok=held?stateHeld(handle,statePath()):state(handle,statePath(),true);
   int paper=paperRevision(handle);
@@ -1444,7 +1443,7 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
    ok=savePaper(model);
    if(ok){quietPaperHandle=handle;quietPaper=paper;}
   }
-  if(ok)savedReplacement();
+  if(ok){quiet.saved(now);savedReplacement();}else quiet.failed(now);
   if(!ok&&!quietFailed)Toast.makeText(this,"Cannot save the calculator. The previous state file was preserved.",Toast.LENGTH_LONG).show();
   quietFailed=!ok;
   android.util.Log.i("Nonpareil","quiet save "+model+" "+(System.nanoTime()-started)/100000/10.0+" ms"+(held?" key down":"")+(ok?"":" failed"));
