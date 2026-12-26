@@ -29,8 +29,9 @@ static const step_firmware firmware[] = {
   {"34c", STEP_34, 210, {0x71d}, {0x1b4}, 1, 0x431},
   {"38e", STEP_38E, 99, {0xaf1}, {0x1d5}, 0, 0xbf},
   {"38c", STEP_38C, 99, {0x7b2}, {0x12d}, 1, 0x450},
-  /* 95C: get_inst after the keyboard-stop checkpoint, and the idle loop. */
-  {"95C", STEP_95, 200, {00342}, {00045}, 0, 00165},
+  /* 95C: get_inst after the keyboard-stop checkpoint. The idle address of the 67, 95C and 97 is in the loop that waits for a
+   * key, after the branch for PAUSE. */
+  {"95C", STEP_95, 200, {00342}, {00045}, 0, 00170},
   {"10C", STEP_10, 79, {0x1b8}, {0x2dd}},
   {"12C", STEP_12, 99, {0x215}, {0x3f1}},
   {"12C-improved", STEP_12, 99, {0x215}, {0x3f1}},
@@ -40,8 +41,8 @@ static const step_firmware firmware[] = {
   {"16C-extended", STEP_11, 999, {0x831}, {0x0e1}},
   {"25", STEP_25, 49, {01757}, {00351}, 0, 0x1e2},
   {"25c", STEP_25, 49, {01757}, {00351}, 0, 0x1e2},
-  {"67", STEP_TOPCAT, 224, {00355}, {00045}, 0, 0x77},
-  {"97", STEP_TOPCAT, 224, {00340}, {00045}, 0, 0x7a},
+  {"67", STEP_TOPCAT, 224, {00355}, {00045}, 0, 0x7b},
+  {"97", STEP_TOPCAT, 224, {00340}, {00045}, 0, 0x80},
   {"15C", STEP_15C, 448, {0x082c,0x0d4f}, {0x101,0x265}},
   {"15C-CE", STEP_15C, 672, {0x082c,0x0d4f}, {0x101,0x265}},
   {"15C-192", STEP_15C, 1344, {0x082c,0x0d4f}, {0x101,0x265}},
@@ -314,7 +315,8 @@ static unsigned program_depth(sim_t *sim, const step_firmware *f) {
     }
     return depth;
   }
-  case STEP_11: return extended_depth(sim,0xff);
+  /* Four levels, all in one register. The next one has the seed of RAN# on the HP-11C and other data on the 16C. */
+  case STEP_11: return packed_depth(ram(sim,0xff) >> 12,12);
   case STEP_15C: return extended_depth(sim,0x17);
   case STEP_34: return extended_depth(sim,0x2f);
   case STEP_33: return packed_depth((ram(sim,8) >> 20) & 0xffffff,8);
@@ -389,7 +391,10 @@ unsigned sim_debug_user_step_hit(sim_t *sim, addr_t pc) {
 bool sim_program_observe(sim_t *sim, addr_t pc) {
   sim_debug_record *r = sim_record_current(sim);
   if (!r->step_firmware) return false;
-  if (pc == r->step_firmware->idle && r->program_executing) {
+  /* The program has ended when the firmware waits for a key. The other bank of the HP-34C and 38C has a part of the
+   * arithmetic at that address. */
+  if (pc == r->step_firmware->idle && r->program_executing &&
+      sim_effective_rom_bank(sim,pc) == r->step_firmware->bank) {
     r->follow_idle_pointer = !r->single_dispatch;
     r->idle_pointer = position(sim,r->step_firmware,false);
     if (!r->resume_sst) sim_program_time_stop(sim);
