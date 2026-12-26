@@ -263,6 +263,7 @@ private:
   QString takeKept();
   QStringList unopened_;       // this calculator's own files that hold a state it was not opened from
   bool stateAsked_ = false;
+  virtual QString backupStamp() const { return QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz"); }
   bool keepReplaced(const QString &model, const QString &opening, QString *copy) const;
   void pruneReplaced(const QString &model, const QString &opened, const QString &made) const;
   void tellLeftOut(const QString &title);   // the message when a restore left a module out

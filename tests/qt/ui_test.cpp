@@ -2244,7 +2244,12 @@ static void checkReplacedInFront(const QString &root) {
   }
   // The import of a DM41 dump replaces the memory too. One that cannot be read changes nothing and leaves no copy.
   {
-    npq::MainWindow w(root);
+    class SameTime : public npq::MainWindow {
+    public:
+      using MainWindow::MainWindow;
+      QString stamp = "20261201-123456789";
+      QString backupStamp() const override { return stamp; }
+    } w(root);
     w.show();
     const QString p41 = catalogPath("/41cv/41cv.kml"), dump = files.path() + "/other.d41", bad = files.path() + "/bad.d41";
     const QDir folder = QFileInfo(w.autosavePath("41cv")).dir();
@@ -2265,11 +2270,22 @@ static void checkReplacedInFront(const QString &root) {
     QTimer closer;
     QObject::connect(&closer, &QTimer::timeout, [] { if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) box->close(); });
     closer.start(20);
+    // Another backup already has this millisecond's name, e.g. after a clock change.
+    const QString old = folder.filePath("41cv-saved-" + w.backupStamp() + ".nst");
+    const QString state = files.filePath("session.nst");
+    CHECK(QFile::copy(w.autosavePath("41cv"), state), "no second state");
+    for (bool dm41 : {false, true}) {
+      CHECK(QFile::copy(other, old), "could not prepare the earlier backup");
+      const bool opened = dm41 ? w.importDumpFile(bad) : w.openDocument(state);
+      CHECK(!opened && bytes(old) == bytes(other), "%s removed or replaced an earlier backup", dm41 ? "DM41 import" : "Open State");
+      QFile::remove(old);
+    }
     CHECK(!w.importDumpFile(bad) && display(w.face()).contains("789") && copies().isEmpty(), "a bad dump: '%s', %d copies", qPrintable(display(w.face())), int(copies().size()));
     CHECK(w.importDumpFile(dump) && copies().size() == 1, "%d copies after the import", int(copies().size()));
     closer.stop();
     g_expectSettings = false;
     for (QMessageBox *box : w.findChildren<QMessageBox *>()) delete box;
+    w.stamp = "20261201-123456790";   // opening the copy keeps a new backup of its own
     CHECK(w.openDocument(folder.filePath(copies().value(0))) && display(w.face()).contains("789"), "the copy shows '%s'", qPrintable(display(w.face())));
     npq_set_saved(w.face()->app());
     for (const QString &old : copies()) QFile::remove(folder.filePath(old));

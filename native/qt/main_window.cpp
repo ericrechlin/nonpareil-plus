@@ -2349,9 +2349,13 @@ bool MainWindow::importDumpFile(const QString &path) {
   QString kept;
   if (face_->app() && (npq_used(face_->app()) || !latestState(model).isEmpty())) {
     const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
-    kept = folder.filePath(model + "-saved-" + QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz") + ".nst");
-    if (!QDir().mkpath(folder.path()) || !npq_state_save(face_->app(), kept.toUtf8().constData())) {
-      QFile::remove(kept);
+    kept = folder.filePath(model + "-saved-" + backupStamp() + ".nst");
+    // State saving replaces its destination. Reserve a new name before using it.
+    QFile backup(kept);
+    const bool created = QDir().mkpath(folder.path()) && backup.open(QIODevice::WriteOnly | QIODevice::NewOnly);
+    if (created) backup.close();
+    if (!created || !npq_state_save(face_->app(), kept.toUtf8().constData())) {
+      if (created) QFile::remove(kept);
       error(tr("DM41 import"), tr("Cannot keep the state of the HP-%1. Check the free space.").arg(model.toUpper()));
       return false;
     }
@@ -2416,7 +2420,6 @@ bool MainWindow::openDocument(const QString &path) {
     const bool others = npq_state_calculator(path.toUtf8().constData(), stateKml, sizeof stateKml) &&
                         npq_kml_model(stateKml, stateModel, sizeof stateModel) && front != stateModel;
     if (face_->app() && !others && !keepReplaced(front, path, &kept)) {
-      if (!kept.isEmpty()) QFile::remove(kept);
       error(tr("Open State"), tr("Cannot keep the state of the HP-%1. Check the free space.").arg(front.toUpper()));
       return false;
     }
@@ -2479,6 +2482,7 @@ bool MainWindow::openDocument(const QString &path) {
 // What a calculator held before a state file opens it: a copy beside its Auto Save, the newest five of each calculator. *copy is
 // empty when it held nothing, or when the file being opened is that state itself.
 bool MainWindow::keepReplaced(const QString &model, const QString &opening, QString *copy) const {
+  copy->clear();
   // While another window keeps this model, a window's own file is the companion's, and only that one is replaced.
   const bool front = face_->app() && model == QString::fromUtf8(npq_model(face_->app()));   // then this window knows it
   npq_claim *keeper = front ? nullptr : npq_claim_keeper(model.toUtf8().constData());
@@ -2493,8 +2497,10 @@ bool MainWindow::keepReplaced(const QString &model, const QString &opening, QStr
     const QByteArray now = bytes(held);
     if (!last.isEmpty() && !now.isEmpty() && bytes(folder.filePath(last)) == now) return true;
   }
-  *copy = folder.filePath(model + "-saved-" + QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz") + ".nst");
-  return QDir().mkpath(folder.path()) && QFile::copy(held, *copy);
+  const QString path = folder.filePath(model + "-saved-" + backupStamp() + ".nst");
+  if (!QDir().mkpath(folder.path()) || !QFile::copy(held, path)) return false;
+  *copy = path;
+  return true;
 }
 
 // The file just opened may be the oldest of them: it is not counted, and stays. So does the copy just made, also when the clock was
