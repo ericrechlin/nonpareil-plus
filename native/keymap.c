@@ -163,9 +163,15 @@ size_t np_keymap_intro(const char *model, int scheme, char *text, size_t size) {
     on |= !strcmp(layout->keys[i].legend, "ON");
   EMIT("Several keys can be held at once%s. Right-click a key, or drag the "
        "mouse off it, to latch it down; the next key you click or type releases "
-       "the latch first. On a touch screen, touch and hold a key for half a "
-       "second to latch it, or hold two keys with two fingers.\n",
+       "the latch first. ",
        on ? " (for example hold Esc for ON and press another key)" : "");
+  if (!strcmp(layout->name, "coconut-41"))
+    EMIT("On a touch screen, lift your finger to run a function or wait for NULL "
+         "and lift to cancel. Hold ON for half a second to latch it, or hold two "
+         "keys with two fingers. Other keys latch only when the calculator is off.\n");
+  else
+    EMIT("On a touch screen, touch and hold a key for half a second to latch it, "
+         "or hold two keys with two fingers.\n");
   const char *note = np_continuous_memory_note(model);
   if (note) EMIT("%s\n", note);
 #undef EMIT

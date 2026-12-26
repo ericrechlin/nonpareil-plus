@@ -31,6 +31,9 @@
 #include <stddef.h>
 #include "app.h"
 
+/* Deep sleep. A key held before ON can select a startup function. */
+bool np_hp41_is_off(sim_t *sim);
+
 /* Rebuilds a (an HP-41) with these modules (path[i] in port[i], installed in
    order), keeping memory as described above. False leaves a unchanged. */
 bool np_hp41_rebuild_powered_off(np_app *a, const char *const *path, const int *port, unsigned count);

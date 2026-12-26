@@ -3640,8 +3640,15 @@ void np_pointer_move(np_app *a, unsigned id, int x, int y) {
 bool np_pointer_hold(np_app *a, unsigned id) {
   if (!a || !a->kml || !a->sim || id > 31) return false;
   int source = -1 - (int)id;
-  for (unsigned i = 0; i < a->held_input_count; i++)
-    if (a->held_input[i].source == source) return pointer_to_latch(a, i);
+  for (unsigned i = 0; i < a->held_input_count; i++) {
+    if (a->held_input[i].source != source) continue;
+    /* The HP-41 acts on release, or cancels on release after NULL.
+       Keep the pointer as owner except for ON and power-on chords. */
+    if (calcdef_get_platform(sim_get_calcdef(a->sim)) == PLATFORM_COCONUT &&
+        !on_key(a, a->held_input[i].key) && !np_hp41_is_off(a->sim))
+      return false;
+    return pointer_to_latch(a, i);
+  }
   return false;
 }
 unsigned np_latched_count(np_app *a) {

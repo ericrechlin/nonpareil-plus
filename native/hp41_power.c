@@ -23,6 +23,10 @@ static nut_reg_t *nut(sim_t *sim) {
   return c && sim_get_chip_info(sim, c)->type == CHIP_NUT_CPU ? get_chip_data(c) : NULL;
 }
 static bool is_off(nut_reg_t *n) { return !n->awake && !n->display_enable; }
+bool np_hp41_is_off(sim_t *sim) {
+  nut_reg_t *n = nut(sim);
+  return n && is_off(n);
+}
 /* Presses ON (user keycode 1, hardware 0x18) until the ROM has turned the
    calculator off, or on and idle with its display lit. The simulator runs
    for this alone, with breakpoints held off. */

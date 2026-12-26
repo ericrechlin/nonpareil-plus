@@ -463,8 +463,8 @@ void np_pointer_move(np_app *a, unsigned id, int x, int y);
    either side does nothing. Other switches still step on a click. Frontends
    send moves for such a pointer whatever its kind (mouse, pen or touch). */
 int np_power_switch_at(np_app *a, int x, int y);
-/* Touch long-press (about 500 ms): latch the key this pointer holds, so it
-   stays down after the finger lifts. False when the pointer holds no key. */
+/* Touch long-press (about 500 ms). True if the key stays down after lift.
+   On a running HP-41 only ON latches. */
 bool np_pointer_hold(np_app *a, unsigned id);
 unsigned np_latched_count(np_app *a);
 /* No key is down, latched or waiting to be typed. np_state_save releases all of them, so a

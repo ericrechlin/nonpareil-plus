@@ -24,7 +24,9 @@ JavaScript frontend.
   Alphabetic, chosen in the **Keyboard Labels** panel, which also
   lists the current model's keys. Several keys can be held at once;
   right-click or a mouse drag off a key latches it, and on touch screens a
-  half-second long-press latches it.
+  half-second long-press latches it. On the HP-41C, CV and CX, only ON
+  latches by touch while the calculator is on. Lift your finger to run
+  a function or wait for NULL and lift to cancel.
 - The page is one top bar and the calculator, centered and as large as the
   window allows. Left: fold the bar away, the model, **Appearance**,
   **Rotate**, the overlay, **Firmware** and **Zoom**. Right: the panel buttons,

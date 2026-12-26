@@ -16,6 +16,29 @@ static void raw(np_app*a,int k,bool down){sim_event(a->sim,sim_get_next_chip(a->
 static void clr(np_app*a){cpu(a)->op_fcn[0x3c8](a->sim,0x3c8);}
 static bool test(np_app*a){cpu(a)->op_fcn[0x3cc](a->sim,0x3cc);return cpu(a)->carry;}
 static void key(np_app*a,int k){np_key(a,k,true);sim_advance(a->sim,1000);np_key(a,k,false);sim_advance(a->sim,20000);}
+static void touch_down(np_app *a, int user) {
+  for (unsigned i = 0; i < KML_MAX_BUTTON; i++) {
+    kml_button_t *b = a->kml->button[i];
+    if (b && b->user_keycode == user) {
+      np_pointer_id(a, 3, b->offset.x + b->size.width / 2, b->offset.y + b->size.height / 2, true);
+      return;
+    }
+  }
+  assert(false);
+}
+static void touch_hold(np_app *a, int user, int ms) {
+  touch_down(a, user);
+  for (int t = 0; t < 500; t += 50) np_tick(a, .05);
+  bool latched = np_pointer_hold(a, 3);
+  for (int t = 500; t < ms; t += 50) np_tick(a, .05);
+  fprintf(stderr, "key %d at %d ms [%s] latched=%d", user, ms, np_display_text(a), latched);
+  bool cancelled = strstr(np_display_text(a), "NULL") != NULL;
+  np_pointer_id(a, 3, 0, 0, false);
+  for (int t = 0; t < 500; t += 50) np_tick(a, .05);
+  fprintf(stderr, " released [%s]\n", np_display_text(a));
+  assert(!latched && !np_latched_count(a) && np_inputs_idle(a));
+  assert(cancelled == (ms == 3000));
+}
 int main(int argc,char**argv){
  assert(argc==2||argc==3);np_app*a=np_open(argv[1]);assert(a&&np_has_rollover(a));
  sim_stop(a->sim);nut_reg_t*r=cpu(a);r->awake=true;r->kb_state=KB_IDLE;
@@ -44,6 +67,10 @@ int main(int argc,char**argv){
  np_release(a);clr(a);clr(a);clr(a);assert(!test(a));
  r->awake=false;r->display_enable=false;
  raw(a,0x10,true);assert(!r->awake&&r->kb_state==KB_IDLE);raw(a,0x10,false);
+ /* When off, a startup key may still be latched before pressing ON. */
+ touch_down(a,44);assert(np_pointer_hold(a,3));
+ np_pointer_id(a,3,0,0,false);assert(np_latched_count(a)==1);
+ np_release(a);
  raw(a,0x18,true);assert(r->awake&&r->key_buf==0x18);
  np_release(a);clr(a);clr(a);clr(a);assert(!test(a));
  uint64_t cycles=sim_get_cycle_count(a->sim);
@@ -90,5 +117,13 @@ int main(int argc,char**argv){
  assert(cpu(a)->kb_state==KB_RELEASED);
  sim_advance(a->sim,100000);key(a,8);key(a,'5');key(a,13);
  assert(strstr(np_display_text(a),"5.00"));
+ /* Release 1/x before NULL to execute, or after NULL to cancel. */
+ touch_hold(a,12,600);assert(strstr(np_display_text(a),"0.20"));
+ touch_hold(a,12,3000);assert(strstr(np_display_text(a),"0.20"));
+ touch_hold(a,35,3000);assert(strstr(np_display_text(a),"0.20")); /* SST */
+ key(a,'7');assert(strstr(np_display_text(a),"7"));
+ touch_down(a,1);assert(np_pointer_hold(a,3)); /* ON still latches for chords. */
+ np_pointer_id(a,3,0,0,false);assert(np_latched_count(a)==1);
+ np_release(a);
  unlink("rollover-test.nst");np_close(a);puts("HP41 rollover scanner, source ownership, firmware and restore PASS");return 0;
 }

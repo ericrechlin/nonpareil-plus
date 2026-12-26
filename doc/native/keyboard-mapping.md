@@ -191,6 +191,10 @@ does not compete with the swipe between views:
 - **Touch and hold a key for about half a second (500 ms)** to latch it; Android
   confirms with haptic feedback. The next tap on a key releases the latches
   first, then that key. So the self-test on a phone is: long-press ON, then tap ×.
+- **HP-41C, CV and CX.** While the calculator is on, only ON latches.
+  Hold a function key to see its name. Lift your finger to execute it,
+  or wait for NULL and lift to cancel. With the calculator off, you can
+  still latch a key before tapping ON.
 - Sliding a finger off a key does **not** latch it on touch screens. Horizontal
   swipes belong to the view gestures.
 
@@ -283,12 +287,11 @@ and that a bitmap skin does not offer it.
     old text.
   - The backtick shift uses `KeyboardEvent.code`, AltGr characters are
     accepted, a right click or a mouse drag-off latches, and a 500 ms touch
-    long-press latches (touch drags do not).
+    long-press follows the touch rules above (touch drags do not latch).
   - Tab is a shift only while the calculator or the page body has focus, and
     only on models with a key on Tab.
-- **Android.** Multi-touch now works on every model, and a 500 ms long-press
-  latches a key with haptic feedback. Swipes move between views. Java and
-  native code compile; not yet run on a device or emulator.
+- **Android.** Multi-touch works on every model. Haptic feedback confirms
+  a touch latch as described above. Swipes move between views.
 
 Tests:
 
