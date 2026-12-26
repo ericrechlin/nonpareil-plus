@@ -15,6 +15,15 @@ add_library(npq_face_alpha OBJECT ${CMAKE_SOURCE_DIR}/native/face.c ${CMAKE_SOUR
 target_compile_definitions(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,COMPILE_DEFINITIONS> NP_FACE_TRANSLUCENT_WINDOW NP_FACE_BACKGROUND_ALPHA)
 target_include_directories(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,INCLUDE_DIRECTORIES>)
 target_compile_options(npq_face_alpha PRIVATE $<TARGET_PROPERTY:nonpareil_core,COMPILE_OPTIONS>)
+# Source options are local to a CMake directory. Keep the core's floating-point
+# and optimization settings when compiling the translucent copies here.
+foreach(source IN ITEMS face.c face_raster.c)
+  set(path "${CMAKE_SOURCE_DIR}/native/${source}")
+  get_source_file_property(options "${path}" DIRECTORY "${CMAKE_SOURCE_DIR}" COMPILE_OPTIONS)
+  if(options)
+    set_source_files_properties("${path}" PROPERTIES COMPILE_OPTIONS "${options}")
+  endif()
+endforeach()
 add_dependencies(npq_face_alpha nonpareil_core)
 
 add_library(npq_bridge STATIC qt_bridge.c audio.cpp $<TARGET_OBJECTS:npq_face_alpha>)
