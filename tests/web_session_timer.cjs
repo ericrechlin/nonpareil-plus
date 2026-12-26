@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync(process.argv[2] || 'web/app.js', 'utf8');
-const a = source.indexOf('const SESSION_QUIET_MS'), b = source.indexOf("window.addEventListener('pagehide', checkpointSession)");
+const a = source.indexOf('const SESSION_QUIET_MS'), b = source.indexOf("window.addEventListener('pagehide'");
 assert(a >= 0 && b > a, 'the page keeps its session only when it is hidden or closed');
 const t = vm.createContext({
   clock: 5000, saves: [], idle: 1, stored: null, notes: 0,

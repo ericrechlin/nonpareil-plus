@@ -39,7 +39,7 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 0));
 /* Each tab has its own /hp75. Only the IndexedDB records and locks are shared. */
 const timesAt = source.indexOf('const KEEP_QUIET_MS =');
 assert(timesAt >= 0);
-const discSource = source.slice(timesAt, source.indexOf('\n', timesAt) + 1) + source.slice(source.indexOf('const HP75_DIR ='), source.indexOf("window.addEventListener('pagehide', () => keepHp75Disc")) +
+const discSource = source.slice(timesAt, source.indexOf('\n', timesAt) + 1) + source.slice(source.indexOf('const HP75_DIR ='), source.indexOf('/* (Re)start the tick loop')) +
   source.slice(source.indexOf('/* Files > HP-75 HP-IL devices:'), source.indexOf('function selectTab('));
 assert(discSource.includes('function claimHp75Disc(') && discSource.includes('function changeHp75Hpil('));
 function discTab(store, locks) {
