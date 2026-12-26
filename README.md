@@ -192,10 +192,12 @@ are both off. A new calculator that nobody used is not saved.
   data folder.
 
 When opening a state would replace a desktop save, look for a backup named
-`MODEL-saved-TIME.nst` in the autosave folder. On Linux and
-macOS the five newest such backups per model are kept, on Windows all of them. If starting fresh would overwrite an earlier save, the
-program puts it aside as `MODEL-kept-TIME.nst` in the same folder as the
-original and never deletes that copy.
+`MODEL-saved-TIME.nst` in the autosave folder. On Linux and macOS the five
+newest backups that this version made are kept per model, on Windows all of
+them. If starting fresh would overwrite an earlier save, or on Linux and macOS
+a resumed calculator another saved state, the program puts it aside as
+`MODEL-kept-TIME.nst` in the same folder as the original and never deletes
+that copy.
 
 **Program Debugger** follows calculator program steps. **Internal Debugger**
 follows firmware instructions. Open either from Tools on Windows, from the

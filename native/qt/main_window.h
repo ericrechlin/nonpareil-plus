@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The Nonpareil+ window for Linux: the face and the menu bar of the Windows front end.
 #pragma once
+#include <QMap>
+#include <QSet>
 #include <QMainWindow>
 #include <QActionGroup>
 #include <functional>
@@ -266,10 +268,25 @@ private:
   void setStateAside(const QString &title, const QString &state, const QString &reason, bool fresh = true);   // a state that could not be restored
   QString ownStateFile(const QString &path) const;
   bool saveUnder(const QString &path, bool automatic);
-  void savesOpened(const QString &path, const QDateTime &when);
+  void savesOpened(const QString &path, const QByteArray &content);
+  QString orderPath(const QString &model) const;
+  struct SavedState { quint64 number = 0; QByteArray hash; QList<QByteArray> line; };
+  QMap<QString, SavedState> saveOrder(const QString &model) const;
+  quint64 saveNumber(const QString &model, const QByteArray &content) const;
+  void noteSave(const QString &model, const QString &path, const QByteArray &content);
+  QSet<QByteArray> lineOf(const QString &model, const QByteArray &content) const;
+  void lineEnds();
+  void stateStored(const QByteArray &content);
+  bool stateKnown(const QString &model, const QByteArray &content) const;
+  QString lastCopy(const QString &model) const;
+  void noteSave(const QString &model, const QString &path, const QByteArray &content) const;
   QString newestKept() const;
   QString takeKept();
-  QStringList unopened_;       // this calculator's own files that hold a state it was not opened from
+  bool resumed_ = false;       // this calculator was opened from one of them
+  QString written_;            // the file this window saved last, and what it wrote there
+  QByteArray writtenHash_;
+  QSet<QByteArray> line_;      // SHA-256 of the states that the open calculator came from, and of its own saves
+  QSet<QByteArray> stored_;    // of other states that have a copy
   bool stateAsked_ = false;
   virtual QString backupStamp() const { return QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz"); }
   bool keepReplaced(const QString &model, const QString &opening, QString *copy) const;

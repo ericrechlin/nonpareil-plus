@@ -9,6 +9,7 @@
 #include "back_label_window.h"
 #include "paper_font.h"
 #include "../aspect_sizing.h"
+#include <QCryptographicHash>
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>
@@ -298,9 +299,15 @@ bool MainWindow::stateMayGo() {
   return true;
 }
 
+static QByteArray bytes(const QString &name) {
+  QFile f(name);
+  return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+}
+static QByteArray contentHash(const QByteArray &content) { return QCryptographicHash::hash(content, QCryptographicHash::Sha256).toHex(); }
+
 // The only place that writes a calculator's own files. A calculator that was started new leaves what was saved before under
 // a name of its own, which is never deleted: when it cannot be renamed, nothing is written. Nothing is written either as long
-// as nothing was done with the new calculator.
+// as nothing was done with the new calculator. The same holds for a resumed calculator and a state that it does not have.
 bool MainWindow::saveUnder(const QString &path, bool automatic) {
   const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   const QString stamp = QDateTime::currentDateTime().toString("yyyyMMdd-HHmmsszzz");
@@ -308,22 +315,25 @@ bool MainWindow::saveUnder(const QString &path, bool automatic) {
   QStringList kept;
   QDir().mkpath(QFileInfo(path).absolutePath());
   const QStringList own = companion_ ? QStringList{companionPath(model)} : QStringList{autosavePath(model), savedStatePath(model)};
-  const auto bytes = [](const QString &name) { QFile f(name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   QStringList held;
-  QByteArray newest = bytes(newestKept());
+  QByteArray first;
   for (const QString &file : own) {
-    if (!unopened_.contains(file) || QFileInfo(file).size() == 0) continue;
-    if (!npq_used(face_->app())) return true;
+    if (QFileInfo(file).size() == 0) continue;
     const QByteArray now = bytes(file);
-    if (!now.isEmpty() && now == newest) continue;   // kept already
-    newest = now;
+    const bool readable = !now.isEmpty();
+    if (readable && (now == first || stateKnown(model, now))) continue;
+    if (!npq_used(face_->app())) return true;
+    first = now;
     held << file;
     kept << QFileInfo(file).absolutePath() + "/" + model + "-kept-" + stamp + ".nst";
   }
-  const QString note = "kept/" + model;
-  const bool told = settings().contains(note);
+  // Said once for each model; for a resumed calculator each time, as nobody expects a second state there.
+  const bool other = resumed_ || !line_.isEmpty();   // this calculator was saved before, or resumed
+  const QString note = (other ? "keptOther/" : "kept/") + model;
+  const QStringList noted = settings().value(note).toStringList();
+  const bool told = !other && settings().contains(note);
   if (!kept.isEmpty() && !told) {   // noted before it, for a crash in between
-    settings().setValue(note, kept);
+    settings().setValue(note, noted + kept);
     settings().sync();
   }
   bool ok = true;
@@ -332,35 +342,138 @@ bool MainWindow::saveUnder(const QString &path, bool automatic) {
   ok = ok && (automatic ? npq_state_save_auto(face_->app(), path.toUtf8().constData()) : npq_state_save(face_->app(), path.toUtf8().constData()));
   if (!ok) {
     while (moved--) QFile::rename(kept[moved], held[moved]);
-    if (!kept.isEmpty() && !told) settings().remove(note);
+    if (!kept.isEmpty() && !told) {
+      if (noted.isEmpty()) settings().remove(note);
+      else settings().setValue(note, noted);
+    }
     return false;
   }
-  for (const QString &file : own) unopened_.removeAll(file);
+  noteSave(model, path, bytes(path));
   return true;
 }
 
-// At the start of the program, once for each model: the settings have the files, and "told" from then on.
+// At the start of the program: the settings have the files. For a new calculator once for each model, "told" from then on.
 QString MainWindow::takeKept() {
-  QStringList models, folders;
-  for (const QString &key : settings().allKeys()) {
-    if (!key.startsWith("kept/")) continue;
-    QStringList files = settings().value(key).toStringList();
-    if (files.value(0) == "told") continue;
-    settings().setValue(key, "told");
-    files.removeIf([](const QString &file) { return !QFileInfo::exists(file); });
-    if (files.isEmpty()) continue;
-    models << "HP-" + key.mid(5).toUpper();
-    for (const QString &file : files) folders << QDir::toNativeSeparators(QFileInfo(file).absolutePath());
+  QString text;
+  for (const bool other : {false, true}) {
+    const QString group = other ? "keptOther/" : "kept/";
+    QStringList models, folders;
+    for (const QString &key : settings().allKeys()) {
+      if (!key.startsWith(group)) continue;
+      QStringList files = settings().value(key).toStringList();
+      if (files.value(0) == "told") continue;
+      if (other) settings().remove(key);
+      else settings().setValue(key, "told");
+      files.removeIf([](const QString &file) { return !QFileInfo::exists(file); });
+      if (files.isEmpty()) continue;
+      models << "HP-" + key.mid(group.size()).toUpper();
+      for (const QString &file : files) folders << QDir::toNativeSeparators(QFileInfo(file).absolutePath());
+    }
+    folders.removeDuplicates();
+    if (models.isEmpty()) continue;
+    if (!text.isEmpty()) text += "\n\n";
+    text += (other ? tr("There was another saved state of the %1 than the one in use. It was not replaced, it is kept in:\n%2\n\n"
+                        "File > Open State opens it: the files with \"-kept-\" and the time in their names.")
+                   : tr("A new %1 was started. What was saved before was not replaced, it is kept in:\n%2\n\n"
+                        "File > Open State opens it: the files with \"-kept-\" and the time in their names.")).arg(models.join(", "), folders.join("\n"));
   }
-  folders.removeDuplicates();
-  if (models.isEmpty()) return QString();
-  return tr("A new %1 was started. What was saved before was not replaced, it is kept in:\n%2\n\n"
-            "File > Open State opens it: the files with \"-kept-\" and the time in their names.").arg(models.join(", "), folders.join("\n"));
+  return text;
 }
 
-// The open calculator holds this saved state now: it and the older ones may be replaced by the next save.
-void MainWindow::savesOpened(const QString &path, const QDateTime &when) {
-  unopened_.removeIf([&](const QString &held) { return QFileInfo(held) == QFileInfo(path) || QFileInfo(held).lastModified() <= when; });
+// MODEL-order.list in the autosave folder has a line for each file that this program saved the calculator in: which one, a number that
+// grows with every save, the SHA-256 of what was written, and those of the other files' contents that this state came from. The
+// number says which state is newer without the clock, which can be set back. That a state went on from another only its line says.
+QMap<QString, MainWindow::SavedState> MainWindow::saveOrder(const QString &model) const {
+  static const QRegularExpression form("^(autosave|state|reset) ([1-9][0-9]{0,17}) ([0-9a-f]{64})((?: [0-9a-f]{64})*)$");
+  QMap<QString, SavedState> order;
+  const QStringList lines = QString::fromLatin1(bytes(orderPath(model))).split('\n', Qt::SkipEmptyParts);
+  for (const QString &line : lines) {
+    const QRegularExpressionMatch m = form.match(line);
+    if (!m.hasMatch() || order.contains(m.captured(1))) return {};   // damaged: nothing is known
+    order[m.captured(1)] = {m.captured(2).toULongLong(), m.captured(3).toLatin1(), m.captured(4).toLatin1().simplified().split(' ')};
+  }
+  return order;
+}
+
+QString MainWindow::orderPath(const QString &model) const { return QFileInfo(autosavePath(model)).absolutePath() + "/" + model + "-order.list"; }
+
+// The number of the save that wrote this content, 0 when that is not known.
+quint64 MainWindow::saveNumber(const QString &model, const QByteArray &content) const {
+  const QByteArray hash = contentHash(content);
+  quint64 number = 0;
+  for (const SavedState &saved : saveOrder(model)) if (saved.hash == hash) number = std::max(number, saved.number);
+  return number;
+}
+
+// The open calculator has just been written into this file.
+void MainWindow::noteSave(const QString &model, const QString &path, const QByteArray &content) {
+  const QByteArray hash = contentHash(content);
+  written_ = path;
+  writtenHash_ = hash;
+  const QFileInfo file(path);
+  const QString name = file == QFileInfo(autosavePath(model)) ? "autosave" : file == QFileInfo(savedStatePath(model)) ? "state"
+                       : file == QFileInfo(factoryResetFolder() + "/" + model + ".nst") ? "reset" : QString();
+  if (!name.isEmpty() && !companion_) {
+    auto order = saveOrder(model);
+    SavedState now{1, hash, {}};
+    for (auto it = order.cbegin(); it != order.cend(); ++it) {
+      now.number = std::max(now.number, it->number + 1);
+      if (it.key() != name && line_.contains(it->hash)) now.line << it->hash;
+    }
+    order[name] = now;
+    QByteArray text;
+    for (auto it = order.cbegin(); it != order.cend(); ++it) {
+      text += it.key().toLatin1() + " " + QByteArray::number(it->number) + " " + it->hash;
+      for (const QByteArray &from : it->line) if (!from.isEmpty()) text += " " + from;
+      text += "\n";
+    }
+    QDir().mkpath(QFileInfo(orderPath(model)).absolutePath());
+    QSaveFile list(orderPath(model));   // when it cannot be written, nothing is known of the content of the file, and it is kept
+    if (list.open(QIODevice::WriteOnly) && list.write(text) == text.size()) list.commit();
+  }
+  line_ << hash;
+}
+
+// This content and the states it came from.
+QSet<QByteArray> MainWindow::lineOf(const QString &model, const QByteArray &content) const {
+  const QByteArray hash = contentHash(content);
+  QSet<QByteArray> line{hash};
+  for (const SavedState &saved : saveOrder(model)) if (saved.hash == hash) line.unite(QSet<QByteArray>(saved.line.begin(), saved.line.end()));
+  line.remove(QByteArray());
+  return line;
+}
+
+// A copy of this content was made, or there is one: in this session it may be replaced, and so may the states it came from.
+void MainWindow::stateStored(const QByteArray &content) {
+  stored_.unite(lineOf(QString::fromUtf8(npq_loaded_model(face_->app())), content));
+}
+
+// The open calculator was resumed from this content of the file: it goes on from it and from what that came from.
+void MainWindow::savesOpened(const QString &path, const QByteArray &content) {
+  lineEnds();
+  line_ = lineOf(QString::fromUtf8(npq_loaded_model(face_->app())), content);
+  if (!written_.isEmpty() && QFileInfo(path) == QFileInfo(written_)) stored_ << writtenHash_;   // by its own running program, since the copy
+  resumed_ = true;
+}
+
+// Something else is in the open calculator now, and what was in it has a copy.
+void MainWindow::lineEnds() {
+  stored_.unite(line_);
+  line_.clear();
+}
+
+// Whether a file with this content may be replaced: asked before every write, for each of its files, as
+// another program can have put a file there. Neither a
+// date nor a number is a reason: two windows can have gone on from the same state.
+bool MainWindow::stateKnown(const QString &model, const QByteArray &content) const {
+  const QByteArray hash = contentHash(content);
+  if (line_.contains(hash) || stored_.contains(hash)) return true;
+  for (const QString &path : {autosavePath(model), savedStatePath(model)}) {
+    const QDir folder = QFileInfo(path).dir();
+    for (const QString &name : folder.entryList({model + "-kept-*.nst"}, QDir::Files)) if (bytes(folder.filePath(name)) == content) return true;
+  }
+  const QString copy = lastCopy(model);
+  return !copy.isEmpty() && bytes(copy) == content;
 }
 
 // The newest state that was put aside for this calculator.
@@ -597,7 +710,7 @@ bool MainWindow::takeOver(const QString &model, bool reopening) {
     paperChangedAt_ = -1;
   }
   companion_ = false;
-  unopened_.clear();
+  for (const QString &copy : std::as_const(copies)) stateStored(bytes(copy));
   const QString kept = npq_capabilities(a) & NPQ_CAP_PRINTER ? tr("autosave and paper") : tr("autosave");
   QString text = tr("This window now keeps the HP-%1's %2.").arg(model.toUpper(), kept);
   if (!paperCopy.isEmpty()) text += "\n\n" + tr("The other window's paper was kept in %1.").arg(QDir::toNativeSeparators(paperCopy));
@@ -610,13 +723,21 @@ bool MainWindow::takeOver(const QString &model, bool reopening) {
 QString MainWindow::latestState(const QString &model, bool *autosaved, QDateTime *when, bool withAutosave) const {
   QString best;
   QDateTime bestTime;
+  quint64 bestNumber = 0;
   bool bestAuto = false;
   // The fresh state Factory Reset wrote counts too, as on Windows: a state saved before the reset must not bring back what it cleared.
   for (int i = withAutosave ? 0 : 1; i < 3; i++) {
     const QString path = i == 0 ? autosavePath(model) : i == 1 ? savedStatePath(model) : factoryResetFolder() + "/" + model + ".nst";
     const QFileInfo info(path);
     if (!info.exists() || info.size() == 0) continue;
-    if (best.isEmpty() || info.lastModified() > bestTime) { best = path; bestTime = info.lastModified(); bestAuto = i != 1; }
+    // The order of the saves where it is known, else their dates.
+    const quint64 number = saveNumber(model, bytes(path));
+    if (best.isEmpty() || (number && bestNumber ? number > bestNumber : info.lastModified() > bestTime)) {
+      best = path;
+      bestTime = info.lastModified();
+      bestNumber = number;
+      bestAuto = i != 1;
+    }
   }
   if (autosaved) *autosaved = bestAuto;
   if (when) *when = bestTime;
@@ -2442,6 +2563,7 @@ void MainWindow::factoryReset(bool ask) {
                                   "and check the recovery folder and free space. Your calculator and saved state were kept."));
     return;
   }
+  noteSave(model, factoryResetFolder() + "/" + model + ".nst", bytes(factoryResetFolder() + "/" + model + ".nst"));
   calculatorReplaced();
 }
 
@@ -2611,6 +2733,7 @@ bool MainWindow::importDumpFile(const QString &path) {
     return false;
   }
   if (!kept.isEmpty()) pruneReplaced(model, path, kept);
+  lineEnds();
   calculatorReplaced();
   notice(tr("DM41 import"), tr("Dump imported. Press ON to resume the calculator. Modules are configured separately."));
   return true;
@@ -2671,11 +2794,15 @@ bool MainWindow::openDocument(const QString &path) {
       error(tr("Open State"), tr("Cannot keep the state of the HP-%1. Check the free space.").arg(front.toUpper()));
       return false;
     }
+    const QString own = ownStateFile(path);
+    const QByteArray content = own.isEmpty() ? QByteArray() : bytes(own);
     if (face_->app() && npq_state_restore(face_->app(), path.toUtf8().constData())) {
       if (!kept.isEmpty()) pruneReplaced(front, path, kept);
       tellLeftOut(tr("Open State"));
       programReplaced();
-      if (const QString own = ownStateFile(path); !own.isEmpty()) savesOpened(own, QFileInfo(own).lastModified());
+      if (const QString copy = lastCopy(front); !copy.isEmpty()) stateStored(bytes(copy));
+      if (own.isEmpty()) lineEnds();
+      else savesOpened(own, content);
       remember(path);
       return true;
     }
@@ -2687,7 +2814,7 @@ bool MainWindow::openDocument(const QString &path) {
     scanCatalog();
     if (!npq_state_calculator(path.toUtf8().constData(), kml, sizeof kml) || !npq_kml_model(kml, model, sizeof model) ||
         (face_->app() && !qstrcmp(model, npq_loaded_model(face_->app())))) {
-      if (const QString own = ownStateFile(path); !own.isEmpty()) { setStateAside(tr("Open State"), own, why, false); return false; }
+      if (!own.isEmpty()) { setStateAside(tr("Open State"), own, why, false); return false; }
       error(tr("Open State"), face_->app() ? tr("Cannot open that state file: %1").arg(why)
                                            : tr("Cannot open that state file: its calculator is not among the installed ones."));
       return false;
@@ -2706,13 +2833,17 @@ bool MainWindow::openDocument(const QString &path) {
     const QString face = !folder.isEmpty() && npq_variant_path(model, folder.toUtf8().constData(), variant, sizeof variant) ? QString::fromUtf8(variant)
                                                                                                                         : QString::fromUtf8(kml);
     const bool shown = openFresh(face);
-    if (shown) unopened_.clear();   // keepReplaced has a copy
+    if (shown && !replaced.isEmpty()) stateStored(bytes(replaced));
     bool restored = shown;
     if (restored && !(restored = npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), path.toUtf8().constData()))) {
       const QString reason = QString::fromUtf8(npq_state_notice()), own = ownStateFile(path);
       if (!own.isEmpty()) setStateAside(tr("Open State"), own, reason);
       else error(tr("Open State"), tr("Cannot open that state file: %1").arg(reason));
-    } else if (restored) { tellLeftOut(tr("Open State")); programReplaced(); }
+    } else if (restored) {
+      savesOpened(path, bytes(copy.fileName() + ".nst"));
+      tellLeftOut(tr("Open State"));
+      programReplaced();
+    }
     QFile::remove(copy.fileName() + ".nst");
     if (restored) remember(path);
     // Not restored, a new calculator is on screen, and its next save replaces what the copy holds: the copy stays then too.
@@ -2725,6 +2856,14 @@ bool MainWindow::openDocument(const QString &path) {
     return false;
   }
   return afterOpen(path, path, true);
+}
+
+// The copy of what a calculator held that was made last (pruneReplaced has the list), empty when there is none.
+QString MainWindow::lastCopy(const QString &model) const {
+  const QDir folder = QFileInfo(autosavePath(model)).dir();
+  const QStringList made = QString::fromUtf8(bytes(folder.filePath(model + "-saved.list"))).split('\n', Qt::SkipEmptyParts);
+  const QString name = made.value(made.size() - 1).section(' ', 0, 0);
+  return name.isEmpty() || name.contains('/') ? QString() : folder.filePath(name);
 }
 
 // What a calculator held before a state file opens it: a copy beside its Auto Save, the newest five of each calculator. *copy is
@@ -2740,10 +2879,9 @@ bool MainWindow::keepReplaced(const QString &model, const QString &opening, QStr
   if (held.isEmpty() || QFileInfo(held) == QFileInfo(opening)) return true;
   const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
   if (front) {   // one state file after another: the same contents are kept once
-    const auto bytes = [](const QString &name) { QFile f(name); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
-    const QString last = folder.entryList({model + "-saved-*.nst"}, QDir::Files, QDir::Name | QDir::Reversed).value(0);
+    const QString last = lastCopy(model);
     const QByteArray now = bytes(held);
-    if (!last.isEmpty() && !now.isEmpty() && bytes(folder.filePath(last)) == now) return true;
+    if (!last.isEmpty() && !now.isEmpty() && bytes(last) == now) return true;
   }
   const QString path = folder.filePath(model + "-saved-" + backupStamp() + ".nst");
   if (!QDir().mkpath(folder.path()) || !QFile::copy(held, path)) return false;
@@ -2751,13 +2889,50 @@ bool MainWindow::keepReplaced(const QString &model, const QString &opening, QStr
   return true;
 }
 
-// The file just opened may be the oldest of them: it is not counted, and stays. So does the copy just made, also when the clock was
-// set back and the others have later names.
+// The copies this program made, the oldest first, are in MODEL-saved.list beside them: name, size, time in milliseconds and SHA-256
+// of the content, as each was when it was written. The newest five stay. Only a file in the list is ever deleted, and only while it
+// is as it was written: files of the user, those of version 1.0 and all of them when the list cannot be read or written stay.
+// The file just opened may be one of them: it is not counted, and stays.
 void MainWindow::pruneReplaced(const QString &model, const QString &opened, const QString &made) const {
   const QDir folder(QFileInfo(autosavePath(model)).absolutePath());
-  QStringList copies = folder.entryList({model + "-saved-*.nst"}, QDir::Files, QDir::Name | QDir::Reversed);   // newest first
-  copies.removeIf([&](const QString &name) { return QFileInfo(folder.filePath(name)) == QFileInfo(opened) || folder.filePath(name) == made; });
-  for (const QString &old : copies.mid(made.isEmpty() ? 5 : 4)) QFile::remove(folder.filePath(old));
+  const QRegularExpression ours("^" + QRegularExpression::escape(model) + "-saved-[0-9]+-[0-9]+\\.nst$");
+  const auto record = [&](const QString &name) {   // empty when the file cannot be read
+    const QFileInfo info(folder.filePath(name));
+    QFile file(info.filePath());
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    if (info.isSymLink() || !info.isFile() || !file.open(QIODevice::ReadOnly) || !hash.addData(&file)) return QString();
+    return QString("%1 %2 %3 %4").arg(name).arg(info.size()).arg(info.lastModified().toMSecsSinceEpoch()).arg(QString::fromLatin1(hash.result().toHex()));
+  };
+  QStringList lines;
+  QFile list(folder.filePath(model + "-saved.list"));
+  if (list.exists()) {
+    if (!list.open(QIODevice::ReadOnly)) return;
+    const QString text = QString::fromUtf8(list.readAll());
+    if (list.error() != QFileDevice::NoError) return;
+    list.close();
+    static const QRegularExpression form("^\\S+ [0-9]+ -?[0-9]+ [0-9a-f]{64}$");
+    lines = text.split('\n', Qt::SkipEmptyParts);
+    for (const QString &line : std::as_const(lines))
+      if (!form.match(line).hasMatch() || !ours.match(line.section(' ', 0, 0)).hasMatch()) { lines.clear(); break; }   // damaged: a new one
+  }
+  lines.removeDuplicates();
+  lines.removeIf([&](const QString &line) { return record(line.section(' ', 0, 0)) != line; });
+  if (!made.isEmpty() && ours.match(QFileInfo(made).fileName()).hasMatch())
+    if (const QString line = record(QFileInfo(made).fileName()); !line.isEmpty()) { lines.removeAll(line); lines << line; }
+  QStringList gone;
+  int count = 0;
+  for (qsizetype i = lines.size(); i-- > 0;) {
+    const QString name = lines[i].section(' ', 0, 0);
+    if (QFileInfo(folder.filePath(name)) == QFileInfo(opened) || ++count <= 5) continue;
+    gone << lines.takeAt(i);
+  }
+  QSaveFile file(folder.filePath(model + "-saved.list"));   // before anything is deleted
+  const QByteArray text = lines.isEmpty() ? QByteArray() : (lines.join('\n') + "\n").toUtf8();
+  if (!file.open(QIODevice::WriteOnly) || file.write(text) != text.size() || !file.commit()) return;
+  for (const QString &line : std::as_const(gone)) {
+    const QString name = line.section(' ', 0, 0);
+    if (record(name) == line) QFile::remove(folder.filePath(name));
+  }
 }
 
 // The size a calculator was last left at, or the default size; never one that does not fit this screen. A face that was swapped
@@ -2781,8 +2956,9 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
   applyViewChoices();
   const QString id = QString::fromUtf8(npq_loaded_model(face_->app()));
   autosaveFailed_ = false;
-  unopened_ = QStringList{autosavePath(id), savedStatePath(id), companionPath(id)};
-  unopened_.removeIf([](const QString &held) { return !QFileInfo::exists(held); });
+  line_.clear();
+  stored_.clear();
+  resumed_ = false;
   resumePaper();
   settings().setValue("last", skin);
   const double speed = settings().value(QString("speed/%1").arg(QString::fromUtf8(npq_model(face_->app()))),
@@ -2794,8 +2970,9 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
     const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
     const QString saved = latestState(model, nullptr, nullptr, option(NPQ_OPT_AUTOSAVE));
     if (!saved.isEmpty() && QFileInfo::exists(saved)) {
+      const QByteArray content = bytes(saved);
       if (npq_state_restore(face_->app(), saved.toUtf8().constData())) {
-        savesOpened(saved, QFileInfo(saved).lastModified());
+        savesOpened(saved, content);
         tellLeftOut(tr("Restore state"));
         programReplaced();
       }
@@ -2883,7 +3060,7 @@ void MainWindow::openOrResume(const QString &target, const QString &model) {
   if (resume) {
     if (!npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), state.toUtf8().constData()))
       setStateAside(tr("Choose Calculator"), state, QString::fromUtf8(npq_state_notice()));
-    else { savesOpened(state, when); tellLeftOut(tr("Choose Calculator")); programReplaced(); }
+    else { savesOpened(state, bytes(copy.fileName() + ".nst")); tellLeftOut(tr("Choose Calculator")); programReplaced(); }
     QFile::remove(copy.fileName() + ".nst");
   }
 }
