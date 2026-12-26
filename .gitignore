@@ -19,6 +19,10 @@ src/*_y.o
 
 # Native release artifacts
 /dist/
+# Generated from native/macos/icon.png
+/native/macos/Nonpareil+.iconset/
+/native/macos/Nonpareil+.icns
+
 __pycache__/
 pacs/manuals-hp67-97/*.pdf
 pacs/manuals-hp65/*.pdf
