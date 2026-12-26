@@ -120,6 +120,11 @@ function(np_add_lite_targets)
       set_tests_properties(web-card-band PROPERTIES TIMEOUT 240)
     endif()
     if(NP_LITE_RELEASE_TEST)
+      # The slow-connection check also opens the 15C CE and 16C CE pages.
+      add_test(NAME lite-loading
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/check_loading.py"
+          --files "${lite_review}" --pictures "${CMAKE_CURRENT_BINARY_DIR}/lite-loading")
+      set_tests_properties(lite-loading PROPERTIES FIXTURES_REQUIRED lite-files TIMEOUT 180)
       add_test(NAME browser-sessions
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/lite/session_replay.py"
           --files "${lite_review}" --runtime "$<TARGET_FILE_DIR:nonpareil_js>"

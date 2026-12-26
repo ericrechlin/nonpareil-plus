@@ -240,7 +240,7 @@ class Started(unittest.TestCase):
         used = set()
         for file in files:
             name = file.rsplit('/', 1)[-1]
-            if not (file.startswith(('tests/', 'tools/')) and
+            if not fnmatch.fnmatchcase(file, 'lite/check_*.py') and not (file.startswith(('tests/', 'tools/')) and
                     (re.match(r'test_.*\.(py|sh|ps1)$', name) or file.startswith('tests/') and name.endswith(('_test.py', '.cjs')))):
                 continue
             by_hand = [row[0] for row in rows if fnmatch.fnmatchcase(file, row[0])]

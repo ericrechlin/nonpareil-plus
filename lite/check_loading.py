@@ -30,12 +30,16 @@ async def check(browser, url, pictures, model, viewport, reduced=False, saved=Fa
         page = await context.new_page()
         page.set_default_timeout(60000)
         if saved:
-            await page.add_init_script("""localStorage.setItem(
-              'nonpareil-lite:v1:16c:16c-extended:' + location.pathname,
-              JSON.stringify({compact: true, collapsed: true, theme: 'dark'})
-            );""")
+            # Let the calculator save a real session. A preferences-only
+            # record is damaged and would put a warning over the loaded face.
+            await page.goto(f"{url}/{model}.html")
+            await page.locator('body[data-ready="true"]').wait_for(state="attached")
+            for control in ("compact", "theme", "theme", "collapse-header"):
+                await page.locator("#" + control).evaluate("node => node.click()")
+            await page.goto("about:blank")
         session = await context.new_cdp_session(page)
         await session.send("Network.enable")
+        await session.send("Network.setCacheDisabled", {"cacheDisabled": True})
         await session.send("Network.emulateNetworkConditions", {
             "offline": False, "latency": 400, "downloadThroughput": 50000,
             "uploadThroughput": 50000, "connectionType": "cellular3g",
@@ -87,6 +91,11 @@ async def check(browser, url, pictures, model, viewport, reduced=False, saved=Fa
 
         await page.locator('body[data-ready="true"]').wait_for(state="attached")
         assert await loading.count() == 0
+        assert await page.locator("dialog[open]").count() == 0, model
+        if saved:
+            assert await page.locator("#compact").is_checked()
+            assert await page.locator("#toolbar").is_hidden()
+            assert await page.locator("html").get_attribute("data-theme") == "dark"
         assert await page.locator("#face").evaluate("(face) => !face.inert")
         after = await page.evaluate(BOXES)
         assert before == after, (model, before, after)
