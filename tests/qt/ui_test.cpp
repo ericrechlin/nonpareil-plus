@@ -34,6 +34,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QLineEdit>
 #include <QMouseEvent>
 #include <QMenuBar>
+#include <QMap>
 #include <QMenu>
 #include <QMenuBar>
 #include <QElapsedTimer>
@@ -600,7 +601,7 @@ static void checkSettingsDialog(const QString &root) {
   w.show();
   QAction *open = nullptr;
   for (QAction *a : w.findChildren<QAction *>())
-    if (a->text() == "&Settings...") open = a;
+    if (a->text() == "Settin&gs...") open = a;
   CHECK(open, "File > Settings is missing");
   if (!open) return;
   const auto look = [&](const QString &path, bool beeper, const char *shot) {
@@ -2673,6 +2674,29 @@ static void checkReplacedInFront(const QString &root) {
   QFile::remove(w.savedStatePath("25"));
   w.setOption(NPQ_OPT_AUTOSAVE, autosaveWas);
   w.setOption(NPQ_OPT_EXIT_SAVE, exitSaveWas);
+}
+
+// Alt+F and a letter opens an entry at once only when no other entry of that menu has the same letter.
+static void checkMenuLetters(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  for (const char *name : {"/41cx-adaptive/41cx.kml", "/15c-adaptive/15c.kml", "/75c-adaptive/75c.kml"}) {
+    CHECK(w.openDocument(catalogPath(name)), "%s does not open", name);
+    for (QAction *top : w.menuBar()->actions()) {
+      if (!top->menu() || !top->isVisible()) continue;
+      const bool file = top->text() == "&File";
+      QMap<QChar, QString> seen;
+      for (QAction *a : top->menu()->actions()) {
+        if (a->isSeparator() || !a->isVisible()) continue;
+        const QString text = a->text();
+        const int at = QString(text).replace("&&", "  ").indexOf('&');
+        if (at < 0) { CHECK(!file, "%s: File > %s has no letter", name, qPrintable(text)); continue; }
+        const QChar letter = text.at(at + 1).toUpper();
+        CHECK(!seen.contains(letter), "%s: %s: %s and %s have the same letter", name, qPrintable(top->text()), qPrintable(seen.value(letter)), qPrintable(text));
+        seen[letter] = text;
+      }
+    }
+  }
 }
 
 // A file opened in the macOS Finder arrives as an event: the window opens it, whatever has the focus.
@@ -6068,6 +6092,7 @@ int main(int argc, char **argv) {
   checkFreshStart(root);
   checkReplacedInFront(root);
   checkFileOpenEvent(root);
+  checkMenuLetters(root);
   checkReplacedState(root);
   checkHpilDevices(root);
   checkPaperFolder(root);

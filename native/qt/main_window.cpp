@@ -763,7 +763,7 @@ void MainWindow::buildFileMenu() {
   fileMenu_->addSeparator();
   chooseMenu_ = fileMenu_->addMenu(tr("&Choose Calculator"));
   add(fileMenu_, tr("&Open Calculator..."), [this] { openCalculatorDialog(); }, QKeySequence::Open);
-  skinMenu_ = fileMenu_->addMenu(tr("Select &skin"));
+  skinMenu_ = fileMenu_->addMenu(tr("Select s&kin"));
   needsCalculator_ << skinMenu_->menuAction();
   connect(skinMenu_, &QMenu::aboutToShow, this, [this] { refreshSkinMenus(); });
   firmwareMenu_ = fileMenu_->addMenu(tr("F&irmware"));
@@ -771,17 +771,17 @@ void MainWindow::buildFileMenu() {
   connect(firmwareMenu_, &QMenu::aboutToShow, this, [this] { refreshFirmwareMenu(); });
   recentMenu_ = fileMenu_->addMenu(tr("&Recent Calculators"));
   fileMenu_->addSeparator();
-  needsCalculator_ << add(fileMenu_, tr("&Open State..."), [this] { openState(); });
+  needsCalculator_ << add(fileMenu_, tr("Open S&tate..."), [this] { openState(); });
   needsCalculator_ << add(fileMenu_, tr("&Save State As..."), [this] { saveStateAs(); }, QKeySequence::Save);
   // The HP-41's files, shown for an HP-41 (as the Windows menu does).
   const auto hp41 = [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41); };
-  addEntry(fileMenu_, tr("&New HP-41 Session..."), hp41, [this] { newHp41Session(); });
-  addEntry(fileMenu_, tr("Import V41 Configuration..."), hp41, [this] { importV41(); });
-  addEntry(fileMenu_, tr("Export V41 Configuration..."), hp41, [this] { exportV41(); });
-  addEntry(fileMenu_, tr("Import HP-41 DM41 Dump..."), hp41, [this] { importDump(); });
-  addEntry(fileMenu_, tr("Export HP-41 DM41 Dump..."), hp41, [this] { exportDump(); });
+  addEntry(fileMenu_, tr("New &HP-41 Session..."), hp41, [this] { newHp41Session(); });
+  addEntry(fileMenu_, tr("Import &V41 Configuration..."), hp41, [this] { importV41(); });
+  addEntry(fileMenu_, tr("&Export V41 Configuration..."), hp41, [this] { exportV41(); });
+  addEntry(fileMenu_, tr("Import HP-41 &DM41 Dump..."), hp41, [this] { importDump(); });
+  addEntry(fileMenu_, tr("Export HP-41 D&M41 Dump..."), hp41, [this] { exportDump(); });
   fileMenu_->addSeparator();
-  add(fileMenu_, tr("&Settings..."), [this] { showSettings(); });
+  add(fileMenu_, tr("Settin&gs..."), [this] { showSettings(); });
   add(fileMenu_, tr("E&xit"), [this] { exitAsked_ = true; close(); }, QKeySequence::Quit);
 }
 
