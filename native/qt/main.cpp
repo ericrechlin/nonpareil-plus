@@ -36,6 +36,7 @@ static void endSignal(int) {
 
 int main(int argc, char **argv) {
   if (npq_headless_requested(argc, argv)) {
+    std::signal(SIGPIPE, SIG_IGN);   // report a closed pipe like any other write failure
     QString path;
 #ifdef Q_OS_LINUX
     path = QFileInfo("/proc/self/exe").symLinkTarget();

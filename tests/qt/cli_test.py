@@ -130,5 +130,17 @@ if sys.platform != "win32":
         for name in (str(face), os.path.relpath(link)):
             r = run(name, "/show")
             check(r.returncode == 0 and r.stdout.strip(), "cannot open %s: %s" % (name, r.stderr))
+
+for model, option, value in [
+        ("15c", "--timeout", "10abc"), ("15c", "--timeout", "99999999999"),
+        ("25", "--switch", "256=1"), ("25", "--switch", "1=257"),
+        ("15c", "--keys", "k4294967333"), ("15c", "--keys", "k99999999999"),
+        ("41cv", "--mod", "TIME.MOD:4294967297"), ("41cv", "--mod", "TIME.MOD:99999999999")]:
+    r = run(model, option, value, "--show")
+    check(r.returncode == 2 and r.stderr, "accepted %s %s (exit %d)" % (option, value, r.returncode))
+if os.path.exists("/dev/full"):
+    with open("/dev/full", "wb") as full:
+        r = subprocess.run([exe, "-f", faces, "15c", "--show"], env=env, stdout=full, stderr=subprocess.PIPE, timeout=10)
+        check(r.returncode == 2 and r.stderr, "did not report the failed write")
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)

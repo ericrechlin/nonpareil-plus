@@ -41,4 +41,12 @@ for files in (False, True):
 for label, args in [("count", ["15c"] * 70), ("length", ["a" * 5000]), ("encoding", ["☃"])]:
     result = run(args + ["/keys", "1"])
     check(result[0] == 2 and result[2], label, result)
+
+for model, option, value in [
+        ("15c", "/timeout", "10abc"), ("15c", "/timeout", "99999999999"),
+        ("25", "/switch", "256=1"), ("25", "/switch", "1=257"),
+        ("15c", "/keys", "k4294967333"), ("15c", "/keys", "k99999999999"),
+        ("41cv", "/mod", "TIME.MOD:4294967297"), ("41cv", "/mod", "TIME.MOD:99999999999")]:
+    result = run([model, option, value, "/show"])
+    check(result[0] == 2 and result[2], option + " " + value, result)
 sys.exit(bool(failures))

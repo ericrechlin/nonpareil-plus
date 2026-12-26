@@ -14,6 +14,8 @@
 #include "arch.h"
 #include "platform.h"
 #include <ctype.h>
+#include <errno.h>
+#include <limits.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -568,8 +570,9 @@ static int parse_raw_keycode(calcdef_t *calcdef, const char *tok, int *out) {
   p++;
   if (*p == '-') p++;
   if (!isdigit((unsigned char)*p)) return 0;
+  errno = 0;
   val = strtol(tok + 1, &end, 10);
-  if (*end) return 0;
+  if (*end || errno == ERANGE || val < INT_MIN || val > INT_MAX) return 0;
   if (!calcdef_get_key(calcdef, (int)val, &hw, &chip, &ret_line, &extra, &extra_ret)) {
     headless_error("headless: no mapping for user keycode %ld\n", val);
     return -1;
@@ -741,17 +744,18 @@ static bool parse_mod_arg(const char *arg, mod_arg_t *out) {
   long port;
   out->port = 0;
   out->path = NULL;
-  if (colon && colon > arg && colon[1]) {
+  if (colon && colon > arg && !(colon == arg + 1 && isalpha((unsigned char)arg[0]) &&
+                              (colon[1] == '\\' || colon[1] == '/'))) {
+    errno = 0;
     port = strtol(colon + 1, &end, 10);
-    if (!*end && end != colon + 1) {
-      size_t n = (size_t)(colon - arg);
-      out->port = (int)port;
-      out->path = malloc(n + 1);
-      if (!out->path) return false;
-      memcpy(out->path, arg, n);
-      out->path[n] = 0;
-      return true;
-    }
+    if (*end || end == colon + 1 || errno == ERANGE || port < 1 || port > 4) return false;
+    size_t n = (size_t)(colon - arg);
+    out->port = (int)port;
+    out->path = malloc(n + 1);
+    if (!out->path) return false;
+    memcpy(out->path, arg, n);
+    out->path[n] = 0;
+    return true;
   }
   out->path = malloc(strlen(arg) + 1);
   if (!out->path) return false;
@@ -764,10 +768,11 @@ static bool parse_switch_arg(const char *arg, switch_arg_t *out) {
   char *end1, *end2;
   long num, pos;
   if (!eq || eq == arg || !eq[1]) return false;
+  errno = 0;
   num = strtol(arg, &end1, 10);
-  if (end1 != eq || num < 0) return false;
+  if (end1 != eq || errno == ERANGE || num < 0 || num > UINT8_MAX) return false;
   pos = strtol(eq + 1, &end2, 10);
-  if (*end2 || pos < 0) return false;
+  if (*end2 || end2 == eq + 1 || errno == ERANGE || pos < 0 || pos > UINT8_MAX) return false;
   out->number = (int)num;
   out->pos = (int)pos;
   return true;
@@ -1100,11 +1105,14 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
         headless_error("headless: --timeout needs seconds\n");
         return 2;
       }
-      timeout_s = atoi(value);
-      if (timeout_s <= 0) {
+      char *end;
+      errno = 0;
+      long seconds = strtol(value, &end, 10);
+      if (*end || errno == ERANGE || seconds <= 0 || seconds > INT_MAX) {
         headless_error("headless: --timeout must be positive\n");
         return 2;
       }
+      timeout_s = (int)seconds;
     } else if (flag_eq(arg, "no-sound") || flag_eq(arg, "debug-pacs") || flag_eq(arg, "help") ||
                !strcmp(arg, "-h")) {
       continue;
@@ -1217,7 +1225,11 @@ int np_headless_run(int argc, char *const *argv, const char *default_faces) {
     goto done;
   }
   copy_display(a, lcd, sizeof lcd);
-  if (show) printf("%s\n", lcd);
+  if (show && (printf("%s\n", lcd) < 0 || fflush(stdout) || ferror(stdout))) {
+    headless_error("headless: cannot write the display\n");
+    status = 2;
+    goto done;
+  }
   if (expect_text) {
     char got[LCD_BUF], want[LCD_BUF];
     trim_copy(lcd, got, sizeof got);
