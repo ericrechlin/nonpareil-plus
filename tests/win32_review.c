@@ -2905,7 +2905,9 @@ static int any_file_name(HWND w) {
   /* The command line: a program file with such a name. */
   swprintf(command_line, sizeof command_line / sizeof *command_line, L"audit.exe \"%ls\x0394.lod\"", base);
   static startup_request request;
-  startup_arguments(&request);
+  static command_line_args args;
+  read_arguments(&args);
+  startup_arguments(&request,&args);
   WCHAR document[MAX_PATH] = L"";
   MultiByteToWideChar(CP_ACP, 0, request.document, -1, document, MAX_PATH);
   NAMES(!request.usage[0] && wcsstr(document, L"\x0394.lod"), "the command line takes such a name");

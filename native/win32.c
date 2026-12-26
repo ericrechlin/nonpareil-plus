@@ -3939,6 +3939,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
 typedef struct {
   char document[4096],model[64],usage[700];
   bool console,has_known;
+  np_cli files;
   np_known_calculator known;
 } startup_request;
 static const char startup_usage[]=
@@ -3956,20 +3957,40 @@ static void startup_beside(const char *name,char *out,size_t size) {
   char *slash=strrchr(executable,'\\');if(!slash)return;*slash=0;
   char beside[4096];if(snprintf(beside,sizeof beside,"%s\\%s",executable,name)<(int)sizeof beside&&startup_exists(beside))snprintf(out,size,"%s",beside);
 }
-static void startup_arguments(startup_request *r) {
-  memset(r,0,sizeof *r);
+typedef struct {
+  int argc;
+  char *argv[64],storage[64][4096];
+  bool headless;
+} command_line_args;
+static bool wide_headless(const wchar_t *arg) {
+  if(*arg!=L'/' && *arg!=L'-')return false;
+  const wchar_t *name=arg+(*arg==L'-' && arg[1]==L'-'?2:1);
+  size_t n=wcscspn(name,L":=");
+  static const wchar_t *const options[]={L"keys",L"show",L"switch",L"expect",L"timeout"};
+  for(size_t i=0;i<sizeof options/sizeof *options;i++)
+    if(wcslen(options[i])==n && !_wcsnicmp(name,options[i],n))return true;
+  return false;
+}
+static void read_arguments(command_line_args *args) {
   int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
-  static char storage[64][4096];char *argv[64];np_cli cli;
+  args->headless=false;
+  for(int i=1;wide && i<argc;i++)if(wide_headless(wide[i]))args->headless=true;
   bool converted=wide&&argc>=1&&argc<=64;
   for(int i=0;converted&&i<argc;i++) {
     /* UTF-8 has every character, and takes neither the flag nor the question. */
     const bool utf8=GetACP()==CP_UTF8;
-    BOOL substituted=FALSE;argv[i]=storage[i];
-    converted=WideCharToMultiByte(CP_ACP,utf8?0:WC_NO_BEST_FIT_CHARS,wide[i],-1,storage[i],sizeof storage[i],NULL,utf8?NULL:&substituted)&&!substituted;
+    BOOL substituted=FALSE;args->argv[i]=args->storage[i];
+    converted=WideCharToMultiByte(CP_ACP,utf8?WC_ERR_INVALID_CHARS:WC_NO_BEST_FIT_CHARS,wide[i],-1,args->argv[i],sizeof args->storage[i],NULL,utf8?NULL:&substituted)&&!substituted;
   }
   if(wide)LocalFree(wide);
-  if(!converted){snprintf(r->usage,sizeof r->usage,"%s",startup_usage);return;}
-  if(!np_cli_parse(argc,argv,&cli)){snprintf(r->usage,sizeof r->usage,"%s\n\n%s",cli.message,startup_usage);return;}
+  args->argc=converted?argc:0;
+}
+static void startup_arguments(startup_request *r, command_line_args *args) {
+  memset(r,0,sizeof *r);
+  np_cli cli;
+  if(!args->argc){snprintf(r->usage,sizeof r->usage,"%s",startup_usage);return;}
+  if(!np_cli_parse(args->argc,args->argv,&cli)){snprintf(r->usage,sizeof r->usage,"%s\n\n%s",cli.message,startup_usage);return;}
+  r->files=cli;
   r->console=cli.console;
   debug_pacs=cli.debug_pacs;
   char path[4096]="";
@@ -4014,25 +4035,17 @@ static void command_streams(void) {
   if(out)_setmode(_fileno(stdout),_O_BINARY);
   if(err)_setmode(_fileno(stderr),_O_BINARY);
 }
-static int win32_headless(void) {
-  int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
-  static char storage[64][4096];char *argv[64];
-  bool converted=wide&&argc>=1&&argc<=64;
-  for(int i=0;converted&&i<argc;i++) {
-    const bool utf8=GetACP()==CP_UTF8;
-    BOOL substituted=FALSE;argv[i]=storage[i];
-    converted=WideCharToMultiByte(CP_ACP,utf8?0:WC_NO_BEST_FIT_CHARS,wide[i],-1,storage[i],sizeof storage[i],NULL,utf8?NULL:&substituted)&&!substituted;
-  }
-  if(wide)LocalFree(wide);
-  if(!converted||!np_headless_requested(argc,argv))return -1;
-  command_streams();
-  known_find_root();
-  return np_headless_run(argc,argv,calculators_root[0]?calculators_root:NULL);
-}
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
                    int show) {
   startup_mark("WinMain");
-  {int headless=win32_headless(); if(headless>=0)return headless;}
+  static command_line_args command;
+  read_arguments(&command);
+  if(command.headless) {
+    command_streams();
+    if(!command.argc){fputs(startup_usage,stderr);return 2;}
+    known_find_root();
+    return np_headless_run(command.argc,command.argv,calculators_root[0]?calculators_root:NULL);
+  }
   np_theme_init();
   window_settings=np_ws_defaults();settings_load();
   /* the HP-75C's HP-IL drive, printer and DOSLINK (doc/native/hp75.md) */
@@ -4050,7 +4063,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   np_set_lp_guise(lp_setting_load("ShowKeys",true));
   host_clock_load();   /* before a calculator opens: a cold start may set the clock */
   overlay_library_load();   /* before a calculator opens: a saved state names its overlay */
-  static startup_request request;startup_arguments(&request);
+  static startup_request request;startup_arguments(&request,&command);
   if(request.usage[0])MessageBoxA(NULL,request.usage,"Command line",MB_ICONERROR);
   if(!settings_single_instance(request.document,request.model))return 0;
   SetProcessDPIAware();
@@ -4287,68 +4300,45 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
     SendMessage(w, WM_COMMAND, DEBUG, 0);
   }
   if(app) {
-    int argc=0;wchar_t **wide=CommandLineToArgvW(GetCommandLineW(),&argc);
-    static char storage[64][4096];char *argv[64];
-    bool converted=wide&&argc>=1&&argc<=64;
-    for(int i=0;converted&&i<argc;i++) {
-      const bool utf8=GetACP()==CP_UTF8;
-      BOOL substituted=FALSE;argv[i]=storage[i];
-      converted=WideCharToMultiByte(CP_ACP,utf8?0:WC_NO_BEST_FIT_CHARS,wide[i],-1,storage[i],sizeof storage[i],NULL,utf8?NULL:&substituted)&&!substituted;
-    }
-    if(wide)LocalFree(wide);
-    if(converted) {
-      char *mods[16],*programs[16];int nmods=0,nprograms=0;
-      for(int i=1;i<argc;i++) {
-        const char *a=argv[i],*name=NULL;
-        if(a[0]=='/'||a[0]=='-') name=a+(a[0]=='-'&&a[1]=='-'?2:1);
-        if(!name) continue;
-        size_t n=strcspn(name,":=");
-        bool is_mod=n==3&&!_strnicmp(name,"mod",3);
-        bool is_program=n==7&&!_strnicmp(name,"program",7);
-        if(!is_mod&&!is_program) continue;
-        const char *value=np_option_value(argc,argv,&i);
-        if(!value) continue;
-        if(is_mod&&nmods<16) mods[nmods++]=(char*)value;
-        if(is_program&&nprograms<16) programs[nprograms++]=(char*)value;
+    const np_cli *files=&request.files;
+    int nmods=files->nmods,nprograms=files->nprograms;
+    if(nmods||nprograms) {
+      int plugged=1;
+      const bool keep=nprograms && np_used(app);
+      if(nprograms&&!np_startup_can_load(app)) {
+        MessageBoxA(w,"Switch the calculator on or stop the running program, then use File > Program Memory.","Command line",MB_ICONERROR);
+        plugged=0;
       }
-      if(nmods||nprograms) {
-        int plugged=1;
-        const bool keep=nprograms && np_used(app);
-        if(nprograms&&!np_startup_can_load(app)) {
-          MessageBoxA(w,"Switch the calculator on or stop the running program, then use File > Program Memory.","Command line",MB_ICONERROR);
-          plugged=0;
+      for(int i=0;plugged&&i<nmods;i++) {
+        char why[200]="";
+        if(!np_mod_install(app,calculators_root,files->mods[i],why,sizeof why)) {
+          MessageBoxA(w,why[0]?why:"The module could not be plugged in.","Command line",MB_ICONERROR);
+          plugged=0;break;
         }
-        for(int i=0;plugged&&i<nmods;i++) {
-          char why[200]="";
-          if(!np_mod_install(app,calculators_root,mods[i],why,sizeof why)) {
-            MessageBoxA(w,why[0]?why:"The module could not be plugged in.","Command line",MB_ICONERROR);
-            plugged=0;break;
+      }
+      if(plugged && nprograms) {
+        char copy[4400]="",message[256]="";
+        bool loaded=false,ok=true;
+        /* A resumed exit save may belong to an earlier session. Keep the
+           calculator in front, as Open State does for unsaved work. */
+        if(keep && !front_keep(copy,sizeof copy)) {
+          MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Nothing was imported.",
+                      "Command line",MB_ICONERROR);
+        } else {
+          for(int i=0;i<nprograms;i++) {
+            bool changed=false;
+            ok=np_program_file_load(app,files->programs[i],&changed,message,sizeof message);
+            if(!ok)break;
+            loaded|=changed;
           }
-        }
-        if(plugged && nprograms) {
-          char copy[4400]="",message[256]="";
-          bool loaded=false,ok=true;
-          /* A resumed exit save may belong to an earlier session. Keep the
-             calculator in front, as Open State does for unsaved work. */
-          if(keep && !front_keep(copy,sizeof copy)) {
-            MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Nothing was imported.",
-                        "Command line",MB_ICONERROR);
-          } else {
-            for(int i=0;i<nprograms;i++) {
-              bool changed=false;
-              ok=np_program_file_load(app,programs[i],&changed,message,sizeof message);
-              if(!ok)break;
-              loaded|=changed;
-            }
-            if(*copy && !loaded)DeleteFileA(copy);
-            if(*copy && loaded) {
-              char kept[4600];
-              replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,copy);
-              snprintf(kept,sizeof kept,"The saved state was kept as:\n%s\n\nFile > Open State opens it.",copy);
-              MessageBoxA(w,kept,"Command line",MB_OK);
-            }
-            if(!ok)MessageBoxA(w,message[0]?message:"The program could not be loaded.","Command line",MB_ICONERROR);
+          if(*copy && !loaded)DeleteFileA(copy);
+          if(*copy && loaded) {
+            char kept[4600];
+            replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,copy);
+            snprintf(kept,sizeof kept,"The saved state was kept as:\n%s\n\nFile > Open State opens it.",copy);
+            MessageBoxA(w,kept,"Command line",MB_OK);
           }
+          if(!ok)MessageBoxA(w,message[0]?message:"The program could not be loaded.","Command line",MB_ICONERROR);
         }
       }
     }

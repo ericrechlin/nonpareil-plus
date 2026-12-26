@@ -36,4 +36,9 @@ for files in (False, True):
     result = run(["café", "/show"], files)
     code, out, err = result
     check(code == 2 and not out and "café".encode() in err, "stderr " + label, result)
+
+# Even if conversion fails before /keys is encountered, a script must never get a window.
+for label, args in [("count", ["15c"] * 70), ("length", ["a" * 5000]), ("encoding", ["☃"])]:
+    result = run(args + ["/keys", "1"])
+    check(result[0] == 2 and result[2], label, result)
 sys.exit(bool(failures))

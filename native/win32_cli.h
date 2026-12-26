@@ -22,6 +22,8 @@ typedef enum { NP_CLI_NONE, NP_CLI_KML, NP_CLI_LOD, NP_CLI_STATE, NP_CLI_MODEL, 
 typedef struct {
   np_cli_kind kind;  /* NP_CLI_BARE: extensionless name, resolved by the caller */
   bool console, debug_pacs, headless, error;
+  const char *mods[16], *programs[16];  /* borrowed from argv */
+  int nmods, nprograms;
   char value[4096];
   char message[160];
 } np_cli;
@@ -88,8 +90,17 @@ static inline bool np_cli_parse(int argc, char **argv, np_cli *c) {
                         (hn == 4 && np_cli_ieq(hname, "show", 4));
         if (flag) {
           if (headless) c->headless = true;
-          if (valued && !np_option_value(argc, argv, &i))
-            return np_cli_fail(c, "A command-line option needs a value.");
+          if (valued) {
+            const char *value = np_option_value(argc, argv, &i);
+            if (!value) return np_cli_fail(c, "A command-line option needs a value.");
+            if (hn == 3 && np_cli_ieq(name, "mod", 3)) {
+              if (c->nmods == 16) return np_cli_fail(c, "Too many --mod arguments.");
+              c->mods[c->nmods++] = value;
+            } else if (hn == 7 && np_cli_ieq(name, "program", 7)) {
+              if (c->nprograms == 16) return np_cli_fail(c, "Too many --program arguments.");
+              c->programs[c->nprograms++] = value;
+            }
+          }
           continue;
         }
       }
