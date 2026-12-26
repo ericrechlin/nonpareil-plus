@@ -1406,6 +1406,8 @@ static void checkTakeOver(const QString &root, bool printed) {
   }
   const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   w.openDocument(p97);
+  auto *notice = w.findChild<QMessageBox *>("Also open in another window");
+  CHECK(notice && notice->text().contains("paper"), "the HP-97 notice should mention its printer paper");
   run(w.face(), 0.3);
   w.setOption(NPQ_OPT_AUTOSAVE, true);
   w.setOption(NPQ_OPT_EXIT_SAVE, true);
@@ -2700,6 +2702,8 @@ static void checkReplacedState(const QString &root) {
   CHECK(first.waitForStarted() && first.waitForReadyRead(20000) && first.readLine().startsWith("held"), "the first window did not take the HP-25");
   const QStringList files25 = folder.entryList({"*-25.companion.nst"}, QDir::Files);
   CHECK(w.openDocument(p25), "no HP-25 in the second window");
+  auto *notice = w.findChild<QMessageBox *>("Also open in another window");
+  CHECK(notice && notice->text().contains("autosave") && !notice->text().contains("paper"), "the HP-25 has no printer paper");
   // Held apart from the keeper's HP-25, whose Auto Save is 25.nst. The first key after a start can be lost.
   run(w.face(), 0.5);
   const struct { int key; const char *text; int scan; } number[] = {{Qt::Key_7, "7", 16}, {Qt::Key_Period, ".", 60}, {Qt::Key_8, "8", 17}, {Qt::Key_9, "9", 18}};

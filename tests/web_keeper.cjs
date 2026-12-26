@@ -153,18 +153,25 @@ async function discs() {
   b('currentModel = "41cv"; keeperFollow("41cv")'); await settle();
   assert.equal(a('keeper.companion'), false);
   assert.equal(b('keeper.companion'), true);
-  assert.match(b('notes.at(-1)'), /HP-41CV is also open in another tab/);
+  assert.match(b('notes.at(-1)'), /HP-41CV is also open in another tab.*printed paper/);
   b('keeperFollow("41cv")'); await settle();             /* another face of the same model */
   assert.equal(b('keeper.companion'), true);
   a('keeperLeave()'); await settle();                     /* the keeper tab leaves the model */
   assert.equal(b('keeper.companion'), false);
-  assert.match(b('notes.at(-1)'), /now keeps HP-41CV/);
+  assert.match(b('notes.at(-1)'), /now keeps HP-41CV.*printed paper/);
   assert.equal(b('paperKept.model'), '41cv');
   assert.equal(b('paperKept.revision'), 7);
   a('currentModel = "41cv"; keeperFollow("41cv")'); await settle();
   assert.equal(a('keeper.companion'), true);              /* now the companion */
-  a('keeperFollow("15c")'); await settle();                /* another model: its own keeper */
+  a('currentModel = "15c"; keeperFollow("15c")'); await settle();  /* another model: its own keeper */
   assert.equal(a('keeper.companion'), false);
+  b('currentModel = "15c"; cCall = () => 0; notes.length = 0; keeperFollow("15c")'); await settle();
+  assert.equal(b('keeper.companion'), true);
+  assert.match(b('notes.at(-1)'), /HP-15C is also open in another tab/);
+  assert.doesNotMatch(b('notes.join(" ")'), /paper/);
+  a('keeperLeave()'); await settle();
+  assert.equal(b('keeper.companion'), false);
+  assert.doesNotMatch(b('notes.join(" ")'), /paper/);
   await discs();
   console.log('PASS: one keeper tab per model, takeover, HP-75 disc ownership and persistence');
 })().catch(error => { console.error(error); process.exit(1); });

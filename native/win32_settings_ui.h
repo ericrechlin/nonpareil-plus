@@ -125,8 +125,9 @@ static void keeper_follow(np_app *a) {
   keeper_model_name(a,name,sizeof name);
   int n=0;text[0]=0;
   if(companion)
-    n=snprintf(text,sizeof text,"The %s is also open in another window, which keeps its autosave and paper. "
-               "Changes here are saved separately; use File > Save State As to keep them.",name);
+    n=snprintf(text,sizeof text,"The %s is also open in another window, which keeps its %s. "
+               "Changes here are saved separately. Use File > Save State As to keep them.",name,
+               np_capabilities(a)&NP_CAP_PRINTER?"autosave and paper":"autosave");
   unsigned refused=np_hp75_hpil_refused(a);
   if(refused&&n>=0&&(size_t)n<sizeof text){
     /* the files, then the devices, as a list: "A", "A and B", "A, B and C" */
@@ -177,7 +178,8 @@ static void keeper_timer(ULONGLONG now) {
   companion=false;autosave_not_own=true; /* another name, perhaps with an earlier calculator of this session */
   paper_kept_app=app;paper_kept_revision=paper_saved_revision;paper_changed_at=0;
   keeper_model_name(app,name,sizeof name);
-  snprintf(text,sizeof text,"This window now keeps the %s's autosave and paper.",name);
+  snprintf(text,sizeof text,"This window now keeps the %s's %s.",name,
+           np_capabilities(app)&NP_CAP_PRINTER?"autosave and paper":"autosave");
   if(*copy)snprintf(text+strlen(text),sizeof text-strlen(text)," The other window's paper was kept in %s.",copy);
   keeper_say(text);
   return;

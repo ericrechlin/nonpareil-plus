@@ -1330,7 +1330,9 @@ function keeperFollow(id) {
     if (lock) return keeper === state ? hold() : null;
     if (keeper !== state) return null;
     state.companion = true;
-    note(`${modelName(id)} is also open in another tab, which keeps its printed paper. This tab's paper stays in this tab.`);
+    note(cCall('has_printer')
+      ? `${modelName(id)} is also open in another tab, which keeps its printed paper. This tab's paper stays in this tab.`
+      : `${modelName(id)} is also open in another tab.`);
     state.abort = new AbortController();
     locks.request(name, { signal: state.abort.signal }, () => {
       if (keeper !== state) return null;
@@ -1341,7 +1343,7 @@ function keeperFollow(id) {
         paperKeptAs('', -1);
         resumePaper(id);
       }
-      note(`This tab now keeps ${modelName(id)}'s printed paper.`);
+      if (cCall('has_printer')) note(`This tab now keeps ${modelName(id)}'s printed paper.`);
       return hold();
     }).catch(() => { /* aborted: this tab left the model */ });
     return null;

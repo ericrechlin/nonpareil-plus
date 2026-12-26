@@ -536,10 +536,12 @@ void MainWindow::keeperFollow() {
   companion_ = !model.isEmpty() && !next;
   // A companion that loads its own calculator again after the keeper has gone takes over, as on the timer.
   if (was && next) { companion_ = true; takeOver(model, true); }
-  if (companion_ && !was)
+  if (companion_ && !was) {
+    const QString kept = npq_capabilities(a) & NPQ_CAP_PRINTER ? tr("autosave and paper") : tr("autosave");
     notice(tr("Also open in another window"),
-           tr("The HP-%1 is also open in another window, which keeps its autosave and paper. Changes here are saved separately; "
-              "use File > Save State As to keep them.").arg(model.toUpper()));
+           tr("The HP-%1 is also open in another window, which keeps its %2. Changes here are saved separately. "
+              "Use File > Save State As to keep them.").arg(model.toUpper(), kept));
+  }
 }
 
 // A companion asks every 5 s whether the keeper has gone.
@@ -595,7 +597,8 @@ bool MainWindow::takeOver(const QString &model, bool reopening) {
   }
   companion_ = false;
   unopened_.clear();
-  QString text = tr("This window now keeps the HP-%1's autosave and paper.").arg(model.toUpper());
+  const QString kept = npq_capabilities(a) & NPQ_CAP_PRINTER ? tr("autosave and paper") : tr("autosave");
+  QString text = tr("This window now keeps the HP-%1's %2.").arg(model.toUpper(), kept);
   if (!paperCopy.isEmpty()) text += "\n\n" + tr("The other window's paper was kept in %1.").arg(QDir::toNativeSeparators(paperCopy));
   if (!copies.isEmpty())
     text += "\n\n" + tr("What the other window saved was kept. File > Open State opens it:") + "\n" + copies.join("\n");
