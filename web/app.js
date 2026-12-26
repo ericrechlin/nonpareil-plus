@@ -1272,17 +1272,24 @@ function sessionTimer(display) {
 // Firefox can stop a pagehide handler between the disc and the calculator save.
 // Start earlier on the HP-75. A cancelled navigation leaves the clock running.
 let pageClosing = false, savedFrame = -1;
+/* A calculator that nobody touched is as it is stored, or new: nothing to write, and nothing of another tab to
+ * replace. Those with a clock go on by themselves: an alarm that has rung is over. */
+function checkpointUsed() {
+  if (currentModel && unkept.model === currentModel && !unkept.used && !/^(01|41|75)/.test(currentModel) &&
+      !cCall('session_changed')) return;
+  checkpointSession();
+}
 function leavingHp75() {
   checkpointSession();
   savedFrame = lastFrame;
 }
 window.addEventListener('pagehide', () => {
   pageClosing = true;
-  if (savedFrame !== lastFrame) checkpointSession();
+  if (savedFrame !== lastFrame) checkpointUsed();
 });
 window.addEventListener('pageshow', () => { pageClosing = false; savedFrame = -1; });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && !pageClosing) checkpointSession();
+  if (document.hidden && !pageClosing) checkpointUsed();
 });
 
 /* Save the outgoing calculator's state.  Returns false when nothing
