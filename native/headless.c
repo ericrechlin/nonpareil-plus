@@ -346,6 +346,20 @@ static bool hp95c_model(np_app *a) {
   return a->kml && a->kml->model && !strcmp(a->kml->model, "95c");
 }
 
+/* PAUSE lights the display in the middle of a program. The original ROMs
+   keep the execution flag in S1 on the 25/25C and S2 on the 67/97. */
+static bool program_running(np_app *a) {
+  const char *model = np_active_model(a);
+  unsigned bit;
+  if (!strcmp(model, "25") || !strcmp(model, "25c")) bit = 1;
+  else if (!strcmp(model, "67") || !strcmp(model, "97")) bit = 2;
+  else return false;
+  chip_t *cpu = sim_get_next_chip(a->sim, NULL);
+  int reg = cpu ? sim_find_register(a->sim, cpu, "s") : -1;
+  uint64_t status;
+  return reg >= 0 && sim_read_register(a->sim, cpu, reg, 0, &status) && (status & (1u << bit));
+}
+
 static bool wait_ready(np_app *a, int timeout_s) {
   sim_t *sim = a->sim;
   uint64_t start = get_elapsed_time_us();
@@ -379,7 +393,7 @@ static bool wait_ready(np_app *a, int timeout_s) {
       continue;
     }
     if (!np_is_hp75(a) && !np_lp_present(sim) && arch != ARCH_CAPRICORN &&
-        !display_enabled(sim)) {
+        (!display_enabled(sim) || program_running(a))) {
       stable = 0;
       continue;
     }
@@ -969,7 +983,7 @@ bool np_startup_can_load(np_app *a) {
   const char *lcd = np_display_text(a);
   return lcd && !blank_display(lcd) && !strstr(lcd, "Error") && !strstr(lcd, "ERROR") &&
          !strstr(lcd, "SEE 1") && !strstr(lcd, "5EE 1") &&
-         !(calcdef_get_arch(def) == ARCH_NUT && nut_awake(a->sim));
+         !program_running(a) && !(calcdef_get_arch(def) == ARCH_NUT && nut_awake(a->sim));
 }
 
 static bool np_calculator_ready(np_app *a, int timeout_s) {

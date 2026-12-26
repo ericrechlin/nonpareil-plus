@@ -152,5 +152,25 @@ for model in ("11c", "15c"):
 r = run("--help", "--keys", "1")
 check(r.returncode == 0 and all("--" + flag in r.stdout for flag in ("keys", "show", "switch", "expect", "mod", "program", "timeout")),
       "missing help with --keys: %s" % r.stderr)
+
+with tempfile.TemporaryDirectory() as temp:
+    for model in ("25", "67"):
+        for loop in (False, True):
+            file = os.path.join(temp, "run.txt")
+            if model == "25":
+                steps = ["1 01"] + ["f PAUSE 14 74"] * 6 + (["GTO 01 13 01"] if loop else ["2 02"])
+                src = "model: 25\n" + "".join("%02d %s\n" % (i + 1, x) for i, x in enumerate(steps))
+            else:
+                src = "HP67\nPROGRAM\nLBL 1\n1\n" + "PAUSE\n" * 6 + ("GTO 1\n" if loop else "2\nR/S\n") + "END\n"
+            with open(file, "w") as f:
+                f.write(src)
+            r = run(model, "--program", file, "--timeout", "3", "--keys", "R/S", "--expect", "2.00")
+            ok = (r.returncode == 1 and "timeout" in r.stderr) if loop else r.returncode == 0
+            check(ok, "%s loop %s: %d %s %s" % (model, loop, r.returncode, r.stdout, r.stderr))
+    file = os.path.join(temp, "count.raw")
+    with open(file, "wb") as f:
+        f.write(bytes.fromhex("c000f400434e5411401df3434e54c0000d"))
+    r = run("41cv", "--program", file, "--timeout", "3", "--keys", 'XEQ "CNT"', "--show")
+    check(r.returncode == 1 and "timeout" in r.stderr, "41cv loop: %s %s" % (r.stdout, r.stderr))
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)

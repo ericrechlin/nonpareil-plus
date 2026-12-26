@@ -1026,6 +1026,35 @@ static void checkCloseQuestion(const QString &root) {
   delete w;
 }
 
+// A program in PAUSE shows a steady value even though it is still executing.
+static void checkStartupPause(const QString &root) {
+  QTemporaryDir dir;
+  for (const QString id : {"25", "67"}) {
+    npq::MainWindow w(root);
+    w.setOption(NPQ_OPT_AUTOSAVE, false);
+    w.setOption(NPQ_OPT_EXIT_SAVE, false);
+    CHECK(w.openDocument(catalogPath(qPrintable("/" + id + "/" + id + ".kml"))), "open %s", qPrintable(id));
+    npq_app *a = w.face()->app();
+    if (!a) continue;
+    run(w.face(), 2);
+    QFile file(dir.filePath("loop.txt"));
+    const QByteArray loop = id == "25" ? "model: 25\n01 1 01\n02 f PAUSE 14 74\n03 GTO 01 13 01\n"
+                                       : "HP67\nPROGRAM\nLBL 1\n1\nPAUSE\nGTO 1\nEND\n";
+    CHECK(file.open(QIODevice::WriteOnly) && file.write(loop) == loop.size(), "write loop");
+    file.close();
+    CHECK(w.loadStartup({}, {file.fileName()}), "load loop on %s", qPrintable(id));
+    ui_startup_key(a, id == "25" ? 74 : 84);
+    const QByteArray path = dir.filePath(id + ".nst").toUtf8();
+    CHECK(npq_state_save(a, path.constData()) && npq_state_restore(a, path.constData()), "restore %s", qPrintable(id));
+    const QString before = display(w.face());
+    CHECK(before.contains("1.00"), "expected a pause on %s, got '%s'", qPrintable(id), qPrintable(before));
+    const QByteArray other = "model: " + id.toUtf8() + "\n001 2 2\n";
+    CHECK(file.open(QIODevice::WriteOnly) && file.write(other) == other.size(), "write replacement");
+    file.close();
+    CHECK(!w.loadStartup({}, {file.fileName()}) && before == display(w.face()), "interrupted %s", qPrintable(id));
+  }
+}
+
 // Startup files must not type on a restored calculator, even to clear an error or turn it on.
 static void checkStartupKeys(const QString &root) {
   QTemporaryDir dir;
@@ -3596,6 +3625,7 @@ int main(int argc, char **argv) {
   }
   if (argc > 2 && QString(argv[2]) == "--only-startup") {
     checkStartupKeys(root);
+    checkStartupPause(root);
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-running") {
