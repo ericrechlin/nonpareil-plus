@@ -118,11 +118,25 @@ def hidden_then_closed(context, file):
     typed(page, "COPY 'PROG' TO 'CLOSED:D1'", 3500)
     before = image(page)
     assert b'CLOSED' in before
-    # Check beforeunload by itself, before a later event can save the calculator.
+    # Chromium can run a frame after beforeunload. The closing page must keep
+    # one calculator and disc pair even if it gets both events.
     kept = page.evaluate("""() => {
-      const previous = localStorage.getItem(stateKey);
-      window.dispatchEvent(new Event('beforeunload'));
-      return localStorage.getItem(stateKey) !== previous;
+      const put = Storage.prototype.setItem;
+      let writes = 0;
+      Storage.prototype.setItem = function(key, value) {
+        put.call(this, key, value);
+        if (key === stateKey) writes++;
+      };
+      try {
+        window.dispatchEvent(new Event('beforeunload'));
+        if (writes !== 1) return false;
+        advanceTo(lastTick + 50);
+        window.dispatchEvent(new Event('pagehide'));
+        return writes === 1;
+      } finally {
+        Storage.prototype.setItem = put;
+        window.dispatchEvent(new Event('pageshow'));
+      }
     }""")
     page = leave(page, file, 0, 'close')
     after = image(page)

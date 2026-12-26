@@ -223,6 +223,7 @@ function fit() {
 }
 
 function changed() {
+  savedForClose = false;
   dirty = true;
   sessionUsed = true;
   lastEdit = performance.now();
@@ -469,14 +470,15 @@ document.addEventListener("paste", event => {
   draw();
 });
 
-// Closing can also fire visibilitychange. Advance once so the calculator and its disc
-// are left at the same instant even if the first write is still in flight.
-let pageClosing = false, savedTick = -1;
+// Chromium may run more frames between beforeunload and pagehide. A second
+// calculator save can reach storage without its disc. Keep the first pair
+// unless a cancelled navigation led to more input or another media save.
+let pageClosing = false, savedForClose = false;
 window.addEventListener("pagehide", () => {
   pageClosing = true;
-  if (lastTick !== savedTick) checkpoint();
+  if (!savedForClose) checkpoint();
 });
-window.addEventListener("pageshow", () => { pageClosing = false; savedTick = -1; });
+window.addEventListener("pageshow", () => { pageClosing = savedForClose = false; });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && !pageClosing) checkpoint();
   if (ready) syncHiddenClock();

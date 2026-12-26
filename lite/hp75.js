@@ -144,6 +144,7 @@ function saveHp75Media(closing = false) {
   if (hp75StorageBlocked || !hp75Database || ((hp75Saving || hp75Closing) && !closing)) return;
   const changes = hp75Changes(true);
   if (!changes.size) return;
+  if (!closing) savedForClose = false;
   hp75ChangedAt = 0;
   try {
     const id = crypto.getRandomValues(new Uint32Array(4)).join("-");
@@ -473,6 +474,6 @@ function setupHp75() {
   // disc and the calculator together before that, if the browser lets us.
   window.addEventListener("beforeunload", () => {
     checkpoint();
-    savedTick = lastTick;
+    savedForClose = true;
   });
 }
