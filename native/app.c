@@ -1281,6 +1281,19 @@ static void chord_tick(np_app *a) {
     if (a->held_input[i].source == a->chord_waits && a->rollover_clock - a->held_input[i].at < 0.15) return;
   chord_now(a);
 }
+/* A long press of the HP-75's SHIFT or CTL without another key: down for the next key, after the pointer lifts. */
+static bool keeps_latch(np_app *a, int source) {
+  for (unsigned i = 0; i < a->held_input_count; i++) {
+    if (a->held_input[i].source != source || a->held_input[i].keeps != 1) continue;
+    a->held_input[i].keeps = 0;
+    int latch = NP_LATCH_BASE + a->held_input[i].key;
+    if (source_held(a, latch)) drop_source(a, source);   /* latched before */
+    else a->held_input[i].source = latch;
+    a->dirty = true;
+    return true;
+  }
+  return false;
+}
 /* Releasing a key a source holds lets latched keys go first. */
 static void release_source(np_app *a, int source) {
   stopwatch_settle(a);
@@ -1288,6 +1301,7 @@ static void release_source(np_app *a, int source) {
   if (a->debug_key_held && a->debug_key_source==source) a->debug_key_held=false;
   if (a->dm41_key && a->dm41_key_source==source) { a->dm41_key=false; a->dirty=true; }
   forget_ended(a, source);
+  if (keeps_latch(a, source)) return;
   if (!is_latch(source) && source_held(a, source)) release_latches(a);
   drop_source(a, source);
   if (a->chord_waits && a->chord_waits == source) chord_typed(a);
@@ -1337,12 +1351,16 @@ static void hold_source(np_app *a, int source, int key) {
 static void hold_now(np_app *a, int source, int key) {
   if(a->held_input_count>=128) return;
   bool held=input_held(a,key), first=true, modifier=modifier_key(a,key);
-  for (unsigned i = 0; i < a->held_input_count; i++) first &= modifier_key(a, a->held_input[i].key);
+  for (unsigned i = 0; i < a->held_input_count; i++) {
+    first &= modifier_key(a, a->held_input[i].key);
+    if (!modifier && modifier_key(a, a->held_input[i].key)) a->held_input[i].keeps = 2;
+  }
   /* the gap after a release first, so `since` is the press itself */
   if (first && !modifier && (direct_input(a) || a->pressed == NP_NO_KEY)) rollover_gap(a);
   a->held_input[a->held_input_count].source=source;
   a->held_input[a->held_input_count].since=sim_get_cycle_count(a->sim);
   a->held_input[a->held_input_count].at=a->rollover_clock;
+  a->held_input[a->held_input_count].keeps=0;
   if (key == 42) a->stopwatch_since = a->input_clock;
   a->held_input[a->held_input_count++].key=key;
   if (direct_input(a)) {
@@ -3621,7 +3639,9 @@ static bool pointer_to_latch(np_app *a, unsigned i) {
   int key = a->held_input[i].key;
   if (key < -1000 || key > 1000) return false;
   int latch = NP_LATCH_BASE + key;
-  if (source_held(a, latch)) {
+  if (modifier_key(a, key)) {   /* the finger is still on it, while others type */
+    if (!a->held_input[i].keeps) a->held_input[i].keeps = 1;
+  } else if (source_held(a, latch)) {
     /* Already latched: the pointer simply lets go of its share. */
     memmove(&a->held_input[i], &a->held_input[i + 1],
             (--a->held_input_count - i) * sizeof a->held_input[0]);
@@ -3664,7 +3684,7 @@ unsigned np_latched_count(np_app *a) {
   unsigned n = 0;
   if (a)
     for (unsigned i = 0; i < a->held_input_count; i++)
-      n += is_latch(a->held_input[i].source);
+      n += is_latch(a->held_input[i].source) || a->held_input[i].keeps == 1;
   return n;
 }
 bool np_inputs_idle(const np_app *a) {

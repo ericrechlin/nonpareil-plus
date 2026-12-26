@@ -308,6 +308,33 @@ static void shift_held(const char *dir) {
     check("75c", what, typed_line(a, rows[i].shows) && np_inputs_idle(a), a);
     np_close(a);
   }
+  /* A finger that rests on SHIFT (H: the long press of the touch screens) holds it as long as it is there. Lifted
+     before any other key, SHIFT is down for the next key only. L: it slides off the key instead. */
+  static const struct { const char *keys, *shows; } rests[] = {
+      {"SHAaBbs", "AB"}, {"SHABabs", "AB"}, {"SHAasBb", "Ab"}, {"SHAsaBb", "Ab"}, {"SHsAaBb", "Ab"}, {"SAaHBbsAa", "ABa"}, {"SAaHsBb", "Ab"},
+      {"SHsSHsAaBb", "Ab"}, {"SLAaBbs", "AB"}, {"SLsAaBb", "Ab"}};
+  for (unsigned i = 0; i < sizeof rests / sizeof rests[0]; i++) {
+    np_app *a = open_model(dir, "75c");
+    if (!a) return;
+    char what[120];
+    int x = 0, y = 0;
+    for (int b = 0; b < KML_MAX_BUTTON; b++) if (a->kml->button[b] && a->kml->button[b]->user_keycode == 0x80) {
+      x = a->kml->button[b]->offset.x + a->kml->button[b]->size.width / 2;
+      y = a->kml->button[b]->offset.y + a->kml->button[b]->size.height / 2;
+    }
+    for (const char *k = rests[i].keys; *k; k++) {
+      int letter = *k & ~0x20;
+      if (*k == 'H') { settle(a, 0.6); np_pointer_hold(a, 3); settle(a, 1.0); }
+      else if (*k == 'L') np_pointer_move(a, 3, -50, -50);
+      else if (letter == 'S') np_pointer_id(a, 3, x, y, *k == 'S');
+      else code(a, letter == 'A' ? 1 : 2, letter == 'A' ? 0x43 : 0x31, !(*k & 0x20));
+      settle(a, 0.15);
+    }
+    settle(a, 1.0);
+    snprintf(what, sizeof what, "%s with a finger resting on SHIFT: %s", rests[i].keys, rests[i].shows);
+    check("75c", what, typed_line(a, rests[i].shows) && np_inputs_idle(a), a);
+    np_close(a);
+  }
   /* CTL held with A is CTL tapped, then A; SHIFT held when the focus is lost changes nothing after it. */
   char shown[3][80];
   for (int i = 0; i < 3; i++) {

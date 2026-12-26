@@ -149,8 +149,9 @@ typedef struct np_app {
   uint64_t rendered_frames;
   segment_bitmap_t display[15];
   int pressed;
-  /* since: the press's cycle; at: its rollover_clock */
-  struct { int source, key; uint64_t since; double at; } held_input[128];
+  /* since: the press's cycle; at: its rollover_clock; keeps: the HP-75's SHIFT or CTL under a pointer
+     that makes it a latch as it lifts (1); 2 once another key was typed with it, which lets it go */
+  struct { int source, key; uint64_t since; double at; char keeps; } held_input[128];
   unsigned held_input_count;
   bool save_waits;            /* np_state_save_free: something is held, since save_waits_from */
   uint64_t save_waits_from;
