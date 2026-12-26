@@ -3,6 +3,7 @@
 """What the HP-75C has just written to its disc and the HP-97 to its paper is still there when the tab is
 closed or reloaded right after it, in Chromium and Firefox; and what the released version 1.0 kept opens."""
 import base64
+import json
 import time
 import zipfile
 
@@ -80,13 +81,15 @@ def disc(check, name, browser, base, output):
     page.wait_for_timeout(3000)
     reference = disc_file(image(page), 'TEST')
     check(f'{name}: the uninterrupted copy spans three sectors', len(reference) == 768)
-    # IndexedDB cannot guarantee a write when the page closes in the same instant that the file appears.
+    # The directory entry can precede the file data. The saved drive must resume the copy.
     for file, delay, how in (('ONEA', 300, 'close'), ('ONEB', 1000, 'close'), ('ONEC', 2000, 'close'),
                              ('TWOA', 300, 'reload'), ('TWOB', 1000, 'reload'), ('TWOC', 2000, 'reload'),
                              ('FAST', 0, 'close')):
         page.keyboard.press('Escape')
         page.wait_for_timeout(400)
         page.keyboard.type(f"COPY 'PROG' TO '{file}:D1'", delay=120)
+        if file == 'ONEA':
+            page.evaluate(DROP_DISC)  # lose all IndexedDB writes of the first COPY
         page.keyboard.press('Enter')
         until(page, lambda: file.encode() in image(page), 20, 20)
         if file == 'FAST':
@@ -238,12 +241,185 @@ def released(check, name, browser, base):
     page.context.close()
 
 
+# Submit the image write but abort its transaction. The page can still save the calculator.
+DROP_DISC = """() => {
+  const put = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function (data, key) {
+    const request = put.apply(this, arguments);
+    if (this.transaction.db.name === 'nonpareil-hp75' && key === 'HDRIVE1.DAT') {
+      this.transaction.abort();
+      window.dropped = true;
+    }
+    return request;
+  };
+}"""
+SESSION = "localStorage.getItem('nonpareil.session.75c')"
+
+
+def refused_drive(check, name, browser, base):
+    """Retrying a save after switching away must still respect a refused drive."""
+    context = browser.new_context()
+    owner, companion = context.new_page(), context.new_page()
+    for tab in (owner, companion):
+        tab.goto(base + '/#75c')
+        tab.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
+    companion.wait_for_function('hp75Refused && keeper.companion')
+    before = owner.evaluate(SESSION)
+    open_model(companion, '35')
+    companion.evaluate("dispatchEvent(new Event('pagehide'))")
+    check(f'{name}: a companion switching models leaves the drive owner’s session alone',
+          owner.evaluate(SESSION) == before)
+    context.close()
+
+
+def lost_write(check, name, browser, base, output):
+    """A real close with a deterministic loss of the last asynchronous write, even on a fast machine."""
+    with zipfile.ZipFile(FIXTURE) as states:
+        old = states.read('hp75-disc.dat')
+        released_session = json.dumps({'state': base64.b64encode(states.read('75c.nst')).decode(), 'modules': []})
+    context = browser.new_context()
+    control = context.new_page()
+    control.route('**/control', lambda route: route.fulfill(content_type='text/html', body='control'))
+    control.goto(base + '/control')  # same storage without a second calculator or drive
+
+    def seed(data):
+        control.evaluate(SEED, ['nonpareil-hp75', 'files', 'HDRIVE1.DAT', base64.b64encode(data).decode()])
+
+    def reopen():
+        tab = context.new_page()
+        tab.goto(base + '/#75c')
+        tab.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
+        return tab
+
+    seed(old)
+    page = reopen()
+    check(f'{name}: mounted the image from 1.0', image(page) == old)
+    waiting = context.new_page()
+    waiting.goto(base + '/#35')
+    waiting.wait_for_function("window.nonpareilTest?.currentModel === '35'")
+    page.evaluate(DROP_DISC)
+    page.evaluate("""() => {
+      const fs = nonpareilTest.module().FS, path = '/hp75/HDRIVE1.DAT', data = fs.readFile(path);
+      data[data.length - 1] ^= 1;
+      fs.writeFile(path, data);
+    }""")
+    edited = old[:-1] + bytes([old[-1] ^ 1])
+    page.wait_for_function('window.dropped')
+    page.wait_for_timeout(300)
+    page.close(run_before_unload=True)
+    control.wait_for_function(SESSION)
+    control.wait_for_timeout(500)
+    recovery = "Object.keys(localStorage).filter(k => k.startsWith('nonpareil.hp75.close.'))"
+    pair = control.evaluate(SESSION)
+    records = control.evaluate(recovery)
+    check(f'{name}: one closing copy holds the calculator and changed sector', len(records) == 1 and
+          control.evaluate("([k,s]) => JSON.parse(localStorage[k]).session === s", [records[0], pair]))
+    if not records:
+        page = reopen()
+        check(f'{name}: last sector survives a dropped disc write', image(page) == edited)
+        context.close()
+        return
+    key = records[0]
+    saved = control.evaluate("k => localStorage[k]", key)
+
+    # A second tab may still own the drive. Closing its companion cannot claim this checkpoint.
+    control.evaluate("""() => new Promise(done => navigator.locks.request('nonpareil-hp75-file-HDRIVE1.DAT',
+      () => new Promise(release => { window.unlock = release; done(); })))""")
+    busy = reopen()
+    check(f'{name}: another tab holds the image', not image(busy))
+    busy.close(run_before_unload=True)
+    control.wait_for_timeout(500)
+    control.evaluate("unlock()")
+    check(f'{name}: companion left both copies', control.evaluate(SESSION) == pair and
+          control.evaluate("k => localStorage[k]", key) == saved)
+
+    # Abort recovery itself. Closing this page must not replace the checkpoint.
+    interrupted = context.new_page()
+    interrupted.add_init_script('(' + DROP_DISC + ')()')
+    interrupted.goto(base + '/#75c')
+    interrupted.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
+    check(f'{name}: interrupted recovery keeps the pair', interrupted.evaluate('window.dropped') and
+          interrupted.evaluate("k => localStorage[k]", key) == saved)
+    interrupted.close(run_before_unload=True)
+    control.wait_for_timeout(500)
+    check(f'{name}: closing after an abort keeps the calculator', control.evaluate(SESSION) == pair)
+
+    # Same name, size and last sector. A change elsewhere must stop the entire replay.
+    foreign = bytearray(old)
+    foreign[256] ^= 1
+    seed(foreign)
+    conflict = reopen()
+    check(f'{name}: foreign image reported', conflict.locator('#hp75-save-recovery').is_visible())
+    if conflict.locator('#hp75-save-recovery').is_visible():
+        conflict.screenshot(path=str(output / f'close-recovery-{name}.png'))
+        with conflict.expect_download() as download:
+            conflict.click('#hp75-save-recovery')
+        check(f'{name}: unresolved pair downloads intact', download.value.path().read_text() == saved)
+    conflict.close()
+    check(f'{name}: no patch on a foreign image', control.evaluate("""() => new Promise(done => {
+      const open = indexedDB.open('nonpareil-hp75', 1);
+      open.onsuccess = () => {
+        const get = open.result.transaction('files').objectStore('files').get('HDRIVE1.DAT');
+        get.onsuccess = () => { done(get.result.at(-1)); open.result.close(); };
+      };
+    })""") == old[-1] and control.evaluate("k => localStorage[k]", key) == saved)
+
+    # A previous page has saved a different session. Its disc must not receive an old change.
+    seed(old)
+    control.evaluate("s => localStorage.setItem('nonpareil.session.75c', s)", released_session)
+    older = reopen()
+    check(f'{name}: an older session detaches the recovery copy',
+          image(older) == old and older.evaluate("k => localStorage[k]", key) == saved and
+          older.locator('#hp75-save-recovery').is_visible())
+    older.close()
+    control.evaluate("s => localStorage.setItem('nonpareil.session.75c', s)", pair)
+    # This tab was already open on another model when the first one closed.
+    open_model(waiting, '75c')
+    page = waiting
+    check(f'{name}: last sector survives a dropped disc write', image(page) == edited)
+    check(f'{name}: replay retired only its own record', control.evaluate(recovery) == [])
+    page.close()
+    # Crash between the image commit and removing the journal.
+    control.evaluate("""([k,v,s]) => { localStorage[k] = v; localStorage.setItem('nonpareil.session.75c', s); }""",
+                     [key, saved, pair])
+    page = reopen()
+    check(f'{name}: a repeated replay is harmless', image(page) == edited and control.evaluate(recovery) == [])
+    # The synchronous store is full. An incomplete checkpoint must not replace the previous one.
+    page.evaluate(DROP_DISC)
+    warned = page.evaluate("""() => {
+      const set = Storage.prototype.setItem;
+      window.full = 'nonpareil.hp75.close.';
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith(window.full)) throw new DOMException('full', 'QuotaExceededError');
+        set.call(this, key, value);
+      };
+      const fs = nonpareilTest.module().FS, path = '/hp75/HDRIVE1.DAT', data = fs.readFile(path);
+      data[data.length - 1] ^= 2;
+      fs.writeFile(path, data);
+      return !dispatchEvent(new Event('beforeunload', {cancelable: true}));
+    }""")
+    check(f'{name}: quota warning and previous session intact', warned and control.evaluate(SESSION) == pair)
+    page.evaluate("""() => {
+      window.full = 'nonpareil.session.';
+      dispatchEvent(new Event('beforeunload'));
+      dispatchEvent(new Event('beforeunload'));
+    }""")
+    check(f'{name}: retry after a failed publication keeps just one draft',
+          control.evaluate(SESSION) == pair and len(control.evaluate(recovery)) == 1)
+    page.evaluate("window.full = 'none'; dispatchEvent(new Event('beforeunload'))")
+    check(f'{name}: retry when space returns publishes that draft', len(control.evaluate(recovery)) == 1 and
+          control.evaluate("k => JSON.parse(localStorage[k]).session === " + SESSION, control.evaluate(recovery)[0]))
+    context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base:
         for name, launch in (('chromium', chromium), ('firefox', firefox)):
             with launch() as browser:
+                refused_drive(check, name, browser, base)
+                lost_write(check, name, browser, base, args.output)
                 released(check, name, browser, base)
                 paper(check, name, browser, base, args.output)
                 dropped(check, name, browser, base)
