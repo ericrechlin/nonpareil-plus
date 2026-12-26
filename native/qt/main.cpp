@@ -43,7 +43,14 @@ static void endSignal(int) {
 int main(int argc, char **argv) {
   if (npq_headless_requested(argc, argv)) {
     QString faces = facesFromArgs(argc, argv);
-    if (faces.isEmpty()) faces = findFacesBeside(QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath());
+    if (faces.isEmpty()) {
+      QString path;
+#ifdef Q_OS_LINUX
+      path = QFileInfo("/proc/self/exe").symLinkTarget();
+#endif
+      if (path.isEmpty()) path = QString::fromLocal8Bit(argv[0]);
+      faces = findFacesBeside(QFileInfo(path).absolutePath());
+    }
     QByteArray root = faces.toLocal8Bit();
     return npq_headless_run(argc, argv, root.isEmpty() ? nullptr : root.constData());
   }

@@ -89,5 +89,20 @@ r = run("41cv", "--mod", "TIME.MOD:1", "--mod", "TIME.MOD", "--show")
 check(r.returncode == 0, "duplicate headless module: " + r.stderr)
 r = run("41c", "--mod", "MEM.MOD:1", "--mod", "MEM.MOD:2", "--mod", "MEM.MOD:2", "--show")
 check(r.returncode == 0, "two memory modules and a repeated second port: " + r.stderr)
+
+# A launcher may pass just the program name, or a link outside the installation.
+if sys.platform.startswith("linux"):
+    import pathlib, shutil
+    with tempfile.TemporaryDirectory() as temp:
+        folder = pathlib.Path(temp)
+        installed = folder / "usr" / "bin" / "nonpareil-plus"
+        installed.parent.mkdir(parents=True)
+        shutil.copy2(exe, installed)
+        (installed.parent / "all-calculators").symlink_to(os.path.abspath(faces))
+        (folder / "link").symlink_to(installed)
+        for app in ("nonpareil-plus", "./link"):
+            r = subprocess.run([app, "15c", "--keys", "2 ENTER 3 +", "--show"], cwd=temp, capture_output=True,
+                               env=dict(env, PATH=str(installed.parent)), text=True, timeout=10)
+            check(r.returncode == 0 and "5.0000" in r.stdout, "%s: %s" % (app, r.stderr))
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)
