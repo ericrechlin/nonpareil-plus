@@ -120,5 +120,15 @@ for style in ("separate", "=", ":"):
 for opt in ("--keys", "--keys=", "/keys:"):
     r = run("15c", "--show", opt)
     check(r.returncode == 2 and r.stderr, "accepted %s without a value" % opt)
+
+if sys.platform != "win32":
+    import pathlib
+    with tempfile.TemporaryDirectory() as temp:
+        face = pathlib.Path(kml).resolve()
+        link = pathlib.Path(temp, "FACE.KML")
+        link.symlink_to(face)
+        for name in (str(face), os.path.relpath(link)):
+            r = run(name, "/show")
+            check(r.returncode == 0 and r.stdout.strip(), "cannot open %s: %s" % (name, r.stderr))
 print("%s: %d failure(s)" % ("FAILED" if failures else "ok", failures))
 sys.exit(1 if failures else 0)

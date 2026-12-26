@@ -211,6 +211,19 @@ static const int digit_keycodes_41[10] = {82, 72, 73, 74, 62, 63, 64, 52, 53, 54
 
 static const char *flag_name(const char *arg) {
   if (!arg || !*arg) return arg;
+#ifndef _WIN32
+  if (arg[0] == '/') {
+    /* Keep the Windows spelling of known options unless this is a file. */
+    static const char *const options[] = {"model", "faceplates", "mod", "program", "switch", "keys",
+                                           "show", "expect", "timeout", "no-sound", "debug-pacs", "help"};
+    const char *name = arg + 1;
+    size_t n = strcspn(name, ":=");
+    for (size_t i = 0; i < ARRAY_LEN(options); i++)
+      if (strlen(options[i]) == n && !strncasecmp(name, options[i], n))
+        return access(arg, F_OK) == 0 ? NULL : name;
+    return NULL;
+  }
+#endif
   if (arg[0] == '/' || arg[0] == '-') {
     const char *name = arg + 1;
     if (arg[0] == '-' && arg[1] == '-') name = arg + 2;
@@ -794,7 +807,17 @@ static bool resolve_calculator(const char *faces, const char *name, char *kml, s
                                char *firmware, size_t fw_size) {
   firmware[0] = 0;
   if (!name || !*name) return false;
-  if (path_is_file(name) && strstr(name, ".kml")) {
+  const char *ext = strrchr(name, '.');
+  if (ext && !strcasecmp(ext, ".kml") && path_is_file(name)) {
+#ifndef _WIN32
+    char *resolved = realpath(name, NULL);
+    if (resolved) {
+      int n = snprintf(kml, kml_size, "%s", resolved);
+      free(resolved);
+      return n >= 0 && (size_t)n < kml_size;
+    }
+#endif
+    if (strlen(name) >= kml_size) return false;
     snprintf(kml, kml_size, "%s", name);
     return true;
   }
