@@ -4041,6 +4041,14 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/75c-adaptive/75c.kml")
     "${CMAKE_SOURCE_DIR}/build/all-calculators/75c-adaptive/75c.kml")
   set_tests_properties(hp75-app PROPERTIES SKIP_RETURN_CODE 77)
 endif()
+# Closed while it writes to a disc, and opened again.
+add_executable(np-hp75-disc-closed-test tests/hp75_disc_closed.c)
+target_link_libraries(np-hp75-disc-closed-test PRIVATE nonpareil_core)
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/75c-adaptive/75c.kml")
+  add_test(NAME hp75-disc-closed COMMAND np-hp75-disc-closed-test
+    "${CMAKE_SOURCE_DIR}/build/all-calculators/75c-adaptive/75c.kml")
+  set_tests_properties(hp75-disc-closed PROPERTIES SKIP_RETURN_CODE 77)
+endif()
 # The Capricorn disassembler against HP's own listing (no ROMs needed).
 add_executable(np-capricorn-dis-test tests/dis_capricorn.c src/dis_capricorn.c)
 target_include_directories(np-capricorn-dis-test PRIVATE src)

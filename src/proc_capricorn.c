@@ -1058,6 +1058,15 @@ static bool execute_cycle(sim_t *sim)
   if (!start)
     return false;
   r->slice_left = SLICE - 1;
+  for (int i = 0; i < 2; i++)
+    if (r->disc[i].used) {
+      r->disc[i].used = false;
+      r->disc_used[i] = sim->cycle_count + 1;
+    }
+  if ((r->disc[0].lost || r->disc[1].lost) && !hp75_busy(&r->m)) {
+    hp75_ilper_rest(&r->disc[0]);
+    hp75_ilper_rest(&r->disc[1]);
+  }
   r->m.key_now = sim->cycle_count;
   double seconds = r->real_time ? 0 : SLICE * r->cycle_seconds;
   if (r->m.deep_sleep) {
@@ -1230,7 +1239,7 @@ bool capricorn_loader(sim_t *sim, const char *image)
     return false;
   if (image) {
     hp75_ilper_drive_init(&r->loader, "LOADER", 125, 8, 64);
-    hp75_ilper_set_hdisc(&r->loader, image, true);
+    hp75_ilper_set_hdisc(&r->loader, image, true, false);
   } else
     hp75_ilper_clear(&r->loader);
   r->loader_on = image != NULL;
@@ -1260,18 +1269,30 @@ static bool same_path(const char *a, const char *b)
   return !strcmp(a ? a : "", b ? b : "");
 }
 
+/* Seconds of the calculator's own time: no command leaves a drive alone for so long. */
+#define DISC_PAUSE 2.0
+
 void capricorn_hpil_devices(sim_t *sim, const capricorn_hpil_config *c)
 {
   capricorn_reg_t *r = reg_of(sim);
   if (!r)
     return;
   static const int disc_index[2] = {CAPRICORN_DEV_DISC1, CAPRICORN_DEV_DISC2};
+  const bool busy = r->rom_ok && hp75_busy(&r->m);
   for (int i = 0; i < 2; i++) {
     hp75_ilper *d = &r->disc[i];
+    const bool restored = (r->devices_restored & (1u << disc_index[i])) != 0;
     if (c->disc_on[i] && device_joins(r, r->disc_on[i], disc_index[i]))
       drive_init(r, i);
-    if (c->disc_on[i] && (!same_path(d->path, c->disc[i]) || d->read_only != c->disc_read_only[i]))
-      hp75_ilper_set_hdisc(d, c->disc[i], c->disc_read_only[i]);
+    /* A program may wait for the user to change the disc, with KEY$ or WAIT: only a drive in use just now is in the
+       middle of a command. */
+    const bool in_use = r->disc_used[i] && (double)(sim->cycle_count + 1 - r->disc_used[i]) * r->cycle_seconds < DISC_PAUSE;
+    if (c->disc_on[i] && restored) {
+      if (busy)
+        r->disc_used[i] = sim->cycle_count + 1;
+      hp75_ilper_medium_back(d, c->disc[i], c->disc_read_only[i], busy);
+    } else if (c->disc_on[i] && (!same_path(d->path, c->disc[i]) || d->read_only != c->disc_read_only[i]))
+      hp75_ilper_set_hdisc(d, c->disc[i], c->disc_read_only[i], busy && (d->lost || in_use));
     r->disc_on[i] = c->disc_on[i];
   }
   if (c->printer && device_joins(r, r->printer_on, CAPRICORN_DEV_PRINTER))

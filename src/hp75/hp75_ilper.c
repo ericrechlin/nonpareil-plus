@@ -21,6 +21,10 @@
  *     status 29 (ILPer's "write protect", as for a file it cannot open).
  *   - When a medium goes in, a LIF volume's header gives the medium's size
  *     (DDT 6 and DDT 7), as in Emu71+; ILPer sets the size in its settings.
+ *   - A medium put in in the middle of a command (the calculator has the
+ *     record pointer, or a directory record, of the one before): status 25 and
+ *     nothing is written until the calculator is back at its prompt. ILPer
+ *     goes on at record 0, over the header and the directory.
  *   - DOSLINK flushes each byte it writes, so the output file can be read
  *     while the device keeps it open.
  */
@@ -50,7 +54,12 @@ static void clear_device(hp75_ilper *d);
 static uint16_t class_cmd_ext(hp75_ilper *d, uint16_t frame);
 
 /* CIldevBase::GetILStatus: one byte */
-static uint8_t get_il_status(hp75_ilper *d) { (void)d; return 1; }
+static uint8_t get_il_status(hp75_ilper *d)
+{
+  if (d->lost)
+    d->status = 25; /* record number error, whatever came after it */
+  return 1;
+}
 
 /* CIldevBase::class_doe */
 static uint16_t class_doe(hp75_ilper *d, uint16_t frame)
@@ -218,6 +227,8 @@ static uint16_t class_rdy(hp75_ilper *d, uint16_t frame)
 int hp75_ilper_frame(hp75_ilper *d, int frame)
 {
   uint16_t f = (uint16_t)frame;
+  if ((f & 0x700) != 0x600 && (d->fstate & 0xC0) != 0) /* not IDY */
+    d->used = true;
   if ((f & 0x400) == 0) f = class_doe(d, f);           /* DOE */
   else if ((f & 0x700) == 0x400) f = class_cmd(d, f);  /* CMD */
   else if ((f & 0x700) == 0x500) f = class_rdy(d, f);  /* RDY */
@@ -292,6 +303,11 @@ static bool check_filename(const char *path)
 /* CIldrive::rrec: read one sector pe (256 bytes) into buf0 */
 static void rrec(hp75_ilper *d)
 {
+  if (d->lost) {
+    memset(d->buf0, 0xFF, sizeof d->buf0);
+    d->status = 25; /* record number error */
+    return;
+  }
   FILE *f = d->valid_filename ? fopen(d->path, "rb") : NULL;
   if (f) {
     size_t count = 0;
@@ -309,6 +325,10 @@ static void rrec(hp75_ilper *d)
 /* CIldrive::wrec: write buf0 to one sector pe (256 bytes) */
 static void wrec(hp75_ilper *d)
 {
+  if (d->lost) {
+    d->status = 25; /* record number error */
+    return;
+  }
   if (d->pe == 0) /* LIF header record */
     fix_lif_header(d);
   FILE *f = d->valid_filename && !d->read_only ? fopen(d->path, "r+b") : NULL;
@@ -327,6 +347,8 @@ static void wrec(hp75_ilper *d)
 /* CIldrive::format_disc: "format" a LIF image file */
 static void format_disc(hp75_ilper *d)
 {
+  if (d->lost)
+    return;
   d->status = 0;
   FILE *f = d->valid_filename && !d->read_only ? fopen(d->path, "wb") : NULL;
   if (f) {
@@ -537,6 +559,8 @@ static uint16_t class_cmd_ext(hp75_ilper *d, uint16_t frame)
   return frame;
 }
 
+static void set_image(hp75_ilper *d, const char *path, bool read_only);
+
 /* CIldrive::CIldrive */
 void hp75_ilper_drive_init(hp75_ilper *d, const char *did, unsigned tracks,
                            unsigned sides, unsigned sectors)
@@ -547,17 +571,77 @@ void hp75_ilper_drive_init(hp75_ilper *d, const char *did, unsigned tracks,
   snprintf(d->did, sizeof d->did, "%s", did ? did : "");
   set_physical_parameters(d, tracks, sides, sectors);
   memcpy(d->lif_default, d->lif, sizeof d->lif);
-  hp75_ilper_set_hdisc(d, NULL, false);
+  hp75_ilper_set_hdisc(d, NULL, false, false);
 }
 
 /* CIldrive::SetHdisc: set new file name for disk change */
-void hp75_ilper_set_hdisc(hp75_ilper *d, const char *path, bool read_only)
+void hp75_ilper_set_hdisc(hp75_ilper *d, const char *path, bool read_only, bool busy)
+{
+  set_image(d, path, read_only);
+  drive_clear_device(d); /* clear drive, reset internal pointers */
+  d->status = 0;         /* clear disk status to remove no media error */
+  d->lost = busy && d->valid_filename;
+}
+
+void hp75_ilper_rest(hp75_ilper *d)
+{
+  if (!d->lost)
+    return;
+  drive_clear_device(d);
+  d->status = 0;
+  d->lost = false;
+}
+
+/* A sum over one sector of the image, going on from sum. */
+static uint32_t sector_sum(FILE *f, uint32_t record, uint32_t sum)
+{
+  uint8_t b[256];
+  size_t n = fseek(f, (long)record * 256, SEEK_SET) == 0 ? fread(b, 1, sizeof b, f) : 0;
+  for (size_t i = 0; i < n; i++)
+    sum = (sum ^ b[i]) * 0x01000193u;
+  return (sum ^ (uint32_t)n) * 0x01000193u;
+}
+
+/* What tells the medium and its contents apart at this point of a transfer:
+   the header, the directory, and the records at the record pointer, the last
+   one written among them. 0: no medium, or no record pointer on it. */
+static uint32_t medium_sum(const hp75_ilper *d)
+{
+  FILE *f = d->valid_filename && !d->lost ? fopen(d->path, "rb") : NULL;
+  if (!f)
+    return 0;
+  uint8_t h[0x14] = {0};
+  uint32_t sum = 0x811C9DC5u, first = 0, count = 0;
+  if (fread(h, 1, sizeof h, f) == sizeof h && h[0] == 0x80 && h[1] == 0x00) {
+    first = get_dword(&h[0x08]);  /* directory start and length, in records */
+    count = get_dword(&h[0x10]);
+    if (first > 0xFFFF) count = 0;
+    if (count > 256) count = 256;
+  }
+  sum = sector_sum(f, 0, sum);
+  for (uint32_t i = 0; i < count; i++)
+    sum = sector_sum(f, first + i, sum);
+  for (int i = -1; i <= 1; i++)
+    if ((int)d->pe + i > 0)
+      sum = sector_sum(f, (uint32_t)((int)d->pe + i), sum);
+  fclose(f);
+  return sum ? sum : 1;
+}
+
+void hp75_ilper_medium_back(hp75_ilper *d, const char *path, bool read_only, bool busy)
+{
+  const uint32_t medium = d->medium;
+  set_image(d, path, read_only);
+  if (medium == 0 || medium_sum(d) != medium)
+    hp75_ilper_set_hdisc(d, path, read_only, busy);
+}
+
+/* The image, and the medium's size. */
+static void set_image(hp75_ilper *d, const char *path, bool read_only)
 {
   snprintf(d->path, sizeof d->path, "%s", path ? path : "");
   d->read_only = read_only;
   d->valid_filename = check_filename(d->path); /* file name exists */
-  drive_clear_device(d); /* clear drive, reset internal pointers */
-  d->status = 0;         /* clear disk status to remove no media error */
   /* the medium's size from its LIF header (an adaptation, see above) */
   set_physical_parameters(d, get_dword(&d->lif_default[0]), get_dword(&d->lif_default[4]),
                           get_dword(&d->lif_default[8]));
@@ -684,6 +768,8 @@ void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES])
   *p++ = (uint8_t)(d->pe >> 8); *p++ = (uint8_t)d->pe;
   *p++ = (uint8_t)(d->pe0 >> 8); *p++ = (uint8_t)d->pe0;
   *p++ = d->fpt; *p++ = d->flpwr; *p++ = d->ptout;
+  if (d->kind == HP75_ILPER_DRIVE)   /* 0 in a state of version 1.0, which does not read it */
+    set_dword(p, medium_sum(d));
   p = out + 4 + 24;
   memcpy(p, d->buf0, 256);
   memcpy(p + 256, d->buf1, 256);
@@ -703,6 +789,8 @@ bool hp75_ilper_load(hp75_ilper *d, const uint8_t in[HP75_ILPER_STATE_BYTES])
   d->pe = (uint16_t)(p[12] << 8 | p[13]);
   d->pe0 = (uint16_t)(p[14] << 8 | p[15]);
   d->fpt = p[16] != 0; d->flpwr = p[17]; d->ptout = p[18];
+  d->medium = get_dword(p + 19);
+  d->lost = false;
   memcpy(d->buf0, in + 4 + 24, 256);
   memcpy(d->buf1, in + 4 + 24 + 256, 256);
   if (d->kind == HP75_ILPER_DOSLINK)

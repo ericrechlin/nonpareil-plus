@@ -77,6 +77,7 @@ typedef struct {
      bytes, then HDRIVE1's, HDRIVE2's and DOSLINK's. */
   hp75_ilper disc[2], doslink;
   hp75_ildev printer;
+  uint64_t disc_used[2];  /* 1 + the cycle of the last frame for the drive, 0: none yet */
   bool disc_on[2], printer_on, doslink_on, devices_restoring;
   unsigned devices_restored;  /* bit i: dev_image had device i (CAPRICORN_DEV_*) */
   /* Load Program's drive (capricorn_loader): last on the loop while a load

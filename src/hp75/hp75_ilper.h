@@ -56,6 +56,9 @@ typedef struct {
   uint8_t lif[12];       /* m_byLif: tracks, sides, sectors/track (big-endian) */
   uint16_t nbe;          /* m_wNbe: number of 256-byte sectors */
   uint8_t lif_default[12]; /* the medium without a LIF header (an adaptation) */
+  bool lost;             /* another medium in the middle of a command (an adaptation) */
+  bool used;             /* a frame came while the device was addressed; whoever looks clears it */
+  uint32_t medium;       /* the medium a restored state was saved with, 0: unknown */
   uint8_t buf0[256], buf1[256];
   /* CDosLinkDev */
   char in_path[1024], out_path[1024]; /* m_strInFile, m_strOutFile */
@@ -69,8 +72,16 @@ void hp75_ilper_drive_init(hp75_ilper *d, const char *did, unsigned tracks,
                            unsigned sides, unsigned sectors);
 /* CIldrive::SetHdisc: a new medium; path "" or NULL takes it out. A LIF
    image's own size (its header's tracks, sides and sectors) becomes the
-   medium's. */
-void hp75_ilper_set_hdisc(hp75_ilper *d, const char *path, bool read_only);
+   medium's. busy: the calculator is in the middle of a command. It may hold
+   a record of the medium before, so the drive answers with status 25 and
+   writes nothing until hp75_ilper_rest. */
+void hp75_ilper_set_hdisc(hp75_ilper *d, const char *path, bool read_only, bool busy);
+/* The calculator is back at its prompt: the drive takes the medium put in. */
+void hp75_ilper_rest(hp75_ilper *d);
+/* The medium of a drive whose state was just restored (a state does not name
+   the image). A transfer that was under way goes on when the medium is the
+   one the state was saved with, as it was then; otherwise it is a new one. */
+void hp75_ilper_medium_back(hp75_ilper *d, const char *path, bool read_only, bool busy);
 /* CDosLinkDev::CDosLinkDev */
 void hp75_ilper_doslink_init(hp75_ilper *d);
 /* CDosLinkDev::SetInFile and SetOutFile; NULL or "" for none */

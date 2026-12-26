@@ -675,7 +675,11 @@ static bool rom_edits_line(hp75_t *m)
   return false;
 }
 
-bool hp75_busy(hp75_t *m) { return !m->deep_sleep && !rom_edits_line(m); }
+bool hp75_busy(hp75_t *m)
+{
+  SET(m);
+  return !m->deep_sleep && !rom_edits_line(m);
+}
 
 /* ATTN must not wait behind keys the ROM does not take: a running program
    leaves the first one in KEYHIT (SVCWRD bit 0 stays set), and nothing could
