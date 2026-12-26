@@ -300,7 +300,7 @@ static bool read_listing(const uint8_t *bytes, size_t size, const char *file_nam
       copy[len] = 0;
       f.lines = more;
       f.lines[f.line_count++] = copy;
-    } else if (!numbered && len > 5 && !strncmp(line, "name:", 5)) {
+    } else if (!numbered && len > 5 && !strncasecmp(line, "name:", 5)) {
       const char *v = line + 5;
       size_t n = len - 5;
       while (n && *v == ' ')

@@ -731,6 +731,11 @@ static void check_load_program(np_app *a) {
   np_hp75_load_free(&revised);
   free(reexported);
   free(exported);
+  const char named[] = "NAME: OTHER\n10 DISP 123\n";
+  CHECK(np_hp75_load_read((const uint8_t *)named, sizeof named - 1, "QUAD.txt",
+                         &revised, why, sizeof why) && revised.count == 1 &&
+        !strcmp(revised.files[0].name, "OTHER"), "NAME: must override the filename: %s", why);
+  np_hp75_load_free(&revised);
   devfile_lines(a, after, sizeof after);
   CHECK(!strcmp(after, assigned) && !strstr(why, "could not be put back"),
         "the user's ASSIGN IO after a load [%s], before [%s]: %s", after, assigned, why);
