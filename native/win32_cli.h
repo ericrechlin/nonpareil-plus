@@ -20,7 +20,7 @@
 typedef enum { NP_CLI_NONE, NP_CLI_KML, NP_CLI_LOD, NP_CLI_STATE, NP_CLI_MODEL, NP_CLI_BARE } np_cli_kind;
 typedef struct {
   np_cli_kind kind;  /* NP_CLI_BARE: extensionless name, resolved by the caller */
-  bool console, debug_pacs, error;
+  bool console, debug_pacs, headless, error;
   char value[4096];
   char message[160];
 } np_cli;
@@ -69,6 +69,31 @@ static inline bool np_cli_parse(int argc, char **argv, np_cli *c) {
       const char *name = a + (a[0] == '-' && a[1] == '-' ? 2 : 1);
       if (np_cli_ieq(name, "console", -1)) { c->console = true; continue; }
       if (np_cli_ieq(name, "debug-pacs", -1)) { c->debug_pacs = true; continue; }
+      {
+        size_t hn = strcspn(name, ":=");
+        const char *hname = name;
+        bool valued = (hn == 3 && (np_cli_ieq(hname, "mod", 3))) ||
+                      (hn == 7 && np_cli_ieq(hname, "program", 7)) ||
+                      (hn == 6 && np_cli_ieq(hname, "switch", 6)) ||
+                      (hn == 4 && np_cli_ieq(hname, "keys", 4)) ||
+                      (hn == 6 && np_cli_ieq(hname, "expect", 6)) ||
+                      (hn == 7 && np_cli_ieq(hname, "timeout", 7)) ||
+                      (hn == 10 && np_cli_ieq(hname, "faceplates", 10));
+        bool flag = valued || (hn == 4 && np_cli_ieq(hname, "show", 4));
+        bool headless = (hn == 6 && np_cli_ieq(hname, "switch", 6)) ||
+                        (hn == 4 && np_cli_ieq(hname, "keys", 4)) ||
+                        (hn == 6 && np_cli_ieq(hname, "expect", 6)) ||
+                        (hn == 7 && np_cli_ieq(hname, "timeout", 7)) ||
+                        (hn == 4 && np_cli_ieq(hname, "show", 4));
+        if (flag) {
+          if (headless) c->headless = true;
+          if (valued && !name[hn]) {
+            if (i + 1 >= argc) return np_cli_fail(c, "A command-line option needs a value.");
+            i++;
+          }
+          continue;
+        }
+      }
       size_t n = strcspn(name, ":=");
       if (n == 5 && np_cli_ieq(name, "model", 5)) {
         if (name[5]) { if (!np_cli_set(c, NP_CLI_MODEL, name + 6)) return false; continue; }
@@ -76,7 +101,7 @@ static inline bool np_cli_parse(int argc, char **argv, np_cli *c) {
         if (!np_cli_set(c, NP_CLI_MODEL, argv[++i])) return false;
         continue;
       }
-      return np_cli_fail(c, "Unknown option. Use /model <calculator> or /console.");
+      return np_cli_fail(c, "Unknown option. Use /model <calculator>, /console, /mod, /program, or a headless flag such as /keys.");
     }
     const char *base = a;
     for (const char *p = a; *p; p++) if (*p == '/' || *p == '\\') base = p + 1;
