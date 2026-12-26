@@ -213,6 +213,8 @@ def drag_keeps_proportions(model, name):
         if abs(core_w * face_h / face_w - core_h) > 2 and abs(core_h * face_w / face_h - core_w) > 2: wrong.append("the face is %dx%d, not in the proportions of %dx%d" % (core_w, core_h, face_w, face_h))
         if w > SCREEN[0] or h > SCREEN[1]: wrong.append("the window is %dx%d on a screen of %dx%d" % (w, h, *SCREEN))
         if (w, h) == (width, height): wrong.append("the window did not change")
+        time.sleep(.4)
+        if d.place()[2:] != [w, h]: wrong.append("the window kept changing size after the drag")
         return "%dx%d to %dx%d" % (width, height, w, h), wrong
     finally:
         d.stop()

@@ -355,6 +355,7 @@ private:
   QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
   int realTries_ = 0, pointerWaits_ = 0;
   bool dragged_ = false;   // that resizing is one with the mouse
+  bool wholeAspect_ = false;   // the manager applied the aspect to the window including the menu
   bool snapInEvent_ = true;
   int ctrlOverride_ = -1;
   bool ctrlHeld() const;

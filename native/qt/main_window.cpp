@@ -1883,10 +1883,18 @@ void MainWindow::updateBoxing() {
 // Only while the window is dragged: a window manager that found the proportions there at any other time would hold them when it
 // maximizes the window (KWin), or change its size by itself (Metacity).
 void MainWindow::updateAspect() {
-  const bool held = dragged_ && !isMaximized() && !isFullScreen() && proportionsHeld() && !face_->designSize().isEmpty() && debugResize() <= 1;
+  const bool held = dragged_ && !realTries_ && !isMaximized() && !isFullScreen() && proportionsHeld() && !face_->designSize().isEmpty() && debugResize() <= 1;
   if (!dragged_ || !beside_.isValid()) beside_ = size() - face_->size();   // in a drag the face may not have been laid out yet
-  x11::setAspect(this, held ? face_->designSize() : QSize(), (QSizeF(beside_) * devicePixelRatioF()).toSize(),
-                 (QSizeF(size() - beside_) * devicePixelRatioF()).toSize());
+  QSize shape = held ? face_->designSize() : QSize();
+  QSize base = (QSizeF(beside_) * devicePixelRatioF()).toSize();
+  const QSize now = (QSizeF(size() - beside_) * devicePixelRatioF()).toSize();
+  if (held && wholeAspect_ && now.width() > 0) {
+    // Metacity includes the menu in the aspect even with a base size. Give it the aspect
+    // of the whole window at this width, renewed as the width changes.
+    shape = QSize(now.width(), int(std::lround(double(now.width()) * shape.height() / shape.width()))) + base;
+    base = QSize(0, 0);
+  }
+  x11::setAspect(this, shape, base, now);
 }
 
 bool MainWindow::nativeEvent(const QByteArray &type, void *message, qintptr *result) {
@@ -1950,7 +1958,12 @@ void MainWindow::snapToProportions(bool resizing) {
   const bool x = x11::read(this, &real);
   // Under X11 a new size may come from being maximized, and be told before that is: only a held mouse button means a drag.
   if (x && (real.large || (resizing && !real.pointerDown))) return;
+  if (x && dragged_ && !real.pointerDown) return;   // checkRealSize removes the hint before correcting the size
   if (resizing && x) {
+    const QSize design = face_->designSize();
+    if (dragged_ && beside_.height() > 4 && !design.isEmpty() && proportionsHeld() &&
+        std::abs(real.size.height() - double(real.size.width()) * design.height() / design.width()) < 2)
+      wholeAspect_ = true;
     dragged_ = true;
     updateAspect();   // also when Ctrl was pressed or let go
   }
@@ -1974,7 +1987,7 @@ void MainWindow::snapToProportions(bool resizing) {
 void MainWindow::checkRealSize() {
   constexpr int kTries = 12, kPointerWaits = 600;   // about two seconds; about a minute, should a button never seem to be let go
   x11::Window real;
-  const auto done = [this] { realTries_ = pointerWaits_ = 0; dragged_ = false; updateAspect(); };
+  const auto done = [this] { realTries_ = pointerWaits_ = 0; wholeAspect_ = dragged_ = false; updateAspect(); };
   if (debugResize() > 1 || !face_->app() || !isVisible() || isMinimized() || isMaximized() || isFullScreen() || !x11::read(this, &real) || real.large) return done();
   if (real.pointerDown && pointerWaits_ < kPointerWaits) {
     pointerWaits_++;
@@ -2001,6 +2014,7 @@ void MainWindow::checkRealSize() {
     settled_ = size();
     return done();
   }
+  if (dragged_ && realTries_ == 1) updateAspect();   // the button is up: do not constrain the correction itself
   if (size() != want) {
     fitting_ = true;
     resize(want);
