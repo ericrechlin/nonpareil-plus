@@ -116,7 +116,8 @@ with tempfile.TemporaryDirectory() as tmp:
         check('libgstreamermediaplugin.so' in str(error), 'name the missing plugin')
 
 # A .deb from a fixture payload.
-EPOCHS = {pl.SCRIPT: 1660000000, 'VERSION': 1670000000, 'native/nonpareil.ico': 1650000000, 'CHANGELOG.md': 1680000000}
+EPOCHS = {pl.SCRIPT: 1660000000, 'VERSION': 1670000000, 'CHANGELOG.md': 1680000000}
+EPOCHS.update({f'native/icons/{s}.png': 1650000000 + s for s in pl.ICON_SIZES})
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     exe = work / 'exe'
@@ -144,6 +145,16 @@ with tempfile.TemporaryDirectory() as tmp:
     # No user name or local path anywhere in the package's text.
     data = subprocess.run(['dpkg-deb', '--fsys-tarfile', str(deb)], capture_output=True).stdout
     check(b'/home/' not in data and b'/tmp/' not in data, 'a local path is inside the package')
+    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+        for size in pl.ICON_SIZES:
+            name = f'./usr/share/icons/hicolor/{size}x{size}/apps/{pl.PROGRAM}.png'
+            check(archive.extractfile(name).read() == (ROOT / f'native/icons/{size}.png').read_bytes(),
+                  f'wrong hicolor image at {size}')
+    appdir = work / 'AppDir'
+    pl.install_icons(appdir, EPOCHS, appimage=True)
+    check((appdir / '.DirIcon').resolve() == appdir / 'nonpareil-plus.png' and
+          (appdir / '.DirIcon').read_bytes() == (ROOT / 'native/icons/512.png').read_bytes(),
+          'the AppImage desktop icon must use the largest drawing')
 
 # Every file in the packages has its own time and every folder the newest in it, the package itself the given one; two
 # builds of one commit are the same bytes.
@@ -209,7 +220,8 @@ for when in (1700000000, int(time.time()) + 7200):   # and a commit that is ahea
         made = {**dict.fromkeys((f'usr/bin/{pl.PROGRAM}', f'{share}applications/{pl.PROGRAM}.desktop',
                                  f'{share}mime/packages/{pl.PROGRAM}.xml', f'{share}doc/{pl.PROGRAM}/copyright'), 1660000000),
                 f'{share}doc/{pl.PROGRAM}/changelog.gz': 1680000000,
-                **{name.removeprefix('data/'): 1650000000 for name in icons}, **{lib + name: stamp for name, stamp in stamps.items()}}
+                **{f'usr/share/icons/hicolor/{s}x{s}/apps/{pl.PROGRAM}.png': EPOCHS[f'native/icons/{s}.png']
+                   for s in pl.ICON_SIZES}, **{lib + name: stamp for name, stamp in stamps.items()}}
         expected = {'data/' + name.removeprefix('.'): stamp for name, stamp in with_folders(made).items()}
         expected.update({'control/': 1670000000, 'control/control': 1670000000})
         check(icons and times == expected, f'times in the .deb: {sorted(set(times.items()) ^ set(expected.items()))}')

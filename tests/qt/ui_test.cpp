@@ -4664,8 +4664,22 @@ int main(int argc, char **argv) {
     for (size_t i = 0; i < count; i++)
       if (QString::fromUtf8(npq_catalog_item(i)->id) == "15c") other = QString::fromUtf8(npq_catalog_item(i)->path);
     npq::MainWindow second(root);
-    if (!other.isEmpty() && second.openDocument(other))
+#ifdef Q_OS_LINUX
+    const QIcon program = second.windowIcon();
+    for (int size : {16, 22, 24, 32, 36, 48, 64, 72, 96, 128, 192, 256, 512}) {
+      const QImage expected(QString(NP_SOURCE_DIR "/native/icons/%1.png").arg(size));
+      CHECK(!expected.isNull() && program.pixmap(QSize(size, size), 1.0).toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied)
+            == expected.convertToFormat(QImage::Format_ARGB32_Premultiplied), "wrong empty window icon at %d", size);
+    }
+    CHECK(program.pixmap(32, 32).toImage() != mine, "HP-35 still has the application icon");
+#endif
+    if (!other.isEmpty() && second.openDocument(other)) {
       CHECK(second.windowIcon().pixmap(32, 32).toImage() != mine, "two models have the same window icon");
+#ifdef Q_OS_LINUX
+      CHECK(second.windowIcon().pixmap(32, 32).toImage() != program.pixmap(32, 32).toImage(),
+            "opening the HP-15C left the application icon");
+#endif
+    }
   }
 
   // Resizing keeps the face's proportions (no black margin): drag-like sizes with a wrong aspect are corrected.

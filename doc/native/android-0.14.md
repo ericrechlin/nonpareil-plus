@@ -182,9 +182,6 @@ copies for touch use. Details: [v41-keys-copy.md](v41-keys-copy.md).
 
 ## 27. Launcher name and icon
 
-The app is called "Nonpareil" in the launcher. Its icon is an adaptive icon:
-the default HP-35 skin, rendered by the emulator core exactly as the Win32
-executable icon is (`np-make-icon --android`), on a warm grey background, kept
-inside the safe zone so every launcher mask shape shows the whole calculator.
-The `icon-raster` test regenerates all five density layers and checks they
-match the committed images.
+The original launcher icon showed the HP-35. The Nonpareil+ launcher now
+uses the [application icon](regen-all.md#application-icon). The `app-icons`
+test checks all five densities, including the themed icon.

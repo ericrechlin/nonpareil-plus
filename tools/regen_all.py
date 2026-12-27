@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Regenerate every committed overlay index, embedded font and generated table, in order.
+"""Regenerate application icons, overlay indexes, embedded fonts and generated tables in order.
 
     /usr/bin/python3 tools/regen_all.py            run every generator in place
     /usr/bin/python3 tools/regen_all.py --check    run them, report (exit 1) what
@@ -29,13 +29,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Every file under these is a generated output (or sits beside one) and is snapshotted by --check.
-SNAPSHOT_DIRS = ['nui', 'ncd/95c', 'native/back_labels']
-SNAPSHOT_FILES = ['native/keymap_table.h', 'native/back_art.c', 'native/hp41_keyboard_fonts.c']
+SNAPSHOT_DIRS = ['nui', 'ncd/95c', 'native/back_labels', 'native/icons', 'android/app/src/main/res']
+SNAPSHOT_FILES = ['native/keymap_table.h', 'native/back_art.c', 'native/hp41_keyboard_fonts.c', 'native/app.ico']
 
 
 def steps():
     t = 'tools/'
     s = [
+        ('app-icons', 'Windows, Linux and Android application icons', [t + 'app_icons.py']),
         ('voyager-overlays', 'HP-15C keyboard overlays (nui/overlays/voyager/*.nov), from the 15C face',
          [t + 'make_voyager_overlays.py']),
         ('overlay-boards', 'the Laitram XQ2 overlay (nui/overlays/41/3rd-party/laitram-xq2.nov), a board of its own',
