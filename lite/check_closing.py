@@ -200,6 +200,30 @@ def delayed_save(context, file):
     return b'EARLY' in image(page), page.evaluate("new TextDecoder().decode(engine.FS.readFile(hp75Media[1].path)).includes('LATER')")
 
 
+def listing(context, file, check, name):
+    page = opened(context, file)
+    page.click('#programs-link')
+    text = page.locator('#program-text')
+    original = text.input_value()
+    leave = "!dispatchEvent(new Event('beforeunload', {cancelable: true}))"
+    check(f'{name}: unchanged listing leaves quietly', not page.evaluate(leave))
+    text.fill('bad instruction')
+    page.click('#program-apply')
+    check(f'{name}: failed Apply still warns on leaving', page.evaluate(leave))
+    text.fill(original)
+    check(f'{name}: restoring the text clears the warning', not page.evaluate(leave))
+    text.fill('01  07\n02  03\n03  40')
+    page.click('#program-apply')
+    check(f'{name}: no warning after Apply', not page.evaluate(leave))
+    text.fill('01  09')
+    check(f'{name}: leaving with typed lines warns', page.evaluate(leave))
+    page.click('#program-close')
+    page.click('#confirm-action')
+    page.locator('#programs').wait_for(state='hidden')
+    check(f'{name}: no warning after discarding', not page.evaluate(leave))
+    page.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--files', type=Path, required=True)
@@ -215,6 +239,9 @@ def main():
     with sync_playwright() as pw:
         for kind in (pw.chromium, pw.firefox):
             browser = kind.launch()
+            context = browser.new_context()
+            listing(context, args.files / '15c.html', check, kind.name)
+            context.close()
             context = browser.new_context(viewport={'width': 1300, 'height': 850})
             reconnect(context, file, check, kind.name)
             context.close()

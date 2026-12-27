@@ -454,11 +454,22 @@ def set_aside_refused(browser, file, session, output):
         c.page.evaluate('() => { heldBack = true; }')
         c.again()
         assert c.held(front) and c.held(other), 'lost: ' + fault
+
+
+@case
+def damaged_aside(browser, file, session, output):
+    """An unsuccessful swap preserves the draft and its warning"""
+    c = with_session(browser, file, session)
     c.note({'aside': 'not a session', 'earlier': []})
     c.again()
     stored = c.stored()
+    c.page.click('#programs-link')
+    c.page.fill('#program-text', '001 1 1')
     with c.page.expect_download() as saved:
         c.open_aside(settles=False)
+        c.page.click('#confirm-action')
+    assert c.page.input_value('#program-text') == '001 1 1', 'failed swap lost the draft'
+    assert c.page.evaluate("!dispatchEvent(new Event('beforeunload', {cancelable: true}))"), 'failed swap unprotected'
     assert Path(saved.value.path()).read_text(encoding='utf-8') == 'not a session'
     assert set(differences(stored, c.stored())) <= {BLINK}, 'a damaged one replaced the stored one'
     assert c.note()['aside'] == 'not a session', 'the damaged one is dropped'
@@ -471,6 +482,13 @@ def set_aside_program_draft(browser, file, session, output):
     front, other = another(c)
     c.note({'aside': other})
     c.again()
+    dialogs = []
+
+    def dismiss(dialog):
+        dialogs.append(dialog.type)
+        dialog.dismiss()
+
+    c.page.on('dialog', dismiss)
     c.page.click('#programs-link')
     c.page.fill('#program-text', '001 1 1')
     stored = c.stored()
@@ -487,8 +505,16 @@ def set_aside_program_draft(browser, file, session, output):
         c.settle()
         if answer == 'Cancel':
             assert c.page.input_value('#program-text') == '001 1 1' and c.stored() == stored, 'not left alone'
+            assert c.page.evaluate("!dispatchEvent(new Event('beforeunload', {cancelable: true}))"), 'draft unprotected'
+    assert not dialogs, f'asked again after Discard Changes: {dialogs}'
     assert c.shown() != '42', 'not opened'
     assert c.held(front) and c.held(other), 'one of the two is lost'
+    before = c.shown()
+    c.key()
+    shown = c.shown()
+    assert shown != before, 'the new key was not entered'
+    c.again()
+    c.expect(1, shown)
 
 
 @case
