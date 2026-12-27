@@ -5463,6 +5463,11 @@ static int tools_case(HWND w) {
   }
   if (!strcmp(model, "75c")) {
     /* HP-75 HP-IL Devices, with a new cassette image in HDRIVE2 */
+    char intro[2048], keys[8192];
+    np_keyboard_intro(app,0,intro,sizeof intro);
+    np_keyboard_help(app,0,keys,sizeof keys);
+    require(strstr(intro,"CTL D") && strstr(intro,"CTL Q") && strstr(keys,"Shift+F11") && !strstr(keys,"F12"),
+            "F12 is reserved for turbo, with or without Shift");
     char text[64] = "";
     GetMenuStringA(tools, HP75_HPIL, text, sizeof text, MF_BYCOMMAND);
     require(!strcmp(text, "HP-75 HP-IL Devices..."), "Tools > HP-75 HP-IL Devices...");
