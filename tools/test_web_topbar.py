@@ -86,16 +86,17 @@ def check_wand(page, url, output):
     entry = page.locator('#wand-entry')
     tree = page.locator('#tab-wand .wand-tree')
     top = tree.bounding_box()['y']
+    assert button.get_attribute('aria-label') == 'Wand'
     assert page.get_by_role('searchbox', name='Search, or type your own data').count() == 1
     assert page.locator('#tab-wand button:visible:not(.wand-tree button)').count() == 0
     group = page.get_by_role('group', name='Scan what you typed as:')
     number = group.get_by_role('button', name='Number', exact=True)
     entry.fill('wndd')
-    assert tree.bounding_box()['y'] == top and number.is_disabled()
+    assert tree.bounding_box()['y'] > top and number.is_disabled()
     entry.press('Tab')
     assert group.get_by_role('button', name='ALPHA text').evaluate('b => b === document.activeElement')
     page.keyboard.press('Tab')
-    assert group.get_by_role('button', name='Add to ALPHA').evaluate('b => b === document.activeElement')
+    assert group.get_by_role('button', name='Append to ALPHA').evaluate('b => b === document.activeElement')
     assert page.locator('#tab-wand .wand-tree button').count() == 2
     entry.fill('2E-')
     assert number.is_disabled()
@@ -107,8 +108,19 @@ def check_wand(page, url, output):
     assert number.evaluate('b => b === document.activeElement')
     entry.fill('')
     assert group.count() == 0 and tree.bounding_box()['y'] == top
+    tree.get_by_text('Characters', exact=False).first.click()
+    scroll = tree.evaluate('t => {t.scrollTop = 240; return t.scrollTop}')
+    entry.fill('character')
+    assert tree.evaluate('t => t.scrollTop') == 0
+    assert tree.evaluate('t => {t.scrollTop = 180; return t.scrollTop}') > 0
+    entry.fill('CHARACTER')
+    assert tree.evaluate('t => t.scrollTop') == 0
+    entry.fill('')
+    assert scroll > 0 and tree.evaluate('t => t.scrollTop') == scroll
     entry.fill('7')
+    top = tree.bounding_box()['y']
     page.locator('#tab-wand .wand-tree').get_by_text('7', exact=True).first.click()
+    assert tree.bounding_box()['y'] == top
     page.wait_for_function("""() => { const m = nonpareilTest.module();
         return m.UTF8ToString(m._npw_display_text()).trim().startsWith('7'); }""")
     entry.fill('golden ratio')

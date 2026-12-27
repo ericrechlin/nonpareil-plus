@@ -5,6 +5,7 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QGroupBox>
+#include <QHash>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPlainTextEdit>
@@ -54,6 +55,10 @@ private:
   QTreeWidget *tree_;
   QLabel *status_;
   QString rows_;
+  QHash<QString, bool> expanded_;
+  QString selected_;
+  int scroll_ = 0;
+  bool filtered_ = false;
   QTimer *timer_;
 };
 

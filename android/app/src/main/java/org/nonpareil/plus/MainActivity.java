@@ -1894,9 +1894,9 @@ View splitter(){
   });
   tools.add(new SidePane.Tool(){
    public int id(){return PANE_WAND;}
-   public String label(){return "HP-41 Wand";}
+   public String label(){return "Wand";}
    public boolean available(){return (capabilities(handle)&CAP_WAND)!=0;}
-   public View content(boolean pane){return wandPanel=new WandPanel(MainActivity.this);}
+   public View content(boolean pane){return wandPanel=new WandPanel(MainActivity.this,pane);}
   });
   tools.add(new SidePane.Tool(){
    public int id(){return PANE_PROGRAMS;}
@@ -3618,7 +3618,7 @@ private static final Object[][] MENU={
     step, breakpoint, refresh, step multiple, instruction trace),
     Disassembly and RAM, so the duplicate menu entries are gone. */
   {G_DEBUG,4,"Pause"},{G_DEBUG,26,"Internal debugger"},{G_DEBUG,90,"Program debugger"},{G_DEBUG,MENU_PROGRAM_MEMORY,"Program memory"},{G_DEBUG,MENU_STACK,"Stack and registers"},{G_DEBUG,MENU_NUT_RAM,"Nut RAM editor"},
-  {G_HP41,46,"New HP-41 session"},{G_HP41,20,"HP-41 modules"},{G_HP41,MENU_WAND,"HP-41 Wand"},
+  {G_HP41,46,"New HP-41 session"},{G_HP41,20,"HP-41 modules"},{G_HP41,MENU_WAND,"Wand"},
   {G_HP41,48,"Read card…"},{G_HP41,49,"Write card…"},   /* No module named, none is needed */
   {G_HP41,32,"HP-41 ROM page view"},{G_HP41,33,"HP-41 module information"},{G_HP41,34,"HP-41 memory tools"},
   /* Program memory imports and exports .raw programs, and exports them all. */
@@ -4733,7 +4733,7 @@ private void aboutDialog(){
   .setMessage("Nonpareil+ "+version+"\nUpstream emulator: Eric Smith and contributors\n"+
    "HP-75C: Emu75 by J-F Garnier\n"+
    "HP-41: parts adapted from V41 by Warren Furlow, Christoph Gießelink and contributors\n"+
-   "HP-41 Wand constants from NIST (CODATA 2022, SP 811, DLMF). "+
+   "Wand constants from NIST (CODATA 2022, SP 811, DLMF). "+
    "Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024 © CIAAW 2024. "+
    "Contains public sector information licensed under the Open Government Licence v3.0.\n"+
    "Android frontend: Eric Rechlin\n"+

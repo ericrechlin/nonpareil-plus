@@ -121,7 +121,7 @@ back-label drawings (free for anyone to use for documenting HP calculators), and
 the HPprinter font (from teenix.org). Hewlett-Packard's HP
 Simplified typeface is not redistributed (`tools/source_policy.py`).
 
-## HP-41 Wand constants
+## Wand constants
 
 Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024
 © CIAAW 2024 ([standard](https://ciaaw.org/atomic-weights.htm) and

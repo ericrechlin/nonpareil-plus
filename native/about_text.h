@@ -17,7 +17,7 @@ static inline const char *np_about_head(void) {
   return "Nonpareil+ " NP_VERSION_NAME;
 }
 
-#define NP_WAND_CREDITS "HP-41 Wand constants from NIST (CODATA 2022, SP 811, DLMF). " \
+#define NP_WAND_CREDITS "Wand constants from NIST (CODATA 2022, SP 811, DLMF). " \
   "Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024 \302\251 CIAAW 2024. " \
   "Contains public sector information licensed under the Open Government Licence v3.0."
 
