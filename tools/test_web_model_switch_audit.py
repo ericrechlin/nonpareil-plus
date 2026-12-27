@@ -32,6 +32,22 @@ def programs(page, check):
           f'original={expected}, visible on return={before}, ROM readback after append={after}')
 
 
+def register_restore(page, check):
+    with page.expect_download() as event:
+        page.evaluate("$('state-save').click()")
+    page.click('[data-tab="debugger"]')
+    page.click('#pause')
+    page.get_by_role('button', name='Full register editor').click()
+    field = page.locator('#register-rows tr[data-row="0"] input')
+    field.fill('123')
+    choose_state(page, event.value.path().read_bytes())
+    page.wait_for_selector('#register-draft-dialog[open]')
+    message = page.text_content('#register-draft-message')
+    check('Same-model register question names the restore', 'before restoring calculator state.' in message, message)
+    page.click('#register-draft-cancel')
+    check('Cancel restore keeps the draft', field.input_value() == '123')
+
+
 def bookmark_back(page, check):
     page.click('[data-tab="debugger"]')
     page.click('#pause')
@@ -81,6 +97,42 @@ def cards_tab(page, check):
         .filter(b => !b.checkVisibility()).map(b => b.dataset.tab)''')
     check('No tool stays selected after leaving a card reader',
           not stale and not page.locator('#tab-cards').is_visible(), f'HP-35 stale tools={stale}')
+
+
+def clearing_draft(page, check, action):
+    if action == 'hp41-new':
+        select_model(page, '41cx')
+    page.click('[data-tab="debugger"]')
+    page.click('#pause')
+    page.get_by_role('button', name='Full register editor').click()
+    field = page.locator('#register-rows tr[data-row="0"] input')
+    field.fill('123')
+    before = page.evaluate('registerView.generation')
+    for discard in (False, True):
+        if action == 'firmware':
+            page.select_option('#firmware-select', '15c-ce')
+        else:
+            page.click('#' + action)
+            if action == 'factory-reset' and page.is_visible('#confirm-new'):
+                page.click('#confirm-new')
+        page.wait_for_selector('#discard-memory:visible, #register-draft-apply:visible')
+        buttons = page.locator('dialog[open] #confirm-buttons button:visible, #register-draft-dialog button:visible')
+        labels = buttons.all_text_contents()
+        if not check(action + ' offers only Discard edits and Cancel',
+                     labels == ['Discard edits', 'Cancel'] and
+                     'Full register editor' in page.text_content('#confirm-message') and
+                     page.evaluate("document.activeElement.id === 'confirm-cancel'"), labels):
+            return
+        if not discard:
+            page.keyboard.press('Enter')
+            page.wait_for_selector('#confirm-dialog', state='hidden')
+            check(action + ' Cancel keeps the draft', field.input_value() == '123' and
+                  page.evaluate('registerView.generation') == before)
+    page.click('#discard-memory')
+    if action != 'factory-reset':
+        page.click('#confirm-firmware' if action == 'firmware' else '#confirm-new-keep')
+    page.wait_for_function('old => registerView.generation !== old', arg=before)
+    check(action + ' clears the draft only after confirmation', page.evaluate('!registerDirtyFields().length'))
 
 
 def firmware_draft(page, check):
@@ -243,6 +295,9 @@ def all_tool_drafts(page, check):
             field.value = value;
             field.dispatchEvent(new Event('input', {bubbles:true}));
         }""", value)
+    # X hides a panel. Reopen it once, then switch with the panel hidden.
+    for name in ('programs', 'stack', 'debugger'):
+        page.evaluate("n => { closePanel(n); showPanel(n); closePanel(n); }", name)
     page.evaluate('refreshCapabilities()')
     page.evaluate("() => { window.switching = nonpareilTest.openModel('35', 'adaptive'); }")
     page.wait_for_selector('#confirm-dialog[open]')
@@ -272,15 +327,18 @@ def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base, chromium() as browser:
-        for test in (inspect_draft, navigation_only, module_draft, panamatik_draft, all_tool_drafts,
-                     programs, bookmark_back, restore_firmware, firmware_draft, cards_tab, panamatik_toggles):
+        for test in ('firmware', 'factory-reset', 'hp41-new', inspect_draft, navigation_only, module_draft, panamatik_draft, all_tool_drafts,
+                     programs, register_restore, bookmark_back, restore_firmware, firmware_draft, cards_tab, panamatik_toggles):
             page = new_page(browser, base, width=2500 if test in (all_tool_drafts, firmware_draft) else 1400)
             try:
                 page.set_default_timeout(10000)
-                test(page, check)
+                if isinstance(test, str):
+                    clearing_draft(page, check, test)
+                else:
+                    test(page, check)
                 assert not page.errors, page.errors
             except Exception as error:
-                check(test.__name__, False, (repr(error), page.errors))
+                check(test if isinstance(test, str) else test.__name__, False, (repr(error), page.errors))
             finally:
                 page.context.close()
     return check.finish()

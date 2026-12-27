@@ -559,13 +559,36 @@ final class ProgramMemory {
   if(hp41())editor.setMessage("Text line \"ABC\", append |-\"ABC\", raw bytes BYTES F2 41 42.");
   textDialog=editor;
   editor.show();
-  editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
-   if(!activity.dialogs.current(editor))return;
+  View.OnClickListener convert=v->{
+   if(!activity.dialogs.current(editor)||textDialog!=editor||!editor.isShowing())return;
    if(content!=target || program!=index() || !java.util.Objects.equals(text,command("edit-text",0,""))){
-    setStatus("Program changed. Reopen the listing to edit it.");editor.dismiss();return;
+    input.setError("Program changed. Copy your edits before reopening the listing.");return;
    }
    if(importText(input.getText().toString(),true))editor.dismiss();else input.setError(lastMessage);
-  });
+  };
+  editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(convert);
+  // The main tool keeps its steps when hidden. Back in this separate dialog
+  // would destroy the only copy of the text, including an incomplete line.
+  Runnable close=()->{
+   if(!activity.dialogs.current(editor)||textDialog!=editor)return;
+   if(text.contentEquals(input.getText())){editor.dismiss();return;}
+   if(!editor.isShowing())editor.show();
+   if(guard!=null&&guard.isShowing())return;
+   guard=activity.dialogs.builder().setTitle("Pending program edits")
+    .setMessage("Apply your edits before closing Edit as text?")
+    .setPositiveButton("Apply",(d,w)->{
+     if(textDialog!=editor||!editor.isShowing())return;
+     convert.onClick(null);
+     if(!editor.isShowing()&&unapplied()&&!apply())activity.cardMessage(lastMessage);
+    })
+    .setNegativeButton("Discard edits",(d,w)->editor.dismiss())
+    .setNeutralButton("Cancel",null).show();
+   Button cancel=guard.getButton(AlertDialog.BUTTON_NEUTRAL);
+   cancel.setFocusableInTouchMode(true);
+   cancel.requestFocus();
+  };
+  editor.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v->close.run());
+  editor.setOnCancelListener(d->close.run());
  }
  /** Anchor the hardware-code field to its row. Enter commits, Back dismisses. */
  private void codeEditor(int position){

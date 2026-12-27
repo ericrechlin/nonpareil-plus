@@ -183,6 +183,14 @@ void ProgramMemoryWindow::calculatorChanged() {
   editingCell_ = draftItem_ = false;
   text_->clear();
   { const QSignalBlocker block(catalog_); catalog_->clear(); }
+  if (!isVisible()) {
+    // Release the old editor without keying through the new calculator's
+    // program memory until the user actually opens this tool.
+    ready_ = false;
+    picker_->lineEdit()->setModified(false);
+    npq_pm_reset(pm_);
+    return;
+  }
   refresh(true);
   if (discarded && ready_) setStatus(tr("Program memory changed; the unapplied edits were discarded."));
 }

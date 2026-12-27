@@ -938,7 +938,7 @@ function sidebar(id, opened, focusId = id + "-close") {
     if (sidebarPending || panel.hidden) return;
     sidebarPending = true;
     try {
-      if (id !== "programs" || await allowDiscard()) closeSidebar(id);
+      if (id !== "programs" || await closeProgram()) closeSidebar(id);
     } finally {
       sidebarPending = false;
     }
@@ -949,7 +949,7 @@ function sidebar(id, opened, focusId = id + "-close") {
     sidebarPending = true;
     try {
       const oldest = openSidebars.length >= (singleSidebar.matches ? 1 : 2) && openSidebars[0];
-      if (oldest === "programs" && !await allowDiscard()) return;
+      if (oldest === "programs" && !await closeProgram()) return;
       if (oldest) setSidebar(oldest, false);
       setSidebar(id, true);
       fit();

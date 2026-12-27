@@ -273,6 +273,7 @@ bool npq_option_label(unsigned bit, const char **label) {
 #define CED(p) ((const np_program_editor *)(p))
 bool npq_has_capability(npq_app *a, unsigned capability) { return np_capabilities(APP(a)) & capability; }
 npq_pm *npq_pm_create(void) { return (npq_pm *)calloc(1, sizeof(np_program_editor)); }
+void npq_pm_reset(npq_pm *p) { np_editor_close(ED(p)); }
 void npq_pm_destroy(npq_pm *p) { if (p) { np_editor_close(ED(p)); free(p); } }
 int npq_pm_kind(const npq_app *a) { return (int)np_progmem_catalog_for(CAPP(a)); }
 size_t npq_pm_catalog(npq_app *a, char *labels, size_t each, size_t capacity) {

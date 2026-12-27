@@ -476,6 +476,7 @@ public class ActivitySessionTest {
         assertEquals("blank file replaced the card before confirmation", revision, MainActivity.cardRevision(h));
         AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
         assertTrue(question.isShowing());
+        assertEquals("Erase program", question.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
         String warning = Shadows.shadowOf(question).getMessage().toString();
         assertTrue(warning, warning.contains("RUN") && warning.contains("erase") && warning.contains("W/PRGM") && warning.contains("record"));
         assertTrue(question.getButton(AlertDialog.BUTTON_NEGATIVE).hasFocus());
@@ -492,6 +493,28 @@ public class ActivitySessionTest {
         assertTrue(MainActivity.card(h, program.toString(), 2));
         assertEquals("PROG 0\n", new String(Files.readAllBytes(program)));
     }
+
+    private void eraseSteps(String model) throws Exception {
+        ShadowChoreographer.setPaused(true);
+        MainActivity a = prepared(model).create().start().resume().visible().get();
+        long h = a.registerHandle();
+        for (int i = 0; i < 40; i++) MainActivity.tick(h, 0.05);
+        Path program = PAYLOAD.getParent().getParent().resolve("pacs/cards-hp67-97-business/BD-19A.xml");
+        assertTrue(MainActivity.card(h, program.toString(), 0));
+        for (int i = 0; i < 180; i++) MainActivity.tick(h, 0.05);
+        Path blank = a.getCacheDir().toPath().resolve("empty.xml");
+        String track = "<magcard version=\"1.0\" word-size=\"28\" word-count=\"34\"><word>3100000</word>";
+        for (int i = 0; i < 33; i++) track += "<word>0</word>";
+        Files.write(blank, (track + "</magcard>").getBytes());
+        a.confirmCard(blank.toString(), () -> org.junit.Assert.fail("Card inserted without permission"));
+        AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Erase steps", question.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
+        assertTrue(question.getButton(AlertDialog.BUTTON_NEGATIVE).hasFocus());
+        question.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+    }
+
+    @Test public void blankTrack67() throws Exception { eraseSteps("67"); }
+    @Test public void blankTrack97() throws Exception { eraseSteps("97"); }
 
     @Test public void revokedCardAccessLeavesCalculatorIntact() throws Exception {
         MainActivity a = prepared("41cv").create().start().resume().get();

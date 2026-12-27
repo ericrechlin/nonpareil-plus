@@ -1376,6 +1376,9 @@ static LRESULT CALLBACK db_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     }
     break;
   }
+  case WM_CLOSE:
+    if (!tool_may_close(w, NP_EDIT_DEBUGGER)) return 0;
+    break;
   case WM_DESTROY:
     KillTimer(w, 1);
     db_end_preview();

@@ -152,6 +152,11 @@ def damaged(check, browser, base, output):
         data = Path(saved.value.path()).read_text(encoding='utf-8')
         check('the-old-one-can-be-saved', (name, data) in (('15c-not-opened.json', stored), ('15c-not-opened.nst', '<state/>')),
               (name, data[:80]))
+        check('download-follow-up', page.text_content('#confirm-message') ==
+              'Check your downloads. Replace the old calculator in this browser?' and
+              page.text_content('#confirm-save-session') == 'Download again' and
+              page.evaluate('document.activeElement.id') == 'confirm-cancel')
+        page.screenshot(path=str(output / 'damaged-session-download.png'))
         check('it-asks-again', dialog.is_visible())
         page.click('#confirm-cancel')
         page.locator('#face').focus()

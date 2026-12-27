@@ -111,6 +111,7 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('#confirm-dialog').open || document.querySelector('#card-out').textContent.includes('empty.prog')")
     assert page.locator('#confirm-dialog').is_visible(), 'blank file must ask before erasing the program'
     warning = page.locator('#confirm-message').inner_text()
+    assert page.locator('#confirm-blank-card').inner_text() == 'Erase program'
     assert all(word in warning for word in ('RUN', 'erase', 'W/PRGM', 'record')), warning
     assert page.evaluate('document.activeElement.id') == 'confirm-cancel'
     page.keyboard.press('Enter')
@@ -222,6 +223,12 @@ with sync_playwright() as pw:
         page.wait_for_function('document.querySelector("#display-text").textContent.includes("1920.00")', timeout=30000)
         assert page.locator('#card-label-strip span').count() == 5
         page.screenshot(path=str(a.output/f'{calc}-BD19A.png'))
+        blank = (b'<magcard version="1.0" word-size="28" word-count="34"><word>3100000</word>' +
+                 b'<word>0</word>' * 33 + b'</magcard>')
+        upload(page, '#card-insert', blank, 'empty.xml')
+        page.locator('#confirm-blank-card').wait_for()
+        assert page.locator('#confirm-blank-card').inner_text() == 'Erase steps'
+        page.locator('#confirm-cancel').click()
         print('PASS', calc, 'BD19A real ROM 1920.00; paused load stays paused', flush=True)
 
     # HP-97 ROM writes blank media asynchronously; capture only after completion.
