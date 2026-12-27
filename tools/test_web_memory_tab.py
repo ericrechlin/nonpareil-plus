@@ -42,7 +42,7 @@ def mem_out(page):
 def press(page, base, model, key):
     """A pointer press on a face key (click_key aims in the viewport, so the
     page goes back to its top first: the tab's clicks scroll it)."""
-    page.evaluate('window.scrollTo(0, 0)')
+    page.locator('#workspace').evaluate('el => el.scrollTo(0, 0)')
     click_key(page, base, model, key)
 
 

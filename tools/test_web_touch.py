@@ -57,7 +57,8 @@ def run(check, page, url, width, height):
     bar = box(page, '#toolbar')['height']
     check(f'{name}: the bar takes at most two rows', bar <= (80 if phone else 52), bar)
     check(f'{name}: nothing scrolls before a panel opens', page.evaluate(
-        'document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight'))
+        'document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight')
+        and page.locator('#workspace').evaluate('w => w.scrollWidth <= w.clientWidth && w.scrollHeight <= w.clientHeight'))
 
     # every panel: in sight when opened, and the page back at the calculator when closed
     names = page.eval_on_selector_all('#toolbar button[data-tab]',
@@ -70,7 +71,8 @@ def run(check, page, url, width, height):
         page.tap(f'.panel[data-panel="{panel}"] .panel-close')
         page.wait_for_timeout(300)
         check(f'{name}: closing {panel} leaves the calculator in place',
-              page.evaluate('scrollY === 0 && document.documentElement.scrollHeight <= innerHeight'))
+              page.evaluate('scrollY === 0 && document.documentElement.scrollHeight <= innerHeight') and
+              page.locator('#workspace').evaluate('w => !w.scrollTop && w.scrollHeight <= w.clientHeight'))
 
     # dialogs and Settings fit the screen
     open_model(page, url, '15c')
@@ -93,7 +95,8 @@ def run(check, page, url, width, height):
     on = page.locator('#face').screenshot()
     check(f'{name}: a tap on ON turns the 15C on', on != before)
     check(f'{name}: tapping a key neither scrolls nor zooms',
-          page.evaluate('scrollY === 0 && visualViewport.scale === 1'))
+          page.evaluate('scrollY === 0 && visualViewport.scale === 1') and
+          page.locator('#workspace').evaluate('w => !w.scrollTop'))
 
     # Compact and Rotate
     whole = page.evaluate('window.nonpareilTest.module()._npw_design_height()')

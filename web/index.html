@@ -126,6 +126,7 @@
 </style>
 </head>
 <body>
+<div id="workspace">
 <header id="toolbar">
   <button type="button" id="collapse-header" aria-label="Collapse header" title="Collapse header"></button>
   <a id="home-link" href="../" title="All emulators" hidden></a>
@@ -260,7 +261,6 @@
       <canvas id="face" aria-describedby="card-label-strip"></canvas>
       <canvas id="face-card" aria-hidden="true"></canvas>
       <canvas id="face-paper" aria-hidden="true"></canvas>
-      <div id="paused-notice" role="status" aria-live="polite" hidden></div>
       <div id="face-resize" role="slider" tabindex="0" aria-label="Calculator scale"
         aria-valuemin="0" aria-valuemax="16" aria-valuenow="2"
         title="Drag to resize the calculator (hold Ctrl to stretch an adaptive face freely); double-click fits it to the window; arrow keys change the scale"></div>
@@ -700,6 +700,7 @@
 
   </section>
 </main>
+</div>
 
 <dialog id="appearance-dialog" class="panel-dialog" aria-labelledby="appearance-dialog-title">
   <div class="title"><h2 id="appearance-dialog-title">Appearance</h2><form method="dialog"><button>Close</button></form></div>
@@ -847,6 +848,7 @@
 </dialog>
 <input type="file" id="overlay-file" hidden accept=".nov,text/plain">
 <div id="toasts">
+  <div id="paused-notice" role="status" aria-live="polite" hidden></div>
   <div id="status" role="status"></div>
   <div id="paste-status" role="status"></div>
 </div>

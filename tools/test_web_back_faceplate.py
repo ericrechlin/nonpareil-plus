@@ -225,7 +225,7 @@ def main():
         page.click(SCROLL)
         open_model(page, '15c')
         show_tab(page)
-        page.evaluate('window.scrollTo(0, 0)')   # the clicks above scrolled the page; click_key aims in the viewport
+        page.locator('#workspace').evaluate('el => el.scrollTo(0, 0)')  # click_key aims in the viewport
         if not display(page).strip():
             click_key(page, base, '15c', 41)
         check('calculator-still-running', until(page, lambda: display(page).strip(), 5), display(page))

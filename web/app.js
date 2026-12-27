@@ -4835,7 +4835,7 @@ function placeDocsMenu() {
   const left = Math.max(bar.left + 4, Math.min(button.right - width, bar.right - 4 - width));
   menu.style.left = (left - button.left) + 'px';
 }
-observeSize(placeDocsMenu, $('toolbar'));
+observeSize(placeDocsMenu, $('toolbar'), $('toasts'));
 onResize(placeDocsMenu);
 function buildDocsMenu() {
   const menu = $('docs-menu');
@@ -4929,7 +4929,7 @@ $('overlay-file').onchange = async () => {
 /* ---- Paused notice ------------------------------- */
 
 /* A calculator key pressed while the emulator is paused does nothing
- * visible, so say why in a short notice over the faceplate. It is not
+ * visible, so say why in a short notice above the toolbar. It is not
  * modal and does not take focus. The rule, words and duration are the ones
  * Win32 and Android use (native/pause_notice.h): only presses on a
  * calculator key, or keyboard keys the skin maps, while paused. These
@@ -6699,8 +6699,10 @@ async function chooseFirmware(name) {
 
 /* ---- Boot ------------------------------------------------------------ */
 
-function note(message) {
-  $('status').textContent = message;
+function note(message, container = $('toasts')) {
+  const status = $('status');
+  if (container !== status.parentElement) container.append(status);
+  status.textContent = message;
 }
 
 /* The ring turns in the middle of the page from the start until the first complete picture
@@ -9548,6 +9550,12 @@ $('module-browser').addEventListener('keydown', (/** @type {KeyboardEvent} */ ev
   moduleBrowserSelectRow(rows[next]);
   event.preventDefault();
 });
+/* Keep confirmation with the ports. Its expiry must not move an adjacent
+ * tool, such as the Wand opened just after plugging in its module. */
+function moduleInstalled(message) {
+  const field = $('module-load').closest('fieldset');
+  note(message, field.offsetWidth ? field : $('toasts'));
+}
 $('module-load').onclick = async () => {
   const name = $('module-select').value;
   if (!currentModel || !name) return;
@@ -9569,7 +9577,7 @@ $('module-load').onclick = async () => {
     moduleRecentUse(name);
     if (moduleBrowserPick && moduleBrowserPick.port === port) moduleBrowserPick = null;
     fillModuleSelect();
-    note(done);
+    moduleInstalled(done);
   }
 };
 
@@ -9627,7 +9635,7 @@ $('module-upload').onclick = async () => {
   const file = /\.rom$/i.test(picked.name) ? await convertRom(picked, generation) : picked;
   if (!file || generation !== modelGeneration) return;
   const done = await plugModule(file.name, file.data, generation);
-  if (done) note(done);
+  if (done) moduleInstalled(done);
 };
 
 $('module-remove').onclick = async () => {
@@ -10935,7 +10943,7 @@ function showToast() {
   toast.classList.toggle('error', error);
   toast.classList.toggle('in-face', message === failureShown && !$('face-failed').hidden);
   if (message && !/^Boot failed/.test(message))
-    toastTimer = setTimeout(() => { toast.textContent = ''; }, error ? TOAST_ERROR_MS : TOAST_MS);
+    toastTimer = setTimeout(() => note(''), error ? TOAST_ERROR_MS : TOAST_MS);
 }
 new MutationObserver(showToast).observe($('status'), {childList: true, characterData: true, subtree: true});
 
@@ -11071,8 +11079,6 @@ for (const [id, collapsed] of /** @type {[string, boolean][]} */ ([['collapse-he
     setHeaderCollapsed(collapsed);
     $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
   };
-observeSize(() => surface.document.body.style.setProperty('--header-height', $('toolbar').offsetHeight + 'px'),
-            $('toolbar'));
 
 /* Restore the saved layout. The first open checks which panels apply. */
 syncPanels();

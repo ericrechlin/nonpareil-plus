@@ -590,7 +590,14 @@ def run(check, page, url, name, phone):
     page.click('#copy-display-text')
     page.wait_for_function("document.getElementById('status').textContent.length > 0")
     box = page.locator('#status').bounding_box()
-    check(f'{name}: a message drops in at the top', box['y'] < 8, box)
+    # Scrolled controls can have negative coordinates. They are clipped to the workspace.
+    visible_top = page.locator('#workspace').bounding_box()['y']
+    check(f'{name}: a message has its own row above the tools and keys',
+          box['y'] < 8 and box['y'] + box['height'] <= visible_top + 0.5 and
+          page.locator('#status').evaluate("""s => {
+              const r = s.getBoundingClientRect();
+              return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === s;
+          }"""), box)
     page.wait_for_function("document.getElementById('status').textContent === ''", timeout=12000)
     check(f'{name}: and leaves again', True)
 
