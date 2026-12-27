@@ -69,7 +69,7 @@ def runtime_files(prepared, required, *, only=None, target=None):
     if target != 'web':
         from prepare_models import variant_lines
         files[Path('faceplates/variants.txt')] = variant_lines(document['models']).encode()
-    if target in ('windows', 'linux'):
+    if target in ('windows', 'linux', 'macos'):
         # After validation, desktop menus scan the folders. Only the card library
         # reads this file, to give bundled collections priority over extra ones.
         collections = [{'id': c['id']} for c in document['card_pacs']['collections']]
