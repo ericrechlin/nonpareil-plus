@@ -26,7 +26,7 @@ final class WandPanel extends LinearLayout {
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final boolean superscripts;
-    private final TextView status, display, prompt;
+    private final TextView status, display, prompt, label;
     private final Button number;
     private boolean menu;
     private int buttonWidth;
@@ -51,11 +51,13 @@ final class WandPanel extends LinearLayout {
         display.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         display.setTextColor(owner.getColor(R.color.tool_text));
         display.setTextSize(18);
-        display.setSingleLine();
+        display.setMaxLines(1);
+        display.setMinHeight(display.getLineHeight());
+        display.setAutoSizeTextTypeUniformWithConfiguration(8, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         addView(display);
         entry = new EditText(owner);
         entry.setId(View.generateViewId());
-        TextView label = new TextView(owner);
+        label = new TextView(owner);
         label.setText("Search, or type your own data");
         label.setTextColor(owner.getColor(R.color.tool_text));
         label.setLabelFor(entry.getId());
@@ -133,7 +135,8 @@ final class WandPanel extends LinearLayout {
 
     @Override protected void onMeasure(int width, int height) {
         int w = MeasureSpec.getSize(width);
-        boolean shortPane = MeasureSpec.getSize(height) < activity.dp(280);
+        int h = MeasureSpec.getSize(height);
+        boolean shortPane = h < activity.dp(280);
         boolean narrow = w < activity.dp(280) || shortPane ||
                 w - getPaddingLeft() - getPaddingRight() < buttonWidth;
         if (menu != narrow) {
@@ -141,12 +144,21 @@ final class WandPanel extends LinearLayout {
             updateActions();
         }
         // Leave room for the list above the keyboard and in landscape.
-        boolean inline = shortPane && w >= activity.dp(220);
+        // A landscape phone with the keyboard up can have just 89 dp left.
+        boolean typing = h < activity.dp(140);
+        boolean inline = shortPane && (w >= activity.dp(220) || typing);
+        display.setVisibility(typing ? GONE : VISIBLE);
+        status.setVisibility(h < activity.dp(200) ? GONE : VISIBLE);
+        if ((label.getVisibility() == GONE) != typing) {
+            label.setVisibility(typing ? GONE : VISIBLE);
+            entry.setHint(typing ? label.getText() : null);
+            entry.setContentDescription(typing ? label.getText() : null);
+        }
         search.setOrientation(inline ? HORIZONTAL : VERTICAL);
         LayoutParams field = (LayoutParams) entry.getLayoutParams();
         field.width = inline ? 0 : LayoutParams.MATCH_PARENT;
         field.weight = inline ? 1 : 0;
-        compact.getLayoutParams().width = inline ? activity.dp(100) : LayoutParams.MATCH_PARENT;
+        compact.getLayoutParams().width = inline ? Math.min(activity.dp(100), w / 2) : LayoutParams.MATCH_PARENT;
         super.onMeasure(width, height);
     }
 

@@ -411,6 +411,13 @@ public class ActivitySessionTest {
                         >= action.getPaint().measureText(action.getText().toString()));
             }
         }
+        int width = a.dp(410), height = a.dp(89);
+        panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        panel.layout(0, 0, width, height);
+        View search = (View) panel.entry.getParent();
+        assertTrue("landscape keyboard cuts off Scan as", search.getTop() + panel.compact.getBottom() <= height);
+        assertEquals(View.VISIBLE, panel.compact.getVisibility());
         panel.entry.setText("wndd");
         assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
         panel.entry.setText("7");
