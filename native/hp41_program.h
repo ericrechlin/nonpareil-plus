@@ -63,6 +63,8 @@ bool np_hp41_append_program(np_app *a, const uint8_t *code, size_t len, bool wri
    permanent .END., so nothing follows it in memory. */
 bool np_hp41_append_card(np_app *a, const uint8_t *code, size_t len, bool write,
                          char *error, size_t size);
+/* Read Card replaces an open, stopped last program. Check before picking a file. */
+const char *np_hp41_card_warning(np_app *a);
 /* Read Card for a program card dump (.raw), as the 82104A's ROM leaves program memory:
    the program on the card ends at the permanent .END. INFO tells why not when it returns
    false: no program in the file, registers missing, or (neither) no access to the memory. */

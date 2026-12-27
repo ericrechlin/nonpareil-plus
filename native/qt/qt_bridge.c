@@ -764,6 +764,7 @@ bool npq_module_question(npq_app *an, int op, int port, int to, const char *path
 }
 
 /* ---- the card reader ---- */
+const char *npq_card_erase_warning(npq_app *a, const char *path) { return np_card_erase_warning(APP(a), path); }
 bool npq_card_insert(npq_app *a, const char *path, bool blank) { return np_card_insert(APP(a), path, blank, false); }
 bool npq_card_present(npq_app *a) { return np_card_band(CAPP(a)) != NULL; }
 bool npq_card_remove(npq_app *a) { return np_card_remove(APP(a)); }
@@ -1041,7 +1042,8 @@ void npq_cards_state(npq_card_catalog *c, npq_app *an, int library, int index, n
   }
   out->ready = ready;
 }
-bool npq_cards_offer(npq_card_catalog *c, npq_app *an, int library, int index, char *text, size_t size) {
+bool npq_cards_offer(npq_card_catalog *c, npq_app *an, int library, int index, char *text, size_t size, bool *erases) {
+  *erases = false;
   np_app *a = APP(an);
   if (!valid_card(c, library, index) || !a) { snprintf(text, size, "No card is selected."); return false; }
   const np_card_entry *e = np_card_entry_at(c->libraries[library], index);
@@ -1059,7 +1061,10 @@ bool npq_cards_offer(npq_card_catalog *c, npq_app *an, int library, int index, c
   if (!np_card_compatible(a, e)) { snprintf(text, size, "This card is not compatible with the current calculator."); return false; }
   c->offer_sim = NULL;
   if (np_capabilities(a) & NP_CAP_HP41_CARD_READER) return np_card_preview_hp41(a, c->libraries[library], index, text, size);
-  text[0] = 0;
+  char path[4200];
+  const char *warning = np_card_data_path(c->libraries[library], index, path, sizeof path) ? np_card_erase_warning(a, path) : NULL;
+  *erases = warning != NULL;
+  snprintf(text, size, "%s", warning ? warning : "");
   return true;
 }
 bool npq_cards_load(npq_card_catalog *c, npq_app *an, int library, int index, char *message, size_t size) {
@@ -1208,6 +1213,7 @@ bool npq_programs_load_dup(npq_program_lib *p, npq_app *an, int index, bool repl
 }
 
 /* ---- HP-41 program cards ---- */
+const char *npq_card41_warning(npq_app *a) { return np_hp41_card_warning(APP(a)); }
 npq_card41_result npq_card41_read(npq_app *an, const char *path, char *message, size_t size) {
   np_app *a = APP(an);
   if (!a || !(np_capabilities(a) & NP_CAP_HP41)) { snprintf(message, size, "This is not an HP-41."); return NPQ_CARD41_FAILED; }

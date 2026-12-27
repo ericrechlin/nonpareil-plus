@@ -6529,7 +6529,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505713; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505714; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify
@@ -10213,6 +10213,12 @@ function withCardLabels(labels, use, pointers = []) {
   if (pointers.length === 5) return use(...pointers);
   return cStr(labels[pointers.length], p => withCardLabels(labels, use, [...pointers, p]));
 }
+async function confirmBlankCard(warning) {
+  const generation = modelGeneration;
+  return await confirmAction('Blank card', warning,
+    [{id: 'confirm-blank-card', label: 'Erase program', value: true}]) && generation === modelGeneration;
+}
+
 $('library-load').onclick = async () => {
   if (!selectedCard || !currentModel) return cardMessage('Select a card first.');
   if (translationCandidate(selectedCard)) {
@@ -10249,6 +10255,10 @@ $('library-load').onclick = async () => {
     if (generation !== modelGeneration || selectedCard !== card) return;
     if (text('library_card_preview', card.lib.handle, card.index) !== preview)
       return cardMessage('Calculator memory or modules changed. Select the card again.');
+  } else {
+    const card = selectedCard;
+    const warning = cStr(card.lib.dir + '/' + card.file, p => text('card_erase_warning', p));
+    if (warning && (!await confirmBlankCard(warning) || selectedCard !== card)) return;
   }
   releaseInputs();
   if (!cCall('library_load', selectedCard.lib.handle, selectedCard.index)) {
@@ -10375,6 +10385,8 @@ $('card-insert').onclick = async () => {
   if (!file || !currentModel)
     return;
   const protect = $('card-protect').checked ? 1 : 0;
+  const warning = withStaged(file.name, file.data, p => cStr(p, q => text('card_erase_warning', q)));
+  if (warning && !await confirmBlankCard(warning)) return;
   const ok = withStaged(file.name, file.data,
     (p) => cStr(p, q => cCall('card_insert', q, 0, protect)));
   if (!ok) {
@@ -10387,7 +10399,7 @@ $('card-insert').onclick = async () => {
     'Inserted ' + file.name + (protect ? ' (write-protected).' : '.');
 };
 
-$('card-blank').onclick = () => {
+$('card-blank').onclick = async () => {
   if (!currentModel)
     return;
   if (activeCard) {
@@ -10398,6 +10410,8 @@ $('card-blank').onclick = () => {
     activeCard = null;
     $('card-out').textContent = 'Card removed.';
   } else {
+    const warning = text('card_erase_warning', 0);
+    if (warning && (!await confirmBlankCard(warning) || activeCard)) return;
     if (!cCall('card_insert', 0, 1, 0)) {
       $('card-out').textContent = 'Blank card insert failed.';
       return;

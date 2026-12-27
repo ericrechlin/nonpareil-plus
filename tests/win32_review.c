@@ -118,10 +118,26 @@ static int closing_note_seen;
 static int startup_notices;
 /* What happens while a message is up. */
 static void (*message_open)(void);
+static int blank_questions, blank_answer = IDCANCEL;
+static int replace_questions, replace_answer = IDCANCEL;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
   if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
   if (message_open) message_open();
+  if (!strcmp(scenario, "read-card-41") && !strcmp(title, "Read Card") && (flags & MB_TYPEMASK) == MB_OKCANCEL) {
+    require((flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel is the default for replacement");
+    require(strstr(text, "no END") && strstr(text, "replace") && strstr(text, "GTO . ."), text);
+    printf("Read Card: %s\n", text);
+    replace_questions++;
+    return replace_answer;
+  }
+  if (!strcmp(scenario, "blank-card") && !strcmp(title, "Blank card")) {
+    require((flags & MB_TYPEMASK) == MB_OKCANCEL && (flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel by default");
+    require(strstr(text, "RUN") && strstr(text, "erase") && strstr(text, "W/PRGM") && strstr(text, "record"), text);
+    printf("Blank card: %s\n", text);
+    blank_questions++;
+    return blank_answer;
+  }
   if ((!strcmp(scenario, "startup-error") || !strcmp(scenario, "startup-off")) && !strcmp(title, "Command line")) {
     printf("%s: %s\n", title, text);
     startup_notices++;
@@ -560,6 +576,7 @@ static INT_PTR review_dialog_box(HINSTANCE module, LPCDLGTEMPLATEA dialog, HWND 
 static bool pick_cassette;
 #define TrackPopupMenu(menu, ...) (pick_cassette ? GetMenuItemID(menu, 0) : TrackPopupMenu(menu, __VA_ARGS__))
 #include "../native/win32.c"
+#include "hp65_card.h"
 #undef TrackPopupMenu
 #undef fwrite
 static char live_title[128];
@@ -3262,6 +3279,60 @@ static void card_through(HWND w, const char *path) {
   for (int i = 0; i < 300 && (app->card_busy || app->card_completed == completed); i++) pump(5);
   require(!app->card_busy && app->card_completed != completed, "the card went through the reader");
   pump(60);
+}
+static int read_card_41(HWND w) {
+  sim_advance(app->sim, 300000);
+  unsigned char card[] = {0xc0, 0, 0xf2, 0, 'P', 0x11, 0xc0, 0, 0x0d};
+  GetTempPathA(sizeof state_open_path, state_open_path);
+  strcat(state_open_path, "np-read-card.raw");
+  FILE *f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write first card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(!replace_questions && np_hp41_has_global_label(app, "P"), "no question with empty memory");
+  card[4] = 'Q';
+  f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write second card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(replace_questions == 1 && np_hp41_has_global_label(app, "P") && !np_hp41_has_global_label(app, "Q"),
+          "Read Card must ask before replacing an open program");
+  replace_answer = IDOK;
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  DeleteFileA(state_open_path);
+  *state_open_path = 0;
+  require(replace_questions == 2 && !np_hp41_has_global_label(app, "P") && np_hp41_has_global_label(app, "Q"),
+          "OK replaces the open program");
+  return 0;
+}
+static int blank_card(HWND w) {
+  sim_advance(app->sim, 300000);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(np_card_band(app) && !blank_questions, "unmodified power-on program takes a blank card");
+  GetTempPathA(sizeof state_open_path, state_open_path);
+  strcat(state_open_path, "np-empty.prog");
+  require(np_card_save(app, state_open_path), "save the empty card");
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  const char *program = "PROG 2\n84\n24\n";
+  char why[256], *copy = NULL;
+  require(np_hp65_import_text(app, program, why, sizeof why), "seed HP-65");
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(blank_questions == 1 && !np_card_band(app), "Insert Blank Card must ask before erasing the program");
+  SendMessage(w, WM_COMMAND, CARD_OPEN, 0);
+  DeleteFileA(state_open_path);
+  *state_open_path = 0;
+  require(blank_questions == 2 && !np_card_band(app), "opening a blank file must ask too");
+  require(np_hp65_card_text(app, &copy) && !strcmp(copy, program), "Cancel keeps the program");
+  free(copy);
+  sim_set_switch(app->sim, 1, 1);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(blank_questions == 2 && app->card && !strcmp(app->card, program), "W/PRGM records without asking");
+  sim_set_switch(app->sim, 1, 0);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(!np_card_band(app) && blank_questions == 2, "removing does not ask");
+  blank_answer = IDOK;
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(blank_questions == 3 && np_hp65_card_text(app, &copy) && !strcmp(copy, "PROG 0\n"), "OK reads the blank card");
+  free(copy);
+  return 0;
 }
 static int program_memory_card(HWND w) {
   static char before[16384], shown[16384], now[16384], draft[16384];
@@ -6447,6 +6518,8 @@ static const struct review_case {
   {"back-collector",L"build/all-calculators/15c-adaptive/15c.kml",back_collector_case},
   {"modules-choose",L"build/all-calculators/41cv/41cv.kml",modules_choose},
   {"wand",L"build/all-calculators/41cx-adaptive/41cx.kml",wand_case},
+  {"blank-card",L"build/all-calculators/65/65.kml",blank_card},
+  {"read-card-41",L"build/all-calculators/41cx/41cx.kml",read_card_41},
   {"modules-open",L"build/all-calculators/41cv-adaptive/41cv.kml",modules_open},
   {"paper-kept",L"build/all-calculators/41cv/41cv.kml",paper_kept},
   {"paper-question-97",L"build/all-calculators/97/97.kml",paper_question},

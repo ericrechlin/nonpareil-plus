@@ -322,6 +322,11 @@ int lite_card_written(void) {
 }
 
 EMSCRIPTEN_KEEPALIVE
+const char *lite_card_erase_warning(const char *path) {
+  return np_card_erase_warning(app, path);
+}
+
+EMSCRIPTEN_KEEPALIVE
 int lite_card_insert(const char *path, int blank) {
   return np_card_insert(app, blank ? NULL : path, blank != 0, false);
 }

@@ -219,6 +219,42 @@ bool np_magcard_read(const char *path, bool protect, crc_card_side_t *side) {
   return read_magcard(path,protect,side,NULL);
 }
 
+/* The HP-67 and HP-97 ROMs read a zero header as track 4. A recording
+   of an empty program has a track 3 header instead. The next nibble
+   tells the reader to clear the second track too (6797cr.asm). */
+static const char *woodstock_blank_warning(np_app *a, const char *path) {
+  uint8_t position;
+  int sw = !strcmp(a->kml->model, "97") ? 2 : 1;
+  if (a->card_busy || !crc_can_insert(a->card_chip) ||
+      !sim_get_switch(a->sim, sw, &position) || position != 1) return NULL;
+  crc_card_side_t side = {0};
+  if (path && !np_magcard_read(path, false, &side)) return NULL;
+  unsigned type = side.word[0] >> 24;
+  if (type == 1 || type == 2) return NULL;  /* data, not a program */
+  for (int i = 1; i < CRC_MAX_WORD - 1; i++)
+    if (side.word[i]) return NULL;
+  /* Steps 1-112 are in registers 2f..20, 113-224 in 1f..10.
+     R/S, the filler for unused steps, is byte zero on both machines. */
+  int first = type == 3 && !(side.word[0] & 0x0f00000) ? 0x20 : 0x10;
+  int last = type == 3 ? 0x2f : 0x1f;
+  for (int address = first; address <= last; address++) {
+    uint64_t word;
+    if (sim_read_ram(a->sim, address, &word) && word)
+      return "In RUN, this blank card erases stored program steps. To record the program on "
+             "the card, cancel and switch to W/PRGM first.\n\nErase the steps?";
+  }
+  return NULL;
+}
+
+const char *np_card_erase_warning(np_app *a, const char *path) {
+  if (!a || !a->sim || !a->kml) return NULL;
+  if (a->card_chip) return woodstock_blank_warning(a, path);
+  if (!strcmp(a->kml->model, "65") && np_hp65_blank_erases(a, path))
+    return "In RUN, a blank card erases the program. To record the program on the card, "
+           "cancel and switch to W/PRGM first.\n\nErase the program?";
+  return NULL;
+}
+
 bool np_card_insert(np_app *a, const char *path, bool blank, bool protect) {
   if (!a || !a->kml) return false;
   np_card_slot slot = {.side = 1};
