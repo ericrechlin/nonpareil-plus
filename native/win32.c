@@ -2486,6 +2486,16 @@ static LRESULT CALLBACK breakpointproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   if(msg==WM_DESTROY){breakpoint_window=NULL;return 0;}
   return DefWindowProc(w,msg,wp,lp);
 }
+/* A link form follows the calculator. Discard returns to the values the
+   window opened with, or those of its last successful connection. */
+static char link_values[NP_EDIT_SERIAL-NP_EDIT_HPIL+1][3][256];
+static void link_accept(HWND w, np_tool_edit edit) {
+  for (int id = 1; id <= (edit == NP_EDIT_HPIL ? 3 : 2); id++) {
+    char *value = link_values[edit-NP_EDIT_HPIL][id-1];
+    GetDlgItemTextA(w, id, value, sizeof link_values[0][0]);
+    SendDlgItemMessage(w, id, EM_SETMODIFY, FALSE, 0);
+  }
+}
 static LRESULT CALLBACK hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   if (msg == WM_CREATE) {
     HINSTANCE inst = GetModuleHandle(NULL);
@@ -2509,6 +2519,7 @@ static LRESULT CALLBACK hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                   NULL);
     CreateWindowA("BUTTON","Automatic IDY frames",WS_CHILD|WS_VISIBLE|BS_AUTOCHECKBOX,12,225,280,26,w,(HMENU)7,inst,NULL);
     CheckDlgButton(w,7,app&&np_hpil_auto_idy_enabled(app->hpil_chip)?BST_CHECKED:BST_UNCHECKED);
+    link_accept(w, NP_EDIT_HPIL);
     SetTimer(w, 1, 250, NULL);
     return 0;
   }
@@ -2557,7 +2568,7 @@ static LRESULT CALLBACK hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                   "Cannot connect. Check the IPv4 address, peer, and incoming "
                   "port availability.",
                   "HP-IL", MB_ICONERROR);
-    else for(int id=1;id<=3;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
+    else link_accept(w, NP_EDIT_HPIL);
     return 0;
   }
   if(msg==WM_CLOSE&&!tool_may_close(w,NP_EDIT_HPIL))return 0;
@@ -2593,6 +2604,7 @@ static LRESULT CALLBACK infraredproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     CreateWindowA("STATIC", thermal?"Load the 82143A printer module first.":"Load the infrared printer module first.",
                   WS_CHILD | WS_VISIBLE, 12, 135, 430, 55, w, (HMENU)6, inst,
                   NULL);
+    link_accept(w, thermal ? NP_EDIT_THERMAL : NP_EDIT_INFRARED);
     SetTimer(w, 1, 250, NULL);
     return 0;
   }
@@ -2627,7 +2639,7 @@ static LRESULT CALLBACK infraredproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     if (!*link)
       MessageBoxA(w, "Cannot connect. Check the IPv4 address and port.",
                   "Printer connection", MB_ICONERROR);
-    else for(int id=1;id<=2;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
+    else link_accept(w, thermal ? NP_EDIT_THERMAL : NP_EDIT_INFRARED);
     return 0;
   }
   if(msg==WM_CLOSE&&!tool_may_close(w,thermal?NP_EDIT_THERMAL:NP_EDIT_INFRARED))return 0;
@@ -2650,6 +2662,7 @@ static LRESULT CALLBACK serialproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
   CreateWindowA("BUTTON","Connect",WS_CHILD|WS_VISIBLE,12,90,110,28,w,(HMENU)3,inst,NULL);
   CreateWindowA("BUTTON","Disconnect",WS_CHILD|WS_VISIBLE,134,90,110,28,w,(HMENU)4,inst,NULL);
   CreateWindowA("STATIC","Load the matching module first.",WS_CHILD|WS_VISIBLE,12,136,430,65,w,(HMENU)5,inst,NULL);
+  link_accept(w, thermal ? NP_EDIT_SERIAL : NP_EDIT_PILBOX);
   SetTimer(w,1,250,NULL);return 0;
  }
  if(msg==WM_TIMER){SetDlgItemTextA(w,5,!app?"No calculator":thermal?np_thermal_serial_status(app->thermal_serial_link):np_hpil_serial_status(app->hpil_serial_link));return 0;}
@@ -2675,7 +2688,7 @@ static LRESULT CALLBACK serialproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
    np_hpil_tcp_close(app->hpil_link);app->hpil_link=NULL;
    app->hpil_serial_link=np_hpil_serial_open(app->sim,app->hpil_chip,path,(unsigned)rate);connected=app->hpil_serial_link!=NULL;
   }
-  if(connected)for(int id=1;id<=2;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
+  if(connected)link_accept(w, thermal ? NP_EDIT_SERIAL : NP_EDIT_PILBOX);
   if(!connected)MessageBoxA(w,"Cannot open serial device. Check its name, baud rate and availability.","Serial connection",MB_ICONERROR);
   return 0;
  }
@@ -3005,7 +3018,7 @@ static void follow_calculator(HWND w,bool board) {
     HWND link=link_editor((np_tool_edit)i);
     if(!link)continue;
     for(int id=1;id<=(i==NP_EDIT_HPIL?3:2);id++)
-      if(SendDlgItemMessage(link,id,EM_GETMODIFY,0,0))SetDlgItemTextA(link,id,"");
+      if(SendDlgItemMessage(link,id,EM_GETMODIFY,0,0))SetDlgItemTextA(link,id,link_values[i-NP_EDIT_HPIL][id-1]);
   }
   HWND timers[]={trace_window,hpil_window,serial_window,infrared_window,thermal_window,thermal_serial_window};
   for(unsigned i=0;i<ARRAYSIZE(timers);i++)if(IsWindow(timers[i]))SendMessage(timers[i],WM_TIMER,1,0);

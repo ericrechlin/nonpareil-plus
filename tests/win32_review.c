@@ -6739,7 +6739,24 @@ static int tool_drafts(HWND w) {
   GetDlgItemTextA(memory_edit_window,7,alpha,sizeof alpha);
   require(strcmp(alpha,"BENCH NOTES")&&!IsWindowVisible(np_pm.listing),"both tools refreshed");
   printf("Draft questions: %d, all tools named: %d\n",discard_questions,named);
-  return !named||discard_questions!=2||!strstr(discard_prompt,"Memory Editor ALPHA");
+  require(discard_questions==2 && strstr(discard_prompt,"Memory Editor ALPHA"), "two questions name ALPHA");
+  require(load(w,"build/all-calculators/75c-adaptive/75c.kml"), "open HP-75");
+  SendMessage(w,WM_COMMAND,HPIL,0);
+  SendMessage(w,WM_COMMAND,PILBOX_SERIAL,0);
+  SetDlgItemTextA(hpil_window,2,"60012");
+  link_accept(hpil_window,NP_EDIT_HPIL);   /* as after a successful connection */
+  SetDlgItemTextA(hpil_window,2,"42");
+  SendDlgItemMessage(hpil_window,2,EM_SETMODIFY,TRUE,0);
+  SetDlgItemTextA(serial_window,1,"COM5");
+  SendDlgItemMessage(serial_window,1,EM_SETMODIFY,TRUE,0);
+  discard_answer=IDCANCEL;
+  require(!load(w,current_skin) && GetDlgItemInt(hpil_window,2,NULL,FALSE)==42, "Cancel keeps the edited port");
+  discard_answer=IDOK;
+  require(load(w,"build/all-calculators/75c-adaptive/75c.kml"), "Discard the two link drafts");
+  GetDlgItemTextA(serial_window,1,draft,sizeof draft);
+  require(!strcmp(draft,"COM3") && GetDlgItemInt(hpil_window,2,NULL,FALSE)==60012 &&
+          !tool_pending(NULL,NP_EDIT_HPIL) && !tool_pending(NULL,NP_EDIT_PILBOX), "Discard restores link fields");
+  return !named||discard_questions!=4;
 }
 
 static int follow_windows(HWND w) {
