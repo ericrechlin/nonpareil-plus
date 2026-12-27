@@ -3111,13 +3111,25 @@ function fittedFaceScale(width, height) {
   const area = $('calc-pane');
   const inset = Math.min(window.innerWidth, window.innerHeight) * 0.007;
   const strip = $('card-label-strip');
-  let across = area.clientWidth - 2 * inset;
+  const across = area.clientWidth - 2 * inset;
   const down = area.clientHeight - 2 * inset -
     (strip.hidden ? 0 : strip.offsetHeight + (parseFloat(getComputedStyle(area).rowGap) || 0));
   let scale = Math.min(Math.max(1, across) / width, Math.max(1, down) / height);
-  /* a collapsed top bar leaves a corner for the button that brings it back */
-  if ($('toolbar').hidden && area.clientWidth - width * scale < 80 && area.clientHeight - height * scale < 80)
-    scale = Math.min(scale, Math.max(1, across - 80) / width);
+  /* Fit beside or below the restore button, whichever leaves more room.
+   * Shift a centered face only as far as needed to clear the button. */
+  const button = $('expand-header');
+  if (!button.hidden) {
+    const {right, bottom} = button.getBoundingClientRect();
+    const beside = (across - right) / width, below = (down - bottom) / height;
+    const frame = $('face-frame');
+    if (beside >= below) {
+      scale = Math.min(scale, Math.max(1 / width, beside));
+      frame.style.marginLeft = Math.max(0, 2 * right - (across - width * scale)) + 'px';
+    } else {
+      scale = Math.min(scale, Math.max(1 / height, below));
+      frame.style.marginTop = Math.max(0, 2 * bottom - (down - height * scale)) + 'px';
+    }
+  }
   return scale;
 }
 
@@ -3166,6 +3178,7 @@ function applyZoom() {
   if (!currentModel) return;
   const handle = $('face-resize');
   const frame = $('face-frame');
+  frame.style.marginLeft = frame.style.marginTop = '';
   if (frame.classList.contains('pixel-aligned')) {
     frame.classList.remove('pixel-aligned');
     for (const property of ['width', 'height', 'left', 'top', 'transform'])
