@@ -282,6 +282,9 @@ $("card-show").addEventListener("click", () => {
     else focusCalculator();
   }
 });
+function cardRead() {
+  if (!programs.hidden && !programHasDraft()) selectProgram(programIndex);
+}
 $("card-load").addEventListener("click", async () => {
   const entry = selectedCard();
   if (!entry) return;
@@ -289,7 +292,7 @@ $("card-load").addEventListener("click", async () => {
   const warning = call("card_erase_warning", "string", entry.path);
   if (warning && !await confirmChoice("Blank Card", warning, "Erase Program")) return;
   if (performCardAction(entry, false)) {
-    if (!programs.hidden && $("program-text").value === programBaseline) selectProgram(programIndex);
+    cardRead();
     if (overlaySidebar.matches) closeSidebar("cards");
     else focusCalculator();
   }
@@ -414,6 +417,7 @@ cards = {
       ? engine._lite_card_written() ? "Card recorded." : "Recording failed. The card is blank."
       : "Card read.";
     cardText(text);
+    if (pendingCard === "read") cardRead();
     pendingCard = undefined;
     refreshCardControls();
     changed();
