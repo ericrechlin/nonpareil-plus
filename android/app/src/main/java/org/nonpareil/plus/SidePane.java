@@ -148,6 +148,9 @@ final class SidePane extends LinearLayout {
    tab.setClickable(true);
    tab.setContentDescription("Side pane: "+t.label());
    tab.setOnClickListener(v->{open(t.id());sidePaneSelected(t.id());});
+   // Menu selections and restored tools can be outside the visible strip.
+   if(tool==t.id())tab.addOnLayoutChangeListener((v,l,top,r,b,ol,ot,or,ob)->
+     strip.scrollTo((l+r-strip.getWidth()+strip.getPaddingLeft())/2,0));
    tabRow.addView(tab,new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,LinearLayout.LayoutParams.MATCH_PARENT));
   }
  }
