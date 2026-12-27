@@ -385,10 +385,12 @@ private:
   void updateAspect();     // X11: the window manager holds the face's proportions while it resizes the window
   QTimer aspectTimer_;
   QSize beside_;           // what the window holds beside the face: the menu bar
+  QSize uncorrected_, correctedFrom_;   // the size the last correction found, and resizedFrom_ then
   QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
   int realTries_ = 0, pointerWaits_ = 0;
   void followResize();     // the user resizes the window
   void correctSize(const QSize &to);
+  QRect realPlace() const;
   QElapsedTimer lastResize_, asked_;   // since the last new size, and since the X server was last asked about it
   qint64 askTook_ = 0;
   QRect lastPlace_;        // where the window was at the last size

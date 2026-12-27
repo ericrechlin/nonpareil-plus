@@ -61,6 +61,7 @@
 #include <QPixmap>
 #include <QImage>
 #include <QResizeEvent>
+#include <QWindow>
 #include <algorithm>
 #include <cmath>
 #include <utility>
@@ -2232,7 +2233,13 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
   if (!isMaximized() && !isFullScreen() && (fitting_ || !e->spontaneous())) ownSize_ = e->size();
   if (fitting_ || !face_->app() || isMaximized() || isFullScreen()) return;
   if (!settled_.isValid()) settled_ = e->oldSize().isValid() ? e->oldSize() : e->size();
-  if (!realTimer_.isActive()) resizedFrom_ = settled_;
+  if (!realTimer_.isActive()) {
+    // Corrected while the button was held, but not reported: the window manager sets the size of the mouse once more when it is
+    // let go. That is still the same drag, not one of the other edge.
+    const bool undone = e->spontaneous() && e->size() == uncorrected_;
+    resizedFrom_ = undone ? correctedFrom_ : settled_;
+    if (!undone) uncorrected_ = QSize();
+  }
   if (e->spontaneous()) followResize();   // else the size was set by this program
   else face_->setSizing(false);
   snapTimer_.start(kStill);
@@ -2241,8 +2248,11 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
 
 void MainWindow::moveEvent(QMoveEvent *e) {
   QMainWindow::moveEvent(e);
-  if (size() == lastPlace_.size()) lastPlace_ = geometry();   // moved only; while it is resized, followResize compares the two
+  if (size() == lastPlace_.size()) lastPlace_ = realPlace();   // moved only; while it is resized, followResize compares the two
 }
+
+// Where the window is by the last word of the window system: in a resize event geometry() still has the old position.
+QRect MainWindow::realPlace() const { return windowHandle() ? windowHandle()->geometry() : geometry(); }
 
 // While the user drags the border the window is never sized from here: the window manager would answer with the size of the
 // mouse, and the window would jump between the two. Under X11 the manager is told the proportions and holds them itself. Until
@@ -2250,7 +2260,7 @@ void MainWindow::moveEvent(QMoveEvent *e) {
 void MainWindow::followResize() {
   const bool again = lastResize_.isValid() && lastResize_.elapsed() < 2 * kStill;
   lastResize_.start();
-  const QRect was = std::exchange(lastPlace_, geometry()), now = lastPlace_;
+  const QRect was = std::exchange(lastPlace_, realPlace()), now = lastPlace_;
   if (was.isValid() && now.left() != was.left()) keepRight_ = std::abs(now.right() - was.right()) <= 1;
   else if (now.width() != was.width()) keepRight_ = false;
   if (was.isValid() && now.top() != was.top()) keepBottom_ = std::abs(now.bottom() - was.bottom()) <= 1;
@@ -2281,14 +2291,16 @@ void MainWindow::followResize() {
 
 // The size that keeps the proportions, set once the window stands still, from the edges that did not move.
 void MainWindow::correctSize(const QSize &to) {
-  QRect place = geometry();
+  uncorrected_ = size();
+  correctedFrom_ = realTries_ || realTimer_.isActive() ? resizedFrom_ : settled_;
+  QRect place = realPlace();
   if (keepRight_) place.setLeft(place.right() + 1 - to.width());
   if (keepBottom_) place.setTop(place.bottom() + 1 - to.height());
   place.setSize(to);
   fitting_ = true;
-  if (place.topLeft() == geometry().topLeft()) resize(to); else setGeometry(place);
+  if (place.topLeft() == realPlace().topLeft()) resize(to); else setGeometry(place);
   fitting_ = false;
-  lastPlace_ = geometry();
+  lastPlace_ = place;
 }
 
 // Ctrl as the window system has it now. keyboardModifiers() is the state at the last key or mouse event this program
@@ -2335,7 +2347,7 @@ void MainWindow::snapToProportions() {
     if (!x && size() == largeSize_ && size() != normal) return;
   }
   if (face_->designSize().isEmpty() || !proportionsHeld()) { settled_ = size(); return; }
-  const QSize to = proportionalSize(size(), settled_);
+  const QSize to = proportionalSize(size(), realTimer_.isActive() ? resizedFrom_ : settled_);
   if (std::abs(to.width() - width()) <= 1 && std::abs(to.height() - height()) <= 1) return;
   if (debugResize())
     std::fprintf(stderr, "NPQ_DEBUG_RESIZE: snap %dx%d -> %dx%d\n", width(), height(), to.width(), to.height());
