@@ -393,7 +393,7 @@ private:
   qint64 askTook_ = 0;
   QRect lastPlace_;        // where the window was at the last size
   bool keepRight_ = false, keepBottom_ = false;   // the edge that stands still when the window is resized at the other one
-  bool x11_ = false;                              // the window is one of an X server
+  bool largeSeen_ = false;                        // the X server said that the window is maximized or full screen, which Qt may not know yet
   bool buttonSeen_ = false;                       // the X server reported the mouse button in this drag
   QTimer hintTimer_;       // takes the proportions back from the window manager when the button is not reported
   bool dragged_ = false;   // that resizing is one with the mouse

@@ -2257,8 +2257,9 @@ void MainWindow::followResize() {
   if (!asked_.isValid() || asked_.elapsed() >= 2 * askTook_) {
     asked_.start();
     x11::Window real;
-    x11_ = x11::read(this, &real);
-    if (x11_) {
+    const bool x = x11::read(this, &real);
+    largeSeen_ = x && real.large;
+    if (x) {
       // A new size may come from being maximized, and be told before that is. The mouse button tells a drag; a remote desktop may
       // not report it, and there a drag is more than one size.
       if (!real.large && (real.pointerDown || (again && normalSize_.isEmpty()))) {
@@ -2272,8 +2273,8 @@ void MainWindow::followResize() {
     dragCtrl_ = ctrlHeld();   // what it was at the last size holds until the window is corrected, though the key is let go with the mouse
     askTook_ = asked_.restart();
   }
-  const bool drag = x11_ ? dragged_ : again || boxed_;
-  face_->setSizing(drag && !face_->designSize().isEmpty() && proportionsHeld(), keepRight_, keepBottom_);
+  // From the first size on: also a size that is no drag shows the face in its proportions until it is corrected.
+  face_->setSizing(!largeSeen_ && !face_->designSize().isEmpty() && proportionsHeld(), keepRight_, keepBottom_);
 }
 
 // The size that keeps the proportions, set once the window stands still, from the edges that did not move.
