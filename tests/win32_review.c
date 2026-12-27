@@ -5468,7 +5468,8 @@ static int calculator_question(HWND w) {
   int boxes = live_boxes, enabled = live_enabled;
   live_answer = IDCANCEL;
   live_open = "build/all-calculators/67-adaptive/67.kml";
-  firmware_refresh();
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)capability_menus[0], 0);
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
   SendMessage(w, WM_MENUCOMMAND, f, (LPARAM)firmware_menu);
   live_open = NULL;
   live_answer = IDYES;
@@ -6105,7 +6106,38 @@ static int menu_letters_of(HMENU menu, const char *name, bool all) {
   }
   return failures;
 }
+static int file_firmware_enabled(HWND w) {
+  HMENU file = capability_menus[0];
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)file, 0);
+  for (int i = 0; i < GetMenuItemCount(file); ++i)
+    if (GetSubMenu(file, i) == firmware_menu) {
+      char label[64];
+      GetMenuStringA(file, i, label, sizeof label, MF_BYPOSITION);
+      require(!strcmp(label, "F&irmware"), "Firmware still uses I");
+      return !(GetMenuState(file, i, MF_BYPOSITION) & (MF_GRAYED | MF_DISABLED));
+    }
+  require(0, "File has Firmware");
+  return 0;
+}
 static int menu_letters(HWND w) {
+  char scratch[MAX_PATH], skin[MAX_PATH], copy[MAX_PATH];
+  require(GetEnvironmentVariableA("TMP", scratch, sizeof scratch) > 0, "scratch folder");
+  snprintf(skin, sizeof skin, "%s\\10c.kml", scratch);
+  snprintf(copy, sizeof copy, "%s\\10c-test.ncd", scratch);
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/10c-adaptive/10c.kml"), "open HP-10C");
+  np_firmware_skin(app, skin);
+  require(!file_firmware_enabled(w), "Firmware must be gray on a stock 10C");
+  require(CopyFileA(app->ncd, copy, TRUE) && file_firmware_enabled(w), "File sees a new firmware beside the KML");
+  require(DeleteFileA(copy), "remove firmware while File is open");
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
+  require(GetMenuItemCount(firmware_menu) == 2, "stock and own firmware");
+  require(!file_firmware_enabled(w), "File sees the removed firmware");
+  require(CopyFileA(app->ncd, copy, TRUE) && np_firmware_select(app, "10c-test"), "run own firmware");
+  require(DeleteFileA(copy) && file_firmware_enabled(w), "can return to stock after removing running firmware");
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
+  require(GetMenuItemCount(firmware_menu) == 1 && !strcmp(np_firmware_name(app, 0), "10c"), "only stock remains");
+  require(np_firmware_select(app, "10c") && !file_firmware_enabled(w), "gray after returning to stock");
   static const char *const faces[] = {"41cx-adaptive/41cx", "15c-adaptive/15c", "97-adaptive/97", "75c-adaptive/75c", "35/35"};
   int failures = 0;
   for (unsigned f = 0; f < sizeof faces / sizeof *faces; f++) {
@@ -6141,7 +6173,8 @@ static int firmware_draft_80(HWND w) {
   char value[128];
   for(int attempt=0;attempt<2;attempt++){
     discard_answer=attempt?IDOK:IDCANCEL;
-    firmware_refresh();
+    require(file_firmware_enabled(w), "HP-80 firmware choices");
+    SendMessage(w,WM_INITMENUPOPUP,(WPARAM)firmware_menu,0);
     require(np_firmware_count(app)==2 && !strcmp(np_firmware_name(app,1),"80-regular"),"second HP-80 firmware");
     SendMessage(w,WM_MENUCOMMAND,1,(LPARAM)firmware_menu);
     require(discard_questions==attempt+1 && strstr(discard_prompt,"Stack and Registers"),"question names the stack");
