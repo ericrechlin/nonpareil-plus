@@ -243,6 +243,10 @@ def folded_fit(check, page, url, name, output):
 
 def run(check, page, url, name, phone):
     open_model(page, url, '15c')
+    check(f'{name}: Zoom shows fractions and explains the size at 1×',
+          page.locator('#zoom option:not([data-custom])').all_text_contents()[:7] ==
+          ['Fit', '1/2×', '3/4×', '1×', '3/2×', '2×', '5/2×'] and
+          '1×' in page.get_attribute('#zoom', 'title'))
     for model, want in SHOWN.items():
         open_model(page, url, model)
         page.wait_for_timeout(150)

@@ -53,7 +53,8 @@ available, opens a smaller window with the browser's own title bar.
   double-click restores it); open panels and widths are remembered. **Reset** offers the power-on reset and
   **Factory Reset**, which clears continuous memory. Zoom defaults
   to **Fit**, using the largest scale that fits the available viewport width
-  and height. Zoom offers 0.5×, 0.75× and half steps from 1× to at least 3×.
+  and height. Zoom offers 1/2×, 3/4× and half steps from 1× to at least 3×.
+  Point at Zoom to see what 1× means for the current face.
   You can choose a size larger than the screen.
   The corner handle sets any scale, with its
   arrow keys in steps of 0.1×. The scale is remembered per viewer. Double-click the handle, or press Home on it, to return to Fit. Taps hit-test through the on-screen size. The

@@ -3150,6 +3150,11 @@ function zoomSizes() {
 }
 function syncZoomSizes() {
   const select = $('zoom'), sizes = zoomSizes();
+  if (M && currentModel) {
+    select.title = isAdaptive()
+      ? 'Zoom. At 1× the face is ' + cCall('design_width') + ' × ' + cCall('design_height') + ' CSS pixels.'
+      : 'Zoom. At 1× each pixel in the picture occupies one ' + (bitmapPac() ? 'device' : 'CSS') + ' pixel.';
+  }
   const presets = [...select.options].filter(option => option.value !== 'fit' && !option.dataset.custom);
   if (presets.length === sizes.length && presets.every((option, i) => parseFloat(option.value) === sizes[i]))
     return;
@@ -3158,7 +3163,7 @@ function syncZoomSizes() {
   for (const zoom of sizes) {
     const option = document.createElement('option');
     option.value = String(zoom);
-    option.textContent = zoom + '×';
+    option.textContent = (Number.isInteger(zoom) ? zoom : zoom === 0.75 ? '3/4' : (2 * zoom) + '/2') + '×';
     select.appendChild(option);
   }
   select.value = chosen;
@@ -3203,8 +3208,11 @@ function isAdaptive() {
 }
 
 /* Bitmap pac zoom is measured in physical pixels per source pixel. */
+function bitmapPac() {
+  return currentSkin && currentSkin.startsWith('pac-');
+}
 function bitmapZoomUnit() {
-  return currentSkin && currentSkin.startsWith('pac-') ? 1 / (surface.devicePixelRatio || 1) : 1;
+  return bitmapPac() ? 1 / (surface.devicePixelRatio || 1) : 1;
 }
 
 /* At high DPI Chromium can round the CSS canvas bounds before painting.

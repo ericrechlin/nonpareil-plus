@@ -51,9 +51,27 @@ def reset(page):
     page.wait_for_timeout(200)
 
 
+def loaded_zoom(check, browser, base):
+    from test_web_load_skin import load, upstream_zip
+    page = new_page(browser, base, scale=2)
+    page.evaluate("window.nonpareilTest.openModel('15c', 'adaptive')")
+    page.wait_for_function("window.nonpareilTest.currentModel === '15c'")
+    load(page, [{'name': 'upstream-15c.zip', 'mimeType': 'application/zip',
+                 'buffer': upstream_zip('nui/voyager', '15c')}])
+    page.wait_for_function("window.nonpareilTest.currentSkin.startsWith('loaded:')", timeout=90000)
+    page.select_option('#zoom', '1')
+    shown = face(page)
+    title = page.get_attribute('#zoom', 'title')
+    check('loaded-bitmap-at-1x-uses-css-pixels',
+          page.evaluate('devicePixelRatio') == 2 and 'one CSS pixel' in title and
+          shown['w'] == shown['cw'] and shown['h'] == shown['ch'], (title, shown))
+    page.context.close()
+
+
 def main():
     args = arguments(__doc__, ROOT / 'doc' / 'native' / 'evidence' / 'web-0.15-2026-11-15')
     with served(args.url) as base, chromium() as browser:
+        loaded_zoom(check, browser, base)
         page = new_page(browser, base, scale=1, width=1600, height=1300)
         page.evaluate("window.nonpareilTest.openModel('15c', 'adaptive')")
         page.wait_for_function("window.nonpareilTest.currentModel === '15c' && "
