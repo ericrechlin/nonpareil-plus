@@ -438,9 +438,16 @@ def close_pair(check, name, browser, base):
       write(2);
       await hp75Held.get(name).saving;
       const pending = await count();
-      write(3);
+      // The normal frame or the status interval can run again even after
+      // beforeunload. Stop the next save before it publishes the calculator.
       const save = stagedResult;
       stagedResult = () => null; // Firefox interrupts pagehide during the second save.
+      write(3);
+      hp75DiscTimer();
+      await new Promise(done => setTimeout(done, 110));
+      hp75DiscTimer();
+      await hp75Held.get(name).saving;
+      const timer = await count();
       lastFrame -= 1;
       dispatchEvent(new Event('pagehide'));
       stagedResult = save;
@@ -448,9 +455,15 @@ def close_pair(check, name, browser, base):
       dispatchEvent(new Event('pageshow'));
       dispatchEvent(new Event('beforeunload'));
       await hp75Held.get(name).saving;
-      return [pending, interrupted, await count()];
+      const resumed = await count(), last = localStorage['nonpareil.session.75c'];
+      write(4);
+      dispatchEvent(new Event('beforeunload'));
+      // Lose the last publication before the browser returns to the event loop.
+      localStorage['nonpareil.session.75c'] = last;
+      await hp75Held.get(name).saving;
+      return [pending, timer, interrupted, resumed, await count()];
     }""")
-    check(f'{name}: a later sector waits for the matching calculator save', stored == [1, 1, 3], stored)
+    check(f'{name}: a later sector waits for the matching calculator save', stored == [1, 1, 1, 3, 3], stored)
     page.context.close()
 
 
