@@ -4087,11 +4087,13 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       if (app) {
         /* V41 File/New (R9L): new session, asking whether to remove modules. */
         if (!tools_may_go(w)) break;
-        int answer = ask_calculator(w, "Start a new HP-41 session with cleared "
-                                    "calculator memory.\n\nRemove the plug-in "
-                                    "modules too?",
-                                 "New HP-41 session", MB_YESNOCANCEL | MB_ICONQUESTION);
-        if (answer == IDCANCEL)
+        bool modules = sim_get_next_module(app->sim, NULL) != NULL;
+        int answer = ask_calculator(w, modules ?
+            "Start a new HP-41 session with cleared calculator memory.\n\nRemove the plug-in modules too?" :
+            "Clear calculator memory and start a new HP-41 session?",
+            "New HP-41 session", modules ? MB_YESNOCANCEL | MB_ICONQUESTION :
+                                           MB_OKCANCEL | MB_DEFBUTTON2 | MB_ICONQUESTION);
+        if (modules ? answer != IDYES && answer != IDNO : answer != IDOK)
           break;
         if (!np_hp41_new(app, answer == IDYES))
           MessageBoxA(w, "Cannot start a new session: a module file is "
