@@ -155,6 +155,33 @@ if sources:
                   max(epochs['doc/package/' + name] for name in guides if name.startswith('doc/')),
                   'a folder has the newest time in it')
 
+        # The copy for the disk image is verified with its times set, and nothing is made of a copy that fails.
+        for refused in (False, True):
+            commands = []
+
+            def fake_run(command, **kwargs):
+                commands.append(command[:4] if command[0] == 'codesign' else command[:2])
+                if '--out' in command:
+                    return fake_iconset(command)
+                if '--strict' in command:
+                    readme = Path(command[-1]) / 'Contents/Resources/README.md'
+                    check(int(readme.stat().st_mtime) == epochs['doc/package/README.md'], 'verified before the times were set')
+                    if refused:
+                        raise subprocess.CalledProcessError(1, command)
+                return Result(0)
+
+            with patch.object(pm, 'check_exe'), patch.object(pm.subprocess, 'run', fake_run), \
+                    patch.object(pm, 'payload', return_value=staged), patch.object(pm, 'deploy_qt'), \
+                    patch.object(pm, 'check_bundle_qt'), patch.object(pm, 'refuse_build_paths'), \
+                    patch.object(pm, 'PackageTimes', return_value=times), patch.object(pm, 'package_time', return_value=1700000000):
+                try:
+                    pm.package(work / 'program', None, work / 'dist', kit / 'bin/macdeployqt', universal=False)
+                    check(not refused, 'a disk image was made of an app whose signature is refused')
+                except subprocess.CalledProcessError:
+                    check(refused, 'the verified app was refused')
+            check(['codesign', '--verify', '--deep', '--strict'] in commands, 'the copy for the disk image is verified')
+            check((['hdiutil', 'create'] in commands) is not refused, f'the disk image and the signature: {commands}')
+
 # Check the bundle inventory even on a machine without the Apple tools.
 with tempfile.TemporaryDirectory() as tmp:
     app = Path(tmp)

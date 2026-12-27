@@ -341,7 +341,10 @@ def write_dmg(app, output):
     with tempfile.TemporaryDirectory(prefix='np-dmg-') as tmp:
         stage = Path(tmp) / 'stage'
         stage.mkdir()
-        shutil.copytree(app, stage / Path(app).name, symlinks=True)
+        copy = stage / Path(app).name
+        shutil.copytree(app, copy, symlinks=True)
+        # stamp_app ran after signing: what goes into the image must still pass.
+        subprocess.run(['codesign', '--verify', '--deep', '--strict', str(copy)], check=True)
         os.symlink('/Applications', stage / 'Applications')
         subprocess.run(
             ['hdiutil', 'create', '-volname', APP_NAME, '-srcfolder', str(stage),
@@ -357,6 +360,8 @@ def package(exe, calculators, output_dir, macdeployqt, source=ROOT, universal=No
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     try:
+        if not (Path(source) / '.git').exists():
+            raise ValueError('not a Git checkout')   # nor the repository around it, which has other files
         times = PackageTimes(source)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         times = None   # a source ZIP or a shallow clone
