@@ -3736,6 +3736,20 @@ static void checkHpilDevices(const QString &root) {
   CHECK(h->newImage(0, 6, image).isEmpty() && QFileInfo(image).size() > 0 && h->imagePath(0) == image && h->status().contains("holds a new, empty"),
         "a new image did not go into HDRIVE1: %s", qPrintable(h->status()));
   CHECK(!h->imageNote(0).isEmpty() && !h->imageNote(0).contains("Not a LIF"), "the image note is '%s'", qPrintable(h->imageNote(0)));
+  wait(50);
+  QWidget *focus = QApplication::focusWidget();
+  for (const char *line : {"ASSIGN IO ':D1,:PR,:DL'\r", "10 DISP 1\r", "NAME 'ONE'\r", "COPY 'ONE' TO 'ONE:D1'\r"}) {
+    for (; *line; line++) {
+      npq_key(w.face()->app(), 1, *line, true);
+      npq_key_release(w.face()->app(), 1);
+    }
+    for (int i = 0; i < 70; i++) npq_tick(w.face()->app(), .05);
+  }
+  char note[200];
+  CHECK(npq_hpil_check_image(qPrintable(image), note, sizeof note) && strstr(note, "1 file"), "COPY to HDRIVE1: %s", note);
+  wait(600);
+  CHECK(h->imageNote(0).contains("1 file"), "the open drive after COPY: %s", qPrintable(h->imageNote(0)));
+  CHECK(QApplication::focusWidget() == focus, "COPY took focus");
   h->setOnLoop(NPQ_HPIL_DISC2, true);
   CHECK(h->newImage(1, 6, image).contains("already"), "the same image went into both drives");
   CHECK(h->setWriteProtected(0, true).isEmpty() && h->status().contains("write protected"), "write protect: %s", qPrintable(h->status()));

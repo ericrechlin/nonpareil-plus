@@ -47,18 +47,27 @@ static void hp75_hpil_settings_save(const np_hp75_hpil *h) {
 }
 
 static void hp75_hpil_status(HWND w, const char *text) { SetDlgItemTextA(w, HP75IL_STATUS, text); }
+static void hp75_drive_about(HWND w, int i, bool opening) {
+  static uint64_t seen[2];
+  uint64_t stamp = np_hp75_disc_stamp(app, i);
+  if (!opening && (!stamp || stamp == seen[i])) return;
+  seen[i] = stamp;
+  char about[200] = "";
+  np_hp75_hpil h;
+  np_hp75_get_hpil(app, &h);
+  if (np_hp75_hpil_refused(app) & (i ? NP_HP75_DISC2 : NP_HP75_DISC))
+    snprintf(about, sizeof about, "In use by another window: this HP-75 has no HDRIVE%d.", i + 1);
+  else if (!stamp) strcpy(about, "Drive busy");
+  else if (*h.disc[i] && !np_hp75_check_image(h.disc[i], about, sizeof about)) strcpy(about, "Not a LIF disc image");
+  SetDlgItemTextA(w, HP75IL_DRIVE_ABOUT + i, about);
+}
 static void hp75_hpil_refresh(HWND w) {
   np_hp75_hpil h;
   np_hp75_get_hpil(app, &h);
   for (int i = 0; i < 2; i++) {
     bool on = (h.devices & (i ? NP_HP75_DISC2 : NP_HP75_DISC)) != 0;
-    char about[200];
     SetDlgItemTextA(w, HP75IL_DRIVE_PATH + i, h.disc[i][0] ? h.disc[i] : "No medium");
-    if (np_hp75_hpil_refused(app) & (i ? NP_HP75_DISC2 : NP_HP75_DISC))
-      snprintf(about, sizeof about, "In use by another window: this HP-75 has no HDRIVE%d.", i + 1);
-    else if (!h.disc[i][0]) about[0] = 0;
-    else if (!np_hp75_check_image(h.disc[i], about, sizeof about)) snprintf(about, sizeof about, "Not a LIF disc image");
-    SetDlgItemTextA(w, HP75IL_DRIVE_ABOUT + i, about);
+    hp75_drive_about(w, i, true);
     CheckDlgButton(w, HP75IL_DRIVE_PROTECT + i, h.read_only[i] ? BST_CHECKED : BST_UNCHECKED);
     EnableWindow(GetDlgItem(w, HP75IL_DRIVE_EJECT + i), h.disc[i][0] != 0);
     EnableWindow(GetDlgItem(w, HP75IL_DRIVE_PROTECT + i), h.disc[i][0] != 0);
@@ -246,6 +255,11 @@ static LRESULT CALLBACK hp75_hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     modules_control(w, "STATIC", "A change applies at once, to this HP-75 and every one opened after.", 0, 12, 466, 596, 40, HP75IL_STATUS);
     modules_control(w, "BUTTON", "Close", WS_TABSTOP, 616, 470, 88, 30, HP75IL_CLOSE);
     hp75_hpil_refresh(w);
+    SetTimer(w, 1, 250, NULL);
+    return 0;
+  }
+  if (msg == WM_TIMER && IsWindowVisible(w) && np_is_hp75(app)) {
+    for (int i = 0; i < 2; i++) hp75_drive_about(w, i, false);
     return 0;
   }
   if (msg == WM_SHOWWINDOW && wp) hp75_hpil_refresh(w);

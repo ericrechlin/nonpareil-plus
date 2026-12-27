@@ -7,6 +7,7 @@
 #include <QDialog>
 #include <QLabel>
 #include <QPushButton>
+#include <QTimer>
 #include <QTreeWidget>
 #include <functional>
 #include "qt_bridge.h"
@@ -65,8 +66,14 @@ public:
   QString chooseDosIn(const QString &path);       // "" is None
   QString chooseDosOut(const QString &path);
   void clearPointer();
+protected:
+  void showEvent(QShowEvent *e) override { QDialog::showEvent(e); timer_.start(250); }
+  void hideEvent(QHideEvent *e) override { timer_.stop(); QDialog::hideEvent(e); }
 private:
+  QTimer timer_;
   void apply(const npq_hpil_devices &h, const QString &status);
+  void refreshDrive(int i, bool opening);
+  uint64_t seen_[2] = {};
   void save(const npq_hpil_devices &h);
   FaceWidget *face_;
   QLabel *path_[2], *about_[2], *dosIn_, *dosOut_, *status_;

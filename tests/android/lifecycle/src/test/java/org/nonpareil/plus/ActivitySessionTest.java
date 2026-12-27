@@ -123,16 +123,25 @@ public class ActivitySessionTest {
     }
 
     @Test public void defaultDiscAfterEject() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
         ActivityController<MainActivity> controller = hp75(MainActivity.HP75_DISC);
         MainActivity a = controller.get();
         command75(a, "ASSIGN IO ':D1'");
         command75(a, "INITIALIZE ':D1'");
         command75(a, "10 DISP 42");
         command75(a, "NAME 'PROGA'");
+        ReflectionHelpers.callInstanceMethod(a, "hp75HpilDialog");
+        AlertDialog devices = ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue(devices.getListView().getItemAtPosition(0).toString().contains("0 files"));
         command75(a, "COPY 'PROGA' TO 'PROGA:D1'");
         Path disc = a.getFilesDir().toPath().resolve("hp75/HDRIVE1.DAT");
         byte[] image = Files.readAllBytes(disc);
         assertTrue(MainActivity.hp75CheckImage(disc.toString()).startsWith("1 file"));
+        ShadowLooper.idleMainLooper(600, TimeUnit.MILLISECONDS);
+        String row = devices.getListView().getItemAtPosition(0).toString();
+        assertTrue(row, row.contains("1 file"));
+        devices.dismiss();
         command75(a, "EDIT 'X'");
         command75(a, "PURGE 'PROGA'");
         driveChoice(a, "Eject");

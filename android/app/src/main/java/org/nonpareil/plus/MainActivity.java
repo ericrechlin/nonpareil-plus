@@ -219,6 +219,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native String[] hp75Media();
  static native String hp75NewImage(String path,int medium);
  static native String hp75CheckImage(String path);
+ static native long hp75DiscStamp(long h,int drive);
  /** Load Program (native/hp75_load.h): what the file at path holds, as native/android.c describes, and the load of the files chosen ("1"/"0" each). */
  static native String hp75LoadRead(long h,String path);
  static native String hp75Load(long h,String chosen);
@@ -4314,8 +4315,31 @@ void modulesChanged(){
   int bit=i==0?HP75_DISC:HP75_DISC2;
   if((hp75Devices()&bit)==0)return "off the loop";
   if(disc.isEmpty())return "no image";
+  if(hp75DiscStamp(handle,i)==0)return "drive busy";
   String about=hp75CheckImage(disc);
   return new File(disc).getName()+": "+(about.startsWith("!")?about.substring(1):about)+((hp75ReadOnly()&(1<<i))!=0?", read only":"");
+ }
+ private void watchHp75Drives(AlertDialog dialog,String[] rows,int drive){
+  android.os.Handler timer=new android.os.Handler(getMainLooper());
+  long[] seen={hp75DiscStamp(handle,0),hp75DiscStamp(handle,1)};
+  timer.postDelayed(new Runnable(){
+   public void run(){
+    if(deviceDialog!=dialog||!showing(dialog)||!dialogs.current(dialog))return;
+    for(int i=0;i<2;i++){
+     if(drive>=0&&drive!=i)continue;
+     long stamp=hp75DiscStamp(handle,i);
+     if(stamp==0||stamp==seen[i])continue;
+     seen[i]=stamp;
+     String name="HDRIVE"+(i+1);
+     if(rows==null)dialog.setTitle(name+": "+hp75DriveAbout(i));
+     else{
+      rows[i]=name+", a drive: "+hp75DriveAbout(i);
+      dialog.getListView().invalidateViews();
+     }
+    }
+    timer.postDelayed(this,250);
+   }
+  },250);
  }
  private void hp75HpilDialog(){
   if(handle==0||hp75Pod(handle)==-1)return;
@@ -4333,6 +4357,7 @@ void modulesChanged(){
     else hp75DoslinkDialog();
    })
    .setNegativeButton("Close",null).show();
+  watchHp75Drives(deviceDialog,rows,-1);
  }
  private void hp75DriveDialog(int i){
   String name="HDRIVE"+(i+1),disc=hp75Disc(i);
@@ -4375,6 +4400,7 @@ void modulesChanged(){
     }
    })
    .setNegativeButton("Cancel",null).show();
+  watchHp75Drives(deviceDialog,null,i);
  }
  /** A file name in hp75/images that the other drive's image does not have. */
  private File hp75ImageFile(int i,String wanted){

@@ -1717,6 +1717,9 @@ JNIEXPORT jstring JNICALL JNI(hp75NewImage)(JNIEnv *e,jclass c,jstring path,jint
  if(!np_hp75_new_image(p,(unsigned)medium,error,sizeof error)&&!error[0])snprintf(error,sizeof error,"The image could not be made.");
  return (*e)->NewStringUTF(e,error);
 }
+JNIEXPORT jlong JNICALL JNI(hp75DiscStamp)(JNIEnv *e,jclass c,jlong handle,jint drive) {
+ return (jlong)np_hp75_disc_stamp((np_app *)(intptr_t)handle,drive);
+}
 /* what path holds ("3 files, 16 MB", "blank medium"), or "!" and why it cannot go into a drive */
 JNIEXPORT jstring JNICALL JNI(hp75CheckImage)(JNIEnv *e,jclass c,jstring path) {
  char p[1024],line[300],about[320];

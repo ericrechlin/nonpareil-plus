@@ -63,6 +63,8 @@ const char *npw_hp75_new_image(const char *path, int medium) {
   static char error[300];
   return np_hp75_new_image(path, (unsigned)medium, error, sizeof error) ? "" : error;
 }
+EMSCRIPTEN_KEEPALIVE
+double npw_hp75_disc_stamp(int drive) { return (double)np_hp75_disc_stamp(app, drive); }
 /* what path holds ("3 files, 16 MB", "blank medium"), or "!" and why it
    cannot go into a drive */
 EMSCRIPTEN_KEEPALIVE

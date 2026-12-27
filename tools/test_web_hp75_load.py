@@ -159,6 +159,9 @@ def new_medium(page):
     if head[:2] != b'\x80\x00' or tracks * sides * sectors == 8192:
         raise AssertionError('the blank medium has the size of the disc before it')
     print('PASS an image of the same name is a new medium')
+    page.click('#appearance-button')
+    page.wait_for_function("document.getElementById('hp75-about-1').textContent.includes('0 files')", timeout=4000)
+    print('PASS the drive shows the formatted image after INITIALIZE')
 
 
 def main():

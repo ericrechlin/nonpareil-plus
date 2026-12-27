@@ -5431,6 +5431,16 @@ static int file_menu_41(HWND w) {
   return 0;
 }
 static void load_program_case(HWND w, HMENU tools);
+static void hp75_type_line(const char *line) {
+  for (; *line; line++) { np_key(app, *line, true); np_key(app, *line, false); }
+  for (int i = 0; i < 70; i++) np_tick(app, .05);
+}
+static void hp75_assign_loop(void) {
+  char names[64], assign[110];
+  capricorn_loop_names(app->sim, names, sizeof names);
+  snprintf(assign, sizeof assign, "ASSIGN IO '%s'\r", names);
+  hp75_type_line(assign);
+}
 static int tools_case(HWND w) {
   const char *model = app->kml->model;
   HMENU tools = capability_menus[1];
@@ -5529,6 +5539,18 @@ static int tools_case(HWND w) {
     require(strstr(names, ":D1,:D2,:PR") != NULL, "HDRIVE2 comes right after HDRIVE1, before the printer");
     pump(30);
     save_screen("hp75-hpil-devices", hp75_hpil_window, 0);
+    /* Copy to the cassette without closing the window. */
+    HWND focus = GetFocus();
+    hp75_type_line("");   /* finish startup */
+    hp75_assign_loop();
+    hp75_type_line("10 DISP 1\r");
+    hp75_type_line("NAME 'ONE'\r");
+    hp75_type_line("COPY 'ONE' TO 'ONE:D2'\r");
+    require(np_hp75_check_image(h.disc[1], about, sizeof about) && strstr(about, "1 file"), "COPY to HDRIVE2");
+    pump(60);
+    GetDlgItemTextA(hp75_hpil_window, HP75IL_DRIVE_ABOUT + 1, about, sizeof about);
+    printf("HDRIVE2 after COPY: %s\n", about);
+    require(strstr(about, "1 file") && GetFocus() == focus, "the file count follows COPY without taking focus");
     /* HDRIVE1's On the loop, as a click: off the loop, its buttons grayed */
     SendDlgItemMessageA(hp75_hpil_window, HP75IL_DRIVE1_ON, BM_CLICK, 0, 0);
     pump(10);
@@ -5559,6 +5581,7 @@ static int tools_case(HWND w) {
     require(np_hp75_hpil_refused(app) == NP_HP75_DOSLINK, "restored DOSLINK cannot overwrite the cassette");
     DestroyWindow(hp75_hpil_window);
     np_hp75_set_hpil(app, &saved);
+    hp75_assign_loop();   /* Load Program needs the original loop again. */
     DeleteFileA(h.disc[1]);
     printf("75c: HP-75 HP-IL Devices shows HDRIVE2's cassette [%s]; HDRIVE1 off: [%s]\n", about, names);
     load_program_case(w, tools);

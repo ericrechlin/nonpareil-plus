@@ -463,7 +463,19 @@ static void check_hpil_devices(np_app *a) {
   CHECK(size >= 32768 && head[0] == 0x80 && head[1] == 0, "INITIALIZE made no LIF volume");
   /* the workfile holds the character test's program (10 DISP 1+1 ...) */
   command(a, "NAME 'PROGA'\n");
-  command(a, "COPY 'PROGA' TO 'PROGA:D1'\n");
+  uint64_t before_copy = np_hp75_disc_stamp(a, 0);
+  type(a, "\x1b" "COPY 'PROGA' TO 'PROGA:D1'");
+  np_key(a, 13, true);
+  np_key(a, 13, false);
+  const hp75_ilper *writing = &capricorn_reg(a->sim)->disc[0];
+  for (int i = 0; i < 5000 && !writing->may_have_written; i++) run(a, .001);
+  CHECK(writing->may_have_written && !np_hp75_disc_stamp(a, 0), "the directory must wait for COPY");
+  settle(a, 5);
+  run(a, 1);
+  uint64_t after_copy = np_hp75_disc_stamp(a, 0);
+  CHECK(before_copy && after_copy && before_copy != after_copy, "no notice after COPY");
+  run(a, .5);
+  CHECK(np_hp75_disc_stamp(a, 0) == after_copy, "an idle drive changed");
   command(a, "EDIT 'X'\n");
   command(a, "PURGE 'PROGA'\n");
   command(a, "COPY 'PROGA:D1' TO 'PROGB'\n");

@@ -442,6 +442,9 @@ unsigned np_hp75_hpil_devices(const np_app *a);
    not claimed. A conflicting DOSLINK output also keeps DOSLINK off the
    loop. The HP-75 reports the refused NP_HP75_* devices as not found. */
 unsigned np_hp75_hpil_refused(const np_app *a);
+/* Changes after activity on HDRIVE1 or HDRIVE2 (drive 0 or 1).
+   Zero while the drive is busy. Do not read its directory then. */
+uint64_t np_hp75_disc_stamp(const np_app *a, unsigned drive);
 /* What every HP-75C opened from now on gets (a frontend sets it at startup,
    and again when the user changes the devices). */
 void np_hp75_hpil_defaults(const np_hp75_hpil *h);
