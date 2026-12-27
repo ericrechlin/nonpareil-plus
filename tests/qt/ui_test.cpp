@@ -4550,12 +4550,29 @@ static void checkModuleDraft(const QString &root) {
   QMetaObject::invokeMethod(w.programMemory(), "showText");
   auto *listing = w.programMemory()->findChild<QPlainTextEdit *>();
   listing->insertPlainText("UNFINISHED");
+  w.showDebugger(false);
+  QComboBox *chips = nullptr;
+  for (auto *box : w.debugger(false)->findChildren<QComboBox *>())
+    if (box->findText("CPU") >= 0) chips = box;
+  if (!chips) { CHECK(false, "missing chip list"); return; }
+  chips->setCurrentText("LCD");
   w.showModules();
   const QString why = w.modulesWindow()->load(1, root + "/modules/82143a.mod");
   CHECK(why.isEmpty(), "cannot load printer into port 1: %s", qPrintable(why));
   wait(500);
   CHECK(alpha->text() == "BENCH NOTES" && alpha->isModified(), "module refresh erased ALPHA");
   CHECK(listing->isVisible() && listing->toPlainText().contains("UNFINISHED"), "module refresh erased Program Memory");
+  CHECK(chips->findText("Printer") >= 0, "printer missing after a rebuild");
+  CHECK(chips->currentText() == "LCD", "module refresh lost the selected chip");
+  chips->setCurrentText("Printer");
+  CHECK(w.modulesWindow()->remove(1).isEmpty() && chips->findText("Printer") < 0 && chips->currentIndex() == 0,
+        "removed printer still selected");
+  // Startup uses the same in-place install as an import with memory outside the ports.
+  const auto sim = npq_debug_sim_id(w.face()->app());
+  CHECK(w.loadStartup({"82143a.mod"}, {}), "cannot plug in printer in place");
+  w.debugger(false)->refresh();
+  CHECK(sim == npq_debug_sim_id(w.face()->app()), "the simulator changed");
+  CHECK(chips->findText("Printer") >= 0, "printer missing after an in-place install");
 }
 
 static void checkBoardDraft(const QString &root) {
