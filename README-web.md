@@ -8,6 +8,20 @@ magnetic cards, the 82143A printer, modules, and the architecture-aware
 debugger. Emscripten compiles the core to WebAssembly for the HTML and
 JavaScript frontend.
 
+## Install in a window of its own
+
+Open the site over HTTPS or on localhost. In Chrome choose **Install**.
+On an iPhone use Safari's **Share → Add to Home Screen** and turn on
+**Open as Web App** if offered. The app still needs the site to load.
+Web servers should send `.webmanifest` as `application/manifest+json`.
+
+Chrome shares saved calculators between the installed app and the same site
+in the same browser profile. The usual two-tab rule applies. Close the first
+window before continuing in the other. An iPhone Home Screen app starts with
+its own storage. Use **Save state as** in Safari, then **Open state** in the
+app. Keep that file until you have checked your work. **On top**, where
+available, opens a smaller window with the browser's own title bar.
+
 ## What is included
 
 - All 39 prepared models from `tools/prepare_models.py` (Classic, Cricket,

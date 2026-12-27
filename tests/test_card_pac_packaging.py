@@ -73,6 +73,7 @@ class CardPackagingTest(unittest.TestCase):
             self.put(self.build / name)
         # package_web stamps each file the page names with its hash, so the page names them once.
         self.put(self.build / 'index.html', b'<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico">'
+                                            b'<link href="app.webmanifest"><link href="apple-touch-icon.png">'
                                             b'<script src="version.js"></script><script src="app.js"></script>')
         for name in MODULES:
             self.put(self.assets / 'modules' / name)

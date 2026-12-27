@@ -1044,6 +1044,13 @@ def test_favicon(page, base, context):
     the page's favicon.ico, the Windows Nonpareil icon (HP-35); with one it shows that
     calculator's face, as Android's shortcut icons do, and it changes with the calculator."""
     print('Tab icon…')
+    app = page.evaluate("""async () => {
+        const link = document.querySelector('link[rel=manifest]');
+        const manifest = await (await fetch(link.href)).json();
+        return [manifest.display, new URL(manifest.start_url, link.href).href,
+                new URL(manifest.scope, link.href).href];
+    }""")
+    check('standalone-in-site-folder', app == ['standalone', base + '/', base + '/'], repr(app))
     import hashlib
     served = fetch(base + '/favicon.ico')
     want = (ROOT / 'native' / 'nonpareil.ico').read_bytes()

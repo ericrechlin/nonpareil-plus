@@ -97,6 +97,7 @@ class SkinPackageFixture(unittest.TestCase):
             put(self.build / name)
         # The page names each file the packager stamps with its hash (package_web.PAGE_FILES).
         put(self.build / 'index.html', ('<link href="style.css"><link href="favicon.ico">'
+                                        '<link href="app.webmanifest"><link href="apple-touch-icon.png">'
                                         '<script src="version.js"></script><script src="app.js"></script>').encode())
         for folder in ('x', 'x-landscape'):
             put(self.assets / folder / 'x.kml', b'global image "face.png" end\n')

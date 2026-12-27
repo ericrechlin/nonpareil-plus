@@ -286,6 +286,8 @@ class PackageTimes:
             'LICENSES/lodepng-license-and-header.txt': 'third_party/lodepng/lodepng.h',
             'README.txt': 'tools/package_web.py',
             'favicon.ico': 'native/nonpareil.ico',
+            'icon-192.png': 'native/icons/192.png',
+            'icon-512.png': 'native/icons/512.png',
             'Qt-notice.txt': 'tools/package_linux.py',
             'AppImage-notice.txt': 'tools/package_linux.py',
         }
@@ -315,6 +317,9 @@ class PackageTimes:
             sources = self.files([p for p in paths.values() if p != 'assets.txt'], kind)
             packer = max(self.epochs[p] for p in ('tools/package_web.py', 'tools/web_assets.py'))
             sources['style.css'] = max(sources['style.css'], sources['DejaVuSansMono.ttf'], packer)
+            if 'app.webmanifest' in sources:
+                sources['app.webmanifest'] = max(packer, *(sources[name] for name in
+                    ('app.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png')))
             listed = [sources[p] for n, p in paths.items() if n != p and p != 'assets.txt'
                       or p.startswith(('cards/', 'programs/', 'modules/'))]
             sources['assets.txt'] = max(listed)

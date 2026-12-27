@@ -958,6 +958,8 @@ if(EMSCRIPTEN)
    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/web $<TARGET_FILE_DIR:nonpareil_js>
    COMMAND ${CMAKE_COMMAND} -E copy ${NP_VERSION_DIR}/version.js $<TARGET_FILE_DIR:nonpareil_js>/version.js
    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/native/nonpareil.ico $<TARGET_FILE_DIR:nonpareil_js>/favicon.ico
+   COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/native/icons/192.png $<TARGET_FILE_DIR:nonpareil_js>/icon-192.png
+   COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/native/icons/512.png $<TARGET_FILE_DIR:nonpareil_js>/icon-512.png
    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/release_notices.py"
      web "$<TARGET_FILE_DIR:nonpareil_js>" --web-build "${CMAKE_CURRENT_BINARY_DIR}"
    COMMAND ${CMAKE_COMMAND} "-DRUNTIME_DIR=$<TARGET_FILE_DIR:nonpareil_js>"
