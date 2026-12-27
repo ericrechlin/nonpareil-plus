@@ -434,15 +434,14 @@ static void every_character(np_app *a) {
 /* F8 is DISP on the DM Style face, and nothing on the plain 41CX. */
 static void disp_from_keyboard(const char *kml, const char *plain) {
   np_app *a = np_open(kml);
-  CHECK(a);
-  press(a, ON);
-  press(a, BACK);
-  np_dm41_view before = a->dm41->view;
+  CHECK(a && a->dm41);
+  np_dm41_set_views(a->dm41, NP_DM41_XA);
+  CHECK(np_blank(a));
   np_key_identity(a, 1, 0x1008, true);
   np_key_identity(a, 1, 0x1008, true);                     /* auto-repeat steps once */
   np_key_identity(a, 1, 0x1008, false);
   np_dm41_view after = a->dm41->view;
-  CHECK(after != before);
+  CHECK(after == NP_DM41_XY && np_used(a) && np_changed(a));
   int hosts[8];
   unsigned n = np_key_bindings(a, NP_DM41_KEY_DISP, hosts, 8);
   CHECK(n == 1 && hosts[0] == 0x1008);                     /* Show Keyboard Mappings */
