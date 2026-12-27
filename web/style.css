@@ -154,7 +154,7 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 /* Fitted, the calculator is inside by construction: no scrollbar, which would narrow the area, refit,
    go away and come back. */
 #calc-pane.fit { overflow: hidden; }
-#home-link { color: var(--muted); text-decoration: none; white-space: nowrap; align-self: center;
+#home-link { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; align-self: center;
   max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 515px) { #home-link { font-size: 12px; max-width: 4rem; } }
 #home-link:hover, #home-link:focus-visible { color: var(--text); text-decoration: underline; }

@@ -31,6 +31,24 @@ def wait_for_skin(page, skin):
                            arg=skin, timeout=10000)
 
 
+def menu_escape(page, check):
+    """Escape is ON on the 15C, even when Tab has taken us past the menu."""
+    for menu in ('docs', 'overlay'):
+        before = page.evaluate('window.__np.display().trim()')
+        button = page.locator(f'#{menu}-button')
+        button.click()
+        if menu == 'docs':
+            page.locator('#docs-menu > button:last-child').press('Tab')
+        else:
+            page.focus('#face')
+        check(f'{menu}-open-at-keypad', page.is_visible(f'#{menu}-menu') and page.is_visible('#face:focus'))
+        page.keyboard.press('Escape', delay=120)
+        page.wait_for_timeout(400)
+        after = page.evaluate('window.__np.display().trim()')
+        check(f'{menu}-escape-keeps-display', before and after == before and page.is_hidden(f'#{menu}-menu')
+              and button.evaluate('b => document.activeElement === b'), (before, after))
+
+
 @contextmanager
 def served_upgrade(assets, browser, check):
     """Preview a deployment upgrade in a browser with a fresh cached catalog."""
@@ -186,6 +204,7 @@ def main():
                 ok, screen = display_settled(page, r'5\.0000')
                 check('15c-arithmetic-before-switch', ok, screen)
                 page.screenshot(path=args.output / '15c-standard.png')
+                menu_escape(page, check)
             variant.select_option('dmstyle')
             wait_for_skin(page, 'dmstyle')
             check(f'{model}-runs-dm-style', page.evaluate(r'''model => {

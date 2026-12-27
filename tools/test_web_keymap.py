@@ -47,11 +47,12 @@ def run(page, base):
     page.click('#tabs button[data-tab="keyboard"]')
     rows = page.locator('#keyboard-rows tr')
     check('help-one-row-per-key', rows.count() == 39, str(rows.count()))
+    check('keyboard-headings', page.locator('.keyboard-map thead th').all_text_contents() == ['PC key', 'Calculator'])
     intro = page.locator('#keyboard-intro').inner_text()
     check('help-intro-semantic-and-shifts',
           'Semantic' in intro and 'Tab = f' in intro and '` (backtick) = g' in intro, intro)
     sin_row = page.locator('#keyboard-rows tr', has_text='SIN').first.inner_text()
-    check('help-sin-is-s', 'S' in sin_row.split('\t')[-1].split(), sin_row)
+    check('help-sin-is-s', 'S' in sin_row.split('\t')[0].split() and sin_row.endswith('\tSIN'), sin_row)
 
     # Show keyboard mappings prints each key's computer key on it, on
     # a Default face; remembered per model; the names follow the map. The f key's

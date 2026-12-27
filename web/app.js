@@ -4527,12 +4527,12 @@ function renderKeyboardHelp() {
     const tr = document.createElement('tr');
     const th = document.createElement('th');
     th.scope = 'row';
-    th.textContent = legend;
     const td = document.createElement('td');
+    td.textContent = legend;
     for (const name of (keys || '').split(' ').filter(Boolean)) {
       const kbd = document.createElement('kbd');
       kbd.textContent = name;
-      td.append(kbd, ' ');
+      th.append(kbd, ' ');
     }
     tr.append(th, td);
     rows.append(tr);
@@ -5017,15 +5017,19 @@ $('docs-button').onclick = event => {
 document.body.addEventListener('click', (e) => {
   if (!$('docs-wrap').contains(e.target)) docsMenuOpen(false);
 });
-document.body.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !$('docs-menu').hidden) { docsMenuOpen(false); $('docs-button').focus(); }
-});
 document.body.addEventListener('click', (e) => {
   if (!$('overlay-wrap').contains(e.target)) overlayMenuOpen(false);
 });
+/* Tab can reach the keypad while a menu is still open. Catch Escape before
+ * the calculator sees it as a key (ON on the 15C). */
 document.body.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !$('overlay-menu').hidden) { overlayMenuOpen(false); $('overlay-button').focus(); }
-});
+  if (e.key !== 'Escape' || surface.document.querySelector('dialog[open]')) return;
+  if (!$('docs-menu').hidden) { docsMenuOpen(false); $('docs-button').focus(); }
+  else if (!$('overlay-menu').hidden) { overlayMenuOpen(false); $('overlay-button').focus(); }
+  else return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
 $('overlay-file').onchange = async () => {
   const file = $('overlay-file').files[0];
   $('overlay-file').value = '';
