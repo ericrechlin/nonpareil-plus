@@ -13,6 +13,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -25,6 +26,8 @@ final class WandPanel extends LinearLayout {
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final TextView status, display;
+    private final LinearLayout buttons;
+    private final Button compact;
     final EditText entry;
     final ListView list;
     private String catalog = "";
@@ -57,11 +60,25 @@ final class WandPanel extends LinearLayout {
             }
         });
         addView(entry);
-        LinearLayout buttons = new LinearLayout(owner);
+        buttons = new LinearLayout(owner);
         button(buttons, "Scan number", "number");
         button(buttons, "Scan text", "text");
         button(buttons, "Append text", "append");
         addView(buttons);
+        // A portrait phone's side pane can be less than 180 dp wide.
+        compact = new Button(owner);
+        compact.setText("Scan as…");
+        compact.setAllCaps(false);
+        compact.setMinHeight(owner.dp(48));
+        compact.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(owner, v);
+            for (int i = 0; i < buttons.getChildCount(); i++) {
+                Button target = (Button) buttons.getChildAt(i);
+                popup.getMenu().add(target.getText()).setOnMenuItemClickListener(item -> target.performClick());
+            }
+            popup.show();
+        });
+        addView(compact);
         status = new TextView(owner);
         status.setTextColor(owner.getColor(R.color.tool_secondary));
         status.setText("Tap a key or function to scan it.");
@@ -78,6 +95,13 @@ final class WandPanel extends LinearLayout {
         });
         addView(list, new LayoutParams(-1, 0, 1));
         refresh();
+    }
+
+    @Override protected void onMeasure(int width, int height) {
+        boolean narrow = MeasureSpec.getSize(width) < activity.dp(280);
+        buttons.setVisibility(narrow ? GONE : VISIBLE);
+        compact.setVisibility(narrow ? VISIBLE : GONE);
+        super.onMeasure(width, height);
     }
 
     private void button(LinearLayout bar, String title, String action) {
@@ -143,12 +167,15 @@ final class WandPanel extends LinearLayout {
             view.setGravity(Gravity.CENTER_VERTICAL);
             view.setTextSize(15);
             int y = activity.dp(10);
-            view.setPadding(activity.dp(6 + 14 * Integer.parseInt(row[0])), y, y, y);
+            boolean narrow = compact.getVisibility() == VISIBLE;
+            int indent = narrow ? 7 : 14;
+            view.setPadding(activity.dp(4 + indent * Integer.parseInt(row[0])), y, activity.dp(4), y);
             view.setTextColor(activity.getColor(R.color.tool_text));
             view.setAlpha(isEnabled(pos) ? 1f : .55f);
             view.setTypeface(group ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             String prefix = group ? (open(row) ? "▾  " : "▸  ") : "";
-            view.setText(prefix + row[1] + (row[2].isEmpty() ? "" : "    " + row[2]));
+            String gap = narrow || (!group && row[0].equals("2")) ? "\n" : "    ";
+            view.setText(prefix + row[1] + (row[2].isEmpty() ? "" : gap + row[2]));
             return view;
         }
     }

@@ -324,7 +324,7 @@ public class ActivitySessionTest {
         panel.entry.setText("avogadro");
         assertEquals(3, panel.list.getCount());
         // Phone portrait, a short landscape pane and a tablet pane.
-        for (int[] size : new int[][]{{320, 480}, {360, 240}, {600, 800}}) {
+        for (int[] size : new int[][]{{180, 640}, {320, 480}, {360, 240}, {600, 800}}) {
             int w = a.dp(size[0]), h = a.dp(size[1]);
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
@@ -333,6 +333,15 @@ public class ActivitySessionTest {
             assertTrue(panel.list.getHeight() >= a.dp(48));
             assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
             ViewGroup buttons = (ViewGroup) panel.getChildAt(2);
+            View compact = panel.getChildAt(3);
+            if (size[0] == 180) {
+                assertEquals(View.GONE, buttons.getVisibility());
+                assertEquals(View.VISIBLE, compact.getVisibility());
+                assertTrue(compact.getHeight() >= a.dp(48));
+                continue;
+            }
+            assertEquals(View.GONE, compact.getVisibility());
+            assertEquals(View.VISIBLE, buttons.getVisibility());
             for (int i = 0; i < buttons.getChildCount(); i++) {
                 assertTrue(buttons.getChildAt(i).getHeight() >= a.dp(48));
                 assertTrue(buttons.getChildAt(i).getWidth() >= a.dp(48));
