@@ -121,6 +121,26 @@ class Calculator:
         assert self.shown().startswith('7'), f'the new calculator shows {self.shown()!r}, not the 7'
         return self.shown()
 
+    def held(self, text):
+        """Whether this calculator is anywhere: stored, or set aside."""
+        state = json.loads(text)['state']
+        note = self.note() or {}
+        texts = [self.stored(), note.get('aside'), note.get('swap'), *note.get('earlier', [])]
+        texts = [entry['session'] if isinstance(entry, dict) else entry for entry in texts]
+        return any(entry and json.loads(entry).get('state') == state for entry in texts)
+
+    def open_aside(self, number=0, settles=True):
+        """The button in Settings; several are listed."""
+        if not self.page.locator('#settings').is_visible():
+            self.page.click('#settings-link')
+        if number:
+            self.page.select_option('#aside-list', index=number)
+        self.page.click('#aside-open')
+        self.page.click('#confirm-action')
+        self.page.wait_for_timeout(1500)
+        if settles:
+            self.settle()
+
     def choose(self, button):
         self.page.locator('#confirm').get_by_role('button', name=button).click()
         self.page.wait_for_timeout(300)
@@ -270,6 +290,151 @@ def set_aside_stays(browser, file, session, output):
     c.again()
     c.expect(1)
     assert held() == kept, 'dropped by a load with nothing stored'
+
+
+def another(c):
+    """A second calculator, 427 in the display, as this page stores it; the first one is stored again."""
+    first = c.stored()
+    c.key()
+    second = c.stored()
+    assert second != first and '7' in c.shown(), c.shown()
+    c.page.evaluate('text => { dirty = false; heldBack = true; localStorage.setItem(stateKey, text); }', first)
+    c.again()
+    return first, second
+
+
+@case
+def set_aside_and_back(browser, file, session, output):
+    """What was set aside opens again and changes places with the one in front, each time, and the list does not grow"""
+    c = with_session(browser, file, session)
+    c.page.click('#settings-link')
+    assert not c.page.locator('#aside-open').is_visible(), 'offered with nothing set aside'
+    front, other = another(c)
+    c.note({'aside': other})
+    c.again()
+    for turn in range(4):
+        shown = c.shown()
+        c.open_aside()
+        assert c.shown() != shown, 'the same one again'
+        assert c.held(front) and c.held(other), f'lost at turn {turn}'
+        c.page.click('#settings-link')
+        assert c.page.locator('#aside-list option').count() == 1, 'the one in front is offered as well'
+        if output and not turn:
+            c.page.screenshot(path=str(output / 'lite-aside.png'))
+    c.page.evaluate("document.querySelector('#settings').close()")
+    c.key()   # another state of the one in front
+    used, shown = c.stored(), c.shown()
+    c.open_aside()
+    c.open_aside()
+    assert c.shown() == shown and c.held(used) and len(c.note()['earlier']) == 2, 'its later state does not come back'
+
+
+@case
+def set_aside_note_hangs(browser, file, session, output):
+    """The change of places, a load without an answer from IndexedDB, a key, a load: both are still there"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    c.note({'aside': other})
+    c.again()
+    c.context.add_init_script("""if (location.protocol === 'file:' && localStorage.getItem('hang')) {
+      localStorage.removeItem('hang'); %s; }""" % HANGS)
+    c.page.evaluate("localStorage.setItem('hang', 1)")
+    c.open_aside()
+    assert c.page.evaluate("Object.hasOwn(window, 'indexedDB') && indexedDB.open().readyState === undefined"), 'IndexedDB answers'
+    c.key()
+    c.again()
+    assert c.held(front), 'the calculator that was in front is lost'
+
+
+@case
+def set_aside_two_tabs(browser, file, session, output):
+    """A tab that read the storage before the change of places, and handles the note after it"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    c.note({'aside': other})
+    c.again()
+    late = c.context.new_page()
+    late.add_init_script("""(() => { const open = IDBFactory.prototype.open; const waiting = [];
+      window.goOn = () => { IDBFactory.prototype.open = open; for (const go of waiting) go(); };
+      IDBFactory.prototype.open = function (...name) {
+        const stand = {}; waiting.push(() => { const real = open.apply(this, name);
+          for (const on of ['onupgradeneeded', 'onerror', 'onsuccess']) real[on] = event => {
+            Object.defineProperty(stand, 'result', {value: real.result, configurable: true}); stand[on]?.(event); }; });
+        return stand; }; window.setTimeout = (real => (run, time, ...rest) => real(run, time === 2000 ? 1e6 : time, ...rest))(setTimeout);
+    })()""")
+    late.goto(c.url)
+    late.wait_for_timeout(1500)
+    c.page.bring_to_front()
+    c.open_aside()
+    c.key()
+    late.evaluate('goOn()')
+    wait_for(late, "document.body.dataset.ready === 'true' || document.querySelector('#confirm').open")
+    late.wait_for_timeout(500)
+    assert c.held(front), 'the calculator that was in front is lost'
+    late.close()
+    c.again()
+    assert c.held(front)
+
+
+@case
+def set_aside_cut_short(browser, file, session, output):
+    """A change of places of a preview that did not end: both are offered, neither is dropped"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    for stored in (front, other):
+        c.page.evaluate('text => { dirty = false; heldBack = true; localStorage.setItem(stateKey, text); }', stored)
+        c.note({'aside': other, 'swap': front, 'earlier': []})
+        c.again()
+        assert c.page.locator('#aside-list option').count() == 2
+        assert c.note()['aside'] == other and c.note()['swap'] == front
+        for number in (0, 1):
+            c.open_aside(number)
+            assert c.held(front) and c.held(other), 'one of the two is lost'
+
+
+@case
+def set_aside_refused(browser, file, session, output):
+    """A store that is full, cannot be read or was changed at the last moment, and a damaged one: nothing is replaced"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    for fault in ("Storage.prototype.setItem = () => { throw new DOMException('', 'QuotaExceededError'); }",
+                  "Storage.prototype.getItem = () => { throw new DOMException('', 'UnknownError'); }",
+                  "(save => { saveNote = change => save(change).then(note => { if (!window.once) { once = 1;"
+                  " localStorage.setItem(stateKey, localStorage.getItem(stateKey) + ' '); } return note; }); })(saveNote)",
+                  HANGS):
+        c.note({'aside': other, 'earlier': []})
+        c.again()
+        stored = c.stored()
+        c.page.evaluate('code => { (0, eval)(code); }', fault)
+        c.open_aside(settles=False)
+        c.page.wait_for_timeout(1500)
+        assert c.page.evaluate("document.querySelector('#settings-status').textContent"), 'nothing said: ' + fault
+        assert c.stored().strip() == stored, 'replaced: ' + fault
+        c.page.evaluate('() => { heldBack = true; }')
+        c.again()
+        assert c.held(front) and c.held(other), 'lost: ' + fault
+    c.note({'aside': 'not a session', 'earlier': []})
+    c.again()
+    stored = c.stored()
+    with c.page.expect_download() as saved:
+        c.open_aside(settles=False)
+    assert Path(saved.value.path()).read_text(encoding='utf-8') == 'not a session'
+    assert c.stored() == stored and c.note()['aside'] == 'not a session'
+
+
+@case
+def set_aside_then_version_1(browser, file, session, output):
+    """Version 1.0 stores its session without the mark: what was set aside is all there, and a copy of the one it used"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    c.note({'aside': other})
+    c.again()
+    c.open_aside()
+    opened = json.loads(c.stored())
+    c.page.evaluate('text => { dirty = false; heldBack = true; localStorage.setItem(stateKey, text); }',
+                    json.dumps({'state': opened['state'], 'modules': []}))
+    c.again()
+    assert c.held(front) and c.held(other) and c.page.locator('#aside-list option').count() == 2
 
 
 @case

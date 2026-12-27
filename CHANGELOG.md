@@ -29,6 +29,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Windows: choosing the same calculator again keeps your last keys.** With Auto Save Files on, Yes to "Resume from its latest saved state?" brought back the save before, and what was keyed in since then was lost. It is saved first now.
 - **File > Open State and Import HP-41 DM41 Dump keep what they replace** on Windows and Linux. Look beside the automatic save for files with `-saved-` in their names. On Linux and macOS the five most recent such backups per calculator are kept, on Windows all of them.
 - **Web: the import of a DM41 dump or a V41 configuration keeps what it replaces**, as Open state… does. The backup is in the list of Open state….
+- **Nonpareil-Lite: a calculator that was set aside can be opened again.** Settings has a button for it when there is one, for example after Start New. The one you have then takes its place, and nothing is dropped.
 - **Nonpareil-Lite: Open State asks before it replaces a calculator that holds something**, and can save that as a file first.
 - **Android: Open state… also keeps what it replaces when the state is for the calculator that is open.** Until now it did so only for another calculator. The import of an HP-41 DM41 dump or V41 configuration keeps it too. The backup is in the list of Open state….
 - **Linux: Auto Save On Exit says when it cannot save**, and the window stays open. An almost full disk no longer empties the settings.

@@ -37,7 +37,7 @@ ROMs are packaged as separate binary assets inside the HTML file.
 ## Lite release notes
 
 - In 1.1, Open State offers to save your current calculator first.
-- If your saved calculator cannot be read, try Reload. If it becomes readable after Start New, choose Open It to continue, or Save It as a File to download it before you start a new calculator.
+- If your saved calculator cannot be read, try Reload. If it becomes readable after Start New, choose Open It to continue, or Save It as a File to download it before you start a new calculator. A calculator set aside this way opens again with Settings, Open Set-Aside Calculator; the one you have then takes its place.
 - Ctrl+C copies the display as a value. Ctrl+V pastes a number, or one line in EDIT mode on the HP-75C. Use Command on a Mac.
 
 ## Build
