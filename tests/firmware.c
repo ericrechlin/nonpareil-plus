@@ -2,7 +2,7 @@
 /* Firmware choice (native/firmware.h; the Q2, 0.16), through a 15C skin.
    np-firmware-test CALCULATORS PARTIAL_FRACTIONS_LISTING
 
-   1. Every 12C, 15C, 16C, 01, 35 and 45 folder offers its model's
+   1. Every 12C, 15C, 16C, 01, 35, 45 and 80 folder offers its model's
       firmware, in order and labelled; selecting a
       firmware the folder lacks fails and changes nothing.
    2. Memory, read from MEM (g, RCL held) after a cold start:
@@ -107,6 +107,9 @@ static void choices(const char *dir) {
     {"35-adaptive", "35", 2, {"35", "35-early"}, "35"},
     {"45", "45", 2, {"45", "45-early"}, "45"},
     {"45-adaptive", "45", 2, {"45", "45-early"}, "45"},
+    {"80", "80", 2, {"80", "80-regular"}, "80"},
+    {"80-adaptive", "80", 2, {"80", "80-regular"}, "80"},
+    {"80-landscape", "80", 2, {"80", "80-regular"}, "80"},
   };
   for (unsigned f = 0; f < sizeof folders / sizeof folders[0]; f++) {
 #ifdef NP_TEST_DEFAULT_FACES
@@ -115,6 +118,7 @@ static void choices(const char *dir) {
 #endif
     np_app *a = open_kml(dir, folders[f].folder, folders[f].model);
     if (!a) continue;
+    const char *initial = !strcmp(folders[f].model, "80") ? NP_HP80_DEFAULT : folders[f].model;
     int n = np_firmware_count(a);
     CHECK(n == folders[f].n, "%s: %d firmware, expected %d", folders[f].folder, n, folders[f].n);
     for (int i = 0; i < n && i < folders[f].n; i++) {
@@ -123,11 +127,11 @@ static void choices(const char *dir) {
       CHECK(label && label != name && strstr(label, folders[f].label),
             "%s: %s labelled %s", folders[f].folder, name, label);
     }
-    CHECK(!strcmp(np_firmware_current(a), folders[f].model), "%s: runs %s", folders[f].folder, np_firmware_current(a));
+    CHECK(!strcmp(np_firmware_current(a), initial), "%s: runs %s", folders[f].folder, np_firmware_current(a));
     CHECK(!np_firmware_select(a, "16c") || folders[f].model[1] == '6', "%s: selected another model's firmware", folders[f].folder);
     CHECK(!np_firmware_select(a, "45") || !strcmp(folders[f].model, "45"), "%s: selected another model's firmware", folders[f].folder);
     CHECK(!np_firmware_select(a, "none"), "%s: selected a missing firmware", folders[f].folder);
-    CHECK(!strcmp(np_firmware_current(a), folders[f].model), "%s: a refused selection changed the firmware", folders[f].folder);
+    CHECK(!strcmp(np_firmware_current(a), initial), "%s: a refused selection changed the firmware", folders[f].folder);
     np_close(a);
   }
   printf("firmware lists: %s\n", np_firmware_label_of("15c-192"));
@@ -365,6 +369,29 @@ static void states(const char *dir) {
     remove(path);
     np_close(a);
   }
+  /* The 80 released with one firmware. A saved calculation must continue
+     in that version even if a fresh calculator would use the other one. */
+  a = open_kml(dir, "80-adaptive", "80");
+  if (!a) return;
+  static const char *versions[] = {"80", "80-regular"};
+  static const int example[] = {21, 52, 72, 41, 73, 81};  /* orange prefix, 7, 1, SAVE, 2, divide */
+  static const char *expected[] = {"-5.         -99", "-5.         -01"};
+  for (int i = 0; i < 2; i++) {
+    CHECK(np_firmware_select(a, versions[i]), "cannot select %s", versions[i]);
+    tick(a, 1);
+    for (unsigned j = 0; j < sizeof example / sizeof example[0]; j++)
+      key(a, example[j]);
+    CHECK(np_state_save(a, path), "cannot save %s", versions[i]);
+    CHECK(np_firmware_select(a, versions[1-i]), "cannot select %s", versions[1-i]);
+    CHECK(np_state_restore(a, path), "cannot restore %s", versions[i]);
+    CHECK(!strcmp(np_firmware_current(a), versions[i]), "restoring %s ran %s", versions[i], np_firmware_current(a));
+    tick(a, 0.5);
+    key(a, 43);  /* CHS */
+    printf("%s after restore and CHS: [%s]\n", versions[i], trimmed(a));
+    CHECK(!strcmp(trimmed(a), expected[i]), "%s CHS: [%s], expected [%s]", versions[i], trimmed(a), expected[i]);
+    remove(path);
+  }
+  np_close(a);
 }
 
 int main(int argc, char **argv) {
@@ -376,6 +403,6 @@ int main(int argc, char **argv) {
   fractions(argv[1], argv[2]);
   states(argv[1]);
   if (failures) return 1;
-  puts("PASS: firmware choice (15C original, CE, 15.2 mode; 16C original, Extended; 35/45 later and early)");
+  puts("PASS: firmware choice (15C original, CE, 15.2 mode; 16C original, Extended; 35/45 later and early; 80 patent and regular)");
   return 0;
 }

@@ -40,6 +40,8 @@ static const struct {
    {"35-early", "35 (early microcode)"}},
   {{"45", "45 (later microcode)"},
    {"45-early", "45 (early microcode)"}},
+  {{"80", "80 (patent version)"},
+   {"80-regular", "80 (Teenix's regular version)"}},
 };
 enum { FAMILIES = sizeof firmware / sizeof firmware[0], PER = 4 };
 
@@ -78,8 +80,9 @@ static int family(np_app *a) {
 }
 void np_firmware_default_for_skin(np_app *a) {
   const char *rom = a->kml->rom_fn;
-  if (!rom) return;
   const char *model = a->kml->model;
+  if (!rom && !strcmp(model, "80")) rom = NP_HP80_DEFAULT ".ncd";
+  if (!rom) return;
   for (int f = 0; f < FAMILIES; f++) {
     if (strcmp(firmware[f][0].name, model)) continue;
     for (int i = 0; i < PER && firmware[f][i].name; i++) {

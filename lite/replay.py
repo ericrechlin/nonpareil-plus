@@ -66,7 +66,7 @@ def expect_display(page, expr, pattern):
 def reference_face(reference, model):
     base = MODELS[model].get("base", model)
     variant = MODELS[model].get("variant", "adaptive")
-    stem = f"{base}-{variant}" if base != model else base
+    stem = f"{base}-{variant}" if variant != "adaptive" else base
     return reference / "faceplates" / (base + "-" + variant) / (stem + ".face")
 
 
@@ -955,12 +955,17 @@ def replay_family(browser, playwright, base, file, reference, output, model):
     enter = next(code for label, code in labels.items() if label.startswith(("ENTER", "SAVE")))
     number_pattern = r"5(?:\.0*|\s*[hH])?"
     main = browser.new_page(viewport=DESKTOP)
-    if model != base_model:
+    if base_model == "80":
+        main.add_init_script(f"localStorage.setItem('nonpareil.firmware.80', '{spec.get('firmware', base_model)}')")
+    if "variant" in spec:
         main.add_init_script(f"""localStorage.setItem('nonpareil.variant.{base_model}', '{spec['variant']}');
                                 localStorage.setItem('nonpareil.firmware.{base_model}', '{base_model}');""")
     main.goto(base + "/#" + base_model)
     wait_for(main, "model => nonpareilTest.currentModel === model", base_model, timeout=16)
-    if model != base_model:
+    if base_model == "80":
+        assert main.locator("#firmware-select option").count() == 2
+        assert main.locator("#firmware-select").input_value() == spec.get("firmware", base_model)
+    if "variant" in spec:
         assert main.locator("#variant-select").input_value() == spec["variant"]
     if spec.get("variant") == "ce":
         assert main.locator("#firmware-select").input_value() == spec["firmware"]
@@ -995,9 +1000,9 @@ def replay_family(browser, playwright, base, file, reference, output, model):
         assert arithmetic(page, "main canvas", LITE, touch=True) == first
         capture(page, output, model, "phone", "calculator")
         state = main_state(main)
-        if spec.get("variant") == "ce":
+        if spec.get("variant") == "ce" or base_model == "80":
             assert page.title() == spec["title"]
-            assert Path(XML.fromstring(state).get("ncd")).name == spec["firmware"] + ".ncd"
+            assert Path(XML.fromstring(state).get("ncd")).name == spec.get("firmware", base_model) + ".ncd"
         settings(page)
         open_state(page, state)
         wait_for(page, "() => document.querySelector('#settings-status').textContent === 'State opened.'")

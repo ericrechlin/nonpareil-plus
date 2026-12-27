@@ -30,12 +30,18 @@
                         first, "red dot" HP-35's ROM)
      45: 45.ncd       the later HP-45 microcode
           45-early.ncd  the early HP-45 microcode
+     80: 80.ncd       the patent listing used in version 1.0
+         80-regular.ncd  Teenix's regular version
 
    A firmware is named by its NCD's file name without ".ncd". Only the
    firmware whose NCD is in the open skin's folder is offered, so a folder
    with one NCD offers none to choose. */
 #include "app.h"
 #include <stdbool.h>
+
+/* Only a fresh HP-80 without an explicit skin preference uses this default.
+   A state always runs its own firmware. Each Lite page offers just one. */
+#define NP_HP80_DEFAULT "80"
 
 /* Number of firmware the open calculator can switch between (0 or 1: none to
    choose), and the i-th one's name and the label the user sees. */

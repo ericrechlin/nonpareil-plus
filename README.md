@@ -24,9 +24,13 @@ could not open the local HTML file.
 | Voyager | HP-10C, HP-11C, HP-12C, HP-15C, HP-16C |
 | Handheld computer | HP-75C |
 
-The firmware menu offers early HP-35 and HP-45 versions, HP-12C Improved,
+The firmware menu offers the HP-01 patent version, early HP-35 and HP-45 versions,
+the HP-80 patent version (the default) and Teenix's regular version, HP-12C Improved,
 HP-15C CE and CE 15.2, and HP-16C Extended Memory and 16C+. The HP-10 uses
 Tony Nixon's replacement firmware. The HP-95C uses reconstructed firmware.
+On the HP-80, CHS can show the wrong exponent in either version, for example
+after orange prefix, 7, 1, SAVE↑, 2, ÷ in the patent version or after
+1000000, SAVE↑, 1000000, × in Teenix's regular version.
 
 The HP-21, HP-22, HP-25, HP-25C, HP-27 and HP-29C, and the Spice series
 HP-31E, HP-32E, HP-33E, HP-33C, HP-34C, HP-37E, HP-38E and HP-38C, also offer
