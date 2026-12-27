@@ -82,7 +82,7 @@ Counts at the time of writing (`tools/license_inventory.py`):
 
 | Declared license | Files |
 | --- | --- |
-| GPL-2.0-or-later | 341 |
+| GPL-2.0-or-later | 340 |
 | GPL-3.0-only | 102 |
 | OFL-1.1 (font data) | 3 |
 | Unlicense OR 0BSD | 2 |
