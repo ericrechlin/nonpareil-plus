@@ -94,6 +94,7 @@ typedef struct {
   void *hpil_ref;
   uint32_t display_countdown;
   uint32_t display_serial;
+  unsigned shown_video_serial;   /* last Large Screen change sent to the app */
   /* a cold start whose clock prompt nobody has answered yet: the app may
      answer it from the computer's clock (native/app.c) */
   bool cold_start;

@@ -641,12 +641,16 @@ static void check_display(sim_t *sim, capricorn_reg_t *r)
 {
   hp75_display_t d;
   capricorn_display(sim, &d);
+  /* PRINT to the HP-IL video interface can scroll the Large Screen
+     without changing the LCD or its cursor. */
   if (memcmp(d.lcd, r->shown.lcd, sizeof d.lcd) || d.cursor != r->shown.cursor ||
       d.cursor_type != r->shown.cursor_type ||
-      d.annunciators != r->shown.annunciators) {
+      d.annunciators != r->shown.annunciators ||
+      (r->video_on && r->video.screen.serial != r->shown_video_serial)) {
     r->shown = d;
-    /* The app draws the HP-75 LCD from capricorn_display(); the serial in
-       the first cell only tells it that something changed. */
+    r->shown_video_serial = r->video.screen.serial;
+    /* The app reads both displays directly. The serial in the first
+       cell only tells it that something changed. */
     sim->display_digits = 1;
     sim->display_segments[0] = ++r->display_serial;
     sim_send_display_update_to_gui(sim);

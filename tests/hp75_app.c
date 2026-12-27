@@ -1173,6 +1173,30 @@ static bool on_screen(np_app *a, const char *text) {
   const np_ilvideo *v = capricorn_video(a->sim);
   return v && screen_has(&v->screen, text);
 }
+/* Windows schedules a paint from the display notification. Calling
+   np_needs_draw first would detect the changed screen itself. */
+static void check_video_print(np_app *a) {
+  const np_ilvideo *v = capricorn_video(a->sim);
+  CHECK(v, "no video interface");
+  if (!v) return;
+  np_hp75_blink_hold(0);
+  ticks(a, 0.05);
+  np_render(a);
+  ticks(a, 0.2);
+  CHECK(!a->dirty, "idle Large Screen asked for a repaint");
+  tick_type(a, "PRINTER IS ':TV'\n20 X=1\n30 PRINT X\n40 X=X+1\n50 GOTO 30\nRUN\n");
+  for (int i = 0; i < 40 && !on_screen(a, "12"); i++) np_tick(a, 0.05);
+  CHECK(on_screen(a, "11") && on_screen(a, "12"), "PRINT did not count on the Large Screen");
+  for (int i = 0; i < 3; i++) {
+    np_render(a);
+    unsigned before = v->screen.serial;
+    ticks(a, 0.25);
+    CHECK(v->screen.serial != before, "PRINT stopped on the Large Screen");
+    CHECK(a->dirty, "PRINT changed the Large Screen (%u to %u) without a display update",
+          before, v->screen.serial);
+  }
+  np_hp75_blink_hold(-1);
+}
 static void check_switch(np_app *a, const char *path, const char *what) {
   char error[256];
   bool ok = np_select_skin(a, path, error, sizeof error);
@@ -1259,6 +1283,7 @@ static void check_variant_switch(const char *small) {
   printf("state at the clock prompt: assigned %d [%s]\n", assigned(a), lcd(a));
   CHECK(lcd(a)[0] == '>' && assigned(a) && on_screen(a, ">"),
         "a state at the clock prompt is not answered and set up [%s]", lcd(a));
+  check_video_print(a);
   np_close(a);
   /* the app waits while a line is typed, in TIME mode, while a program runs */
   a = np_open(small);
