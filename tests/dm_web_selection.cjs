@@ -45,6 +45,7 @@ const context = vm.createContext({
     return context.currentModel === id && context.currentSkin === skin;
   }
 });
+context.surface = context;  // The page owns the view until On top moves it.
 function $(id) {
   if (id === 'model-short') return {};   // the model's short name in the top bar
   assert.equal(id, 'variant-select');
