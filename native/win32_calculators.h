@@ -6,6 +6,7 @@
 #include "app.h"
 #include "paper_render.h"
 #include "faceplate_path.h"
+#include "firmware.h"
 #include "win32_model_title.h"
 #include <dirent.h>
 #include <stdio.h>
@@ -18,6 +19,11 @@
 #define NP_KNOWN_MAX 256
 typedef struct { char id[64],title[256],label[64],family[64],path[4096],pac[25],pac_variant[25],pac_title[64]; int pac_order, skin_order; long long pac_time; bool adaptive, rotates; kml_orientation_t orientation; } np_known_calculator;
 typedef struct { unsigned count;bool overflow;np_known_calculator item[NP_KNOWN_MAX]; } np_known_calculators;
+static inline void np_known_firmware_faces(const np_known_calculators *catalog, np_app *a) {
+  for (unsigned i = 0; i < catalog->count; i++)
+    if (!strcmp(catalog->item[i].id, a->kml->model))
+      np_firmware_add_face(a, catalog->item[i].path);
+}
 static bool np_known_id(const char *id) {
   size_t n=strlen(id);if(!n || n>=64)return false;
   for(size_t i=0;i<n;i++)if(!((id[i]>='0'&&id[i]<='9')||(id[i]>='a'&&id[i]<='z')||

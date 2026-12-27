@@ -78,14 +78,48 @@ static bool beside(const char *source, const char *name, char *path, size_t size
 #endif
 
 typedef char extra_name[64];
+struct firmware_face {
+  struct firmware_face *next;
+  char path[];
+};
 struct np_firmware_files {
   char *original, *skin;
+  struct firmware_face *faces;
   extra_name *names;
   int count, capacity;
   const char *builtin[PER];
   int builtins;
 };
 
+static bool same_folder(const char *left, const char *right) {
+  if (!left || !right) return false;
+  size_t n = (size_t)(base_of(left) - left);
+  if (n != (size_t)(base_of(right) - right)) return false;
+#ifdef _WIN32
+  for (size_t i = 0; i < n; i++) {
+    if ((left[i] == '/' || left[i] == '\\') && (right[i] == '/' || right[i] == '\\')) continue;
+    if (strncasecmp(left + i, right + i, 1)) return false;
+  }
+  return true;
+#else
+  return !strncmp(left, right, n);
+#endif
+}
+/* Keep paths from the desktop's existing catalog. A later rescan may
+   replace the catalog while this calculator is still open. */
+void np_firmware_add_face(np_app *a, const char *kml) {
+  struct np_firmware_files *files = a->firmware_files;
+  if (!files || same_folder(files->original, kml)) return;
+  struct firmware_face **at = &files->faces;
+  while (*at) {
+    if (same_folder((*at)->path, kml)) return;
+    at = &(*at)->next;
+  }
+  *at = malloc(sizeof **at + strlen(kml) + 1);
+  if (!*at) return;
+  (*at)->next = NULL;
+  strcpy((*at)->path, kml);
+}
 void np_firmware_skin(np_app *a, const char *kml) {
   struct np_firmware_files *files = a->firmware_files;
   if (!files) {
@@ -95,20 +129,20 @@ void np_firmware_skin(np_app *a, const char *kml) {
     if (!files->original) { free(files); return; }
     a->firmware_files = files;
   }
-  /* Search both the calculator and the selected face, once each. */
   files->builtins = -1;
   files->count = 0;
   free(files->skin);
-  files->skin = NULL;
-  size_t prefix = (size_t)(base_of(kml) - kml);
-  if (prefix != (size_t)(base_of(files->original) - files->original) ||
-      strncmp(kml, files->original, prefix))
-    files->skin = strdup(kml);
+  files->skin = same_folder(kml, files->original) ? NULL : strdup(kml);
 }
 void np_firmware_free(np_app *a) {
   struct np_firmware_files *files = a->firmware_files;
   if (!files) return;
   free(files->names);
+  while (files->faces) {
+    struct firmware_face *face = files->faces;
+    files->faces = face->next;
+    free(face);
+  }
   free(files->original);
   free(files->skin);
   free(files);
@@ -136,12 +170,6 @@ static bool regular_file(const char *path) {
   struct stat info;
   return !lstat(path, &info) && S_ISREG(info.st_mode);
 #endif
-}
-static bool own_path(np_app *a, const char *name, char *path, size_t size) {
-  struct np_firmware_files *files = a->firmware_files;
-  if (!files || !own_name(a->kml->model, name)) return false;
-  if (beside(files->original, name, path, size) && regular_file(path)) return true;
-  return files->skin && beside(files->skin, name, path, size) && regular_file(path);
 }
 static int by_name(const void *a, const void *b) {
   return strcmp(a, b);
@@ -179,12 +207,31 @@ static void scan_folder(np_app *a, const char *source) {
   }
   closedir(dir);
 }
+/* File lists names. A selection or restore checks only the requested
+   name, in the same folders, without reading any directory. */
+static bool visit_folder(np_app *a, const char *source, const char *name, char *path, size_t size) {
+  if (name) return beside(source, name, path, size) && regular_file(path);
+  scan_folder(a, source);
+  return false;
+}
+static bool own_path(np_app *a, const char *name, char *path, size_t size) {
+  struct np_firmware_files *files = a->firmware_files;
+  if (!files || (name && !own_name(a->kml->model, name))) return false;
+  if (visit_folder(a, files->original, name, path, size) ||
+      (files->skin && visit_folder(a, files->skin, name, path, size))) return true;
+  /* A skin change leaves the running firmware's full path in a->ncd. */
+  if (!same_folder(a->ncd, files->original) && !same_folder(a->ncd, files->skin) &&
+      visit_folder(a, a->ncd, name, path, size)) return true;
+  for (struct firmware_face *face = files->faces; face; face = face->next)
+    if (!same_folder(face->path, files->skin) && !same_folder(face->path, a->ncd) &&
+        visit_folder(a, face->path, name, path, size)) return true;
+  return false;
+}
 static int scan(np_app *a) {
   struct np_firmware_files *files = a ? a->firmware_files : NULL;
   if (!files) return 0;
   files->count = 0;
-  scan_folder(a, files->original);
-  if (files->skin) scan_folder(a, files->skin);
+  own_path(a, NULL, NULL, 0);
   if (files->count > 1) {
     qsort(files->names, files->count, sizeof(extra_name), by_name);
     int n = 1;
@@ -399,8 +446,11 @@ int np_firmware_of_state(np_app *a, const char *state_path, char *path, size_t s
 #ifdef DESKTOP_FIRMWARE
   if (own_name(a->kml->model, named)) {
     if (own_path(a, named, path, size)) return strcmp(path, a->ncd) != 0;
-    char message[384];
-    snprintf(message, sizeof message, "This state needs %s.ncd. Put the file back in the calculator folder and try again.", named);
+    char message[1024];
+    const char *rom = original(a);
+    int prefix = (int)(base_of(rom) - rom);
+    snprintf(message, sizeof message, "This state needs %s.ncd. Put it in %.*s and try again.",
+             named, prefix ? prefix : 1, prefix ? rom : ".");
     np_state_notice_set(message);
     return -1;
   }

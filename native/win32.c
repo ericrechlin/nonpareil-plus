@@ -1353,6 +1353,7 @@ static bool load_state(HWND w,const char *path,const char *state,const char *ori
                 "Nonpareil+", MB_ICONERROR);
     return false;
   }
+  np_known_firmware_faces(&known_calculators,next);
   char notice[1024]="";
   if(state) {
     bool ok=np_state_restore_copy(next,state,original?original:state);
@@ -1616,6 +1617,7 @@ static void load_lod(HWND w, const char *document) {
     np_close(app);
     np_audio_silence();
     np_set_changed(candidate,false);   /* as its file has it */
+    np_known_firmware_faces(&known_calculators,candidate);
     app = candidate;autosave_from[0]=0;autosave_not_own=true;paper_app_seen=NULL;
     paper_resume(app);
     turbo_f12=false;

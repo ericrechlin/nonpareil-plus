@@ -163,7 +163,6 @@ public:
   void setCtrlForTest(int held) { ctrlOverride_ = held; }   // -1: ask the window system; 0/1: Ctrl is up/down (tests)
   bool shapeTurnsFace() const { return (isMaximized() || isFullScreen()) && !turnedInPlace_; }   // until Rotate Orientation turns it there
   bool proportionsHeld() const;   // Keep Proportions, with Ctrl switching it, as a resize uses it
-  void setSnapInEvent(bool on) { snapInEvent_ = on; }   // false: only the snap after the drag (a compositor that ignores the size set in the event)
   QString facesRoot() const { return facesRoot_; }
   void setSoundEnabled(bool allowed);   // process override, independent of Allow Beep
   bool option(unsigned bit) const;               // a Settings check box (NPQ_OPT_*)
@@ -193,6 +192,7 @@ protected:
   void changeEvent(QEvent *) override;
   void paintEvent(QPaintEvent *) override;
   void resizeEvent(QResizeEvent *) override;
+  void moveEvent(QMoveEvent *) override;
   bool nativeEvent(const QByteArray &type, void *message, qintptr *result) override;
 private slots:
   void tick();
@@ -220,7 +220,7 @@ private:
   QString movedFace(const QString &path) const;
   void openRecent(const QString &path);   // a Recent Calculators entry: opens it, or offers to drop an entry whose file is gone
   void refreshEnabled();
-  void snapToProportions(bool resizing = false);   // the window takes the face's proportions: on each step of a drag, and once it has ended
+  void snapToProportions();   // the window takes the face's proportions once it stands still
   QSize proportionalSize(const QSize &now, const QSize &from) const;   // the size that has them, for a window resized from there; now: they are not kept
   void checkRealSize();       // X11: the window ends a drag with the size that was asked for
   void showMenusAt(const QPoint &global);
@@ -378,6 +378,7 @@ private:
   QTimer snapTimer_;       // fires when the window has stopped being resized
   QSize settled_;          // the size the window had when the last resize ended
   bool reopenMaximized_ = false;
+  QSize ownSize_;          // a size set by this program that has not settled yet
   QSize normalSize_;       // the size before maximizing, including a window opened maximized
   QSize largeSize_;        // the last size it had while maximized or full screen
   QTimer realTimer_;       // checkRealSize, until the real window and Qt's agree
@@ -386,9 +387,17 @@ private:
   QSize beside_;           // what the window holds beside the face: the menu bar
   QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
   int realTries_ = 0, pointerWaits_ = 0;
+  void followResize();     // the user resizes the window
+  void correctSize(const QSize &to);
+  QElapsedTimer lastResize_, asked_;   // since the last new size, and since the X server was last asked about it
+  qint64 askTook_ = 0;
+  QRect lastPlace_;        // where the window was at the last size
+  bool keepRight_ = false, keepBottom_ = false;   // the edge that stands still when the window is resized at the other one
+  bool largeSeen_ = false;                        // the X server said that the window is maximized or full screen, which Qt may not know yet
+  bool buttonSeen_ = false;                       // the X server reported the mouse button in this drag
+  QTimer hintTimer_;       // takes the proportions back from the window manager when the button is not reported
   bool dragged_ = false;   // that resizing is one with the mouse
-  bool snapInEvent_ = true;
-  int ctrlOverride_ = -1;
+  int ctrlOverride_ = -1, dragCtrl_ = -1;   // dragCtrl_: Ctrl at the last size of a drag, until the window is corrected
   bool ctrlHeld() const;
   bool boxed_ = false;
   char normalShown_ = 0;   // the orientation the face had before the window was maximized or full screen, and has again when it is restored

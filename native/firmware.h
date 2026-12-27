@@ -34,8 +34,8 @@
          80-regular.ncd  Teenix's regular version
 
    A firmware is named by its NCD's file name without ".ncd". Only the
-   firmware whose NCD is in the open skin's folder is offered, so a folder
-   with one NCD offers none to choose. */
+   built-ins installed for this calculator are offered. Desktop versions
+   also look for custom files beside its faces. */
 #include "app.h"
 #include <stdbool.h>
 
@@ -45,6 +45,7 @@
 
 /* Desktop firmware beside the original calculator or an external KML. */
 void np_firmware_skin(np_app *a, const char *kml);
+void np_firmware_add_face(np_app *a, const char *kml);
 void np_firmware_free(np_app *a);
 bool np_firmware_compatible(np_app *a, sim_t *next);
 

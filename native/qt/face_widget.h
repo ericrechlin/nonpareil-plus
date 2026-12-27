@@ -50,6 +50,8 @@ public:
   // is a translucent one) and takes no clicks. Off: the face fills the widget.
   void setLetterbox(bool on);
   bool letterbox() const { return letterbox_; }
+  // While the user resizes the window: the face keeps its proportions inside whatever size the window has, at the edges that stand still.
+  void setSizing(bool on, bool right = false, bool bottom = false);
   // The widget's margin (where the face does not reach) and the face's own see-through parts are transparent: the window is a
   // translucent one. Off: the margin is black.
   void setTransparentMargins(bool on);
@@ -126,6 +128,7 @@ private:
   bool bandText_ = false;
   double zoom_ = 1.0;
   int designWidth_ = 0, designHeight_ = 0;   // the face as opened, in core pixels, at zoom 1
+  bool sizing_ = false, right_ = false, bottom_ = false;   // setSizing
   bool letterbox_ = false, dragAnywhere_ = false, transparent_ = false, frameless_ = false;
   bool allowOrientationTurn_ = false;
   bool fittedOnce_ = false;                  // the face has been drawn for a real widget size

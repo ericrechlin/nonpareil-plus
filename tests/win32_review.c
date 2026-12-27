@@ -6205,7 +6205,16 @@ static int menu_letters(HWND w) {
   require(GetMenuItemCount(firmware_menu) == 2, "stock and own firmware");
   require(!file_firmware_enabled(w), "File sees the removed firmware");
   require(CopyFileA(app->ncd, copy, TRUE) && np_firmware_select(app, "10c-test"), "run own firmware");
-  require(DeleteFileA(copy) && file_firmware_enabled(w), "can return to stock after removing running firmware");
+  char error[256], state[MAX_PATH];
+  snprintf(state, sizeof state, "%s\\10c-dm.nst", scratch);
+  require(np_select_skin(app, "build/all-calculators/10c-dmstyle/10c.kml", error, sizeof error), "select DM Style");
+  require(np_state_save(app, state), "save with DM Style");
+  require(file_firmware_enabled(w), "File still offers Firmware");
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
+  int kept = GetMenuItemCount(firmware_menu) == 2 && np_state_restore(app, state);
+  require(DeleteFileA(state) && DeleteFileA(copy), "remove test files");
+  require(kept, "DM Style lost the running firmware");
+  require(file_firmware_enabled(w), "can return to stock after removing running firmware");
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
   require(GetMenuItemCount(firmware_menu) == 1 && !strcmp(np_firmware_name(app, 0), "10c"), "only stock remains");
   require(np_firmware_select(app, "10c") && !file_firmware_enabled(w), "gray after returning to stock");
