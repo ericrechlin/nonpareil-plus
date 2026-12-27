@@ -53,6 +53,9 @@ async function readModule(file) {
 
 function refreshPorts() {
   if (!is41) return;
+  $("wand-link").hidden = !engine._lite_has_wand();
+  if ($("wand-link").hidden) closeSidebar("wand", false);
+  else if (!$("wand").hidden) refreshWand();
   const names = call("ports", "string").split("\n").slice(0, 4);
   $("ports").replaceChildren();
   let next = 0;
@@ -169,3 +172,12 @@ async function askForModule(name) {
 }
 
 sidebar("modules", refreshPorts);
+
+const refreshWand = wandPanel($("wand-host"), query => call("wand_tree", "string", query),
+  (action, data) => {
+    const error = call("wand_send", "string", action, data);
+    if (!error) changed();
+    return error;
+  }, file => payload.modules[file]?.description || file);
+sidebar("wand", refreshWand, "wand-entry");
+setInterval(() => { if (ready && !$("wand").hidden) refreshWand(); }, 1000);

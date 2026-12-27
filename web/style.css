@@ -236,6 +236,24 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 .tab { display: none; padding: 12px 14px; flex: 1; min-height: 0; overflow: auto; }
 .tab.active { display: block; }
 
+/* BEGIN WAND panel shared with Nonpareil-Lite */
+.wand input { box-sizing: border-box; width: 100%; padding: .4rem; font: inherit; }
+.wand input + div { display: flex; gap: .35rem; margin: .5rem 0; flex-wrap: wrap; }
+.wand input + div button { flex: 1; padding: .4rem .2rem; }
+.wand [role="status"] { color: var(--muted); min-height: 1.5rem; }
+.wand-tree { margin-top: .5rem; }
+.wand-tree details { margin: 0; }
+.wand-tree details details { margin-left: .8rem; }
+.wand-tree summary { cursor: pointer; padding: .45rem .2rem; font-weight: 600; }
+.wand-tree button { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem;
+  width: calc(100% - 1rem); margin: .1rem 0 .1rem 1rem; border: none; background: transparent;
+  padding: .35rem .5rem; text-align: left; overflow-wrap: anywhere; }
+.wand-tree button:enabled:hover, .wand-tree summary:hover { background: var(--hover); }
+.wand-tree small { font-weight: normal; color: var(--muted); }
+.wand-tree summary small { margin-left: .8rem; }
+.wand-tree button:disabled { opacity: .7; cursor: default; }
+/* END WAND */
+
 .tab h3 {
   font-size: 12px;
   text-transform: uppercase;

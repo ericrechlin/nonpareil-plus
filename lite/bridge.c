@@ -9,6 +9,7 @@
 #include "hp41_ports.h"
 #include "hp41_program.h"
 #include "hp41_power.h"
+#include "hp41_wand.h"
 #include "mod1_file.h"
 #include "paper_render.h"
 #include "paper_text.h"
@@ -353,6 +354,22 @@ const int16_t *lite_audio(unsigned rate) {
 }
 
 #ifdef NP_LITE_HP41
+EMSCRIPTEN_KEEPALIVE
+int lite_has_wand(void) { return app && sim_wand_present(app->sim); }
+
+EMSCRIPTEN_KEEPALIVE
+const char *lite_wand_tree(const char *query) {
+  static char *rows;
+  free(rows);
+  rows = np_wand_tree(app, query);
+  return rows ? rows : "";
+}
+
+EMSCRIPTEN_KEEPALIVE
+const char *lite_wand_send(const char *action, const char *data) {
+  return np_wand_send(app, action, data);
+}
+
 EMSCRIPTEN_KEEPALIVE
 const char *lite_ports(void) {
   static char result[4 * 128];

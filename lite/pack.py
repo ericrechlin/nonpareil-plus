@@ -13,6 +13,7 @@ import re
 import struct
 import subprocess
 import sys
+import textwrap
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -53,6 +54,7 @@ OTHER_MODULES = {
     "HepaxAdv.mod": ("HEPAX Advanced", ()),
     "HEPAX_4H.MOD": ("HEPAX-4H", ()),
     "LIBRARY4.MOD": ("Library 4", ()),
+    "WAND.MOD": ("HP 82153A Barcode Wand", ()),
     "PPC.MOD": ("PPC ROM", ()),
     "SMATH44_4x4.MOD": ("SandMath", ("LIBRARY4.MOD",)),
     "SNDMATRX4_BS.MOD": ("SandMatrix", ("LIBRARY4.MOD", "SMATH44_4x4.MOD")),
@@ -331,6 +333,7 @@ def module_assets(model, sizes, reference):
             port_pages = sum(p["page"] >= 8 and p["bank"] == 1 and
                              (p["ram"] or header["hardware"] != HARDWARE_HEPAX) for p in pages)
             modules[name] = dict(label=label, group=group, requires=requires, sha256=row["sha256"],
+                                 description=textwrap.shorten(row["description"], width=60, placeholder="…"),
                                  ports=max(1, (1 + port_pages) // 2),
                                  offset=len(all_data), length=len(data))
             all_data.extend(data)
@@ -667,6 +670,8 @@ def main():
     scripts["hp75"] += re.search(r"/\* BEGIN PACKED STATE.*?/\* END PACKED STATE \*/\n", (ROOT / "web/app.js").read_text(), re.S)[0]
     fragments = {name: (HERE / (name + ".html")).read_text()
                  for name in ("program-button", "programs", "module-button", "modules", "card-button", "rear-button", "rear", "hp75-button", "hp75")}
+    scripts["modules"] += re.search(r"/\* BEGIN WAND .*?/\* END WAND \*/\n", (ROOT / "web/app.js").read_text(), re.S)[0]
+    wand_style = re.search(r"/\* BEGIN WAND .*?/\* END WAND \*/\n", (ROOT / "web/style.css").read_text(), re.S)[0]
     module_panel, module_dialog = fragments["modules"].split('<dialog id="missing"', 1)
     module_dialog = '<dialog id="missing"' + module_dialog
     back_art = read_back_art(ROOT / "native/back_art.c")
@@ -744,7 +749,7 @@ def main():
                           FACESETUP=json.dumps(layout, separators=(",", ":")), LOADING=loading,
                           LOADINGSTYLE=loading_style, LOADINGFRAME=loading_frame,
                           STACKHIDDEN=" hidden" if spec.get("watch") or base == "10" or hp75 else "",
-                          HPSTYLE=(HERE / "hp75.css").read_text() if hp75 else "",
+                          HPSTYLE=(HERE / "hp75.css").read_text() if hp75 else wand_style if has_modules else "",
                           HPBUTTON=fragments["hp75-button"] if hp75 else "",
                           HPPANEL=fragments["hp75"] if hp75 else "",
                           PROGRAMBUTTON=fragments["program-button"] if has_programs else "",

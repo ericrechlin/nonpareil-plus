@@ -245,6 +245,30 @@ def close_modules(page):
     page.locator("#modules").get_by_role("button", name="Close", exact=True).click()
 
 
+def check_wand(page, output):
+    button = page.locator("#wand-link")
+    assert button.is_hidden()
+    open_modules(page)
+    page.select_option("#module-choice", "WAND.MOD")
+    page.select_option("#port", "1")
+    page.click("#plug")
+    button.wait_for()
+    button.click()
+    page.locator("#wand").screenshot(path=str(output / "lite-wand.png"))
+    entry = page.locator("#wand-entry")
+    entry.fill("wndd")
+    assert page.locator("#wand .wand-tree button").count() == 2
+    entry.fill("73")
+    page.get_by_role("button", name="Scan number").click()
+    expect_display(page, LITE, r"73(?:\.0*)?")
+    page.click("#ports button")
+    page.click("#confirm-action")
+    button.wait_for(state="hidden")
+    assert page.is_hidden("#wand")
+    page.select_option("#module-choice", "EXT-MEM.MOD")
+    close_modules(page)
+
+
 def set_speed(page, index):
     slider = page.locator("#speed")
     slider.press("Home")
@@ -1213,6 +1237,7 @@ def run_model(browser, playwright, base, file, reference, output, model):
             assert page.evaluate("""() => new Int16Array(engine.HEAPU8.buffer,
                 engine._lite_audio(44100), 1024).every(x => x === 0)""")
             close_settings(page)
+            check_wand(page, output)
             open_modules(page)
             page.locator("#plug").click()
             wait_for(page, "() => document.querySelector('#ports').textContent.includes('Extended Memory')")

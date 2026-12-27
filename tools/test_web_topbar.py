@@ -60,6 +60,43 @@ def open_model(page, url, model):
 OUTPUT = Path('/tmp/np-topbar')
 
 
+def check_wand(page, url, output):
+    open_model(page, url, '41cv')
+    button = page.locator('[data-tab=wand]')
+    assert button.is_hidden()
+    page.click('[data-tab=modules]')
+
+    def install():
+        page.select_option('#module-select', 'WAND.MOD')
+        page.select_option('#module-port', '1')
+        page.click('#module-load')
+        button.wait_for()
+
+    install()
+    button.click()
+    page.locator('#tab-wand').screenshot(path=str(output / 'web-wand.png'))
+    entry = page.locator('#wand-entry')
+    entry.fill('wndd')
+    assert page.locator('#tab-wand .wand-tree button').count() == 2
+    entry.fill('7')
+    page.locator('#tab-wand .wand-tree').get_by_text('7', exact=True).first.click()
+    page.wait_for_function("""() => { const m = nonpareilTest.module();
+        return m.UTF8ToString(m._npw_display_text()).trim().startsWith('7'); }""")
+    entry.fill('6.02214076E+23')
+    page.click('.port-row[data-port="1"] .port-unplug')
+    page.click('#confirm-module')
+    button.wait_for(state='hidden')
+    assert page.is_hidden('#tab-wand')
+    install()
+    assert page.is_hidden('#tab-wand')
+    button.click()
+    assert entry.input_value() == '6.02214076E+23'
+    page.click('.port-row[data-port="1"] .port-unplug')
+    page.click('#confirm-module')
+    button.wait_for(state='hidden')
+    page.click('.panel[data-panel="modules"] .panel-close')
+
+
 def run(check, page, url, name, phone):
     open_model(page, url, '15c')
     for model, want in SHOWN.items():
@@ -371,6 +408,9 @@ def run(check, page, url, name, phone):
     page.wait_for_selector(f'.port-row[data-port="{moved}"]', state='detached')
     check(f'{name}: Unplug removes it', True)
     page.click('.panel[data-panel="modules"] .panel-close')
+    if not phone:
+        check_wand(page, url, OUTPUT)
+        check(f'{name}: Wand scans with the module and closes on removal', True)
     open_model(page, url, '15c')
 
     # messages at the top
