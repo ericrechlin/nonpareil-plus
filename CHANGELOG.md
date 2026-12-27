@@ -32,6 +32,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **HP-75C.** Closing the calculator during a file copy no longer risks losing the disk directory. The copy resumes if the disks haven’t changed. If you closed 1.0 during a copy or changed disks before reopening, **copy the file again** even if the HP-75C showed no error.
 - **HP-75C printer.** Saving and reopening the calculator in the middle of a printed line keeps the characters already sent to the printer.
 - **HP-75C saves in the browser.** Web and Lite save the calculator within about a minute and use less than a tenth of the previous space. If you go back to 1.0, the web app leaves the newer save in place but can’t open it. Lite shows the last calculator saved in 1.0.
+- **HP-75C disks on the web.** If the browser can’t save a disk, you can download it. The page asks you to check that you got the file before it lets you change disks.
 
 **Cards, programs and registers**
 

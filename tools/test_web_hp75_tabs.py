@@ -38,9 +38,31 @@ def without_locks(check, browser, base):
     kept = other_tab(first, base)
     image = "Array.from(nonpareilTest.module().FS.readFile('/hp75/D.DAT'))"
     check('Without Web Locks the first edit survives', bytes(kept.evaluate(image)) == disc(2))
+    # Starting the download alone proves nothing. Simulate a blocked download and dismiss the question.
+    second.evaluate("""() => {
+      const original = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = () => { HTMLAnchorElement.prototype.click = original; };
+      document.getElementById('hp75-download-1').click();
+    }""")
+    second.wait_for_timeout(500)
+    if second.locator('#hp75-downloaded').is_visible():
+        second.keyboard.press('Escape')
+    change = """async () => {
+      const select = document.getElementById('hp75-disc-1');
+      select.value = ''; select.onchange();
+      await hp75Changes;
+      return hp75Hpil.disc[0];
+    }"""
+    if not check('A cancelled download leaves the conflicting image in the drive', second.evaluate(change) == 'D.DAT'):
+        context.close()
+        return
     with second.expect_download() as saved:
         second.evaluate("document.getElementById('hp75-download-1').click()")
     check('The conflicting copy can be downloaded', saved.value.path().read_bytes() == disc(3))
+    second.click('#hp75-downloaded')
+    original = first.evaluate("localStorage.getItem('nonpareil-hp75-hpil')")
+    check('A confirmed download allows the disc change', second.evaluate(change) == '')
+    first.evaluate("s => localStorage.setItem('nonpareil-hp75-hpil', s)", original)
     # An earlier save has reached IndexedDB, but its completion has not reached the page.
     kept.evaluate("""data => {
       const proto = IDBTransaction.prototype;
