@@ -2,7 +2,7 @@
 #ifndef NP_ICON_RASTER_H
 #define NP_ICON_RASTER_H
 /* Calculator icons from a rendered default skin.  Shared by the Win32 shell
-   (WM_SETICON at run time) and tools/make_icon.c (the committed exe icon). */
+   (WM_SETICON at run time) and tools/make_icon.c (the HP-35 web favicon). */
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>

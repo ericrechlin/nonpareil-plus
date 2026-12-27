@@ -61,6 +61,18 @@
 #include <cmath>
 #include <utility>
 
+#ifdef Q_OS_LINUX
+#include <QResource>
+static QIcon applicationIcon() {
+  Q_INIT_RESOURCE(app_icons);
+  QIcon icon;
+  const QDir icons(":/icons");
+  for (const QString &file : icons.entryList({"*.png"}, QDir::Files))
+    icon.addFile(icons.filePath(file));
+  return icon;
+}
+#endif
+
 namespace npq {
 namespace {
 constexpr int kRecentMax = 10;
@@ -2045,6 +2057,15 @@ void MainWindow::refreshEnabled() {
 // the branded application icon.
 void MainWindow::applyIcon() {
   QString model = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
+#ifdef Q_OS_LINUX
+  // Linux uses the launcher icon instead of the HP-35 on an empty window.
+  if (model.isEmpty()) {
+    static const QIcon program = applicationIcon();
+    setWindowIcon(program);
+    QApplication::setWindowIcon(program);
+    return;
+  }
+#endif
   if (!icons_.contains(model)) {
     static const int sizes[] = {16, 24, 32, 48, 64, 128, 256};
     constexpr int kCount = int(sizeof sizes / sizeof sizes[0]);

@@ -37,7 +37,6 @@ byte for byte.
 import argparse
 import gzip
 import hashlib
-import io
 import json
 import os
 import re
@@ -182,18 +181,26 @@ def appimage_notices():
             'AppImage-notice.txt': note.encode()}
 
 
-def icon_files():
-    """{size: PNG bytes} from the program's icon."""
-    from PIL import Image
-    icon = Image.open(ROOT / 'native/nonpareil.ico')
-    result = {}
-    for size in sorted(icon.info.get('sizes', {(48, 48)})):
-        icon.size = size
-        frame = icon.convert('RGBA')
-        out = io.BytesIO()
-        frame.save(out, 'PNG')
-        result[size[0]] = out.getvalue()
-    return result
+ICON_SIZES = (16, 22, 24, 32, 36, 48, 64, 72, 96, 128, 192, 256, 512)
+
+
+def install_icons(root, epochs, appimage=False):
+    """Install the same drawings Qt embeds. Keep each PNG's own Git time."""
+    stamps = {}
+    for size in ICON_SIZES:
+        source = f'native/icons/{size}.png'
+        name = f'usr/share/icons/hicolor/{size}x{size}/apps/{PROGRAM}.png'
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / source, target)
+        stamps[name] = epochs[source]
+    if appimage:
+        name = f'{PROGRAM}.png'
+        source = f'native/icons/{max(ICON_SIZES)}.png'
+        shutil.copyfile(ROOT / source, root / name)
+        (root / '.DirIcon').symlink_to(name)
+        stamps[name] = stamps['.DirIcon'] = epochs[source]
+    return stamps
 
 
 def desktop_entry(exec_line):
@@ -318,10 +325,7 @@ def build_deb(files, stamps, epochs, version, output, work, when, depends=None):
     mime = root / 'usr/share/mime/packages'
     mime.mkdir(parents=True)
     (mime / f'{PROGRAM}.xml').write_bytes(mime_packages())
-    for size, data in icon_files().items():
-        folder = root / f'usr/share/icons/hicolor/{size}x{size}/apps'
-        folder.mkdir(parents=True)
-        (folder / f'{PROGRAM}.png').write_bytes(data)
+    icons = install_icons(root, epochs)
     doc = root / 'usr/share/doc' / PROGRAM
     doc.mkdir(parents=True)
     (doc / 'copyright').write_bytes(deb_copyright(ROOT))
@@ -335,8 +339,7 @@ def build_deb(files, stamps, epochs, version, output, work, when, depends=None):
     control.write_bytes(deb_control(version, size_kb, depends))
     deb = output / f'{PROGRAM}-{version}-amd64.deb'
     made = {f'usr/lib/{PROGRAM}/{name}': stamp for name, stamp in stamps.items()}
-    for path in (root / 'usr/share/icons').rglob('*.png'):
-        made[path.relative_to(root).as_posix()] = epochs['native/nonpareil.ico']
+    made.update(icons)
     for name in (f'usr/bin/{PROGRAM}', f'usr/share/applications/{PROGRAM}.desktop',
                  f'usr/share/mime/packages/{PROGRAM}.xml', f'usr/share/doc/{PROGRAM}/copyright'):
         made[name] = epochs[SCRIPT]
@@ -465,9 +468,7 @@ def build_appdir(files, stamps, epochs, version, output, work, qt_plugins):
     (app / f'{PROGRAM}.desktop').write_bytes(desktop_entry(PROGRAM))
     (app / 'usr/share/mime/packages').mkdir(parents=True, exist_ok=True)
     (app / 'usr/share/mime/packages' / f'{PROGRAM}.xml').write_bytes(mime_packages())
-    icons = icon_files()
-    (app / f'{PROGRAM}.png').write_bytes(icons[max(icons)])
-    made[f'{PROGRAM}.png'] = epochs['native/nonpareil.ico']
+    made.update(install_icons(app, epochs, appimage=True))
     for name in ('AppRun', f'{PROGRAM}.desktop', f'usr/bin/{PROGRAM}', f'usr/share/mime/packages/{PROGRAM}.xml'):
         made[name] = epochs[SCRIPT]
     finish(app, made)

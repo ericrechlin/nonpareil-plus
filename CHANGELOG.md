@@ -4,8 +4,9 @@
 
 Everything saved with 1.0 opens. Programs built from this source still call themselves 1.0.
 
-- **New: Nonpareil+ also builds and runs on macOS**, contributed by Warren Young. You build it yourself: there is no signed download. On a Mac, fast typing, Keep Proportions while dragging, Maximize and Rotate were tried and work, though dragging is slow. The Finder should open saved calculators with it. That, the sound and the extra key of an ISO keyboard have not been tried on a Mac yet.
+- **New: Nonpareil+ also builds and runs on macOS**, contributed by Warren Young. You build it yourself: there is no signed download. The app has an icon. On a Mac, fast typing, Keep Proportions while dragging, Maximize and Rotate were tried and work, though dragging is slow. The Finder should open saved calculators with it. That, the sound and the extra key of an ISO keyboard have not been tried on a Mac yet.
 - **Command line.** Thanks to Warren Young, you can load programs and HP-41 modules, press keys and read or check the display without opening a window.
+- **Windows, Linux, and Android have a new app icon.** When you open a calculator on Windows or Linux, the window still shows that calculator’s icon.
 - **Windows and Linux: Auto Save On Exit is on by default.** A calculator you have used is saved when the window closes; a new one that nobody used is not. If you have ever pressed OK in the Settings window of 1.0, the switch stays as it was there, also when it was off: look at Settings if you want it.
 - **Keep Proportions is on by default on Windows, Linux and macOS.** The window keeps the calculator's proportions when you resize it. Your choice in the View menu stays as you last set it in 1.0, even if you turned it off. Hold Ctrl while dragging to reverse the setting for that drag.
 - **Resizing on Linux no longer turns the calculator by accident.** With Keep Proportions on, the window fits the calculator when you release the mouse. X11 window managers that support aspect hints also keep the border in proportion during the drag. On Wayland, a large drag can move some keys offscreen until you release the mouse.

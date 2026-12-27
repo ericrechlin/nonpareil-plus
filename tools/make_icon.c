@@ -1,11 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Write a 48/32/24/16 .ico from a model's DEFAULT prepared skin, rendered
    by the emulator core exactly as the Win32 shell renders it at load.
-   native/nonpareil.ico (the executable's icon) is the HP-35:
+   native/nonpareil.ico (the web favicon) is the HP-35:
      np-make-icon build/all-calculators/35/35.kml native/nonpareil.ico
-   With --android, write the Android adaptive-icon foreground layers instead,
+   With --android, write calculator-specific layers to a separate folder.
+   Generate the application icons with tools/app_icons.py instead.
    <res>/mipmap-<density>/ic_launcher_foreground.png (108 to 432 px):
-     np-make-icon --android build/all-calculators/35/35.kml android/app/src/main/res */
+     np-make-icon --android build/all-calculators/35/35.kml build/res */
 #include "app.h"
 #include "icon_raster.h"
 #include <stdio.h>

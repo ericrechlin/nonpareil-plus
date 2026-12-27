@@ -1,12 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
-/* Icon rasteriser: fit geometry, ICO structure, and the committed executable
+/* Icon rasteriser: fit geometry, ICO structure, and the committed web
    icon (native/nonpareil.ico) matches a fresh render of the HP-35 default
    skin within filter rounding. */
 #include "app.h"
 #include "icon_raster.h"
-#ifdef NP_PNG_ENCODER
-#include "lodepng.h"
-#endif
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -71,7 +68,7 @@ int main(int argc, char **argv) {
     assert(opaque > 1000);
     puts("PASS adaptive icon layer: face kept inside the 66/108 safe circle");
   }
-  if (argc >= 3) { /* <35 default kml> <committed nonpareil.ico> [android res dir] */
+  if (argc >= 3) { /* <35 default kml> <committed nonpareil.ico> */
     np_app *a = np_open(argv[1]); assert(a && np_render(a) && !strcmp(a->kml->model, "35"));
     size_t fresh_n = 0, committed_n = 0;
     uint8_t *fresh = np_icon_file(a->pixels, a->width, a->height, sizes, 4, &fresh_n);
@@ -87,30 +84,6 @@ int main(int argc, char **argv) {
     assert(worst <= 2); /* float filter rounding across compilers */
     printf("PASS native/nonpareil.ico is the HP-35 default skin (max channel difference %d)\n", worst);
     free(fresh); free(committed);
-#ifdef NP_PNG_ENCODER
-    if (argc == 4) { /* The committed Android launcher layers are the same render. */
-      const char *densities[] = {"mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"};
-      const int layers[] = {108, 162, 216, 324, 432};
-      for (int i = 0; i < 5; i++) {
-        int s = layers[i];
-        uint32_t *argb = malloc((size_t)s * s * 4);
-        assert(argb && np_icon_adaptive_layer(a->pixels, a->width, a->height, s, argb));
-        char path[4096];
-        snprintf(path, sizeof path, "%s/mipmap-%s/ic_launcher_foreground.png", argv[3], densities[i]);
-        unsigned char *png = NULL; unsigned w = 0, h = 0;
-        assert(!lodepng_decode32_file(&png, &w, &h, path) && w == (unsigned)s && h == (unsigned)s);
-        int diff = 0;
-        for (size_t j = 0; j < (size_t)s * s; j++) {
-          uint32_t p = argb[j];
-          int c[4] = {(int)(p >> 16 & 255), (int)(p >> 8 & 255), (int)(p & 255), (int)(p >> 24)};
-          for (int k = 0; k < 4; k++) { int d = abs(c[k] - png[4 * j + k]); if (d > diff) diff = d; }
-        }
-        assert(diff <= 2);
-        printf("PASS %s is the HP-35 default skin at %dx%d (max channel difference %d)\n", path, s, s, diff);
-        free(png); free(argb);
-      }
-    }
-#endif
     np_close(a);
   }
   return 0;

@@ -1246,7 +1246,7 @@ static void rebuild_recent_menu(HWND w);
 /* Title-bar and taskbar icons for the running model, always rendered from
    that model's DEFAULT prepared skin (calculators/<model>/<model>.kml),
    never from a rotated or custom skin. With no calculator, or no default
-   skin for the model, the class icon (the HP-35, the executable's icon)
+   skin for the model, the class icon (the executable's icon)
    shows instead. Sizes follow the system metrics (32/16 at 100%, 48/24 at
    150%). */
 static HICON model_icon_big,model_icon_small;static char model_icon_id[64];
@@ -4109,7 +4109,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   wc.hInstance = instance;
   wc.lpszClassName = "NonpareilNative";
   wc.hCursor = LoadCursor(NULL, IDC_ARROW);
-  wc.hIcon = LoadIconA(instance, MAKEINTRESOURCEA(1)); /* HP-35, native/nonpareil.ico */
+  wc.hIcon = LoadIconA(instance, MAKEINTRESOURCEA(1));
   wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
   RegisterClassA(&wc);
   WNDCLASSA pwc = wc;
@@ -4305,6 +4305,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   HWND w = CreateWindowA(wc.lpszClassName, "Nonpareil+",
                          WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 640,
                          480, NULL, menu, instance, NULL);
+  /* Ask for the small drawing itself, avoiding a scaled copy of the large class icon. */
+  HICON small = LoadImageA(instance, MAKEINTRESOURCEA(1), IMAGE_ICON,
+                           GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), 0);
+  if (small) SetClassLongPtrA(w, GCLP_HICONSM, (LONG_PTR)small);
   capture_capability_menus(file,tools);capabilities_menu(w);
   settings_apply_window(w);
   known_start(w);   /* the catalog, while the window shows */
@@ -4393,6 +4397,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   if(!(window_settings.flags&NP_WS_MENU)&&main_menu)DestroyMenu(main_menu);
   if(instance_mutex)CloseHandle(instance_mutex);
   if(font_hook)UnhookWindowsHookEx(font_hook);
+  if(small)DestroyIcon(small);
   DeleteObject(np_theme.panel);
   DeleteObject(np_theme.field);
   DeleteObject(ui_font);

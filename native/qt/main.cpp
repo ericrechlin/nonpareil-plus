@@ -77,6 +77,9 @@ int main(int argc, char **argv) {
 static int start(QApplication *gui) {
   QApplication::setApplicationName("Nonpareil+");
   QApplication::setOrganizationName("nonpareil-plus");
+#ifdef Q_OS_LINUX
+  QApplication::setDesktopFileName("nonpareil-plus");
+#endif
   // The catalog is read first so the help can name the calculators, and a name on the command line can be told from a file.
   QStringList arguments = QCoreApplication::arguments();
   QString facesFolder;
