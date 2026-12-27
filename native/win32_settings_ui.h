@@ -50,9 +50,12 @@ static void factory_reset_dialog(HWND w) {
   snprintf(model,sizeof model,"%s",app->kml->model);
   snprintf(name,sizeof name,"%s",model);
   for(char *c=name;*c;c++)*c=(char)toupper((unsigned char)*c);
+  unsigned caps=np_capabilities(app);
+  const char *contents=(caps&(NP_CAP_PROGRAM_MEMORY|NP_CAP_PROGRAM_LIBRARY))?"programs and data":"data";
+  const char *modules=(caps&(NP_CAP_HP41|NP_CAP_HP75))?" and remove any plug-in modules":"";
   snprintf(message,sizeof message,
-           "Clear programs, registers and plug-in modules on the HP-%s?\n\n"
-           "The current firmware, appearance and explicit state files are kept.",name);
+           "Clear %s on the HP-%s%s?\n\n"
+           "The current firmware, appearance and explicit state files are kept.",contents,name,modules);
   if(MessageBoxA(w,message,"Factory Reset",MB_OKCANCEL|MB_DEFBUTTON2|MB_ICONWARNING)!=IDOK)
     return;
   if(!IsWindow(w)||app!=current||app->sim!=sim||strcmp(app->kml->model,model))return;

@@ -116,6 +116,7 @@ static char kept_message[5000];
 static void closing_timer(HWND w);
 static int closing_note_seen;
 static int startup_notices;
+static char reset_text[512];
 /* What happens while a message is up. */
 static void (*message_open)(void);
 static int blank_questions, blank_answer = IDCANCEL;
@@ -124,6 +125,11 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
   if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
   if (message_open) message_open();
+  if (!strcmp(title,"Factory Reset")) {
+    snprintf(reset_text,sizeof reset_text,"%s",text);
+    printf("Factory Reset: %s\n",text);
+    return IDCANCEL;
+  }
   if (!strcmp(scenario, "read-card-41") && !strcmp(title, "Read Card") && (flags & MB_TYPEMASK) == MB_OKCANCEL) {
     require((flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel is the default for replacement");
     require(strstr(text, "no END") && strstr(text, "replace") && strstr(text, "GTO . ."), text);
@@ -2719,6 +2725,9 @@ static int close_question(HWND w) {
       char face[128];
       snprintf(face, sizeof face, "build/all-calculators/%s-adaptive/%s.kml", faces[i], faces[i]);
       require(load(w, face), face);
+      SendMessage(w,WM_COMMAND,FACTORY_RESET,0);
+      require(strstr(reset_text,"Clear") && (strstr(reset_text,"programs")!=NULL)==(i==2) &&
+              (strstr(reset_text,"modules")!=NULL)==(i==2), "reset names only what this model has");
       np_set_changed(app, true);
       require(close_with(w, IDCANCEL) == 1 && IsWindow(w), "Cancel after a change");
       printf("HP-%s: %s\n", faces[i], close_text);
