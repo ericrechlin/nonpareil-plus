@@ -4,7 +4,9 @@
 Resources payload paths, ad-hoc signature, both architectures while universal is possible,
 the fixed DMG name, and the deploy gate refusing to publish when a stubbed check fails."""
 import json
+import os
 import plistlib
+import re
 import stat
 import subprocess
 import sys
@@ -17,6 +19,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import macos_deploy as deploy  # noqa: E402
 import package_macos as pm  # noqa: E402
 from native_version import version_pair  # noqa: E402
+from package_native import user_documents  # noqa: E402
+from package_times import PackageTimes  # noqa: E402
 
 failures = 0
 
@@ -86,6 +90,70 @@ with tempfile.TemporaryDirectory() as tmp:
           'models.json holds only the card collections, in their order')
     check('faceplates/variants.txt' in files and 'faceplates/x-adaptive/x.kml' in files,
           'the faces come with their folders and variants.txt')
+
+# The README and guides of the Windows and Linux packages, and every link in them leads to a file of the package.
+guides = user_documents(ROOT)
+check({name: files.get(name) for name in guides} == guides, 'the package has the user README and its guides')
+for name, source in files.items():
+    if name in guides and source == guides[name]:
+        for link in re.findall(r'\]\(([^)#]+)[^)]*\)', source.read_text(encoding='utf-8')):
+            if '://' not in link:
+                target = os.path.normpath(os.path.join(os.path.dirname(name), link))
+                check(target in files, f'{name}: {link} is not in the package')
+check(b'nonpareil-plus.dmg' in guides['README.md'].read_bytes(), 'the user README says how to install the DMG')
+
+# Each file in the app has the time of its own last change, a Qt file that of the kit, and the disk image's copy keeps them.
+sources = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+if sources:
+    epochs = {path: 1600000000 + number for number, path in enumerate(sources)}
+
+    def fake_iconset(command, **kwargs):
+        (Path(command[command.index('--out') + 1]) / pm.ICON_FILE).write_bytes(b'icns')
+        return Result(0)
+
+    class Result:
+        def __init__(self, code):
+            self.returncode = code
+
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        (work / 'program').write_bytes(b'program')
+        kit = work / 'kit'
+        library = Path('QtCore.framework/Versions/A/QtCore')
+        (kit / 'lib' / library).parent.mkdir(parents=True)
+        (kit / 'lib' / library).write_bytes(b'qt')
+        os.utime(kit / 'lib' / library, (1500000000, 1500000000))
+        staged = {name: source for name, source in files.items() if name in guides or name in ('models.json', 'Qt-notice.txt')}
+        with patch.object(pm, 'check_exe'), patch.object(pm.subprocess, 'run', fake_iconset):
+            app = pm.assemble_app(work / 'program', staged, work / 'Nonpareil+.app')
+        copied = app / 'Contents' / 'Frameworks' / library
+        copied.parent.mkdir(parents=True)
+        copied.write_bytes(b'qt, signed')
+        (app / 'Contents' / 'Frameworks' / 'QtCore.framework' / 'QtCore').symlink_to('Versions/A/QtCore')
+        (app / 'Contents' / '_CodeSignature').mkdir()
+        (app / 'Contents' / '_CodeSignature' / 'CodeResources').write_bytes(b'seal')
+        times = PackageTimes(ROOT, epochs=epochs)
+        pm.stamp_app(app, staged, times, kit, 1700000000)
+        copy = work / 'stage' / app.name
+        pm.shutil.copytree(app, copy, symlinks=True)
+        for tree in (app, copy):
+            seen = {path.relative_to(tree / 'Contents').as_posix(): int(path.lstat().st_mtime)
+                    for path in tree.rglob('*') if path.is_symlink() or path.is_file()}
+            expected = {f'Resources/{name}': epochs['doc/package/' + name] for name in guides}
+            expected.update({
+                'Resources/Qt-notice.txt': epochs['tools/package_macos.py'],
+                'Resources/models.json': epochs[times.origin('models.json', 'linux')],
+                'Resources/Nonpareil+.icns': max(epochs['native/macos/icon.png'], epochs['tools/macos_iconset.py']),
+                'Info.plist': max(epochs['VERSION'], epochs['tools/package_macos.py']),
+                'PkgInfo': epochs['tools/package_macos.py'],
+                'MacOS/nonpareil-plus': epochs[times.program('macos')],
+                'Frameworks/' + library.as_posix(): 1500000000,
+                'Frameworks/QtCore.framework/QtCore': 1700000000,
+                '_CodeSignature/CodeResources': 1700000000})
+            check(seen == expected, f'times in {tree}: {sorted(set(seen.items()) ^ set(expected.items()))}')
+            check(int((tree / 'Contents/Resources/doc').stat().st_mtime) ==
+                  max(epochs['doc/package/' + name] for name in guides if name.startswith('doc/')),
+                  'a folder has the newest time in it')
 
 # Check the bundle inventory even on a machine without the Apple tools.
 with tempfile.TemporaryDirectory() as tmp:

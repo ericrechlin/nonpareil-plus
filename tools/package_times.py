@@ -84,8 +84,10 @@ class PackageTimes:
         return max(sorted(set(map(str, paths))), key=self.epochs.__getitem__)
 
     def program(self, kind):
-        """The newest source of a compiled program: 'win64', 'web', 'android', 'linux' or 'lite'. The native
-        files of the other systems do not count; the Linux program shares headers with the Windows one and has two fonts in it."""
+        """The newest source of a compiled program: 'win64', 'web', 'android', 'linux', 'macos' or 'lite'. The native
+        files of the other systems do not count; the Qt program (Linux and macOS) shares headers with the Windows one and has two fonts in it."""
+        if kind == 'macos':
+            kind = 'linux'
         if kind not in self.programs:
             foreign = {'win64': r'qt/|web|\w*android', 'web': r'qt/|win32|\w*android|\w*windows',
                        'android': r'qt/|win32|web|\w*windows',
@@ -276,7 +278,7 @@ class PackageTimes:
             return self.notice_sources[name]
         if name in WEB_SDK:
             return 'CMakeLists.txt'
-        if kind in ('win64', 'linux') and 'doc/package/' + name in self.epochs:
+        if kind in ('win64', 'linux', 'macos') and 'doc/package/' + name in self.epochs:
             return 'doc/package/' + name
         if name in ('LICENSES/index.html', 'LICENSES/catalog.tsv', 'LICENSES/CC-BY-SA-2.5-display.txt'):
             return 'tools/release_notices.py'
@@ -288,19 +290,19 @@ class PackageTimes:
             'favicon.ico': 'native/nonpareil.ico',
             'icon-192.png': 'native/icons/192.png',
             'icon-512.png': 'native/icons/512.png',
-            'Qt-notice.txt': 'tools/package_linux.py',
+            'Qt-notice.txt': f'tools/package_{"macos" if kind == "macos" else "linux"}.py',
             'AppImage-notice.txt': 'tools/package_linux.py',
         }
         if name == 'models.json':
-            if kind in ('win64', 'linux'):
+            if kind in ('win64', 'linux', 'macos'):
                 # The bundled IDs follow the collection manifest directories.
                 manifests = [p for p in self.epochs if re.fullmatch(r'pacs/[^/]+/manifest\.xml', p)]
                 return self.newest(['tools/runtime_layout.py', 'tools/card_pac_assets.py', *manifests])
             return self.newest(['tools/runtime_layout.py', 'tools/prepare_models.py', 'tools/package_web.py'])
         if name == 'nonpareil.exe':
             return self.program('win64')
-        if kind == 'linux' and name == 'nonpareil-plus':
-            return self.program('linux')
+        if kind in ('linux', 'macos') and name == 'nonpareil-plus':
+            return self.program(kind)
         if name in ('nonpareil_js.js', 'nonpareil_js.wasm'):
             return self.program('web')
         if name in aliases:
