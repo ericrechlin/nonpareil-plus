@@ -179,7 +179,7 @@ function useCurrentCard() {
 function fitCardLabels() {
   const first = cardList.options[0];
   if (!first || !cardList.clientWidth) return;
-  const style = getComputedStyle(first);
+  const style = surface.getComputedStyle(first);
   cardLabelMeasure.font = style.font;
   // Native list boxes can draw an overlay scrollbar inside the options' width.
   const width = first.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 18;
@@ -207,7 +207,7 @@ function fitCardLabels() {
   }
 }
 
-new ResizeObserver(fitCardLabels).observe(cardList);
+trackSize(fitCardLabels, cardList);
 
 function refreshCardList() {
   const group = bundledCards?.pacs[Number(cardPacs.value)];

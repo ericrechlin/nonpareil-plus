@@ -2,10 +2,13 @@
 "use strict";
 
 // Run before the browser reads the bundled simulator and its assets.
-const $ = id => document.getElementById(id);
+let surface = window;
+const $ = id => surface.document.getElementById(id);
 const canvas = $("face");
 const viewport = document.querySelector("main");
 const toolbar = $("toolbar"), expandHeader = $("expand-header");
+const onTop = $("on-top");
+onTop.hidden = window !== top || !window.documentPictureInPicture?.requestWindow;
 const stateKey = `nonpareil-lite:v1:${faceSetup.model}:${faceSetup.firmware}:${location.pathname}`;
 
 // An HP-75C is stored packed. Version 1.0 cannot read that and would save over it, hence the name of its own.
@@ -26,7 +29,7 @@ if (saved?.theme === "light" || saved?.theme === "dark")
   document.documentElement.dataset.theme = saved.theme;
 
 function faceFit(width, height, collapsed) {
-  const inset = Math.min(innerWidth, innerHeight) * .007;
+  const inset = Math.min(surface.innerWidth, surface.innerHeight) * .007;
   const availableWidth = Math.max(1, viewport.clientWidth - 2 * inset);
   const availableHeight = Math.max(1, viewport.clientHeight - 2 * inset);
   let scale = Math.min(availableWidth / width, availableHeight / height);

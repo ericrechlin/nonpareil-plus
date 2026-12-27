@@ -163,6 +163,38 @@ def opened_over(browser, file, session, output):
     print(file.stem, 'asks before a state file replaces', newer)
 
 
+def on_top(browser, file):
+    # Exercise both paths even in headless browsers without a floating window.
+    with browser.new_context() as context:
+        page = context.new_page()
+        page.add_init_script("""Object.defineProperty(window, 'documentPictureInPicture', {
+          value: location.hash ? {requestWindow: async () => window.open()} : undefined
+        })""")
+        page.goto(file.resolve().as_uri())
+        wait_for(page, "document.body.dataset.ready === 'true'", 60)
+        pin = page.get_by_role('button', name='On top', exact=True)
+        assert not pin.is_visible()
+        page.evaluate("location.hash = 'supported'")
+        load(page)
+        assert pin.is_visible() and pin.get_attribute('title') == 'On top'
+        assert pin.locator('svg').is_visible()
+        page.evaluate("() => { window.original = [canvas, engine]; }")
+        with page.expect_popup() as opened:
+            pin.click()
+        small = opened.value
+        small.click('#programs-link')
+        small.fill('#program-text', 'UNFINISHED')
+        small.click('#program-close')
+        small.wait_for_selector('#confirm:modal')
+        assert page.evaluate("!dispatchEvent(new Event('beforeunload', {cancelable:true}))")
+        small.close()
+        page.wait_for_selector('#confirm:modal')
+        page.click('#confirm [value=cancel]')
+        assert page.locator('#program-text').input_value() == 'UNFINISHED'
+        assert page.evaluate("original[0] === document.querySelector('#face') && original[1] === engine")
+        print('On top returned the same calculator and kept the pending edit')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--files', required=True, type=Path)
@@ -172,6 +204,7 @@ def main():
     with zipfile.ZipFile(FIXTURE) as archive, sync_playwright() as playwright:
         sessions = json.loads(archive.read('lite.json'))
         browser = playwright.chromium.launch()
+        on_top(browser, files / '15c.html')
         for model, (session, shown) in sessions.items():
             page = browser.new_context().new_page()
             page.goto((files / (model + '.html')).resolve().as_uri())

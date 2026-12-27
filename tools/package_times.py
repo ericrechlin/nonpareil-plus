@@ -137,7 +137,7 @@ class PackageTimes:
         base = spec.get('base', name.removesuffix('.html'))
         stem = f"{base}-{spec['variant']}" if 'variant' in spec else base
         folder = f'{FACES}/{base}-adaptive/'
-        inputs = [*self.lite_shared, 'web/index.html', self.program('lite'), self.firmware(base, spec.get('firmware', base) + '.ncd'),
+        inputs = [*self.lite_shared, 'web/index.html', 'web/app.js', self.program('lite'), self.firmware(base, spec.get('firmware', base) + '.ncd'),
                   *(folder + stem + suffix for suffix in ('.kml', '.face'))]
         if spec.get('hp75'):
             inputs += [p for p in self.epochs if p.startswith('roms/hp75/')]
