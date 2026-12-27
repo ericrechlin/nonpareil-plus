@@ -56,6 +56,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **HP-65.** When NOPs fill the rest of memory, Insert Step suggests removing the last NOP to make room.
 - **Program Memory and Program Debugger** use the same layout for step numbers, key codes and mnemonics. On Windows the debugger’s title bar and list match Program Memory, and the window and buttons follow display scaling.
 - **Program Debugger** stops at the intended step for Into, Over, Out and To cursor. This fixes stops after calculations on the HP-38C, PSE on the HP-67, 95C and 97, SOLVE and INTEGRATE on the HP-34C, RAN# on the HP-11C and DSZ on the HP-16C.
+- **Internal Debugger on Linux and macOS.** The list of chips updates when you plug in or remove an HP-41 module.
 - **Stack and Registers** shows how the HP-10C, 11C, 12C, 15C, 16C, 34C, 38C, 38E and 41 divide memory between registers and programs. It reports free space except on the 10C, 12C, 38C and 38E, which fill unused steps with GTO 00 and keep no count. Registers used for program steps disappear from the list and stay hidden when you jump to another line.
 - **X at a breakpoint.** Stack and Registers shows X even when the display is blank or the HP-41 is showing another value with VIEW. This also works after reopening a saved breakpoint. X stays visible during blinking errors on the HP-35, 45, 55, 65, 70 and 80. If X can’t be determined during a running LED program, the panel says Unavailable.
 

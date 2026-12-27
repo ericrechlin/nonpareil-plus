@@ -122,7 +122,7 @@ private:
   QTreeWidget *registers_ = nullptr;
   QPlainTextEdit *memory_ = nullptr, *history_ = nullptr, *transfers_ = nullptr, *returns_ = nullptr;
   int origin_ = -1, cursor_ = -1, cursorBank_ = 0, scope_ = 0;
-  QString version_, position_, rendered_;
+  QString version_, position_, rendered_, chipReport_;
   unsigned long sim_ = 0;
 };
 }  // namespace npq

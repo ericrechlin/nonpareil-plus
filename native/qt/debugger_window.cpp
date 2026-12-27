@@ -313,9 +313,25 @@ void DebuggerWindow::fillCode(bool rebuild) {
 
 void DebuggerWindow::fillRegisters() {
   if (!registers_) return;
+  // A module can add or remove chips without replacing the simulator.
   const QString chips = report(NPQ_DB_CHIPS);
-  if (chips_->count() == 0) {
-    for (const QString &c : chips.split('\n', Qt::SkipEmptyParts)) chips_->addItem(c);
+  if (chips != chipReport_) {
+    chipReport_ = chips;
+    const QSignalBlocker block(chips_);
+    const QString selected = chips_->currentText();
+    const int index = chips_->currentIndex();
+    chips_->clear();
+    chips_->addItems(chips.split('\n', Qt::SkipEmptyParts));
+    const int at = chips_->itemText(index) == selected ? index : chips_->findText(selected);
+    if (at >= 0) chips_->setCurrentIndex(at);
+    else if (index >= 0) {
+      // Never let Write apply a removed chip's edit to the first chip.
+      editValue_->setEnabled(false);
+      editWrite_->setEnabled(false);
+      editLabel_->setText(tr("Select a register or RAM word to edit"));
+    }
+  }
+  if (formats_->count() == 0) {
     const int n = report(NPQ_DB_FORMATS).toInt();
     const QStringList names = {tr("Raw hex"), tr("Nibbles"), tr("Bytes"), tr("BCD fields"), tr("ASCII (HP-41)")};
     for (int i = 0; i < n && i < names.size(); i++) { formats_->addItem(names[i]); memoryFormat_->addItem(names[i]); }
@@ -323,7 +339,6 @@ void DebuggerWindow::fillRegisters() {
   // A refresh every quarter second must not drop the row being edited (nor its text): keep it selected without telling the edit box.
   const QTreeWidgetItem *was = registers_->currentItem();
   const int wasId = was ? was->data(0, Qt::UserRole).toInt() : -1;
-  const QString wasChip = chips_->currentText();
   QSignalBlocker keepEdit(registers_);
   registers_->clear();
   for (const QString &line : report(NPQ_DB_REGISTERS, unsigned(qMax(0, chips_->currentIndex())), formats_->currentIndex(), allRegisters_->isChecked()).split('\n', Qt::SkipEmptyParts)) {
@@ -337,7 +352,6 @@ void DebuggerWindow::fillRegisters() {
   if (wasId >= 0 && editValue_ && editValue_->isEnabled())
     for (int r = 0; r < registers_->topLevelItemCount(); r++)
       if (registers_->topLevelItem(r)->data(0, Qt::UserRole).toInt() == wasId) { registers_->setCurrentItem(registers_->topLevelItem(r)); break; }
-  Q_UNUSED(wasChip);
   registers_->resizeColumnToContents(0);
 }
 
@@ -376,6 +390,8 @@ void DebuggerWindow::calculatorChanged() {
   sim_ = 0;
   state_.clear();
   if (tabs_) {
+    chipReport_.clear();
+    chips_->clear(); formats_->clear(); memoryFormat_->clear();
     editValue_->setEnabled(false);
     editWrite_->setEnabled(false);
     editLabel_->setText(tr("Select a register or RAM word to edit"));
@@ -413,16 +429,13 @@ void DebuggerWindow::refresh() {
     master_->setEnabled(false);
     return;
   }
-  // Another calculator, or a fresh session: forget what the window was showing.
+  // Even a module change can rebuild the simulator. Clear the code here,
+  // but keep the selected chip and format until the calculator changes.
   const unsigned long sim = npq_debug_sim_id(a);
   if (sim != sim_) {
     sim_ = sim;
     origin_ = -1; cursor_ = -1; scope_ = 0;
     position_.clear(); version_.clear(); rendered_.clear();
-    if (chips_) {
-      const QSignalBlocker chip(chips_), format(formats_), memoryFormat(memoryFormat_);
-      chips_->clear(); formats_->clear(); memoryFormat_->clear();
-    }
   }
   const QStringList state = report(NPQ_DB_STATE, 0, cursor_ >= 0 ? 0 : -1, code_->topLevelItemCount() > 0).split('\t');
   if (state.size() < 10) { status_->setText(tr("Debugger unavailable.")); return; }
