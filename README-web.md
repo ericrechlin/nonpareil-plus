@@ -179,9 +179,15 @@ JavaScript frontend.
   and Export All in the Programs tab's Program Memory, DM41 dump
   import/export and V41 LOD import/export — all through the same core code paths as the
   native frontends.
+- **Wand.** On an HP-41, open **Modules**, select **HP 82153A Barcode Wand**
+  and a free port, then click **Plug in**. Click the pen button beside Modules.
+  Click a key, program, function or constant once to scan it. Type to filter
+  the results or scan your entry as **Number**, **ALPHA text** or **Append to ALPHA**.
+  Clearing the field restores your place in the list. See the
+  [Wand guide](doc/native/v41-card-wand.md) for examples.
 - HP-41 module changes keep memory (`doc/native/hp41-module-memory.md`).
-  Load and Upload plug the module into the chosen port; Remove and Move
-  up/down work on that port. Each change goes through the shared port rules
+  Use **Plug in** or **Upload module…** for the chosen port. Use **Unplug**,
+  **Move up** or **Move down** on an installed module. Each change goes through the shared port rules
   and is made with the calculator off, as on a real HP-41. A replace, remove
   or move asks first and says, in the core's words, what it loses (or
   "Nothing in memory is lost."); a plug into an empty port asks only when
