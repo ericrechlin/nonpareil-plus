@@ -583,6 +583,7 @@ static void autosave_own(void) {
   if(autosave_path(path,sizeof path))own_look(path,&session_file);
 }
 static bool autosave_write(const char *path,bool automatic) {
+  paper_keep(app);  /* Shutdown can end here, before the paper timer or WM_DESTROY. */
   char kept[4200]="";bool noted=true;
   autosave_touched|=np_changed(app);
   /* Another window, or the user, can have saved into the session's file since it was written here. */

@@ -26,6 +26,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Desktop backups.** Starting fresh no longer overwrites the previous calculator. Open State and Import HP-41 DM41 Dump keep a copy of the save they replace. Use **File → Open State** to recover it. Nonpareil+ keeps the five most recent `-saved-` backups it made for each calculator. It leaves your own files and copies from 1.0 alone.
 - **New HP-41 Session on Windows.** With no modules installed, you can confirm clearing memory or cancel to keep your work.
 - **Windows.** With Auto Save Files on, choosing the same calculator again saves your last keystrokes before offering to resume. Nonpareil+ keeps the ten most recent automatic saves in a series of resumed sessions. It preserves files you or another window changed and saves from separate fresh starts.
+- **Printer paper on Windows.** Automatic saves keep the latest printout even if Windows shuts down before the next paper save.
 - **Resuming on Windows.** If another program changes the file while you answer Save Changes, Nonpareil+ keeps that file even if its size and date stay the same.
 - **Linux and macOS.** Nonpareil+ resumes the newest save even if the system clock was set back. If another window or a different file has replaced a save, Nonpareil+ keeps a separate copy and tells you where to find it at the next start.
 - **Printer paper on Linux and macOS.** Automatic recovery saves now keep the latest printout even if the program stops before the next paper save.
