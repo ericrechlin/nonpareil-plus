@@ -82,6 +82,8 @@ struct np_firmware_files {
   char *original, *skin;
   extra_name *names;
   int count, capacity;
+  const char *builtin[PER];
+  int builtins;
 };
 
 void np_firmware_skin(np_app *a, const char *kml) {
@@ -94,6 +96,8 @@ void np_firmware_skin(np_app *a, const char *kml) {
     a->firmware_files = files;
   }
   /* Search both the calculator and the selected face, once each. */
+  files->builtins = -1;
+  files->count = 0;
   free(files->skin);
   files->skin = NULL;
   size_t prefix = (size_t)(base_of(kml) - kml);
@@ -156,7 +160,12 @@ static void scan_folder(np_app *a, const char *source) {
     extra_name name;
     memcpy(name, entry->d_name, len - 4);
     name[len - 4] = 0;
-    if (!own_name(a->kml->model, name) || !beside(source, name, path, sizeof path) || !regular_file(path)) continue;
+    if (!own_name(a->kml->model, name) || !beside(source, name, path, sizeof path)) continue;
+#ifdef DT_REG
+    if (entry->d_type != DT_REG && (entry->d_type != DT_UNKNOWN || !regular_file(path))) continue;
+#else
+    if (!regular_file(path)) continue;
+#endif
     if (files->count == files->capacity) {
       if (files->capacity > INT_MAX / 2) break;
       int capacity = files->capacity ? files->capacity * 2 : 8;
@@ -227,6 +236,14 @@ static bool present(const char *path) {
     fclose(f);
   return f != NULL;
 }
+static bool listed_file(const char *path) {
+#ifdef DESKTOP_FIRMWARE
+  struct stat info;
+  return !stat(path, &info) && S_ISREG(info.st_mode);
+#else
+  return present(path);
+#endif
+}
 static int family(np_app *a) {
   char name[256];
   stem(original(a), name, sizeof name);
@@ -264,31 +281,38 @@ static int offered(np_app *a, int out[PER]) {
   if (f < 0)
     return 0;
   for (int i = 0; i < PER && firmware[f][i].name; i++)
-    if (sibling(a, firmware[f][i].name, path, sizeof path) && present(path))
+    if (sibling(a, firmware[f][i].name, path, sizeof path) && listed_file(path))
       out[n++] = i;
   return n;
 }
 int np_firmware_count(np_app *a) {
   int list[PER], n = offered(a, list);
 #ifdef DESKTOP_FIRMWARE
-  int extra = scan(a);
-  if (extra) return (n ? n : 1) + extra;
+  struct np_firmware_files *files = a ? a->firmware_files : NULL;
+  if (files) {
+    int extra = scan(a), f = family(a);
+    for (int i = 0; i < n; i++) files->builtin[i] = firmware[f][list[i]].name;
+    /* Keep the original available if the running custom file was removed. */
+    if (f < 0 && (extra || own_name(a->kml->model, np_firmware_current(a))))
+      files->builtin[n++] = a->kml->model;
+    files->builtins = n;
+    return n + extra;
+  }
 #endif
   return n;
 }
 const char *np_firmware_name(np_app *a, int i) {
-  int list[PER], n = offered(a, list);
   if (i < 0) return NULL;
-  if (i < n) return firmware[family(a)][list[i]].name;
 #ifdef DESKTOP_FIRMWARE
   struct np_firmware_files *files = a ? a->firmware_files : NULL;
-  if (files && files->count) {
-    if (!n && !i) return a->kml->model;
-    i -= n ? n : 1;
-    if (i < files->count) return files->names[i];
+  if (files && files->builtins >= 0) {
+    if (i < files->builtins) return files->builtin[i];
+    i -= files->builtins;
+    return i < files->count ? files->names[i] : NULL;
   }
 #endif
-  return NULL;
+  int list[PER], n = offered(a, list);
+  return i < n ? firmware[family(a)][list[i]].name : NULL;
 }
 const char *np_firmware_label(np_app *a, int i) {
   return np_firmware_label_of(np_firmware_name(a, i));

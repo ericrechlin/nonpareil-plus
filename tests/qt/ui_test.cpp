@@ -3917,6 +3917,53 @@ static void checkResetStays(const QString &root) {
   m.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
 }
 
+static void checkFirmwareMenu(const QString &root) {
+  QTemporaryDir folder;
+  CHECK(folder.isValid(), "temporary firmware folder");
+  if (!folder.isValid()) return;
+  for (const QString model : {"10c", "25c"}) {
+    QDir source(root + "/" + model + "-adaptive");
+    for (const QString &name : source.entryList(QDir::Files))
+      CHECK(QFile::copy(source.filePath(name), folder.filePath(name)), "copy %s", qPrintable(name));
+    npq::MainWindow w(root);
+    w.show();
+    if (!w.openDocument(folder.filePath(model + ".kml"))) { CHECK(false, "open firmware fixture"); return; }
+    QMenu *file = w.menu("File");
+    QAction *item = w.action("Firmware");
+    if (!file || !item || !item->menu()) { CHECK(false, "missing File > Firmware"); return; }
+    auto open = [&] {
+      emit file->aboutToShow();
+      return item->isEnabled();
+    };
+    if (model == "10c") {
+      CHECK(!open(), "Firmware enabled without an alternative");
+      QString copy = folder.filePath("10c-test.ncd");
+      CHECK(QFile::copy(folder.filePath("10c.ncd"), copy), "copy 10C firmware");
+      CHECK(open(), "File missed an added 10C firmware");
+      CHECK(QFile::remove(copy), "remove firmware while File is open");
+      emit item->menu()->aboutToShow();
+      CHECK(item->menu()->actions().size() == 2 && item->menu()->actions().last()->text() == "10c-test",
+            "own firmware missing from submenu");
+      CHECK(!open(), "File missed a removed 10C firmware");
+      CHECK(QFile::copy(folder.filePath("10c.ncd"), copy) && open(), "restore own firmware");
+      CHECK(npq_firmware_select(w.face()->app(), "10c-test"), "run own firmware");
+      CHECK(QFile::remove(copy) && open(), "cannot return to the original firmware");
+      emit item->menu()->aboutToShow();
+      CHECK(item->menu()->actions().size() == 1 && item->menu()->actions().first()->text() == "10c",
+            "original firmware missing");
+      w.chooseFirmware("10c", false);
+      CHECK(!open(), "Firmware enabled after switching back");
+    } else {
+      CHECK(npq_firmware_select(w.face()->app(), "25c-lp"), "start LP board");
+      CHECK(QFile::remove(folder.filePath("25c.ncd")), "remove alternate firmware");
+      CHECK(open(), "Firmware disabled while Low Power settings apply");
+      emit item->menu()->aboutToShow();
+      CHECK(w.action("Disable Sleep Mode") && w.action("Show Panamatik Calculator's Keys"), "missing LP settings");
+    }
+    for (const QString &name : QDir(folder.path()).entryList(QDir::Files)) QFile::remove(folder.filePath(name));
+  }
+}
+
 static void checkFirmwareSaves(const QString &root) {
   const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   {   // The LP board can run an HP-25 or an HP-27. Its files still belong to the HP-25C.
@@ -4864,6 +4911,7 @@ int main(int argc, char **argv) {
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-kept-work") {
+    checkFirmwareMenu(root);
     checkSkinKeepsEdits(root);
     checkResetStays(root);
     checkFirmwareSaves(root);
@@ -5623,6 +5671,7 @@ int main(int argc, char **argv) {
       if (!adaptive.isEmpty()) { checkLateRestore(root, adaptive); checkFreeResize(root, adaptive); }
       checkSkinKeepsEdits(root);
       checkResetStays(root);
+      checkFirmwareMenu(root);
       checkFirmwareSaves(root);
       checkTypedTextKept(root);
       checkWand(root);
@@ -6804,6 +6853,8 @@ int main(int argc, char **argv) {
       CHECK(firmware && firmware->menu(), "File > Firmware is missing");
       if (firmware && firmware->menu()) {
         CHECK(firmware->menu()->isEmpty(), "Firmware was filled before the submenu opened");
+        emit fw.menu("File")->aboutToShow();
+        CHECK(firmware->isEnabled(), "HP-15C firmware disabled");
         emit firmware->menu()->aboutToShow();
         QStringList names;
         for (QAction *a : firmware->menu()->actions()) names << a->text();
@@ -6814,6 +6865,8 @@ int main(int argc, char **argv) {
         const QString before = QString::fromUtf8(npq_firmware_current(fw.face()->app()));
         fw.chooseFirmware(before == "15c-ce" ? "15c" : "15c-ce", false);
         CHECK(QString::fromUtf8(npq_firmware_current(fw.face()->app())) != before, "the firmware did not change");
+        emit fw.menu("File")->aboutToShow();
+        CHECK(firmware->isEnabled(), "HP-15C firmware disabled after switch");
         emit firmware->menu()->aboutToShow();
         int marked = 0;
         for (QAction *a : firmware->menu()->actions()) if (a->isChecked()) marked++;

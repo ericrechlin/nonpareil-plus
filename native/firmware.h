@@ -48,11 +48,10 @@ void np_firmware_skin(np_app *a, const char *kml);
 void np_firmware_free(np_app *a);
 bool np_firmware_compatible(np_app *a, sim_t *next);
 
-/* Number of firmware the open calculator can switch between (0 or 1: none to
-   choose), and the i-th one's name and the label the user sees. */
 /* Select a skin's preferred NCD when that firmware is available. */
 void np_firmware_default_for_skin(np_app *a);
-/* Refresh the menu. Extra names stay valid until the next refresh. */
+/* Refresh the list when File opens. On desktop, names stay in that order
+   until the next refresh. A single entry can be the way back to stock. */
 int np_firmware_count(np_app *a);
 const char *np_firmware_name(np_app *a, int i);
 const char *np_firmware_label(np_app *a, int i);

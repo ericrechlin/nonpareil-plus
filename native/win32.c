@@ -1652,20 +1652,18 @@ static void recent_open(HWND w,const char *entry) {
 }
 
 /* Dialect preference lives in Settings; architecture fallback is shared-core policy. */
-/* File > Firmware (the Q2; it stays in the File menu): the open
-   model's firmware, the running one checked; one entry for a model with a
-   single firmware. */
+/* File takes the list once. The submenu and its commands use the same names. */
+static int firmware_choices;
 static void firmware_refresh(void) {
   while(GetMenuItemCount(firmware_menu)>0)DeleteMenu(firmware_menu,0,MF_BYPOSITION);
-  int n=app?np_firmware_count(app):0;
-  if(n<2) {AppendMenuA(firmware_menu,MF_STRING|MF_GRAYED,FIRMWARE_ITEM,"This calculator has one firmware");return;}
+  if(!app)return;
   const char *now=np_firmware_current(app);
-  for(int i=0;i<n;i++)
+  for(int i=0;i<firmware_choices;i++)
     AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_ITEM,np_firmware_label(app,i));
   /* Panamatik's calculators can be kept from sleeping; one
      setting for all of them, offered while one runs. */
   if(np_lp_present(app->sim)) {
-    AppendMenuA(firmware_menu,MF_SEPARATOR,0,NULL);
+    if(firmware_choices)AppendMenuA(firmware_menu,MF_SEPARATOR,0,NULL);
     AppendMenuA(firmware_menu,MF_STRING|(np_lp_keep_awake()?MF_CHECKED:0),LP_NO_SLEEP,"Disable Sleep Mode");
     /* The default face shows the keys of the calculator picked on the firmware's menu. */
     AppendMenuA(firmware_menu,MF_STRING|(np_lp_guise()?MF_CHECKED:0),LP_GUISE,"Show Panamatik Calculator's Keys");
@@ -3168,7 +3166,6 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     /* Read Card and Write Card move a program card's contents (.raw) in and out
        of program memory directly, so they work on any HP-41, with or without the 82104A
        (147 had grayed Read Card without it). */
-    /* Firmware discovers custom files only when its submenu opens. */
     {
       int variants=appearance_variant_count(current_pack());
       HMENU top=np_main_menu(w);
@@ -3176,7 +3173,13 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         HMENU parent=GetSubMenu(top,m);
         for(int i=0;parent&&i<GetMenuItemCount(parent);i++) {
           HMENU sub=GetSubMenu(parent,i);
-          if(sub==firmware_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(app?MF_ENABLED:MF_GRAYED));
+          if(sub==firmware_menu && parent==(HMENU)wp) {
+            firmware_choices=app?np_firmware_count(app):0;
+            if(firmware_choices==1 && !strcmp(np_firmware_current(app),np_firmware_name(app,0)))
+              firmware_choices=0;
+            bool enabled=firmware_choices || (app && np_lp_present(app->sim));
+            EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(enabled?MF_ENABLED:MF_GRAYED));
+          }
           if(sub==variant_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(variants>0?MF_ENABLED:MF_GRAYED));
         }
       }

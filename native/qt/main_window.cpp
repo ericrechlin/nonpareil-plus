@@ -943,7 +943,14 @@ void MainWindow::buildFileMenu() {
   needsCalculator_ << skinMenu_->menuAction();
   connect(skinMenu_, &QMenu::aboutToShow, this, [this] { refreshSkinMenus(); });
   firmwareMenu_ = fileMenu_->addMenu(tr("F&irmware"));
-  needsCalculator_ << firmwareMenu_->menuAction();
+  firmwareMenu_->menuAction()->setEnabled(false);
+  connect(fileMenu_, &QMenu::aboutToShow, this, [this] {
+    npq_app *a = face_->app();
+    firmwareChoices_ = a ? npq_firmware_count(a) : 0;
+    if (firmwareChoices_ == 1 && !qstrcmp(npq_firmware_current(a), npq_firmware_name(a, 0)))
+      firmwareChoices_ = 0;
+    firmwareMenu_->menuAction()->setEnabled(firmwareChoices_ || (a && npq_lp_present(a)));
+  });
   connect(firmwareMenu_, &QMenu::aboutToShow, this, [this] { refreshFirmwareMenu(); });
   recentMenu_ = fileMenu_->addMenu(tr("&Recent Calculators"));
   fileMenu_->addSeparator();
@@ -2540,7 +2547,7 @@ void MainWindow::rotate() {
 
 // ---- firmware, Factory Reset, Paste ----
 
-// The marks and entries that belong to one calculator (Compact, Select skin, Variant, Firmware, the printer's mode, the
+// The marks and entries that belong to one calculator (Compact, Select skin, Variant, the printer's mode, the
 // View items for the HP-41 and the HP-75) are read from the calculator that is open every time it changes, not when
 // a menu is next opened, so they never show the calculator that was open before.
 void MainWindow::refreshModelMenus() {
@@ -2556,12 +2563,8 @@ void MainWindow::refreshModelMenus() {
 void MainWindow::refreshFirmwareMenu() {
   firmwareMenu_->clear();
   npq_app *a = face_->app();
-  const int n = a ? npq_firmware_count(a) : 0;
-  if (n < 2) {
-    firmwareMenu_->addAction(tr("This calculator has one firmware"))->setEnabled(false);
-    return;
-  }
-  for (int i = 0; i < n; i++) {
+  if (!a) return;
+  for (int i = 0; i < firmwareChoices_; i++) {
     const QString name = QString::fromUtf8(npq_firmware_name(a, i));
     QString text = QString::fromUtf8(npq_firmware_label(a, i));
     text.replace('&', "&&");
@@ -2571,7 +2574,7 @@ void MainWindow::refreshFirmwareMenu() {
     connect(item, &QAction::triggered, this, [this, name] { chooseFirmware(name); });
   }
   if (npq_lp_present(a)) {   // Panamatik's calculators: one setting for all of them
-    firmwareMenu_->addSeparator();
+    if (firmwareChoices_) firmwareMenu_->addSeparator();
     QAction *sleep = firmwareMenu_->addAction(tr("Disable Sleep Mode"));
     sleep->setCheckable(true);
     sleep->setChecked(npq_lp_keep_awake());
