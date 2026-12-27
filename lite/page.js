@@ -7,8 +7,7 @@ const status = document.querySelector("#status");
 const compact = document.querySelector("#compact");
 const keyboard = document.querySelector("#keyboard");
 const theme = $("theme");
-const singleSidebar = matchMedia("(max-width: 1039px)");
-const overlaySidebar = matchMedia("(max-width: 719px)");
+let singleSidebar, overlaySidebar;
 const sidebars = $("sidebars");
 const openSidebars = [];
 let sidebarPending = false;
@@ -167,7 +166,7 @@ function setIcon() {
 
 function sizeFace(width, height, scale) {
   const [cssWidth, cssHeight] = sizeFaceBox(width, height, scale);
-  const pixels = Math.min(devicePixelRatio, 4096 / Math.max(cssWidth, cssHeight));
+  const pixels = Math.min(surface.devicePixelRatio, 4096 / Math.max(cssWidth, cssHeight));
   engine._lite_resize(Math.max(1, Math.round(cssWidth * pixels)), Math.max(1, Math.round(cssHeight * pixels)));
 }
 
@@ -494,7 +493,7 @@ function hiddenTick() {
 function syncHiddenClock() {
   hiddenClock?.terminate();
   hiddenClock = undefined;
-  if (!document.hidden) return;
+  if (!surface.document.hidden) return;
   try {
     const url = URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 50)"]));
     hiddenClock = new Worker(url);
@@ -503,7 +502,13 @@ function syncHiddenClock() {
   } catch {}
 }
 
-function animate(now) {
+// Frame and event timestamps in a new window have a different time origin.
+let animation;
+function inputTime(event) {
+  return event.timeStamp + (surface.performance.timeOrigin - performance.timeOrigin);
+}
+function animate() {
+  const now = performance.now();
   advanceTo(now);
   draw();
   cards?.tick();
@@ -517,7 +522,7 @@ function animate(now) {
   }
   noticeRunning(now);
   if (dirty && !keys.size && !pointers.size && now - lastEdit > 250) save();
-  requestAnimationFrame(animate);
+  animation = surface.requestAnimationFrame(animate);
 }
 
 function point(event) {
@@ -569,7 +574,7 @@ canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
   event.preventDefault();
   if (paper) return;
-  engine._lite_input_time(event.timeStamp);
+  engine._lite_input_time(inputTime(event));
   const key = engine._lite_pointer(source, x, y, 1);
   changed();
   if (key && event.pointerType === "touch") canvas.ownerDocument.defaultView?.navigator.vibrate?.(8);
@@ -598,13 +603,13 @@ function scancode(event) {
   return namedKeys[event.key];
 }
 
-document.addEventListener("keydown", event => {
-  if (!ready || document.querySelector("dialog[open]") || event.defaultPrevented || event.metaKey ||
+document.body.addEventListener("keydown", event => {
+  if (!ready || surface.document.querySelector("dialog[open]") || event.defaultPrevented || event.metaKey ||
       event.target.isContentEditable || event.target.closest?.("button, input, a, select, textarea, aside") ||
       (!hp75 && (event.ctrlKey || event.altKey) && !event.getModifierState("AltGraph"))) return;
   if (event.target === canvas) canvas.classList.remove("pointer-focus");
-  if (event.key === "Tab" && document.activeElement !== canvas) return;
-  if (event.key === "Escape" && (!hp75 || event.shiftKey) && document.activeElement === canvas) {
+  if (event.key === "Tab" && surface.document.activeElement !== canvas) return;
+  if (event.key === "Escape" && (!hp75 || event.shiftKey) && surface.document.activeElement === canvas) {
     (preferences.collapsed ? expandHeader : $(hp75 ? "hp75-link" : "stack-link")).focus();
     event.preventDefault();
     return;
@@ -617,12 +622,12 @@ document.addEventListener("keydown", event => {
   let source = 1;
   while (used.has(source)) source++;
   keys.set(event.code, {source, code});
-  engine._lite_input_time(event.timeStamp);
+  engine._lite_input_time(inputTime(event));
   engine._lite_key(source, code, 1);
   changed();
 });
 
-document.addEventListener("keyup", event => {
+document.body.addEventListener("keyup", event => {
   const key = keys.get(event.code);
   if (!key) return;
   keys.delete(event.code);
@@ -649,21 +654,20 @@ function checkpoint() {
   }
 }
 
-window.addEventListener("blur", releaseInputs);
 // Ctrl+C and Ctrl+V (Cmd on a Mac) are the browser's own copy and paste events, which ask for no
 // permission. Text fields and open dialogs keep them.
-const clipboardIsForCalculator = event => ready && !document.querySelector("dialog[open]") &&
+const clipboardIsForCalculator = event => ready && !surface.document.querySelector("dialog[open]") &&
   !event.target?.isContentEditable && !event.target?.closest?.("input, textarea, select");
 // The display as a value, as Windows' Ctrl+C; selected text on the page is copied as always.
-document.addEventListener("copy", event => {
-  if (!clipboardIsForCalculator(event) || String(document.getSelection())) return;
+document.body.addEventListener("copy", event => {
+  if (!clipboardIsForCalculator(event) || String(surface.document.getSelection())) return;
   const value = call("copy_value", "string");
   pasteNotice(value ? "" : "The display is blank. Nothing was copied.");
   if (!value) return;
   event.clipboardData.setData("text/plain", value);
   event.preventDefault();
 });
-document.addEventListener("paste", event => {
+document.body.addEventListener("paste", event => {
   if (!clipboardIsForCalculator(event)) return;
   const clipboard = event.clipboardData?.getData("text/plain");
   const text = hp75 ? clipboard : clipboard?.trim();
@@ -693,8 +697,7 @@ window.addEventListener("pagehide", () => {
 });
 window.addEventListener("pageshow", () => { pageClosing = savedForClose = false; });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && !pageClosing) checkpoint();
-  if (ready) syncHiddenClock();
+  if (document.hidden && !pageClosing && !savedForClose) checkpoint();
 });
 canvas.addEventListener("blur", releaseInputs);
 
@@ -791,8 +794,10 @@ function refreshStack() {
 
 function applyTheme() {
   const choice = preferences.theme;
-  if (choice === "auto") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = choice;
+  for (const root of new Set([document.documentElement, surface.document.documentElement])) {
+    if (choice === "auto") delete root.dataset.theme;
+    else root.dataset.theme = choice;
+  }
   const label = "Theme: " + choice[0].toUpperCase() + choice.slice(1);
   theme.setAttribute("aria-label", label);
   theme.title = label;
@@ -930,9 +935,9 @@ function setUpAudio(event) {
     // The calculator still works when the browser does not provide audio.
   }
 }
-document.addEventListener("pointerdown", setUpAudio);
-document.addEventListener("click", setUpAudio);
-document.addEventListener("keydown", setUpAudio);
+document.body.addEventListener("pointerdown", setUpAudio);
+document.body.addEventListener("click", setUpAudio);
+document.body.addEventListener("keydown", setUpAudio);
 
 function link(id, action) {
   $(id + "-link").addEventListener("click", event => {
@@ -996,14 +1001,14 @@ function sidebar(id, opened, focusId = id + "-close") {
   });
 }
 
-singleSidebar.addEventListener("change", event => {
+function reduceSidebars(event) {
   if (event.matches && openSidebars.length > 1) {
     const oldest = openSidebars[0];
     // Resizing cannot discard a draft. Keep its editor visible until the user closes it.
     const id = oldest === "programs" && programHasDraft() ? openSidebars[1] : oldest;
-    closeSidebar(id, $(id).contains(document.activeElement));
+    closeSidebar(id, $(id).contains(surface.document.activeElement));
   }
-});
+}
 
 sidebar("stack", refreshStack, null);
 link("settings", () => settings.showModal());
@@ -1277,16 +1282,60 @@ $("state-open").addEventListener("click", async () => {
   }
 });
 
-const observer = new ResizeObserver(() => {
-  document.body.style.setProperty("--header-height", document.querySelector("header").offsetHeight + "px");
+const resizeBindings = [];
+function trackSize(callback, ...elements) {
+  let observer;
+  resizeBindings.push(() => {
+    observer?.disconnect();
+    observer = new surface.ResizeObserver(callback);
+    for (const element of elements) observer.observe(element);
+  });
+}
+trackSize(() => {
+  surface.document.body.style.setProperty("--header-height", toolbar.offsetHeight + "px");
   fit();
-});
-observer.observe(viewport);
-observer.observe(document.querySelector("header"));
+}, viewport, toolbar);
+
+function floatingSize() {
+  const ratio = canvas.width / canvas.height;
+  const width = Math.max(360, Math.min(560, Math.round(600 * ratio)));
+  return {width, height: Math.min(610, Math.round(width / ratio)) + toolbar.offsetHeight + 6};
+}
+
+// The view supplies frames, measurements and input. The original window
+// keeps the emulator, audio, storage and closing handlers for its lifetime.
+let mediaTimer;
+function bindView() {
+  surface.addEventListener("blur", releaseInputs);
+  surface.document.addEventListener("visibilitychange", syncHiddenClock);
+  singleSidebar = surface.matchMedia("(max-width: 1039px)");
+  overlaySidebar = surface.matchMedia("(max-width: 719px)");
+  singleSidebar.addEventListener("change", reduceSidebars);
+  reduceSidebars(singleSidebar);
+  for (const observe of resizeBindings) observe();
+  if (hp75) mediaTimer = surface.setInterval(hp75MediaTimer, 50);
+  applyTheme();
+  fit();
+  syncHiddenClock();
+  animation = surface.requestAnimationFrame(animate);
+}
+
+function moveView(next) {
+  if (next === surface) return;
+  surface.cancelAnimationFrame(animation);
+  surface.removeEventListener("blur", releaseInputs);
+  surface.document.removeEventListener("visibilitychange", syncHiddenClock);
+  singleSidebar.removeEventListener("change", reduceSidebars);
+  if (hp75) surface.clearInterval(mediaTimer);
+  surface = next;
+  if (!pageClosing && !savedForClose) checkpoint();
+  bindView();
+  if (!surface.document.querySelector("dialog[open]")) focusCalculator();
+}
 
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.addEventListener("close", () => {
-    if (!document.querySelector("dialog[open]")) focusCalculator();
+    if (!surface.document.querySelector("dialog[open]")) focusCalculator();
   });
   if ("closedBy" in dialog) {
     dialog.closedBy = "any";
@@ -1375,13 +1424,12 @@ async function start() {
   lastPaper = engine._lite_paper_revision();
   if (hp75) setupHp75();
   ready = true;
-  fit();
+  bindView();
   setIcon();
   finishLoading();
   canvas.inert = false;
   document.body.dataset.ready = "true";
-  requestAnimationFrame(animate);
-  syncHiddenClock();
+  offerFloating(onTop, floatingSize, moveView, notice);
   if (heldBack) offerHeldBack(unopened);
   else if (answered) dirty = true;
 }

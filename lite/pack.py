@@ -671,8 +671,10 @@ def main():
     loading = safe_script(minify(raw_loading, args.terser, "--compress", "--mangle"))
     scripts = {name: (HERE / (name + ".js")).read_text()
                for name in ("page", "programs", "library", "modules", "cards", "rear", "hp75")}
+    app = (ROOT / "web/app.js").read_text()
+    scripts["floating"] = re.search(r"/\* BEGIN FLOATING.*?\n(?=/\* END FLOATING)", app, re.S)[0]
     # An HP-75C is stored packed as on the website.
-    scripts["hp75"] += re.search(r"/\* BEGIN PACKED STATE.*?/\* END PACKED STATE \*/\n", (ROOT / "web/app.js").read_text(), re.S)[0]
+    scripts["hp75"] += re.search(r"/\* BEGIN PACKED STATE.*?/\* END PACKED STATE \*/\n", app, re.S)[0]
     fragments = {name: (HERE / (name + ".html")).read_text()
                  for name in ("program-button", "programs", "module-button", "modules", "card-button", "rear-button", "rear", "hp75-button", "hp75")}
     module_panel, module_dialog = fragments["modules"].split('<dialog id="missing"', 1)
@@ -743,7 +745,7 @@ def main():
                 assets["rear"], sizes["rear_label"] = encode_engine(archive, "rear label")
             page_key = has_programs, has_library, has_modules, bundled_cards, has_rear, hp75
             if page_key not in page_variants:
-                included = ["page"] + [name for name, show in
+                included = ["page", "floating"] + [name for name, show in
                     zip(("programs", "library", "modules", "cards", "rear", "hp75"), page_key) if show]
                 raw_page = "\n".join(scripts[name] for name in included)
                 page_variants[page_key] = len(raw_page.encode()), minify(raw_page, args.terser, "--compress", "--mangle")

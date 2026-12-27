@@ -277,7 +277,7 @@ async function saveHp75Media(closing = false) {
 }
 // Save as soon as the HP-75 pauses its writing; while it never does, every 750 ms.
 function hp75MediaTimer() {
-  if (!document.hidden && call("hp75_doslink_error", "number")) {
+  if (!surface.document.hidden && call("hp75_doslink_error", "number")) {
     const message = "DOSLINK could not write the complete output file. Reset its pointers and send again.";
     hp75Notice(message);
     notice(message);
@@ -567,7 +567,6 @@ function setupHp75() {
     refreshDos();
     if (!$("hp75").hidden) hp75ListFiles();
   };
-  setInterval(hp75MediaTimer, 50);
   // Firefox may interrupt pagehide while saving the calculator. Keep the
   // disc and the calculator together before that, if the browser lets us.
   window.addEventListener("beforeunload", () => {

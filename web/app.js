@@ -952,6 +952,60 @@ function sessionValue(state, packs = false) {
   return packed ? asciiJson({packed, modules}) : JSON.stringify({state: sessionBase64(state), modules});
 }
 
+/* BEGIN FLOATING: shared with Lite pages */
+// Move the live page, never load a second copy. The opener owns the scripts,
+// downloads and saved state. The adapter binds the view to its current window.
+function offerFloating(button, size, move, report) {
+  if (button.hidden) return;
+  const body = document.body;
+  button.disabled = false;
+  button.onclick = async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    const parked = document.createElement("body");
+    const back = document.createElement("button");
+    back.textContent = "Return calculator to this tab";
+    parked.style.cssText = "display:grid;grid-template:auto auto/auto;place-content:center;gap:.75rem;text-align:center";
+    parked.append(back, "Closing this tab also closes the calculator.");
+    let child;
+    function restore() {
+      button.hidden = button.disabled = false;
+      if (!parked.isConnected) return;
+      // Adoption drops the top layer. Reopen dialogs in order without
+      // resolving pending questions or throwing away edits.
+      const dialogs = [...body.querySelectorAll("dialog")].filter(d => d.open);
+      parked.replaceWith(body);
+      for (const dialog of dialogs) {
+        dialog.removeAttribute("open");
+        dialog.showModal();
+      }
+      move(window);
+    }
+    try {
+      child = await window.documentPictureInPicture.requestWindow(size());
+      const dest = child.document;
+      dest.documentElement.lang = document.documentElement.lang;
+      dest.title = document.title;
+      for (const style of document.querySelectorAll("head style"))
+        dest.head.append(style.cloneNode(true));
+      for (const font of document.fonts)
+        if (font.family === "HPprinter") dest.fonts.add(font);
+      child.addEventListener("pagehide", restore, {once: true});
+      back.onclick = () => child.close();
+      button.hidden = true;
+      body.replaceWith(parked);
+      dest.body.replaceWith(body);
+      move(child);
+    } catch (error) {
+      child?.removeEventListener("pagehide", restore);
+      restore();
+      child?.close();
+      report("Cannot open On top. " + error.message);
+    }
+  };
+}
+/* END FLOATING */
+
 /* BEGIN PACKED STATE: lite/pack.py puts this part into the HP-75C's Lite page as well. */
 /* An HP-75C's state file has a line for each byte of its memory, 1.3 million characters. Chromium writes
  * at most about 10 million an hour to the disk, so a session of that size waits there for minutes. Packed,

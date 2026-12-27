@@ -29,7 +29,7 @@ async function renderRear() {
     };
     const landscape = fitLabel(false), portrait = fitLabel(true);
     const best = portrait.width * portrait.height > landscape.width * landscape.height ? portrait : landscape;
-    const dpr = devicePixelRatio || 1;
+    const dpr = surface.devicePixelRatio || 1;
     const width = Math.max(1, Math.floor(best.width * dpr));
     const height = Math.max(1, Math.floor(best.height * dpr));
     const frame = `${+best.portrait}:${width}:${height}:${dpr}`;
@@ -49,4 +49,4 @@ async function renderRear() {
 }
 
 sidebar("rear", renderRear, null);
-new ResizeObserver(renderRear).observe(rearView);
+trackSize(renderRear, rearView);
