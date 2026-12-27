@@ -2479,7 +2479,6 @@ void MainWindow::rotate() {
 void MainWindow::refreshModelMenus() {
   refreshEnabled();
   refreshSkinMenus();
-  refreshFirmwareMenu();
   updateViewExtras();
   if (face_->app() && printerModes_) {
     const int now = npq_printer_mode(face_->app(), -1);
@@ -2495,14 +2494,12 @@ void MainWindow::refreshFirmwareMenu() {
     firmwareMenu_->addAction(tr("This calculator has one firmware"))->setEnabled(false);
     return;
   }
-  auto *group = new QActionGroup(firmwareMenu_);
-  for (int i = 0; i < n && i < 64; i++) {
+  for (int i = 0; i < n; i++) {
     const QString name = QString::fromUtf8(npq_firmware_name(a, i));
     QString text = QString::fromUtf8(npq_firmware_label(a, i));
     text.replace('&', "&&");
     QAction *item = firmwareMenu_->addAction(text);
     item->setCheckable(true);
-    item->setActionGroup(group);
     item->setChecked(name == QString::fromUtf8(npq_firmware_current(a)));
     connect(item, &QAction::triggered, this, [this, name] { chooseFirmware(name); });
   }

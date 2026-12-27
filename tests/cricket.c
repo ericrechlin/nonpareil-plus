@@ -14,6 +14,8 @@
 #include "platform.h"
 #include "audio.h"
 #include "firmware.h"
+#include "user_registers.h"
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -140,6 +142,12 @@ static long al_seconds(np_app *a) {
          (mm & 15) * 60 + (ss >> 4) * 10 + (ss & 15);
 }
 
+static void register_shows(np_app *a, const char *line) {
+  char *fields = np_register_fields(a);
+  ok(fields && strstr(fields, line), line);
+  free(fields);
+}
+
 static void run_ui_tests(const char *kml) {
   np_app *a = np_open(kml);
   if (!a) {
@@ -226,6 +234,7 @@ static void run_ui_tests(const char *kml) {
      "alarm register holds 11:23:00 exactly");
   ok(((ui_reg(a, "dsp") >> 12) & 0xfffffffffULL) == 0x11c23f00bULL,
      "armed display shows 11:23 with the trailing dash");
+  register_shows(a, "R\tAlarm\t11:23:00 (on)\n");
   /* A alone must NOT alter the armed alarm (recalls it for 6.5 s) */
   ui_key(a, 'a');
   ok(ui_reg(a, "alarm_active") == 1 &&
@@ -261,6 +270,8 @@ static void run_ui_tests(const char *kml) {
     np_tick(a, 0.05);
   ok(ui_reg(a, "beep_count") == 1 && ui_reg(a, "alarm_active") == 0,
      "exactly one event at 11:23:00.000 and armed clears");
+  register_shows(a, "R\tAlarm\t11:23:00 (off)\n");
+  register_shows(a, "R\tClock\t11:23:00\n");
   /* same second again and next day: no repeat */
   cricket_set_frozen_clock(a->sim, 11 * 3600.0 + 23 * 60 + 0.5);
   for (int t = 0; t < 4; t++)
@@ -356,10 +367,21 @@ static void run_watch_keys(const char *kml) {
   for(const char*p=seq;*p;p++)ui_key(a,*p);
   ok(ui_reg(a,"sw")==0x1000 && !ui_reg(a,"sw_started") &&
      ui_reg(a,"sw_decrement"),"firmware presets ten-second countdown");
+  register_shows(a, "R\tStopwatch\t00:00:10.00\n");
+  char *mask = np_register_writable(a);
+  ok(mask && !strcmp(mask, "000000"), "watch readings are read-only");
+  free(mask);
+  char reason[100];
+  ok(!np_register_set(a, 'R', "Stopwatch", "5", reason, sizeof reason) && ui_reg(a, "sw") == 0x1000,
+     "Set leaves the countdown intact");
   uint64_t beeps=ui_reg(a,"beep_count");
   unsigned audio_before=np_audio_events();
   ui_key(a,'s');
   for(int i=0;i<120;i++)np_tick(a,0.05);
+  unsigned running = (unsigned)ui_reg(a, "sw");
+  char line[64];
+  snprintf(line, sizeof line, "R\tStopwatch\t00:00:%02x.%02x\n", running >> 8 & 255, running & 255);
+  register_shows(a, line);
   ok(ui_reg(a,"beep_count")==beeps && ui_reg(a,"sw_decrement"),
      "countdown has not expired after seven seconds");
   for(int i=0;i<80;i++)np_tick(a,0.05);
@@ -464,6 +486,7 @@ static void run_firmware(const char *kml) {
   ok(clock >= 16 * 3600 + 15 * 60 && clock < 16 * 3600 + 15 * 60 + 5,
      "patent microcode sets the watch to 4:15 PM");
 
+  register_shows(a, "R\tClock\t16:15:");
   /* a state saved on the patent microcode names it: restored into the skin
    * opened on the production microcode, it brings its own firmware */
   ok(np_state_save(a, "hp01-patent.nst"), "state save on the patent microcode");

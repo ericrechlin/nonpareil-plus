@@ -5431,7 +5431,8 @@ static int calculator_question(HWND w) {
   int boxes = live_boxes, enabled = live_enabled;
   live_answer = IDCANCEL;
   live_open = "build/all-calculators/67-adaptive/67.kml";
-  SendMessage(w, WM_COMMAND, FIRMWARE_BASE + f, 0);
+  firmware_refresh();
+  SendMessage(w, WM_MENUCOMMAND, f, (LPARAM)firmware_menu);
   live_open = NULL;
   live_answer = IDYES;
   printf("firmware question: main window %s, the other calculator %s\n", live_enabled > enabled ? "ENABLED" : "disabled",
