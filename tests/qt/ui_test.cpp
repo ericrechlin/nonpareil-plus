@@ -1669,7 +1669,7 @@ static void checkKept(const QString &root) {
     const QString roll = files.path() + "/roll.paper";
     {
       QFile f(roll);
-      f.open(QIODevice::WriteOnly);
+      CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the roll");
       for (int line = 0; line < 6; line++) {
         QByteArray columns(168, 0);
         for (int x = 0; x < 168; x++) columns[x] = char((x + line) % 3 == 0 ? 0x7e : 0x00);
@@ -2990,7 +2990,7 @@ static void checkHpilDevices(const QString &root) {
   CHECK(core.read_only[0] && QString::fromUtf8(core.disc[0]) == image, "the open HP-75 did not get the write protected image");
   // DOSLINK: a file it reads cannot also be the output, a drive's image cannot be written by it.
   const QString in = dir.filePath("in.txt"), out = dir.filePath("out.txt");
-  QFile(in).open(QIODevice::WriteOnly);
+  CHECK(QFile(in).open(QIODevice::WriteOnly), "cannot prepare DOSLINK input");
   CHECK(h->chooseDosIn(in).isEmpty() && h->dosIn() == in, "DOSLINK input: %s", qPrintable(h->status()));
   CHECK(!h->chooseDosOut(in).isEmpty() && !h->chooseDosOut(image).isEmpty(), "DOSLINK was allowed to write a file it reads or a drive's image");
   CHECK(h->chooseDosOut(out).isEmpty() && h->dosOut() == out, "DOSLINK output: %s", qPrintable(h->status()));
@@ -4891,7 +4891,7 @@ int main(int argc, char **argv) {
               for (int c = 0; c < 6; c++)
                 for (int k = 0; k < 5; k++) columns[line * 168 + c * 7 + 2 + k] = char(eight[k] << shift);
             QFile f(dir97.path() + "/t.paper");
-            f.open(QIODevice::WriteOnly);
+            CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the paper tape");
             f.write(columns);
             f.close();
             npq_paper_file(a97, (dir97.path() + "/t.paper").toUtf8().constData(), false);
@@ -4937,7 +4937,7 @@ int main(int argc, char **argv) {
         const QString roll = files.path() + "/roll.paper";
         {
           QFile f(roll);
-          f.open(QIODevice::WriteOnly);
+          CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the roll");
           for (int line = 0; line < 6; line++) {
             QByteArray columns(168, 0);
             for (int x = 0; x < 168; x++) columns[x] = char((x + line) % 3 == 0 ? 0x7e : 0x00);
@@ -4966,7 +4966,7 @@ int main(int argc, char **argv) {
               for (int c = 0; c < 3; c++)   // three cells of the digit on each line
                 for (int k = 0; k < 5; k++) columns[line * 168 + c * 7 + 2 + k] = char(eight[k] << shift);
             QFile f(files.path() + "/text.paper");
-            f.open(QIODevice::WriteOnly);
+            CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the paper tape");
             f.write(columns);
             f.close();
             npq_paper_file(a, (files.path() + "/text.paper").toUtf8().constData(), false);
