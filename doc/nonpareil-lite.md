@@ -18,12 +18,14 @@ their paper on the calculator.
 
 On the HP-65, HP-67 and HP-97, open **Cards** in the header to browse the
 model’s card pacs, show the drawings above A–E or load the cards. Switch to
-RUN to load or import a card and to W/PRGM to record a new one. The Card
+RUN to load or import a card and to W/PRGM to record a new one. Reading a
+blank card in RUN can erase program steps. Cancel the warning to keep them. The Card
 Library also edits labels and exports cards. The HP-65 uses `.prog` files,
 and the HP-67 and HP-97 use XML.
 
 The HP-41C, HP-41CV and HP-41CX include HP application pacs and selected
-third-party modules.
+third-party modules. The Wand tool is available in the desktop, web and
+Android apps only.
 Choose a port and a module in **Modules** in the header. Lite offers to plug in dependencies
 such as Library 4 when there is room. Saved states using the bundled versions
 open in either Lite or Nonpareil+. An uploaded module travels with the browser

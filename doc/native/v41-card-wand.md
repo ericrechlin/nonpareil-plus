@@ -6,31 +6,48 @@ The wand can occupy any free port. They work together.
 
 ## Scanning
 
-Plug in **HP 82153A Barcode Wand** under Modules and open **Wand**.
-On the web, use the pen beside Modules. On Android, use the side panel
-or open **HP-41 → Wand** for a full page. Only the side panel repeats
-the calculator display.
-The offline Lite pages have no wand.
-Choose a key once to scan it. Try **3**, **0**, **STO**, **0**, **0**,
-then **SIN** in degrees mode. The display shows 0.5 and R00 still holds 30.
+Choose **HP 82153A Barcode Wand** and plug it into a free port.
+The **Wand** command appears only while the module is installed.
 
-Type in **Search, or type your own data** to narrow the tree. Click a
-match once to scan it. To scan the entry itself, use the choices under
-**Scan what you typed as** (on a narrow Android screen, tap **Scan as…**).
-**Number** becomes available for a complete number such as `-2.25E-3`.
-Only **Number** ignores spaces at the start and end of the entry.
-**ALPHA text** replaces the ALPHA register and **Append to ALPHA** adds
-the text at the end. Clear the field to hide these choices and return
-to the full list.
+- **Windows, Linux and macOS.** Install the module under **Tools → HP-41 Modules**.
+  Open **Tools → Wand**.
+- **Web.** Open **Modules**, select the module and port and click **Plug in**.
+  Click the pen button next to Modules to open the Wand panel.
+- **Android.** Install the module under **HP-41 → HP-41 modules**. Choose
+  **HP-41 → Wand**. With the side pane open, the Wand tab repeats the
+  calculator display. With the pane closed, the full page starts with the
+  search field. Tap **Show calculator** to return to the calculator.
+
+Nonpareil-Lite has no Wand tool.
+
+Click or tap a key once to scan it. With the calculator in degrees mode,
+try **3**, **0**, **STO**, **0**, **0**, then **SIN**. The display shows
+0.5 and R00 still holds 30.
+
+Type in **Search, or type your own data** to filter the list. Each edit
+starts at the first match. Clear the field to return to your previous
+place in the full list. Click or tap a match to scan it.
+
+To scan what you typed, choose one of the buttons that appear when you
+type. On a small Android screen, tap **Scan as…** to see the choices.
+
+- **Number** sends a complete number such as `-2.25E-3` to X. This choice
+  stays disabled until the number is valid. It ignores spaces at either end.
+- **ALPHA text** replaces the contents of the ALPHA register.
+- **Append to ALPHA** adds the text to the end of the register.
+
+Both ALPHA choices keep spaces at either end. A text scan can contain up
+to 14 calculator characters.
 
 Scan data when the wand ROM asks for it with WNDDTA or WNDDTX, or send
 a row directly. The calculator displays the ROM's own prompts and errors.
 
 The paper keyboard has numbers, characters, CAT 3 functions and
-non-programmable keys. CAT 1 lists XEQ and GTO for the global labels in
-program memory. In PRGM mode the ROM enters XEQ as a program instruction.
-CAT 2 reads the active pages of installed modules. If two modules share
-an XROM number and function, the unavailable entry is dimmed and names
+non-programmable keys. **My programs** (CAT 1) lists XEQ and GTO for the
+global labels in program memory. In PRGM mode the ROM enters XEQ as a
+program instruction. **Module functions** (CAT 2) lists functions from
+the active pages of installed modules. If two modules share an XROM
+number and function, the unavailable entry is dimmed and names
 the page that takes precedence. A scan checks the page, bank, module
 identity and function against the live catalog again.
 
@@ -40,7 +57,9 @@ is reopened in the same session.
 
 ## Constants
 
-Open **Constants** or search for a name, unit, value or group. In normal
+Open **Constants** for physical constants (CODATA 2022), unit conversion
+factors, mathematical constants and atomic weights (IUPAC 2024).
+You can search by name, unit, value or group. In normal
 Run mode one click sends a numeric data row to X. For a conversion, enter
 the original amount, choose the factor, then multiply. For example,
 **Foot** shows 0.3048 m/ft. Multiply 5 by this factor to get 1.524 m.

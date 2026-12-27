@@ -122,6 +122,12 @@ the Photo and Classic faceplates, 1× is the photograph's own pixels. With the
 title and menu bars hidden, dragging an edge snaps those faceplates to 0.5× and
 to 1×, 1.5×, 2× and so on; the other faces take any size.
 
+On Windows, Linux and macOS, **View → Keep Proportions** is on by default.
+Your choice in 1.0 still applies. On a Default face, hold Ctrl while dragging
+an edge or corner to reverse the setting for that drag. On Linux and macOS,
+the calculator keeps its shape while you drag with Keep Proportions on.
+The window fits the calculator when you stop.
+
 **Compact mode** shows a Default face without its case: just the display, the
 switches, the keys and their legends (and a printing calculator's paper),
 cropped to the innermost panel around them. The case and its plastic border,
@@ -166,12 +172,28 @@ the HP-41 and the HP-15C, are files in the `overlays` folder beside
 `overlays/overlays.xml`. [overlays/README.md](nui/overlays/README.md)
 describes the format (the folder is `nui/overlays` in the source).
 
-Plug in the **HP 82153A Barcode Wand** on an HP-41 to open the **Wand**
-tool on Windows, Linux, Android or the web. One click on a key, function,
-module command, program label or constant scans it. Type in **Search, or
-type your own data** to filter the list or scan your entry as **Number**,
-**ALPHA text** or **Append to ALPHA**. The calculator's wand ROM reads each
-[scan](doc/native/v41-card-wand.md).
+On the HP-65, HP-67 and HP-97, switch to **W/PRGM** to record a program.
+Reading a blank card in **RUN** can erase steps. If a warning appears,
+cancel to keep the program.
+
+On the HP-41, **Read Card** opens a `.raw` program card without a reader
+module. Use **Tools → Read Card** on the desktop or **HP-41 → Read card…**
+on Android. If the last program has no END, you’ll be warned before it’s
+replaced. To keep it, cancel and press **GTO . .** first. You can also
+use **Import** in Program Memory to add a program.
+
+For the **Wand**, plug the **HP 82153A Barcode Wand** into a free HP-41 port.
+
+- On Windows, Linux and macOS, use **Tools → HP-41 Modules**, then **Tools → Wand**.
+- On the web, use **Modules**, then the pen button beside it.
+- On Android, use **HP-41 → HP-41 modules**, then **HP-41 → Wand**. With
+  the side pane closed, the tool fills the screen.
+
+Click or tap a key, function, program or constant once to scan it. Type in
+**Search, or type your own data** to filter the list. To scan the entry
+itself, choose **Number**, **ALPHA text** or **Append to ALPHA**. On a small
+Android screen, tap **Scan as…** for these choices. See the
+[Wand guide](doc/native/v41-card-wand.md) for examples. Lite has no Wand tool.
 
 An HP-41 with the HP-IL module can talk to the Virtual HP-IL programs for
 Windows, such as ILVideo (a video interface) and ILDoslink (file transfer),
@@ -183,9 +205,10 @@ of each program so that they form a loop.
 your own card library.
 
 By default, Windows, Linux and macOS save a calculator you have used when you close
-its window. In Settings, **Auto Save On Exit** switches this off; closing the window
-after a change then asks whether to save it. Opening another calculator or a
-state file after a change asks too, unless **Auto Save Files** is on.
+its window. If you turned off **Auto Save On Exit** in Settings in 1.0, it
+stays off. With this option off, the app asks whether to save changes when
+you close the window. Opening another calculator or a state file after a
+change also prompts you, unless **Auto Save Files** is on.
 
 Saved states preserve calculator memory and firmware
 selection. In the browser, export a state file to keep a portable copy.
@@ -218,9 +241,9 @@ are both off. A new calculator that nobody used is not saved.
 When opening a state would replace a desktop save, look for a backup named
 `MODEL-saved-TIME.nst` in the autosave folder. The five newest backups that this
 version made are kept per model. If starting fresh would overwrite an earlier
-save, or on Linux and macOS a resumed calculator another saved state, the
-program puts it aside as `MODEL-kept-TIME.nst` in the same folder as the
-original and never deletes that copy.
+save, the program keeps it as `MODEL-kept-TIME.nst` in the original folder.
+On Linux and macOS it also does this when resuming one calculator would
+overwrite a different saved state. These copies are kept indefinitely.
 
 **Program Debugger** follows calculator program steps. **Internal Debugger**
 follows firmware instructions. Open either from Tools on Windows, from the
@@ -264,7 +287,7 @@ on Windows and web, a bitmap pac uses one screen pixel per image pixel.
 Pac authors can find the manifest and build instructions in the source tree’s
 `FACEPLATE-PACS.md`.
 
-## Use your own firmware on Windows or Qt
+## Use your own firmware on Windows, Linux or macOS
 
 1. Save your calculator. Switching firmware clears its memory.
 2. Put your modified NCD beside the original in `calculators/<model>/`, or
