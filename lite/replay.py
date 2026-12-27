@@ -458,6 +458,8 @@ def check_programs(page, source, model, output):
     page.locator("#program-close").click()
     capture(page, output, model, "desktop", "discard-program")
     page.locator("#confirm").get_by_role("button", name="Cancel").click()
+    apply = page.locator("#confirm [value=apply]")
+    apply.wait_for(state="detached")
     assert "bad instruction" in area.input_value()
     for valid in (False, True):
         if valid:
@@ -465,10 +467,12 @@ def check_programs(page, source, model, output):
         page.locator("#program-close").click()
         assert page.locator("#confirm button").all_text_contents() == ["Cancel", "Apply", "Discard edits"]
         assert page.locator("#confirm [value=cancel]").evaluate("b => b === document.activeElement")
-        page.locator("#confirm [value=apply]").click()
+        apply.click()
+        apply.wait_for(state="detached")
         if not valid:
             assert area.is_visible() and "bad instruction" in area.input_value()
-    assert page.locator("#programs").is_hidden()
+    page.locator("#programs").wait_for(state="hidden")
+    assert page.locator("#program-status").text_content() == "Program applied."
     page.locator("#programs-link").click()
     accepted = area.input_value()
     assert accepted.strip() and "bad instruction" not in accepted
@@ -499,6 +503,7 @@ def check_programs(page, source, model, output):
     area.fill("another unapplied edit")
     page.locator("#program-close").click()
     page.locator("#confirm-action").click()
+    page.locator("#programs").wait_for(state="hidden")
     page.locator("#programs-link").click()
     assert "another unapplied edit" not in area.input_value()
     assert area.input_value() == accepted

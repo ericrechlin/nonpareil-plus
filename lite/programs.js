@@ -81,8 +81,6 @@ function allowDiscard() {
     confirmChoice("Discard Program Changes?", "Program Memory has unapplied edits.", "Discard Changes");
 }
 
-// Closing the editor alone can apply a program. Opening a state or
-// starting fresh would immediately erase it, so keep allowDiscard separate.
 async function closeProgram() {
   if (!programHasDraft()) return true;
   const apply = document.createElement("button");
