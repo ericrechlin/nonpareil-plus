@@ -29,6 +29,7 @@ static np_resample_cache face_scale_cache,paper_scale_cache;
 #include "headless.h"
 #include "program_editor.h"
 #include "back_diagram.h"
+#include "tool_edits.h"
 #include "win32_tick.h"
 #include "win32_calculators.h"
 #include "skin_switch.h"
@@ -43,7 +44,6 @@ static np_resample_cache face_scale_cache,paper_scale_cache;
 #include "nut_ram.h"
 #include "flag_info.h"
 #include "dis_dialect.h"
-#include "win32_registers.h"
 static void debug_refresh(void);
 static void db_calculator_changed(void);
 static void pd_calculator_changed(void);
@@ -72,6 +72,43 @@ static void breakpoint_refresh(HWND w);
 #include <stdlib.h>
 #include <windowsx.h>
 static np_app *app;
+/* A key on a Panamatik board can switch calculators before the front end
+   gets a vote. Retain an unfinished editor as a read-only window. */
+static char tool_model[64];
+static bool held_draft(HWND w) {
+  return w && GetPropA(w,"NpEarlierTool")!=NULL;
+}
+static BOOL CALLBACK hold_control(HWND w,LPARAM hold) {
+  char name[32];
+  GetClassNameA(w,name,sizeof name);
+  if(!_stricmp(name,"Edit")) {
+    if(hold && !(GetWindowLongA(w,GWL_STYLE)&ES_READONLY)) {
+      SetPropA(w,"NpWritable",(HANDLE)1);
+      SendMessage(w,EM_SETREADONLY,TRUE,0);
+    } else if(!hold && RemovePropA(w,"NpWritable"))SendMessage(w,EM_SETREADONLY,FALSE,0);
+  } else if(hold && !(GetWindowLongA(w,GWL_STYLE)&WS_DISABLED)) {
+    SetPropA(w,"NpEnabled",(HANDLE)1);
+    EnableWindow(w,FALSE);
+  } else if(!hold && RemovePropA(w,"NpEnabled"))EnableWindow(w,TRUE);
+  return TRUE;
+}
+static void hold_tool(HWND w,bool hold) {
+  if(!w||held_draft(w)==hold)return;
+  char title[256];
+  GetWindowTextA(w,title,sizeof title);
+  if(hold) {
+    SetPropA(w,"NpEarlierTool",(HANDLE)1);
+    char label[400];
+    snprintf(label,sizeof label,"%s - Unapplied edits for HP-%s (read only)",title,tool_model);
+    SetWindowTextA(w,label);
+  } else {
+    RemovePropA(w,"NpEarlierTool");
+    char *suffix=strstr(title," - Unapplied edits for HP-");
+    if(suffix){*suffix=0;SetWindowTextA(w,title);}
+  }
+  EnumChildWindows(w,hold_control,hold);
+}
+#include "win32_registers.h"
 static unsigned calculator_number;   /* moves on with every calculator this window opens or closes */
 static HMENU main_menu,known_menu,firmware_menu,skin_menu,variant_menu,view_menu,overlay_menu,speed_menu;
 /* Help > HP Documentation and the menu holding it. */
@@ -81,7 +118,7 @@ static size_t docs_count;
 static bool overlay_menu_shown;
 static np_window_settings window_settings;
 static void select_skin(HWND w, const char *path);
-static bool load_state(HWND w,const char *path,const char *state);
+static bool load_state(HWND w,const char *path,const char *state,const char *original,bool saved,bool *resumed);
 static bool state_open(HWND w,const char *path);
 static HWND settings_window;
 static HANDLE instance_mutex;
@@ -91,7 +128,6 @@ static np_known_calculators known_calculators;
 /* The calculator in front was started new: a file under its autosave name, of the one before it in this session, is not
    its own. The next save renames that file, to MODEL-kept-TIME.nst beside it, and it is never deleted. */
 static bool autosave_not_own;
-static bool checkpoint_made;   /* the calculator in front was saved just now: load_state() does not do it once more */
 static bool autosave_path(char *path,size_t size);
 static void autosave_resumed(const char *state,const char *copy);
 static void autosave_own(void);
@@ -101,6 +137,8 @@ typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;lo
 static char autosave_from[65];
 static bool autosave_touched;
 static bool autosave_checkpoint(HWND w,bool cancellable);
+static bool tools_may_go(HWND w);
+static void follow_calculator(HWND w,bool board);
 static bool changes_may_go(HWND w,bool closing);
 static bool paper_keep(np_app *a);
 static bool paper_may_go(HWND w);
@@ -142,7 +180,7 @@ static void startup_mark(const char *what) {
   fprintf(log,"%6llu ms  %s\n",(unsigned long long)((b.QuadPart-a.QuadPart)/10000),what);fclose(log);
 }
 static void back_remember(void);   /* The Back Label window */
-static void back_follow(HWND owner);
+static void back_follow(void);
 static void back_repaint(void);
 static void rotate_orientation(HWND w);
 /* Rotate Orientation in a maximized window keeps it maximized and fits the other face in it: the
@@ -943,7 +981,7 @@ static void capabilities_menu(HWND w) {
   if (wand_window && !(cap & NP_CAP_HP41_WAND)) DestroyWindow(wand_window);
   np_pl_sync(cap);
   if (np_pm.window && app && strcmp(np_pm.model, np_pm_model()))
-    np_pm_refresh();
+    np_pm_refresh(false);
   else if (np_pm.window && app && app->programs_read != np_pm.programs_read)
     np_pm_memory_changed();
   static int had_calculator=-1;
@@ -1205,6 +1243,7 @@ static LRESULT CALLBACK traceproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         if(IsDlgButtonChecked(w,16)==BST_CHECKED)flags|=NP_TRACE_OPCODE;
         if(IsDlgButtonChecked(w,17)==BST_CHECKED)flags|=NP_TRACE_LABELS;
         if(!np_trace_start_filtered(app,path,append,flags,64u*1024u*1024u,bank,strtoul(lo,NULL,16),strtoul(hi,NULL,16)))MessageBoxA(w,"Cannot start trace. Stop any active trace and check the destination.","Trace",MB_OK|MB_ICONERROR);
+        else for(int id=20;id<=21;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
       }
     } else if(LOWORD(wp)==4)np_trace_stop(app);
     return 0;
@@ -1231,6 +1270,7 @@ static LRESULT CALLBACK stepnproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
       char text[32],*end;GetDlgItemTextA(w,1,text,sizeof text);
       unsigned long n=strtoul(text,&end,10);
       if(!*text||*end||n<1||n>100000){MessageBoxA(w,"Enter 1 through 100000 instructions.","Step count",MB_OK);return 0;}
+      SendDlgItemMessage(w,1,EM_SETMODIFY,FALSE,0);
       unsigned done=np_debug_steps(app,(unsigned)n);paused=true;debug_refresh();
       char result[80];snprintf(result,sizeof result,"Stepped %u instruction(s); paused",done);
       SetDlgItemTextA(w,3,result);
@@ -1296,9 +1336,12 @@ static bool shipped_rom(const char *path,char *rom,size_t size) {
   np_skin_info info;char error[256];
   return np_skin_preflight(path,&info,error,sizeof error)&&np_known_rom(&known_calculators,info.model,rom,size);
 }
-static bool load(HWND w, const char *path) { return load_state(w,path,NULL); }
+static bool load(HWND w, const char *path) { return tools_may_go(w)&&load_state(w,path,NULL,NULL,false,NULL); }
 /* With a state file, the calculator takes the place of the one in front only once it holds that state. */
-static bool load_state(HWND w,const char *path,const char *state) {
+static bool load_state(HWND w,const char *path,const char *state,const char *original,bool saved,bool *resumed) {
+  /* Open State already asked about changes. Resume has a copy so its original
+     filename remains available for finding modules beside the saved state. */
+  const bool opening=state&&!original;
   clipboard_cancel(w,false);
   np_app *next = np_open(path);
   if(!next){char rom[4096];if(shipped_rom(path,rom,sizeof rom))next=np_open_rom(path,rom);}
@@ -1310,40 +1353,50 @@ static bool load_state(HWND w,const char *path,const char *state) {
   }
   char notice[1024]="";
   if(state) {
-    bool ok=np_state_restore(next,state);
+    bool ok=np_state_restore_copy(next,state,original?original:state);
     snprintf(notice,sizeof notice,"%s",np_state_notice());
     if(!ok) {
       np_close(next);
+      if(original&&resumed){
+        // Only Choose Calculator and Recent try an automatic recovery.
+        // A failed restore may have touched the candidate. Start over with
+        // a clean instance and leave the saved file for autosave_write to keep.
+        const unsigned before=calculator_number;
+        *resumed=false;
+        char message[1200];
+        snprintf(message,sizeof message,"Cannot restore the saved state. %s\n\n"
+                 "The file will be kept. A new calculator will start instead.",
+                 *notice?notice:"Check the calculator model, file and module paths.");
+        MessageBoxA(w,message,"Choose Calculator",MB_OK|MB_ICONWARNING);
+        return before==calculator_number && load_state(w,path,NULL,NULL,saved,NULL);
+      }
       MessageBoxA(w,*notice?notice:"Cannot restore this state. Check the calculator model, file and module paths.",
                   "Restore state",MB_OK|MB_ICONERROR);
       return false;
     }
     np_set_saved(next);
   }
-  if((!checkpoint_made&&!autosave_checkpoint(w,true))||!changes_may_go(w,false)||!paper_may_go(w)){np_close(next);return false;}
+  if((!saved&&!autosave_checkpoint(w,true))||(!opening&&!changes_may_go(w,false))||!paper_may_go(w)){
+    np_close(next);return false;
+  }
   np_resample_free(&face_scale_cache);np_resample_free(&paper_scale_cache);
-  np_win32_program_memory_close();
   back_remember();
   paper_keep(app);
   np_close(app);
   np_audio_silence();
   snprintf(current_skin,sizeof current_skin,"%s",path);
-  app = next;autosave_from[0]=0;autosave_not_own=!state;   /* with a state file, replaced_keep has a copy */
-  if(state)autosave_own();
-  calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();
+  app = next;autosave_from[0]=0;autosave_not_own=!opening;
+  if(opening)autosave_own();   /* Open State has already kept the replaced file. */
+  if(original&&!*notice)autosave_resumed(original,state);
+  paper_app_seen=NULL;
   paper_resume(app);
-  back_follow(w);
-  if(IsWindow(breakpoint_window)) {
-    SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
-    breakpoint_refresh(breakpoint_window);
-  }
   turbo_f12=false;
   selected_speed=speed_load(app->kml->model);
   np_set_speed(app,selected_speed);speed_menu_sync(w);
   paused = state&&!sim_running(app->sim);
   cm_notice_until=np_continuous_memory_note(app->kml->model)?GetTickCount64()+15000:0;
   CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
-  np_set_model_caption(w, app);model_icons(w);db_calculator_changed();
+  np_set_model_caption(w, app);model_icons(w);follow_calculator(w,false);
   orientation_apply();magnify_apply(w);compact_apply(w);
   fit_scale(w,0);
   InvalidateRect(w, NULL, FALSE);
@@ -1359,6 +1412,7 @@ static bool load_state(HWND w,const char *path,const char *state) {
    calculator's autosave may be the very file that would be resumed. */
 static const np_known_calculator *variant_entry(const np_known_calculators *catalog,const char *model);
 static bool known_open(HWND w,const np_known_calculator *item) {
+  if(!tools_may_go(w))return false;
   unsigned policy=window_settings.flags&(NP_WS_KNOWN_RESUME|NP_WS_KNOWN_FRESH);
   char state[4096];FILETIME when={0};bool autosaved=false,resume=false;
   /* The same calculator again: it is saved first, so that this is what the question offers, and only once. */
@@ -1374,7 +1428,7 @@ static bool known_open(HWND w,const np_known_calculator *item) {
                "Yes: resume it.  No: start a new calculator.\n(Settings > General > Choose Calculator can make this automatic.)",
                item->title,name,autosaved?"Recovery autosave":"Your saved state",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute);
       int answer=MessageBoxA(w,message,"Choose Calculator",MB_YESNOCANCEL|MB_ICONQUESTION);
-      if(answer==IDCANCEL)return false;
+      if(answer==IDCANCEL||before!=calculator_number)return false;
       resume=answer==IDYES;
     }
   }
@@ -1385,29 +1439,12 @@ static bool known_open(HWND w,const np_known_calculator *item) {
     MessageBoxA(w,"Cannot read the saved state. A new calculator is started instead.","Choose Calculator",MB_OK|MB_ICONWARNING);
     resume=false;copy[0]=0;
   }
-  checkpoint_made=again&&before==calculator_number;
-  bool loaded=load(w,item->path);
-  checkpoint_made=false;
+  bool loaded=load_state(w,item->path,resume?copy:NULL,resume?state:NULL,again,&resume);
   if(resume&&loaded) {
-    np_release(app);
-    if(np_state_restore_copy(app,copy,state)) {
-      /* The calculator before it may have been saved to the same file since: that is not what was opened. */
-      char own[4096];
-      if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
-         !CompareFileTime(&data.ftLastWriteTime,&when)){autosave_not_own=false;autosave_own();}
-      if(!*np_state_notice())autosave_resumed(state,copy);   /* with something left out, the file has more than the calculator */
-      np_set_saved(app);
-      np_cl_clear_active();np_win32_registers_changed();pd_calculator_changed();paused=!sim_running(app->sim);
-      CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
-      debug_refresh();InvalidateRect(w,NULL,FALSE);
-      state_notice(w,"Choose Calculator");
-    } else {
-      const char *why=np_state_notice();
-      char message[760];
-      snprintf(message,sizeof message,"The saved state could not be restored. %s A new calculator was started.",
-               *why?why:"Check the model, file and module paths.");
-      MessageBoxA(w,message,"Choose Calculator",MB_OK|MB_ICONWARNING);
-    }
+    /* A newer autosave under this name belongs to the calculator left behind. */
+    char own[4096];
+    if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
+       !CompareFileTime(&data.ftLastWriteTime,&when)){autosave_not_own=false;autosave_own();}
   }
   if(copy[0])DeleteFileA(copy);
   return loaded;
@@ -1569,28 +1606,23 @@ static void load_lod(HWND w, const char *document) {
                    "The current calculator was preserved.", np_hp41_lod_error(), *np_hp41_lod_error() ? "\n" : "");
     MessageBoxA(w, why, "V41 configuration", MB_ICONERROR);
   } else {
-    if(!autosave_checkpoint(w,true)||!changes_may_go(w,false)||!paper_may_go(w)){np_close(candidate);return;}
+    if(!tools_may_go(w)||!autosave_checkpoint(w,true)||!changes_may_go(w,false)||!paper_may_go(w)){np_close(candidate);return;}
     snprintf(current_skin,sizeof current_skin,"%s",skin);
     np_resample_free(&face_scale_cache);np_resample_free(&paper_scale_cache);
-    np_win32_program_memory_close();
     back_remember();
     paper_keep(app);
     np_close(app);
     np_audio_silence();
     np_set_changed(candidate,false);   /* as its file has it */
-    app = candidate;autosave_from[0]=0;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
+    app = candidate;autosave_from[0]=0;autosave_not_own=true;paper_app_seen=NULL;
     paper_resume(app);
-    if(IsWindow(breakpoint_window)) {
-      SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
-      breakpoint_refresh(breakpoint_window);
-    }
     turbo_f12=false;
     selected_speed = speed_load(app->kml->model);
     np_set_speed(app, selected_speed);
     speed_menu_sync(w);
     paused = !sim_running(app->sim);
     CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
-    np_set_model_caption(w, app);model_icons(w);db_calculator_changed();
+    np_set_model_caption(w, app);model_icons(w);follow_calculator(w,false);
     orientation_apply();magnify_apply(w);compact_apply(w);
     fit_scale(w,0);
     InvalidateRect(w, NULL, FALSE);
@@ -1738,10 +1770,9 @@ static void firmware_apply(HWND w,const char *name,bool confirm) {
   snprintf(message,sizeof message,"Switch to %s?\n\nThis clears the calculator's memory (as a battery change) and starts it afresh.",np_firmware_label_of(name));
   if(confirm && MessageBoxA(w,message,"Firmware",MB_OKCANCEL|MB_ICONQUESTION)!=IDOK)return;
   clipboard_cancel(w,false);
-  if(!autosave_checkpoint(w,true))return;
+  if(!tools_may_go(w)||!autosave_checkpoint(w,true))return;
   if(!np_firmware_select(app,name)) {MessageBoxA(w,"The firmware could not be loaded. Nothing changed.","Firmware",MB_ICONERROR);return;}
-  np_win32_program_memory_close();
-  db_calculator_changed();
+  follow_calculator(w,false);
   paused=!sim_running(app->sim);
   CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
   last_tick=GetTickCount64();
@@ -2008,17 +2039,12 @@ static void back_open(HWND owner) {
 static void back_repaint(void) {
   if(IsWindow(back_window))InvalidateRect(back_window,NULL,FALSE);
 }
-/* The calculator now shows another model (File > Choose Calculator, Open, a
-   V41 import): the window follows with the new label, at that model's
-   remembered size and position or where it opens by default, or closes when
-   the model has no back label. The model left has been remembered first. */
-static void back_follow(HWND owner) {
+/* Remembered bounds are for opening a closed label. An open one stays put. */
+static void back_follow(void) {
   if(!IsWindow(back_window))return;
   if(!back_available()){DestroyWindow(back_window);return;}
   snprintf(back_model,sizeof back_model,"%s",app->kml->model);
-  np_back_rect rect;
-  if(back_rect_for(back_model,owner,&rect))
-    SetWindowPos(back_window,NULL,rect.left,rect.top,(int)(rect.right-rect.left),(int)(rect.bottom-rect.top),SWP_NOZORDER|SWP_NOACTIVATE);
+  back_loaded[0]=0;
   InvalidateRect(back_window,NULL,FALSE);UpdateWindow(back_window);
 }
 /* ----- Aspect-ratio-preserving rendering --------------------------------
@@ -2523,6 +2549,7 @@ static LRESULT CALLBACK hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                   "Cannot connect. Check the IPv4 address, peer, and incoming "
                   "port availability.",
                   "HP-IL", MB_ICONERROR);
+    else for(int id=1;id<=3;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
     return 0;
   }
   if (msg == WM_DESTROY) {
@@ -2591,6 +2618,7 @@ static LRESULT CALLBACK infraredproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     if (!*link)
       MessageBoxA(w, "Cannot connect. Check the IPv4 address and port.",
                   "Printer connection", MB_ICONERROR);
+    else for(int id=1;id<=2;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
     return 0;
   }
   if (msg == WM_DESTROY) {
@@ -2637,6 +2665,7 @@ static LRESULT CALLBACK serialproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
    np_hpil_tcp_close(app->hpil_link);app->hpil_link=NULL;
    app->hpil_serial_link=np_hpil_serial_open(app->sim,app->hpil_chip,path,(unsigned)rate);connected=app->hpil_serial_link!=NULL;
   }
+  if(connected)for(int id=1;id<=2;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
   if(!connected)MessageBoxA(w,"Cannot open serial device. Check its name, baud rate and availability.","Serial connection",MB_ICONERROR);
   return 0;
  }
@@ -2664,7 +2693,7 @@ static void memory_editor_refresh(HWND w) {
   SetDlgItemTextA(w,20,report);
  }
  char alpha[NP_MEM_ALPHA_CAPACITY+1];
- if(np_mem_alpha_read(app,alpha)==NP_MEM_OK)SetDlgItemTextA(w,7,alpha);
+ if(!SendDlgItemMessage(w,7,EM_GETMODIFY,0,0)&&np_mem_alpha_read(app,alpha)==NP_MEM_OK)SetDlgItemTextA(w,7,alpha);
 }
 static LRESULT CALLBACK memoryeditproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
  if(msg==WM_CREATE) {
@@ -2712,9 +2741,15 @@ static LRESULT CALLBACK memoryeditproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
   else if(id==11){if(memory_number(w,10,16,0x3ff,&address))status=np_mem_xm_repair_checksum(app,(unsigned)address);}
   else if(id==14){LONG_PTR blocks=GetWindowLongPtr(w,GWLP_USERDATA)^1;SetWindowLongPtr(w,GWLP_USERDATA,blocks);SetDlgItemTextA(w,14,blocks?"Flags / ALPHA":"RAM blocks");status=NP_MEM_OK;}
   else if(id==12||id==15)status=NP_MEM_OK;
+  if(status==NP_MEM_OK) {
+   if(id==3||id==4)SendDlgItemMessage(w,1,EM_SETMODIFY,FALSE,0);
+   int field=(id==3||id==4)?2:(id==6||id==8)?5:id==9?7:id==11?10:0;
+   if(field)SendDlgItemMessage(w,field,EM_SETMODIFY,FALSE,0);
+  }
   SetDlgItemTextA(w,13,np_mem_status_text(status));memory_editor_refresh(w);debug_refresh();return 0;
  }
  if(msg==WM_SHOWWINDOW&&wp){memory_editor_refresh(w);return 0;}
+ if(msg==WM_DESTROY)memory_edit_window=NULL;
  return DefWindowProc(w,msg,wp,lp);
 }
 #include "win32_modules.h"
@@ -2738,6 +2773,149 @@ static void printer_mode_menu(HWND w) {
     CheckMenuItem(np_main_menu(w), PRINTER_MODE_BASE + i,
                   MF_BYCOMMAND | (mode == i ? MF_CHECKED : MF_UNCHECKED));
 }
+static bool module_report_full;
+static void show_module_report(HWND w,bool full) {
+  module_report_full=full;
+  if(IsWindow(module_info_window))SetDlgItemTextW(module_info_window,1,L"");
+  size_t need=full?np_module_report(app,NULL,0):np_module_pages(app,NULL,0);
+  if(need>4u*1024u*1024u){MessageBoxA(w,"Module report is too large.","Module information",MB_ICONERROR);return;}
+  char *text=malloc(need+1);if(!text)return;
+  if(full)np_module_report(app,text,need+1);else np_module_pages(app,text,need+1);
+  listing_open(w,&module_info_window,np_ux_tools[full?NP_UX_MODULE_INFO:NP_UX_ROM_PAGES].title,150,150,820,680,false,WS_HSCROLL|ES_AUTOHSCROLL);
+  /* The report is UTF-8 (V41 R9N Unicode FAT names). */
+  int wide_len=MultiByteToWideChar(CP_UTF8,0,text,-1,NULL,0);
+  wchar_t *wide=wide_len>0?malloc((size_t)wide_len*sizeof *wide):NULL;
+  if(wide&&MultiByteToWideChar(CP_UTF8,0,text,-1,wide,wide_len)>0)SetDlgItemTextW(module_info_window,1,wide);
+  else SetDlgItemTextA(module_info_window,1,text);
+  free(wide);free(text);
+}
+
+static HWND link_editor(np_tool_edit edit) {
+  HWND links[]={hpil_window,serial_window,infrared_window,thermal_window,thermal_serial_window};
+  return links[edit-NP_EDIT_HPIL];
+}
+
+static bool tool_pending(void *context,np_tool_edit edit) {
+  (void)context;
+  switch(edit) {
+  case NP_EDIT_PROGRAM:return np_pm_has_edits();
+  case NP_EDIT_STACK:
+    if(!user_stack_window)return false;
+    for(int i=0;i<STACK_ROWS;i++)if(stack_panel.stack_dirty[i])return true;
+    return stack_panel.register_dirty || matrices.dirty;
+  case NP_EDIT_REGISTERS:return np_rw.window && np_rw_dirty();
+  case NP_EDIT_DEBUGGER:return debugger.window && debugger.edit_list && SendMessage(db_control(DB_VALUE),EM_GETMODIFY,0,0);
+  case NP_EDIT_HPIL:case NP_EDIT_PILBOX:case NP_EDIT_INFRARED:case NP_EDIT_THERMAL:case NP_EDIT_SERIAL:{
+    HWND link=link_editor(edit);
+    if(IsWindowVisible(link))for(int i=1;i<=(edit==NP_EDIT_HPIL?3:2);i++)
+      if(SendDlgItemMessage(link,i,EM_GETMODIFY,0,0))return true;
+    return false;
+  }
+  case NP_EDIT_COUNT:return false;
+  case NP_EDIT_NUT:return nut_ram_window && TreeView_GetEditControl(nut_ram.tree);
+  case NP_EDIT_RAM:return memory_edit_window && SendDlgItemMessage(memory_edit_window,2,EM_GETMODIFY,0,0);
+  case NP_EDIT_ALPHA:return memory_edit_window && SendDlgItemMessage(memory_edit_window,7,EM_GETMODIFY,0,0);
+  case NP_EDIT_FLAG:return false; /* Windows applies Set and Clear immediately. */
+  }
+  return false;
+}
+
+/* Leave drafts in place until the switch actually succeeds. A canceled question
+   or a bad file must leave the editor usable on the current calculator. */
+static bool tools_may_go(HWND w) {
+  static bool asking;
+  if(asking)return false;
+  if(!app)return true;
+  char message[512];WCHAR question[512];
+  if(!np_tool_question(message,sizeof message,NULL,tool_pending))return true;
+  MultiByteToWideChar(CP_UTF8,0,message,-1,question,ARRAYSIZE(question));
+  const unsigned before=calculator_number;
+  asking=true;
+  int answer=MessageBoxW(w,question,L"Discard edits?",MB_OKCANCEL|MB_ICONQUESTION|MB_DEFBUTTON2);
+  asking=false;
+  return answer==IDOK && before==calculator_number;
+}
+
+/* Use the menu's test on the final calculator, including any restored modules.
+   A restore can reuse both the model name and the application pointer. */
+static void follow_calculator(HWND w,bool board) {
+  const struct { HWND window; np_tool_edit edit; } editors[]={
+    {np_pm.window,NP_EDIT_PROGRAM},{user_stack_window,NP_EDIT_STACK},
+    {np_rw.window,NP_EDIT_REGISTERS},{debugger.window,NP_EDIT_DEBUGGER}
+  };
+  for(unsigned i=0;i<ARRAYSIZE(editors);i++){
+    HWND editor=editors[i].window;
+    hold_tool(editor,board&&(held_draft(editor)||tool_pending(NULL,editors[i].edit)));
+  }
+  if(held_draft(np_rw.window))EnableWindow(np_rw.discard,TRUE);
+  snprintf(tool_model,sizeof tool_model,"%s",np_active_model(app));
+  ++calculator_number;
+  unsigned cap=np_capabilities(app);
+  const struct { HWND window; UINT command; } tools[]={
+    {np_pm.window,PROGRAM_MEMORY},{pd.window,PROGRAM_DEBUGGER},{user_stack_window,USER_STACK},
+    {nut_ram_window,NUT_RAM},{debug_window,MEMORY},{memory_edit_window,MEMORY_EDIT},
+    {module_window,MODULE_OPEN},{module_info_window,MODULE_REPORT},
+    {hp75_module_window,HP75_MODULES},{hp75_hpil_window,HP75_HPIL},{paper_window,PAPER},
+    {hpil_window,HPIL},{serial_window,PILBOX_SERIAL},{infrared_window,INFRARED},
+    {thermal_window,THERMAL_UDP},{thermal_serial_window,THERMAL_SERIAL}
+  };
+  if(nut_ram_window && TreeView_GetEditControl(nut_ram.tree))TreeView_EndEditLabelNow(nut_ram.tree,TRUE);
+  for(unsigned i=0;i<ARRAYSIZE(tools);i++)
+    if(IsWindow(tools[i].window)&&!held_draft(tools[i].window)&&!menu_capable(tools[i].command,NULL,cap))DestroyWindow(tools[i].window);
+  if(np_pm.window&&!held_draft(np_pm.window))np_pm_follow();
+  if(np_cl.window && !menu_capable(CARD_LIBRARY,NULL,cap))SendMessage(np_cl.window,WM_CLOSE,0,0);
+  np_cl_clear_active();
+  if(IsWindowVisible(np_pl.window)){np_pl.model[0]=0;np_pl_status("");}
+  capabilities_menu(w);
+  if(!held_draft(np_rw.window)){np_rw_discard();np_win32_registers_changed();}
+  if(user_stack_window&&!held_draft(user_stack_window))matrices.dirty=false;
+  if(debug_window)SetWindowTextA(debug_window,(cap&NP_CAP_HP41)?"RAM and HP-41 Stack":"RAM");
+  if(memory_edit_window) {
+    SetDlgItemTextA(memory_edit_window,1,"003");
+    SetDlgItemTextA(memory_edit_window,2,"");
+    SetDlgItemTextA(memory_edit_window,5,"00");
+    SetDlgItemTextA(memory_edit_window,7,"");
+    SetDlgItemTextA(memory_edit_window,10,"");
+    SetDlgItemTextA(memory_edit_window,13,"Edits leave execution paused.");
+    memory_editor_refresh(memory_edit_window);
+  }
+  for(int p=1;p<=4;p++)modules_pending[p]=-1;
+  if(module_window) {
+    modules_status(module_window,"");
+    modules_refresh(module_window);
+    if(module_browser_window)browser_fill();
+  }
+  if(module_info_window)show_module_report(w,module_report_full);
+  if(hp75_module_window){hp75_modules_status(hp75_module_window,"");hp75_modules_refresh(hp75_module_window);}
+  if(hp75_hpil_window){hp75_hpil_status(hp75_hpil_window,"");hp75_hpil_refresh(hp75_hpil_window);}
+  if(breakpoint_window) {
+    SetDlgItemTextA(breakpoint_window,1,"0000");
+    SetDlgItemTextA(breakpoint_window,4,"Run or Edit > Pause resumes from a breakpoint.");
+    SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
+    breakpoint_refresh(breakpoint_window);
+  }
+  if(stepn_window){
+    SetDlgItemTextA(stepn_window,1,"100");SetDlgItemTextA(stepn_window,3,"");
+  }
+  if(trace_window){
+    SetDlgItemTextA(trace_window,20,"0000");SetDlgItemTextA(trace_window,21,"FFFF");
+    SendDlgItemMessage(trace_window,22,CB_SETCURSEL,0,0);
+  }
+  for(int i=NP_EDIT_HPIL;i<=NP_EDIT_SERIAL;i++){
+    HWND link=link_editor((np_tool_edit)i);
+    if(!link)continue;
+    for(int id=1;id<=(i==NP_EDIT_HPIL?3:2);id++)
+      if(SendDlgItemMessage(link,id,EM_GETMODIFY,0,0))SetDlgItemTextA(link,id,"");
+  }
+  HWND timers[]={trace_window,hpil_window,serial_window,infrared_window,thermal_window,thermal_serial_window};
+  for(unsigned i=0;i<ARRAYSIZE(timers);i++)if(IsWindow(timers[i]))SendMessage(timers[i],WM_TIMER,1,0);
+  if(paper_window){InvalidateRect(paper_window,NULL,TRUE);UpdateWindow(paper_window);}
+  db_calculator_changed();
+  pd_refresh();
+  legacy_debug_refresh();
+  back_follow();
+}
+
 #include "win32_settings_ui.h"
 static void about_open_licenses(HWND owner) {
   WCHAR path[4096];
@@ -2813,7 +2991,7 @@ static void about_show(HWND owner) {
 /* A state file: File > Open State, dropped on the window, or named on the command line. */
 static bool state_open(HWND w,const char *path) {
   if(!settings_restore_state(w,path))return false;
-  np_cl_clear_active();np_win32_registers_changed();np_pm_memory_changed();state_remember(app->kml->model,path);
+  state_remember(app->kml->model,path);
   return true;
 }
 
@@ -3045,6 +3223,8 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     now=GetTickCount64();
     if (app) {
       np_tick(app, np_win32_timer_seconds(now, last_tick));
+      if(np_lp_present(app->sim) && strcmp(tool_model,np_active_model(app)))
+        follow_calculator(w,true);
       np_lp_guise_update(app);     /* the board's calculator changed: the face is redrawn (dirty) */
     }
     if (app && np_hp75_doslink_error(app)) {
@@ -3264,6 +3444,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
   case WM_CLOSE: {
     clipboard_cancel(w,false);
+    if(!tools_may_go(w))return 0;
     if((window_settings.flags&NP_WS_EXIT_SAVE)?!autosave_save(w,true):!changes_may_go(w,true))return 0;
     /* A dialog can dispatch WM_TIMER. Do not let the HP-75 write to its
        disc after saving the calculator that will resume the transfer. */
@@ -3672,8 +3853,8 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     case DUMP_OPEN:
       if (app && choose(w, path, false,
                         "DM41 dump (*.d41)\0*.d41\0All files\0*.*\0\0")) {
-        if (dump_import(w, path)) {
-          np_cl_clear_active();np_win32_registers_changed();
+        if (tools_may_go(w) && dump_import(w, path)) {
+          follow_calculator(w,false);
           MessageBoxA(w,
                       "Dump imported. Press ON to resume the calculator. "
                       "Modules are configured separately.",
@@ -3797,7 +3978,8 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     case HP41_NEW:
       if (app) {
         /* V41 File/New (R9L): new session, asking whether to remove modules. */
-        int answer = MessageBoxA(w, "Start a new HP-41 session with cleared "
+        if (!tools_may_go(w)) break;
+        int answer = ask_calculator(w, "Start a new HP-41 session with cleared "
                                     "calculator memory.\n\nRemove the plug-in "
                                     "modules too?",
                                  "New HP-41 session", MB_YESNOCANCEL | MB_ICONQUESTION);
@@ -3808,9 +3990,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                          "unavailable. Nothing changed.", "New HP-41 session",
                       MB_ICONERROR);
         else {
-          np_cl_clear_active();np_win32_registers_changed();
-          if (IsWindow(module_window)) modules_refresh(module_window);
-          debug_refresh();
+          follow_calculator(w,false);
           InvalidateRect(w, NULL, FALSE);
         }
       }
@@ -3891,20 +4071,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       break;
     case MODULE_PAGES:
     case MODULE_REPORT:
-      if(app){
-        bool full=LOWORD(wp)==MODULE_REPORT;
-        size_t need=full?np_module_report(app,NULL,0):np_module_pages(app,NULL,0);
-        if(need>4u*1024u*1024u){MessageBoxA(w,"Module report is too large.","Module information",MB_ICONERROR);break;}
-        char *text=malloc(need+1);if(!text)break;
-        if(full)np_module_report(app,text,need+1);else np_module_pages(app,text,need+1);
-        listing_open(w,&module_info_window,np_ux_tools[full?NP_UX_MODULE_INFO:NP_UX_ROM_PAGES].title,150,150,820,680,false,WS_HSCROLL|ES_AUTOHSCROLL);
-        /* The report is UTF-8 (V41 R9N Unicode FAT names). */
-        int wide_len=MultiByteToWideChar(CP_UTF8,0,text,-1,NULL,0);
-        wchar_t *wide=wide_len>0?malloc((size_t)wide_len*sizeof *wide):NULL;
-        if(wide&&MultiByteToWideChar(CP_UTF8,0,text,-1,wide,wide_len)>0)SetDlgItemTextW(module_info_window,1,wide);
-        else SetDlgItemTextA(module_info_window,1,text);
-        free(wide);free(text);
-      }
+      if(app)show_module_report(w,LOWORD(wp)==MODULE_REPORT);
       break;
     case TRACE_STEPS:
       if (!IsWindow(trace_window))trace_window=tool_create(w,NP_UX_TRACE,"NonpareilTrace",NULL,180,180,480,310,0,NULL);
@@ -3948,7 +4115,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     clipboard_cancel(w,false);
     remember_scale(w);
     KillTimer(w, 1);
-    np_cl_close();np_pl_close();
+    np_cl_close();np_pl_close();np_win32_program_memory_close();
     if(pd.window)DestroyWindow(pd.window);
     if(debugger.window)DestroyWindow(debugger.window);
     np_win32_registers_close();

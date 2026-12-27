@@ -9,7 +9,7 @@ tab draws beside the live calculator at wide and narrow widths.
 """
 import sys
 
-from web_test_support import (Checks, arguments, chromium, click_key,
+from web_test_support import (Checks, arguments, choose_state, chromium, click_key,
                               display, new_page, open_model, served, until)
 
 check = Checks()
@@ -70,6 +70,39 @@ def main():
     args = arguments(__doc__)
     with served(args.url) as base, chromium() as browser:
         page = new_page(browser, base)
+
+        follow = new_page(browser, base, width=2400)
+        for model in ('15c', '41cx', '35', '12c'):
+            open_model(follow, model)
+            if model == '15c':
+                for name in ('stack', 'programs', 'program-debugger'):
+                    if not follow.locator('#tab-' + name).is_visible():
+                        follow.click(f'#tabs button[data-tab="{name}"]')
+            shown = follow.locator('.panel:visible').evaluate_all('(ps) => ps.map(p => p.dataset.panel).filter(Boolean).sort()')
+            wanted = ['program-debugger', 'programs', 'stack'] if model in ('15c', '41cx') else ['stack']
+            check('tools-follow-' + model, shown == wanted, shown)
+            follow.screenshot(path=str(args.output / ('switch-' + model + '.png')))
+        # A state of the same model used to bypass the program draft question.
+        if not follow.locator('#tab-programs').is_visible():
+            follow.click('#tabs button[data-tab="programs"]')
+        with follow.expect_download() as download:
+            follow.evaluate("document.getElementById('state-save').click()")
+        data = download.value.path().read_bytes()
+        follow.click('#pm-edit-text')
+        follow.fill('#pm-text', 'unfinished listing')
+        choose_state(follow, data)
+        follow.wait_for_timeout(300)
+        asked = follow.locator('#discard-program').is_visible()
+        check('ask-before-same-model-restore', asked)
+        if asked:
+            follow.keyboard.press('Escape')
+            check('cancel-keeps-listing', follow.input_value('#pm-text') == 'unfinished listing')
+            choose_state(follow, data)
+            follow.click('#discard-program')
+            follow.wait_for_selector('#pm-text', state='hidden')
+            check('state-keeps-editor', follow.locator('#tab-programs').is_visible())
+        check('no-switch-errors', not follow.errors, follow.errors)
+        follow.close()
 
         # The tab order, and the conditional tabs, per model.
         for model, expected in EXPECTED.items():

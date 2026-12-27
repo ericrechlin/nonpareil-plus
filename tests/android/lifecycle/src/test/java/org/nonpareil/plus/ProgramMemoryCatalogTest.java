@@ -99,6 +99,216 @@ public class ProgramMemoryCatalogTest {
         org.robolectric.shadows.ShadowLooper.idleMainLooper(200, java.util.concurrent.TimeUnit.MILLISECONDS);
     }
 
+    @Test public void programWindowFollowsCalculator() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("15c", "41cx", "35", "12c").create().start().resume().visible().get();
+        a.programMemory.show();
+        AlertDialog old = getLatestAlertDialog();
+        assertTrue(old.isShowing());
+        a.onNewIntent(a.calculatorIntent("41cx"));
+        settle();
+        assertEquals("41cx", a.currentModel());
+        AlertDialog now = org.robolectric.util.ReflectionHelpers.getField(a.programMemory, "dialog");
+        assertTrue("program memory should follow the calculator", now != null && now.isShowing());
+        assertFalse(old.isShowing());
+        a.onNewIntent(a.calculatorIntent("35"));
+        settle();
+        assertEquals("35", a.currentModel());
+        assertFalse(now.isShowing());
+        a.onNewIntent(a.calculatorIntent("12c"));
+        settle();
+        assertEquals("12c", a.currentModel());
+        now = org.robolectric.util.ReflectionHelpers.getField(a.programMemory, "dialog");
+        assertFalse("closed tool reopened", now != null && now.isShowing());
+    }
+
+    @Test public void openStateAsksBeforeRebindingProgramPane() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("25c", "25", "35").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        Path saved = a.getFilesDir().toPath().resolve("saved.nst");
+        assertTrue(MainActivity.state(a.registerHandle(), saved.toString(), true));
+        a.getPreferences(0).edit().putBoolean(MainActivity.SIDE_PANE, true)
+                .putInt(MainActivity.SIDE_PANE_TOOL, MainActivity.PANE_PROGRAMS).commit();
+        a.applySidePane();
+        View pane = org.robolectric.util.ReflectionHelpers.getField(a, "sidePane");
+        menu(pane, EDIT);
+        accept("model: 25c\n01  07\n02  13 00\n");
+        assertNotNull(a.programMemory.saveDraft());
+        a.openState(saved.toFile());
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        assertNotNull("Cancel must retain edits", a.programMemory.saveDraft());
+        a.openState(saved.toFile());
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        settle();
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_PROGRAMS));
+        assertNull(a.programMemory.saveDraft());
+        a.onNewIntent(a.calculatorIntent("25"));
+        settle();
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_PROGRAMS));
+        a.onNewIntent(a.calculatorIntent("35"));
+        settle();
+        assertFalse("no unrelated tool should open", a.sidePaneOpen());
+    }
+
+    private static void boardKey(long handle, int code, int ticks) {
+        MainActivity.key(handle, code, true);
+        for (int i = 0; i < ticks; ++i) MainActivity.tick(handle, 0.01);
+        MainActivity.key(handle, code, false);
+        for (int i = 0; i < 45; ++i) MainActivity.tick(handle, 0.01);
+    }
+
+    @Test public void boardSwitchPreservesDrafts() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("25");
+        String firmware = "calculators/25/25-lp.ncd";
+        Files.copy(Paths.get(System.getProperty("np.test.payload"), firmware),
+                controller.get().getFilesDir().toPath().resolve(firmware));
+        MainActivity a = controller.create().start().resume().visible().get();
+        long h = a.registerHandle();
+        assertTrue(MainActivity.firmwareSelect(h, "25-lp"));
+        for (int i = 0; i < 250; i++) MainActivity.tick(h, 0.01);
+        // CLx is Backspace on the HP-25. Clear the power-up message first.
+        boardKey(h, '\b', 18);
+        boardKey(h, '\b', 18);
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(a, "refreshActiveModel");
+        menu(a.programMemory.paneContent(), EDIT);
+        AlertDialog input = getLatestAlertDialog();
+        control(input.getWindow().getDecorView(), EditText.class, null).setText("UNFINISHED");
+        MainActivity.pause(h, false);
+        boardKey(h, '1', 390);
+        String menu = new String(MainActivity.displayText(h), StandardCharsets.UTF_8);
+        assertTrue("LP firmware menu: " + menu, menu.contains("25E LP"));
+        boardKey(h, '+', 18);
+        String choice = new String(MainActivity.displayText(h), StandardCharsets.UTF_8);
+        assertTrue("LP firmware selection: " + choice, choice.contains("27E LP"));
+        boardKey(h, 13, 20);
+        for (int i = 0; i < 400; i++) MainActivity.tick(h, 0.01);
+        assertEquals(menu + " -> " + choice + " -> " + new String(MainActivity.displayText(h), StandardCharsets.UTF_8), "27", a.toolModel());
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(a, "refreshActiveModel");
+        AlertDialog draft = getLatestAlertDialog();
+        EditText listing = control(draft.getWindow().getDecorView(), EditText.class, null);
+        assertTrue(draft.isShowing());
+        assertEquals("UNFINISHED", listing.getText().toString());
+        assertNull(listing.getKeyListener());
+    }
+
+    private static void editableFields(View view, java.util.List<EditText> fields) {
+        if (view instanceof EditText) fields.add((EditText)view);
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup)view;
+            for (int i = 0; i < group.getChildCount(); ++i) editableFields(group.getChildAt(i), fields);
+        }
+    }
+
+    @Test public void inspectorKeepsAddressAndWordTogether() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("15c", "35").create().start().resume().visible().get();
+        for (int i = 0; i < 100; ++i) MainActivity.tick(a.registerHandle(), 0.05);
+        DebuggerListing listing = new DebuggerListing(a, false);
+        listing.refresh(a.registerHandle());
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(listing, "inspect");
+        AlertDialog inspect = getLatestAlertDialog();
+        java.util.List<EditText> inputs = new java.util.ArrayList<>();
+        editableFields(inspect.getWindow().getDecorView(), inputs);
+        assertTrue(inputs.size() >= 2);
+        inputs.get(0).setText("002A");
+        java.util.Set<String> names = new java.util.LinkedHashSet<>();
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(a.dialogs, "collectEdits",
+                org.robolectric.util.ReflectionHelpers.ClassParameter.from(java.util.Set.class, names));
+        assertTrue("an address on its own is just navigation", names.isEmpty());
+        inputs.get(1).setText("123");
+        a.modulesChanged();
+        a.onNewIntent(a.calculatorIntent("35"));
+        AlertDialog question = getLatestAlertDialog();
+        assertNotSame("shortcut silently discarded the inspector", inspect, question);
+        String message = ((android.widget.TextView) question.findViewById(android.R.id.message)).getText().toString();
+        assertTrue(message, message.contains("Inspect execution and memory"));
+        question.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        assertEquals("15c", a.currentModel());
+        assertTrue(inspect.isShowing());
+        assertEquals("002A", inputs.get(0).getText().toString());
+        assertEquals("123", inputs.get(1).getText().toString());
+        a.onNewIntent(a.calculatorIntent("35"));
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        settle();
+        assertFalse(inspect.isShowing());
+        assertEquals("35", a.currentModel());
+        assertFalse(a.dialogs.current(inspect));
+    }
+
+    @Test public void allToolDraftsSurviveRefreshAndCancel() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("15c", "35").create().start().resume().visible().get();
+        for (int i = 0; i < 100; ++i) MainActivity.tick(a.registerHandle(), 0.05);
+        Path saved = a.getFilesDir().toPath().resolve("drafts.nst");
+        assertTrue(MainActivity.state(a.registerHandle(), saved.toString(), true));
+        a.getPreferences(0).edit().putBoolean(MainActivity.SIDE_PANE, true)
+                .putInt(MainActivity.SIDE_PANE_TOOL, MainActivity.PANE_STACK).commit();
+        a.applySidePane();
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_STACK));
+        java.util.List<EditText> fields = org.robolectric.util.ReflectionHelpers.getField(a.stackValues, "values");
+        EditText top = fields.get(0);
+        top.setText("123");
+        a.registerEditor.refresh();
+        a.registerEditor.rows.values().iterator().next().draft = "456";
+        menu(a.programMemory.paneContent(), EDIT);
+        AlertDialog listing = getLatestAlertDialog();
+        EditText text = control(listing.getWindow().getDecorView(), EditText.class, null);
+        text.setText("UNFINISHED");
+        String[] expected = {"Stack and registers", "Internal Debugger registers", "Program Memory"};
+        a.modulesChanged();
+        settle();
+        for (boolean restore : new boolean[]{true, false}) {
+            if (restore) a.openState(saved.toFile());
+            else a.onNewIntent(a.calculatorIntent("35"));
+            AlertDialog prompt = getLatestAlertDialog();
+            assertNotSame(listing, prompt);
+            String message = ((android.widget.TextView) prompt.findViewById(android.R.id.message)).getText().toString();
+            for (String name : expected) assertTrue("missing " + name + " in " + message, message.contains(name));
+            prompt.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+            settle();
+            assertEquals("15c", a.currentModel());
+            assertEquals("123", top.getText().toString());
+            assertEquals("456", a.registerEditor.rows.values().iterator().next().draft);
+            assertTrue(listing.isShowing());
+            assertEquals("UNFINISHED", text.getText().toString());
+        }
+        a.openState(saved.toFile());
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        settle();
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_STACK));
+        assertFalse(listing.isShowing());
+        assertFalse(a.registerEditor.dirty());
+        fields = org.robolectric.util.ReflectionHelpers.getField(a.stackValues, "values");
+        assertNotEquals("123", fields.get(0).getText().toString());
+    }
+
+    @Test public void oneQuestionForProgramAndRegisters() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("25c", "25").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        menu(a.programMemory.paneContent(), EDIT);
+        accept("model: 25c\n01  07\n02  13 00\n");
+        a.registerEditor.refresh();
+        a.registerEditor.rows.values().iterator().next().draft = "123";
+        a.onNewIntent(a.calculatorIntent("25"));
+        AlertDialog prompt = getLatestAlertDialog();
+        String message = ((android.widget.TextView) prompt.findViewById(android.R.id.message)).getText().toString();
+        assertTrue(message, message.contains("Program Memory") && message.contains("registers"));
+        prompt.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        assertNotNull(a.programMemory.saveDraft());
+        assertTrue(a.registerEditor.dirty());
+        a.onNewIntent(a.calculatorIntent("25"));
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        settle();
+        assertEquals("25", a.currentModel());
+    }
+
     @Test public void shortcutAsksBeforeClosingProgramDraft() throws Exception {
         useFrameClock();
         MainActivity a = ActivitySessionTest.prepared("25c", "25").create().start().resume().visible().get();
@@ -293,6 +503,8 @@ public class ProgramMemoryCatalogTest {
         assertFalse(reset.isShowing());
         assertTrue("factory reset saved the fresh calculator", new java.io.File(a.getFilesDir(), "25c.nst").isFile());
         assertTrue(a.sidePaneShowing(MainActivity.PANE_PROGRAMS));
+        // A reset replaces the whole calculator view, including its side pane.
+        pane = org.robolectric.util.ReflectionHelpers.getField(a, "sidePane");
         Button reload = control(pane, Button.class, "Reload");
         assertTrue(reload.performClick());
         assertNotSame("rebuild controls after closing the old editor", before, reload);

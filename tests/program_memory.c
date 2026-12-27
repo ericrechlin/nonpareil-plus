@@ -611,16 +611,16 @@ static void editor_history(const char *dir, const char *model) {
     bool empty = !e.draft->count;
     if (!empty && !strcmp(one, e.draft->row[0].codes))
       one = e.choices.row[2].codes;
-    ok = np_editor_edit(&e, empty ? "insert" : "replace", at, one);
+    ok = !np_editor_has_edits(&e) && np_editor_edit(&e, empty ? "insert" : "replace", at, one) && np_editor_has_edits(&e);
     char *middle = np_editor_export(&e);
     ok = ok && np_editor_edit(&e, "replace", at, two);
     char *last = np_editor_export(&e);
     ok = ok && strcmp(middle, last) && np_editor_history(&e, false) && np_editor_history(&e, false);
     char *undone = np_editor_export(&e);
-    ok = ok && !strcmp(initial, undone) && !np_editor_history(&e, false) &&
+    ok = ok && !strcmp(initial, undone) && !np_editor_has_edits(&e) && !np_editor_history(&e, false) &&
          np_editor_history(&e, true);
     char *redone = np_editor_export(&e);
-    ok = ok && !strcmp(middle, redone) && np_editor_history(&e, true);
+    ok = ok && !strcmp(middle, redone) && np_editor_has_edits(&e) && np_editor_history(&e, true);
     char *final = np_editor_export(&e);
     ok = ok && !strcmp(final, last) && np_editor_history(&e, false) &&
          np_editor_edit(&e, "replace", at, one) && *np_editor_action(&e, true) &&

@@ -472,6 +472,7 @@ static void stack_draft_give(const stack_draft *d) {
 }
 
 static void refresh_user_stack(void) {
+  if (held_draft(user_stack_window)) return;
   char *fields = np_register_fields(app);
   bool other = stack_panel.owner != calculator_number;   /* what was typed for the one before goes */
   if (!fields || (!other && stack_panel.report && !strcmp(stack_panel.report, fields))) {
@@ -482,7 +483,7 @@ static void refresh_user_stack(void) {
      the storage list, selection or scroll position. */
   char *registers = strstr(fields, "\nR\t");
   char *old_registers = stack_panel.report ? strstr(stack_panel.report, "\nR\t") : NULL;
-  bool new_list = registers && (!old_registers || strcmp(old_registers, registers));
+  bool new_list = registers && (other || !old_registers || strcmp(old_registers, registers));
   bool first = !stack_panel.report;
   int stacks = 0, flags = 0, first_flag = -1, matrix_count = 0;
   uint64_t shape = 0; /* every matrix's size */
@@ -502,6 +503,7 @@ static void refresh_user_stack(void) {
      change of size only lays it out again. */
   layout = layout || !!shape != !!matrices.shape;
   bool resized = shape != matrices.shape;
+  if (!other && (layout || resized) && matrices.dirty) { free(fields); return; }
   matrices.shape = shape;
   char *mask = np_register_writable(app);
   stack_draft draft = {0};
@@ -708,6 +710,7 @@ static LRESULT CALLBACK user_stack_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) 
     if (wp != SIZE_MINIMIZED && stack_panel.report) stack_layout(STACK_KEEP_SIZE);
     return 0;
   case WM_COMMAND:
+    if (held_draft(w)) return 0;
     stack_command(wp);
     return 0;
   case WM_DESTROY:

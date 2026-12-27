@@ -1101,7 +1101,20 @@ async function offerHeldBack(reason) {
   notice("This new calculator is not saved. Settings → New Calculator deletes the old one and saves again.", 0);
 }
 
+let followHp75;
+function followCalculator() {
+  if (stack && !stack.hidden) refreshStack();
+  if (programs && !programs.hidden) refreshProgramEditor(true);
+  if (is41) {
+    moduleMessage("");
+    refreshPorts();
+  }
+  if (hp75) followHp75();
+  fit();
+}
+
 async function resetSession() {
+  if (programs && !programs.hidden && !await allowDiscard()) return;
   if (!await confirmChoice("New Calculator", "This clears this file’s state, programs, modules and settings.", "Start Fresh")) return;
   // First: a note without a session would ask about one. What was set aside stays.
   const note = await noteInTime(setAside);
@@ -1132,8 +1145,7 @@ async function resetSession() {
   }
   sessionUsed = dirty = false;
   lastPaper = 0;
-  if (is41) refreshPorts();
-  fit();
+  followCalculator();
 }
 $("reset").addEventListener("click", resetSession);
 $("aside-open").addEventListener("click", openAside);
@@ -1227,10 +1239,8 @@ $("state-open").addEventListener("click", async () => {
     const opened = await restoreState(new Uint8Array(await file.arrayBuffer()), [], true);
     if (!opened) return;
     asideId = undefined;   // a copy of the one before it is offered again
-    if (programs && !programs.hidden) refreshProgramEditor();
     applyPreferences();
-    if (is41) refreshPorts();
-    fit();
+    followCalculator();
     changed();
     settingsMessage((hp75 && message() || "State opened.") + (opened === "save" ?
       " Look in your downloads for " + payload.model + ".nst, the calculator before it." : ""));

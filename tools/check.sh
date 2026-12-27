@@ -37,7 +37,7 @@ build=build/native-small
 
 if [ "$mode" = --quick ]; then
   set --
-  for test in source_policy license_inventory check_version public_copy repo_policy release_stamps check_result; do
+  for test in source_policy tool_inputs license_inventory check_version public_copy repo_policy release_stamps check_result; do
     if [ "$test" = source_policy ] && [ -f nui/stock-art-omitted.txt ]; then continue; fi
     set -- "$@" "tests/test_$test.py"
   done

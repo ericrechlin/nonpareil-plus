@@ -112,7 +112,7 @@ JNIEXPORT jobjectArray JNICALL JNI(registerSnapshot)(JNIEnv *e,jclass c,jlong h)
  char token[17];np_ar_token(s,token);
  for(size_t i=0;i<=s->rows.count;i++){
   char numbers[7][24],raw[256]="unreadable",decoded[64]="";const char *fields[12];int length=12;
-  if(!i){fields[0]=token;fields[1]=a->kml->model;length=2;}
+  if(!i){fields[0]=token;fields[1]=np_active_model(a);length=2;}
   else {
    const np_register_row *r=&s->rows.rows[i-1];uint64_t value;
    bool read=np_ar_address(a,r)&&np_rr_read(a,r,&value);

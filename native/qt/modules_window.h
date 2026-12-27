@@ -61,6 +61,7 @@ class ModulesWindow : public QDialog {
   Q_OBJECT
 public:
   ModulesWindow(FaceWidget *face, const QString &calculatorsRoot, QWidget *parent = nullptr);
+  void calculatorChanged(bool available);
   void refresh();
   // The operations of the buttons, for the menu and the tests; each returns the refusal (empty on success).
   QString load(int port, const QString &path);

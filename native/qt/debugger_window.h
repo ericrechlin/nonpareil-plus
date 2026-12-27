@@ -26,6 +26,8 @@ public:
   // program: the Program Debugger (the user's program steps); otherwise the Internal Debugger (the machine's instructions).
   DebuggerWindow(FaceWidget *face, bool program, QWidget *parent = nullptr);
   bool isProgram() const { return program_; }
+  bool hasEdits() const;
+  void calculatorChanged();
   void refresh();                                  // read the state now (a timer does it every quarter second while shown)
   int rowCount() const { return code_->topLevelItemCount(); }
   QString rowText(int row, int column) const;     // columns: marker, location, operation, codes

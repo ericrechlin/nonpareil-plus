@@ -201,6 +201,15 @@ ModuleBrowser *ModulesWindow::browser(int port) {
   return browser_;
 }
 
+void ModulesWindow::calculatorChanged(bool available) {
+  for (auto &file : pending_) file.clear();
+  status_->clear();
+  if (!available) {
+    if (browser_) browser_->hide();
+    hide();
+  } else refresh();
+}
+
 void ModulesWindow::refresh() {
   npq_app *a = face_->app();
   npq_port ports[4];

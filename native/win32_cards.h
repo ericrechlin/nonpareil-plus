@@ -899,8 +899,9 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         np_cl_wide(detail,text,ARRAYSIZE(text));
         snprintf(title,sizeof title,"Translate %s",np_card_display_name(e));
         np_cl_wide(title,caption,ARRAYSIZE(caption));
+        unsigned owner=calculator_number;
         bool confirmed=MessageBoxW(w,text,caption,MB_OKCANCEL|MB_ICONQUESTION)==IDOK;
-        if(!confirmed||app!=np_cl_app()||selected!=np_cl.selected_library||index!=np_cl.selected_index||
+        if(!confirmed||owner!=calculator_number||app!=np_cl_app()||selected!=np_cl.selected_library||index!=np_cl.selected_index||
            (held&&held!=np_cl.validation)) {np_cl_validation_release(held);return 0;}
         bool loaded=hp41?np_card_hp41_load(app,library,index,bundled,proof,ticket,detail,sizeof detail):
                          np_card_translation_load(app,library,index,bundled,ticket,detail,sizeof detail);
@@ -923,7 +924,8 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         bool ready=np_card_preview_hp41(a,library,index,preview,sizeof preview);
         np_cl_wide(preview,text,256);
         if(!ready) {MessageBoxW(w,text,title,MB_OK|MB_ICONWARNING);return 0;}
-        if(MessageBoxW(w,text,title,MB_OKCANCEL|MB_ICONQUESTION)!=IDOK)return 0;
+        unsigned owner=calculator_number;
+        if(MessageBoxW(w,text,title,MB_OKCANCEL|MB_ICONQUESTION)!=IDOK||owner!=calculator_number)return 0;
         if(a!=np_cl_app()||selected!=np_cl.selected_library||index!=np_cl.selected_index||
            library!=np_cl.libraries[selected]||
            !np_card_preview_hp41(a,library,index,current,sizeof current)||strcmp(preview,current)){

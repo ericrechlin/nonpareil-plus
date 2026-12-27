@@ -78,18 +78,21 @@ function programHasDraft() {
 
 function allowDiscard() {
   return !programHasDraft() ||
-    confirmChoice("Discard Program Changes?", "Your edits haven’t been applied.", "Discard Changes");
+    confirmChoice("Discard Program Changes?", "Program Memory has unapplied edits.", "Discard Changes");
 }
 
-function refreshProgramEditor() {
-  $("program-editor").hidden = false;
-  $("program-library").hidden = true;
+function refreshProgramEditor(replaced = false) {
+  if (!replaced && programHasDraft()) return;
+  $("library-status").textContent = "";
   programMenu();
   selectProgram(is41 && !engine._lite_program_count() ? -1 : 0);
 }
 
 sidebar("programs", () => {
-  refreshProgramEditor();
+  // Closing the sidebar already settled its edits.
+  $("program-editor").hidden = false;
+  $("program-library").hidden = true;
+  refreshProgramEditor(true);
   $("program-text").focus();
 }, "program-close");
 

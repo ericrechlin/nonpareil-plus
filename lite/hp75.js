@@ -553,6 +553,14 @@ function setupHp75() {
   $("hp75-pod").onchange = event => configure(-1, "", Number(event.target.value));
   $("hp75-link").addEventListener("click", refreshPorts);
   refreshPorts();
+  followHp75 = () => {
+    checklist.hidden = true;
+    hp75Rows = [];
+    hp75Notice("");
+    refreshPorts();
+    refreshDos();
+    if (!$("hp75").hidden) hp75ListFiles();
+  };
   setInterval(hp75MediaTimer, 50);
   // Firefox may interrupt pagehide while saving the calculator. Keep the
   // disc and the calculator together before that, if the browser lets us.

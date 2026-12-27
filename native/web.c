@@ -932,6 +932,7 @@ EMSCRIPTEN_KEEPALIVE
 int npw_state_restore(const char *path) {
   int ok = np_state_restore(app, path);
   if (ok) {
+    np_editor_close(&editor);
     core_generation++;
     register_invalidate();
   }
@@ -2488,7 +2489,13 @@ const char *npw_firmware_current(void) {
 }
 /* Cold start on the named firmware; 0 leaves the calculator unchanged. */
 EMSCRIPTEN_KEEPALIVE
-int npw_firmware_select(const char *name) { return app && np_firmware_select(app, name); }
+int npw_firmware_select(const char *name) {
+  if (!app || !np_firmware_select(app, name)) return 0;
+  np_editor_close(&editor);
+  core_generation++;
+  register_invalidate();
+  return 1;
+}
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_editor(const char *cmd, int at, const char *value) {

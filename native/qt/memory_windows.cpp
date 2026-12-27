@@ -169,6 +169,7 @@ MemoryEditWindow::MemoryEditWindow(FaceWidget *face, QWidget *parent) : QDialog(
   form->addRow(tr("Alpha"), alRow);
   status_ = new QLabel(this);
   form->addRow(status_);
+  connect(set_, &QCheckBox::clicked, this, [this] { flagEdited_ = true; });
   connect(readReg, &QPushButton::clicked, this, [this] {
     quint64 v = 0;
     const QString why = readRegister(index_->value(), &v);
@@ -178,12 +179,42 @@ MemoryEditWindow::MemoryEditWindow(FaceWidget *face, QWidget *parent) : QDialog(
   connect(writeReg, &QPushButton::clicked, this, [this] {
     bool ok = false;
     const quint64 v = value_->text().toULongLong(&ok, 16);
-    status_->setText(ok && value_->text().size() <= 14 ? writeRegister(index_->value(), v) : tr("Enter up to 14 hexadecimal digits."));
+    const QString why = ok && value_->text().size() <= 14 ? writeRegister(index_->value(), v) : tr("Enter up to 14 hexadecimal digits.");
+    if (why.isEmpty()) value_->setModified(false);
+    status_->setText(why);
   });
-  connect(readFlg, &QPushButton::clicked, this, [this] { bool s = false; const QString why = readFlag(flag_->value(), &s); if (why.isEmpty()) set_->setChecked(s); status_->setText(why); });
-  connect(writeFlg, &QPushButton::clicked, this, [this] { status_->setText(writeFlag(flag_->value(), set_->isChecked())); });
+  connect(readFlg, &QPushButton::clicked, this, [this] { bool s = false; const QString why = readFlag(flag_->value(), &s); if (why.isEmpty()) { set_->setChecked(s); flagEdited_ = false; } status_->setText(why); });
+  connect(writeFlg, &QPushButton::clicked, this, [this] {
+    const QString why = writeFlag(flag_->value(), set_->isChecked());
+    if (why.isEmpty()) flagEdited_ = false;
+    status_->setText(why);
+  });
   connect(readAl, &QPushButton::clicked, this, [this] { QString t; const QString why = readAlpha(&t); if (why.isEmpty()) alpha_->setText(t); status_->setText(why); });
-  connect(writeAl, &QPushButton::clicked, this, [this] { status_->setText(writeAlpha(alpha_->text())); });
+  connect(writeAl, &QPushButton::clicked, this, [this] {
+    const QString why = writeAlpha(alpha_->text());
+    if (why.isEmpty()) alpha_->setModified(false);
+    status_->setText(why);
+  });
+}
+
+void MemoryEditWindow::refresh(bool replaced) {
+  // A module can change memory without changing the calculator. Preserve
+  // each edited value and its address together until Write or discard.
+  if (replaced || !registerEdited()) {
+    index_->setValue(0);
+    value_->clear();
+    value_->setModified(false);
+  }
+  if (replaced || !flagEdited()) {
+    flag_->setValue(0);
+    flagEdited_ = false;
+    set_->setChecked(false);
+  }
+  if (replaced || !alphaEdited()) {
+    alpha_->clear();
+    alpha_->setModified(false);
+  }
+  status_->clear();
 }
 
 #define CALL(expr) do { if (!face_->app()) return tr("No calculator."); const char *why = (expr); return why && *why ? QString::fromUtf8(why) : QString(); } while (0)

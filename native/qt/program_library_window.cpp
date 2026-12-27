@@ -72,7 +72,7 @@ ProgramLibraryWindow::ProgramLibraryWindow(FaceWidget *face, const QString &root
 
 ProgramLibraryWindow::~ProgramLibraryWindow() { npq_programs_close(lib_); }
 
-void ProgramLibraryWindow::refresh() { fillBooks(); }
+void ProgramLibraryWindow::refresh() { status_->clear(); fillBooks(); }
 
 // The books that have a program for this calculator (or any, with All models), the first one selected.
 void ProgramLibraryWindow::fillBooks() {

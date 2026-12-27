@@ -58,6 +58,7 @@ static void factory_reset_dialog(HWND w) {
   if(!IsWindow(w)||app!=current||app->sim!=sim||strcmp(app->kml->model,model))return;
 
   char path[4096];
+  if(!tools_may_go(w))return;
   if(!factory_state_path(model,path,sizeof path,true)||!np_factory_reset(app,path)) {
     MessageBoxA(w,"Factory Reset could not save a fresh state. Release any key, finish any card transaction, "
                   "and check the recovery folder and free space. Your calculator and saved state were kept.",
@@ -66,17 +67,10 @@ static void factory_reset_dialog(HWND w) {
     return;
   }
   autosave_from[0]=0;
-  np_win32_program_memory_close();
-  np_cl_clear_active();
-  np_win32_registers_changed();
+  follow_calculator(w,false);
   np_pause_notice_clear(&pause_notice);
   paused=!sim_running(app->sim);
   CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
-  if(IsWindow(module_window))modules_refresh(module_window);
-  if(IsWindow(breakpoint_window))breakpoint_refresh(breakpoint_window);
-  if(IsWindow(paper_window))InvalidateRect(paper_window,NULL,TRUE);
-  capabilities_menu(w);
-  debug_refresh();
   last_tick=GetTickCount64();
   InvalidateRect(w,NULL,FALSE);
 }
@@ -284,14 +278,11 @@ static INT_PTR CALLBACK changes_ask_dialog(HWND d,UINT msg,WPARAM wp,LPARAM lp) 
   return FALSE;
 }
 /* False: the calculator stays. Save asks for the file, and a save that is cancelled or fails keeps the calculator too.
-   changes_settled: answered for the state file being opened, which may open its calculator next.
    Not closing: autosave_checkpoint came just before. With Auto Save Files on its file is of this moment, also while a
    program is running; a companion's file is not offered again. */
-static bool changes_settled;
 static bool changes_may_go(HWND w,bool closing) {
   static bool asking;
   if(asking)return false;
-  if(changes_settled&&!closing)return true;
   if(!closing&&(window_settings.flags&NP_WS_AUTOSAVE)&&!companion)return true;
   if(!np_changed(app))return true;
   struct { DLGTEMPLATE t; WORD menu,cls,title; } tpl={{0},0,0,0};
@@ -724,8 +715,9 @@ static bool front_keep(char *copy,size_t size,own_file *made) {
   *copy=0;return false;
 }
 /* A state of another calculator opens that one. */
-static bool state_restore_from(HWND w,const char *selected_path) {
+static bool settings_restore_state(HWND w,const char *selected_path) {
   clipboard_cancel(w,false);
+  if(!tools_may_go(w))return false;
   HANDLE selected=CreateFileA(selected_path,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
   if(selected==INVALID_HANDLE_VALUE){MessageBoxA(w,"Cannot read and protect the selected state. Restore was cancelled.","Restore state",MB_OK|MB_ICONERROR);return false;}
   bool checkpoint=true,aside=false;
@@ -751,7 +743,6 @@ static bool state_restore_from(HWND w,const char *selected_path) {
     } else checkpoint=autosave_checkpoint(w,true);
   }
   if(!checkpoint||(!aside&&!changes_may_go(w,false))){CloseHandle(selected);return false;}
-  changes_settled=true;
   bool ok=false;
   char replaced[4400]="";own_file made={0};
   const np_known_calculator *of=state_calculator(selected_path);
@@ -782,7 +773,7 @@ static bool state_restore_from(HWND w,const char *selected_path) {
                     "Restore state",MB_OK|MB_ICONERROR);
         return false;
       }
-      ok=load_state(w,item->path,selected_path);
+      ok=load_state(w,item->path,selected_path,NULL,true,NULL);
       if(ok)replaced_prune(model,selected,&made);
       else if(*copy)own_drop(model,copy,&made);
       CloseHandle(selected);
@@ -792,12 +783,13 @@ static bool state_restore_from(HWND w,const char *selected_path) {
     MessageBoxA(w,*why?why:"Cannot restore this state. Check the calculator model, file and module paths.",
                 "Restore state",MB_OK|MB_ICONERROR);
   }
-  else {CloseHandle(selected);state_notice(w,"Restore state");}
-  return ok;
-}
-static bool settings_restore_state(HWND w,const char *selected_path) {
-  bool ok=state_restore_from(w,selected_path);
-  changes_settled=false;
+  else {
+    CloseHandle(selected);
+    paused=!sim_running(app->sim);
+    CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
+    follow_calculator(w,false);
+    state_notice(w,"Restore state");
+  }
   return ok;
 }
 /* A DM41 dump replaces the memory of the HP-41 in front, which is kept first. One that cannot be read changes nothing. */

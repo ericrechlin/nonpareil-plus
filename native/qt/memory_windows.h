@@ -57,6 +57,10 @@ class MemoryEditWindow : public QDialog {
   Q_OBJECT
 public:
   explicit MemoryEditWindow(FaceWidget *face, QWidget *parent = nullptr);
+  bool registerEdited() const { return value_->isModified(); }
+  bool alphaEdited() const { return alpha_->isModified(); }
+  bool flagEdited() const { return flagEdited_; }
+  void refresh(bool replaced = false);
   QString readRegister(unsigned index, quint64 *value);
   QString writeRegister(unsigned index, quint64 value);
   QString readFlag(unsigned flag, bool *set);
@@ -64,6 +68,7 @@ public:
   QString readAlpha(QString *text);
   QString writeAlpha(const QString &text);
 private:
+  bool flagEdited_ = false;
   FaceWidget *face_;
   QSpinBox *index_, *flag_;
   QLineEdit *value_, *alpha_;

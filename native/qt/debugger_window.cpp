@@ -181,7 +181,7 @@ DebuggerWindow::DebuggerWindow(FaceWidget *face, bool program, QWidget *parent) 
     };
     connect(registers_, &QTreeWidget::currentItemChanged, this, [this] { loadRegisterEdit(); });
     connect(editWrite_, &QPushButton::clicked, this, [this] { writeRegister(registers_->indexOfTopLevelItem(registers_->currentItem()), editValue_->text()); });
-    connect(ramAddress_, &QLineEdit::editingFinished, this, [this] { loadRamEdit(); });
+    connect(ramAddress_, &QLineEdit::editingFinished, this, [this] { if (!ramValue_->isModified()) loadRamEdit(); });
     connect(ramWrite_, &QPushButton::clicked, this, [this] { writeRam(ramAddress_->text().toUInt(nullptr, 16), ramValue_->text()); });
     connect(prev, &QPushButton::clicked, this, [page] { page(-1); });
     connect(next, &QPushButton::clicked, this, [page] { page(1); });
@@ -367,7 +367,45 @@ QString DebuggerWindow::tabText(int i) const {
   return QString();
 }
 
+bool DebuggerWindow::hasEdits() const {
+  return (editValue_ && editValue_->isModified()) ||
+         (ramValue_ && ramValue_->isModified());
+}
+
+void DebuggerWindow::calculatorChanged() {
+  sim_ = 0;
+  state_.clear();
+  if (tabs_) {
+    editValue_->setEnabled(false);
+    editWrite_->setEnabled(false);
+    editLabel_->setText(tr("Select a register or RAM word to edit"));
+    for (auto *field : {editValue_, ramValue_, ramAddress_, address_, memoryAddress_})
+      if (field) field->setText(QString());
+    for (auto *pane : {history_, transfers_, returns_}) pane->clear();
+    if (note_) note_->clear();
+  }
+  if (breakpointList_) {
+    breakpointsDialog_->findChild<QLineEdit *>("bpAddress")->setText("0000");
+    breakpointList_->setCurrentRow(-1);
+    breakpointNote_->clear();
+    refreshBreakpoints();
+  }
+  if (profileView_) profileView_->setPlainText(profileText());
+  if (traceStatus_) traceStatus_->setText(QString::fromUtf8(npq_trace_status(face_->app())));
+  if (stepDialog_) {
+    stepDialog_->findChild<QSpinBox *>("stepCount")->setValue(100);
+  }
+  if (traceDialog_) {
+    traceDialog_->findChild<QLineEdit *>("traceFrom")->setText("0000");
+    traceDialog_->findChild<QLineEdit *>("traceTo")->setText("FFFF");
+    traceDialog_->findChild<QComboBox *>("traceBank")->setCurrentIndex(0);
+  }
+  if (stepResult_) stepResult_->clear();
+  if (isVisible()) refresh();
+}
+
 void DebuggerWindow::refresh() {
+  if (property("earlierTitle").isValid()) return;   // read-only draft of a previous LP calculator
   npq_app *a = face_->app();
   if (!a || !npq_debug_supported(a, program_)) {
     status_->setText(a ? tr("This calculator has no %1.").arg(windowTitle().toLower()) : QString());
@@ -381,7 +419,10 @@ void DebuggerWindow::refresh() {
     sim_ = sim;
     origin_ = -1; cursor_ = -1; scope_ = 0;
     position_.clear(); version_.clear(); rendered_.clear();
-    if (chips_) { chips_->clear(); formats_->clear(); memoryFormat_->clear(); }
+    if (chips_) {
+      const QSignalBlocker chip(chips_), format(formats_), memoryFormat(memoryFormat_);
+      chips_->clear(); formats_->clear(); memoryFormat_->clear();
+    }
   }
   const QStringList state = report(NPQ_DB_STATE, 0, cursor_ >= 0 ? 0 : -1, code_->topLevelItemCount() > 0).split('\t');
   if (state.size() < 10) { status_->setText(tr("Debugger unavailable.")); return; }
@@ -578,12 +619,14 @@ QDialog *DebuggerWindow::manageBreakpoints() {
     l->addWidget(breakpointNote_);
     connect(set, &QPushButton::clicked, this, [this, edit] {
       const bool ok = npq_bp_set(face_->app(), edit->text().toUtf8().constData());
+      if (ok) edit->setModified(false);
       breakpointNote_->setText(ok ? tr("Breakpoint list updated.") : tr("Invalid address/name, or breakpoint list is full."));
       refreshBreakpoints();
       refresh();
     });
     connect(clear, &QPushButton::clicked, this, [this, edit] {
       const bool ok = npq_bp_clear(face_->app(), edit->text().toUtf8().constData());
+      if (ok) edit->setModified(false);
       breakpointNote_->setText(ok ? tr("Breakpoint list updated.") : tr("Invalid address/name, or breakpoint list is full."));
       refreshBreakpoints();
       refresh();
@@ -666,6 +709,7 @@ QDialog *DebuggerWindow::instructionTrace() {
       if (path.isEmpty()) return;
       if (!startTrace(path, flags, append, bank->currentIndex() - 1, lo->text().toUInt(nullptr, 16), hi->text().toUInt(nullptr, 16)))
         QMessageBox::information(this, tr("Instruction trace"), tr("Cannot start trace. Stop any active trace and check the destination."));
+      else { lo->setModified(false); hi->setModified(false); }
     });
     connect(stop, &QPushButton::clicked, this, [this] { stopTrace(); });
     auto *timer = new QTimer(traceDialog_);
@@ -787,7 +831,7 @@ bool DebuggerWindow::writeRegister(int row, const QString &hex) {
   npq_app *a = face_->app();
   const bool done = item && a && npq_debug_edit_write(a, false, qMax(0, chips_->currentIndex()), item->data(0, Qt::UserRole).toInt(), allRegisters_->isChecked(), hex.toUtf8().constData());
   note_->setText(done ? tr("Value written") : tr("Write rejected: check the hexadecimal value and register range"));
-  if (done) { face_->refresh(); refresh(); emit stateChanged(); }
+  if (done) { editValue_->setModified(false); face_->refresh(); refresh(); emit stateChanged(); }
   return done;
 }
 bool DebuggerWindow::writeRam(unsigned address, const QString &hex) {
@@ -795,7 +839,7 @@ bool DebuggerWindow::writeRam(unsigned address, const QString &hex) {
   const bool done = a && (npq_debug_capricorn(a) ? npq_debug_write_bytes(a, int(address), hex.toUtf8().constData())
                                                   : npq_debug_edit_write(a, true, 0, int(address), false, hex.toUtf8().constData()));
   note_->setText(done ? (a && npq_debug_capricorn(a) ? tr("Bytes written") : tr("Value written")) : tr("Write rejected: hex bytes, into RAM, while stopped"));
-  if (done) { face_->refresh(); refresh(); emit stateChanged(); }
+  if (done) { ramAddress_->setModified(false); ramValue_->setModified(false); face_->refresh(); refresh(); emit stateChanged(); }
   return done;
 }
 }  // namespace npq

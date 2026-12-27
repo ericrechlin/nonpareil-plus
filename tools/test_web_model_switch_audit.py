@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Opt-in regressions for model changes with a tool open."""
+from test_web_hp41_progmem import import_raws, FIXTURES
 from test_web_program_loader import load_listing
-from web_test_support import Checks, arguments, chromium, new_page, served
+from web_test_support import Checks, arguments, choose_state, chromium, new_page, served
 
 
 def select_model(page, model):
@@ -82,6 +83,151 @@ def cards_tab(page, check):
           not stale and not page.locator('#tab-cards').is_visible(), f'HP-35 stale tools={stale}')
 
 
+def panamatik_draft(page, check):
+    select_model(page, '25')
+    page.select_option('#firmware-select', '25-lp')
+    page.click('#confirm-firmware')
+    page.wait_for_function("text('firmware_current') === '25-lp'")
+    # The LP board has too many raw registers for the full register
+    # editor. Use Program Memory, which really can have a draft here.
+    page.evaluate("""() => {
+        window.boardTick = n => { for (let i = 0; i < n; ++i) cCall('tick', 0.01); };
+        window.boardKey = (key, ticks) => {
+            cCall('key', key, 1); boardTick(ticks); cCall('key', key, 0); boardTick(40);
+            return text('display_text');
+        };
+        cCall('pause', 0);
+        boardTick(250);
+        // Clear the power-up message with CLx (Backspace).
+        boardKey(8, 18);
+        boardKey(8, 18);
+    }""")
+    page.click('[data-tab="programs"]')
+    page.click('#pm-edit-text')
+    page.fill('#pm-text', 'UNFINISHED')
+    trace = page.evaluate("""() => {
+        cCall('pause', 0);
+        // Hold 1, press + for the HP-27, then ENTER.
+        const trace = [text('display_text'), boardKey(49, 390), boardKey(43, 18), boardKey(13, 18)];
+        boardTick(400);
+        return trace.concat([text('active_model'), text('display_text')]);
+    }""")
+    print('LP switch', trace, flush=True)
+    assert '25E LP' in trace[1] and '27E LP' in trace[2] and trace[-2] == '27', trace
+    page.wait_for_function("panelModel === '27'", timeout=8000)
+    page.wait_for_timeout(500)
+    value = page.input_value('#pm-text')
+    check('LP switch keeps the earlier calculator draft read-only',
+          value == 'UNFINISHED' and page.is_visible('#pm-text') and
+          not page.is_editable('#pm-text') and page.is_disabled('#pm-accept') and
+          '25' in page.text_content('#tab-programs'), value)
+    discard = page.locator('#tab-programs').get_by_role('button', name='Discard edits')
+    if discard.is_visible():
+        discard.click()
+        check('Discard closes the unsupported editor', not page.is_visible('#tab-programs'))
+
+
+def module_draft(page, check):
+    select_model(page, '41cx')
+    page.wait_for_timeout(1500)
+    import_raws(page, programs=(FIXTURES / 'two-programs.raw').read_bytes())
+    page.click('[data-tab="programs"]')
+    page.click('#pm-edit-text')
+    source = page.input_value('#pm-text')
+    assert '1.5 E-3' in source, source
+    page.fill('#pm-text', source.replace('1.5 E-3', '29.5 E-3\nSTO 00'))
+    page.click('#pm-accept')
+    rows = page.locator('#progmem-rows tr')
+    before = rows.all_text_contents()
+    assert 'STO 00' in before[2], before
+    page.evaluate("""async () => {
+        const name = '82143a.mod', data = await fetchModule(name);
+        $('module-port').value = '1';
+        window.installed = false;
+        plugModule(name, data, modelGeneration).then(note => window.installed = note);
+    }""")
+    page.wait_for_function("window.installed !== false || $('confirm-dialog').open", timeout=8000)
+    if page.is_visible('#confirm-module'):
+        page.click('#confirm-module')
+    page.wait_for_function("!!window.installed", timeout=8000)
+    check('HP-41 steps survive installing a printer', rows.all_text_contents() == before, rows.all_text_contents())
+
+
+def navigation_only(page, check):
+    select_model(page, '41cx')
+    page.click('[data-tab="debugger"]')
+    page.evaluate("""() => {
+        for (const id of ['mem-index', 'mem-flag', 'mem-xm', 'bp-add-text', 'inspect-address',
+                          'dbg-count', 'trace-first', 'trace-bank', 'trace-last']) {
+            $(id).value = '1';
+            $(id).dispatchEvent(new Event('input', {bubbles:true}));
+        }
+        $('inspect-ram').click();
+        $('mem-read').click();
+        nonpareilTest.openModel('35', 'adaptive');
+    }""")
+    page.wait_for_function("$('confirm-dialog').open || nonpareilTest.currentModel === '35'")
+    check('Looking up a location does not ask about edits', not page.is_visible('#confirm-dialog'))
+
+
+def inspect_draft(page, check):
+    page.click('[data-tab="debugger"]')
+    with page.expect_download() as event:
+        page.evaluate("$('state-save').click()")
+    data = event.value.path().read_bytes()
+    page.evaluate("$('machine-inspect').open = true")
+    page.fill('#inspect-address', '002A')
+    page.fill('#inspect-value', '123')
+    def pair():
+        return [page.input_value('#inspect-' + id_) for id_ in ('address', 'value')]
+    page.evaluate('refreshCapabilities()')
+    choose_state(page, data)
+    page.wait_for_function("$('confirm-dialog').open || $('inspect-address').value === '0000'")
+    if not check('Restore asks about Inspect execution and memory',
+                 'Inspect execution and memory' in page.text_content('#confirm-dialog') and
+                 page.is_visible('#discard-memory'), pair()):
+        return
+    page.click('#confirm-cancel')
+    check('Cancel keeps RAM address and value together', pair() == ['002A', '123'], pair())
+    choose_state(page, data)
+    page.click('#discard-memory')
+    page.wait_for_function("$('inspect-address').value === '0000'")
+    check('Discard clears RAM value with its address', pair() == ['0000', ''], pair())
+
+
+def all_tool_drafts(page, check):
+    select_model(page, '41cx')
+    for name in ('debugger', 'stack', 'programs'):
+        if not page.is_visible('#tab-' + name):
+            page.click('[data-tab="' + name + '"]')
+    page.evaluate("""() => {
+        document.getElementById('pm-edit-text').click();
+        selectRegisterPage(-1);
+    }""")
+    fields = [('#pm-text', 'UNFINISHED', 'Program Memory'),
+              ('#mem-alpha', 'BENCH NOTES', 'Memory Editor ALPHA'),
+              ('#mem-index', '12', 'Memory Editor RAM'),
+              ('#inspect-address', '002A', 'Inspect execution and memory'),
+              ('#inspect-value', '123', 'Inspect execution and memory'),
+              ('#mem-value', '456', 'Memory Editor RAM'),
+              ('#register-rows tr[data-row="0"] input', '123', 'Full register editor'),
+              ('#stack-levels input', '987', 'Stack and Registers')]
+    for selector, value, _ in fields:
+        page.locator(selector).first.evaluate("""(field, value) => {
+            field.value = value;
+            field.dispatchEvent(new Event('input', {bubbles:true}));
+        }""", value)
+    page.evaluate('refreshCapabilities()')
+    page.evaluate("() => { window.switching = nonpareilTest.openModel('35', 'adaptive'); }")
+    page.wait_for_selector('#confirm-dialog[open]')
+    message = page.text_content('#confirm-dialog')
+    page.click('#confirm-cancel')
+    assert not page.evaluate('switching')
+    for selector, value, name in fields:
+        actual = page.locator(selector).first.input_value()
+        check(name + ' survives refresh and Cancel', name in message and actual == value, (message, actual))
+
+
 def panamatik_toggles(page, check):
     select_model(page, '34c')
     page.select_option('#firmware-select', '34c-lp')
@@ -100,10 +246,15 @@ def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base, chromium() as browser:
-        for test in (programs, bookmark_back, restore_firmware, cards_tab, panamatik_toggles):
-            page = new_page(browser, base)
+        for test in (inspect_draft, navigation_only, module_draft, panamatik_draft, all_tool_drafts,
+                     programs, bookmark_back, restore_firmware, cards_tab, panamatik_toggles):
+            page = new_page(browser, base, width=2500 if test == all_tool_drafts else 1400)
             try:
+                page.set_default_timeout(10000)
                 test(page, check)
+                assert not page.errors, page.errors
+            except Exception as error:
+                check(test.__name__, False, (repr(error), page.errors))
             finally:
                 page.context.close()
     return check.finish()

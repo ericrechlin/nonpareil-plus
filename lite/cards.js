@@ -255,7 +255,7 @@ function performCardAction(entry, show) {
   return ok;
 }
 
-sidebar("cards", async () => {
+async function refreshCardPanel() {
   cardText("");
   refreshCardControls();
   try {
@@ -270,7 +270,8 @@ sidebar("cards", async () => {
   } catch (error) {
     cardText(error.message);
   }
-});
+}
+sidebar("cards", refreshCardPanel);
 cardPacs.addEventListener("change", refreshCardList);
 cardList.addEventListener("change", refreshCardControls);
 
@@ -399,6 +400,7 @@ cards = {
       if (cardPacs.length) cardPacs.selectedIndex = 0;
       refreshCardList();
     }
+    if (!cardPanel.hidden) refreshCardPanel();
   },
   tick() {
     if (!pendingCard || engine._lite_card_busy()) return;

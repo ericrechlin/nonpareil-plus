@@ -655,10 +655,14 @@ static native int[] faceRect(long h,int width,int height);
   if(!lpPresent(handle)){previousToolModel=model;return;}
   String runningModel=activeModel(handle);
   if(runningModel.equals(previousToolModel))return;
+  String earlier=previousToolModel;
   previousToolModel=runningModel;
+  Bundle draft=programMemory.saveDraft();
+  boolean registers=registerEditor!=null&&showing(registerEditor.dialog);
   boolean memoryDialog=programMemory.modelChanged();
   boolean libraryDialog=programLibrary.modelChanged();
-  closeSessionDialogs();
+  dialogs.boardChanged(earlier);
+  closeSettings();
   invalidateOptionsMenu();
   if(sidePaneShowing(PANE_PROGRAMS))sidePane.refresh();
   else if(sidePane!=null)sidePane.refreshTabs();
@@ -666,8 +670,11 @@ static native int[] faceRect(long h,int width,int height);
    toolPage.removeAllViews();
    showPage(page);
   }else if(page!=0&&pageTool(page)==null)showPage(0);
-  if(memoryDialog&&progmemSupported(handle))programMemory.show();
+  if(registers)registerEditor.show();
+  else if(registerEditor!=null&&registerEditor.dirty())registerEditor.refresh();
   if(libraryDialog&&(capabilities(handle)&512)!=0)programLibrary.show();
+  if(draft!=null)programMemory.holdDraft(draft,earlier);
+  else if(memoryDialog&&progmemSupported(handle))programMemory.show();
   refreshDebugger();
   refreshStack();
  }
@@ -1358,15 +1365,15 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
   pendingBackups.clear();
  }
  private void stateOpened(byte[] state,File backup,File source){
-  closeSessionDialogs();
   previousToolModel=toolModel();
+  paused=!running(handle);
   stampContinuity(false);   // Time in the picker belonged to the calculator it replaced.
   view.clearVirtual();
   holdsSaved=true;openedState=state;setSaved(handle);
   if(backup!=null)pendingBackups.add(backup);
   if(getFilesDir().equals(source.getParentFile()))pendingBackups.add(source);
   getPreferences(0).edit().remove(refusedKey(source)).apply();
-  modulesChanged();showStateNotice(stateNotice());
+  cardLibrary.clearActive(model);
  }
  /** What the calculator in front holds, before a file takes its place: a backup, which Open state… offers.
   *  Null for a new one that was not used. */
@@ -1393,22 +1400,27 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
  void openState(File file){
   quiet.input(System.nanoTime());   // the automatic save follows it, as after a key
   String other=stateCalculator(file);
-  if(other==null||other.equals(model)){
-   byte[] state=contents(file);
-   File backup=null;
-   try{if(state==null||changed(handle)||!Arrays.equals(state,openedState))backup=keepFront();}catch(IOException ex){message(ex.getMessage());return;}
-   if(state(handle,file.getPath(),false))stateOpened(state,backup,file);
-   else{
-    if(backup!=null)backup.delete();
-    restoreFailed(file);
-   }
-   return;
-  }
-  File copy=new File(getCacheDir(),"open-other.nst");   // file may be a passing one, and a question can come first
-  try{java.nio.file.Files.copy(file.toPath(),copy.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
-  catch(IOException ex){restoreFailed();return;}
-  Runnable open=()->openOtherState(other,copy,file);
-  beforeLeaving("opening the "+calculatorName(other),open);
+  // A document picker's file can be gone by the time the user answers.
+  byte[] bytes=contents(file);
+  if(bytes==null){restoreFailed(file);return;}
+  boolean here=other==null||other.equals(model);
+  beforeLeaving(here?"opening the saved state":"opening the "+calculatorName(other),()->{
+   File copy=new File(getCacheDir(),"open-other.nst");
+   try{
+    java.nio.file.Files.write(copy.toPath(),bytes);
+    if(!here){selectTimed(other,copy,file);return;}
+    File backup=changed(handle)||!Arrays.equals(bytes,openedState)?keepFront():null;
+    if(state(handle,copy.getPath(),false)){
+     stateOpened(bytes,backup,file);
+     followCalculator();
+     showStateNotice(stateNotice());
+    }else{
+     if(backup!=null)backup.delete();
+     restoreFailed(file);
+    }
+   }catch(IOException ex){message(ex.getMessage());}
+   finally{copy.delete();}
+  });
  }
  /** The calculator of ours that a state file was saved on, or null. */
  private String stateCalculator(File file){
@@ -1419,25 +1431,6 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
    name=dash<0?null:name.substring(0,dash);
   }
   return null;
- }
- /** Opens the calculator, then the state. What that calculator held is kept as a backup, which Open state… offers. */
- private void openOtherState(String next,File copy,File source){
-  String prior=model;
-  boolean used=new File(statePathFor(next)).isFile();
-  try{
-   if(!select(next))return;
-   File backup=null;
-   if(used){
-    backup=StateBackups.ofOpenState(getFilesDir(),next);
-    if(!state(handle,backup.getPath(),true)){backup.delete();throw new IOException("Cannot keep the state of the "+calculatorName(next)+".");}
-   }
-   quiet.input(System.nanoTime());
-   if(state(handle,copy.getPath(),false)){stateOpened(contents(copy),backup,source);return;}
-   if(backup!=null)backup.delete();
-   select(prior);
-   restoreFailed();
-  }catch(IOException ex){select(prior);message(ex.getMessage());}
-  finally{copy.delete();}
  }
  /** A state file through the file picker; with backups of this calculator, a list that offers them too. */
  private void openStateDialog(){
@@ -1501,10 +1494,10 @@ boolean paperFontOn(){return (capabilities(handle)&CAP_PAPER_FONT_OPTIONAL)!=0?g
      switching only the skin keeps the current pause state and page. */
 private boolean select(String next){
  long started=System.nanoTime();
- try{return selectTimed(next);}
+ try{return selectTimed(next,null,null);}
  finally{android.util.Log.i("Nonpareil","select "+next+" "+Math.round((System.nanoTime()-started)/1e6)+" ms");}
 }
-private boolean selectTimed(String next){
+private boolean selectTimed(String next,File incoming,File source){
  finishPaste(false);
   String priorModel=model;
   boolean had=handle!=0,same=had&&next.equals(priorModel);
@@ -1563,18 +1556,33 @@ private boolean selectTimed(String next){
     }).setCancelable(false).show();
    return false;
   }
+  // Restore the file on the candidate. A window must never follow an intermediate
+  // calculator without the modules that the incoming state supplies.
+  File backup=null;
+  if(incoming!=null){
+   if(stateFile){
+    try{backup=StateBackups.ofOpenState(getFilesDir(),next);}
+    catch(IOException ex){close(candidate);message(ex.getMessage());return false;}
+    if(!state(candidate,backup.getPath(),true)){
+     backup.delete();close(candidate);message("Cannot keep the state of the "+calculatorName(next)+".");return false;
+    }
+   }
+   if(!state(candidate,incoming.getPath(),false)){
+    if(backup!=null)backup.delete();
+    close(candidate);restoreFailed();return false;
+   }
+   notice=stateNotice();
+  }
   // The tape belongs to the model and survives restoring calculator state or changing modules.
   unreadPaper=!paperFile(candidate,paperPath(next),false);
   if(unreadPaper){
    emptyPaperRevision=paperRevision(candidate);
    paperNotice("Cannot restore printer paper. The previous paper file is kept.");
   }
-  closeSessionDialogs();
+  long previous=handle;
   if(had){
    saveNote(priorModel).delete();
    hideVirtualKeyboard();   /* it typed on the HP-75C; no other calculator has the command that closes it */
-   programMemory.close();
-   close(handle);
   }
   model=next;skin=proposedSkin;handle=candidate;
   lastAuto=candidateBytes;
@@ -1584,16 +1592,19 @@ private boolean selectTimed(String next){
   audioOpen();
   setSpeed(handle,savedSpeed(next));
   holdsSaved=stateFile;openedState=null;
-  if(had)paused=false;                /* different model starts running */
+  if(had)paused=incoming!=null&&!running(handle);
   if(paused)pause(handle,true);
   getPreferences(0).edit().putString("model",model).apply();
-  if(had)page=0;
   setCompact(handle,getPreferences(0).getBoolean(COMPACT_MODE+model,false));   /* before the lock sizes the face */
   setKeymapLabels(handle,getPreferences(0).getBoolean(KEYMAP_LABELS+model,false));
   applyOrientationLock();
   for(char o:new char[]{'L','P'})
    if(getPreferences(0).getBoolean(MAGNIFY_DISPLAY+model+"/"+o,false))setMagnifyOrientation(handle,o,true);
-  rebuildCalculatorView();
+  if(incoming!=null)stateOpened(contents(incoming),backup,source);
+  if(had){
+   followCalculator();
+   close(previous);
+  }else rebuildCalculatorView();
   applySkinOrientation();
   showStateNotice(notice);
   recentCalculator(model);
@@ -1625,6 +1636,43 @@ private boolean selectTimed(String next){
   if(notice==null||notice.isEmpty())return;
   lastStateNotice=notice;
   dialogs.builder().setTitle("Saved state adapted").setMessage(notice).setPositiveButton("OK",null).show();
+ }
+ private static boolean showing(AlertDialog dialog){return dialog!=null&&dialog.isShowing();}
+ /** Called on the UI thread once the new session is ready, including a restore
+  *  on the same handle. Keep the window choices, never their views or callbacks. */
+ private void followCalculator(){
+  int pane=sidePane==null?0:sidePane.tool();
+  boolean registers=showing(registerEditor.dialog);
+  boolean memory=programMemory.modelChanged();
+  boolean library=programLibrary.modelChanged();
+  boolean cards=showing(cardLibrary.pacDialog)||showing(cardLibrary.cardDialog);
+  boolean ports=showing(modules.dialog);
+  boolean paper=showing(paperDialog);
+  boolean settings=settingsScreen!=null&&settingsScreen.isShowing();
+  Runnable device=showing(deviceDialog)?deviceTool:null;
+  closeSessionDialogs();
+  expiredPickers.addAll(pendingPickers);
+  registerEditor.close();
+  registerEditor=new RegisterEditor(this,null);
+  if(nutRam!=null)nutRam.discard();
+  stackValues=null;nutRam=null;debugPaneScreen=null;
+  programDebugger=paneProgramDebugger=null;
+  cardLibrary.modulesChanged();
+  if(pane!=0){
+   hasBack=hasBackContent();
+   if(pageTool(pane)==null)getPreferences(0).edit().putBoolean(SIDE_PANE,false).apply();
+   else sidePaneSelected(pane);
+  }
+  rebuildCalculatorView();
+  invalidateOptionsMenu();
+  if(registers)registerEditor.show();
+  if(memory&&pageTool(PANE_PROGRAMS)!=null)programMemory.show();
+  if(library&&pageTool(PANE_LIBRARY)!=null)programLibrary.show();
+  if(cards&&pageTool(PANE_CARDS)!=null)cardLibrary.showPacs();
+  if(ports&&pageTool(PANE_MODULES)!=null)modules.show();
+  if(paper&&pageTool(PANE_PRINTER)!=null)showPaper(true);
+  if(device!=null&&(capabilities(handle)&CAP_HP75)!=0)device.run();
+  if(settings)showSettings();
  }
  private void rebuildCalculatorView(){
  splitterDragging=false;   /* a drag cannot outlive the calculator view it resized */
@@ -1829,7 +1877,8 @@ View splitter(){
    public String label(){return "Stack and registers";}
    public boolean available(){return true;}
    public View content(boolean pane){
-    stackValues=new StackRegisters(MainActivity.this);
+    if(stackValues==null||!stackValues.hasEdits())stackValues=new StackRegisters(MainActivity.this);
+    else if(stackValues.getParent() instanceof ViewGroup)((ViewGroup)stackValues.getParent()).removeView(stackValues);
     refreshStack();
     return stackValues;
    }
@@ -1851,7 +1900,9 @@ View splitter(){
    public String label(){return "Program debugger";}
    public boolean available(){return handle!=0 && debugProgramSupported(handle);}
    public View content(boolean pane){
-    DebuggerListing listing=new DebuggerListing(MainActivity.this,true);
+    DebuggerListing listing=pane?paneProgramDebugger:programDebugger;
+    if(listing==null||!listing.hasEdits())listing=new DebuggerListing(MainActivity.this,true);
+    else if(listing.getParent() instanceof ViewGroup)((ViewGroup)listing.getParent()).removeView(listing);
     if(pane)paneProgramDebugger=listing;else programDebugger=listing;
     listing.refresh(handle);return listing;
    }
@@ -1864,7 +1915,7 @@ View splitter(){
    public String label(){return "Nut RAM editor";}
    public boolean available(){return (capabilities(handle)&CAP_NUT_RAM)!=0;}
    public View content(boolean pane){
-    nutRam=new NutRamEditor(MainActivity.this);
+    if(nutRam==null||!nutRam.hasEdits())nutRam=new NutRamEditor(MainActivity.this);
     refreshNutRam();
     return nutRam;
    }
@@ -1875,6 +1926,11 @@ View splitter(){
    public boolean available(){return true;}
    public View content(boolean pane){
     if(!pane)return debugView;
+    if(debugPaneScreen!=null&&debugPaneScreen.hasEdits()){
+     View root=debugPaneScreen.root;
+     if(root.getParent() instanceof ViewGroup)((ViewGroup)root.getParent()).removeView(root);
+     return root;
+    }
     debugPaneScreen=new DebugScreen(true);return debugPaneScreen.build();
    }
   });
@@ -1967,6 +2023,14 @@ private void refreshNutRam(){
  *  every few frames of a scroll. The view opens on the newest output and
  *  follows it while lines arrive, until the user scrolls up; back at the
  *  bottom of the roll, it follows again. */
+private AlertDialog paperDialog,deviceDialog;
+private Runnable deviceTool;
+private void showPaper(boolean following){
+ PrinterPane printer=new PrinterPane();
+ if(!following&&printer.empty.getVisibility()==View.VISIBLE){message("No printer output yet.");return;}
+ paperDialog=dialogs.builder().setTitle("Printer paper").setView(printer).setPositiveButton("Close",null)
+  .setNeutralButton("Copy as Text",(dialog,which)->copyPaperText()).setNegativeButton("Save as Text…",(dialog,which)->savePaperText()).show();
+}
 private final class PrinterPane extends ScrollView {
  final PaperView image=new PaperView();
  final TextView empty=new TextView(MainActivity.this);
@@ -2365,10 +2429,35 @@ void openFromIntent(Intent intent){
  if(drawer!=null)drawer.closeNow();
  beforeLeaving("opening the "+calculatorName(m),()->select(m));
 }
+private static final String PROGRAM_EDITS="Program Memory", REGISTER_EDITS="Internal Debugger registers";
+// Visit every owner, including editors hidden by another page and dialog
+// fields that can be open when a launcher shortcut arrives.
+private Set<String> pendingToolEdits(){
+ Set<String> names=new LinkedHashSet<>();
+ if(programMemory.hasEdits())names.add(PROGRAM_EDITS);
+ if(nutRam!=null&&nutRam.hasEdits())names.add("Nut RAM Editor");
+ if(stackValues!=null&&stackValues.hasEdits())names.add("Stack and registers");
+ if(registerEditor!=null&&registerEditor.dirty())names.add(REGISTER_EDITS);
+ for(DebuggerListing listing:new DebuggerListing[]{programDebugger,paneProgramDebugger})
+  if(listing!=null&&listing.hasEdits())names.add("Program Debugger stack");
+ for(DebugScreen screen:new DebugScreen[]{debugScreen,debugPaneScreen})
+  if(screen!=null&&screen.hasEdits())names.add("Internal Debugger");
+ dialogs.collectEdits(names);
+ return names;
+}
+private AlertDialog toolQuestion;
 private void beforeLeaving(String action,Runnable proceed){
- Runnable programs=()->programMemory.resolve(action,proceed);
- if(registerEditor!=null&&registerEditor.dirty())registerEditor.resolve(action,programs);
- else programs.run();
+ if(showing(toolQuestion))return;
+ Set<String> names=pendingToolEdits();
+ if(names.isEmpty()){proceed.run();return;}
+ if(names.size()==1){
+  if(names.contains(REGISTER_EDITS)){registerEditor.resolve(action,proceed,true);return;}
+  if(names.contains(PROGRAM_EDITS)&&programMemory.canApply()){programMemory.resolve(action,proceed);return;}
+ }
+ toolQuestion=dialogs.builder().setTitle("Discard edits?")
+   .setMessage("Discard unapplied edits before "+action+"?\n\n"+String.join("\n",names))
+   .setNegativeButton("Discard edits",(d,w)->proceed.run())
+   .setNeutralButton("Cancel",null).show();
 }
 @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);openFromIntent(intent);}
 /** The menu button, as Emu71Android's (content_main.xml
@@ -3031,6 +3120,7 @@ private View debugPage(){
 private final class DebugScreen {
  static final int TAB_REGISTERS=0,TAB_DEBUGGING=1,TAB_DISASSEMBLY=2,TAB_RAM=3,TAB_EXECUTION=4;
  DebuggerListing execution;
+ boolean hasEdits(){return execution!=null&&execution.hasEdits();}
  final String[] TAB_NAMES={"Internal registers","Debugging","Disassembly","RAM","Execution"};
  private final boolean pane;
  int tab=TAB_REGISTERS;
@@ -3043,7 +3133,7 @@ private final class DebugScreen {
  final CheckBox[] traceBoxes=new CheckBox[TRACE_OPTIONS.length];
  final LinearLayout tabRow=new LinearLayout(MainActivity.this);
  final FrameLayout body=new FrameLayout(MainActivity.this);
- View registersView,debuggingView,disassemblyView,ramView;
+ View root,registersView,debuggingView,disassemblyView,ramView;
  /** The ink of text drawn on the debugger's dark
   *  chrome (the window theme is Material Light in the system's day and night
   *  modes alike, so the theme's default text colour is black on it). */
@@ -3259,6 +3349,7 @@ private final class DebugScreen {
   column.addView(body,new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,0,1));
   if(!pane)column.addView(showCalculatorBar(),new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,LinearLayout.LayoutParams.WRAP_CONTENT));
   select(tab);
+  root=column;
   return column;
  }
  android.content.res.ColorStateList pauseTextColors;
@@ -3319,7 +3410,7 @@ private final class DebugScreen {
 }
 private void breakpointDialog(){
  LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(24,8,24,8);
- EditText address=new EditText(this);address.setHint("Hex, 50400o, 2#5100 or HP-41 name");address.setSingleLine();fields.addView(address);
+ EditText address=new EditText(this);address.setHint("Hex, 50400o, 2#5100 or HP-41 name");address.setSingleLine();address.setTag(CalculatorDialogs.DESTINATION);fields.addView(address);
  CheckBox master=new CheckBox(this);master.setText("Enable breakpoints");master.setChecked(breakpointsEnabled(handle,-1));fields.addView(master);
  master.setOnCheckedChangeListener((b,on)->breakpointsEnabled(handle,on?1:0));
  dialogs.builder().setTitle("Breakpoints (blank = current PC)").setView(fields)
@@ -3618,7 +3709,7 @@ private static final Object[][] MENU={
   if(handle==0)return false;
   int id=item.getItemId();
   finishPaste(false);
-  if(registerEditor!=null&&registerEditor.dirty()&&Arrays.asList(1,2,3,5,6,7,11,14,16,20,23,34,40,41,42,48,50,51,56,MENU_FACTORY_RESET,MENU_PASTE_X).contains(id)){
+  if(registerEditor!=null&&registerEditor.dirty()&&Arrays.asList(2,5,6,7,11,14,16,20,23,34,40,41,42,48,50,51,MENU_PASTE_X).contains(id)){
    registerEditor.resolve(item.getTitle().toString(),()->dispatchOptionsItem(item));return true;
   }
   return dispatchOptionsItem(item);
@@ -3699,7 +3790,7 @@ private static final Object[][] MENU={
   case 3:{File kept=savedStateFile(model);if(!kept.isFile())kept=new File(statePath());if(kept.isFile())openState(kept);break;}
   case 4:paused=running(handle);pause(handle,paused);item.setChecked(paused);if(page==2)refreshDebugger();break;
   case 5:dialogs.builder().setMessage("Reset calculator?").setPositiveButton("Reset",(d,w)->{reset(handle);closeSessionDialogs();cardLibrary.clearActive(model);}).setNegativeButton("Cancel",null).show();break;
-  case MENU_FACTORY_RESET:factoryResetDialog();break;
+  case MENU_FACTORY_RESET:beforeLeaving("resetting the calculator",this::factoryResetDialog);break;
   case MENU_PASTE_X:pasteFromClipboard();break;
   case 6:startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),100);break;
   case MENU_RECORD_CARD:if(!card(handle,null,4))message("Set W/PRGM and use a writable card with the reader idle.");break;
@@ -3714,10 +3805,7 @@ private static final Object[][] MENU={
    else message("No completed card to save.");break;
   case 9:{
    if(paneRoute(PANE_PRINTER))break;
-   PrinterPane printer=new PrinterPane();
-   if(printer.empty.getVisibility()==View.VISIBLE){message("No printer output yet.");break;}
-   dialogs.builder().setTitle("Printer paper").setView(printer).setPositiveButton("Close",null)
-    .setNeutralButton("Copy as Text",(dialog,which)->copyPaperText()).setNegativeButton("Save as Text…",(dialog,which)->savePaperText()).show();break;
+   showPaper(false);break;
   }
   case 20:if(!paneRoute(PANE_MODULES)&&page!=PANE_MODULES)modules.show();break;
   case MENU_WAND:if(!paneRoute(PANE_WAND))showPage(PANE_WAND);break;
@@ -3885,6 +3973,7 @@ private static final Object[][] MENU={
     if(index==3){TextView text=new TextView(this);text.setTypeface(Typeface.MONOSPACE);text.setTextIsSelectable(true);text.setText(memoryAction(handle,0,0,0,null));ScrollView scroll=new ScrollView(this);scroll.addView(text);dialogs.builder().setTitle("Memory report").setView(scroll).setPositiveButton("Close",null).show();return;}
     LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(24,8,24,8);
     EditText address=new EditText(this);address.setSingleLine();address.setHint(index==1?"Flag (decimal 0–55)":index==4?"File header register (hex)":"RAM address (hex)");
+    address.setTag(CalculatorDialogs.DESTINATION);
     EditText value=new EditText(this);value.setSingleLine();value.setHint("56-bit value (hex, up to 14 digits)");
     if(index==2){value.setHint("ALPHA (up to 24 ASCII characters)");value.setText(memoryAction(handle,7,0,0,null));fields.addView(value);}
     else{fields.addView(address);if(index==0)fields.addView(value);}
@@ -4048,12 +4137,9 @@ void modulesChanged(){
      android.content.SharedPreferences.Editor editor=prefs.edit();
      clearStamp(editor);editor.commit();
     }
-    closeSessionDialogs();
-    programMemory.close();
     view.clearVirtual();
+    followCalculator();
     modulesChanged();
-    if(sidePaneShowing(PANE_PROGRAMS))sidePane.refresh();
-    if(page==PANE_PROGRAMS){toolPage.removeAllViews();showPage(page);}
     view.forgetPaperCaches();view.invalidate();
     tickLast=System.nanoTime();
     refreshDebugger();
@@ -4093,7 +4179,8 @@ void modulesChanged(){
   rows[3]="Memory slot: "+(hp75Ram(handle)==1?"8 KB memory module (24 KB)":"empty (16 KB built in)");
   rows[4]="Expansion Pod: "+(pod>0?pod+" KB electronic disc, in port 3":pod==-2?"its ROM is missing":"not attached");
   final String[] mods=bundled;
-  dialogs.builder().setTitle("HP-75 modules")
+  deviceTool=this::hp75ModulesDialog;
+  deviceDialog=dialogs.builder().setTitle("HP-75 modules")
    .setItems(rows,(d,which)->{
     if(which<3){
      int port=which+1;
@@ -4183,7 +4270,8 @@ void modulesChanged(){
    "HDRIVE2, a drive: "+hp75DriveAbout(1),
    "LPRTER1, the printer: "+((devices&HP75_PRINTER)!=0?"on the loop, on the printer paper":"off the loop"),
    "DOSLINK, files: "+((devices&HP75_DOSLINK)==0?"off":"on, input "+(hp75DosIn().isEmpty()?"none":hp75DosIn()))};
-  dialogs.builder().setTitle("HP-75 HP-IL devices")
+  deviceTool=this::hp75HpilDialog;
+  deviceDialog=dialogs.builder().setTitle("HP-75 HP-IL devices")
    .setItems(rows,(d,which)->{
     if(which==0||which==1)hp75DriveDialog(which);
     else if(which==2)hp75HpilChange(getPreferences(0).edit().putInt("hp75/devices",hp75Devices()^HP75_PRINTER),
@@ -4209,7 +4297,8 @@ void modulesChanged(){
   if(!disc.isEmpty())items.add("Eject");
   items.add((hp75Devices()&bit)!=0?"Take off the loop":"Put on the loop");
   String[] labels=items.toArray(new String[0]);
-  dialogs.builder().setTitle(name+": "+hp75DriveAbout(i))
+  deviceTool=()->hp75DriveDialog(i);
+  deviceDialog=dialogs.builder().setTitle(name+": "+hp75DriveAbout(i))
    .setItems(labels,(d,which)->{
     String item=labels[which];
     hp75Drive=i;
@@ -4263,7 +4352,8 @@ void modulesChanged(){
   boolean on=(hp75Devices()&HP75_DOSLINK)!=0;
   String[] labels=on?new String[]{"Input file…","No input file","Save output…","Clear pointer","Turn off"}:new String[]{"Turn on"};
   /* the title only: a message would hide the list (PRINTER IS ':DL' writes the output, the I/O ROM's ENTER ':DL' reads the input) */
-  dialogs.builder().setTitle(on?"DOSLINK: on, input "+(hp75DosIn().isEmpty()?"none":hp75DosIn()):"DOSLINK: off")
+  deviceTool=this::hp75DoslinkDialog;
+  deviceDialog=dialogs.builder().setTitle(on?"DOSLINK: on, input "+(hp75DosIn().isEmpty()?"none":hp75DosIn()):"DOSLINK: off")
    .setItems(labels,(d,which)->{
     switch(labels[which]){
      case "Turn on":hp75HpilChange(getPreferences(0).edit().putInt("hp75/devices",hp75Devices()|HP75_DOSLINK),"DOSLINK is on the loop.");break;
@@ -4418,12 +4508,14 @@ private void chooseFirmware(){
    if(names[which].equals(current))return;
    dialogs.builder().setTitle("Switch to "+labels[which]+"?")
     .setMessage("This clears the calculator's memory (as a battery change) and starts it afresh.")
-    .setPositiveButton("Switch",(d2,w)->{
+    .setPositiveButton("Switch",(d2,w)->beforeLeaving("switching firmware",()->{
      if(!firmwareSelect(handle,names[which])){message("The firmware could not be loaded. Nothing changed.");return;}
-     closeSessionDialogs();
+     previousToolModel=toolModel();
      applyBeepPreference();
-     paused=!running(handle);saveFor(model);message("Firmware: "+labels[which]+".");
-    }).setNegativeButton("Cancel",null).show();
+     paused=!running(handle);
+     followCalculator();
+     saveFor(model);message("Firmware: "+labels[which]+".");
+    })).setNegativeButton("Cancel",null).show();
   }).setNegativeButton("Cancel",null).show();
  }
  /** Pick the model's appearance; the face switches without touching
@@ -4781,9 +4873,14 @@ private void installBundle(android.net.Uri uri){
  private void deliverWaitingResult(){
   if(resultWaiting!=null){Runnable waiting=resultWaiting;resultWaiting=null;waiting.run();}
  }
+ // Returning from a picker after a shortcut must not edit the replacement.
+ private final Set<Integer> pendingPickers=new HashSet<>(),expiredPickers=new HashSet<>();
  /** Every file picker is opened here: a device can be without one. */
  @Override public void startActivityForResult(Intent intent,int request){
-  try{super.startActivityForResult(intent,request);}
+  try{
+   super.startActivityForResult(intent,request);
+   if(request>=0){expiredPickers.remove(request);pendingPickers.add(request);}
+  }
   catch(ActivityNotFoundException ex){
    if(request<0)throw ex;   /* startActivity: a web link has its own message */
    message("No app here opens or saves files.");
@@ -4801,6 +4898,8 @@ private void installBundle(android.net.Uri uri){
   }
   finishPaste(false);
   super.onActivityResult(request,result,data);
+  pendingPickers.remove(request);
+  if(expiredPickers.remove(request))return;
   if(request==ProgramMemory.OPEN_TEXT || request==ProgramMemory.SAVE_TEXT || request==ProgramMemory.SAVE_RAW){
    programMemory.finishDocument(request,result,data);return;
   }

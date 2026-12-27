@@ -19,6 +19,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include "instance.h"
 #include "main_window.h"
 #include "back_label_window.h"
+#include "debugger_window.h"
 #include "program_memory_window.h"
 #include "stack_window.h"
 #include "settings.h"
@@ -4187,6 +4188,179 @@ static void checkWand(const QString &root) {
   modules->remove(1);
 }
 
+static void checkModuleDraft(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/41cx-adaptive/41cx.kml")), "open HP-41CX for module load");
+  run(w.face(), 1);
+  w.showMemoryTool(3);
+  w.showProgramMemory();
+  QLineEdit *alpha = nullptr;
+  for (auto *field : w.memoryTool(3)->findChildren<QLineEdit *>())
+    if (field->maxLength() == 24) alpha = field;
+  if (!alpha) { CHECK(false, "missing ALPHA field"); return; }
+  alpha->insert("BENCH NOTES");
+  QMetaObject::invokeMethod(w.programMemory(), "showText");
+  auto *listing = w.programMemory()->findChild<QPlainTextEdit *>();
+  listing->insertPlainText("UNFINISHED");
+  w.showModules();
+  const QString why = w.modulesWindow()->load(1, root + "/modules/82143a.mod");
+  CHECK(why.isEmpty(), "cannot load printer into port 1: %s", qPrintable(why));
+  wait(500);
+  CHECK(alpha->text() == "BENCH NOTES" && alpha->isModified(), "module refresh erased ALPHA");
+  CHECK(listing->isVisible() && listing->toPlainText().contains("UNFINISHED"), "module refresh erased Program Memory");
+}
+
+static void checkBoardDraft(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/25c-adaptive/25c.kml")), "open the HP-25C");
+  w.chooseFirmware("25c-lp", false);
+  wait(300);
+  w.showProgramMemory();
+  auto *pm = w.programMemory();
+  if (!pm) { CHECK(false, "missing Program Memory on HP-25C LP"); return; }
+  QMetaObject::invokeMethod(pm, "showText");
+  auto *text = pm->findChild<QPlainTextEdit *>();
+  text->insertPlainText("UNFINISHED");
+  CHECK(npq_lp_switch_for_test(w.face()->app(), "HP-27E LP", false), "cannot switch to the HP-27E");
+  wait(600);
+  CHECK(text->isVisible() && text->toPlainText().contains("UNFINISHED") &&
+        (text->isReadOnly() || !text->isEnabled()) && pm->windowTitle().contains("HP-25"),
+        "HP-25C draft must stay visible and read only after the board switches to HP-27E");
+}
+
+static void checkStorageDraft(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/15c-adaptive/15c.kml")), "open the HP-15C");
+  w.showStack();
+  auto *stack = w.stackWindow();
+  stack->setEditMode(true);
+  stack->applyReport("S\tX\t0\nR\tR0\t1\nR\tR1\t2\n", "111");
+  auto *tree = stack->findChild<QTreeWidget *>();
+  QLineEdit *value = nullptr;
+  for (auto *field : stack->findChildren<QLineEdit *>())
+    if (field->placeholderText().contains("Select a register")) value = field;
+  if (!tree || !value) { CHECK(false, "missing register editor"); return; }
+  tree->setCurrentItem(tree->topLevelItem(0));
+  value->selectAll();
+  value->insert("123");
+  stack->applyReport("S\tX\t0\nR\tR0\t1\nR\tR1\t4\n", "111");
+  CHECK(stack->registerValue("R1") == "4" && tree->currentItem() == tree->topLevelItem(0) &&
+        value->text() == "123", "storage refresh changed the draft or its target");
+  stack->setEditMode(false);
+}
+
+static void checkToolDrafts(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/41cx-adaptive/41cx.kml")), "open the HP-41CX");
+  run(w.face(), 1);
+  QTemporaryDir folder;
+  const QString path = folder.filePath("drafts.nst");
+  CHECK(npq_state_save(w.face()->app(), path.toUtf8().constData()), "save HP-41 state");
+  w.showMemoryTool(3);
+  QLineEdit *alpha = nullptr;
+  for (auto *field : w.memoryTool(3)->findChildren<QLineEdit *>())
+    if (field->maxLength() == 24) alpha = field;
+  CHECK(alpha, "ALPHA field not found");
+  if (!alpha) return;
+  alpha->insert("BENCH NOTES");
+  w.showProgramMemory();
+  QMetaObject::invokeMethod(w.programMemory(), "showText");
+  auto *text = w.programMemory()->findChild<QPlainTextEdit *>();
+  text->insertPlainText("UNFINISHED");
+  w.showStack();
+  auto *stack = w.stackWindow()->findChild<QLineEdit *>();
+  if (!stack) { CHECK(false, "no stack fields"); return; }
+  stack->setText("123");
+  QMetaObject::invokeMethod(stack, "textEdited", Q_ARG(QString, QString("123")));
+  w.showDebugger(false);
+  auto *ram = w.debugger(false)->findChild<QLineEdit *>("ramEdit");
+  auto *address = w.debugger(false)->findChild<QLineEdit *>("ramAddress");
+  address->insert("002A");
+  auto *step = w.debugger(false)->stepMultipleDialog()->findChild<QSpinBox *>("stepCount");
+  step->setValue(22);
+  auto *trace = w.debugger(false)->instructionTrace()->findChild<QLineEdit *>("traceFrom");
+  trace->selectAll();
+  trace->insert("0042");
+  ram->insert("42");
+  auto *bp = w.debugger(false)->manageBreakpoints()->findChild<QLineEdit *>("bpAddress");
+  bp->selectAll();
+  bp->insert("0042");
+  w.memoryTool(3)->findChild<QCheckBox *>()->click();
+  for (auto *field : w.memoryTool(3)->findChildren<QLineEdit *>())
+    if (field->placeholderText().contains("14 hexadecimal")) field->insert("1");
+  const QStringList names = {"Program Memory", "Memory Editor ALPHA", "Memory Editor RAM", "Memory Editor flags",
+                             "Stack and Registers", "Internal Debugger"};
+  for (const bool accept : {false, true}) {
+    int asked = 0;
+    g_expectAsk = true;
+    QTimer poll;
+    QObject::connect(&poll, &QTimer::timeout, [&] {
+      auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+      if (!box) return;
+      ++asked;
+      CHECK(!box->text().contains("Step Multiple") && !box->text().contains("trace") && !box->text().contains("Breakpoints"),
+            "navigation was counted as a draft");
+      for (const QString &name : names)
+        CHECK(box->text().contains(name), "question omitted %s: %s", qPrintable(name), qPrintable(box->text()));
+      box->button(accept ? QMessageBox::Yes : QMessageBox::No)->click();
+    });
+    poll.start(10);
+    CHECK(w.openDocument(path) == accept, "Open State ignored answer");
+    poll.stop();
+    g_expectAsk = false;
+    CHECK(asked == 1, "%d questions about two drafts", asked);
+    if (!accept) CHECK(address->text() == "002A" && step->value() == 22 && trace->text() == "0042" &&
+                       stack->text() == "123" && ram->text() == "42" && bp->text() == "0042",
+                       "Cancel must keep stack and debugger drafts");
+    CHECK((alpha->text() == "BENCH NOTES") == !accept && text->toPlainText().contains("UNFINISHED") == !accept,
+          "Cancel must keep both drafts, and approval must release both");
+  }
+}
+
+static void checkToolWindows(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  QRect before;
+  QDialog *bp = nullptr;
+  int index = 0;
+  for (const QString id : {"15c", "41cx", "35", "12c"}) {
+    CHECK(w.openFresh(catalogPath(qPrintable("/" + id + "-adaptive/" + id + ".kml"))), "open %s", qPrintable(id));
+    if (!index) {
+      w.showProgramMemory();
+      w.showDebugger(true);
+      w.showDebugger(false);
+      bp = w.debugger(false)->manageBreakpoints();
+      bp->findChild<QLineEdit *>("bpAddress")->setText("0042");
+      bp->findChild<QPushButton *>("bpSet")->click();
+      CHECK(npq_bp_count(w.face()->app()) == 1, "test breakpoint not set");
+      w.showStack();
+      w.programMemory()->setGeometry(40, 50, 810, 530);
+      before = w.programMemory()->geometry();
+    }
+    if (index) {
+      CHECK(bp->isVisible() && bp->findChild<QListWidget *>("bpList")->count() == npq_bp_count(w.face()->app()),
+            "breakpoints from a different calculator");
+      CHECK(bp->findChild<QLineEdit *>("bpAddress")->text() == "0000", "breakpoint address leaked");
+    }
+    CHECK(w.programMemory()->isVisible() == (index < 2), "%s Program Memory visibility", qPrintable(id));
+    CHECK(w.debugger(true)->isVisible() == (index < 2), "%s Program Debugger visibility", qPrintable(id));
+    CHECK(w.stackWindow()->isVisible(), "%s Stack and Registers closed", qPrintable(id));
+    if (index < 2) CHECK(w.programMemory()->geometry() == before, "Program Memory moved");
+    if (const char *shots = std::getenv("NPQ_UI_SHOTS")) {
+      const QString prefix = QString("%1/%2-").arg(shots, id);
+      w.grab().save(prefix + "face.png");
+      if (w.programMemory()->isVisible()) w.programMemory()->grab().save(prefix + "memory.png");
+      if (w.debugger(true)->isVisible()) w.debugger(true)->grab().save(prefix + "debug.png");
+      w.stackWindow()->grab().save(prefix + "stack.png");
+    }
+    ++index;
+  }
+}
+
 // An open Program Memory window follows the program that replaces its own: from the Program Library, a restored state or a card.
 static void checkProgramMemoryFollows(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml"), p67 = catalogPath("/67/67.kml");
@@ -4233,7 +4407,12 @@ static void checkProgramMemoryFollows(const QString &root) {
       look(m, "program-memory-library.png");
       CHECK(m.programMemory()->apply() && live(m) == loaded, "Apply put the old program back after a Program Library load");
       CHECK(m.programMemory()->removeRow(0), "no step to remove");
+      const QStringList edited = shown(m);
+      answerWhenAsked(QMessageBox::No, nullptr);
+      CHECK(!m.openDocument(state) && shown(m) == edited && live(m) == loaded, "Cancel lost an unapplied edit");
+      answerWhenAsked(QMessageBox::Yes, nullptr);
       CHECK(m.openDocument(state) && live(m) == empty, "Open State did not bring the state's program memory back");
+      g_expectAsk = false;
       CHECK(shown(m) == empty, "Program Memory shows the old program after Open State");
       CHECK(m.programMemory()->status().contains("unapplied edits were discarded"), "the discarded edits are not named: %s", qPrintable(m.programMemory()->status()));
       look(m, "program-memory-state.png");
@@ -4274,12 +4453,23 @@ static void checkProgramMemoryFollows(const QString &root) {
     for (t.start(); t.elapsed() < 800;) { QApplication::processEvents(); QThread::msleep(5); }
   };
   CHECK(m.programMemory()->removeRow(0), "no step to remove");
+  const QStringList draft = shown(m);
   through(card);
   const QStringList read = live(m);
   CHECK(!read.isEmpty() && read != empty, "the card brought no program");
-  CHECK(shown(m) == read, "Program Memory shows the old program after a card was read");
-  CHECK(m.programMemory()->status().contains("unapplied edits were discarded"), "the discarded edits are not named: %s", qPrintable(m.programMemory()->status()));
+  CHECK(shown(m) == draft && m.programMemory()->hasEdits(), "a program card discarded the draft");
+  CHECK(m.programMemory()->status().contains("Reload"), "no warning about changed memory: %s", qPrintable(m.programMemory()->status()));
+  QPushButton *apply = nullptr, *reload = nullptr;
+  for (auto *button : m.programMemory()->findChildren<QPushButton *>()) {
+    if (button->text() == "&Apply") apply = button;
+    if (button->text() == "&Reload") reload = button;
+  }
+  CHECK(apply && !apply->isEnabled() && reload && reload->isEnabled(), "only Reload can replace the draft");
+  m.programMemory()->apply();
+  CHECK(live(m) == read && shown(m) == draft, "Apply overwrote a program after a card read");
   look(m, "program-memory-card.png");
+  if (reload) reload->click();
+  CHECK(shown(m) == read && !m.programMemory()->hasEdits(), "Reload did not read the card's program");
   CHECK(m.programMemory()->removeRow(0), "no step to remove");
   const int edited = m.programMemory()->rowCount();
   through(data);
@@ -4555,7 +4745,7 @@ int main(int argc, char **argv) {
   QTimer modalGuard;
   QObject::connect(&modalGuard, &QTimer::timeout, [] {
     if (QWidget *m = QApplication::activeModalWidget()) {
-      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
+      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || m->objectName() == "toolEditsAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
       if (g_expectSettings) return;   // File > Settings: its test closes it
       QString text;
       if (auto *box = qobject_cast<QMessageBox *>(m)) text = box->windowTitle() + ": " + box->text();
@@ -4580,6 +4770,23 @@ int main(int argc, char **argv) {
   // The catalog lists the installed calculators.
   const size_t count = npq_catalog_scan(root.toUtf8().constData());
   CHECK(count > 0, "no calculators under %s", qPrintable(root));
+  if (argc == 2 || QString(argv[2]) == "--only-storage-draft") {
+    checkStorageDraft(root);
+    if (argc > 2) return failures ? 1 : 0;
+  }
+  if (argc == 2 || QString(argv[2]) == "--only-module-draft") {
+    checkModuleDraft(root);
+    if (argc > 2) return failures ? 1 : 0;
+  }
+  if (argc == 2 || QString(argv[2]) == "--only-drafts") {
+    checkToolDrafts(root);
+    checkBoardDraft(root);
+    if (argc > 2) return failures ? 1 : 0;
+  }
+  if (argc == 2 || QString(argv[2]) == "--only-tools") {
+    checkToolWindows(root);
+    if (argc > 2) return failures ? 1 : 0;
+  }
   if (argc > 3 && QString(argv[2]) == "--signal-during-question") return signalDuringQuestion(root, argv[3]);
   if (argc > 2 && QString(argv[2]) == "--only-wand") {
     checkWand(root);

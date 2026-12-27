@@ -162,6 +162,47 @@ def main():
         load(page)
         assert not page.locator('#confirm').is_visible(), 'New Calculator does not end it'
         print(model, 'keeps a session that does not open')
+        models = ('15c', '41cx', '35', '12c') if arguments.output else ('15c',)
+        kept = []
+        for model in models:
+            # Each Lite file is one calculator. Open a matching state in that file.
+            tools = browser.new_page(viewport={'width': 1550, 'height': 900})
+            tools.goto((files / (model + '.html')).resolve().as_uri())
+            load(tools)
+            if model in sessions:
+                data = base64.b64decode(json.loads(sessions[model][0])['state'])
+            else:
+                data = bytes(tools.evaluate('Array.from(snapshot())'))
+            tools.click('#stack-link')
+            library = tools.locator('#library-open')
+            if tools.locator('#programs-link').is_visible():
+                tools.click('#programs-link')
+                if model == '15c':
+                    listing = tools.locator('#program-text')
+                    original = listing.input_value()
+                    listing.fill('UNFINISHED')
+                    tools.click('#settings-link')
+                    choose(tools, data)
+                    assert tools.locator('#confirm').is_visible()
+                    tools.click('#confirm [value=cancel]')
+                    tools.evaluate("document.querySelector('#settings').close()")
+                    assert listing.input_value() == 'UNFINISHED'
+                    listing.fill(original)
+                if library.is_visible():
+                    library.click()
+            was_open = tools.locator('#program-library').is_visible()
+            tools.click('#settings-link')
+            choose(tools, data)
+            assert 'State opened.' in tools.text_content('#settings-status')
+            tools.evaluate("document.querySelector('#settings').close()")
+            if arguments.output:
+                tools.screenshot(path=str(arguments.output / ('switch-' + model + '.png')))
+            assert tools.locator('#stack').is_visible()
+            if was_open and tools.locator('#program-library').is_visible():
+                kept.append(model)
+            print(model, 'library open before:', was_open, 'after:', model in kept, flush=True)
+            tools.close()
+        assert '15c' in kept, 'Open State closed the Program Library'
         opened_over(browser, files / '15c.html', sessions['15c'][0], arguments.output)
         browser.close()
 

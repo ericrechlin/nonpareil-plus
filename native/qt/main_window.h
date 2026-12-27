@@ -293,7 +293,11 @@ private:
   bool keepReplaced(const QString &model, const QString &opening, QString *copy) const;
   void pruneReplaced(const QString &model, const QString &opened, const QString &made) const;
   void tellLeftOut(const QString &title);   // the message when a restore left a module out
-  void calculatorReplaced();   // memory cleared under the tool windows
+  QString toolModel_;
+  void followTools(bool replaced, bool board = false);
+  bool toolsMayGo();
+  bool restoringTools_ = false;
+  void calculatorReplaced(bool replaced = true);   // module changes keep drafts
   void chooseSkin(const QString &kml, bool remember);
   void browseSkin();
   void rotate();

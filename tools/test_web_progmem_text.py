@@ -59,7 +59,11 @@ def main():
         box.fill('model: 55\n01  51\n')
         accept()
         assert rows.first.locator('td').nth(1).text_content() == '41'
+        reopened = edit()
+        converted = reopened.input_value()
         cancel_switch()
+        assert reopened.is_visible() and reopened.input_value() == converted
+        page.click('#pm-cancel')
         assert rows.first.locator('td').nth(1).text_content() == '41'
         page.click('#pause')
         page.click('#progmem-apply')

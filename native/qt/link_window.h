@@ -25,6 +25,8 @@ public:
   void disconnectNow();
   void setAutoIdy(bool on);
   bool autoIdy() const { return idy_ ? idy_->isChecked() : false; }
+  bool hasEdits() const;
+  void discardEdits();
   void refresh();
 protected:
   void showEvent(QShowEvent *e) override { QDialog::showEvent(e); timer_.start(); refresh(); }

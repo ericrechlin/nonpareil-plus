@@ -2342,12 +2342,6 @@ async function stageAndOpen(id, skin, options) {
     return false;
   }
   const generation = ++modelGeneration;
-  if (!await resolveRegisterDrafts('changing calculators')) {
-    if (generation !== modelGeneration) return false;
-    $('model-select').value = currentModel || '';
-    return false;
-  }
-  if (generation !== modelGeneration) return false;
   try {
     const entry = manifestEntry(id);
     if (skin && !knownSkin(entry, skin))
@@ -2359,12 +2353,6 @@ async function stageAndOpen(id, skin, options) {
       if (generation !== modelGeneration) return false;
     }
 
-    if (!await resolveRegisterDrafts('changing calculators') || !await allowProgramSwitch()) {
-      $('model-select').value = currentModel || '';
-      return false;
-    }
-    if (generation !== modelGeneration) return false;
-
     // A tab opened on another model may predate the HP-75's closing copy.
     // Read its session and claim its drives together, once, at first use.
     if (id === '75c') {
@@ -2372,13 +2360,6 @@ async function stageAndOpen(id, skin, options) {
       if (generation !== modelGeneration) return false;
     }
 
-    /* Abort on a failed save: destroying the old calculator without
-     * persisting it would silently discard the session. */
-    if (!saveCurrentModelState(id)) {
-      note('State save for ' + currentModel +
-           ' failed; switch aborted, calculator kept.');
-      throw new Error('State save failed; calculator kept.');
-    }
     /* The candidate applies its own saved state, and — when New carries a
      * loaded skin — that skin, inside the ONE native transaction
      * (npw_open_skin); a rejected state or skin discards only the
@@ -2394,12 +2375,26 @@ async function stageAndOpen(id, skin, options) {
       given = await stageStateModules(given);
       if (generation !== modelGeneration) return false;
     }
-    let saved = !options.fresh && !given && !M.FS.analyzePath(path).exists ? loadSession(id) : null;
+    let saved = currentModel !== id && !options.fresh && !given && !M.FS.analyzePath(path).exists ? loadSession(id) : null;
     if (saved) {
       saved = await stageStateModules(saved);
       if (generation !== modelGeneration) return false;
       M.FS.mkdirTree('/states');
       M.FS.writeFile(path, saved);
+    }
+    if (!await allowToolSwitch(generation)) {
+      if (generation !== modelGeneration) return false;
+      $('model-select').value = currentModel || '';
+      return false;
+    }
+    if (generation !== modelGeneration) return false;
+
+    /* Abort on a failed save: destroying the old calculator without
+     * persisting it would silently discard the session. */
+    if (!saveCurrentModelState(id)) {
+      note('State save for ' + currentModel +
+           ' failed; switch aborted, calculator kept.');
+      throw new Error('State save failed; calculator kept.');
     }
     let hasState = !!given || (!options.fresh && M.FS.analyzePath(path).exists);
     const open = (kml, state, attach) =>
@@ -2428,7 +2423,7 @@ async function stageAndOpen(id, skin, options) {
     releaseInputs();
     activeCard = null;
     adaptiveSize = null;
-    if (currentModel !== id) loadBackSizing(id);
+    if (currentModel !== id && (!currentModel || !shownPanels().includes('back'))) loadBackSizing(id);
     currentModel = id;
     if (given) unsavedSessions.set(id, given);
     savedFrame = -1;
@@ -2453,7 +2448,6 @@ async function stageAndOpen(id, skin, options) {
      * the full name lives in the dropdown and the document title. */
     updateModelTitle();
     $('display-text').textContent = '';
-    configureModelPanels();
     configureVariantSelector();
     configureHp41Font();
     configureOverlayMenu();
@@ -2466,7 +2460,7 @@ async function stageAndOpen(id, skin, options) {
     imageData = null;
     faviconPending = true;
     applyZoom();
-    resetDebuggerView();
+    followCalculator();
     /* Restored calculators keep running; a state saved while paused
      * would otherwise resume frozen and look dead. The speed is this
      * model's remembered choice, defaulting to 1x. */
@@ -3830,7 +3824,7 @@ function tickFrame(now, token) {
   guiseTick();
   if (cCall('lp_present') && panelModel !== text('active_model')) {
     ++modelGeneration;
-    configureModelPanels();
+    followCalculator(panelModel);
     renderKeyboardHelp();
     if (!$('docs-menu').hidden) buildDocsMenu();
     refreshStack();
@@ -5010,6 +5004,7 @@ function executionPanel(program) {
       const limit = +text('debug_view',0,9,0,-1,1).split('\t')[3], size = pageSize();
       if (!Number.isInteger(page) || page < 1 || page > Math.ceil(limit / size))
         return output('Page outside data memory.');
+      if (toolInputs.has('inspect-value')) return output('Finish the RAM edit before changing pages.');
       $('inspect-page').value = page;
       $('inspect-address').value = ((page - 1) * size).toString(16).toUpperCase();
       memory();
@@ -5022,10 +5017,11 @@ function executionPanel(program) {
       refreshRegisterEditor(); memory();
     };
     $('inspect-write').onclick = () => {
+      if (frozenPanels.has('debugger')) return;
       if (!cStr($('inspect-value').value, p=>cCall('debug_write_ram',addr(),p)))
         output(pageSize() > 16 ? 'Write rejected. Enter hexadecimal bytes for installed RAM (8000 up), with the calculator stopped.' :
           'Write rejected. Check the address and hexadecimal word.');
-      else memory();
+      else { toolInputs.delete('inspect-value'); memory(); }
     };
     /* the HP-75's write watches, from the address box */
     $('inspect-watch').onclick = () => output(cStr($('inspect-address').value.trim(), p => text('debug_watch', p)));
@@ -5081,7 +5077,7 @@ function executionPanel(program) {
     button.disabled = disabled;
   }
   function update() {
-    if (!currentModel || !tab.classList.contains('active')) return;
+    if (!currentModel || !tab.classList.contains('active') || (!program && frozenPanels.has('debugger'))) return;
     const nextGeneration = cCall('core_generation');
     if (generation !== nextGeneration) {
       generation = nextGeneration; origin = -1; scope = 0; cursor = -1; position = version = rendered = ''; rows = [];
@@ -5170,7 +5166,7 @@ function executionPanel(program) {
       $('inspect-ram').disabled = !limit;
       $('inspect-record').textContent = recording ? 'Stop profile' : 'Start profile';
       $('inspect-set').disabled = !valid || active==='1';
-      $('inspect-write').disabled = active==='1' || !limit;
+      $('inspect-write').disabled = frozenPanels.has('debugger') || active==='1' || !limit;
       $('inspect-follow').disabled = !valid || !rows.some(r=>+r[0]===cursor && +r[5]===cursorBank && +r[7]>=0);
       [...$('inspect-events').children].forEach((label,i)=>{
         label.hidden=!(available & (1<<i)); label.firstChild.checked=!!(events & (1<<i));
@@ -5208,7 +5204,7 @@ function refreshBreakpoints() {
 }
 
 function refreshDebugger() {
-  if (!currentModel)
+  if (!currentModel || frozenPanels.has('debugger'))
     return;
   $('disassembly').textContent = text('disassembly');
   $('registers').textContent = text('debug');
@@ -5224,11 +5220,16 @@ function refreshDebugger() {
  * pages still look fields up. */
 let registerView = {generation: '', rows: [], fields: new Map(), addresses: new Map(), stale: false};
 let registerDialogPending = false;
-function registerMessage(message) { $('register-status').textContent = message; }
+function registerMessage(message) {
+  $('register-status').textContent = registerDraftOwner
+    ? 'Unapplied edits for ' + modelName(registerDraftOwner) + '. Copy the text or discard edits to see current registers.'
+    : message;
+}
 function registerDirtyFields() { return [...registerView.fields.values()].filter(f => f.dirty); }
 function registerSnapshot() { return JSON.parse(text('register_snapshot')); }
 let registerChip = 0;
 function selectRegisterPage(chip) {
+  if (registerDraftOwner) return;
   registerChip = chip;
   for (const button of $('register-chips').children)
     button.setAttribute('aria-pressed', String(+button.dataset.chip === chip));
@@ -5241,7 +5242,9 @@ function filterRegisterRows() {
   for (const element of $('register-rows').children)
     element.hidden = !element.cells[0].textContent.toLowerCase().includes(query);
 }
+let registerDraftOwner = '';
 function displayRegisterPage() {
+  if (registerDraftOwner) return;
   const fields = registerView.fields;
   const physical = registerChip >= 0;
   const data = physical ? text('debug_view', 0, 13, registerChip, $('register-format').selectedIndex, +$('register-all').checked) : '';
@@ -5342,7 +5345,7 @@ function rebuildRegisterEditor(snapshot) {
 
 }
 function refreshRegisterEditor() {
-  if (!currentModel) return;
+  if (!currentModel || registerDraftOwner || frozenPanels.has('debugger')) return;
   const snapshot = registerSnapshot();
   if (snapshot.generation !== registerView.generation) {
     if (registerDirtyFields().length) {
@@ -5379,6 +5382,10 @@ function applyRegisterField(field) {
   return true;
 }
 function discardRegisterEdits() {
+  if (registerDraftOwner) {
+    registerDraftOwner = '';
+    rebuildRegisterEditor(registerSnapshot());
+  }
   for (const field of registerView.fields.values()) {
     field.dirty = false;
     field.element.classList.remove('register-dirty');
@@ -5439,6 +5446,7 @@ $('register-copy').onclick = async () => {
 };
 
 function resetDebuggerView() {
+  if (frozenPanels.has('debugger')) return;
   $('disassembly').textContent = '';
   $('registers').textContent = '';
   $('bp-list').textContent = 'No breakpoints.';
@@ -5764,7 +5772,140 @@ setInterval(() => {
   if (currentModel && $('tab-wand').classList.contains('active')) refreshWand();
 }, 1000);
 
-function configureModelPanels() {
+/* A successful state restore can keep the model, skin and WebAssembly instance.
+ * Leave nothing in a live editor that could be applied to its replacement. */
+const frozenPanels = new Map();
+// Remember what was typed separately from values displayed or already written.
+// A value and its destination are reset together. Only typing the
+// value creates a draft. An address used for reading is just navigation.
+const toolFields = [
+  ['Inspect execution and memory', 'inspect-value', 'inspect-address'],
+  ['HP-41 Memory Editor RAM', 'mem-value', 'mem-index'],
+  ['HP-41 Memory Editor ALPHA', 'mem-alpha'],
+  ['Card Library', 'card-title'],
+  ['Program Memory', 'progmem-codes'],
+  ['', 'mem-flag', 'mem-xm', 'bp-add-text', 'dbg-count', 'trace-bank', 'trace-first', 'trace-last']
+];
+const toolInputs = new Set();
+for (const [name, value] of toolFields) if (name)
+  $(value).addEventListener('input', () => toolInputs.add(value));
+function resetToolFields(panel) {
+  for (const [, ...ids] of toolFields) for (const id of ids) {
+    const field = /** @type {HTMLInputElement} */ ($(id));
+    if (!panel.contains(field)) continue;
+    toolInputs.delete(id);
+    field.value = field.defaultValue;
+  }
+}
+function holdPanel(name, owner) {
+  if (frozenPanels.has(name)) return;
+  const panel = $('tab-' + name);
+  const restore = [];
+  const controls = panel.querySelectorAll('button, input, textarea, select');
+  for (const field of controls) {
+    const property = field.matches('input[type=text], input:not([type]), textarea') ? 'readOnly' : 'disabled';
+    const value = field[property];
+    restore.push(() => { field[property] = value; });
+    field[property] = true;
+  }
+  const notice = document.createElement('p'), discard = document.createElement('button');
+  notice.textContent = 'Unapplied edits for ' + modelName(owner) + '. Copy them before discarding. ';
+  discard.textContent = 'Discard edits';
+  notice.append(discard);
+  panel.prepend(notice);
+  frozenPanels.set(name, () => {
+    notice.remove();
+    for (const reset of restore) reset();
+    frozenPanels.delete(name);
+  });
+  discard.onclick = () => {
+    frozenPanels.get(name)();
+    if (name === 'stack') {
+      stackShape = stackReport = null;
+      refreshStack();
+    } else if (name === 'debugger') {
+      resetToolFields(panel);
+      if (!registerDraftOwner) rebuildRegisterEditor(registerSnapshot());
+      resetDebuggerView();
+    } else {
+      toolInputs.delete('progmem-codes');
+      $('progmem-codes').value = '';
+      configureModelPanels(true);
+    }
+  };
+}
+
+function followCalculator(previous = '') {
+  // An LP key sequence has already changed the board. Keep earlier input
+  // available for copying without giving it a write path to the new model.
+  if (previous) {
+    if ([...toolInputs].some(id => $('tab-debugger').contains($(id)))) holdPanel('debugger', previous);
+    if (stackHasEdits()) holdPanel('stack', previous);
+    if (programHasEdits()) holdPanel('programs', previous);
+  } else {
+    for (const release of frozenPanels.values()) release();
+  }
+  for (const id of ['progmem-new-dialog', 'pm-errors-dialog', 'pm-export-dialog', 'module-browser',
+                    'card-lettering', 'hp75-load-dialog']) $(id).close();
+  hp75FileUse = moduleBrowserPick = null;
+  nutRamEditing = false;
+  if (!frozenPanels.has('stack')) {
+    stackReport = stackShape = null;
+    matrixDirty = storageDirty = false;
+    matrixSelected = '';
+  }
+  for (const panel of document.querySelectorAll('.tab'))
+    if (!frozenPanels.has(panel.id.slice(4))) resetToolFields(panel);
+  if (!frozenPanels.has('programs')) $('pm-text').value = '';
+  $('inspect-report').textContent = $('register-copy-text').textContent = '';
+  if (previous && registerDirtyFields().length) {
+    registerDraftOwner ||= previous;
+    registerView.stale = true;
+    for (const field of registerView.fields.values()) {
+      field.input.readOnly = true;
+      field.apply.disabled = true;
+    }
+    registerMessage('');
+  } else {
+    registerDraftOwner = '';
+    registerMessage('');
+    if (!frozenPanels.has('debugger')) rebuildRegisterEditor(registerSnapshot());
+  }
+  resetDebuggerView();
+  configureModelPanels(true);
+  if (backTabOnShow()) renderBackTab();
+}
+
+function programHasEdits() {
+  return frozenPanels.has('programs') || toolInputs.has('progmem-codes') ||
+    !!$('progmem-rows').querySelector('[data-dirty]') ||
+    ($('progmem-new-dialog').open && !!$('progmem-new-name').value) ||
+    (progmemState.ready && editorCommand('unapplied') === 'yes') ||
+    (pmEditing() && $('pm-text').value !== originalListing);
+}
+
+async function allowToolSwitch(generation) {
+  const drafts = [];
+  if (registerDirtyFields().length) drafts.push('Full register editor');
+  if (programHasEdits()) drafts.push('Program Memory');
+  if (stackHasEdits()) drafts.push('Stack and Registers');
+  if (nutRamEditing) drafts.push('Nut RAM Editor');
+  for (const [name, value] of toolFields)
+    if (name && !drafts.includes(name) && toolInputs.has(value)) drafts.push(name);
+  if (drafts.length) {
+    if (drafts.length === 1 && registerDirtyFields().length) {
+      if (!await resolveRegisterDrafts('changing calculators')) return false;
+    } else if (!await confirmAction('Discard edits?', 'Discard unapplied edits in ' + drafts.join(', ') + '?',
+        [{id: programHasEdits() ? 'discard-program' : 'discard-memory', label: 'Discard edits', value: true}])) return false;
+  }
+  return generation === modelGeneration;
+}
+
+function stackHasEdits() {
+  return storageDirty || matrixDirty || !!$('stack-levels').querySelector('[data-dirty="1"]');
+}
+
+function configureModelPanels(replaced = false) {
   if (!M || !currentModel)
     return;
   panelModel = text('active_model');
@@ -5781,9 +5922,7 @@ function configureModelPanels() {
     savePanels();
   }
   const hasCard = hasActCard || hasHp41Card;
-  /* The Back Label tab is offered only while the model has a
-   * rear plate to show; a switch to one without leaves the tab it was
-   * holding, so Files takes over, and the tab's label follows the model. */
+  /* The Back Label tab is offered only while the model has a rear plate to show. */
   const backTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="back"]'));
   backTab.hidden = !hasBack();
   if (!backTab.hidden && backTab.classList.contains('active'))
@@ -5830,9 +5969,11 @@ function configureModelPanels() {
    * viewer/editor (native/program_memory.h), on the loader's models. */
   const programsTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="programs"]'));
   const catalog = text("progmem_catalog_model");
-  programsTab.hidden = !cCall('progmem_supported') && !catalog;
-  programReset(catalog);
-  if (programsTab.classList.contains('active') && !programsTab.hidden) progmemReload();
+  programsTab.hidden = !frozenPanels.has('programs') && !cCall('progmem_supported') && !catalog;
+  if (!frozenPanels.has('programs') && (replaced || !programHasEdits())) {
+    programReset(catalog);
+    if (programsTab.classList.contains('active') && !programsTab.hidden) progmemReload();
+  }
   /* The Program Library also offers the HP-41 RAW programs (native/program_library.h). */
   $('program-library-panel').hidden = !cCall('program_library_supported');
   $('program-hp65').hidden = currentModel !== '65';
@@ -5872,8 +6013,14 @@ function configureModelPanels() {
   fillModuleSelect();
   lastPaperKey = "";
   drawPaper();
-  /* panels this model lacks step aside; the open ones read the new calculator */
-  syncPanels();
+  /* Close unavailable panels for good, including in the saved layout.
+   * Do not evict a neighbor because a new back label has a different default width. */
+  const shown = shownPanels();
+  if (shown.length !== openPanels.length) {
+    openPanels = shown;
+    savePanels();
+  }
+  layoutPanels();
   for (const name of shownPanels()) refreshPanel(name);
 }
 
@@ -6321,6 +6468,7 @@ async function chooseFirmware(name) {
     return;
   const label = $('firmware-select').selectedOptions[0].textContent.replace(/^firmware: /, '');
   const model = currentModel;
+  if (!await allowToolSwitch(modelGeneration)) { configureFirmwareSelector(); return; }
   if (!await confirmAction('Switch to ' + label + '?',
       'This clears the calculator\'s memory (as a battery change) and starts it afresh.',
       [{id: 'confirm-firmware', label: 'Switch', value: true}]) || model !== currentModel) {
@@ -6334,7 +6482,8 @@ async function chooseFirmware(name) {
   }
   releaseInputs();
   configureFirmwareSelector();
-  resetDebuggerView();
+  ++modelGeneration;
+  followCalculator();
   updateStatusLine();
   drawFace();
   note('Firmware: ' + label + '.');
@@ -6633,6 +6782,7 @@ $('pause').onclick = () => {
  * choices: [{id, label, value}]; resolves to the chosen value, or null. */
 function confirmAction(title, message, choices, dismissLabel = 'Cancel', focusId = '') {
   const dialog = $('confirm-dialog');
+  const owner = modelGeneration;
   $('confirm-title').textContent = title;
   $('confirm-message').textContent = message;
   return new Promise(resolve => {
@@ -6641,7 +6791,13 @@ function confirmAction(title, message, choices, dismissLabel = 'Cancel', focusId
      * without that gap. That late event must not answer a question asked in
      * the meantime: it finds the dialog open again, and is not its own.
      * Escape still closes through the close event, as Cancel. */
-    const answer = value => { dialog.onclose = null; dialog.close(); resolve(value); };
+    const answer = value => {
+      if (!dialog.open || dialog.onclose !== closed) return;
+      dialog.onclose = null;
+      dialog.close();
+      resolve(owner === modelGeneration ? value : null);
+    };
+    const closed = () => { if (!dialog.open) { dialog.onclose = null; resolve(null); } };
     const buttons = choices.map(choice => {
       const button = document.createElement('button');
       button.id = choice.id;
@@ -6654,7 +6810,7 @@ function confirmAction(title, message, choices, dismissLabel = 'Cancel', focusId
     cancel.textContent = dismissLabel;
     cancel.onclick = () => answer(null);
     $('confirm-buttons').replaceChildren(...buttons, cancel);
-    dialog.onclose = () => { if (dialog.open) return; dialog.onclose = null; resolve(null); };
+    dialog.onclose = closed;
     dialog.showModal();
     (buttons.find(button => button.id === focusId) || cancel).focus();
   });
@@ -6779,7 +6935,7 @@ const PANEL_REM = { stack: 20, 'nut-ram': 30, 'program-debugger': 30, programs: 
 const PANEL_MIN_REM = 16;
 /** @type {Map<string, HTMLElement>} */
 const panels = new Map();
-/* every panel asked for, those the model lacks included: they come back with a model that has them */
+/* Only panels still open on the current calculator. */
 let openPanels = (() => {
   let names = null;
   try { names = JSON.parse(readPreference(PANELS_PREFERENCE)); } catch (error) { /* none saved */ }
@@ -6817,7 +6973,8 @@ function panelWidth(name) {
 }
 /* A panel with an edit not yet applied is never closed to make room. */
 function panelHoldsEdit(name) {
-  return (name === 'programs' && progmemState.edited) ||
+  return frozenPanels.has(name) || (name === 'programs' && (programHasEdits() || pmEditing())) ||
+    (name === 'stack' && stackHasEdits()) || (name === 'nut-ram' && nutRamEditing) ||
     registerDirtyFields().some(field => $('tab-' + name).contains(field.input));
 }
 function layoutPanels() {
@@ -6863,7 +7020,7 @@ function refreshPanel(name) {
   if (name === 'printer') drawPaper();
   if (name === 'modules' && modulePagesVisible()) refreshModulePages();
   if (name === 'wand') refreshWand();
-  if (name === 'programs' && !progmemState.edited) progmemReload();
+  if (name === 'programs' && !progmemState.history && !pmEditing() && !programHasEdits()) progmemReload();
   /* An HP-41 sets its memory layout within a second of
    * opening (a 41CV or CX: SIZE 273, 322 bytes for programs), and every SIZE
    * change or import changes what each listed program lacks: read it again
@@ -6907,6 +7064,7 @@ let nutRamEditing = false;
 const nutRamOpen = new Map();
 function nutRamEdit(row, address, bytes) {
   if (nutRamEditing) return;
+  const owner = cCall('core_generation');
   nutRamEditing = true;
   const [block, shown] = address.includes(':') ? address.split(':') : ['', address];
   const input = document.createElement('input');
@@ -6917,7 +7075,7 @@ function nutRamEdit(row, address, bytes) {
   head.replaceChildren(shown + ': ', input);
   let done = false;
   const finish = (/** @type {boolean} */ save) => {
-    if (done) return;
+    if (done || owner !== cCall('core_generation')) return;
     done = true;
     let why = '';
     if (save && input.value.trim() !== bytes)
@@ -7156,11 +7314,13 @@ function matrixGrid(columns) {
 }
 
 function refreshStack() {
+  if (frozenPanels.has('stack')) return;
   const report = currentModel ? text('register_fields') : '';
   if (report === stackReport) return;
-  stackReport = report;
   const rows = report.split('\n').filter(Boolean).map(line => line.split('\t'));
   const shape = rows.map(([kind, name]) => kind + name).join('\n');
+  if (stackShape !== null && shape !== stackShape && stackHasEdits()) return;
+  stackReport = report;
   stackWritable = currentModel ? text('register_writable') : '';
   if (shape !== stackShape) {
     stackShape = shape;
@@ -7388,7 +7548,9 @@ async function refreshHp75Hpil() {
   $('hp75-hpil').hidden = !on;
   $('hp75-load').hidden = !on;
   if (!on) return;
+  const owner = cCall('core_generation');
   const h = hp75Hpil, images = await hp75StoredImages();
+  if (owner !== cCall('core_generation')) return;
   const media = hp75Media();
   for (const n of [1, 2]) {
     const i = n - 1, name = h.disc[i], select = $('hp75-disc-' + n);
@@ -7561,6 +7723,7 @@ $('hp75-file').onchange = async () => {
   const file = $('hp75-file').files[0], use = hp75FileUse;
   if (!file || !use) return;
   const bytes = new Uint8Array(await file.arrayBuffer());
+  if (use !== hp75FileUse) return;
   if (use.dos) {
     return changeHp75Hpil(async h => {
       await hp75StorePut(HP75_DOS_IN_KEY, {name: file.name, bytes});
@@ -7578,6 +7741,7 @@ $('hp75-file').onchange = async () => {
   let kept;
   try { kept = await hp75KeptImage(name); }
   catch (error) { note('Could not read ' + name + '. The stored image was not replaced.'); return; }
+  if (use !== hp75FileUse) return;
   if (kept) {
     const same = sameHp75Image(kept, bytes);
     if (!same && await hp75DiscElsewhere(name)) { note(name + ' is in use by another tab.'); return; }
@@ -7630,7 +7794,9 @@ function hp75LoadChoose(fileName, source, files) {
 }
 async function hp75LoadFile(file) {
   if (!currentModel || cCall('hp75_pod') === -1 || !file) return;
+  const owner = modelGeneration;
   const bytes = new Uint8Array(await file.arrayBuffer());
+  if (owner !== modelGeneration) return;
   // A plain BASIC listing takes its name from the file when it has no name header.
   const listing = withStaged(file.name, bytes, path => withStr(path, p => text('hp75_load_read', p)));
   if (listing.startsWith('!')) { await confirmAction('Load program', file.name + ': ' + listing.slice(1), [], 'OK'); return; }
@@ -7642,14 +7808,14 @@ async function hp75LoadFile(file) {
   let chosen = files.map(f => f.loadable);
   if (files.length > 1 || files.some(f => !f.loadable)) {
     const picked = await hp75LoadChoose(file.name, source, files);
-    if (!picked) return;
+    if (!picked || owner !== modelGeneration) return;
     chosen = picked;
   }
   for (let i = 0; i < files.length; i++)
     if (chosen[i] && files[i].present)
       chosen[i] = !!await confirmAction('Load program', files[i].name + ' is already in the HP-75\'s memory. Replace it?',
                                         [{ id: 'confirm-replace', label: 'Replace', value: true }], 'Keep it');
-  if (!chosen.some(Boolean)) return;
+  if (!chosen.some(Boolean) || owner !== modelGeneration) return;
   const result = withStr(chosen.map(c => (c ? '1' : '0')).join(''), p => text('hp75_load', p));
   await confirmAction('Load program', result.replace(/^!/, ''), [], 'OK');
 }
@@ -7845,15 +8011,16 @@ $('mem-write').onclick = () => {
   const index = parseInt($('mem-index').value, 10) || 0;
   const ok = cStr($('mem-value').value.trim(),
     (p) => cCall('mem_write_register', index, p));
+  if (ok) toolInputs.delete('mem-value');
   memOut(ok ? 'Register written.' : 'Register write rejected.');
 };
 $('mem-flag-set').onclick = () => {
-  memOut(cCall('mem_flag_write', parseInt($('mem-flag').value, 10) || 0, 1)
-    ? 'Flag set.' : 'Flag write rejected.');
+  const ok = cCall('mem_flag_write', parseInt($('mem-flag').value, 10) || 0, 1);
+  memOut(ok ? 'Flag set.' : 'Flag write rejected.');
 };
 $('mem-flag-clear').onclick = () => {
-  memOut(cCall('mem_flag_write', parseInt($('mem-flag').value, 10) || 0, 0)
-    ? 'Flag cleared.' : 'Flag write rejected.');
+  const ok = cCall('mem_flag_write', parseInt($('mem-flag').value, 10) || 0, 0);
+  memOut(ok ? 'Flag cleared.' : 'Flag write rejected.');
 };
 /* The ALPHA register is written one byte per character; like the
  * Android bridge, characters beyond the byte range are rejected. */
@@ -7870,12 +8037,13 @@ $('mem-alpha-write').onclick = () => {
     memOut('ALPHA write rejected: ' + e.message);
     return;
   }
+  if (ok) toolInputs.delete('mem-alpha');
   memOut(ok ? 'ALPHA written.' : 'ALPHA write rejected.');
 };
 $('mem-alpha-read').onclick = () => memOut(latin1('mem_alpha_read'));
 $('mem-xm-repair').onclick = () => {
-  memOut(cCall('mem_xm_repair', parseInt($('mem-xm').value, 10) || 0)
-    ? 'Checksum repaired.' : 'Repair rejected.');
+  const ok = cCall('mem_xm_repair', parseInt($('mem-xm').value, 10) || 0);
+  memOut(ok ? 'Checksum repaired.' : 'Repair rejected.');
 };
 
 /* ---- Files panel ----------------------------------------------------- */
@@ -7916,7 +8084,7 @@ function showLibraryResult(message) {
  * Apply, which clears program memory and keys every step in through the
  * keyboard, verifying each one. A failed apply restores the snapshot, so
  * the running program survives. */
-const progmemState = { steps: [], selected: -1, edited: false, ready: false, index: 0, mode: "", choices: [] };
+const progmemState = { steps: [], selected: -1, history: false, ready: false, index: 0, mode: "", choices: [] };
 
 function progmemParseRows(rows) {
   const steps = [];
@@ -7933,6 +8101,7 @@ function progmemParseRows(rows) {
 }
 
 function editorCommand(command, at = 0, value = '') {
+  if (frozenPanels.has('programs')) return null;
   const ptr = withStr(command, c => withStr(value, v => cCall('editor', c, at, v)));
   return ptr ? M.UTF8ToString(ptr) : null;
 }
@@ -7990,6 +8159,7 @@ function progmemMessage(text) {
 }
 
 function progmemRender() {
+  if (frozenPanels.has('programs')) return;
   const tbody = $('progmem-rows');
   const numbers = progmemState.steps.length ? (editorCommand('numbers') || '').split('\n') : [];
   const fragment = document.createDocumentFragment();
@@ -8021,6 +8191,7 @@ function progmemRender() {
       editor.removeAttribute('id');
       editor.hidden = false;
       editor.value = progmemCodesText(step);
+      editor.oninput = () => { editor.dataset.dirty = '1'; };
       cell.replaceChildren(editor);
       if (cell === mnemonic && editor.tagName === 'SELECT') {
         const filter = document.createElement('input');
@@ -8060,7 +8231,7 @@ function progmemRender() {
       };
       editor.onclick = event => event.stopPropagation();
       cell.addEventListener('focusout', event => {
-        if (editor.isConnected && !(event.relatedTarget instanceof Node && cell.contains(event.relatedTarget))) progmemRender();
+        if (editor.isConnected && !editor.dataset.dirty && !(event.relatedTarget instanceof Node && cell.contains(event.relatedTarget))) progmemRender();
       });
       if (!cell.querySelector('input[type=search]')) editor.focus();
     };
@@ -8074,14 +8245,17 @@ function progmemRender() {
 }
 
 function progmemButtons() {
+  if (frozenPanels.has('programs')) return;
   const any = progmemState.ready && progmemState.selected >= 0;
+  progmemState.history = false;
   for (const action of ['undo', 'redo']) {
     const label = progmemState.ready ? editorCommand(action + '-label') : '';
     const button = $('progmem-' + action);
+    if (label) progmemState.history = true;
     button.disabled = !label;
     button.title = button.textContent + (label ? ' ' + label : '');
   }
-  progmemState.edited = !$('progmem-undo').disabled || !$('progmem-redo').disabled;
+  const pending = programHasEdits();
   const programs = $('hp41-programs');
   const draftName = progmemState.mode === 'hp41' && progmemState.ready ? editorCommand('new-name') : '';
   const draftOption = programs.querySelector('[data-draft]');
@@ -8094,11 +8268,11 @@ function progmemButtons() {
     draftOption.remove();
     programs.value = String(progmemState.index);
   }
-  programs.disabled = !$('progmem-undo').disabled || !programs.options.length;
-  $('hp41-programs').title = $('progmem-undo').disabled ? 'Select a program or slot' :
+  programs.disabled = pending || !programs.options.length;
+  $('hp41-programs').title = !pending ? 'Select a program or slot' :
     'Apply or reload the current draft to switch programs';
   const editing = pmEditing();
-  $('progmem-new').disabled = editing || !progmemState.ready || !$('progmem-undo').disabled;
+  $('progmem-new').disabled = editing || !progmemState.ready || pending;
   if (editing) $('progmem-undo').disabled = $('progmem-redo').disabled = $('hp41-programs').disabled = true;
   $('progmem-change').disabled = editing || !any;
   $('progmem-remove').disabled = editing || !any;
@@ -8119,11 +8293,14 @@ function showEditorRows(result, selected) {
 }
 function editProgram(command, row, value = '') {
   const ok = showEditorRows(editorCommand(command, row, value), row);
+  if (ok && (command === 'replace' || command === 'insert')) toolInputs.delete('progmem-codes');
   if (ok && document.activeElement === document.body)
     ($('progmem-rows').children[progmemState.selected] || $('progmem-insert')).focus();
   return ok;
 }
-function progmemReload() {
+function progmemReload(discard = false) {
+  if (frozenPanels.has('programs') || (!discard && programHasEdits())) return;
+  toolInputs.delete('progmem-codes');
   if (progmemState.mode === 'hp41' || progmemState.mode === 'hp95c') refreshProgramNames();
   const result = editorCommand('open', progmemState.index);
   progmemState.ready = result !== null;
@@ -8148,7 +8325,7 @@ $('tab-programs').addEventListener('keydown', event => {
     $('progmem-' + (key === 'z' ? 'undo' : 'redo')).click();
   }
 });
-$('progmem-reload').onclick = progmemReload;
+$('progmem-reload').onclick = () => progmemReload(true);
 const newProgramDialog = $('progmem-new-dialog');
 $('progmem-new').onclick = () => {
   $('progmem-new-name').value = '';
@@ -8272,14 +8449,8 @@ function pmEditorShow(editing) {
 }
 function pmEditing() { return !$('pm-editor').hidden; }
 let originalListing = '';
-async function allowProgramSwitch() {
-  if ((!pmEditing() || $('pm-text').value === originalListing) &&
-      (!progmemState.ready || !editorCommand('undo-label'))) return true;
-  return await confirmAction('Discard program edits?', 'Changing calculators will discard the unapplied program edits.',
-    [{id: 'discard-program', label: 'Discard edits', value: true}]);
-}
 function pmPendingRaw(what) {
-  if (!progmemState.ready || !editorCommand('undo-label')) return false;
+  if (!programHasEdits()) return false;
   progmemMessage('Apply or Reload first: ' + what + ' holds the programs as they are in calculator memory.');
   return true;
 }
@@ -8291,7 +8462,7 @@ $('pm-file').onchange = async event => {
   try {
     if (progmemState.mode === 'hp41' && /\.raw$/i.test(file.name)) {
       if (programFileTarget !== programTarget()) throw new Error('Program selection changed.');
-      if (progmemState.ready && editorCommand('undo-label') && !await confirmAction('Import the .raw file?',
+      if (programHasEdits() && !await confirmAction('Import the .raw file?',
           'Its programs are added to calculator memory, and the unapplied edits here are discarded.',
           [{id: 'confirm-raw', label: 'Import', value: true}]))
         return;
@@ -8299,10 +8470,11 @@ $('pm-file').onchange = async event => {
       /* Imported programs go to the bottom of memory: the first is listed after the old ones. */
       const before = $('hp41-programs').options.length;
       const data = new Uint8Array(await file.arrayBuffer());
+      if (programFileTarget !== programTarget()) return;
       const message = withStaged(file.name, data, p => cStr(p, q => M.UTF8ToString(cCall('raw_import', q))));
       refreshProgramNames();
       if ($('hp41-programs').options.length > before) progmemState.index = before;
-      progmemReload();
+      progmemReload(true);
       progmemMessage(message);
       drawFace();
       return;
@@ -8802,7 +8974,7 @@ $('state-restore').onclick = async () => {
   } else file = await pickModelFile('.nst,.xml');
   if (!file || !currentModel)
     return;
-  if (!await resolveRegisterDrafts('restoring calculator state') || generation !== modelGeneration) return;
+  if (generation !== modelGeneration) return;
   const other = stateCalculator(file);
   if ((other || currentModel).startsWith('41')) {
     const data = await stageStateModules(file.data, true);
@@ -8812,14 +8984,17 @@ $('state-restore').onclick = async () => {
   /* What the calculator holds now is kept before a state of its own replaces it. */
   let replaced = null;
   if (!other || other === currentModel) {
+    if (!await allowToolSwitch(generation)) return;
     replaced = await keepFrontState(generation, 'Open', 'Opening the state replaces it.');
     if (replaced === undefined) return;
   }
-  const ok = withStaged(file.name, file.data,
+  const ok = (!other || other === currentModel) && withStaged(file.name, file.data,
     (p) => cStr(p, (q) => cCall('state_restore', q)));
   let changed = false;
-  if (ok) listKeptStates(currentModel, replaced);
-  else {
+  if (ok) {
+    ++modelGeneration;
+    listKeptStates(currentModel, replaced);
+  } else {
     if (replaced) dropKeptState(replaced);
     /* A state of another calculator opens that one; the one in front is kept as at every change. */
     if (other && other !== currentModel) {
@@ -8847,8 +9022,8 @@ $('state-restore').onclick = async () => {
   }
   const shown = modelGeneration;
   configureFirmwareSelector();
-  refreshCapabilities();
-  refreshDebugger();
+  configureOverlayMenu();
+  if (!changed) followCalculator();
   activeCard = null;
   restoreInsertedCard(null, file.data);
   showActiveCard();
@@ -10181,6 +10356,7 @@ $('card-author').onclick = async () => {
     selectedCard = lib.cards[0];
     refreshLibrary();
     captured = null;
+    toolInputs.delete('card-title');
     if (await persistCardLibraries([lib]))
       cardMessage('Card snapshot added with the card\'s labels. Export my library ZIP keeps a copy.');
   } catch (error) {
@@ -10604,7 +10780,7 @@ for (const [id, collapsed] of /** @type {[string, boolean][]} */ ([['collapse-he
 new ResizeObserver(() => document.body.style.setProperty('--header-height', $('toolbar').offsetHeight + 'px'))
   .observe($('toolbar'));
 
-/* the panels left open; a model that lacks one hides it */
+/* Restore the saved layout. The first open checks which panels apply. */
 syncPanels();
 
 $('expand-keys').onchange = () => {

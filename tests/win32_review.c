@@ -52,6 +52,7 @@ static void source_file(char *path, size_t size, const char *relative) {
 static int stack_answer = IDNO, stack_questions;
 static const char *open_during_question;   /* the calculator opened in the main window while a question is up */
 static void open_behind_question(void);
+static char discard_prompt[1024];
 static int discard_answer = IDOK, discard_questions;
 /* A question shown as the system's own message box; while it is up, a second start of the program hands the main
    window another calculator (live_open), as Single Instance does. */
@@ -73,7 +74,9 @@ static int audit_dialog_w(HWND w, const wchar_t *text, const wchar_t *title, UIN
   }
   printf("Dialog %s: %s\n", ti, t);
   if (open_during_question && (flags & MB_ICONQUESTION) == MB_ICONQUESTION) open_behind_question();
-  if (!strcmp(ti, "Program Memory") && strstr(t, "discards the unapplied edits here. Continue?")) {
+  if ((!strcmp(ti, "Program Memory") && strstr(t, "discards the unapplied edits here. Continue?")) ||
+      !strcmp(ti, "Discard edits?")) {
+    snprintf(discard_prompt, sizeof discard_prompt, "%s", t);
     discard_questions++;
     if (strstr(t, "This discards") == t) require((flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel is the default");
     return discard_answer;
@@ -781,6 +784,7 @@ static void recent_pick(HWND w, const char *part) {
   }
   require(false, "the calculator is in the list");
 }
+static bool kept_named(const char *own, char *newest, size_t size);
 static int recent_resume(HWND w) {
   static const struct { const char *name; unsigned policy; int answer, questions, warnings; bool opens, held, damaged, adaptive; } step[] = {
     {"Yes", 0, IDYES, 1, 0, true, true, false, true},
@@ -819,6 +823,17 @@ static int recent_resume(HWND w) {
            recent_questions, recent_warnings, current_skin, ok ? "" : ": WRONG");
     failures += !ok;
     if (!opened) continue;
+    if (step[i].damaged) {
+      require(autosave_not_own, "failed restore never owns the damaged file");
+      bool used = false;
+      for (int k = 0; k < 4 && !used; ++k) used = np_register_set(app, 'R', labels[k], "77", why, sizeof why);
+      char newest[4400], bytes[9] = "";
+      require(used && autosave_checkpoint(w,true) && kept_named(kept,newest,sizeof newest), "keep the damaged autosave");
+      FILE *copy = fopen(newest, "rb");
+      require(copy && fread(bytes,1,sizeof bytes,copy) == 8 && !memcmp(bytes,"no state",8), "kept file has the original bytes");
+      fclose(copy);
+      puts("PASS damaged state kept byte for byte after saving the new calculator");
+    }
     window_settings.flags = (window_settings.flags & ~NP_WS_KNOWN_RESUME) | NP_WS_KNOWN_FRESH;
   }
   return failures;
@@ -2960,6 +2975,8 @@ static int back_window_case(HWND w) {
      in the same window, and dragging keeps that label's proportions. */
   load(w, "build/all-calculators/41cx/41cx.kml");
   require(FindWindowA("NonpareilBackLabel", NULL) == back, "the window follows the model change");
+  GetWindowRect(back, &again);
+  require(EqualRect(&again, &moved), "switching calculators moved the back label");
   require(!back_label_matches(back), "the HP-41's label after the model change");
   require(np_back_diagram_size(app->kml->model, &dw, &dh) && dh > dw, "a tall label");
   RECT drag, outer;
@@ -3031,6 +3048,11 @@ static int program_memory_changed(HWND w) {
     ListView_SetItemState(np_pm.list, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
     SendMessage(np_pm.window,WM_COMMAND,NP_PM_REMOVE,0);
     require(*np_editor_action(&np_pm.editor, false), "an edit that is not applied");
+    discard_answer = IDCANCEL;
+    require(!settings_restore_state(w, path) && discard_questions == 1, "ask about edits before Open State");
+    require(!load(w, current_skin) && discard_questions == 2, "ask even for this same calculator");
+    require(*np_editor_action(&np_pm.editor, false), "Cancel leaves the edits");
+    discard_answer = IDOK;
     strcpy(state_open_path, path);
     SendMessage(w,WM_COMMAND,RESTORE,0);
     *state_open_path = 0;
@@ -3240,7 +3262,7 @@ static void card_through(HWND w, const char *path) {
   pump(60);
 }
 static int program_memory_card(HWND w) {
-  static char before[16384], shown[16384], now[16384];
+  static char before[16384], shown[16384], now[16384], draft[16384];
   char path[MAX_PATH], data[MAX_PATH], line[256], status[256] = "";
   sim_advance(app->sim,300000);
   SendMessage(w,WM_COMMAND,PROGRAM_MEMORY,0);
@@ -3249,6 +3271,7 @@ static int program_memory_card(HWND w) {
   ListView_SetItemState(np_pm.list, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
   SendMessage(np_pm.window,WM_COMMAND,NP_PM_REMOVE,0);
   require(*np_editor_action(&np_pm.editor, false), "an edit that is not applied");
+  shown_program(draft, sizeof draft);
   source_file(path, sizeof path, "pacs/cards-hp67-97-business/BD-03A.xml");
   card_through(w, path);
   live_program(now, sizeof now);
@@ -3256,8 +3279,15 @@ static int program_memory_card(HWND w) {
   shown_program(shown, sizeof shown);
   GetWindowTextA(np_pm.status, status, sizeof status);
   save_screen("program-memory-card",np_pm.window,0);
-  bool reader = !strcmp(shown, now);
-  printf("after the reader Program Memory shows the %s program: %s\n", reader ? "card's" : "OLD", status);
+  require(!strcmp(shown,draft) && np_pm_has_edits(), "a program card keeps the draft");
+  require(!IsWindowEnabled(np_pm.apply) && strstr(status,"Reload"), "warn about changed memory and disable Apply");
+  SendMessage(np_pm.window,WM_COMMAND,NP_PM_APPLY,0);
+  live_program(shown, sizeof shown);
+  require(!strcmp(shown,now), "Apply cannot overwrite a program read from a card");
+  SendMessage(np_pm.window,WM_COMMAND,NP_PM_RELOAD,0);
+  shown_program(shown, sizeof shown);
+  bool reader = !strcmp(shown, now) && !np_pm_has_edits();
+  printf("after Reload Program Memory shows the %s program: %s\n", reader ? "card's" : "OLD", status);
   np_cl_show(w,&app,ui_font);
   require(np_cl.selected_library >= 0, "the Card Library has cards for the HP-67");
   strcpy(before, now);
@@ -3276,7 +3306,6 @@ static int program_memory_card(HWND w) {
   fflush(stdout);
   require(applied, "Apply keeps the program the card brought");
   require(reader && library, "Program Memory shows the card's program");
-  require(strstr(status, "unapplied edits were discarded") != NULL, "the discarded edits are named");
   /* the same track marked as data */
   require(GetTempPathA(sizeof data - 16, data), "temporary folder");
   strcat(data, "data-card.xml");
@@ -6095,11 +6124,177 @@ static int menu_letters(HWND w) {
   return failures;
 }
 
+static int board_drafts(HWND w) {
+  require(np_firmware_select(app,"25-lp"),"start HP-25 LP");
+  sim_advance(app->sim,6000);
+  for(int i=0;i<2;i++){
+    sim_key(app->sim,34,true);sim_advance(app->sim,600);
+    sim_key(app->sim,34,false);sim_advance(app->sim,1200);
+  }
+  SendMessage(w,WM_TIMER,1,0);
+  SendMessage(w,WM_COMMAND,PROGRAM_MEMORY,0);
+  require(np_pm.window!=NULL,"open Program Memory");
+  np_pm_text_mode(true);
+  SetWindowTextA(np_pm.listing,"UNFINISHED");
+  SendMessage(np_pm.listing,EM_SETMODIFY,TRUE,0);
+  const int keys[]={62,51,31}; /* hold 1, +, ENTER */
+  for(unsigned i=0;i<ARRAYSIZE(keys);i++){
+    sim_key(app->sim,keys[i],true);sim_advance(app->sim,i?600:13000);
+    sim_key(app->sim,keys[i],false);sim_advance(app->sim,1500);
+  }
+  sim_advance(app->sim,12000);
+  require(!strcmp(np_active_model(app),"27"),"HP-27E LP running");
+  SendMessage(w,WM_TIMER,1,0);
+  char title[256]={0},listing[64]={0};
+  GetWindowTextA(np_pm.window,title,sizeof title);
+  GetWindowTextA(np_pm.listing,listing,sizeof listing);
+  bool memory=IsWindowVisible(np_pm.listing) && strstr(title,"HP-25") && !strcmp(listing,"UNFINISHED") &&
+    (GetWindowLongA(np_pm.listing,GWL_STYLE)&ES_READONLY) && !IsWindowEnabled(np_pm.apply);
+  printf("HP-25 drafts read only on HP-27E LP: program %d\n",memory);
+  return !memory;
+}
+
+static int debugger_draft(HWND w) {
+  sim_advance(app->sim,300000);
+  // An idle Nut sleeps. Break while it is scanning a key, as in debugger.c.
+  np_key(app,'+',true);
+  sim_advance(app->sim,2000);
+  sim_stop(app->sim);
+  db_show(w);
+  db_refresh();
+  require(IsWindowEnabled(db_control(DB_INTO)),"paused with the CPU awake");
+  SetWindowTextA(db_control(DB_ADDRESS),"003");
+  SendMessage(db_control(DB_ADDRESS),EM_SETMODIFY,TRUE,0);
+  SendMessage(debugger.window,WM_COMMAND,DB_GO,0);
+  SendMessage(db_control(DB_REGS),LB_SETCURSEL,0,0);
+  db_select_value(DB_REGS);
+  int target=db_selection(DB_REGS);
+  require(debugger.edit_list==DB_REGS && target>=0,"selected a writable register");
+  SetWindowTextA(db_control(DB_VALUE),"42");
+  SendMessage(db_control(DB_VALUE),EM_SETMODIFY,TRUE,0);
+  uint64_t cycle=sim_get_cycle_count(app->sim);
+  SendMessage(db_control(DB_REGS),LB_RESETCONTENT,0,0);
+  db_execute(w,DB_INTO);
+  db_execute(w,DB_PC);
+  char value[64];
+  GetWindowTextA(db_control(DB_VALUE),value,sizeof value);
+  printf("Step with a draft: %llu cycles, %d lines, target %d now %d, value %s\n",
+         (unsigned long long)(sim_get_cycle_count(app->sim)-cycle),debugger.count,target,db_selection(DB_REGS),value);
+  require(sim_get_cycle_count(app->sim)>cycle && debugger.count>0,"paused debugger redraws after stepping");
+  require(db_selection(DB_REGS)==target && !strcmp(value,"42") && IsWindowEnabled(db_control(DB_WRITE)),
+          "register destination and draft survive redraw");
+  SendMessage(db_control(DB_VALUE),EM_SETMODIFY,FALSE,0);
+  np_set_saved(app);
+  require(load(w,"build/all-calculators/35-adaptive/35.kml") && discard_questions==0,"an address alone does not ask");
+  return 0;
+}
+
+static int tool_drafts(HWND w) {
+  sim_advance(app->sim,300000);
+  char path[MAX_PATH], alpha[32], draft[32];
+  require(GetTempPathA(sizeof path - 16,path), "temporary folder");
+  strcat(path,"drafts.nst");
+  require(np_state_save(app,path),"save HP-41 state");
+  np_set_saved(app);
+  SendMessage(w,WM_COMMAND,MEMORY_EDIT,0);
+  SendMessage(w,WM_COMMAND,PROGRAM_MEMORY,0);
+  SendMessage(w,WM_COMMAND,USER_STACK,0);
+  refresh_user_stack();
+  stack_edit_mode(true);
+  SetWindowTextA(GetDlgItem(user_stack_window,STACK_EDIT+stack_row("Y")),"12.5");
+  np_win32_registers_show(w,&app);
+  require(np_rw.window && np_rw.visible,"open Live Registers");
+  SetWindowTextA(np_rw.slots[0].edit,"123");
+  SendMessage(w,WM_COMMAND,BREAKPOINTS,0);
+  SetDlgItemTextA(breakpoint_window,1,"0042");
+  SendDlgItemMessage(breakpoint_window,1,EM_SETMODIFY,TRUE,0);
+  db_show(w);
+  debugger.edit_list=DB_REGS;
+  SetWindowTextA(db_control(DB_VALUE),"42");
+  SendMessage(db_control(DB_VALUE),EM_SETMODIFY,TRUE,0);
+  SendMessage(w,WM_COMMAND,STEP_MULTIPLE,0);
+  SendMessage(w,WM_COMMAND,TRACE_STEPS,0);
+  SetDlgItemTextA(stepn_window,1,"22");
+  SendDlgItemMessage(stepn_window,1,EM_SETMODIFY,TRUE,0);
+  SetDlgItemTextA(trace_window,20,"0042");
+  SendDlgItemMessage(trace_window,20,EM_SETMODIFY,TRUE,0);
+  const int ids[]={2,5,10};
+  for(unsigned i=0;i<ARRAYSIZE(ids);i++){
+    SetDlgItemTextA(memory_edit_window,ids[i],"1");
+    SendDlgItemMessage(memory_edit_window,ids[i],EM_SETMODIFY,TRUE,0);
+  }
+  SetDlgItemTextA(memory_edit_window,7,"BENCH NOTES");
+  SendDlgItemMessage(memory_edit_window,7,EM_SETMODIFY,TRUE,0);
+  np_pm_text_mode(true);
+  SetWindowTextA(np_pm.listing,"UNFINISHED");
+  SendMessage(np_pm.listing,EM_SETMODIFY,TRUE,0);
+  discard_answer=IDCANCEL;
+  memory_editor_refresh(memory_edit_window);
+  require(!settings_restore_state(w,path),"Cancel keeps the calculator");
+  GetDlgItemTextA(memory_edit_window,7,alpha,sizeof alpha);
+  GetWindowTextA(np_pm.listing,draft,sizeof draft);
+  require(!strcmp(alpha,"BENCH NOTES")&&!strcmp(draft,"UNFINISHED"),"Cancel keeps both drafts");
+  const char *names[]={"Program Memory","Stack and Registers","Live Registers","Internal Debugger",
+    "Memory Editor ALPHA","Memory Editor RAM"};
+  bool named=true;
+  for(unsigned i=0;i<ARRAYSIZE(names);i++)
+    if(!strstr(discard_prompt,names[i])){printf("Missing draft: %s\n",names[i]);named=false;}
+  require(!strstr(discard_prompt,"Instructions") && !strstr(discard_prompt,"trace") &&
+          !strstr(discard_prompt,"Breakpoints") && !strstr(discard_prompt,"checksum") &&
+          !strstr(discard_prompt,"flags"),"navigation is not a draft");
+  require(np_rw_dirty() && stack_panel.stack_dirty[stack_row("Y")],"Cancel keeps register and stack drafts");
+  discard_answer=IDOK;
+  require(settings_restore_state(w,path),"accept Open State");
+  GetDlgItemTextA(memory_edit_window,7,alpha,sizeof alpha);
+  require(strcmp(alpha,"BENCH NOTES")&&!IsWindowVisible(np_pm.listing),"both tools refreshed");
+  printf("Draft questions: %d, all tools named: %d\n",discard_questions,named);
+  return !named||discard_questions!=2||!strstr(discard_prompt,"Memory Editor ALPHA");
+}
+
+static int follow_windows(HWND w) {
+  SendMessage(w,WM_COMMAND,PROGRAM_MEMORY,0);
+  SendMessage(w,WM_COMMAND,PROGRAM_DEBUGGER,0);
+  SendMessage(w,WM_COMMAND,USER_STACK,0);
+  require(np_pm.window && pd.window && user_stack_window,"three tools opened");
+  MoveWindow(np_pm.window,710,30,680,490,TRUE);
+  MoveWindow(pd.window,710,540,680,480,TRUE);
+  MoveWindow(user_stack_window,1410,30,480,800,TRUE);
+  RECT original;
+  GetWindowRect(np_pm.window,&original);
+  int bad=0;
+  const char *models[]={"15c","41cx","35","12c"};
+  for(int i=0;i<4;i++) {
+    char path[128],shot[64];
+    snprintf(path,sizeof path,"build/all-calculators/%s-adaptive/%s.kml",models[i],models[i]);
+    np_set_saved(app);
+    if(i)require(load(w,path),"open calculator");
+    RECT r;
+    bool memory=IsWindowVisible(np_pm.window),debug=IsWindowVisible(pd.window),stack=IsWindowVisible(user_stack_window);
+    printf("%s program memory %d, debugger %d, stack %d\n",models[i],memory,debug,stack);
+    bad+=memory!=(i<2)||debug!=(i<2)||!stack;
+    if(i<2 && memory)bad+=!GetWindowRect(np_pm.window,&r)||!EqualRect(&r,&original)||
+         strcmp(np_pm.model,np_pm_model())||!!np_pm.catalog!=(i==1);
+    if(i==1)bad+=pd.sim!=app->sim;
+    if(getenv("NP_REVIEW_SCREENSHOTS")) {
+      SetWindowPos(w,NULL,20,30,0,0,SWP_NOSIZE|SWP_NOACTIVATE|SWP_NOZORDER);
+      RedrawWindow(w,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW|RDW_ALLCHILDREN);
+      HWND tools[]={np_pm.window,pd.window,user_stack_window};
+      for(int j=0;j<3;j++)if(IsWindow(tools[j]))RedrawWindow(tools[j],NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW|RDW_ALLCHILDREN);
+      snprintf(shot,sizeof shot,"switch-%s",models[i]);save_screen(shot,GetDesktopWindow(),0);
+    }
+  }
+  return !!bad;
+}
+
 static const struct review_case {
   const char *name;
   const wchar_t *arguments;
   int (*run)(HWND);
 } cases[] = {
+  {"board-drafts",L"build/all-calculators/25-adaptive/25.kml",board_drafts},
+  {"debugger-draft",L"build/all-calculators/41cx-adaptive/41cx.kml",debugger_draft},
+  {"tool-drafts",L"build/all-calculators/41cx-adaptive/41cx.kml",tool_drafts},
+  {"follow-windows",L"build/all-calculators/15c-adaptive/15c.kml",follow_windows},
   {"view-menu-15c",L"build/all-calculators/15c-adaptive/15c.kml",view_menu_shot},
   {"menu-letters",L"build/all-calculators/15c-adaptive/15c.kml",menu_letters},
   {"zoom-menu-15c",L"build/all-calculators/15c-adaptive/15c.kml",zoom_menu_case},
