@@ -32,6 +32,22 @@ def programs(page, check):
           f'original={expected}, visible on return={before}, ROM readback after append={after}')
 
 
+def register_restore(page, check):
+    with page.expect_download() as event:
+        page.evaluate("$('state-save').click()")
+    page.click('[data-tab="debugger"]')
+    page.click('#pause')
+    page.get_by_role('button', name='Full register editor').click()
+    field = page.locator('#register-rows tr[data-row="0"] input')
+    field.fill('123')
+    choose_state(page, event.value.path().read_bytes())
+    page.wait_for_selector('#register-draft-dialog[open]')
+    message = page.text_content('#register-draft-message')
+    check('Same-model register question names the restore', 'before restoring calculator state.' in message, message)
+    page.click('#register-draft-cancel')
+    check('Cancel restore keeps the draft', field.input_value() == '123')
+
+
 def bookmark_back(page, check):
     page.click('[data-tab="debugger"]')
     page.click('#pause')
@@ -312,7 +328,7 @@ def main():
     check = Checks()
     with served(args.url) as base, chromium() as browser:
         for test in ('firmware', 'factory-reset', 'hp41-new', inspect_draft, navigation_only, module_draft, panamatik_draft, all_tool_drafts,
-                     programs, bookmark_back, restore_firmware, firmware_draft, cards_tab, panamatik_toggles):
+                     programs, register_restore, bookmark_back, restore_firmware, firmware_draft, cards_tab, panamatik_toggles):
             page = new_page(browser, base, width=2500 if test in (all_tool_drafts, firmware_draft) else 1400)
             try:
                 page.set_default_timeout(10000)

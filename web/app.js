@@ -1227,16 +1227,17 @@ async function askBlockedSession(id) {
   if ($('confirm-dialog').open) return sessionNotKept(id);
   checkpointWarning.add(id);
   const name = modelName(id);
-  const ask = () => confirmAction('The saved ' + name + ' could not be opened',
+  const ask = (downloaded = false) => confirmAction('The saved ' + name + ' could not be opened',
+    downloaded ? 'Check your downloads. Replace the old calculator in this browser?' :
     'The ' + name + ' saved in this browser is damaged, or a file it needs is missing. You are using a new ' +
     name + ', which is not saved as long as the old one is still there. To try the old one again, reload the ' +
     'page. To delete the old one and save the new one from now on, choose Replace.',
-    [{id: 'confirm-save-session', label: 'Save the old one as a file', value: 'file'},
+    [{id: 'confirm-save-session', label: downloaded ? 'Download again' : 'Save the old one as a file', value: 'file'},
       {id: 'confirm-replace-session', label: 'Replace', value: 'replace'}], 'Not now');
   let choice = await ask();
   while (choice === 'file') {
     downloadStoredSession(id);
-    choice = await ask();
+    choice = await ask(true);
   }
   if (!blockedSessions.has(id)) return;                    // a Factory reset came first
   if (choice !== 'replace' || currentModel !== id) {
@@ -5884,7 +5885,7 @@ function programHasEdits() {
     (pmEditing() && $('pm-text').value !== originalListing);
 }
 
-async function allowToolSwitch(generation, {clearing = false} = {}) {
+async function allowToolSwitch(generation, {clearing = false, action = 'changing calculators'} = {}) {
   const drafts = [];
   if (registerDirtyFields().length) drafts.push('Full register editor');
   if (programHasEdits()) drafts.push('Program Memory');
@@ -5895,7 +5896,7 @@ async function allowToolSwitch(generation, {clearing = false} = {}) {
   if (drafts.length) {
     // Applying registers just before clearing the calculator would lose them too.
     if (!clearing && drafts.length === 1 && registerDirtyFields().length) {
-      if (!await resolveRegisterDrafts('changing calculators')) return false;
+      if (!await resolveRegisterDrafts(action)) return false;
     } else if (!await confirmAction('Discard edits?', 'Discard unapplied edits in ' + drafts.join(', ') + '?',
         [{id: programHasEdits() ? 'discard-program' : 'discard-memory', label: 'Discard edits', value: true}])) return false;
   }
@@ -8984,7 +8985,7 @@ $('state-restore').onclick = async () => {
   /* What the calculator holds now is kept before a state of its own replaces it. */
   let replaced = null;
   if (!other || other === currentModel) {
-    if (!await allowToolSwitch(generation)) return;
+    if (!await allowToolSwitch(generation, {action: 'restoring calculator state'})) return;
     replaced = await keepFrontState(generation, 'Open', 'Opening the state replaces it.');
     if (replaced === undefined) return;
   }
@@ -10217,7 +10218,7 @@ function withCardLabels(labels, use, pointers = []) {
 async function confirmBlankCard(warning) {
   const generation = modelGeneration;
   return await confirmAction('Blank card', warning,
-    [{id: 'confirm-blank-card', label: 'Erase program', value: true}]) && generation === modelGeneration;
+    [{id: 'confirm-blank-card', label: currentModel === '65' ? 'Erase program' : 'Erase steps', value: true}]) && generation === modelGeneration;
 }
 
 $('library-load').onclick = async () => {
