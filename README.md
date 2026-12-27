@@ -188,9 +188,11 @@ state file after a change asks too, unless **Auto Save Files** is on.
 
 Saved states preserve calculator memory and firmware
 selection. In the browser, export a state file to keep a portable copy.
-A state file (`.nst`) opens on Windows, Linux, macOS, Android and in the browser,
-whichever of them saved it, and brings its calculator to the front. The
-printed paper is a file of its own and does not travel in the state file.
+A state file (`.nst`) saved with built-in firmware opens on Windows, Linux,
+macOS, Android and in the browser and brings its calculator to the front.
+If you use your own firmware, open the state on a desktop with that same
+firmware installed under its original file name. Printed paper is a file
+of its own and does not travel in the state file.
 
 To recover a calculator after opening another state, look in **Open state**
 on Android or in the browser. It lists backups for the current model,
@@ -271,11 +273,16 @@ Pac authors can find the manifest and build instructions in the source tree’s
 3. Open the calculator and choose **File > Firmware > 10c-my_rom**.
    Your files appear in name order after the built-in choices.
 
-Opening **File** checks both folders for firmware names. If a network
-folder is unavailable, the menu may wait for the system to time out.
+Opening **File** checks the calculator folder and the folders of its
+installed faceplates. Changing the faceplate keeps your firmware.
+Use a different name for each version because a saved calculator identifies
+it by name. If a network folder is unavailable, the menu may wait for
+the system to time out.
 
 Keep the file with its original name. A saved calculator needs that firmware
 to reopen. If the file is missing, put it back and open the state again.
+If the file is beside a KML outside the installed faceplates, open that
+KML first or move the firmware to the calculator folder.
 
 ## System appearance
 
