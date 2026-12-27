@@ -155,7 +155,13 @@ async function findOlderHp75() {
   if (choseOlder) {
     downloadStored("-before", storageBase);
     const aside = storageBase;
-    showAsides(addAside(await noteInTime(note => addAside(note, aside)), aside));
+    const before = await noteInTime(note => addAside(note, aside));
+    if (!before) {
+      hp75Older = saved.older;   // ask again even after another save
+      notice("The browser could not set this calculator aside. It stays open. Reload to try again.", 0);
+      return false;
+    }
+    showAsides(addAside(before, aside));
     saved = session;
     asideId = undefined;
     openedSession = older;

@@ -26,8 +26,8 @@ SAME = """() => { const state = snapshot(), packed = JSON.parse(asciiJson(packSt
 
 
 class Page:
-    def __init__(self, browser, file):
-        self.context = browser.new_context(accept_downloads=True)
+    def __init__(self, browser, file, downloads=True):
+        self.context = browser.new_context(accept_downloads=downloads)
         self.page = self.open(file)
 
     def open(self, file):
@@ -126,6 +126,30 @@ def asks(browser, file, old, new):
             wait_for(t.page, "document.querySelector('#confirm').open", 60)
         t.done()
         print('asks which one to open:', name)
+    # Neither a refused download nor a failed set-aside keeps the packed calculator.
+    t = Page(browser, file, downloads=False)
+    t.page.add_init_script("""const openStore = indexedDB.open.bind(indexedDB);
+        indexedDB.open = (name, version) => {
+          if (name === 'nonpareil-lite-saves') throw new DOMException('Storage refused', 'SecurityError');
+          return openStore(name, version);
+        };""")
+    t.store(old=newer, new=new)
+    wait_for(t.page, "document.querySelector('#confirm').open", 60)
+    t.page.click('#confirm-action')
+    t.ready()
+    t.page.wait_for_timeout(1500)
+    assert display(t.page).endswith('7') and t.stored() == (newer, new), (
+        'failed set-aside', display(t.page), 'packed copy changed', t.page.evaluate(NEW) != new)
+    assert 'could not set' in t.page.text_content('#status')
+    t.key('8')
+    t.page.reload()
+    wait_for(t.page, "document.querySelector('#confirm').open", 60)
+    assert t.question() == 'Two Saved Calculators' and t.page.evaluate(OLD) == newer
+    t.page.keyboard.press('Escape')
+    t.ready()
+    assert display(t.page).endswith('78'), display(t.page)
+    t.done()
+    print('failed set-aside keeps both calculators and asks again after reload')
     t = Page(browser, file)
     t.store(old=None, new=new)
     t.ready()
