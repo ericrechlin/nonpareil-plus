@@ -12,9 +12,9 @@ typedef struct wand_group {
 static struct {
   HWND entry, tree, status;
   int dpi;
-  bool superscripts, filtered;
+  bool superscripts, filtered, expand_matches;
   WCHAR selected[512], first[512];
-  wand_group *groups;
+  wand_group *groups, *matches;
   char *snapshot, *items; /* Tree item tokens point into items. */
 } wand;
 /* Reopening after a calculator or peripheral change keeps unscanned text. */
@@ -57,46 +57,57 @@ static void wand_actions(void) {
     ShowWindow(GetDlgItem(wand_window, i), show);
 }
 
-static void wand_forget_groups(void) {
-  while (wand.groups) {
-    wand_group *group = wand.groups;
-    wand.groups = group->next;
+static void wand_forget_groups(wand_group **groups) {
+  while (*groups) {
+    wand_group *group = *groups;
+    *groups = group->next;
     free(group);
   }
 }
 
-/* Remember the unfiltered tree by label, never by a handle into a rebuilt tree. */
+/* Include subgroups even when their parent is collapsed during a refresh. */
+static HTREEITEM wand_next(HTREEITEM row) {
+  HTREEITEM next = TreeView_GetChild(wand.tree, row);
+  while (!next && row) {
+    next = TreeView_GetNextSibling(wand.tree, row);
+    row = TreeView_GetParent(wand.tree, row);
+  }
+  return next;
+}
+
 static void wand_remember(void) {
-  wand_forget_groups();
+  wand_group **groups = wand.filtered ? &wand.matches : &wand.groups;
+  wand_forget_groups(groups);
   HTREEITEM first = TreeView_GetFirstVisible(wand.tree), selected = TreeView_GetSelection(wand.tree);
-  wand.first[0] = wand.selected[0] = 0;
-  for (HTREEITEM row = TreeView_GetRoot(wand.tree); row; row = TreeView_GetNextVisible(wand.tree, row)) {
+  if (!wand.filtered) wand.first[0] = wand.selected[0] = 0;
+  for (HTREEITEM row = TreeView_GetRoot(wand.tree); row; row = wand_next(row)) {
     if (row != first && row != selected && !TreeView_GetChild(wand.tree, row)) continue;
     WCHAR text[512];
     TVITEMW item = {.mask = TVIF_TEXT | TVIF_STATE, .hItem = row, .stateMask = TVIS_EXPANDED,
                     .pszText = text, .cchTextMax = ARRAYSIZE(text)};
     if (!SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&item)) continue;
-    if (row == first) wcscpy(wand.first, text);
-    if (row == selected) wcscpy(wand.selected, text);
+    if (!wand.filtered && row == first) wcscpy(wand.first, text);
+    if (!wand.filtered && row == selected) wcscpy(wand.selected, text);
     if (!TreeView_GetChild(wand.tree, row)) continue;
     wand_group *group = malloc(sizeof *group);
     if (!group) break;
     lstrcpynW(group->text, text, ARRAYSIZE(group->text));
     group->open = (item.state & TVIS_EXPANDED) != 0;
-    group->next = wand.groups;
-    wand.groups = group;
+    group->next = *groups;
+    *groups = group;
   }
 }
 
-static void wand_fill(void) {
+static void wand_rebuild(bool edited) {
   if (!wand.tree || !app) return;
   char query[520];
   wand_entry(query, sizeof query);
   char *rows = np_wand_tree_for_font(app, query, wand.superscripts);
-  if (!rows || (wand.snapshot && wand.filtered == (*query != 0) && !strcmp(wand.snapshot, rows))) { free(rows); return; }
+  if (!rows || (!edited && wand.snapshot && wand.filtered == (*query != 0) && !strcmp(wand.snapshot, rows))) { free(rows); return; }
   char *items = strdup(rows);
   if (!items) { free(rows); return; }
-  if (!wand.filtered) wand_remember();
+  if (!wand.filtered || !edited) wand_remember();
+  if (edited) wand_forget_groups(&wand.matches);
   if (wand.filtered != (*query != 0)) wand_layout();
   wand.filtered = *query != 0;
   SendMessageW(wand.tree, WM_SETREDRAW, FALSE, 0);
@@ -128,12 +139,12 @@ static void wand_fill(void) {
     ins.item.stateMask = TVIS_BOLD;
     ins.item.state = group ? TVIS_BOLD : 0;
     parents[level] = (HTREEITEM)SendMessageW(wand.tree, TVM_INSERTITEMW, 0, (LPARAM)&ins);
-    expand[level] = *query || !strcmp(detail, "CAT 1") || !strcmp(detail, "CAT 2") || strstr(name, "WAND");
+    expand[level] = wand.filtered && wand.expand_matches;
+    if (group) for (wand_group *g = wand.filtered ? wand.matches : wand.groups; g; g = g->next)
+      if (!wcscmp(label, g->text)) { expand[level] = g->open; break; }
     if (!*query) {
       if (!wcscmp(label, wand.selected)) selected = parents[level];
       if (!wcscmp(label, wand.first)) first = parents[level];
-      if (group) for (wand_group *g = wand.groups; g; g = g->next)
-        if (!wcscmp(label, g->text)) { expand[level] = g->open; break; }
     }
     if (level && expand[level-1]) {
       TreeView_Expand(wand.tree, parents[level-1], TVE_EXPAND);
@@ -146,6 +157,8 @@ static void wand_fill(void) {
   if (first) TreeView_SelectSetFirstVisible(wand.tree, first);
   InvalidateRect(wand.tree, NULL, TRUE);
 }
+
+static void wand_fill(void) { wand_rebuild(false); }
 
 static void wand_send(const char *action) {
   char data[520];
@@ -204,7 +217,8 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_COMMAND:
     if (LOWORD(wp) == WAND_ENTRY && HIWORD(wp) == EN_CHANGE) {
       wand_actions();
-      wand_fill();
+      wand.expand_matches = true;
+      wand_rebuild(true);
       HTREEITEM root = TreeView_GetRoot(wand.tree);
       if (wand.filtered && root) TreeView_SelectSetFirstVisible(wand.tree, root);
     }
@@ -216,7 +230,8 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_DESTROY:
     KillTimer(w, 1);
     GetWindowTextW(wand.entry, wand_draft, 129);
-    wand_forget_groups();
+    wand_forget_groups(&wand.groups);
+    wand_forget_groups(&wand.matches);
     free(wand.snapshot);
     free(wand.items);
     memset(&wand, 0, sizeof wand);

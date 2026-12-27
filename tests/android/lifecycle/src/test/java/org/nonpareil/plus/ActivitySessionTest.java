@@ -3,6 +3,7 @@ package org.nonpareil.plus;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -408,7 +409,7 @@ public class ActivitySessionTest {
         assertTrue(a.wandPanel.isShown());
         assertEquals("full page starts with search", "Search, or type your own data",
                 ((android.widget.TextView) a.wandPanel.getChildAt(0)).getText().toString());
-        assertEquals("Wand", item.getTitle().toString());
+        assertEquals("Wand...", item.getTitle().toString());
         a.onOptionsItemSelected(menu.findItem(27)); // Show calculator
         a.sidePane.open(wand.id());
         WandPanel panel = a.wandPanel;
@@ -480,7 +481,28 @@ public class ActivitySessionTest {
         };
         panel.entry.setText("");
         layout.run();
-        panel.list.performItemClick(panel.list.getChildAt(1), 1, 1); // Characters
+        android.widget.ListAdapter catalog = panel.list.getAdapter();
+        for (int i = 0; i < catalog.getCount(); i++)
+            assertEquals("start collapsed", "0", ((String[]) catalog.getItem(i))[0]);
+        assertEquals("My programs", ((String[]) catalog.getItem(0))[1]);
+        panel.list.performItemClick(catalog.getView(0, null, panel.list), 0, 0);
+        assertEquals("No programs in memory", ((String[]) catalog.getItem(1))[1]);
+        assertFalse(catalog.isEnabled(1));
+        Path card = a.getCacheDir().toPath().resolve("wand.raw");
+        Files.write(card, new byte[]{(byte)0xc0, 0, (byte)0xf2, 0, 'P', 0x11, (byte)0xc0, 0, 0x0d});
+        assertFalse("error".equals(MainActivity.cardRead41(handle, card.toString())[0]));
+        a.cardChanged();
+        assertEquals("XEQ \"P\"", ((String[]) catalog.getItem(1))[1]);
+        assertEquals("GTO \"P\"", ((String[]) catalog.getItem(2))[1]);
+        panel.entry.setText("Y");
+        for (int i = 0; i < catalog.getCount(); i++)
+            assertNotEquals("Numbers and keys", ((String[]) catalog.getItem(i))[1]);
+        panel.entry.setText("");
+        layout.run();
+        assertEquals("XEQ \"P\"", ((String[]) catalog.getItem(1))[1]);
+        int chars = 0;
+        while (!"Characters".equals(((String[]) catalog.getItem(chars))[1])) chars++;
+        panel.list.performItemClick(catalog.getView(chars, null, panel.list), chars, chars);
         layout.run();
         panel.list.setSelectionFromTop(42, 0);
         layout.run();
@@ -511,9 +533,11 @@ public class ActivitySessionTest {
         assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
         panel.entry.setText("7");
         assertTrue(panel.buttons.getChildAt(0).isEnabled());
-        View digit = panel.list.getAdapter().getView(1, null, panel.list);
+        int seven = 0;
+        while (!"7".equals(((String[]) catalog.getItem(seven))[1])) seven++;
+        View digit = catalog.getView(seven, null, panel.list);
         assertEquals("7", ((android.widget.TextView) digit).getText().toString());
-        panel.list.performItemClick(digit, 1, 1);
+        panel.list.performItemClick(digit, seven, seven);
         for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
         String lcd = new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8).trim();
         assertTrue(lcd, lcd.startsWith("7"));

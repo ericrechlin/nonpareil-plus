@@ -5884,6 +5884,15 @@ static void rom_run(double seconds) {
 }
 static void rom_key(int key) { sim_key(app->sim, key, true); rom_run(0.1); sim_key(app->sim, key, false); rom_run(0.4); }
 static void rom_char(char c) { np_key(app, c, true); rom_run(0.1); np_key(app, c, false); rom_run(0.2); }
+static HTREEITEM wand_heading(const wchar_t *name) {
+  for (HTREEITEM row = TreeView_GetRoot(wand.tree); row; row = TreeView_GetNextSibling(wand.tree, row)) {
+    WCHAR text[128];
+    TVITEMW item = {.mask = TVIF_TEXT, .hItem = row, .pszText = text, .cchTextMax = ARRAYSIZE(text)};
+    if (SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&item) && !wcsncmp(text, name, wcslen(name))) return row;
+  }
+  return NULL;
+}
+
 static int wand_case(HWND w) {
   char why[600] = "";
   const char *path = "build/all-calculators/modules/WAND.MOD";
@@ -5894,7 +5903,6 @@ static int wand_case(HWND w) {
   require(np_module_install(app, "build/all-calculators/modules/MATH.MOD", 3, why, sizeof why), why);
   require(np_module_install(app, "build/all-calculators/modules/CARD-RDR.MOD", 4, why, sizeof why), why);
   rom_run(3); rom_key(44);
-  require(np_hp41_import_raw_bytes(app, wand_programs, sizeof wand_programs), "load program labels");
   capabilities_menu(w);
   require(GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) != (UINT)-1, "Tools offers the Wand");
   SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
@@ -5907,6 +5915,26 @@ static int wand_case(HWND w) {
     GetWindowRect(w, &face);
     MoveWindow(window, face.right + 12, face.top, 610, face.bottom - face.top, TRUE);
   }
+  WCHAR title[64];
+  GetMenuStringW(menu, WAND_WINDOW, title, ARRAYSIZE(title), MF_BYCOMMAND);
+  require(!wcscmp(title, L"82153A Barcode Wand..."), "Wand command");
+  GetWindowTextW(window, title, ARRAYSIZE(title));
+  require(!wcscmp(title, L"82153A Barcode Wand"), "Wand title");
+  HTREEITEM cat = TreeView_GetRoot(wand.tree);
+  require(cat && cat == wand_heading(L"My programs") && strstr(wand.snapshot, "\tNo programs in memory\t\t!\n"),
+          "empty CAT 1 comes first");
+  for (HTREEITEM row = cat; row; row = TreeView_GetNextSibling(wand.tree, row))
+    require(!(TreeView_GetItemState(wand.tree, row, TVIS_EXPANDED) & TVIS_EXPANDED), "start collapsed");
+  pump(6);
+  save_screen("win32-wand-closed", w, 0);
+  wand_activate(cat);
+  wand_activate(TreeView_GetChild(wand.tree, cat));
+  require(!GetWindowTextLengthW(wand.status), "empty message does not scan");
+  pump(6);
+  save_screen("win32-wand-empty", w, 0);
+  require(np_hp41_import_raw_bytes(app, wand_programs, sizeof wand_programs), "load program labels");
+  SendMessageW(window, WM_TIMER, 1, 0);
+  require(!strstr(wand.snapshot, "No programs") && strstr(wand.snapshot, "GTO \"DOUBLE\""), "live CAT 1");
   HTREEITEM program = TreeView_GetRoot(wand.tree);
   while (program) {
     TVITEMW item = {.mask = TVIF_PARAM, .hItem = program};
@@ -5925,9 +5953,6 @@ static int wand_case(HWND w) {
   save_screen("win32-wand", w, 0);
   RECT treeBefore, treeAfter;
   GetWindowRect(wand.tree, &treeBefore);
-  WCHAR title[64];
-  GetWindowTextW(window, title, ARRAYSIZE(title));
-  require(!wcscmp(title, L"Wand"), "Wand title");
   for (int i = WAND_NUMBER; i <= WAND_APPEND; i++)
     require(!IsWindowVisible(GetDlgItem(window, i)), "empty Wand field hides scan buttons");
   require(GetNextDlgTabItem(window, wand.entry, FALSE) == wand.tree, "Tab to paper keyboard");
@@ -5948,7 +5973,7 @@ static int wand_case(HWND w) {
   TVITEMW selected = {.mask = TVIF_PARAM, .hItem = TreeView_GetSelection(wand.tree)};
   require(SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&selected) && selected.lParam &&
           strstr((const char *)selected.lParam, ":XEQ \"ANSWER\""), "return to the selected program");
-  HTREEITEM chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
+  HTREEITEM chars = wand_heading(L"Characters");
   TreeView_Expand(wand.tree, chars, TVE_EXPAND);
   TreeView_SelectSetFirstVisible(wand.tree, TreeView_GetChild(wand.tree, chars));
   require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetChild(wand.tree, chars), "scroll to the first character");
@@ -5962,7 +5987,7 @@ static int wand_case(HWND w) {
   SetWindowTextW(wand.entry, L"CHARACTER");
   require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetRoot(wand.tree), "edited search starts at the top");
   SetWindowTextW(wand.entry, L"");
-  chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
+  chars = wand_heading(L"Characters");
   require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetChild(wand.tree, chars), "return to the first visible character");
   SetWindowTextW(wand.entry, L"answer");
   require(!IsWindowEnabled(numeric) && GetNextDlgTabItem(window, wand.entry, FALSE) ==
@@ -5985,10 +6010,14 @@ static int wand_case(HWND w) {
   pump(6);
   save_screen("win32-wand-constants", w, 0);
   rom_key(44);
+  SetWindowTextW(wand.entry, L"Y");
+  require(!wand_heading(L"Numbers and keys") && strstr(wand.snapshot, "\tY\tCharacter"), "Y matches visible rows");
+  pump(6);
+  save_screen("win32-wand-y", w, 0);
   SetWindowTextW(wand.entry, L"wndd");
   require(strstr(wand.snapshot, "WNDDTA") && !strstr(wand.snapshot, "WNDSUB"), "filtered module");
   SetWindowTextW(wand.entry, L"7");
-  HTREEITEM number = TreeView_GetChild(wand.tree, TreeView_GetRoot(wand.tree));
+  HTREEITEM number = TreeView_GetChild(wand.tree, wand_heading(L"Numbers and keys"));
   require(number != NULL, "digit row");
   TreeView_SelectItem(wand.tree, number);
   NMTVKEYDOWN key = {.hdr = {wand.tree, WAND_TREE, TVN_KEYDOWN}, .wVKey = VK_RETURN};
@@ -6001,6 +6030,12 @@ static int wand_case(HWND w) {
           "a scan keeps the selected key in place");
   pump(6);
   save_screen("win32-wand-filled", w, 0);
+  SendMessageW(window, WM_CLOSE, 0, 0);
+  SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
+  window = wand_window;
+  require(wand.filtered && TreeView_GetRoot(wand.tree) &&
+          !(TreeView_GetItemState(wand.tree, TreeView_GetRoot(wand.tree), TVIS_EXPANDED) & TVIS_EXPANDED),
+          "reopen with draft and collapsed results");
   RECT before, after;
   GetWindowRect(window, &before);
   require(np_module_move_to(app, 1, 2, why, sizeof why), why);

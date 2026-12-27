@@ -47,7 +47,7 @@ class WandWindow : public QDialog {
   Q_OBJECT
 public:
   explicit WandWindow(FaceWidget *face, QWidget *parent);
-  void refresh();
+  void refresh(bool edited = false);
 private:
   void scan(const QString &action, const QString &name);
   FaceWidget *face_;
@@ -58,7 +58,7 @@ private:
   QHash<QString, bool> expanded_;
   QString selected_;
   int scroll_ = 0;
-  bool filtered_ = false;
+  bool filtered_ = false, expandMatches_ = false;
   QTimer *timer_;
 };
 

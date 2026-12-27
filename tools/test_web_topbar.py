@@ -86,7 +86,29 @@ def check_wand(page, url, output):
     entry = page.locator('#wand-entry')
     tree = page.locator('#tab-wand .wand-tree')
     top = tree.bounding_box()['y']
-    assert button.get_attribute('aria-label') == 'Wand'
+    assert button.get_attribute('aria-label') == button.get_attribute('title') == 'Wand...'
+    assert page.locator('.panel[data-panel=wand] h2').inner_text() == 'Wand...'
+    assert tree.locator('details[open]').count() == 0
+    first = tree.locator('summary').first
+    assert first.text_content() == 'My programsCAT 1'
+    first.click()
+    empty = tree.get_by_text('No programs in memory', exact=True)
+    assert empty.is_visible() and empty.is_disabled()
+    page.locator('#tab-wand').screenshot(path=str(output / 'web-wand-empty.png'))
+    from test_web_hp41_progmem import import_raws
+    import_raws(page, label=bytes.fromhex('C0 00 F2 00 50 11 C0 00 0D'))
+    program = tree.get_by_text('XEQ "P"', exact=False)
+    program.wait_for(timeout=5000)
+    assert empty.count() == 0 and tree.get_by_text('GTO "P"', exact=False).is_visible()
+    page.locator('#tab-wand').screenshot(path=str(output / 'web-wand-program.png'))
+    entry.fill('Y')
+    assert tree.get_by_text('Numbers and keys').count() == 0 and tree.get_by_text('Character 089').is_visible()
+    page.locator('#tab-wand').screenshot(path=str(output / 'web-wand-y.png'))
+    entry.fill('')
+    assert program.is_visible()
+    button.click()
+    button.click()
+    assert tree.locator('summary').count() and not tree.locator('details[open]').count()
     assert page.get_by_role('searchbox', name='Search, or type your own data').count() == 1
     assert page.locator('#tab-wand button:visible:not(.wand-tree button)').count() == 0
     group = page.get_by_role('group', name='Scan what you typed as:')

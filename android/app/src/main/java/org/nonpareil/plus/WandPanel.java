@@ -25,7 +25,7 @@ final class WandPanel extends LinearLayout {
     private final HashMap<String, Boolean> expanded = new HashMap<>();
     private final HashMap<String, Boolean> matches = new HashMap<>();
     private int first, offset;
-    private boolean filtered;
+    private boolean filtered, expandMatches;
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final boolean superscripts;
@@ -79,6 +79,7 @@ final class WandPanel extends LinearLayout {
                 owner.wandInput = value.toString();
                 updateActions();
                 matches.clear();
+                expandMatches = value.length() > 0;
                 refresh(true);
             }
         });
@@ -219,8 +220,7 @@ final class WandPanel extends LinearLayout {
 
     private boolean open(String[] row) {
         Boolean choice = (filtered ? matches : expanded).get(row[0] + row[1]);
-        return choice != null ? choice : entry.length() > 0 || row[2].equals("CAT 1")
-                || row[2].equals("CAT 2") || row[1].contains("WAND");
+        return choice != null ? choice : filtered && expandMatches;
     }
 
     private void rebuild(boolean edited) {

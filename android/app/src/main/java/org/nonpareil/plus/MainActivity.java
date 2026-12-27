@@ -3618,7 +3618,7 @@ private static final Object[][] MENU={
     step, breakpoint, refresh, step multiple, instruction trace),
     Disassembly and RAM, so the duplicate menu entries are gone. */
   {G_DEBUG,4,"Pause"},{G_DEBUG,26,"Internal debugger"},{G_DEBUG,90,"Program debugger"},{G_DEBUG,MENU_PROGRAM_MEMORY,"Program memory"},{G_DEBUG,MENU_STACK,"Stack and registers"},{G_DEBUG,MENU_NUT_RAM,"Nut RAM editor"},
-  {G_HP41,46,"New HP-41 session"},{G_HP41,20,"HP-41 modules"},{G_HP41,MENU_WAND,"Wand"},
+  {G_HP41,46,"New HP-41 session"},{G_HP41,20,"HP-41 modules"},{G_HP41,MENU_WAND,"Wand..."},
   {G_HP41,48,"Read card…"},{G_HP41,49,"Write card…"},   /* No module named, none is needed */
   {G_HP41,32,"HP-41 ROM page view"},{G_HP41,33,"HP-41 module information"},{G_HP41,34,"HP-41 memory tools"},
   /* Program memory imports and exports .raw programs, and exports them all. */

@@ -5760,7 +5760,7 @@ function wandPanel(host, catalog, scan) {
   }
   const number = action('Number', 'number');
   bar.append(prompt, number, action('ALPHA text', 'text'), action('Append to ALPHA', 'append'));
-  let previous = null, query = '';
+  let previous = null, query = '', expandMatches = false;
   const unfiltered = new Map();
   let scroll = 0;
   function refresh() {
@@ -5789,7 +5789,7 @@ function wandPanel(host, catalog, scan) {
       if (token === '-') {
         const group = document.createElement('details');
         group.dataset.key = level + name;
-        group.open = expanded.get(group.dataset.key) ?? (!!query || detail === 'CAT 1' || detail === 'CAT 2' || name.includes('WAND'));
+        group.open = expanded.get(group.dataset.key) ?? (!!query && expandMatches);
         item = document.createElement('summary');
         item.textContent = name;
         group.append(item);
@@ -5807,7 +5807,19 @@ function wandPanel(host, catalog, scan) {
     }
     tree.scrollTop = top;
   }
-  entry.addEventListener('input', refresh);
+  entry.addEventListener('input', () => {
+    expandMatches = !!entry.value;
+    refresh();
+  });
+  // The page keeps the draft between visits, but each opening starts collapsed.
+  refresh.close = () => {
+    previous = null;
+    query = '';
+    expandMatches = false;
+    scroll = 0;
+    unfiltered.clear();
+    tree.replaceChildren();
+  };
   return refresh;
 }
 
@@ -7052,6 +7064,7 @@ function layoutPanels() {
   const shown = shownPanels(), stacked = panelsStacked();
   for (const [name, panel] of panels) {
     const on = shown.includes(name), button = panelButton(name);
+    if (name === 'wand' && !on && !panel.hidden) refreshWand.close();
     panel.hidden = !on;
     panel.style.order = String(shown.indexOf(name));
     panel.style.width = on && !stacked ? panelWidth(name) + 'px' : '';
