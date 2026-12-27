@@ -119,6 +119,8 @@ static int startup_notices;
 /* What happens while a message is up. */
 static void (*message_open)(void);
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
+  if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
+    return IDOK;
   if (message_open) message_open();
   if ((!strcmp(scenario, "startup-error") || !strcmp(scenario, "startup-off")) && !strcmp(title, "Command line")) {
     printf("%s: %s\n", title, text);
@@ -6124,6 +6126,41 @@ static int menu_letters(HWND w) {
   return failures;
 }
 
+static int firmware_draft_80(HWND w) {
+  sim_advance(app->sim,300000);
+  require(!strcmp(np_firmware_current(app),"80"),"start with the HP-80 patent firmware");
+  SendMessage(w,WM_COMMAND,USER_STACK,0);
+  refresh_user_stack();
+  stack_edit_mode(true);
+  db_show(w);
+  HWND stack=user_stack_window, debug=debugger.window;
+  int y=stack_row("Y");
+  require(stack && debug && y>=0 && stack_panel.stack_writable[y],"editable HP-80 stack and debugger");
+  SetDlgItemTextA(stack,STACK_EDIT+y,"123.5");
+  const unsigned before=calculator_number;
+  char value[128];
+  for(int attempt=0;attempt<2;attempt++){
+    discard_answer=attempt?IDOK:IDCANCEL;
+    firmware_refresh();
+    require(np_firmware_count(app)==2 && !strcmp(np_firmware_name(app,1),"80-regular"),"second HP-80 firmware");
+    SendMessage(w,WM_MENUCOMMAND,1,(LPARAM)firmware_menu);
+    require(discard_questions==attempt+1 && strstr(discard_prompt,"Stack and Registers"),"question names the stack");
+    require(stack==user_stack_window && debug==debugger.window && IsWindowVisible(stack) && IsWindowVisible(debug),
+            "both tools stay open");
+    y=stack_row("Y");
+    require(y>=0 && GetDlgItemTextA(stack,STACK_EDIT+y,value,sizeof value),"Y is displayed");
+    if(!attempt)require(calculator_number==before && !strcmp(np_firmware_current(app),"80") &&
+                        !strcmp(value,"123.5") && stack_panel.stack_dirty[y],"Cancel keeps the firmware and draft");
+  }
+  char *report=np_register_fields(app);
+  require(calculator_number!=before && !strcmp(np_firmware_current(app),"80-regular") && debugger.sim==app->sim &&
+          stack_panel.owner==calculator_number && !stack_panel.stack_dirty[y] && strcmp(value,"123.5") &&
+          report && stack_panel.report && !strcmp(stack_panel.report,report),"both tools show the new firmware");
+  free(report);
+  puts("PASS HP-80 firmware: Cancel keeps Y, Discard refreshes Stack and Registers and Internal Debugger");
+  return 0;
+}
+
 static int board_drafts(HWND w) {
   require(np_firmware_select(app,"25-lp"),"start HP-25 LP");
   sim_advance(app->sim,6000);
@@ -6291,6 +6328,7 @@ static const struct review_case {
   const wchar_t *arguments;
   int (*run)(HWND);
 } cases[] = {
+  {"firmware-draft-80",L"build/all-calculators/80-adaptive/80.kml",firmware_draft_80},
   {"board-drafts",L"build/all-calculators/25-adaptive/25.kml",board_drafts},
   {"debugger-draft",L"build/all-calculators/41cx-adaptive/41cx.kml",debugger_draft},
   {"tool-drafts",L"build/all-calculators/41cx-adaptive/41cx.kml",tool_drafts},

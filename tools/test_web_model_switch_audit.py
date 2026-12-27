@@ -83,6 +83,32 @@ def cards_tab(page, check):
           not stale and not page.locator('#tab-cards').is_visible(), f'HP-35 stale tools={stale}')
 
 
+def firmware_draft(page, check):
+    select_model(page, '80')
+    page.click('[data-tab="debugger"]')
+    page.click('[data-tab="stack"]')
+    page.locator('#stack-edit-mode').check()
+    y = page.locator('#stack-levels label').filter(has_text='Y').locator('input')
+    y.fill('123.5')
+    before = page.evaluate('registerView.generation')
+    for answer in ('confirm-cancel', 'discard-memory'):
+        page.select_option('#firmware-select', '80-regular')
+        page.wait_for_selector('#discard-memory')
+        assert 'Stack and Registers' in page.text_content('#confirm-dialog')
+        page.click('#' + answer)
+        if answer == 'confirm-cancel':
+            page.wait_for_function("$('firmware-select').value === '80'")
+            check('Cancel keeps the HP-80 firmware and draft', y.input_value() == '123.5' and
+                  page.evaluate("text('firmware_current') === '80' && stackHasEdits()"))
+    page.click('#confirm-firmware')
+    page.wait_for_function("text('firmware_current') === '80-regular'")
+    check('Both tools show the second HP-80 firmware',
+          page.is_visible('#tab-debugger') and page.is_visible('#tab-stack') and
+          y.evaluate(r"""(field, before) => !stackHasEdits() && field.value !== '123.5' &&
+              text('register_fields').split('\n').includes('S\tY\t' + field.value) &&
+              registerView.generation !== before && registerView.generation === registerSnapshot().generation""", before))
+
+
 def panamatik_draft(page, check):
     select_model(page, '25')
     page.select_option('#firmware-select', '25-lp')
@@ -247,8 +273,8 @@ def main():
     check = Checks()
     with served(args.url) as base, chromium() as browser:
         for test in (inspect_draft, navigation_only, module_draft, panamatik_draft, all_tool_drafts,
-                     programs, bookmark_back, restore_firmware, cards_tab, panamatik_toggles):
-            page = new_page(browser, base, width=2500 if test == all_tool_drafts else 1400)
+                     programs, bookmark_back, restore_firmware, firmware_draft, cards_tab, panamatik_toggles):
+            page = new_page(browser, base, width=2500 if test in (all_tool_drafts, firmware_draft) else 1400)
             try:
                 page.set_default_timeout(10000)
                 test(page, check)
