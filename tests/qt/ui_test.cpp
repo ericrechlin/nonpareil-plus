@@ -69,6 +69,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QSpinBox>
 #include <QRegularExpression>
 #include <QProcess>
+#include <QWindow>
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -288,6 +289,79 @@ static void checkProportions(const QString &root, const QString &thirty5) {
       }
     }
   }
+}
+
+// A window system can say that the window is restored before it gives the size: then the window still has the large size for a while.
+struct LateSize : QObject {
+  QWindow *window;
+  bool hold = false;
+  int held = 0;
+  explicit LateSize(QWindow *w) : window(w) { qApp->installEventFilter(this); }
+  bool eventFilter(QObject *o, QEvent *e) override {
+    if (o != window || !hold || e->type() != QEvent::Resize) return false;
+    held++;
+    return true;
+  }
+  void release(const QSize &was) {
+    hold = false;
+    QResizeEvent late(window->size(), was);
+    QCoreApplication::sendEvent(window, &late);
+  }
+};
+
+static void checkLateRestore(const QString &root, const QString &adaptive) {
+  npq::settings().setValue("proportions", true);
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(adaptive);
+  w.setCtrlForTest(0);
+  const auto settle = [](int ms) { QElapsedTimer t; t.start(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
+  settle(300);
+  w.resize(500, 330);
+  settle(500);
+  LateSize late(w.windowHandle());
+  for (int i = 0; i < 3; i++) {
+    const QSize was = w.size();
+    const char *what = i == 1 ? "full screen" : i ? "turned while maximized" : "maximized";
+    if (i == 1) w.showFullScreen(); else w.showMaximized();
+    settle(400);
+    const QSize large = w.size();
+    if (i == 2) { w.rotateOrientation(); settle(100); }
+    late.held = 0;
+    late.hold = true;
+    w.showNormal();
+    settle(300);
+    CHECK(large != was && late.held > 0, "%s: the size did not come late (%dx%d, large %dx%d)", what, was.width(), was.height(), large.width(), large.height());
+    late.release(large);
+    settle(500);
+    CHECK(w.size() == was, "%s and back, the size came late: the window was %dx%d, now %dx%d", what, was.width(), was.height(), w.width(), w.height());
+    w.resize(was);
+    settle(400);
+    // A desktop that keeps the large size: the window stays as it is.
+    if (i == 1) w.showFullScreen(); else w.showMaximized();
+    settle(400);
+    const QSize kept = w.size();
+    late.hold = true;
+    w.showNormal();
+    w.windowHandle()->resize(kept);
+    settle(300);
+    late.release(kept);
+    settle(500);
+    CHECK(w.size() == kept, "%s and back, the desktop kept the size: the window was %dx%d, now %dx%d", what, kept.width(), kept.height(), w.width(), w.height());
+    w.resize(was);
+    settle(500);
+    CHECK(w.size() == was, "resized after that to %dx%d, the window is %dx%d", was.width(), was.height(), w.width(), w.height());
+  }
+  // The large size chosen by hand, without Keep Proportions, stays too.
+  npq::settings().setValue("proportions", false);
+  w.showMaximized();
+  settle(400);
+  const QSize large = w.size();
+  w.showNormal();
+  settle(400);
+  w.resize(large);
+  settle(500);
+  CHECK(w.size() == large, "resized by hand to the maximized size %dx%d, the window is %dx%d", large.width(), large.height(), w.width(), w.height());
 }
 
 // Free resizing (Keep Proportions off, an adaptive face): the face is drawn at the window's own size, so it stays sharp, and the
@@ -4801,8 +4875,22 @@ int main(int argc, char **argv) {
     for (size_t i = 0; i < count; i++)
       if (QString::fromUtf8(npq_catalog_item(i)->id) == "15c") other = QString::fromUtf8(npq_catalog_item(i)->path);
     npq::MainWindow second(root);
-    if (!other.isEmpty() && second.openDocument(other))
+#ifdef Q_OS_LINUX
+    const QIcon program = second.windowIcon();
+    for (int size : {16, 22, 24, 32, 36, 48, 64, 72, 96, 128, 192, 256, 512}) {
+      const QImage expected(QString(NP_SOURCE_DIR "/native/icons/%1.png").arg(size));
+      CHECK(!expected.isNull() && program.pixmap(QSize(size, size), 1.0).toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied)
+            == expected.convertToFormat(QImage::Format_ARGB32_Premultiplied), "wrong empty window icon at %d", size);
+    }
+    CHECK(program.pixmap(32, 32).toImage() != mine, "HP-35 still has the application icon");
+#endif
+    if (!other.isEmpty() && second.openDocument(other)) {
       CHECK(second.windowIcon().pixmap(32, 32).toImage() != mine, "two models have the same window icon");
+#ifdef Q_OS_LINUX
+      CHECK(second.windowIcon().pixmap(32, 32).toImage() != program.pixmap(32, 32).toImage(),
+            "opening the HP-15C left the application icon");
+#endif
+    }
   }
 
   // Resizing keeps the face's proportions (no black margin): drag-like sizes with a wrong aspect are corrected.
@@ -5325,7 +5413,7 @@ int main(int argc, char **argv) {
       QString adaptive;
       for (size_t i = 0; i < count && adaptive.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/15c-adaptive/15c.kml")) adaptive = path; }
       CHECK(!adaptive.isEmpty(), "no adaptive HP-15C face to test free resizing with");
-      if (!adaptive.isEmpty()) checkFreeResize(root, adaptive);
+      if (!adaptive.isEmpty()) { checkLateRestore(root, adaptive); checkFreeResize(root, adaptive); }
       checkSkinKeepsEdits(root);
       checkResetStays(root);
       checkFirmwareSaves(root);

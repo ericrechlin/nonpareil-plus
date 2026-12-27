@@ -33,6 +33,11 @@ target_include_directories(npq_bridge PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 add_library(npq_ui STATIC instance.cpp settings.cpp face_widget.cpp host_keys.cpp main_window.cpp x11_window.cpp program_memory_window.cpp stack_window.cpp paper_window.cpp modules_window.cpp memory_windows.cpp card_library_window.cpp program_library_window.cpp debugger_window.cpp link_window.cpp hp75_windows.cpp back_label_window.cpp paper_font.cpp paper_font.qrc)
 target_link_libraries(npq_ui PUBLIC npq_bridge Qt6::Widgets Qt6::Network)
 target_include_directories(npq_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set(icon_dir "${CMAKE_SOURCE_DIR}/native/icons")
+  file(GLOB app_icons CONFIGURE_DEPENDS "${icon_dir}/[0-9]*.png")
+  qt_add_resources(npq_ui app_icons PREFIX "/icons" BASE "${icon_dir}" FILES ${app_icons})
+endif()
 # Under X11 the window asks the X server for the size it really has. libxcb is what Qt itself talks to it with;
 # without its development files the program is built without that.
 if(NOT APPLE)
@@ -46,6 +51,29 @@ endif()
 
 add_executable(nonpareil-plus main.cpp)
 target_link_libraries(nonpareil-plus PRIVATE npq_ui)
+if(APPLE)
+  # icon.png is the master. The iconset, qrc and .icns are build products.
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(np_macos_icon_out ${CMAKE_CURRENT_BINARY_DIR}/macos-icon)
+  set(np_macos_icon_qrc ${np_macos_icon_out}/macos_icon.qrc)
+  set(np_macos_icon_outputs ${np_macos_icon_qrc} ${np_macos_icon_out}/Nonpareil+.icns)
+  foreach(np_macos_icon_png
+      icon_16x16.png icon_16x16@2x.png icon_32x32.png icon_32x32@2x.png
+      icon_128x128.png icon_128x128@2x.png icon_256x256.png icon_256x256@2x.png
+      icon_512x512.png icon_512x512@2x.png)
+    list(APPEND np_macos_icon_outputs ${np_macos_icon_out}/Nonpareil+.iconset/${np_macos_icon_png})
+  endforeach()
+  add_custom_command(
+    OUTPUT ${np_macos_icon_outputs}
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/macos_iconset.py --out ${np_macos_icon_out}
+    DEPENDS ${CMAKE_SOURCE_DIR}/native/macos/icon.png ${CMAKE_SOURCE_DIR}/tools/macos_iconset.py
+    COMMENT "Generating the macOS icon set from native/macos/icon.png"
+    VERBATIM)
+  add_custom_target(np-macos-icon DEPENDS ${np_macos_icon_outputs})
+  add_dependencies(nonpareil-plus np-macos-icon)
+  set_source_files_properties(${np_macos_icon_qrc} PROPERTIES GENERATED TRUE)
+  target_sources(nonpareil-plus PRIVATE ${np_macos_icon_qrc})
+endif()
 # A packaged Linux program finds Qt through the system's (or the AppImage's) library path, never one named by the
 # build machine: no run path in the executable. The macOS build tree keeps the run path so Homebrew Qt is found.
 if(NOT APPLE)

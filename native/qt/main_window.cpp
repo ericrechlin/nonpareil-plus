@@ -61,6 +61,18 @@
 #include <cmath>
 #include <utility>
 
+#ifdef Q_OS_LINUX
+#include <QResource>
+static QIcon applicationIcon() {
+  Q_INIT_RESOURCE(app_icons);
+  QIcon icon;
+  const QDir icons(":/icons");
+  for (const QString &file : icons.entryList({"*.png"}, QDir::Files))
+    icon.addFile(icons.filePath(file));
+  return icon;
+}
+#endif
+
 namespace npq {
 namespace {
 constexpr int kRecentMax = 10;
@@ -773,6 +785,7 @@ void MainWindow::changeEvent(QEvent *e) {
     const bool large = isMaximized() || isFullScreen();
     const bool wasLarge = static_cast<QWindowStateChangeEvent *>(e)->oldState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
     npq_app *a = face_->app();
+    if (large) largeSize_ = size();
     if (large && !wasLarge && a) {
       normalShown_ = npq_shown_orientation(a);
       if (normalSize_.isEmpty()) normalSize_ = settled_;
@@ -2052,10 +2065,18 @@ void MainWindow::refreshEnabled() {
   }
 }
 
-// The title bar's icon is the model's own, drawn from its default face as the Windows title bar does; with no
-// calculator (or a model without a default face) it is the HP-35's, the program's icon.
+// An open calculator uses its default face, with the HP-35 as a fallback.
+// An empty Linux window uses the launcher icon. On macOS the Dock keeps the app icon.
 void MainWindow::applyIcon() {
   QString model = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
+#ifdef Q_OS_LINUX
+  if (model.isEmpty()) {
+    static const QIcon program = applicationIcon();
+    setWindowIcon(program);
+    QApplication::setWindowIcon(program);
+    return;
+  }
+#endif
   if (!icons_.contains(model)) {
     static const int sizes[] = {16, 24, 32, 48, 64, 128, 256};
     constexpr int kCount = int(sizeof sizes / sizeof sizes[0]);
@@ -2077,7 +2098,9 @@ void MainWindow::applyIcon() {
   }
   const QIcon icon = icons_.value(model);
   setWindowIcon(icon);
+#ifndef Q_OS_MACOS
   QApplication::setWindowIcon(icon);
+#endif
 }
 
 // The face keeps its proportions inside a window that is not held to them (Wayland: the compositor sizes it while
@@ -2142,6 +2165,7 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
     std::fprintf(stderr, "NPQ_DEBUG_RESIZE: resize %dx%d -> %dx%d, platform '%s', %s%s\n", e->oldSize().width(), e->oldSize().height(),
                  e->size().width(), e->size().height(), qPrintable(QGuiApplication::platformName()), fitting_ ? "(set by the snap) " : "",
                  debugResize() > 1 ? "(snap off)" : "");
+  if (isMaximized() || isFullScreen()) largeSize_ = e->size();
   if (debugResize() > 1) return;
   if (fitting_ || !face_->app() || isMaximized() || isFullScreen()) return;
   if (!settled_.isValid()) settled_ = e->oldSize().isValid() ? e->oldSize() : e->size();
@@ -2194,6 +2218,8 @@ void MainWindow::snapToProportions(bool resizing) {
       settled_ = normal;
       return;
     }
+    // Restored, but still as large: the size comes later, and the snap then follows it, or the desktop keeps the window so.
+    if (!x && !resizing && size() == largeSize_ && size() != normal) return;
   }
   if (resizing && x) {
     dragged_ = true;

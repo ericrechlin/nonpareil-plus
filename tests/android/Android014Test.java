@@ -15,7 +15,7 @@ import java.util.regex.*;
 /** Android items of 0.14:
  *  1 paused notice, 21 drawer menu without a title bar, 22 swipes from the
  *  calculator face, 23 menu filtering and the registers view, 24 application
- *  pacs, 27 launcher label and HP-35 adaptive icon. Real touches are injected
+ *  pacs, 27 launcher label and adaptive icon. Real touches are injected
  *  through the window; screenshots go to cache/android-014. */
 public class Android014Test extends AdaptiveFaceTest {
  @Override public void waitForIdleSync(){
@@ -124,22 +124,23 @@ public class Android014Test extends AdaptiveFaceTest {
  void item27()throws Exception{
   PackageManager pm=activity.getPackageManager();
   ApplicationInfo app=pm.getApplicationInfo(activity.getPackageName(),0);
-  check(String.valueOf(pm.getApplicationLabel(app)).equals("Nonpareil"),"application label "+pm.getApplicationLabel(app));
+  check(String.valueOf(pm.getApplicationLabel(app)).equals("Nonpareil+"),"application label "+pm.getApplicationLabel(app));
   Intent launch=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(activity.getPackageName());
   List<ResolveInfo> found=pm.queryIntentActivities(launch,0);
-  check(found.size()==1&&String.valueOf(found.get(0).loadLabel(pm)).equals("Nonpareil"),"launcher label "+(found.isEmpty()?"none":found.get(0).loadLabel(pm)));
+  check(found.size()==1&&String.valueOf(found.get(0).loadLabel(pm)).equals("Nonpareil+"),"launcher label "+(found.isEmpty()?"none":found.get(0).loadLabel(pm)));
   Drawable icon=found.get(0).loadIcon(pm);
   check(icon instanceof AdaptiveIconDrawable,"launcher icon is adaptive: "+icon);
   AdaptiveIconDrawable adaptive=(AdaptiveIconDrawable)icon;
-  check(adaptive.getBackground() instanceof ColorDrawable&&((ColorDrawable)adaptive.getBackground()).getColor()==0xffd6cdba,"icon background #D6CDBA");
-  check(adaptive.getForeground() instanceof BitmapDrawable,"icon foreground is the rendered HP-35 layer");
+  check(adaptive.getBackground() instanceof ColorDrawable&&((ColorDrawable)adaptive.getBackground()).getColor()==0xffedf2f8,"icon background #EDF2F8");
+  check(adaptive.getForeground() instanceof BitmapDrawable,"icon foreground is the equals key");
+  if(Build.VERSION.SDK_INT>=33)check(adaptive.getMonochrome()!=null,"themed icon layer");
   Bitmap fg=((BitmapDrawable)adaptive.getForeground()).getBitmap();
   int opaque=0,dark=0;for(int y=0;y<fg.getHeight();y++)for(int x=0;x<fg.getWidth();x++){int p=fg.getPixel(x,y);if(Color.alpha(p)>0){opaque++;if(Color.red(p)+Color.green(p)+Color.blue(p)<240)dark++;}}
-  check(opaque>fg.getWidth()*fg.getHeight()/8&&dark>opaque/3,"HP-35 face pixels in the foreground: opaque "+opaque+" dark "+dark);
+  check(opaque>fg.getWidth()*fg.getHeight()/8&&dark>opaque/3,"equals key and dark ring: opaque "+opaque+" dark "+dark);
   Bitmap shown=Bitmap.createBitmap(432,432,Bitmap.Config.ARGB_8888);Canvas c=new Canvas(shown);icon.setBounds(0,0,432,432);icon.draw(c);save(shown,"item27-launcher-icon");
   check(Color.alpha(shown.getPixel(216,216))==255,"icon centre drawn");
   check(Color.alpha(shown.getPixel(4,4))==0,"launcher mask clips the corners");
-  log("PASS launcher label \"Nonpareil\"; adaptive icon, HP-35 foreground ("+fg.getWidth()+"x"+fg.getHeight()+") on #D6CDBA");
+  log("PASS Nonpareil+ adaptive icon ("+fg.getWidth()+"x"+fg.getHeight()+") on #EDF2F8");
  }
 
  // ---- ----

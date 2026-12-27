@@ -300,7 +300,8 @@ The Qt front end is in `native/qt/`; it reaches the core only through `native/qt
 
 ## Build the macOS version
 
-Install the Xcode Command Line Tools, then Homebrew. From the source tree:
+Install the Xcode Command Line Tools and Homebrew. If you do not have CMake,
+run `brew install cmake` first. Run these commands in the source tree.
 
 ```sh
 cmake -P cmake/brew_deps.cmake
@@ -310,9 +311,13 @@ cmake --build build/qt-macos
 ```
 
 `cmake/brew_deps.cmake` runs `brew install` for `cmake`, `ninja`, `bison`, `flex`, `libxml2`,
-`python`, `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
-The `brew-deps` target does the same after the project has configured. Homebrew’s `bison`
-and `flex` are keg-only; CMake finds them from `brew --prefix`. The host build uses the
+`python`, `pillow` (for the app's icon), `pkgconf`, `qtbase` and `qtmultimedia`. A formula that is already installed stays installed.
+The `brew-deps` target does the same after the project has configured.
+Both the regular Mac Qt build and `make dmg` use Pillow and Apple's `iconutil`
+to build the icon from `native/macos/icon.png`. If CMake finds a different
+Python, add `-DPython3_EXECUTABLE="$(brew --prefix)/bin/python3"` to the
+`cmake -S` command. Homebrew’s `bison` and `flex` are keg-only.
+CMake finds them from `brew --prefix`. The host build uses the
 Command Line Tools SDK libxml2. The program is
 `nonpareil-plus` under `build/qt-macos/native/qt/`. Open a calculator with
 `--faceplates build/all-calculators`.
@@ -373,7 +378,11 @@ The host build prepares `build/runtime/calculators/<model>/` for firmware and
 that use the prepared calculators.
 You can open a model with the host CLI using
 `build/native-small/np-native-test build/runtime/faceplates/15c-adaptive/15c.kml`.
-`make` builds that host tree; on macOS it also builds the Qt front end.
+`make` builds that host tree. On macOS it also builds the Qt front end,
+which needs [Pillow for the icon](#build-the-macos-version).
+Windows, Linux and Android builds use the icons in the source tree.
+To [regenerate them](doc/native/regen-all.md#application-icon) or run the
+`app-icons` test, install Pillow and NumPy for the Python interpreter you use.
 
 **Tests**. `make run` starts the desktop calculator from the build (`tools/make_run.sh`).
 `make check` (`tools/check.sh`) builds and runs the default tests:

@@ -128,6 +128,10 @@ like `0.94 preview 1` *before* `0.94`, never after it.
 
 ## The macOS DMG
 
+Follow the [Mac build instructions](README.md#build-the-macos-version) first.
+The Mac Qt build and the DMG packager use Pillow and `iconutil` to generate the
+icon. Run `tools/macos_packages.sh --check` to check the packaging tools.
+
 On a Mac, `make dmg` (`tools/macos_packages.sh`) writes `dist/nonpareil-plus.dmg`:
 one published name, the version on the app. The app is universal (`arm64` and
 `x86_64`) for as long as the official Qt 6.12 kit and the toolchain still

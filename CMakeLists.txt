@@ -453,6 +453,8 @@ if(NOT WIN32 AND NOT EMSCRIPTEN AND NOT ANDROID)
   # models.json variants and card/program inventories, on isolated fixtures. Named so the
   # card-|pac-|program|package families' runs include it.
   add_test(NAME package-android-assets COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_android_assets.py")
+  add_test(NAME app-icons COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_app_icons.py")
+  set_tests_properties(app-icons PROPERTIES SKIP_RETURN_CODE 77)
   # The packagers, release only (they package the real pacs; about 4 minutes and 1 minute):
   # the card libraries ship whole and unchanged in the Windows, Web and Android packages
   # (tools/card_pac_assets.py), and the Web ZIP's page names its files by hash.
@@ -837,10 +839,10 @@ endif()
 if(WIN32)
  enable_language(RC)
  # The resource compiler embeds these files, but CMake does not scan .rc
- # includes: list them so a regenerated icon (np-make-icon), manifest or
+ # includes: list them so a regenerated icon (tools/app_icons.py), manifest or
  # printer font always rebuilds into every target using win32.rc.
  set_source_files_properties(native/win32.rc PROPERTIES OBJECT_DEPENDS
-   "${CMAKE_SOURCE_DIR}/native/nonpareil.ico;${NP_VERSION_DIR}/win32.manifest;${NP_VERSION_DIR}/np_version.h;${CMAKE_SOURCE_DIR}/third_party/hpprinter/HPprinter.ttf;${CMAKE_SOURCE_DIR}/third_party/dejavu/DejaVuSansMono.ttf")
+   "${CMAKE_SOURCE_DIR}/native/app.ico;${NP_VERSION_DIR}/win32.manifest;${NP_VERSION_DIR}/np_version.h;${CMAKE_SOURCE_DIR}/third_party/hpprinter/HPprinter.ttf;${CMAKE_SOURCE_DIR}/third_party/dejavu/DejaVuSansMono.ttf")
  add_executable(nonpareil WIN32 native/win32.c native/audio_windows.c native/win32.rc)
  target_compile_options(nonpareil PRIVATE -Werror=implicit-function-declaration)
  target_link_libraries(nonpareil PRIVATE nonpareil_core comdlg32 gdi32 user32 winmm comctl32 advapi32 shell32 ole32 oleaut32 uuid)
@@ -1428,11 +1430,9 @@ target_link_libraries(np-make-icon PRIVATE nonpareil_core)
 target_include_directories(np-make-icon PRIVATE third_party/lodepng)
 add_executable(np-icon-raster-test tests/icon_raster.c)
 target_link_libraries(np-icon-raster-test PRIVATE nonpareil_core)
-target_include_directories(np-icon-raster-test PRIVATE third_party/lodepng)
 if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
  add_test(NAME icon-raster COMMAND np-icon-raster-test
-  "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml" "${CMAKE_SOURCE_DIR}/native/nonpareil.ico"
-  "${CMAKE_SOURCE_DIR}/android/app/src/main/res")
+  "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml" "${CMAKE_SOURCE_DIR}/native/nonpareil.ico")
 else()
  add_test(NAME icon-raster COMMAND np-icon-raster-test)
 endif()
