@@ -1126,12 +1126,11 @@ function putNewest(store, id, time, act) {
   };
   return newest;
 }
-/* The copy to open. When the new number cannot be written it is only read, and this page removes no copy of that
- * calculator any more. */
-const keptUnmarked = new Set();
-async function openKeptState(key) {
+/* Opening a backup moves it to the front in every tab. If the move fails, another tab could
+ * still prune it before this one saves. Retry once, then offer only a download. */
+async function openKeptState(key, retry = true) {
+  let held;
   try {
-    let held;
     await keptStateStore('readwrite', store => {
       const read = store.get(key);
       read.onsuccess = () => {
@@ -1142,8 +1141,8 @@ async function openKeptState(key) {
     });
     return held;
   } catch (error) {
-    keptUnmarked.add(key[0]);
-    return keptStateStore('readonly', store => store.get(key));
+    if (retry) return openKeptState(key, false);
+    throw error;
   }
 }
 /* The key of the new copy, or null when the calculator held nothing. */
@@ -1197,7 +1196,7 @@ async function listKeptStates(id, made = null) {
       const all = store.getAllKeys(keptStateRange(id));
       all.onsuccess = () => {
         keys = all.result.reverse();
-        const old = made && !keptUnmarked.has(id) ? keys.slice(KEPT_STATES).filter(key => key[1] < keys[0][1] - KEPT_AT_LEAST) : [];
+        const old = made ? keys.slice(KEPT_STATES).filter(key => key[1] < keys[0][1] - KEPT_AT_LEAST) : [];
         for (const key of old) store.delete(key);
         keys = keys.filter(key => !old.includes(key));
       };
@@ -1208,11 +1207,20 @@ async function listKeptStates(id, made = null) {
 }
 
 /* A stored session as a file: its state, and all of it when that is damaged or has modules with it. */
-function downloadStoredSession(id) {
-  const stored = sessionBase(id);
+function downloadStoredSession(id, backup = null) {
+  const stored = backup ?? sessionBase(id);
   let whole = true;
   try {
     const value = JSON.parse(stored), bytes = storedState(value);
+    if (backup && bytes.length && value.modules?.length) {
+      const files = [{name: id + '.nst', data: bytes}];
+      for (const {path, data} of value.modules) {
+        const name = moduleFileName(path.split('/').pop()).replace(/\.mod$/i, '').slice(0, 200);
+        files.push({name: files.length + '-' + name + '.mod', data: sessionBytes(data)});
+      }
+      download(id + '-backup.zip', zipCreate(files), 'application/zip');
+      return;
+    }
     if (bytes.length) {
       download(id + '-not-opened.nst', bytes);
       whole = value.modules?.length > 0;
@@ -9018,7 +9026,19 @@ $('state-restore').onclick = async () => {
   let file = null;
   if (kept) {
     try {
-      const saved = await openKeptState(kept);
+      let saved;
+      try { saved = await openKeptState(kept); }
+      catch (error) {
+        const copy = await keptStateStore('readonly', store => store.get(kept));
+        if (generation !== modelGeneration) return;
+        if (!copy) throw error;
+        if (await confirmAction('Backup not opened',
+            'Another tab could replace this backup. Your calculator has not changed. Save a copy and open the .nst file ' +
+            'with Open State. If you get a ZIP, extract it first and choose the .mod files when asked.',
+            [{id: 'download-backup', label: 'Save as a file', value: true}]))
+          downloadStoredSession(kept[0], copy);
+        return;
+      }
       if (generation !== modelGeneration) return;
       file = {name: 'the backup', data: sessionState(saved)};
     } catch (error) {
