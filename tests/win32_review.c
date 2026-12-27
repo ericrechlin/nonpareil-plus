@@ -527,6 +527,7 @@ static BOOL audit_show_window(HWND w, int command) {
 #define WinMain audit_application_main
 /* What a question's answer is carried out on: a calculator closed meanwhile is named before it is used. */
 #include "hp41_program.h"
+#include "wand_programs.h"
 #include "program_library.h"
 static np_app *answered_for(np_app *a);
 #define np_program_library_load(a, ...) np_program_library_load(answered_for(a), __VA_ARGS__)
@@ -2631,6 +2632,11 @@ static void save_screen(const char *name, HWND window, int below) {
   if (!dir) return;
   RECT r;
   require(GetWindowRect(window, &r), "review screenshot window");
+  if (wand_window && !strncmp(name, "win32-wand", 10)) {
+    RECT tool;
+    GetWindowRect(wand_window, &tool);
+    UnionRect(&r, &r, &tool);
+  }
   int width = r.right - r.left, height = r.bottom - r.top + below;
   /* What lies past the screen's bottom edge cannot be copied (Wine then
      copies nothing): stop at it. */
@@ -5386,17 +5392,47 @@ static int wand_case(HWND w) {
   char why[600] = "";
   const char *path = "build/all-calculators/modules/WAND.MOD";
   HMENU menu = capability_menus[1];
-  rom_run(1); rom_key(44);
+  rom_run(3); rom_key(44);
   require(GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) == (UINT)-1, "no Wand without its module");
   require(np_module_install(app, path, 1, why, sizeof why), why);
+  require(np_module_install(app, "build/all-calculators/modules/MATH.MOD", 3, why, sizeof why), why);
+  require(np_module_install(app, "build/all-calculators/modules/CARD-RDR.MOD", 4, why, sizeof why), why);
+  rom_run(3); rom_key(44);
+  require(np_hp41_import_raw_bytes(app, wand_programs, sizeof wand_programs), "load program labels");
   capabilities_menu(w);
   require(GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) != (UINT)-1, "Tools offers the Wand");
   SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
   HWND window = wand_window;
   require(IsWindowVisible(window), "Wand window");
+  if (getenv("NP_REVIEW_SCREENSHOTS")) {
+    MoveWindow(w, 24, 30, 450, 770, TRUE);
+    pump(6);
+    RECT face;
+    GetWindowRect(w, &face);
+    MoveWindow(window, face.right + 12, face.top, 610, face.bottom - face.top, TRUE);
+  }
+  HTREEITEM program = TreeView_GetRoot(wand.tree);
+  while (program) {
+    TVITEMW item = {.mask = TVIF_PARAM, .hItem = program};
+    SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&item);
+    if (item.lParam && strstr((const char *)item.lParam, ":XEQ \"ANSWER\"")) break;
+    program = TreeView_GetNextVisible(wand.tree, program);
+  }
+  if (program) {
+    TreeView_SelectItem(wand.tree, program);
+    wand_activate(program);
+    rom_run(2);
+  }
+  RedrawWindow(w, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
   RedrawWindow(window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
-  pump(4);
-  save_screen("win32-wand", window, 0);
+  pump(8);
+  save_screen("win32-wand", w, 0);
+  SetWindowTextW(wand.entry, L"answer");
+  pump(6);
+  save_screen("win32-wand-search", w, 0);
+  printf("XEQ ANSWER: [%s]\n", np_display_text(app));
+  require(program && atoi(np_display_text(app)) == 42, "scan XEQ ANSWER");
+  rom_key(44);
   SetWindowTextW(wand.entry, L"wndd");
   require(strstr(wand.snapshot, "WNDDTA") && !strstr(wand.snapshot, "WNDSUB"), "filtered module");
   SetWindowTextW(wand.entry, L"7");
@@ -5991,7 +6027,7 @@ static const struct review_case {
   {"back-window",L"build/all-calculators/15c-adaptive/15c.kml",back_window_case},
   {"back-collector",L"build/all-calculators/15c-adaptive/15c.kml",back_collector_case},
   {"modules-choose",L"build/all-calculators/41cv/41cv.kml",modules_choose},
-  {"wand",L"build/all-calculators/41cv-adaptive/41cv.kml",wand_case},
+  {"wand",L"build/all-calculators/41cx-adaptive/41cx.kml",wand_case},
   {"modules-open",L"build/all-calculators/41cv-adaptive/41cv.kml",modules_open},
   {"paper-kept",L"build/all-calculators/41cv/41cv.kml",paper_kept},
   {"paper-question-97",L"build/all-calculators/97/97.kml",paper_question},

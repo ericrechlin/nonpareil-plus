@@ -25,6 +25,8 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <functional>
 #include <QHeaderView>
 #include <QTreeWidget>
+#include <QScreen>
+#include "../wand_programs.h"
 #include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
@@ -3984,8 +3986,9 @@ static void checkTypedTextKept(const QString &root) {
 static void checkWand(const QString &root) {
   npq::MainWindow m(root);
   m.show();
-  m.openDocument(catalogPath("/41cv/41cv.kml"));
-  run(m.face(), 1);
+  m.openDocument(root + "/41cx-adaptive/41cx.kml");
+  run(m.face(), 3);
+  ui_startup_key(m.face()->app(), 44);
   QAction *wand = item(m, "HP-41 Wand...");
   if (!wand) return;
   CHECK(!wand->isVisible(), "wand without module");
@@ -3996,20 +3999,57 @@ static void checkWand(const QString &root) {
   QString why = modules->load(1, path);
   CHECK(why.isEmpty() && wand->isVisible(), "wand install: %s", qPrintable(why));
   if (!wand->isVisible()) return;
+  CHECK(modules->load(3, root + "/modules/MATH.MOD").isEmpty(), "load Math");
+  CHECK(modules->load(4, root + "/modules/CARD-RDR.MOD").isEmpty(), "load card reader");
   modules->hide();
-  run(m.face(), 1);
+  run(m.face(), 3);
   ui_startup_key(m.face()->app(), 44);
+  char whyRaw[512] = "";
+  CHECK(npq_hp41_import_raw(m.face()->app(), wand_programs, sizeof wand_programs, whyRaw, sizeof whyRaw),
+        "wand program import: %s", whyRaw);
   wand->trigger();
   QApplication::processEvents();
   auto *window = m.findChild<npq::WandWindow *>();
   CHECK(window && window->isVisible(), "no HP-41 Wand");
   if (!window) return;
-  if (const char *shots = std::getenv("NPQ_UI_SHOTS")) window->grab().save(QString("%1/qt-wand.png").arg(shots));
   auto *entry = window->findChild<QLineEdit *>();
   auto *tree = window->findChild<QTreeWidget *>();
+  const char *shots = std::getenv("NPQ_UI_SHOTS");
+  if (shots) {
+    m.resize(440, 760);
+    m.move(40, 50);
+    QApplication::processEvents();
+    window->resize(650, m.height());
+    window->move(m.frameGeometry().right() + 15, 50);
+    QApplication::processEvents();
+  }
+  auto picture = [&](const QString &name) {
+    if (!shots) return;
+    m.face()->refresh();
+    m.repaint();
+    window->repaint();
+    QApplication::processEvents();
+    QGuiApplication::sync();
+    QRect r = m.frameGeometry().united(window->frameGeometry());
+    m.screen()->grabWindow(0, r.x(), r.y(), r.width(), r.height()).save(QString("%1/%2.png").arg(shots, name));
+    window->grab().save(QString("%1/%2-window.png").arg(shots, name));
+    m.grab().save(QString("%1/%2-face.png").arg(shots, name));
+  };
+  const auto programs = tree->findItems("XEQ \"ANSWER\"", Qt::MatchExactly | Qt::MatchRecursive);
+  CHECK(!programs.isEmpty(), "missing XEQ program");
+  if (!programs.isEmpty()) {
+    tree->setCurrentItem(programs.first());
+    emit tree->itemClicked(programs.first(), 0);
+    run(m.face(), 2);
+  }
+  picture("qt-wand");
+  CHECK(display(m.face()).trimmed().startsWith("42"), "XEQ gave [%s]", qPrintable(display(m.face())));
+  entry->setText("answer");
+  picture("qt-wand-search");
   entry->setText("wndd");
   CHECK(tree->findItems("WNDDTA", Qt::MatchExactly | Qt::MatchRecursive).size() == 1, "missing live WNDDTA");
   entry->setText("7");
+  ui_startup_key(m.face()->app(), 44);
   const auto rows = tree->findItems("7", Qt::MatchExactly | Qt::MatchRecursive);
   CHECK(!rows.isEmpty(), "missing 7");
   if (!rows.isEmpty()) emit tree->itemClicked(rows.first(), 0);
