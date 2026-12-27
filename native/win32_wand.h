@@ -129,8 +129,8 @@ static void wand_fill(void) {
     ins.item.state = group ? TVIS_BOLD : 0;
     parents[level] = (HTREEITEM)SendMessageW(wand.tree, TVM_INSERTITEMW, 0, (LPARAM)&ins);
     expand[level] = *query || !strcmp(detail, "CAT 1") || !strcmp(detail, "CAT 2") || strstr(name, "WAND");
-    if (!wcscmp(label, wand.selected)) selected = parents[level];
     if (!*query) {
+      if (!wcscmp(label, wand.selected)) selected = parents[level];
       if (!wcscmp(label, wand.first)) first = parents[level];
       if (group) for (wand_group *g = wand.groups; g; g = g->next)
         if (!wcscmp(label, g->text)) { expand[level] = g->open; break; }
@@ -205,6 +205,8 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     if (LOWORD(wp) == WAND_ENTRY && HIWORD(wp) == EN_CHANGE) {
       wand_actions();
       wand_fill();
+      HTREEITEM root = TreeView_GetRoot(wand.tree);
+      if (wand.filtered && root) TreeView_SelectSetFirstVisible(wand.tree, root);
     }
     if (LOWORD(wp) == WAND_NUMBER) wand_send("number");
     if (LOWORD(wp) == WAND_TEXT) wand_send("text");

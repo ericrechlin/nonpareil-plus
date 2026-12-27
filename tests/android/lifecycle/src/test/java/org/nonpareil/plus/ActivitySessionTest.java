@@ -423,6 +423,34 @@ public class ActivitySessionTest {
                         >= action.getPaint().measureText(action.getText().toString()));
             }
         }
+        Runnable layout = () -> {
+            int w = a.dp(320), h = a.dp(480);
+            panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            panel.layout(0, 0, w, h);
+        };
+        panel.entry.setText("");
+        layout.run();
+        panel.list.performItemClick(panel.list.getChildAt(1), 1, 1); // Characters
+        layout.run();
+        panel.list.setSelectionFromTop(42, 0);
+        layout.run();
+        assertEquals(42, panel.list.getFirstVisiblePosition());
+        panel.entry.setText("7");
+        layout.run();
+        assertEquals("start a search at the top", 0, panel.list.getFirstVisiblePosition());
+        panel.entry.setText("character");
+        layout.run();
+        panel.list.setSelectionFromTop(25, 0);
+        layout.run();
+        assertEquals(25, panel.list.getFirstVisiblePosition());
+        panel.entry.setText("CHARACTER");
+        layout.run();
+        assertEquals("edited search starts at the top", 0, panel.list.getFirstVisiblePosition());
+        panel.entry.setText("");
+        layout.run();
+        assertEquals("return to the original character", 42, panel.list.getFirstVisiblePosition());
+        panel.entry.setText("avogadro");
         int width = a.dp(410), height = a.dp(89);
         panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));

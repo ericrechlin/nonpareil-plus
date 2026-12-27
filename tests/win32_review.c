@@ -5743,7 +5743,15 @@ static int wand_case(HWND w) {
   TreeView_Expand(wand.tree, chars, TVE_EXPAND);
   TreeView_SelectSetFirstVisible(wand.tree, TreeView_GetChild(wand.tree, chars));
   require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetChild(wand.tree, chars), "scroll to the first character");
-  SetWindowTextW(wand.entry, L"WNDDTA");
+  SetWindowTextW(wand.entry, L"character");
+  HTREEITEM match = TreeView_GetRoot(wand.tree);
+  require(match && TreeView_GetFirstVisible(wand.tree) == match, "start a search at the top");
+  for (int i = 0; i < 40 && match; i++) match = TreeView_GetNextVisible(wand.tree, match);
+  require(match != NULL, "enough matching characters to scroll");
+  TreeView_SelectSetFirstVisible(wand.tree, match);
+  require(TreeView_GetFirstVisible(wand.tree) == match, "scroll through matches");
+  SetWindowTextW(wand.entry, L"CHARACTER");
+  require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetRoot(wand.tree), "edited search starts at the top");
   SetWindowTextW(wand.entry, L"");
   chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
   require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetChild(wand.tree, chars), "return to the first visible character");

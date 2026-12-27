@@ -360,7 +360,10 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   status_->setTextFormat(Qt::PlainText);
   status_->setWordWrap(true);
   layout->addWidget(status_);
-  connect(entry_, &QLineEdit::textChanged, this, &WandWindow::refresh);
+  connect(entry_, &QLineEdit::textChanged, this, [this](const QString &text) {
+    refresh();
+    if (!text.isEmpty()) tree_->scrollToTop();
+  });
   auto activate = [this](QTreeWidgetItem *item) {
     if (!item || item->isDisabled()) return;
     const QString action = item->data(0, Qt::UserRole).toString();
@@ -432,7 +435,7 @@ void WandWindow::refresh() {
     auto *item = *it;
     const bool open = item->text(1) == "CAT 1" || item->text(1) == "CAT 2" || item->text(0).contains("WAND");
     if (filtered_ || expanded_.value(item->text(0), open)) item->setExpanded(true);
-    if (key(item) == selected_) tree_->setCurrentItem(item);
+    if (!filtered_ && key(item) == selected_) tree_->setCurrentItem(item);
   }
   if (!filtered_) tree_->verticalScrollBar()->setValue(scroll_);
 }

@@ -79,7 +79,7 @@ final class WandPanel extends LinearLayout {
                 owner.wandInput = value.toString();
                 updateActions();
                 matches.clear();
-                refresh();
+                refresh(true);
             }
         });
         search = new LinearLayout(owner);
@@ -122,7 +122,7 @@ final class WandPanel extends LinearLayout {
             String[] row = (String[]) view.getTag();
             if (row[3].equals("-")) {
                 (filtered ? matches : expanded).put(row[0] + row[1], !open(row));
-                rebuild();
+                rebuild(false);
             } else if (!row[3].equals("!")) scan(row[3], row[1]);
         });
         addView(list, new LayoutParams(-1, 0, 1));
@@ -191,6 +191,10 @@ final class WandPanel extends LinearLayout {
     }
 
     void refresh() {
+        refresh(false);
+    }
+
+    private void refresh(boolean edited) {
         long h = activity.registerHandle();
         if (h == 0 || (MainActivity.capabilities(h) & MainActivity.CAP_WAND) == 0) return;
         if (display != null) {
@@ -199,7 +203,7 @@ final class WandPanel extends LinearLayout {
         }
         String data = MainActivity.wandTree(h, entry.getText().toString(), superscripts);
         boolean searching = entry.length() != 0;
-        if (data.equals(catalog) && filtered == searching) return;
+        if (!edited && data.equals(catalog) && filtered == searching) return;
         if (!filtered && searching && list.getChildCount() > 0) {
             int start = list.getFirstVisiblePosition();
             first = list.getSelectedItemPosition();
@@ -209,9 +213,8 @@ final class WandPanel extends LinearLayout {
         boolean restore = filtered && !searching;
         filtered = searching;
         catalog = data;
-        rebuild();
+        rebuild(edited);
         if (restore) list.setSelectionFromTop(Math.min(first, visible.size() - 1), offset);
-        else if (filtered) list.setSelection(0);
     }
 
     private boolean open(String[] row) {
@@ -220,7 +223,7 @@ final class WandPanel extends LinearLayout {
                 || row[2].equals("CAT 2") || row[1].contains("WAND");
     }
 
-    private void rebuild() {
+    private void rebuild(boolean edited) {
         visible.clear();
         int limit = 0;
         for (String line : catalog.split("\n")) {
@@ -231,7 +234,9 @@ final class WandPanel extends LinearLayout {
             visible.add(row);
             if (row[3].equals("-")) limit = depth + (open(row) ? 1 : 0);
         }
-        rows.notifyDataSetChanged();
+        // A data change alone makes ListView reuse the old first row on its next layout.
+        if (edited) list.setAdapter(rows);
+        else rows.notifyDataSetChanged();
     }
 
     private final class Rows extends BaseAdapter {

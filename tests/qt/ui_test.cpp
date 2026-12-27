@@ -4365,8 +4365,14 @@ static void checkWand(const QString &root) {
   tree->scrollToItem(tree->currentItem(), QAbstractItemView::PositionAtCenter);
   QApplication::processEvents();
   const int scroll = tree->verticalScrollBar()->value();
-  entry->setText("WNDDTA");
+  entry->setText("character");
   QApplication::processEvents();
+  CHECK(tree->verticalScrollBar()->value() == 0, "start a search at the top");
+  tree->verticalScrollBar()->setValue(25);
+  CHECK(tree->verticalScrollBar()->value() > 0, "scroll through matches");
+  entry->setText("CHARACTER");
+  QApplication::processEvents();
+  CHECK(tree->verticalScrollBar()->value() == 0, "edited search starts at the top");
   entry->clear();
   QApplication::processEvents();
   CHECK(scroll > 0 && tree->verticalScrollBar()->value() == scroll &&

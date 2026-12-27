@@ -110,7 +110,11 @@ def check_wand(page, url, output):
     assert group.count() == 0 and tree.bounding_box()['y'] == top
     tree.get_by_text('Characters', exact=False).first.click()
     scroll = tree.evaluate('t => {t.scrollTop = 240; return t.scrollTop}')
-    entry.fill('wndd')
+    entry.fill('character')
+    assert tree.evaluate('t => t.scrollTop') == 0
+    assert tree.evaluate('t => {t.scrollTop = 180; return t.scrollTop}') > 0
+    entry.fill('CHARACTER')
+    assert tree.evaluate('t => t.scrollTop') == 0
     entry.fill('')
     assert scroll > 0 and tree.evaluate('t => t.scrollTop') == scroll
     entry.fill('7')
