@@ -7,25 +7,45 @@ The wand can occupy any free port. They work together.
 ## Scanning
 
 Choose **HP 82153A Barcode Wand** and plug it into a free port.
-The **Wand** command appears only while the module is installed.
+The command appears only while the module is installed.
 
 - **Windows, Linux and macOS.** Install the module under **Tools → HP-41 Modules**.
-  Open **Tools → Wand**.
+  Open **Tools → 82153A Barcode Wand...**.
 - **Web.** Open **Modules**, select the module and port and click **Plug in**.
-  Click the pen button next to Modules to open the Wand panel.
+  Click the **Wand...** pen button next to Modules.
 - **Android.** Install the module under **HP-41 → HP-41 modules**. Choose
-  **HP-41 → Wand**. With the side pane open, the Wand tab repeats the
+  **HP-41 → Wand...**. With the side pane open, the Wand tab repeats the
   calculator display. With the pane closed, the full page starts with the
   search field. Tap **Show calculator** to return to the calculator.
 
 Nonpareil-Lite has no Wand tool.
 
-Click or tap a key once to scan it. With the calculator in degrees mode,
+All sections start closed. Open **My programs** (CAT 1) for XEQ and GTO
+entries for each global label in memory. An empty calculator shows
+“No programs in memory”. If your programs have only local labels or none
+at all, it shows “No global labels in memory”. Key in a global label,
+load a program, read a program card or delete a program and the open
+list updates. In PRGM mode the ROM enters XEQ as a program instruction.
+
+**Module functions** (CAT 2) lists functions on the active pages of
+installed modules. If two modules share an XROM number and function,
+the unavailable entry is dimmed and names the page that takes precedence.
+A scan checks the page, bank, module identity and function against the live
+catalog again. **Functions** (CAT 3) lists built-in functions. Numbers,
+characters, non-programmable keys and constants follow.
+
+Click or tap a key once to scan it. The confirmation disappears after
+a few seconds. An error stays until your next action. Neither moves the list.
+With the calculator in degrees mode,
 try **3**, **0**, **STO**, **0**, **0**, then **SIN**. The display shows
 0.5 and R00 still holds 30.
 
-Type in **Search, or type your own data** to filter the list. Each edit
-starts at the first match. Clear the field to return to your previous
+Type in **Search, or type your own data** to filter the list. One or two
+characters match only the text on each line, including its details.
+For example, **Y** finds the Y character without listing the digits.
+From three characters on, search also checks section and module headings
+and alternate spellings. Try **num** for **Numbers and keys**.
+Each edit starts at the first match. Clear the field to return to your previous
 place in the full list. Click or tap a match to scan it.
 
 To scan what you typed, choose one of the buttons that appear when you
@@ -41,15 +61,6 @@ to 14 calculator characters.
 
 Scan data when the wand ROM asks for it with WNDDTA or WNDDTX, or send
 a row directly. The calculator displays the ROM's own prompts and errors.
-
-The paper keyboard has numbers, characters, CAT 3 functions and
-non-programmable keys. **My programs** (CAT 1) lists XEQ and GTO for the
-global labels in program memory. In PRGM mode the ROM enters XEQ as a
-program instruction. **Module functions** (CAT 2) lists functions from
-the active pages of installed modules. If two modules share an XROM
-number and function, the unavailable entry is dimmed and names
-the page that takes precedence. A scan checks the page, bank, module
-identity and function against the live catalog again.
 
 Removing the wand closes its window. Reinstalling it makes the command
 available again. An unsubmitted entry remains available when the window

@@ -193,13 +193,20 @@ use **Import** in Program Memory to add a program.
 
 For the **Wand**, plug the **HP 82153A Barcode Wand** into a free HP-41 port.
 
-- On Windows, Linux and macOS, use **Tools → HP-41 Modules**, then **Tools → Wand**.
-- On the web, use **Modules**, then the pen button beside it.
-- On Android, use **HP-41 → HP-41 modules**, then **HP-41 → Wand**. With
+- On Windows, Linux and macOS, use **Tools → HP-41 Modules**, then **Tools → 82153A Barcode Wand...**.
+- On the web, use **Modules**, then the **Wand...** pen button beside it.
+- On Android, use **HP-41 → HP-41 modules**, then **HP-41 → Wand...**. With
   the side pane closed, the tool fills the screen.
 
-Click or tap a key, function, program or constant once to scan it. Type in
-**Search, or type your own data** to filter the list. To scan the entry
+All sections start closed. Open **My programs** (CAT 1) for the XEQ and GTO
+entries for your global labels. The list updates as you enter, load, read or
+delete programs. **Module functions** (CAT 2) and **Functions** (CAT 3) follow.
+
+Click or tap a key, function, program or constant once to scan it. The
+confirmation clears after a few seconds. Errors stay until your next action.
+Type in **Search, or type your own data** to filter the list. One or two
+characters match the text on each line. From three characters on, search
+also checks group names, module names and alternate spellings. To scan the entry
 itself, choose **Number**, **ALPHA text** or **Append to ALPHA**. On a small
 Android screen, tap **Scan as…** for these choices. See the
 [Wand guide](doc/native/v41-card-wand.md) for examples. Lite has no Wand tool.

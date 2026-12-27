@@ -183,9 +183,14 @@ JavaScript frontend.
   import/export and V41 LOD import/export — all through the same core code paths as the
   native frontends.
 - **Wand.** On an HP-41, open **Modules**, select **HP 82153A Barcode Wand**
-  and a free port, then click **Plug in**. Click the pen button beside Modules.
-  Click a key, program, function or constant once to scan it. Type to filter
-  the results or scan your entry as **Number**, **ALPHA text** or **Append to ALPHA**.
+  and a free port, then click **Plug in**. Click the **Wand...** pen button.
+  All sections start closed. **My programs** (CAT 1) follows the global labels
+  in memory. **Module functions** (CAT 2) and **Functions** (CAT 3) come next.
+  Click a key, program, function or constant once to scan it. A confirmation
+  appears briefly above the search box. Errors stay until your next action.
+  Search matches each line. Type at least three characters to include group
+  names, module names and alternate spellings. You can also scan your entry
+  as **Number**, **ALPHA text** or **Append to ALPHA**.
   Clearing the field restores your place in the list. See the
   [Wand guide](doc/native/v41-card-wand.md) for examples.
 - HP-41 module changes keep memory (`doc/native/hp41-module-memory.md`).
