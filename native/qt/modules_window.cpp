@@ -7,7 +7,7 @@
 #include <QHeaderView>
 #include <QSettings>
 #include <QSplitter>
-#include <QStackedLayout>
+#include <QScrollBar>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
@@ -311,7 +311,7 @@ void ModulesWindow::loadFromFile(int p) {
 
 namespace npq {
 WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), face_(face) {
-  setWindowTitle(tr("HP-41 Wand"));
+  setWindowTitle(tr("Wand"));
   resize(450, 510);
   auto *layout = new QVBoxLayout(this);
   entry_ = new QLineEdit(this);
@@ -321,10 +321,8 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   layout->addWidget(label);
   entry_->setClearButtonEnabled(true);
   layout->addWidget(entry_);
-  // Reserve the taller page's height so typing never moves the tree.
-  auto *actions = new QStackedLayout;
-  layout->addLayout(actions);
-  actions->addWidget(new QLabel(tr("Click a key or function below to scan it."), this));
+  auto *hint = new QLabel(tr("Click a key or function below to scan it."), this);
+  layout->addWidget(hint);
   auto *group = new QWidget(this);
   group->setAccessibleName(tr("Scan what you typed as:"));
   auto *box = new QVBoxLayout(group);
@@ -332,7 +330,8 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   box->addWidget(new QLabel(group->accessibleName(), group));
   auto *buttons = new QHBoxLayout;
   box->addLayout(buttons);
-  actions->addWidget(group);
+  layout->addWidget(group);
+  group->hide();
   auto add = [this, group, buttons](const QString &title, const QString &action) {
     auto *button = new QPushButton(title, group);
     button->setAutoDefault(false);
@@ -343,10 +342,11 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   auto *number = add(tr("Number"), "number");
   number->setEnabled(false);
   add(tr("ALPHA text"), "text");
-  add(tr("Add to ALPHA"), "append");
-  connect(entry_, &QLineEdit::textChanged, this, [actions, number](const QString &text) {
+  add(tr("Append to ALPHA"), "append");
+  connect(entry_, &QLineEdit::textChanged, this, [hint, group, number](const QString &text) {
     number->setEnabled(npq_wand_number_valid(text.toUtf8()));
-    actions->setCurrentIndex(text.isEmpty() ? 0 : 1);
+    hint->setVisible(text.isEmpty());
+    group->setVisible(!text.isEmpty());
   });
   tree_ = new QTreeWidget(this);
   tree_->setHeaderLabels({tr("Paper keyboard"), tr("Details")});
@@ -394,7 +394,18 @@ void WandWindow::refresh() {
   char *text = npq_wand_tree(face_->app(), entry_->text().toUtf8(), powers);
   const QString rows = QString::fromUtf8(text);
   npq_free(text);
-  if (rows == rows_) return;
+  if (rows == rows_ && filtered_ == !entry_->text().isEmpty()) return;
+  const auto key = [](QTreeWidgetItem *item) {
+    return item->data(0, Qt::UserRole).toString() + '\t' + item->text(0) + '\t' + item->text(1);
+  };
+  if (!filtered_) {
+    expanded_.clear();
+    for (QTreeWidgetItemIterator it(tree_); *it; ++it)
+      if ((*it)->childCount()) expanded_[(*it)->text(0)] = (*it)->isExpanded();
+    selected_ = tree_->currentItem() ? key(tree_->currentItem()) : QString();
+    scroll_ = tree_->verticalScrollBar()->value();
+  }
+  filtered_ = !entry_->text().isEmpty();
   rows_ = rows;
   tree_->clear();
   QTreeWidgetItem *parents[3] = {};
@@ -419,8 +430,10 @@ void WandWindow::refresh() {
   }
   for (QTreeWidgetItemIterator it(tree_); *it; ++it) {
     auto *item = *it;
-    if (!entry_->text().isEmpty() || item->text(1) == "CAT 1" || item->text(1) == "CAT 2" ||
-        item->text(0).contains("WAND")) item->setExpanded(true);
+    const bool open = item->text(1) == "CAT 1" || item->text(1) == "CAT 2" || item->text(0).contains("WAND");
+    if (filtered_ || expanded_.value(item->text(0), open)) item->setExpanded(true);
+    if (key(item) == selected_) tree_->setCurrentItem(item);
   }
+  if (!filtered_) tree_->verticalScrollBar()->setValue(scroll_);
 }
 }  // namespace npq

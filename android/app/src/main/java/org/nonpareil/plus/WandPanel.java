@@ -23,6 +23,9 @@ import java.util.HashMap;
 final class WandPanel extends LinearLayout {
     private final MainActivity activity;
     private final HashMap<String, Boolean> expanded = new HashMap<>();
+    private final HashMap<String, Boolean> matches = new HashMap<>();
+    private int first, offset;
+    private boolean filtered;
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final boolean superscripts;
@@ -37,7 +40,7 @@ final class WandPanel extends LinearLayout {
     final ListView list;
     private String catalog = "";
 
-    WandPanel(MainActivity owner) {
+    WandPanel(MainActivity owner, boolean pane) {
         super(owner);
         activity = owner;
         android.graphics.Paint paint = new android.graphics.Paint();
@@ -47,14 +50,16 @@ final class WandPanel extends LinearLayout {
         setBackgroundColor(owner.getColor(R.color.tool_surface));
         int pad = owner.dp(8);
         setPadding(pad, pad, pad, pad);
-        display = new TextView(owner);
-        display.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-        display.setTextColor(owner.getColor(R.color.tool_text));
-        display.setTextSize(18);
-        display.setMaxLines(1);
-        display.setMinHeight(display.getLineHeight());
-        display.setAutoSizeTextTypeUniformWithConfiguration(8, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        addView(display);
+        display = pane ? new TextView(owner) : null;
+        if (pane) {
+            display.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+            display.setTextColor(owner.getColor(R.color.tool_text));
+            display.setTextSize(18);
+            display.setMaxLines(1);
+            display.setMinHeight(display.getLineHeight());
+            display.setAutoSizeTextTypeUniformWithConfiguration(8, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            addView(display);
+        }
         entry = new EditText(owner);
         entry.setId(View.generateViewId());
         label = new TextView(owner);
@@ -73,7 +78,7 @@ final class WandPanel extends LinearLayout {
             public void afterTextChanged(Editable value) {
                 owner.wandInput = value.toString();
                 updateActions();
-                expanded.clear();
+                matches.clear();
                 refresh();
             }
         });
@@ -87,7 +92,7 @@ final class WandPanel extends LinearLayout {
         buttons = new LinearLayout(owner);
         number = button(buttons, "Number", "number");
         button(buttons, "ALPHA text", "text");
-        button(buttons, "Add to ALPHA", "append");
+        button(buttons, "Append to ALPHA", "append");
         addView(buttons, new LayoutParams(-1, owner.dp(52)));
         // A portrait phone's side pane can be less than 180 dp wide.
         compact = new Button(owner);
@@ -106,7 +111,7 @@ final class WandPanel extends LinearLayout {
         search.addView(compact, new LayoutParams(-1, owner.dp(48)));
         updateActions();
         status = new TextView(owner);
-        status.setMaxLines(2);
+        status.setEllipsize(android.text.TextUtils.TruncateAt.END);
         status.setTextColor(owner.getColor(R.color.tool_secondary));
         status.setText("Tap a key or function to scan it.");
         status.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -116,7 +121,7 @@ final class WandPanel extends LinearLayout {
         list.setOnItemClickListener((parent, view, index, id) -> {
             String[] row = (String[]) view.getTag();
             if (row[3].equals("-")) {
-                expanded.put(row[0] + row[1], !open(row));
+                (filtered ? matches : expanded).put(row[0] + row[1], !open(row));
                 rebuild();
             } else if (!row[3].equals("!")) scan(row[3], row[1]);
         });
@@ -125,8 +130,7 @@ final class WandPanel extends LinearLayout {
     }
 
     private void updateActions() {
-        // Only a change of pane size should move the list, never a keystroke.
-        int visibility = entry.length() == 0 ? INVISIBLE : VISIBLE;
+        int visibility = entry.length() == 0 ? GONE : VISIBLE;
         prompt.setVisibility(menu ? GONE : visibility);
         buttons.setVisibility(menu ? GONE : visibility);
         compact.setVisibility(menu ? visibility : GONE);
@@ -146,9 +150,12 @@ final class WandPanel extends LinearLayout {
         // Leave room for the list above the keyboard and in landscape.
         // A landscape phone with the keyboard up can have just 89 dp left.
         boolean typing = h < activity.dp(140);
-        boolean inline = shortPane && (w >= activity.dp(220) || typing);
-        display.setVisibility(typing ? GONE : VISIBLE);
+        boolean inline = h < activity.dp(200) && (w >= activity.dp(220) || typing);
+        if (display != null) display.setVisibility(typing ? GONE : VISIBLE);
         status.setVisibility(h < activity.dp(200) ? GONE : VISIBLE);
+        // A scan replaces the hint in place, even when the result is longer.
+        int lines = w < activity.dp(150) ? 3 : w < activity.dp(260) ? 2 : 1;
+        if (status.getMaxLines() != lines) status.setLines(lines);
         if ((label.getVisibility() == GONE) != typing) {
             label.setVisibility(typing ? GONE : VISIBLE);
             entry.setHint(typing ? label.getText() : null);
@@ -186,16 +193,29 @@ final class WandPanel extends LinearLayout {
     void refresh() {
         long h = activity.registerHandle();
         if (h == 0 || (MainActivity.capabilities(h) & MainActivity.CAP_WAND) == 0) return;
-        String lcd = new String(MainActivity.displayText(h), StandardCharsets.UTF_8);
-        if (!lcd.contentEquals(display.getText())) display.setText(lcd);
+        if (display != null) {
+            String lcd = new String(MainActivity.displayText(h), StandardCharsets.UTF_8);
+            if (!lcd.contentEquals(display.getText())) display.setText(lcd);
+        }
         String data = MainActivity.wandTree(h, entry.getText().toString(), superscripts);
-        if (data.equals(catalog)) return;
+        boolean searching = entry.length() != 0;
+        if (data.equals(catalog) && filtered == searching) return;
+        if (!filtered && searching && list.getChildCount() > 0) {
+            int start = list.getFirstVisiblePosition();
+            first = list.getSelectedItemPosition();
+            if (first < start || first > list.getLastVisiblePosition()) first = start;
+            offset = list.getChildAt(first - start).getTop();
+        }
+        boolean restore = filtered && !searching;
+        filtered = searching;
         catalog = data;
         rebuild();
+        if (restore) list.setSelectionFromTop(Math.min(first, visible.size() - 1), offset);
+        else if (filtered) list.setSelection(0);
     }
 
     private boolean open(String[] row) {
-        Boolean choice = expanded.get(row[0] + row[1]);
+        Boolean choice = (filtered ? matches : expanded).get(row[0] + row[1]);
         return choice != null ? choice : entry.length() > 0 || row[2].equals("CAT 1")
                 || row[2].equals("CAT 2") || row[1].contains("WAND");
     }

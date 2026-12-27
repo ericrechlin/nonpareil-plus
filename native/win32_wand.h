@@ -4,10 +4,17 @@
 
 enum { WAND_ENTRY = 11, WAND_NUMBER, WAND_TEXT, WAND_APPEND, WAND_TREE, WAND_STATUS,
        WAND_PROMPT, WAND_HINT };
+typedef struct wand_group {
+  struct wand_group *next;
+  WCHAR text[128];
+  bool open;
+} wand_group;
 static struct {
   HWND entry, tree, status;
   int dpi;
-  bool superscripts;
+  bool superscripts, filtered;
+  WCHAR selected[512], first[512];
+  wand_group *groups;
   char *snapshot, *items; /* Tree item tokens point into items. */
 } wand;
 /* Reopening after a calculator or peripheral change keeps unscanned text. */
@@ -24,11 +31,11 @@ static void wand_layout(void) {
   MoveWindow(GetDlgItem(wand_window, 10), m, m, width, wand_px(20), TRUE);
   MoveWindow(wand.entry, m, m + wand_px(20), width, h, TRUE);
   int prompt = 2*m+h+wand_px(20);
-  MoveWindow(GetDlgItem(wand_window, WAND_HINT), m, prompt, width, wand_px(20)+h, TRUE);
+  MoveWindow(GetDlgItem(wand_window, WAND_HINT), m, prompt, width, wand_px(20), TRUE);
   MoveWindow(GetDlgItem(wand_window, WAND_PROMPT), m, prompt, width, wand_px(20), TRUE);
   for (int i = 0; i < 3; i++)
     MoveWindow(GetDlgItem(wand_window, WAND_NUMBER + i), m+i*(button+m), prompt+wand_px(20), button, h, TRUE);
-  int top = prompt+wand_px(20)+h+m, y = r.bottom - m - wand_px(36);
+  int top = prompt+wand_px(20)+(GetWindowTextLengthW(wand.entry) ? h+m : 0), y = r.bottom - m - wand_px(36);
   MoveWindow(wand.tree, m, top, width, y-m-top, TRUE);
   MoveWindow(wand.status, m, y, width, wand_px(36), TRUE);
 }
@@ -50,14 +57,48 @@ static void wand_actions(void) {
     ShowWindow(GetDlgItem(wand_window, i), show);
 }
 
+static void wand_forget_groups(void) {
+  while (wand.groups) {
+    wand_group *group = wand.groups;
+    wand.groups = group->next;
+    free(group);
+  }
+}
+
+/* Remember the unfiltered tree by label, never by a handle into a rebuilt tree. */
+static void wand_remember(void) {
+  wand_forget_groups();
+  HTREEITEM first = TreeView_GetFirstVisible(wand.tree), selected = TreeView_GetSelection(wand.tree);
+  wand.first[0] = wand.selected[0] = 0;
+  for (HTREEITEM row = TreeView_GetRoot(wand.tree); row; row = TreeView_GetNextVisible(wand.tree, row)) {
+    if (row != first && row != selected && !TreeView_GetChild(wand.tree, row)) continue;
+    WCHAR text[512];
+    TVITEMW item = {.mask = TVIF_TEXT | TVIF_STATE, .hItem = row, .stateMask = TVIS_EXPANDED,
+                    .pszText = text, .cchTextMax = ARRAYSIZE(text)};
+    if (!SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&item)) continue;
+    if (row == first) wcscpy(wand.first, text);
+    if (row == selected) wcscpy(wand.selected, text);
+    if (!TreeView_GetChild(wand.tree, row)) continue;
+    wand_group *group = malloc(sizeof *group);
+    if (!group) break;
+    lstrcpynW(group->text, text, ARRAYSIZE(group->text));
+    group->open = (item.state & TVIS_EXPANDED) != 0;
+    group->next = wand.groups;
+    wand.groups = group;
+  }
+}
+
 static void wand_fill(void) {
   if (!wand.tree || !app) return;
   char query[520];
   wand_entry(query, sizeof query);
   char *rows = np_wand_tree_for_font(app, query, wand.superscripts);
-  if (!rows || (wand.snapshot && !strcmp(wand.snapshot, rows))) { free(rows); return; }
+  if (!rows || (wand.snapshot && wand.filtered == (*query != 0) && !strcmp(wand.snapshot, rows))) { free(rows); return; }
   char *items = strdup(rows);
   if (!items) { free(rows); return; }
+  if (!wand.filtered) wand_remember();
+  if (wand.filtered != (*query != 0)) wand_layout();
+  wand.filtered = *query != 0;
   SendMessageW(wand.tree, WM_SETREDRAW, FALSE, 0);
   TreeView_DeleteAllItems(wand.tree);
   free(wand.snapshot);
@@ -65,6 +106,7 @@ static void wand_fill(void) {
   wand.snapshot = rows;
   wand.items = items;
   HTREEITEM parents[3] = {0};
+  HTREEITEM first = NULL, selected = NULL;
   bool expand[3] = {false};
   for (char *p = items; *p;) {
     int level = *p - '0';
@@ -87,11 +129,19 @@ static void wand_fill(void) {
     ins.item.state = group ? TVIS_BOLD : 0;
     parents[level] = (HTREEITEM)SendMessageW(wand.tree, TVM_INSERTITEMW, 0, (LPARAM)&ins);
     expand[level] = *query || !strcmp(detail, "CAT 1") || !strcmp(detail, "CAT 2") || strstr(name, "WAND");
+    if (!wcscmp(label, wand.selected)) selected = parents[level];
+    if (!*query) {
+      if (!wcscmp(label, wand.first)) first = parents[level];
+      if (group) for (wand_group *g = wand.groups; g; g = g->next)
+        if (!wcscmp(label, g->text)) { expand[level] = g->open; break; }
+    }
     if (level && expand[level-1]) {
       TreeView_Expand(wand.tree, parents[level-1], TVE_EXPAND);
       expand[level-1] = false;
     }
   }
+  if (selected) TreeView_SelectItem(wand.tree, selected);
+  if (first) TreeView_SelectSetFirstVisible(wand.tree, first);
   SendMessageW(wand.tree, WM_SETREDRAW, TRUE, 0);
   InvalidateRect(wand.tree, NULL, TRUE);
 }
@@ -163,6 +213,7 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_DESTROY:
     KillTimer(w, 1);
     GetWindowTextW(wand.entry, wand_draft, 129);
+    wand_forget_groups();
     free(wand.snapshot);
     free(wand.items);
     memset(&wand, 0, sizeof wand);
@@ -196,11 +247,11 @@ static void show_wand(HWND owner) {
     wand_child(10, L"STATIC", L"Search, or type your own data", SS_NOPREFIX);
     wand.entry = wand_child(WAND_ENTRY, L"EDIT", wand_draft, ES_AUTOHSCROLL | WS_TABSTOP);
     SendMessageW(wand.entry, EM_SETLIMITTEXT, 128, 0);
-    wand_child(WAND_HINT, L"STATIC", L"Click a key or function below to scan it.", SS_CENTERIMAGE | SS_NOPREFIX);
+    wand_child(WAND_HINT, L"STATIC", L"Click a key or function below to scan it.", SS_NOPREFIX);
     wand_child(WAND_PROMPT, L"STATIC", L"Scan what you typed as:", SS_NOPREFIX);
     wand_child(WAND_NUMBER, L"BUTTON", L"Number", WS_TABSTOP);
     wand_child(WAND_TEXT, L"BUTTON", L"ALPHA text", WS_TABSTOP);
-    wand_child(WAND_APPEND, L"BUTTON", L"Add to ALPHA", WS_TABSTOP);
+    wand_child(WAND_APPEND, L"BUTTON", L"Append to ALPHA", WS_TABSTOP);
     wand_actions();
     wand.tree = wand_child(WAND_TREE, WC_TREEVIEWW, L"", WS_TABSTOP | TVS_HASBUTTONS |
                             TVS_LINESATROOT | TVS_HASLINES | TVS_SHOWSELALWAYS);

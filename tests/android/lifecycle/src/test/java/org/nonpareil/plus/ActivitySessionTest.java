@@ -354,21 +354,23 @@ public class ActivitySessionTest {
         a.prepareMenu(menu);
         android.view.MenuItem item = menu.findItem(MainActivity.MENU_WAND);
         assertTrue(item.isVisible());
-        assertEquals("HP-41 Wand", item.getTitle().toString());
         a.onOptionsItemSelected(item);
         assertFalse(a.sidePaneOpen());
         assertTrue(a.wandPanel.isShown());
-        assertEquals(new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8),
+        assertEquals("full page starts with search", "Search, or type your own data",
                 ((android.widget.TextView) a.wandPanel.getChildAt(0)).getText().toString());
+        assertEquals("Wand", item.getTitle().toString());
         a.onOptionsItemSelected(menu.findItem(27)); // Show calculator
         a.sidePane.open(wand.id());
         WandPanel panel = a.wandPanel;
         assertTrue(a.sidePane.showing(wand.id()));
+        assertEquals(new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8),
+                ((android.widget.TextView) panel.getChildAt(0)).getText().toString());
         assertFalse("empty field hides scan choices", panel.buttons.getVisibility() == View.VISIBLE);
         assertFalse(panel.compact.getVisibility() == View.VISIBLE);
         assertEquals("Search, or type your own data", ((android.widget.TextView) panel.getChildAt(1)).getText());
         assertEquals(panel.entry.getId(), panel.getChildAt(1).getLabelFor());
-        String[] labels = {"Number", "ALPHA text", "Add to ALPHA"};
+        String[] labels = {"Number", "ALPHA text", "Append to ALPHA"};
         for (int i = 0; i < labels.length; i++)
             assertEquals(labels[i], ((android.widget.Button) panel.buttons.getChildAt(i)).getText().toString());
         panel.entry.setText("avogadro");
@@ -392,10 +394,14 @@ public class ActivitySessionTest {
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
-            assertEquals(top, panel.list.getTop());
+            assertTrue("empty field gives the tree more space", panel.list.getTop() < top);
             assertFalse(buttons.getVisibility() == View.VISIBLE || compact.getVisibility() == View.VISIBLE);
             panel.entry.setText("avogadro");
-            if (size[0] < 280 || size[1] == 240 || (size[0] == 280 && compact.getVisibility() == View.VISIBLE)) {
+            panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            panel.layout(0, 0, w, h);
+            assertEquals(top, panel.list.getTop());
+            if (size[0] < 280 || size[1] == 240 || (size[0] <= 320 && compact.getVisibility() == View.VISIBLE)) {
                 assertEquals(View.GONE, buttons.getVisibility());
                 assertEquals(View.VISIBLE, compact.getVisibility());
                 assertTrue(compact.getHeight() >= a.dp(48));

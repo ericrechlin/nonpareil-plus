@@ -22,6 +22,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include "debugger_window.h"
 #include "program_memory_window.h"
 #include "stack_window.h"
+#include <QScrollBar>
 #include "settings.h"
 #include <functional>
 #include <QHeaderView>
@@ -4279,7 +4280,7 @@ static void checkWand(const QString &root) {
   m.openDocument(root + "/41cx-adaptive/41cx.kml");
   run(m.face(), 3);
   ui_startup_key(m.face()->app(), 44);
-  QAction *wand = item(m, "HP-41 Wand...");
+  QAction *wand = item(m, "Wand");
   if (!wand) return;
   CHECK(!wand->isVisible(), "wand without module");
   m.showModules();
@@ -4300,7 +4301,7 @@ static void checkWand(const QString &root) {
   wand->trigger();
   QApplication::processEvents();
   auto *window = m.findChild<npq::WandWindow *>();
-  CHECK(window && window->isVisible(), "no HP-41 Wand");
+  CHECK(window && window->isVisible() && window->windowTitle() == "Wand", "no Wand");
   if (!window) return;
   auto *entry = window->findChild<QLineEdit *>();
   auto *tree = window->findChild<QTreeWidget *>();
@@ -4342,9 +4343,9 @@ static void checkWand(const QString &root) {
   if (buttons.size() != 3) return;
   entry->setText("answer");
   QApplication::processEvents();
-  CHECK(tree->geometry() == treeBefore, "typing moved the paper keyboard");
+  CHECK(tree->y() > treeBefore.y() && tree->height() < treeBefore.height(), "empty field gives the tree more space");
   CHECK(buttons[0]->text() == "Number" && !buttons[0]->isEnabled() &&
-        buttons[1]->text() == "ALPHA text" && buttons[2]->text() == "Add to ALPHA", "Wand text choices");
+        buttons[1]->text() == "ALPHA text" && buttons[2]->text() == "Append to ALPHA", "Wand text choices");
   for (auto *b : buttons) CHECK(b->isVisible() && !b->autoDefault(), "typing must not pick a default action");
   picture("qt-wand-search");
   entry->setText("-1.25e3");
@@ -4356,17 +4357,33 @@ static void checkWand(const QString &root) {
   CHECK(!buttons[0]->isEnabled(), "unfinished exponent enabled");
   entry->clear();
   QApplication::processEvents();
-  CHECK(!buttons[1]->isVisible() && tree->geometry() == treeBefore, "clearing the field moved the tree");
+  CHECK(!buttons[1]->isVisible() && tree->geometry() == treeBefore, "clearing must restore the full height");
+  CHECK(tree->currentItem() && tree->currentItem()->text(0) == "XEQ \"ANSWER\"", "lost the selected program");
+  auto *chars = tree->topLevelItem(1);
+  chars->setExpanded(true);
+  tree->setCurrentItem(chars->child(40));
+  tree->scrollToItem(tree->currentItem(), QAbstractItemView::PositionAtCenter);
+  QApplication::processEvents();
+  const int scroll = tree->verticalScrollBar()->value();
+  entry->setText("WNDDTA");
+  QApplication::processEvents();
+  entry->clear();
+  QApplication::processEvents();
+  CHECK(scroll > 0 && tree->verticalScrollBar()->value() == scroll &&
+        tree->currentItem() == tree->topLevelItem(1)->child(40), "clearing must restore scroll and selected character");
   entry->setText("physical constants");
   const auto constants = tree->findItems("Avogadro constant", Qt::MatchExactly | Qt::MatchRecursive);
   CHECK(constants.size() == 1, "missing Avogadro constant");
   if (!constants.isEmpty()) {
     auto *row = constants.first();
+    QApplication::processEvents();
+    int top = tree->y();
     CHECK(row->text(1) == "6.02214076E23 mol⁻¹" || row->text(1) == "6.02214076E23 mol^-1",
           "wrong Avogadro value");
     tree->setCurrentItem(row);
     emit tree->itemClicked(row, 0);
     run(m.face(), 1);
+    CHECK(tree->y() == top && tree->currentItem() == row, "scan moved the selected constant");
     CHECK(display(m.face()).trimmed().startsWith("6.022"), "constant gave [%s]", qPrintable(display(m.face())));
     picture("qt-wand-constants");
   }

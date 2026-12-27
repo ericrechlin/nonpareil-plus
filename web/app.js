@@ -5705,7 +5705,7 @@ function wandPanel(host, catalog, scan) {
   status.setAttribute('role', 'status');
   const tree = document.createElement('div');
   tree.className = 'wand-tree';
-  host.append(label, entry, actions, status, tree);
+  host.append(label, entry, actions, tree, status);
   function action(name, token) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -5715,14 +5715,21 @@ function wandPanel(host, catalog, scan) {
     return button;
   }
   const number = action('Number', 'number');
-  bar.append(prompt, number, action('ALPHA text', 'text'), action('Add to ALPHA', 'append'));
+  bar.append(prompt, number, action('ALPHA text', 'text'), action('Append to ALPHA', 'append'));
   let previous = null, query = '';
+  const unfiltered = new Map();
+  let scroll = 0;
   function refresh() {
     const rows = catalog(entry.value);
     if (previous === rows && query === entry.value) return;
-    const expanded = new Map();
-    if (query === entry.value)
-      for (const group of tree.querySelectorAll('details')) expanded.set(group.dataset.key, group.open);
+    const expanded = entry.value ? new Map() : unfiltered;
+    if (!query) scroll = tree.scrollTop;
+    if (!query || query === entry.value) {
+      const saved = query ? expanded : unfiltered;
+      saved.clear();
+      for (const group of tree.querySelectorAll('details')) saved.set(group.dataset.key, group.open);
+    }
+    const top = !entry.value ? scroll : query === entry.value ? tree.scrollTop : 0;
     previous = rows;
     query = entry.value;
     actions.classList.toggle('has-input', !!query);
@@ -5754,6 +5761,7 @@ function wandPanel(host, catalog, scan) {
         item.append(info);
       }
     }
+    tree.scrollTop = top;
   }
   entry.addEventListener('input', refresh);
   return refresh;

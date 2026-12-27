@@ -5716,6 +5716,9 @@ static int wand_case(HWND w) {
   save_screen("win32-wand", w, 0);
   RECT treeBefore, treeAfter;
   GetWindowRect(wand.tree, &treeBefore);
+  WCHAR title[64];
+  GetWindowTextW(window, title, ARRAYSIZE(title));
+  require(!wcscmp(title, L"Wand"), "Wand title");
   for (int i = WAND_NUMBER; i <= WAND_APPEND; i++)
     require(!IsWindowVisible(GetDlgItem(window, i)), "empty Wand field hides scan buttons");
   require(GetNextDlgTabItem(window, wand.entry, FALSE) == wand.tree, "Tab to paper keyboard");
@@ -5726,7 +5729,23 @@ static int wand_case(HWND w) {
   require(IsWindowVisible(numeric) && IsWindowEnabled(numeric) &&
           GetNextDlgTabItem(window, wand.entry, FALSE) == numeric, "Tab to Number");
   GetWindowRect(wand.tree, &treeAfter);
-  require(EqualRect(&treeBefore, &treeAfter), "typing keeps the tree in place");
+  require(treeAfter.top > treeBefore.top && treeAfter.bottom == treeBefore.bottom, "empty field gives the tree more space");
+  GetWindowTextW(GetDlgItem(window, WAND_APPEND), title, ARRAYSIZE(title));
+  require(!wcscmp(title, L"Append to ALPHA"), "append label");
+  SetWindowTextW(wand.entry, L"");
+  RECT cleared;
+  GetWindowRect(wand.tree, &cleared);
+  require(EqualRect(&treeBefore, &cleared), "clearing returns the tree to its original height");
+  TVITEMW selected = {.mask = TVIF_PARAM, .hItem = TreeView_GetSelection(wand.tree)};
+  require(SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&selected) && selected.lParam &&
+          strstr((const char *)selected.lParam, ":XEQ \"ANSWER\""), "return to the selected program");
+  HTREEITEM chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
+  TreeView_Expand(wand.tree, chars, TVE_EXPAND);
+  TreeView_SelectSetFirstVisible(wand.tree, TreeView_GetChild(wand.tree, chars));
+  SetWindowTextW(wand.entry, L"WNDDTA");
+  SetWindowTextW(wand.entry, L"");
+  chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
+  require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetChild(wand.tree, chars), "return to the first visible character");
   SetWindowTextW(wand.entry, L"answer");
   require(!IsWindowEnabled(numeric) && GetNextDlgTabItem(window, wand.entry, FALSE) ==
           GetDlgItem(window, WAND_TEXT), "Tab skips disabled Number");
@@ -5759,6 +5778,9 @@ static int wand_case(HWND w) {
   rom_run(1);
   printf("wand 7: [%s]\n", np_display_text(app));
   require(atoi(np_display_text(app)) == 7, "scan from Wand tree");
+  GetWindowRect(wand.tree, &cleared);
+  require(EqualRect(&treeAfter, &cleared) && TreeView_GetSelection(wand.tree) == number,
+          "a scan keeps the selected key in place");
   pump(6);
   save_screen("win32-wand-filled", w, 0);
   RECT before, after;
