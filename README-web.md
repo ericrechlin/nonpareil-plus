@@ -52,7 +52,7 @@ available, opens a smaller window with the browser's own title bar.
   at once while it keeps room (the oldest close first), or below it in a narrow
   window. Drag a panel's left edge to set its width (arrow keys step it,
   double-click restores it); open panels and widths are remembered. **Reset** offers the power-on reset and
-  **Factory Reset**, which clears continuous memory. Zoom defaults
+  **Factory reset**, which clears continuous memory. Zoom defaults
   to **Fit**, using the largest scale that fits the available viewport width
   and height. Zoom offers 1/2×, 3/4× and half steps from 1× to at least 3×.
   Point at Zoom to see what 1× means for the current face.
