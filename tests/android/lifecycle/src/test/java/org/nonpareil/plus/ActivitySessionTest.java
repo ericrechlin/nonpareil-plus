@@ -383,6 +383,12 @@ public class ActivitySessionTest {
         controller.pause().stop().destroy();
     }
 
+    private static void advanceWandClock() {
+        // Let the paused choreographer process frames and delayed callbacks.
+        // One four-second jump can leave the scan timer waiting behind a layout.
+        for (int tick = 0; tick < 40; tick++) ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS);
+    }
+
     @Test public void wandFollowsTheModule() throws Exception {
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
@@ -555,13 +561,13 @@ public class ActivitySessionTest {
         panel.list.performItemClick(digit, seven, seven);
         assertEquals("Scanned 7", feedback.getText().toString());
         assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE, feedback.getAccessibilityLiveRegion());
-        ShadowLooper.idleMainLooper(4, TimeUnit.SECONDS);
+        advanceWandClock();
         layout.run();
         assertEquals("Tap a key or function to scan it.", feedback.getText().toString());
         assertEquals(top, panel.listArea.getTop());
         panel.entry.setText("123456789012345");
         panel.buttons.getChildAt(1).performClick();
-        ShadowLooper.idleMainLooper(4, TimeUnit.SECONDS);
+        advanceWandClock();
         assertEquals("Enter 1 to 14 HP-41 characters.", feedback.getText().toString());
         panel.entry.setText("7");
         assertEquals("Tap a key or function to scan it.", feedback.getText().toString());
