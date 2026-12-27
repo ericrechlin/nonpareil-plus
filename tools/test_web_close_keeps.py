@@ -156,6 +156,86 @@ def pass_paper(check, name, browser, base):
     page.context.close()
 
 
+def cut_paper(check, name, browser, base):
+    """The calculator save survives, but the final paper transaction does not."""
+    context = browser.new_context()
+
+    def opened():
+        page = context.new_page()
+        page.goto(base + '/#97')
+        page.wait_for_function("window.nonpareilTest?.currentModel === '97' && paperKept.model === '97'")
+        return page
+
+    page = opened()
+    page.evaluate("""async () => {
+      stopLoop();
+      M.FS.writeFile('/sample', new Uint8Array(168).fill(15));
+      cStr('/sample', p => cCall('paper_file', p, 0));
+      keepPaper();
+      await storedPaper('97');
+    }""")
+    for lines in (2, 0, 3):
+        page.evaluate("""lines => {
+          stopLoop();
+          if (!lines) cCall('paper_clear');
+          else {
+            M.FS.writeFile('/sample', new Uint8Array(168 * lines).fill(15));
+            cStr('/sample', p => cCall('paper_file', p, 0));
+          }
+          const method = lines ? 'put' : 'delete', write = IDBObjectStore.prototype[method];
+          IDBObjectStore.prototype[method] = function (...args) {
+            const request = write.apply(this, args);
+            if (this.name === 'rolls') this.transaction.abort();
+            return request;
+          };
+          checkpointSession();
+          for (const type of ['beforeunload', 'pagehide', 'visibilitychange'])
+            window.addEventListener(type, e => e.stopImmediatePropagation(), true);
+        }""", lines)
+        page.close()
+        if lines == 3:  # Another tab has continued the roll in the meantime.
+            other = context.new_page()
+            other.goto(base + '/#35')
+            other.evaluate(SEED, ['nonpareil-paper', 'rolls', '97', base64.b64encode(bytes([7]) * 168).decode()])
+            other.close()
+        page = opened()
+        roll = tape(page)
+        check(f'{name}: {lines} lines after interrupted paper save', roll == bytes([15]) * 168 * lines, len(roll))
+    page.evaluate("cCall('paper_clear'); keepPaper()")
+    check(f'{name}: recovered paper kept separate from another tab’s printout',
+          until(page, lambda: tape(page) == bytes([7]) * 168, 3))
+    # The calculator alone fits. Either the roll won't fit or it takes the last space.
+    for digit, refuse in (('7', 'paper'), ('8', 'both')):
+        denied = page.evaluate("""([digit, refuse]) => {
+          stopLoop();
+          const tick = () => { for (let i = 0; i < 6; ++i) M._npw_tick(.05); };
+          tick(); checkpointSession();
+          for (const key of [digit.charCodeAt(0), 13]) {
+            M._npw_key(key, 1); tick(); M._npw_release(); tick();
+          }
+          M.FS.writeFile('/sample', new Uint8Array(168 * 20).fill(15));
+          cStr('/sample', p => cCall('paper_file', p, 0));
+          const paper = 'nonpareil.paper.close.97', set = Storage.prototype.setItem;
+          let denied = false;
+          Storage.prototype.setItem = function (key, value) {
+            if (refuse === 'paper' ? key === paper : key === 'nonpareil.session.97' && this.getItem(paper)) {
+              denied = true;
+              throw new DOMException('Full', 'QuotaExceededError');
+            }
+            set.apply(this, arguments);
+          };
+          checkpointSession();
+          for (const type of ['beforeunload', 'pagehide', 'visibilitychange'])
+            window.addEventListener(type, e => e.stopImmediatePropagation(), true);
+          return denied;
+        }""", [digit, refuse])
+        page.close()
+        page = opened()
+        check(f'{name}: the calculator has priority when storage cannot fit {refuse}',
+              denied and until(page, lambda: page.evaluate("text('display_text').trim()").startswith(digit), 3))
+    context.close()
+
+
 def paper(check, name, browser, base, output):
     pass_paper(check, name, browser, base)
     page = new_page(browser, base)
@@ -489,6 +569,7 @@ def main():
                 lost_write(check, name, browser, base, args.output)
                 close_pair(check, name, browser, base)
                 released(check, name, browser, base)
+                cut_paper(check, name, browser, base)
                 paper(check, name, browser, base, args.output)
                 dropped(check, name, browser, base)
                 disc(check, name, browser, base, args.output)

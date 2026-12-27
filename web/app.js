@@ -1112,10 +1112,25 @@ function keepSession(id, state) {
   const previous = sessionBase(id);
   if (readPreference(key) !== previous) return sessionNotKept(id);
   try {
-    let value = sessionValue(state, id === '75c');
-    if (id === '75c') value = keepHp75Pair(key, previous, value);
-    else if (!writePreference(key, value)) return sessionNotKept(id);
-    storedSessions.set(id, value);
+    const value = sessionValue(state, id === '75c');
+    const publish = () => {
+      if (id === '75c') return keepHp75Pair(key, previous, value);
+      if (readPreference(key) !== previous) throw new Error('Session changed');
+      localStorage.setItem(key, value);
+      return value;
+    };
+    if (id === currentModel) checkpointPaper();
+    try { storedSessions.set(id, publish()); }
+    catch (error) {
+      // The temporary roll may have used the space needed by the calculator.
+      // Retry without our own copy. Leave the ordinary paper write running.
+      if (error.name !== 'QuotaExceededError' || id !== currentModel || !paperWrites.copy ||
+          readPreference(key) !== previous || readPreference(PAPER_CLOSE + id) !== paperWrites.copy) throw error;
+      removePreference(PAPER_CLOSE + id);
+      paperWrites.copy = null;
+      try { storedSessions.set(id, publish()); }
+      finally { checkpointPaper(); }
+    }
     unsavedSessions.delete(id);
     return true;
   } catch (error) {
@@ -1597,6 +1612,48 @@ const KEEP_QUIET_MS = 100, KEEP_BUSY_MS = 2000;
 const PAPER_FILE = '/paper-roll';
 const paperRolls = new Map();
 const paperStore = openDatabase('nonpareil-paper', 'rolls');
+const PAPER_CLOSE = 'nonpareil.paper.close.';
+let paperWrites = {base: null, pending: new Set(), copy: null};
+/* The calculator can outlive the last IndexedDB transaction. While the roll
+ * is outstanding, keep enough to recover from any of our pending writes. */
+function checkpointPaper() {
+  try {
+    keepPaper();
+    const model = currentModel, roll = paperRolls.get(model);
+    if (!roll || paperKept.model !== model || paperKept.local || keeper.companion) return;
+    const key = PAPER_CLOSE + model;
+    if (readPreference(key) !== paperWrites.copy) return;
+    const bases = [paperWrites.base, ...paperWrites.pending].map(paperDigest);
+    const copy = JSON.stringify({bases, result: paperDigest(roll.bytes), data: roll.bytes ? sessionBase64(roll.bytes) : null});
+    localStorage.setItem(key, copy);
+    paperWrites.copy = copy;
+  } catch (error) {
+    note('The browser could not keep a backup of the printer paper. Save a copy before closing.');
+  }
+}
+const paperDigest = bytes => bytes ? hp75Digest(bytes) : null;
+/* Compare and repair in one transaction. A later roll from another tab
+ * stays in the database. Offer our printout separately in that case. */
+async function recoverPaper(model, copy) {
+  const key = PAPER_CLOSE + model, {bases, result, data} = JSON.parse(copy);
+  const bytes = data === null ? null : sessionBytes(data);
+  if (!Array.isArray(bases) || paperDigest(bytes) !== result ||
+      (bytes && (!bytes.length || bytes.length % 168 || bytes.length > 1024 * 168))) throw Error('Invalid paper');
+  const stored = await paperStore('readwrite', rolls => rolls.get(model), (rolls, previous) => {
+    if (readPreference(key) !== copy || keeper.companion || currentModel !== model) return previous || null;
+    const before = paperDigest(previous);
+    if (before === result) return bytes;
+    if (!bases.includes(before)) return previous || null;
+    if (bytes) rolls.put(bytes, model);
+    else rolls.delete(model);
+    return bytes;
+  });
+  if (readPreference(key) === copy && currentModel === model && !keeper.companion) {
+    if (stored !== bytes && bytes) paperRolls.set(model, {bytes, copy});
+    else removePreference(key);
+  }
+  return stored;
+}
 /* The roll last stored or read back; no model while the kept one is still being read, and
  * nothing may be written over it then. */
 let paperKept = { model: '', revision: -1, seen: -1, seenAt: 0, changedAt: 0, failed: false, local: false };
@@ -1617,24 +1674,34 @@ function keepPaper() {
   if (revision === paperKept.revision && !paperKept.failed) return;
   const bytes = paperBytes();
   if (bytes === undefined) return;
-  const roll = {bytes};
+  const roll = {bytes, copy: paperRolls.get(model)?.copy};
   paperRolls.set(model, roll);
   paperKeptAs(model, revision, paperKept.local);
   if (paperKept.local) {
+    if (!bytes && roll.copy && readPreference(PAPER_CLOSE + model) === roll.copy) removePreference(PAPER_CLOSE + model);
     if (!bytes) { paperRolls.delete(model); resumePaper(model); }
     return;
   }
   if (keeper.companion && keeper.model === model) return;  /* the keeper tab's roll is not ours */
-  const kept = paperKept;
+  const kept = paperKept, writes = paperWrites;
+  writes.pending.add(bytes);
   paperStore('readwrite', rolls => bytes ? rolls.put(bytes, model) : rolls.delete(model)).then(() => {
-    if (paperRolls.get(model) === roll) paperRolls.delete(model);
+    writes.base = bytes;
+    if (paperRolls.get(model) !== roll) return;
+    paperRolls.delete(model);
+    if (writes.copy && readPreference(PAPER_CLOSE + model) === writes.copy) removePreference(PAPER_CLOSE + model);
+    writes.copy = null;
   }).catch(() => {
     kept.failed = true;
     note('The printed paper stays in this session; the browser would not store it.');
-  });
+  }).finally(() => writes.pending.delete(bytes));
 }
 async function storedPaper(model) {
-  try { return await paperStore('readonly', rolls => rolls.get(model)) || null; }
+  try {
+    const copy = readPreference(PAPER_CLOSE + model);
+    if (copy && !paperRolls.has(model) && !keeper.companion) return await recoverPaper(model, copy);
+    return await paperStore('readonly', rolls => rolls.get(model)) || null;
+  }
   catch (error) { return undefined; }
 }
 /* After model `id` opened: its kept roll, unless it has printed or another model opened since. */
@@ -1642,6 +1709,7 @@ async function resumePaper(id) {
   const revision = cCall('paper_revision'), reading = paperKept;
   const stored = await storedPaper(id);
   if (currentModel !== id || paperKept !== reading) return;
+  paperWrites = {base: stored, pending: new Set(), copy: null};
   const local = paperRolls.get(id), bytes = local ? local.bytes : stored;
   if (stored === undefined && !local) {
     paperKeptAs(id, revision, true);
