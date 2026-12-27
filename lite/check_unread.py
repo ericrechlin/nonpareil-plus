@@ -392,6 +392,39 @@ def set_aside_and_back(browser, file, session, output):
 
 
 @case
+def slow_swap(browser, file, session, output):
+    """Allow three seconds for the swap, but protect drafts entered while waiting"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    c.note({'aside': other})
+    c.again()
+    delay = """() => {
+      const save = saveNote;
+      saveNote = change => {
+        saveNote = save;
+        return new Promise(resolve => setTimeout(() => resolve(save(change)), 3000));
+      };
+    }"""
+    c.page.evaluate(delay)
+    c.open_aside(settles=False)
+    finished = "JSON.parse(window.name).loads > 1 || document.querySelector('#settings-status').textContent"
+    wait_for(c.page, finished)
+    c.settle()
+    assert c.shown() == '427' and c.held(front), (c.shown(), c.page.text_content('#settings-status'))
+    c.again()
+    c.page.click('#programs-link')
+    c.page.evaluate(delay)
+    c.open_aside(settles=False)
+    c.page.keyboard.press('Escape')
+    c.page.fill('#program-text', '001 1 1')
+    wait_for(c.page, finished)
+    c.settle()
+    assert c.page.input_value('#program-text') == '001 1 1', 'lost the new draft while waiting'
+    assert c.page.evaluate("!dispatchEvent(new Event('beforeunload', {cancelable: true}))"), 'draft unprotected'
+    assert c.shown() == '427' and c.held(front)
+
+
+@case
 def set_aside_note_hangs(browser, file, session, output):
     """The change of places, a load without an answer from IndexedDB, a key, a load: both are still there"""
     c = with_session(browser, file, session)
@@ -470,7 +503,7 @@ def set_aside_refused(browser, file, session, output):
         stored = c.stored()
         c.page.evaluate('code => { (0, eval)(code); }', fault)
         c.open_aside(settles=False)
-        end = time.monotonic() + 15   # with a database that does not answer the page waits for it twice, two seconds each
+        end = time.monotonic() + 15   # ten seconds to swap, two to refresh the list
         while not c.page.evaluate("document.querySelector('#settings-status').textContent"):
             assert time.monotonic() < end, 'nothing said: ' + fault
             c.page.wait_for_timeout(100)

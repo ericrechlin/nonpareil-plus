@@ -278,9 +278,9 @@ function saveNote(change) {
     };
   });
 }
-// The note before the change; none when IndexedDB fails or takes longer than two seconds.
-function noteInTime(change) {
-  return Promise.race([saveNote(change), new Promise(resolve => setTimeout(resolve, 2000))]).catch(() => undefined);
+// Allow a longer wait for an explicit swap than for starting the page.
+function noteInTime(change, timeout = 2000) {
+  return Promise.race([saveNote(change), new Promise(resolve => setTimeout(resolve, timeout))]).catch(() => undefined);
 }
 
 /* What a note holds of calculators that were set aside. A preview of 1.1 could leave a second one, "swap". Neither is
@@ -329,13 +329,17 @@ async function openAside() {
   if (!wanted || !await confirmChoice("Set-Aside Calculator", "Open the calculator that was set aside? The one you " +
       "have now is set aside in its place.", "Open")) return;
   if (programs && !programs.hidden && !await allowDiscard()) return;
+  // An edit made during the wait has not been offered for discard.
+  const draft = () => programs && !programs.hidden && programHasDraft() ?
+    JSON.stringify([programIndex, $("program-name").value, $("program-text").value]) : "";
+  const accepted = draft();
   dirty ||= sessionUsed;
   save();
   if (dirty || storageWarned) {
     settingsMessage("The calculator you have now is not saved, so it stays. Use Save State As first, then New Calculator.");
     return;
   }
-  const failed = "The browser could not open the calculator that was set aside. Nothing was changed.";
+  const failed = "The browser could not open the calculator that was set aside. Your current calculator is still open.";
   let opened;
   try { opened = JSON.parse(wanted.session); } catch { /* damaged */ }
   if (!opened?.state && !opened?.packed) {
@@ -344,8 +348,9 @@ async function openAside() {
     return;
   }
   const id = wanted.id || newId();
-  let known;
+  let known, waiting = true;
   const before = await noteInTime(note => {
+    if (!waiting || draft() !== accepted) return note;
     const all = asides(note), entry = all.find(entry => entry.id === wanted.id && entry.session === wanted.session);
     if (!entry) throw new Error("Another window opened it.");
     entry.id = id;
@@ -360,9 +365,11 @@ async function openAside() {
         kept.push({session, at: Date.now(), id: newId()});
     known = now;
     return {stored: true, earlier: kept};
-  });
+  }, 10000);
+  waiting = false;
   try {
-    if (!before || !known) throw new Error("The note was not written.");
+    if (!before || !known || dirty || storageWarned || draft() !== accepted)
+      throw new Error("The calculators could not be swapped safely.");
     const session = {...opened, asideId: id};
     const text = hp75 ? asciiJson({...session, older: hp75Mark(known[0])}) : JSON.stringify(session);
     if (!mayReplace(known)) throw new Error("Another window saved this file.");
