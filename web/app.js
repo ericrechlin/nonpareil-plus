@@ -5022,7 +5022,7 @@ $('allow-beep').onchange = () => {
   configureBeepSetting();
 };
 /* A browser starts sound only from a click or a key: the first one does, on a
- * calculator that can sound, unless Allow beep is off. A finger going down is not
+ * calculator that can sound, unless Play calculator beeps is off. A finger going down is not
  * such a gesture (its lifting is), and a phone suspends the sound for a call or a
  * locked screen: sound that is on but not running is started again at the next one. */
 function startAudio(event) {
@@ -9210,7 +9210,7 @@ $('state-restore').onclick = async () => {
         if (!copy) throw new Error('Backup unavailable');
         if (await confirmAction('Backup not opened',
             'The browser could not keep this backup safe. Your calculator has not changed. Save a copy and open the .nst file ' +
-            'with Open State. If you get a ZIP, extract it first and choose the .mod files when asked.',
+            'with Open state. If you get a ZIP, extract it first and choose the .mod files when asked.',
             [{id: 'download-backup', label: 'Save as a file', value: true}]))
           downloadStoredSession(kept[0], copy);
         return;

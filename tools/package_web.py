@@ -45,7 +45,7 @@ Classic and Photo also appear on static hosts after a reload. Open ?debug=pacs t
 For other pacs on static hosts run python3 serve.py --index-pacs after installing or removing them.
 Select the calculator and choose its style. To uninstall, remove the pack's directory
 from faceplate-pacs and reload. A missing skin falls back to the bundled face.
-On models with sound, Settings > Allow beep is on by default.
+On models with sound, Settings > Play calculator beeps is on by default.
 Click, tap or press a key to let the browser start audio.
 Save downloads calculator state. Keep downloaded files to preserve your work
 across browser sessions.

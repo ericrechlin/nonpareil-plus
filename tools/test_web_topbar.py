@@ -346,6 +346,9 @@ def run(check, page, url, name, phone):
     check(f'{name}: the speed slider reaches Maximum',
           page.text_content('#speed-value') == 'Maximum' and page.input_value('#speed') == '0')
     page.fill('#speed-range', '2')
+    check(f'{name}: real time and beeps',
+          page.text_content('#speed-value') == '1× real time' and page.input_value('#speed') == '1' and
+          page.inner_text('#beep-settings') == 'Play calculator beeps')
     with page.expect_download() as download:
         page.click('#state-save')
     check(f'{name}: Save state as downloads', download.value.suggested_filename == '41cx.nst')

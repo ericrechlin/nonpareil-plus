@@ -219,7 +219,7 @@ available, opens a smaller window with the browser's own title bar.
   at the foot of **Stack and Registers**. After Restore state or a V41 import, the page
   shows the core's notice when a file's modules had to be re-placed or left
   out (`tools/test_web_module_memory.py`).
-- On models with sound, **Settings → Allow beep** is on by default.
+- On models with sound, **Settings → Play calculator beeps** is on by default.
   Click, tap or press a key to let the browser start audio. HP-41 beeps
   and HP-01 alarms use the same square-wave renderer (`np_audio_render`)
   as the desktop and Android apps. The page uses an AudioWorklet when

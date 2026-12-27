@@ -36,8 +36,9 @@ on the HP-75C one line in EDIT mode (Cmd on a Mac). Selected text, text fields
 and open dialogs keep the browser’s own copy and paste.
 
 Settings includes Compact mode where the face supports it, Magnify display
-(not on the HP-75C), a speed slider,
-Save State As and Open State. On the HP-65, HP-67 and HP-97, open **Cards**
+(except on the HP-75C), **Speed**, **Save state as** and **Open state**.
+The normal speed reads **1× real time**. On models with sound you can turn
+**Play calculator beeps** on or off. On the HP-65, HP-67 and HP-97, open **Cards**
 to show, label and load cards. Import in RUN or choose New Card in W/PRGM,
 then Export to download the card. The HP-65 uses `.prog` and the HP-67 and
 HP-97 use XML. Click or tap printed paper to tear it off after confirmation.
@@ -48,7 +49,7 @@ The HP-41 series offers built-in application pacs and other ROMs through
 **Modules**, which also accepts .MOD files. Keep the corresponding .MOD file for any exported state that uses
 an uploaded module. If local storage is available, your browser keeps your
 session when you use the same file path and browser profile. To keep a copy, use
-**Settings → Save State As**; **Settings → Open State** reads it.
+**Settings → Save state as**. Use **Settings → Open state** to read it.
 Now and then Chrome shows a page opened from a file an empty Local Storage. The
 page then loads itself again once, and if that does not help, it asks. Try Reload
 first. If the calculator becomes readable after Start New, choose Open It to go on

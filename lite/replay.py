@@ -637,7 +637,7 @@ def check_views(page, model, output, size, dimension):
     assert page.locator("#print-row").is_visible() == spec.get("printer", False)
     assert page.locator("#cards-link").is_visible() == ("card" in spec)
     assert not page.locator("#cards").is_visible()
-    for index, value in ((1, "2×"), (3, "8×"), (5, "Maximum"), (0, "1×")):
+    for index, value in ((1, "2×"), (3, "8×"), (5, "Maximum"), (0, "1× real time")):
         set_speed(page, index)
         assert page.locator("#speed-value").inner_text() == value
     page.locator("#mapping").select_option("1")
@@ -1357,7 +1357,7 @@ def run_model(browser, playwright, base, file, reference, output, model):
         wait_for(page, "() => !localStorage.getItem(storageKey)")
         assert not page.locator("#compact").is_checked()
         assert not page.locator("#magnify").is_checked()
-        assert page.locator("#speed-value").inner_text() == "1×"
+        assert page.locator("#speed-value").inner_text() == "1× real time"
         assert page.locator("#mapping").input_value() == "0"
         if model == "41cx":
             assert page.locator("#ports").inner_text().count("Empty") == 4

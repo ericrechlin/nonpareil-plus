@@ -131,9 +131,9 @@
   #stack .flags dt, #stack .flags dd { display: inline; font: clamp(9px, 2.7vw, 11px) ui-monospace, monospace }
   #stack .flags dt { color: var(--muted) }
   #stack .flags dd[data-set] { color: var(--focus); font-weight: bold }
-  .speed-control { display: flex; align-items: center; gap: .6rem }
-  .speed-control input { width: clamp(5rem, 30vw, 11rem); accent-color: var(--focus) }
-  .speed-control output { min-width: 4.4rem; text-align: right; font-variant-numeric: tabular-nums }
+  [for=speed] { flex-wrap: wrap }
+  #speed { width: clamp(5rem, 30vw, 11rem); accent-color: var(--focus) }
+  #speed-value { min-width: 6rem; text-align: right; font-variant-numeric: tabular-nums }
   #ports { list-style: none; padding: 0; margin: .35rem 0 .75rem }
   #ports li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem }
   #module-choice { max-width: 76%; min-width: 0 }
@@ -194,17 +194,17 @@
   <div class="title"><h2 id="settings-title">Settings</h2><form method="dialog"><button>Close</button></form></div>
   <fieldset class="fields">
     <legend>Calculator</legend>
-    <label for="speed">Speed <span class="speed-control"><input type="range" id="speed" min="0" max="5" value="0"><output for="speed" id="speed-value">1×</output></span></label>
+    <label for="speed">Speed <input type="range" id="speed" min="0" max="5" value="0"><output for="speed" id="speed-value">1× real time</output></label>
     <label id="compact-row"><input type="checkbox" id="compact"> Compact</label>
     <label id="magnify-row"><input type="checkbox" id="magnify"> Magnify display</label>
     <label>Keyboard mapping <select id="mapping"><option value="1">Alphabetic</option><option value="0">Semantic</option></select></label>
-    <label id="beep-row" hidden><input type="checkbox" id="allow-beep"> Allow Beep</label>
+    <label id="beep-row" hidden><input type="checkbox" id="allow-beep"> Play calculator beeps</label>
     <label id="print-row" hidden>Print color <select id="print-color"><option value="blue">Blue</option><option value="black">Black</option></select></label>
   </fieldset>
   <p id="settings-status" class="a11y-message" role="status"></p>
   <div class="actions">
-    <button type="button" id="state-save">Save State As</button>
-    <button type="button" id="state-open">Open State</button>
+    <button type="button" id="state-save">Save state as</button>
+    <button type="button" id="state-open">Open state</button>
     <button type="button" id="reset">New Calculator</button>
   </div>
   <div class="actions" id="aside-row" hidden>
@@ -236,7 +236,7 @@
 </dialog>
 
 <dialog id="replace" aria-labelledby="replace-title">
-  <h2 id="replace-title">Open State</h2>
+  <h2 id="replace-title">Open state</h2>
   <p>The state file replaces what this calculator holds now. Do you want to save the current calculator first?</p>
   <form method="dialog" class="actions">
     <button value="save">Save as a File</button>

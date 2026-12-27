@@ -804,11 +804,11 @@
 </dialog>
 <div id="tab-settings" class="tab">
   <fieldset class="fields"><legend>Calculator</legend>
-    <label class="speed-control">Speed <input type="range" id="speed-range" min="0" max="7" step="1" value="2" title="Hold Ctrl+Shift+Period for 16× while the calculator has focus"><output id="speed-value">1×</output></label>
+    <label class="speed-control">Speed <input type="range" id="speed-range" min="0" max="7" step="1" value="2" title="Hold Ctrl+Shift+Period for 16× while the calculator has focus"><output for="speed-range" id="speed-value">1× real time</output></label>
     <select id="speed" aria-hidden="true" tabindex="-1" hidden title="Hold Ctrl+Shift+Period for 16× while the calculator has focus">
         <option value="0.25">¼×</option>
         <option value="0.5">½×</option>
-        <option value="1" selected>1×</option>
+        <option value="1" selected>1× real time</option>
         <option value="2">2×</option>
         <option value="4">4×</option>
         <option value="8">8×</option>
@@ -816,7 +816,7 @@
         <option value="0">Maximum</option>
       </select>
     <label class="check" title="A press in the gap between two keys reaches the nearer one"><input type="checkbox" id="expand-keys" checked> Expand key hit areas</label>
-    <label class="check" id="beep-settings" hidden><input type="checkbox" id="allow-beep" checked> Allow beep</label>
+    <label class="check" id="beep-settings" hidden><input type="checkbox" id="allow-beep" checked> Play calculator beeps</label>
     <label class="check" title="The HP-41 takes this computer's time and date at a cold start and when a Time module is plugged in, the HP-75C at a cold start; the 12/24-hour and date-order settings stay the calculator's"><input type="checkbox" id="host-clock" checked> Clock from the computer</label>
   </fieldset>
   <div class="row">
