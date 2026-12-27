@@ -28,17 +28,11 @@ toolbar.hidden = saved?.collapsed === true;
 if (saved?.theme === "light" || saved?.theme === "dark")
   document.documentElement.dataset.theme = saved.theme;
 
-function faceFit(width, height, collapsed) {
+function faceFit(width, height) {
   const inset = Math.min(surface.innerWidth, surface.innerHeight) * .007;
   const availableWidth = Math.max(1, viewport.clientWidth - 2 * inset);
   const availableHeight = Math.max(1, viewport.clientHeight - 2 * inset);
-  let scale = Math.min(availableWidth / width, availableHeight / height);
-  if (collapsed && viewport.clientWidth - width * scale < 48 &&
-      viewport.clientHeight - height * scale < 48) {
-    // Leave a corner for the header control before any key hit boxes are available.
-    scale = Math.min(scale, Math.max(1, availableWidth - 50) / width);
-  }
-  return {availableWidth, scale};
+  return Math.min(availableWidth / width, availableHeight / height);
 }
 
 function sizeFaceBox(width, height, scale) {
@@ -51,7 +45,7 @@ function sizeFaceBox(width, height, scale) {
 
 function sizeLoadingFace() {
   const [width, height] = (saved?.compact === true && faceSetup.compact) || faceSetup.size;
-  sizeFaceBox(width, height, faceFit(width, height, saved?.collapsed === true).scale);
+  sizeFaceBox(width, height, faceFit(width, height));
 }
 
 const loadingResize = new ResizeObserver(sizeLoadingFace);

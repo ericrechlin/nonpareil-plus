@@ -79,6 +79,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Keyboard and touch.** Fast typing and overlapping taps register in order. A quick tap on a busy phone no longer acts like a long press. Key combinations such as ON with × still work. On the HP-41, lift your finger to run a function or wait for NULL and lift to cancel.
 - **Web and Lite on phones.** Tapping a key gives a short vibration on devices that support it. The browser no longer highlights the whole calculator when you tap.
 - **Web and Lite.** The calculator shows a focus outline only when you reach it with Tab or Shift+Tab. Switching back to the window leaves the outline off.
+- **Web and Lite.** Hiding the toolbar keeps the calculator centered and lets it fill the extra space without shrinking.
 - **Keyboard mappings.** Show Keyboard Mappings labels keys on Default faces that have a keyboard. On Windows and Linux, each File menu item has its own shortcut letter.
 - **HP-75C keyboard help.** On Windows, Linux and macOS, the key hints stop at F11. F12 controls speed even with Shift. Use the face for CTL D and CTL Q.
 - **Speed.** For 16× speed, hold F12 on the desktop or Ctrl+Shift+Period on the web. Ctrl+Tab no longer changes speed. Tab and Shift+Tab still operate the calculator’s shift keys on models that use them.
