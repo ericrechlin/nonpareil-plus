@@ -6,7 +6,8 @@ import hashlib
 import json
 import xml.etree.ElementTree as ET
 
-from web_test_support import Checks, arguments, chromium, fetch, pin_test_listing, served
+from test_web import face_key
+from web_test_support import Checks, arguments, chromium, fetch, firefox, pin_test_listing, press_face_point, served
 
 
 PAC = 'cards-hp65-ee1'
@@ -144,9 +145,83 @@ def standard_revision(check, context, base, catalog):
           repr(restored))
 
 
+def confirmed_write(check, name, browser, base, output):
+    """A successful put can still be followed by an abort. Only completion counts."""
+    context = browser.new_context(viewport={'width': 1400, 'height': 1100})
+    context.add_init_script("""{
+      const put = IDBObjectStore.prototype.put;
+      window.receipts = [];
+      IDBObjectStore.prototype.put = function (...args) {
+        const request = put.apply(this, args);
+        if (this.transaction.db.name === 'nonpareil-card-libraries') {
+          request.addEventListener('success', () => {
+            receipts.push(document.getElementById('card-out').textContent);
+            if (window.abortCards) this.transaction.abort();
+          });
+        }
+        return request;
+      };
+    }""")
+    page = open_cards(context, base)
+    message = page.locator('#card-out')
+    check(f'{name}: bundled cards wait for commit', 'added' not in page.evaluate('receipts[0]')
+          and 'added' in message.inner_text())
+    page.fill('#library-search', 'STD08A')
+    page.select_option('#library-list', page.locator('#library-list option').first.get_attribute('value'))
+    page.click('#library-load')
+    assert 'Loaded STD 08A' in message.inner_text()
+    (x, y), (w, h) = face_key(base, '65', 1, 'switch')
+    press_face_point(page, x / w, y / h, 60)
+    page.wait_for_timeout(600)
+    page.click('#card-blank')
+    if message.inner_text() == 'Card removed.':
+        page.click('#card-blank')
+    assert 'Blank card inserted' in message.inner_text()
+    page.wait_for_timeout(600)
+    press_face_point(page, x / w, y / h, 60)
+    page.wait_for_timeout(600)
+    page.fill('#card-title', 'My saved card')
+    page.evaluate('window.abortCards = true')
+    page.click('#card-author')
+    page.evaluate('cardStoreQueue')
+    check(f'{name}: no early success for a snapshot', 'added' not in page.evaluate('receipts[1]'))
+    check(f'{name}: aborted snapshot reports a storage error', 'not saved' in message.inner_text()
+          or 'storage unavailable' in message.inner_text(),
+          message.inner_text())
+    message.scroll_into_view_if_needed()
+    page.screenshot(path=str(output / f'card-save-failed-{name}.png'))
+    with page.expect_download() as download:
+        page.click('#library-export')
+    # Give the import handler the exported bytes without opening a system file picker.
+    page.evaluate("""async bytes => {
+      const pick = pickFile;
+      pickFile = async () => ({name: 'card.zip', data: Uint8Array.from(bytes)});
+      try { await document.getElementById('library-import').onclick(); }
+      finally { pickFile = pick; }
+    }""", list(download.value.path().read_bytes()))
+    page.evaluate('cardStoreQueue')
+    check(f'{name}: failed ZIP import never reports success', 'imported' not in page.evaluate('receipts[2]')
+          and 'not saved' in message.inner_text(), message.inner_text())
+    page.evaluate('window.abortCards = false')
+    page.click('#card-author')
+    page.evaluate('cardStoreQueue')
+    check(f'{name}: snapshot confirmed after commit', 'added' not in page.evaluate('receipts[3]')
+          and 'Card snapshot added' in message.inner_text())
+    page.reload()
+    page.wait_for_function("window.nonpareilTest?.currentModel === '65'")
+    check(f'{name}: only the confirmed snapshot survived reload',
+          page.evaluate("cardLibraries.filter(l => l.storageKey.startsWith('import:')).map(l => l.source)")
+          == ['user-created'])
+    context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
+    with served(args.url) as base:
+        for name, launch in (('chromium', chromium), ('firefox', firefox)):
+            with launch() as browser:
+                confirmed_write(check, name, browser, base, args.output)
     with served(args.url) as base, chromium() as browser:
         catalog = json.loads(fetch(base + '/models.json'))
         inventory = catalog['card_pacs']

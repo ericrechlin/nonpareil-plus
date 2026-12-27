@@ -5,6 +5,18 @@
 #include "hp75_screen_fonts.h"
 #include "hp75_load_list.h"
 #include "proc_capricorn.h"
+#include "sha-256.h"
+
+/* A closing page cannot wait for a Web Crypto promise. */
+EMSCRIPTEN_KEEPALIVE
+const char *npw_hp75_digest(const uint8_t *data, size_t size) {
+  static char hex[65];
+  uint8_t digest[32];
+  calc_sha_256(digest, data, size);
+  for (unsigned i = 0; i < sizeof digest; i++)
+    snprintf(hex + 2 * i, 3, "%02x", digest[i]);
+  return hex;
+}
 
 /* The HP-75C's Large Screen: its grids (np_hp75_screen_sizes from 1; 0 the
    face's, np_hp75_screen_choice) and the key hints. -1 when the face has none. */
