@@ -28,6 +28,12 @@ missing() {
   need codesign
   need hdiutil
   need ditto
+  need iconutil
+  if command -v python3 >/dev/null 2>&1; then
+    python3 -c 'from PIL import Image; Image.Resampling.LANCZOS' 2>/dev/null || echo 'Pillow 9.1 or later for python3'
+  else
+    echo 'python3 with Pillow'
+  fi
   command -v 7z >/dev/null 2>&1 || command -v 7zz >/dev/null 2>&1 || echo '7z (p7zip)'
 }
 
@@ -104,6 +110,7 @@ else
 fi
 
 cmake -S . -B build/qt-macos-universal -G Ninja -DNP_QT=ON \
+  -DPython3_EXECUTABLE="$(command -v python3)" \
   -DNP_QT_ROOT="$qt_root" \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_OSX_ARCHITECTURES="$arches" \
