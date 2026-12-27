@@ -146,6 +146,7 @@ typedef struct npq_pm npq_pm;                       /* one editor over the open 
 enum { NPQ_CAP_PROGRAM_MEMORY = 1024 };
 bool npq_has_capability(npq_app *a, unsigned capability);
 npq_pm *npq_pm_create(void);
+void npq_pm_reset(npq_pm *p);
 void npq_pm_destroy(npq_pm *p);
 /* The catalog (HP-41 programs, HP-95C slots, HP-65 memory) lists the programs one at a time: kind 0 has none. */
 int npq_pm_kind(const npq_app *a);

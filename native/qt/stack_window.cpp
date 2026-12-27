@@ -49,6 +49,8 @@ bool StackWindow::hasEdits() const {
 
 void StackWindow::calculatorChanged() {
   report_.clear();
+  for (auto &row : stack_) row.dirty = false;
+  registerDirty_ = cellDirty_ = false;
   signature_.clear();
   if (isVisible()) refresh();
 }

@@ -592,20 +592,22 @@ bool MainWindow::paperMayGo() {
 // file. A save that is cancelled or fails keeps the calculator too.
 bool MainWindow::toolsMayGo() {
   if (changesAsking_ || QApplication::activeModalWidget()) return false;
+  // X and Escape hide a tool. Its fields are still there on reopening,
+  // so even a hidden tool participates when the calculator is replaced.
   auto pending = [](void *context, np_tool_edit edit) {
     auto *w = static_cast<MainWindow *>(context);
     auto *memory = static_cast<MemoryEditWindow *>(w->memoryTools_[3]);
     switch (edit) {
-      case NP_EDIT_PROGRAM: return w->programMemory_ && w->programMemory_->isVisible() && w->programMemory_->hasEdits();
-      case NP_EDIT_STACK: return w->stack_ && w->stack_->isVisible() && w->stack_->hasEdits();
-      case NP_EDIT_DEBUGGER: return w->internalDebugger_ && w->internalDebugger_->isVisible() && w->internalDebugger_->hasEdits();
+      case NP_EDIT_PROGRAM: return w->programMemory_ && w->programMemory_->hasEdits();
+      case NP_EDIT_STACK: return w->stack_ && w->stack_->hasEdits();
+      case NP_EDIT_DEBUGGER: return w->internalDebugger_ && w->internalDebugger_->hasEdits();
       case NP_EDIT_HPIL: case NP_EDIT_PILBOX: case NP_EDIT_INFRARED: case NP_EDIT_THERMAL: case NP_EDIT_SERIAL: {
         auto *link = w->links_[edit - NP_EDIT_HPIL];
-        return link && link->isVisible() && link->hasEdits();
+        return link && link->hasEdits();
       }
-      case NP_EDIT_RAM: return memory && memory->isVisible() && memory->registerEdited();
-      case NP_EDIT_ALPHA: return memory && memory->isVisible() && memory->alphaEdited();
-      case NP_EDIT_FLAG: return memory && memory->isVisible() && memory->flagEdited();
+      case NP_EDIT_RAM: return memory && memory->registerEdited();
+      case NP_EDIT_ALPHA: return memory && memory->alphaEdited();
+      case NP_EDIT_FLAG: return memory && memory->flagEdited();
       default: return false;  // no separate editor or a modal dialog
     }
   };
@@ -2638,7 +2640,7 @@ void MainWindow::followTools(bool replaced, bool board) {
           field->setProperty("earlierWritable", QVariant());
         }
       }
-    } else if (board && window->isVisible() && dirty) {
+    } else if (board && dirty) {
       window->setProperty("earlierTitle", window->windowTitle());
       window->setWindowTitle(tr("%1 - Unapplied edits for HP-%2 (read only)").arg(window->windowTitle(), toolModel_));
       // Leave text selectable for copying. Block Return in a read-only
@@ -2670,7 +2672,10 @@ void MainWindow::followTools(bool replaced, bool board) {
     if (!available) window->hide();
     return available;
   };
-  if (!keepProgram && keep(programMemory_, has(NPQ_CAP_PROGRAM_MEMORY)) && replaced) programMemory_->calculatorChanged();
+  if (!keepProgram && programMemory_) {
+    keep(programMemory_, has(NPQ_CAP_PROGRAM_MEMORY));
+    if (replaced) programMemory_->calculatorChanged();
+  }
   if (!keepStack) {
     if (stack_ && replaced) stack_->calculatorChanged();
     else if (keep(stack_, !npq_is_hp75_calculator(a))) stack_->refresh();

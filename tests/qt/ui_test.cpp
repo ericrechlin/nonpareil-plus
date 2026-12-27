@@ -4418,7 +4418,7 @@ static void checkStorageDraft(const QString &root) {
   stack->setEditMode(false);
 }
 
-static void checkToolDrafts(const QString &root) {
+static void checkToolDrafts(const QString &root, bool closed = false) {
   npq::MainWindow w(root);
   w.show();
   CHECK(w.openFresh(catalogPath("/41cx-adaptive/41cx.kml")), "open the HP-41CX");
@@ -4458,6 +4458,22 @@ static void checkToolDrafts(const QString &root) {
   w.memoryTool(3)->findChild<QCheckBox *>()->click();
   for (auto *field : w.memoryTool(3)->findChildren<QLineEdit *>())
     if (field->placeholderText().contains("14 hexadecimal")) field->insert("1");
+  if (closed) {
+    auto closeTools = [&] {
+      w.programMemory()->close();
+      w.stackWindow()->close();
+      w.memoryTool(3)->close();
+      w.debugger(false)->close();
+    };
+    closeTools();
+    w.showProgramMemory();
+    w.showStack();
+    w.showMemoryTool(3);
+    w.showDebugger(false);
+    CHECK(text->toPlainText().contains("UNFINISHED") && stack->text() == "123" && alpha->text() == "BENCH NOTES" &&
+          address->text() == "002A" && ram->text() == "42", "closing and reopening a tool lost its draft");
+    closeTools();
+  }
   const QStringList names = {"Program Memory", "Memory Editor ALPHA", "Memory Editor RAM", "Memory Editor flags",
                              "Stack and Registers", "Internal Debugger"};
   for (const bool accept : {false, true}) {
@@ -4478,7 +4494,12 @@ static void checkToolDrafts(const QString &root) {
     CHECK(w.openDocument(path) == accept, "Open State ignored answer");
     poll.stop();
     g_expectAsk = false;
-    CHECK(asked == 1, "%d questions about two drafts", asked);
+    CHECK(asked == 1, "%d questions about %s tools", asked, closed ? "hidden" : "open");
+    if (!asked && closed) return;  // an unguarded replacement can destroy the original fields
+    if (accept && closed) {
+      CHECK(!w.programMemory()->hasEdits() && !w.stackWindow()->hasEdits() && !w.debugger(false)->hasEdits(),
+            "confirmed restore did not release hidden drafts");
+    }
     if (!accept) CHECK(address->text() == "002A" && step->value() == 22 && trace->text() == "0042" &&
                        stack->text() == "123" && ram->text() == "42" && bp->text() == "0042",
                        "Cancel must keep stack and debugger drafts");
@@ -4942,6 +4963,10 @@ int main(int argc, char **argv) {
   }
   if (argc == 2 || QString(argv[2]) == "--only-module-draft") {
     checkModuleDraft(root);
+    if (argc > 2) return failures ? 1 : 0;
+  }
+  if (argc == 2 || QString(argv[2]) == "--only-close-drafts") {
+    checkToolDrafts(root, true);
     if (argc > 2) return failures ? 1 : 0;
   }
   if (argc == 2 || QString(argv[2]) == "--only-drafts") {
