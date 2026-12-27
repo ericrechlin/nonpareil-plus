@@ -260,9 +260,10 @@ static INT_PTR CALLBACK changes_ask_dialog(HWND d,UINT msg,WPARAM wp,LPARAM lp) 
     SetWindowTextA(d,"Save Changes");
     SetWindowPos(d,NULL,0,0,436,196,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
     keeper_model_name(app,name,sizeof name);
-    snprintf(text,sizeof text,"Do you want to save the changes to the %s?\n\n"
-             "If you don't save, its programs and data are lost.\n\n"
-             "Settings > General > %s saves without asking.",name,lp?"Auto Save On Exit":"Auto Save Files");
+    const char *loss=(np_capabilities(app)&(NP_CAP_PROGRAM_MEMORY|NP_CAP_PROGRAM_LIBRARY))?
+      "If you don't save, its programs and data are lost.":"Unsaved changes will be lost.";
+    snprintf(text,sizeof text,"Do you want to save the changes to the %s?\n\n%s\n\n"
+             "Settings > General > %s saves without asking.",name,loss,lp?"Auto Save On Exit":"Auto Save Files");
     modules_control(d,"STATIC",text,SS_EDITCONTROL|SS_NOPREFIX,16,14,400,96,0);
     HWND save=modules_control(d,"BUTTON","Save...",BS_DEFPUSHBUTTON|WS_TABSTOP,96,122,100,28,IDYES);
     modules_control(d,"BUTTON","Don't Save",WS_TABSTOP,204,122,100,28,IDNO);

@@ -2190,6 +2190,7 @@ static int paper_question(HWND w) {
 
 /* Closing the window after a change, with Auto Save On Exit off: Save, Don't Save or Cancel. */
 static int close_answer, close_asked;   /* 0: Escape */
+static char close_text[512];
 static HWND close_box;
 static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD now) {
   (void)h; (void)msg; (void)id; (void)now;
@@ -2205,7 +2206,9 @@ static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD n
       require(!strcmp(label, buttons[i].label), "the question's buttons");
     }
     require(LOWORD(SendMessageA(box, DM_GETDEFID, 0, 0)) == IDYES && GetFocus() == GetDlgItem(box, IDYES), "Save is the default");
-    save_screen(!strcmp(scenario, "change-question-25") ? "win-change-question" : "win-close-question", box, 0);
+    require(GetDlgItemTextA(box, 0, close_text, sizeof close_text) > 0, "the question's text");
+    save_screen(!strcmp(scenario, "change-question-25") ? "win-change-question" :
+                !strcmp(app->kml->model, "25") ? "win-close-question" : app->kml->model, box, 0);
   }
   if (close_answer) PostMessageA(box, WM_COMMAND, MAKEWPARAM(close_answer, BN_CLICKED), (LPARAM)GetDlgItem(box, close_answer));
   else PostMessageA(GetDlgItem(box, IDCANCEL), WM_KEYDOWN, VK_ESCAPE, 1);
@@ -2694,6 +2697,23 @@ static int close_question(HWND w) {
   if (!close_box) SetTimer(NULL, 0, 30, close_question_timer);
   close_asked = 0;
   require(changes_may_go(w, true) && !close_asked, "a calculator just opened: no question");
+  if (!strcmp(scenario, "close-question-25")) {
+    const char *faces[] = {"01", "80", "75c"};
+    int failures = 0;
+    for (int i = 0; i < 3; i++) {
+      char face[128];
+      snprintf(face, sizeof face, "build/all-calculators/%s-adaptive/%s.kml", faces[i], faces[i]);
+      require(load(w, face), face);
+      np_set_changed(app, true);
+      require(close_with(w, IDCANCEL) == 1 && IsWindow(w), "Cancel after a change");
+      printf("HP-%s: %s\n", faces[i], close_text);
+      failures += i == 2 ? !strstr(close_text, "programs and data") :
+                           !strstr(close_text, "Unsaved changes will be lost.") || strstr(close_text, "programs");
+      np_set_changed(app, false);  /* Undo the test change even while the HP-75 starts. */
+    }
+    require(load(w, "build/all-calculators/25/25.kml"), "back to HP-25");
+    if (failures) return failures;
+  }
   close_run(50);   /* it drops a key while it starts */
   close_key('7');
   if (!strcmp(scenario, "close-dont-save-25")) {
@@ -2711,6 +2731,7 @@ static int close_question(HWND w) {
   }
   np_app *mine = app;
   require(close_with(w, IDCANCEL) == 1 && IsWindow(w) && app == mine, "Cancel keeps the window");
+  require(strstr(close_text, "programs and data") != NULL, "HP-25 warns about programs");
   require(close_with(w, 0) == 1 && IsWindow(w) && app == mine, "Escape keeps the window");
   close_asked = 0;
   SendMessage(w, WM_QUERYENDSESSION, 0, 0);
