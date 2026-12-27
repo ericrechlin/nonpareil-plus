@@ -2424,7 +2424,10 @@ async function stageAndOpen(id, skin, options) {
     releaseInputs();
     activeCard = null;
     adaptiveSize = null;
-    if (currentModel !== id && (!currentModel || !shownPanels().includes('back'))) loadBackSizing(id);
+    // Each label has its own size. A width and height set for the last one stay only while the
+    // tab is open and this label can be rearranged to them too.
+    if (currentModel !== id && !(Array.isArray(backSizing) && shownPanels().includes('back') &&
+        cCall('back_diagram_reflowable'))) loadBackSizing(id);
     currentModel = id;
     if (given) unsavedSessions.set(id, given);
     savedFrame = -1;
