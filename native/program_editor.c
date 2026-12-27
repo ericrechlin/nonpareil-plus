@@ -347,7 +347,7 @@ bool np_editor_open(np_program_editor *e, np_app *app, int index) {
   e->app = app;
   e->index = index;
   e->kind = np_progmem_catalog_for(app);
-  snprintf(e->model, sizeof e->model, "%s", np_active_model(app));
+  snprintf(e->model, sizeof e->model, "%s", np_firmware_listing_model(app));
   np_editor_draft *d = calloc(1, sizeof *d);
   bool ok = d && build_choices(e);
   if (ok && e->kind != NP_PROGMEM_NO_CATALOG) {
@@ -400,7 +400,8 @@ bool np_editor_open(np_program_editor *e, np_app *app, int index) {
       ok = keyboard_row(d, e->model, &p->step[i]);
     if (ok && app->listing_notes) {
       char *resident = np_progmem_export_text(app, index, p);
-      ok = np_listing_notes_open(app, e->model, index, resident, &d->notes, 0);
+      /* Saved annotations are keyed by face and the resident program text. */
+      ok = np_listing_notes_open(app, np_active_model(app), index, resident, &d->notes, 0);
       free(resident);
     }
     free(p);
@@ -1183,7 +1184,7 @@ void np_editor_remember_library(np_app *app, const char *text, const np_program 
 }
 
 static bool apply_draft(np_program_editor *e, const char *snapshot) {
-  if (!e->draft || !e->app || !e->app->kml || strcmp(e->model, np_active_model(e->app)))
+  if (!e->draft || !e->app || !e->app->kml || strcmp(e->model, np_firmware_listing_model(e->app)))
     return false;
   if (e->draft->new_program || e->draft->import_by_name) {
     char *text = np_editor_export(e);
@@ -1296,7 +1297,7 @@ char *np_editor_command(np_program_editor *e, np_app *app, const char *cmd, int 
   bool ok = false;
   if (!strcmp(cmd, "open"))
     ok = np_editor_open(e, app, at);
-  else if (e->app != app || !app || !app->kml || strcmp(e->model, np_active_model(app))) {
+  else if (e->app != app || !app || !app->kml || strcmp(e->model, np_firmware_listing_model(app))) {
     if (!strcmp(cmd, "apply") || !strcmp(cmd, "convert-text")) {
       fail(e, "The calculator changed. Reload before applying.");
       np_editor_mark_error(e);

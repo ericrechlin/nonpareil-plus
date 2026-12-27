@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <wincrypt.h>
 #include <shellapi.h>
 #include <commctrl.h>
 #include "win32_theme.h"
@@ -128,6 +129,13 @@ static np_known_calculators known_calculators;
    its own. The next save renames that file, to MODEL-kept-TIME.nst beside it, and it is never deleted. */
 static bool autosave_not_own;
 static bool autosave_path(char *path,size_t size);
+static void autosave_resumed(const char *state,const char *copy);
+static void autosave_own(void);
+/* The SHA-256 of what the calculator in front went on from; empty: a new one, or another state file. touched: something was
+   done with it since. */
+typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;long long time;int same;} own_file;   /* a file as this program wrote it: win32_settings_ui.h */
+static char autosave_from[65];
+static bool autosave_touched;
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool tools_may_go(HWND w);
 static void follow_calculator(HWND w,bool board);
@@ -271,7 +279,7 @@ enum {
   MAXIMUM_SPEED = 171,
   CARD_LIBRARY = 172, SETTINGS = 173, ROTATE_ORIENTATION = 174, COPY_DISPLAY_VALUE = 175, PASTE_STACK = 176, HP41_NEW = 177,
   CARD41_READ = 178, CARD41_WRITE = 179, BACK_VIEW = 180, KEYBOARD_HELP = 181, PROGRAM_LIBRARY = 183, KEEP_PROPORTIONS = 184, ORIENTATION_LOCK = 185, STEP_MULTIPLE = 186,
-  PROGRAM_MEMORY = 188, MAGNIFY_DISPLAY = 189, FIRMWARE_BASE = 190, FIRMWARE_MAX = 4, FACTORY_RESET = 194, CARD_LABEL = 203, CARD_RECORD = 204, USER_STACK = 205, PROGRAM_DEBUGGER = 208, DEFAULT_SIZE = 209, NUT_RAM = 210, HP75_MODULES = 196,
+  PROGRAM_MEMORY = 188, MAGNIFY_DISPLAY = 189, FIRMWARE_ITEM = 190, FACTORY_RESET = 194, CARD_LABEL = 203, CARD_RECORD = 204, USER_STACK = 205, PROGRAM_DEBUGGER = 208, DEFAULT_SIZE = 209, NUT_RAM = 210, HP75_MODULES = 196,
   /* Panamatik: File > Firmware's board settings. */
   LP_NO_SLEEP = 218, LP_GUISE = 219,
   /* View > Zoom's sizes: 0.5x, 0.75x, 1x, then every 0.5x up to the largest
@@ -1065,6 +1073,7 @@ static bool state_save_as(HWND w,char *path) {
     MessageBoxA(w,"Cannot save state. Check the path and free space. The previous state file has been preserved.","Save state",MB_ICONERROR);
     return false;
   }
+  autosave_touched|=np_changed(app);
   np_set_saved(app);
   state_remember(app->kml->model,path);
   return true;
@@ -1374,7 +1383,9 @@ static bool load_state(HWND w,const char *path,const char *state,const char *ori
   np_close(app);
   np_audio_silence();
   snprintf(current_skin,sizeof current_skin,"%s",path);
-  app = next;autosave_not_own=!opening;   /* with a state file, replaced_keep has a copy */
+  app = next;autosave_from[0]=0;autosave_not_own=!opening;
+  if(opening)autosave_own();   /* Open State has already kept the replaced file. */
+  if(original&&!*notice)autosave_resumed(original,state);
   paper_app_seen=NULL;
   paper_resume(app);
   turbo_f12=false;
@@ -1431,7 +1442,7 @@ static bool known_open(HWND w,const np_known_calculator *item) {
     /* A newer autosave under this name belongs to the calculator left behind. */
     char own[4096];
     if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
-       !CompareFileTime(&data.ftLastWriteTime,&when))autosave_not_own=false;
+       !CompareFileTime(&data.ftLastWriteTime,&when)){autosave_not_own=false;autosave_own();}
   }
   if(copy[0])DeleteFileA(copy);
   return loaded;
@@ -1601,7 +1612,7 @@ static void load_lod(HWND w, const char *document) {
     np_close(app);
     np_audio_silence();
     np_set_changed(candidate,false);   /* as its file has it */
-    app = candidate;autosave_not_own=true;paper_app_seen=NULL;
+    app = candidate;autosave_from[0]=0;autosave_not_own=true;paper_app_seen=NULL;
     paper_resume(app);
     turbo_f12=false;
     selected_speed = speed_load(app->kml->model);
@@ -1645,11 +1656,10 @@ static void recent_open(HWND w,const char *entry) {
 static void firmware_refresh(void) {
   while(GetMenuItemCount(firmware_menu)>0)DeleteMenu(firmware_menu,0,MF_BYPOSITION);
   int n=app?np_firmware_count(app):0;
-  if(n<2) {AppendMenuA(firmware_menu,MF_STRING|MF_GRAYED,FIRMWARE_BASE,"This calculator has one firmware");return;}
-  if(n>FIRMWARE_MAX)n=FIRMWARE_MAX;
+  if(n<2) {AppendMenuA(firmware_menu,MF_STRING|MF_GRAYED,FIRMWARE_ITEM,"This calculator has one firmware");return;}
   const char *now=np_firmware_current(app);
   for(int i=0;i<n;i++)
-    AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_BASE+i,np_firmware_label(app,i));
+    AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_ITEM,np_firmware_label(app,i));
   /* Panamatik's calculators can be kept from sleeping; one
      setting for all of them, offered while one runs. */
   if(np_lp_present(app->sim)) {
@@ -1769,7 +1779,11 @@ static void firmware_apply(HWND w,const char *name,bool confirm) {
   InvalidateRect(w,NULL,FALSE);
 }
 static void firmware_choose(HWND w,int i) {
-  firmware_apply(w,app?np_firmware_name(app,i):NULL,true);
+  const char *entry=app?np_firmware_name(app,i):NULL;
+  if(!entry)return;
+  char name[256];
+  snprintf(name,sizeof name,"%s",entry);
+  firmware_apply(w,name,true);
 }
 #include "win32_paper_render.h"
 /* ----- Back Label window ----------------------
@@ -3108,6 +3122,14 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_EXITSIZEMOVE:
     remember_scale(w);
     return 0;
+  case WM_MENUCOMMAND:
+    if((HMENU)lp==firmware_menu) {
+      UINT id=GetMenuItemID(firmware_menu,(int)wp);
+      if(id==FIRMWARE_ITEM)firmware_choose(w,(int)wp);
+      else if(id==LP_NO_SLEEP || id==LP_GUISE)SendMessage(w,WM_COMMAND,id,0);
+      return 0;
+    }
+    break;
   case WM_INITMENUPOPUP:
     if (app) CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(sim_running(app->sim)?MF_UNCHECKED:MF_CHECKED));
     if (GetMenuState((HMENU)wp,CARD_NEW,MF_BYCOMMAND)!=(UINT)-1) {
@@ -3143,18 +3165,15 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     /* Read Card and Write Card move a program card's contents (.raw) in and out
        of program memory directly, so they work on any HP-41, with or without the 82104A
        (147 had grayed Read Card without it). */
-    /* 148: Firmware and Variant are disabled when there is nothing to
-       choose. Variant is in View, so both top menus are scanned
-       for the submenus by handle, wherever they live. */
+    /* Firmware discovers custom files only when its submenu opens. */
     {
-      int firmwares=app?np_firmware_count(app):0;
       int variants=appearance_variant_count(current_pack());
       HMENU top=np_main_menu(w);
       for(int m=0;top&&m<GetMenuItemCount(top);m++) {
         HMENU parent=GetSubMenu(top,m);
         for(int i=0;parent&&i<GetMenuItemCount(parent);i++) {
           HMENU sub=GetSubMenu(parent,i);
-          if(sub==firmware_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(firmwares>=2?MF_ENABLED:MF_GRAYED));
+          if(sub==firmware_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(app?MF_ENABLED:MF_GRAYED));
           if(sub==variant_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(variants>0?MF_ENABLED:MF_GRAYED));
         }
       }
@@ -3774,9 +3793,6 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       lp_setting_save("ShowKeys",np_lp_guise());
       if(app&&np_lp_guise_update(app))InvalidateRect(w,NULL,FALSE);
       break;
-    case FIRMWARE_BASE:case FIRMWARE_BASE+1:case FIRMWARE_BASE+2:case FIRMWARE_BASE+3:
-      firmware_choose(w,LOWORD(wp)-FIRMWARE_BASE);
-      break;
     case OVERLAY_DEFAULT:overlay_choose(w,-1);break;
     case OVERLAY_BROWSE:overlay_browse(w);break;
     case VARIANT_DEFAULT:
@@ -4311,6 +4327,9 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   AppendMenuA(file,MF_POPUP,(UINT_PTR)skin_menu,"Select s&kin");
   /* Firmware lives here, not in a menu of its own. */
   firmware_menu=CreatePopupMenu();
+  /* Menu positions do not share the command ID range with the other menus. */
+  MENUINFO firmware_info={.cbSize=sizeof firmware_info,.fMask=MIM_STYLE,.dwStyle=MNS_NOTIFYBYPOS};
+  SetMenuInfo(firmware_menu,&firmware_info);
   AppendMenuA(file,MF_POPUP,(UINT_PTR)firmware_menu,"F&irmware");
   /* The model's appearance versions, remembered per model; the submenu is
      in View (see np_ux_view_menu). */
@@ -4499,10 +4518,11 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
       }
       if(plugged && nprograms) {
         char copy[4400]="",message[256]="";
+        own_file made={0};
         bool loaded=false,ok=true;
         /* A resumed exit save may belong to an earlier session. Keep the
            calculator in front, as Open State does for unsaved work. */
-        if(keep && !front_keep(copy,sizeof copy)) {
+        if(keep && !front_keep(copy,sizeof copy,&made)) {
           MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Nothing was imported.",
                       "Command line",MB_ICONERROR);
         } else {
@@ -4512,9 +4532,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
             if(!ok)break;
             loaded|=changed;
           }
-          if(*copy && !loaded)DeleteFileA(copy);
+          if(*copy && !loaded)own_drop(app->kml->model,copy,&made);
           if(*copy && loaded) {
             char kept[4600];
+            replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,&made);
             snprintf(kept,sizeof kept,"The saved state was kept as:\n%s\n\nFile > Open State opens it.",copy);
             MessageBoxA(w,kept,"Command line",MB_OK);
           }

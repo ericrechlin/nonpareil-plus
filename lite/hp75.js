@@ -155,8 +155,9 @@ async function findOlderHp75() {
   if (choseOlder) {
     downloadStored("-before", storageBase);
     const aside = storageBase;
-    await noteInTime(note => addAside(note, aside));
+    showAsides(addAside(await noteInTime(note => addAside(note, aside)), aside));
     saved = session;
+    asideId = undefined;
     openedSession = older;
   } else if ($("confirm").returnValue === "cancel") {
     downloadStored("-1.0", older);

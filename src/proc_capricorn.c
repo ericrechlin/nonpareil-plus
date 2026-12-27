@@ -271,11 +271,11 @@ static bool rom_dir_has(const char *dir, char *out, size_t outlen)
 
 /* The folder holding the ROMs: beside the NCD, its roms/ subfolder, or
    NP_HP75_ROMS. */
-static bool find_rom_dir(sim_t *sim, char *dir, size_t len)
+static bool find_rom_dir(const char *ncd, char *dir, size_t len)
 {
   char base[4096] = ".";
-  if (sim->ncd_fn) {
-    snprintf(base, sizeof base, "%s", sim->ncd_fn);
+  if (ncd) {
+    snprintf(base, sizeof base, "%s", ncd);
     char *s = strrchr(base, '/'), *b = strrchr(base, '\\');
     if (b && (!s || b > s))
       s = b;
@@ -294,11 +294,11 @@ static bool find_rom_dir(sim_t *sim, char *dir, size_t len)
          rom_dir_has(model, dir, len) || (env && *env && rom_dir_has(env, dir, len));
 }
 
-static void load_roms(sim_t *sim, capricorn_reg_t *r)
+static void load_roms(const char *ncd, capricorn_reg_t *r)
 {
   char dir[4096], path[4200], err[200];
   size_t len = 0;
-  if (!find_rom_dir(sim, dir, sizeof dir)) {
+  if (!find_rom_dir(ncd, dir, sizeof dir)) {
     snprintf(r->rom_error, sizeof r->rom_error,
              "HP-75 ROMs missing (roms/hp75)");
     return;
@@ -322,6 +322,7 @@ static void load_roms(sim_t *sim, capricorn_reg_t *r)
     free(data);
   }
   hp75_map_modules(&r->m);
+  r->rom_error[0] = 0;
   r->rom_ok = true;
 }
 
@@ -839,6 +840,19 @@ static void reset(sim_t *sim)
   r->cold_start = true;
 }
 
+/* A definition beside a face can use the calculator's separate system
+   ROMs. Never substitute another ROM for a file we found but could not load. */
+bool capricorn_ensure_roms(sim_t *sim, const char *original_ncd)
+{
+  capricorn_reg_t *r = reg_of(sim);
+  if (!r) return false;
+  if (!r->rom_ok && !r->rom_dir[0]) {
+    load_roms(original_ncd, r);
+    reset(sim);
+  }
+  return r->rom_ok;
+}
+
 static void event_fn(sim_t *sim, chip_t *chip UNUSED, event_id_t event,
                      int arg1, int arg2, void *data UNUSED)
 {
@@ -945,7 +959,7 @@ static void new_processor(sim_t *sim)
   install_chip(sim, NULL, &cpu_detail, r);
   r->cycle_seconds =
       sim->words_per_usec > 0 ? 1.0e-6 / sim->words_per_usec : 1.0e-5;
-  load_roms(sim, r);
+  load_roms(sim->ncd_fn, r);
   reset(sim);
 }
 

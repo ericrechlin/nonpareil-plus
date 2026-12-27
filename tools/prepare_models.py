@@ -24,7 +24,7 @@ def stock_art_available(root=ROOT):
 # (native/firmware.h). Max is the 15C-192 patch (15.2 mode's memory). The 01's is
 # the patent (prototype) microcode, imported like its own.
 FIRMWARE={'12c':('12c-improved',),'15c':('15c-ce','15c-192'),'16c':('16c-extended','16c-plus'),'35':('35-early',),'45':('45-early',),
-          '01':('01-patent',)}
+          '01':('01-patent',),'80':('80-regular',)}
 # The LP boards (Woodstock and Spice) execute the same ACT instructions. Give its definition its own
 # state identity and preserve model-specific ACT bits (including 25C CMOS RAM).
 LP_MODELS = ('21', '22', '25', '25c', '27', '29c', '31e', '32e', '33e', '33c', '34c', '37e', '38e', '38c')
@@ -74,17 +74,39 @@ def stage_images(model,folder,text,dest):
         text=text.replace('"'+name+'"','"'+basename+'"')
     return text
 
+def hp80_regular(source, folder):
+    """Assemble the six instruction differences in Teenix's cal80.pfl on the same hardware.
+    Leave the original listing and its 80.obj intact for 80.ncd and saved calculators."""
+    text = source.read_text()
+    changes = (
+        ('c -> a[x]\n\tgo to dis3\n\tno operation\n\tno operation',
+         '0 -> a[x]\n\ta - c -> a[x]\n\ta - 1 -> a[xs]\n\tgo to dis3'),
+        ('rtn16:\tdisplay off', 'rtn16:\tdisplay toggle'),
+        ('ln29:\tc + 1 -> c[x]\n\tdisplay toggle', 'ln29:\tc + 1 -> c[x]\n\tno operation'),
+    )
+    for before, after in changes:
+        if text.count(before) != 1:
+            raise ValueError(f'{source}: HP-80 listing changed at {before!r}')
+        text = text.replace(before, after)
+    listing = folder / '80-regular.asm'
+    listing.write_text(text)
+    return listing
+
 def build_ncd(name,dest,tools):
     """Build ncd/**/<name>.ncd.tmpl into dest/<name>.ncd; return its root."""
-    templates=list((ROOT/'ncd').rglob(name+'.ncd.tmpl'))
+    regular = name == '80-regular'
+    stem = '80' if regular else name
+    templates=list((ROOT/'ncd').rglob(stem+'.ncd.tmpl'))
     if len(templates)!=1: raise ValueError(f'{name}: expected one NCD template')
     template=templates[0];dest.mkdir(parents=True,exist_ok=True)
-    objdir=dest.parent/'.objects'/template.parent.name;objdir.mkdir(parents=True,exist_ok=True)
+    objdir=dest.parent/'.objects'/(name if regular else template.parent.name);objdir.mkdir(parents=True,exist_ok=True)
     root=ET.parse(template).getroot()
     for obj in root.findall('obj_file'):
         file=obj.text.strip();target=objdir/file;source=template.parent/file
         if file.endswith('.obj'):
             asm=source.with_suffix('.asm')
+            if regular:
+                asm=hp80_regular(asm,objdir)
             if asm.exists():
                 run([tools/'uasm','-o',target,asm],cwd=asm.parent)
             elif source.exists():shutil.copyfile(source,target)

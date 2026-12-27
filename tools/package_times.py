@@ -106,6 +106,9 @@ class PackageTimes:
             return self.newest(['tools/import_hp01.py', 'roms/hp01/HP01.obj', 'roms/hp01/HP01p.obj'])
         stem = name.removesuffix('.ncd')
         inputs = ['src/build_ncd.c']
+        if stem == '80-regular':
+            stem = '80'
+            inputs.append('tools/prepare_models.py')
         if stem.endswith('-lp'):   # prepare_models.build_lp
             stem = stem.removesuffix('-lp')
             inputs.append('tools/prepare_models.py')

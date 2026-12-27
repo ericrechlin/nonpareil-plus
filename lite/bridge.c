@@ -262,7 +262,7 @@ void lite_mapping(int scheme) {
   np_keymap_labels_refresh(app);
 }
 
-#if !defined(NP_LITE_WATCH) && !defined(NP_LITE_HP75)
+#ifndef NP_LITE_HP75
 EMSCRIPTEN_KEEPALIVE
 const char *lite_registers(void) {
   free(registers);

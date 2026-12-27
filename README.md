@@ -24,9 +24,13 @@ could not open the local HTML file.
 | Voyager | HP-10C, HP-11C, HP-12C, HP-15C, HP-16C |
 | Handheld computer | HP-75C |
 
-The firmware menu offers early HP-35 and HP-45 versions, HP-12C Improved,
+The firmware menu offers the HP-01 patent version, early HP-35 and HP-45 versions,
+the HP-80 patent version (the default) and Teenix's regular version, HP-12C Improved,
 HP-15C CE and CE 15.2, and HP-16C Extended Memory and 16C+. The HP-10 uses
 Tony Nixon's replacement firmware. The HP-95C uses reconstructed firmware.
+On the HP-80, CHS can show the wrong exponent in either version, for example
+after orange prefix, 7, 1, SAVE↑, 2, ÷ in the patent version or after
+1000000, SAVE↑, 1000000, × in Teenix's regular version.
 
 The HP-21, HP-22, HP-25, HP-25C, HP-27 and HP-29C, and the Spice series
 HP-31E, HP-32E, HP-33E, HP-33C, HP-34C, HP-37E, HP-38E and HP-38C, also offer
@@ -186,8 +190,10 @@ are both off. A new calculator that nobody used is not saved.
 - **Windows.** In `%LOCALAPPDATA%\NonpareilPlus\Autosave`, sort by date
   modified. Each session has its own files named `TIME-PID-MODEL.nst`.
   For example, look for names ending in `-15c.nst` for an HP-15C. Earlier
-  sessions keep their names even if you decline to resume. No file here is
-  deleted by the program; you can delete old ones yourself. A second window
+  sessions keep their names even if you decline to resume. Of the sessions
+  that each resumed the one before, the newest ten files stay. The program
+  deletes only a file that it wrote itself and that is still as it wrote it.
+  Files of version 1.0 and your own stay. A second window
   can have a file ending in `.companion.nst`. If you open the current
   autosave itself with **Auto Save Files** on, look for `-before-restore-`
   in the recovery file's name.
@@ -195,12 +201,11 @@ are both off. A new calculator that nobody used is not saved.
   data folder.
 
 When opening a state would replace a desktop save, look for a backup named
-`MODEL-saved-TIME.nst` in the autosave folder. On Linux and macOS the five
-newest backups that this version made are kept per model, on Windows all of
-them. If starting fresh would overwrite an earlier save, or on Linux and macOS
-a resumed calculator another saved state, the program puts it aside as
-`MODEL-kept-TIME.nst` in the same folder as the original and never deletes
-that copy.
+`MODEL-saved-TIME.nst` in the autosave folder. The five newest backups that this
+version made are kept per model. If starting fresh would overwrite an earlier
+save, or on Linux and macOS a resumed calculator another saved state, the
+program puts it aside as `MODEL-kept-TIME.nst` in the same folder as the
+original and never deletes that copy.
 
 **Program Debugger** follows calculator program steps. **Internal Debugger**
 follows firmware instructions. Open either from Tools on Windows, from the
@@ -243,6 +248,19 @@ Windows remembers the window scale for each calculator and skin pack. At 1×
 on Windows and web, a bitmap pac uses one screen pixel per image pixel.
 Pac authors can find the manifest and build instructions in the source tree’s
 `FACEPLATE-PACS.md`.
+
+## Use your own firmware on Windows or Qt
+
+1. Save your calculator. Switching firmware clears its memory.
+2. Put your modified NCD beside the original in `calculators/<model>/`, or
+   beside the KML you open. Keep the original file. For example, put
+   `10c-my_rom.ncd` beside `10c.ncd`. After the model and hyphen, use
+   1 to 40 letters (A–Z or a–z), digits, hyphens or underscores.
+3. Open the calculator and choose **File > Firmware > 10c-my_rom**.
+   Your files appear in name order after the built-in choices.
+
+Keep the file with its original name. A saved calculator needs that firmware
+to reopen. If the file is missing, put it back and open the state again.
 
 ## System appearance
 
