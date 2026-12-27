@@ -251,7 +251,7 @@ static LRESULT CALLBACK hp75_hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   if (msg == WM_SHOWWINDOW && wp) hp75_hpil_refresh(w);
   if (msg == WM_COMMAND && app && np_is_hp75(app)) {
     int id = LOWORD(wp);
-    if (id == HP75IL_CLOSE) { DestroyWindow(w); return 0; }
+    if (id == HP75IL_CLOSE || id == IDCANCEL) { DestroyWindow(w); return 0; }
     if (HIWORD(wp) == BN_CLICKED) { hp75_hpil_command(w, id); return 0; }
   }
   if (msg == WM_DESTROY) { hp75_hpil_window = NULL; return 0; }
@@ -266,4 +266,5 @@ static void hp75_hpil_show(HWND owner) {
   }
   ShowWindow(hp75_hpil_window, SW_SHOW);
   SetForegroundWindow(hp75_hpil_window);
+  SetFocus(GetNextDlgTabItem(hp75_hpil_window, NULL, FALSE));
 }

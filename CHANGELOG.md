@@ -59,6 +59,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 
 - **Tool windows** stay in place and show the new calculator’s data when you switch calculators or open a saved state. Unsupported tools close.
 - **Fit on the web.** Hiding the toolbar gives the calculator as much room as possible while keeping the button to bring it back clear of the face.
+- **Windows keyboard controls.** Tab moves between controls and Esc closes HP-41 Modules, HP-75 Modules and HP-75 HP-IL Devices.
 - **Back Label on the web.** Switching calculators with the panel open no longer forces a fixed layout to use the previous calculator’s label size.
 - **Keep Proportions** is on by default on Windows, Linux and macOS. Your choice in the View menu in 1.0 still applies. On a Default face, hold Ctrl while resizing to reverse the setting for that drag.
 - **Resizing on Linux and macOS.** With Keep Proportions on, the calculator keeps its shape while you drag and the window fits it when you stop. Dragging the left or top edge keeps the opposite edge in place. On Linux, resizing no longer rotates the calculator by accident. Some X11 window managers also keep the border in proportion during the drag. On Wayland, a large drag can temporarily move keys offscreen.

@@ -394,7 +394,7 @@ static LRESULT CALLBACK moduleproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       PostMessageA(w, MW_OPEN_BROWSER, (WPARAM)(id - MW_CHOICE), 0);
       return 0;
     }
-    if (id == MW_CLOSE) { DestroyWindow(w); return 0; }
+    if (id == MW_CLOSE || id == IDCANCEL) { DestroyWindow(w); return 0; }
     if (id > MW_LOAD && id <= MW_LOAD + 4) { modules_load(w, id - MW_LOAD); return 0; }
     if (id > MW_REMOVE && id <= MW_REMOVE + 4) { modules_remove(w, id - MW_REMOVE); return 0; }
     if (id > MW_MOVE && id <= MW_MOVE + 4) { modules_move(w, id - MW_MOVE); return 0; }
@@ -427,4 +427,5 @@ static void modules_show(HWND owner) {
   }
   ShowWindow(module_window, SW_SHOW);
   SetForegroundWindow(module_window);
+  SetFocus(GetNextDlgTabItem(module_window, NULL, FALSE));
 }
