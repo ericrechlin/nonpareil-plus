@@ -574,7 +574,6 @@ static void replaced_prune(const char *model,HANDLE opened,const own_file *made)
 }
 /* Every write of the session's autosave. When the earlier file cannot be renamed nothing is written, and when the save
    fails it gets its name back. Nothing is written either as long as nothing was done with the new calculator. */
-static own_file session_file;   /* the session's file as it was written, or as its content was taken over */
 static void autosave_own(void) {
   char path[4096];
   memset(&session_file,0,sizeof session_file);
