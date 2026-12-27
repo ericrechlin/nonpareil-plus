@@ -2207,7 +2207,7 @@ static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD n
     }
     require(LOWORD(SendMessageA(box, DM_GETDEFID, 0, 0)) == IDYES && GetFocus() == GetDlgItem(box, IDYES), "Save is the default");
     require(GetDlgItemTextA(box, 0, close_text, sizeof close_text) > 0, "the question's text");
-    save_screen(!strcmp(scenario, "change-question-25") ? "win-change-question" :
+    save_screen(companion ? "win-companion-question" : !strcmp(scenario, "change-question-25") ? "win-change-question" :
                 !strcmp(app->kml->model, "25") ? "win-close-question" : app->kml->model, box, 0);
   }
   if (close_answer) PostMessageA(box, WM_COMMAND, MAKEWPARAM(close_answer, BN_CLICKED), (LPARAM)GetDlgItem(box, close_answer));
@@ -2276,7 +2276,14 @@ static int change_question(HWND w) {
   require(!load(w, p35) && close_asked == 1, "Auto Save On Exit saves only at the end: the question is asked");
   window_settings.flags = (window_settings.flags & ~NP_WS_EXIT_SAVE) | NP_WS_AUTOSAVE;
   close_asked = 0;
+  companion = true;
+  require(!load(w, p35) && close_asked == 1 && shows("741"), "Cancel keeps the second window's changes");
+  printf("Second window: %s\n", close_text);
+  int failures = !strstr(close_text, "another window") || !strstr(close_text, "name") || strstr(close_text, "Auto Save Files");
+  companion = false;
+  close_asked = 0;
   require(load(w, p35) && !close_asked && GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES, "Auto Save Files saves without a question");
+  if (failures) return failures;
   puts("PASS the question when the calculator changes");
   return 0;
 }
