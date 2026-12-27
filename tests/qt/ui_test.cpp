@@ -908,7 +908,7 @@ static void checkPaperQuestion(const QString &root) {
     if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + (full.isEmpty() ? "/lin-paper-question.png" : "/lin-paper-question-full.png"));
     CHECK(box->defaultButton() == box->button(QMessageBox::Cancel), "Cancel is not the default");
     const QString answer = answers.isEmpty() ? QString("Cancel") : answers.takeFirst();
-    if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
+    if (answer == "Escape") { press(box, Qt::Key_Escape, QString(), 0); return; }
     if (answer == "Try Again") unblock();
     for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
     CHECK(false, "the question has no button '%s'", qPrintable(answer));
@@ -1003,7 +1003,7 @@ static void checkCloseQuestion(const QString &root) {
     if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + shot);
     CHECK(box->defaultButton() && box->defaultButton()->text().remove('&') == "Save...", "Save is not the default");
     w->autosaveDue();   // a timer tick while the user is deciding must leave the previous snapshot alone
-    if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
+    if (answer == "Escape") { press(box, Qt::Key_Escape, QString(), 0); return; }
     for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
     CHECK(false, "the question has no button '%s'", qPrintable(answer));
     box->reject();
