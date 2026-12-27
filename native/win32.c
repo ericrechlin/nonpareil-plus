@@ -108,6 +108,8 @@ static void hold_tool(HWND w,bool hold) {
   }
   EnumChildWindows(w,hold_control,hold);
 }
+static bool asking_tool;
+static bool tool_may_close(HWND w,np_tool_edit edit);
 #include "win32_registers.h"
 static unsigned calculator_number;   /* moves on with every calculator this window opens or closes */
 static HMENU main_menu,known_menu,firmware_menu,skin_menu,variant_menu,view_menu,overlay_menu,speed_menu;
@@ -2550,6 +2552,7 @@ static LRESULT CALLBACK hpilproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     else for(int id=1;id<=3;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
     return 0;
   }
+  if(msg==WM_CLOSE&&!tool_may_close(w,NP_EDIT_HPIL))return 0;
   if (msg == WM_DESTROY) {
     KillTimer(w, 1);
     hpil_window = NULL;
@@ -2619,6 +2622,7 @@ static LRESULT CALLBACK infraredproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     else for(int id=1;id<=2;id++)SendDlgItemMessage(w,id,EM_SETMODIFY,FALSE,0);
     return 0;
   }
+  if(msg==WM_CLOSE&&!tool_may_close(w,thermal?NP_EDIT_THERMAL:NP_EDIT_INFRARED))return 0;
   if (msg == WM_DESTROY) {
     KillTimer(w, 1);
     if(thermal)thermal_window=NULL;else infrared_window=NULL;
@@ -2667,6 +2671,7 @@ static LRESULT CALLBACK serialproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
   if(!connected)MessageBoxA(w,"Cannot open serial device. Check its name, baud rate and availability.","Serial connection",MB_ICONERROR);
   return 0;
  }
+ if(msg==WM_CLOSE&&!tool_may_close(w,thermal?NP_EDIT_SERIAL:NP_EDIT_PILBOX))return 0;
  if(msg==WM_DESTROY){KillTimer(w,1);if(thermal)thermal_serial_window=NULL;else serial_window=NULL;return 0;}
  return DefWindowProc(w,msg,wp,lp);
 }
@@ -2747,6 +2752,7 @@ static LRESULT CALLBACK memoryeditproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
   SetDlgItemTextA(w,13,np_mem_status_text(status));memory_editor_refresh(w);debug_refresh();return 0;
  }
  if(msg==WM_SHOWWINDOW&&wp){memory_editor_refresh(w);return 0;}
+ if(msg==WM_CLOSE&&!tool_may_close(w,NP_EDIT_RAM))return 0;
  if(msg==WM_DESTROY)memory_edit_window=NULL;
  return DefWindowProc(w,msg,wp,lp);
 }
@@ -2818,19 +2824,97 @@ static bool tool_pending(void *context,np_tool_edit edit) {
   return false;
 }
 
+/* Only a user's Close comes through here. An approved change of calculator
+   already covered all its windows in one question. */
+static INT_PTR CALLBACK close_tool_dialog(HWND d,UINT msg,WPARAM wp,LPARAM lp) {
+  if(msg==WM_INITDIALOG) {
+    char title[256],text[400];
+    GetWindowTextA(GetWindow(d,GW_OWNER),title,sizeof title);
+    SetWindowTextA(d,"Unapplied edits");
+    SetWindowPos(d,NULL,0,0,460,168,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
+    snprintf(text,sizeof text,lp?"Apply your edits before closing %s?":"Discard your edits and close %s?",title);
+    modules_control(d,"STATIC",text,SS_EDITCONTROL|SS_NOPREFIX,16,14,416,58,0);
+    if(lp)modules_control(d,"BUTTON","Apply",WS_TABSTOP,86,80,100,28,IDYES);
+    modules_control(d,"BUTTON","Discard edits",WS_TABSTOP,194,80,130,28,IDNO);
+    HWND cancel=modules_control(d,"BUTTON","Cancel",BS_DEFPUSHBUTTON|WS_TABSTOP,332,80,96,28,IDCANCEL);
+    tool_scale(d);
+    SendMessage(d,DM_SETDEFID,IDCANCEL,0);
+    SetFocus(cancel);
+    return FALSE;
+  }
+  if(msg==WM_COMMAND&&HIWORD(wp)==BN_CLICKED&&(LOWORD(wp)==IDYES||LOWORD(wp)==IDNO||LOWORD(wp)==IDCANCEL)) {
+    EndDialog(d,LOWORD(wp));
+    return TRUE;
+  }
+  return FALSE;
+}
+
+static bool window_pending(np_tool_edit edit) {
+  return tool_pending(NULL,edit)||(edit==NP_EDIT_RAM&&tool_pending(NULL,NP_EDIT_ALPHA));
+}
+
+/* Use each window's normal validation and write path. Stop on the first
+   rejected value, leaving that and all remaining fields in the window. */
+static bool apply_tool(HWND w,np_tool_edit edit) {
+  switch(edit) {
+  case NP_EDIT_PROGRAM:return np_pm_apply_pending();
+  case NP_EDIT_STACK:
+    if(stack_panel.owner!=calculator_number)return false;
+    for(int i=0;i<STACK_ROWS;i++)if(stack_panel.stack_dirty[i]) {
+      stack_set(i);
+      if(stack_panel.stack_dirty[i])return false;
+    }
+    if(stack_panel.register_dirty)stack_set(-1);
+    if(!stack_panel.register_dirty&&matrices.dirty)matrix_set();
+    break;
+  case NP_EDIT_REGISTERS:
+    for(int i=0;i<np_rw.visible;i++)if(np_rw.slots[i].dirty) {
+      SendMessage(w,WM_COMMAND,NP_RW_APPLY_ID+i,0);
+      if(np_rw.slots[i].dirty)return false;
+    }
+    break;
+  case NP_EDIT_DEBUGGER:SendMessage(w,WM_COMMAND,DB_WRITE,0);break;
+  case NP_EDIT_RAM:
+    if(tool_pending(NULL,NP_EDIT_RAM))SendMessage(w,WM_COMMAND,4,0);
+    if(!tool_pending(NULL,NP_EDIT_RAM)&&tool_pending(NULL,NP_EDIT_ALPHA))SendMessage(w,WM_COMMAND,9,0);
+    break;
+  default:return false;
+  }
+  return !window_pending(edit);
+}
+
+static bool tool_may_close(HWND w,np_tool_edit edit) {
+  if(asking_tool)return false;
+  if(!app||!window_pending(edit))return true;
+  /* Connecting to a device is a separate action, never a side effect of Close. */
+  bool apply=!held_draft(w)&&edit<NP_EDIT_HPIL&&
+             (edit!=NP_EDIT_PROGRAM||(np_pm.ready&&!np_pm.changed_under_draft));
+  struct { DLGTEMPLATE t; WORD menu,cls,title; } tpl={{0},0,0,0};
+  tpl.t.style=DS_MODALFRAME|DS_CENTER|WS_POPUP|WS_CAPTION|WS_SYSMENU;
+  tpl.t.cx=218;tpl.t.cy=82;
+  const unsigned before=calculator_number;
+  asking_tool=true;
+  int answer=(int)DialogBoxIndirectParamA(GetModuleHandle(NULL),&tpl.t,w,close_tool_dialog,apply);
+  bool close=false;
+  if(before==calculator_number&&IsWindow(w)&&app) {
+    close=answer==IDNO||(answer==IDYES&&apply&&!held_draft(w)&&apply_tool(w,edit));
+  }
+  asking_tool=false;
+  return close&&before==calculator_number&&IsWindow(w);
+}
+
 /* Leave drafts in place until the switch actually succeeds. A canceled question
    or a bad file must leave the editor usable on the current calculator. */
 static bool tools_may_go(HWND w) {
-  static bool asking;
-  if(asking)return false;
+  if(asking_tool)return false;
   if(!app)return true;
   char message[512];WCHAR question[512];
   if(!np_tool_question(message,sizeof message,NULL,tool_pending))return true;
   MultiByteToWideChar(CP_UTF8,0,message,-1,question,ARRAYSIZE(question));
   const unsigned before=calculator_number;
-  asking=true;
+  asking_tool=true;
   int answer=MessageBoxW(w,question,L"Discard edits?",MB_OKCANCEL|MB_ICONQUESTION|MB_DEFBUTTON2);
-  asking=false;
+  asking_tool=false;
   return answer==IDOK && before==calculator_number;
 }
 

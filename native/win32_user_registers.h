@@ -713,6 +713,9 @@ static LRESULT CALLBACK user_stack_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) 
     if (held_draft(w)) return 0;
     stack_command(wp);
     return 0;
+  case WM_CLOSE:
+    if (!tool_may_close(w, NP_EDIT_STACK)) return 0;
+    break;
   case WM_DESTROY:
     free(stack_panel.report);
     free(stack_panel.register_label);

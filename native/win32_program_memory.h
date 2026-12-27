@@ -364,16 +364,16 @@ static void np_pm_updated(bool ok, int row) {
   }
   np_pm_status(np_pm.editor.message);
 }
-static void np_pm_apply(void) {
+static bool np_pm_apply(void) {
   np_app *a = np_pm_app();
-  if (!a) return;
+  if (!a || !np_pm.ready || held_draft(np_pm.window) || np_pm.changed_under_draft) return false;
   char path[MAX_PATH] = "";
   if (np_pm.editor.kind == NP_PROGMEM_NO_CATALOG) {
     char dir[MAX_PATH];
     DWORD length = GetTempPathA(sizeof dir, dir);
     if (!length || length >= sizeof dir || !GetTempFileNameA(dir, "npm", 0, path)) {
       np_pm_status("Error: Could not create a recovery snapshot.");
-      return;
+      return false;
     }
   }
   bool ok = np_editor_apply(&np_pm.editor, path);
@@ -386,6 +386,7 @@ static void np_pm_apply(void) {
   np_pm_updated(ok, -1);
   if (ok)
     SetFocus(np_pm.list);
+  return ok;
 }
 
 static bool np_pm_show_text(const char *text) {
@@ -988,9 +989,10 @@ static void np_pm_finish_inline(bool accept) {
   GetWindowTextW(field, wide, 3072);
   if (!WideCharToMultiByte(CP_UTF8, 0, wide, -1, codes, sizeof codes, NULL, NULL))
     codes[0] = 0;
-  DestroyWindow(field);
-  if (!accept || row < 0 || row >= np_pm_count() || strcmp(np_pm.model, np_pm_model()))
+  if (!accept || row < 0 || row >= np_pm_count() || strcmp(np_pm.model, np_pm_model())) {
+    DestroyWindow(field);
     return;
+  }
   const char *value = codes;
   char mnemonic[sizeof codes + 1];
   if (picker) {
@@ -1001,10 +1003,16 @@ static void np_pm_finish_inline(bool accept) {
       value = mnemonic;
     } else {
       np_pm_status("Choose an instruction from the filtered list.");
-      return;
+      value = NULL;
     }
   }
-  np_pm_updated(np_editor_edit(&np_pm.editor, "replace", row, value), row);
+  bool ok = value && np_editor_edit(&np_pm.editor, "replace", row, value);
+  if (value) np_pm_updated(ok, row);
+  if (asking_tool && !ok) {
+    np_pm.inline_edit = field;
+    np_pm.inline_picker = picker;
+    SetFocus(field);
+  } else DestroyWindow(field);
 }
 
 static LRESULT CALLBACK np_pm_cell_proc(HWND field, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR id,
@@ -1018,7 +1026,7 @@ static LRESULT CALLBACK np_pm_cell_proc(HWND field, UINT msg, WPARAM wp, LPARAM 
     SetFocus(np_pm.list);
     return 0;
   }
-  if (msg == WM_KILLFOCUS && np_pm.inline_edit == field) {
+  if (msg == WM_KILLFOCUS && !asking_tool && np_pm.inline_edit == field) {
     np_pm_finish_inline(true);
     return 0;
   }
@@ -1105,6 +1113,23 @@ static void np_pm_start_inline(int row) {
   SendMessage(field, EM_SETSEL, 0, -1);
 }
 
+static bool np_pm_apply_pending(void) {
+  if (np_pm.changed_under_draft || strcmp(np_pm.model, np_pm_model())) return false;
+  np_pm_finish_inline(true);
+  if (np_pm.inline_edit) return false;
+  if (IsWindowVisible(np_pm.listing) && SendMessageW(np_pm.listing, EM_GETMODIFY, 0, 0)) {
+    char *text = np_pm_get_text();
+    if (!text) {
+      np_pm_status("Error: Could not read the listing.");
+      return false;
+    }
+    bool converted = np_pm_import(text, true);
+    free(text);
+    if (!converted) return false;
+  }
+  return !np_editor_has_edits(&np_pm.editor) || np_pm_apply();
+}
+
 static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   if (held_draft(w) && (msg == WM_COMMAND || msg == WM_NOTIFY)) return 0;
   switch (msg) {
@@ -1144,7 +1169,7 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     }
     break;
   case WM_APP + 94:
-    if (np_pm.inline_edit == (HWND)lp && np_pm.inline_picker) np_pm_finish_inline(wp != 0);
+    if (!asking_tool && np_pm.inline_edit == (HWND)lp && np_pm.inline_picker) np_pm_finish_inline(wp != 0);
     return 0;
   case WM_GETMINMAXINFO:
     if (np_pm.mnemonic_picker) {
@@ -1221,6 +1246,9 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     }
     break;
   }
+  case WM_CLOSE:
+    if (!tool_may_close(w, NP_EDIT_PROGRAM)) return 0;
+    break;
   case WM_DESTROY:
     np_pm.inline_picker = false;
     np_pm.window = np_pm.list = np_pm.status = NULL;

@@ -6330,6 +6330,105 @@ static int debugger_draft(HWND w) {
   return 0;
 }
 
+static int tool_answer, tool_asked;
+static VOID CALLBACK tool_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD now) {
+  (void)h; (void)msg; (void)id; (void)now;
+  HWND box = FindWindowA("#32770", "Unapplied edits");
+  if (!box || !GetDlgItem(box, IDCANCEL)) return;
+  if (!tool_asked++) {
+    char label[80];
+    GetDlgItemTextA(box, IDYES, label, sizeof label);
+    require(!strcmp(label, "Apply"), "Apply offered before closing");
+    GetDlgItemTextA(box, IDNO, label, sizeof label);
+    require(!strcmp(label, "Discard edits"), "Discard edits offered before closing");
+    require(LOWORD(SendMessage(box, DM_GETDEFID, 0, 0)) == IDCANCEL &&
+            GetFocus() == GetDlgItem(box, IDCANCEL), "Cancel is the default");
+    save_screen("win-close-tool", box, 0);
+  }
+  PostMessage(box, WM_COMMAND, tool_answer, 0);
+}
+
+static void close_editor(HWND window, int answer) {
+  int before = tool_asked;
+  tool_answer = answer;
+  SendMessage(window, WM_CLOSE, 0, 0);
+  require(tool_asked - before == (answer != 0), answer ? "Close must ask about the draft" : "clean close must not ask");
+}
+
+static int close_drafts(HWND w) {
+  sim_advance(app->sim, 300000);
+  UINT_PTR timer = SetTimer(NULL, 0, 40, tool_question_timer);
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  SendMessage(np_pm.window, WM_COMMAND, NP_PM_TEXT, 0);
+  require(IsWindowVisible(np_pm.listing), "Edit as Text on HP-65");
+  SendMessageW(np_pm.listing, EM_SETSEL, 0, 0);
+  SendMessageW(np_pm.listing, EM_REPLACESEL, TRUE, (LPARAM)L"; typed\r\n");
+  close_editor(np_pm.window, IDCANCEL);
+  char text[128];
+  GetWindowTextA(np_pm.listing, text, sizeof text);
+  require(IsWindowVisible(np_pm.listing) && !strncmp(text, "; typed", 7), "Cancel keeps HP-65 text");
+  close_editor(np_pm.window, IDNO);
+  require(!np_pm.window, "Discard closes HP-65 Program Memory");
+  require(load(w, "build/all-calculators/41cx-adaptive/41cx.kml"), "open HP-41CX");
+  sim_advance(app->sim, 300000);
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  SendMessage(np_pm.window, WM_COMMAND, NP_PM_TEXT, 0);
+  require(IsWindowVisible(np_pm.listing), "Edit as Text on HP-41CX");
+  SendMessageW(np_pm.listing, EM_SETSEL, 0, -1);
+  SendMessageW(np_pm.listing, EM_REPLACESEL, TRUE, (LPARAM)L"UNFINISHED");
+  require(np_pm_has_edits(), "typed listing");
+  close_editor(np_pm.window, IDCANCEL);
+  close_editor(np_pm.window, IDYES);
+  GetWindowTextA(np_pm.listing, text, sizeof text);
+  require(IsWindowVisible(np_pm.listing) && !strcmp(text, "UNFINISHED"), "Cancel and failed Apply keep the listing");
+  SendMessageW(np_pm.listing, EM_SETSEL, 0, -1);
+  SendMessageW(np_pm.listing, EM_REPLACESEL, TRUE, (LPARAM)L"LBL \"ROW\"\r\n1\r\nEND");
+  close_editor(np_pm.window, IDYES);
+  require(!np_pm.window, "Apply closes after writing the listing");
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  require(np_pm_count() >= 2 && !strcmp(np_pm.editor.draft->row[1].mnemonic, "1"), "reopen the applied program");
+  close_editor(np_pm.window, 0);
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  SendMessage(np_pm.window, WM_COMMAND, NP_PM_TEXT, 0);
+  SendMessageW(np_pm.listing, EM_SETSEL, 0, -1);
+  SendMessageW(np_pm.listing, EM_REPLACESEL, TRUE, (LPARAM)L"LBL \"ROW\"\r\n2\r\nEND");
+  SendMessage(np_pm.window, WM_COMMAND, NP_PM_ACCEPT, 0);
+  close_editor(np_pm.window, IDNO);
+  require(!np_pm.window, "Discard closes Program Memory");
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  require(np_pm_count() >= 2 && !strcmp(np_pm.editor.draft->row[1].mnemonic, "1"), "Discard did not write the program");
+  SendMessage(w, WM_COMMAND, USER_STACK, 0);
+  refresh_user_stack();
+  stack_edit_mode(true);
+  int y = stack_row("Y");
+  require(y >= 0 && stack_panel.stack_writable[y], "Y is editable");
+  SetDlgItemTextA(user_stack_window, STACK_EDIT + y, "12.5");
+  close_editor(user_stack_window, IDCANCEL);
+  GetDlgItemTextA(user_stack_window, STACK_EDIT + y, text, sizeof text);
+  require(!strcmp(text, "12.5") && stack_panel.stack_dirty[y], "Cancel keeps Y");
+  close_editor(user_stack_window, IDYES);
+  require(!user_stack_window, "Apply closes Stack and Registers");
+  SendMessage(w, WM_COMMAND, USER_STACK, 0);
+  refresh_user_stack();
+  GetDlgItemTextA(user_stack_window, STACK_EDIT + stack_row("Y"), text, sizeof text);
+  require(strstr(text, "12.5"), "Apply wrote Y");
+  SendMessage(w, WM_COMMAND, MEMORY_EDIT, 0);
+  SetDlgItemTextA(memory_edit_window, 7, "NOTES");
+  SendDlgItemMessage(memory_edit_window, 7, EM_SETMODIFY, TRUE, 0);
+  close_editor(memory_edit_window, IDCANCEL);
+  close_editor(memory_edit_window, IDYES);
+  require(!memory_edit_window && np_mem_alpha_read(app, text) == NP_MEM_OK && !strcmp(text, "NOTES"), "Apply wrote ALPHA");
+  np_win32_registers_show(w, &app);
+  SetWindowTextA(np_rw.slots[0].edit, "123");
+  close_editor(np_rw.window, IDCANCEL);
+  require(np_rw_dirty(), "Live Registers keeps the value");
+  close_editor(np_rw.window, IDNO);
+  require(!np_rw.window, "Discard closes Live Registers");
+  KillTimer(NULL, timer);
+  puts("PASS closing Program Memory, Stack and Registers, Memory Editor and Live Registers");
+  return 0;
+}
+
 static int tool_drafts(HWND w) {
   sim_advance(app->sim,300000);
   char path[MAX_PATH], alpha[32], draft[32];
@@ -6432,6 +6531,7 @@ static const struct review_case {
   const wchar_t *arguments;
   int (*run)(HWND);
 } cases[] = {
+  {"close-drafts",L"build/all-calculators/65-adaptive/65.kml",close_drafts},
   {"firmware-draft-80",L"build/all-calculators/80-adaptive/80.kml",firmware_draft_80},
   {"board-drafts",L"build/all-calculators/25-adaptive/25.kml",board_drafts},
   {"debugger-draft",L"build/all-calculators/41cx-adaptive/41cx.kml",debugger_draft},

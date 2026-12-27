@@ -253,7 +253,7 @@ static LRESULT CALLBACK np_rw_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     /* A recycled field must never retain focus on a different register. */
     SetFocus(w);np_rw.top=top;np_rw_layout();np_rw_refresh();return 0;
   }
-  case WM_CLOSE:DestroyWindow(w);return 0;
+  case WM_CLOSE:if(tool_may_close(w,NP_EDIT_REGISTERS))DestroyWindow(w);return 0;
   case WM_DESTROY:
     KillTimer(w,1);free(np_rw.rows.rows);np_rw.rows.rows=NULL;np_rw.rows.count=0;
     free(np_rw.slots);
