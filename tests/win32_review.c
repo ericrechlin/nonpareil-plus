@@ -120,7 +120,15 @@ static int startup_notices;
 static void (*message_open)(void);
 static int blank_questions, blank_answer = IDCANCEL;
 static int replace_questions, replace_answer = IDCANCEL;
+static bool session_modules;
+static int session_answer = IDCANCEL;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
+  if (!strcmp(title,"New HP-41 session")) {
+    printf("%s\n",text);
+    session_modules = strstr(text,"modules") != NULL;
+    require((flags & MB_TYPEMASK) == (session_modules ? MB_YESNOCANCEL : MB_OKCANCEL), "session choices");
+    return session_answer;
+  }
   if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
   if (message_open) message_open();
@@ -5299,6 +5307,20 @@ static int file_menu_41(HWND w) {
   }
   require(session, "New HP-41 Session stays");
   menu_shot(w, file, "file-menu-41cx");
+  sim_advance(app->sim,300000);
+  unsigned char program[] = {0xc0,0,0xf2,0,'P',0x11,0xc0,0,0x0d};
+  require(np_hp41_import_raw_bytes(app,program,sizeof program), "load P");
+  SendMessage(w,WM_COMMAND,HP41_NEW,0);
+  require(!session_modules && np_hp41_has_global_label(app,"P"), "empty ports, Cancel keeps P");
+  session_answer = IDOK;
+  SendMessage(w,WM_COMMAND,HP41_NEW,0);
+  sim_advance(app->sim,300000);
+  require(!np_hp41_has_global_label(app,"P"), "OK clears P");
+  char why[256];
+  require(np_module_install(app,"build/all-calculators/modules/WAND.MOD",1,why,sizeof why),why);
+  session_answer = IDNO;
+  SendMessage(w,WM_COMMAND,HP41_NEW,0);
+  require(session_modules && sim_get_next_module(app->sim,NULL), "No keeps the module");
   puts("PASS File menu without the HP-41 program items");
   return 0;
 }
