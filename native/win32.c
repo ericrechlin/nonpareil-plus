@@ -1029,10 +1029,12 @@ static void end_buffer(HDC target,HDC buffer,RECT r,HBITMAP bitmap,HGDIOBJ old) 
   BitBlt(target,0,0,r.right,r.bottom,buffer,0,0,SRCCOPY);
   SelectObject(buffer,old);DeleteObject(bitmap);DeleteDC(buffer);
 }
+static const char hp65_card_open_filter[] =
+    "HP-65 program card (*.prog; *.txt; *.dat)\0*.prog;*.txt;*.dat\0"
+    "Magnetic card (*.xml)\0*.xml\0All files\0*.*\0\0";
 static const char *card_open_filter(void) {
   return app && app->kml && strcmp(app->kml->model, "65") == 0
-             ? "HP-65 program card (*.prog; *.txt; *.dat)\0*.prog;*.txt;*.dat\0"
-               "Magnetic card (*.xml)\0*.xml\0All files\0*.*\0\0"
+             ? hp65_card_open_filter
              : "Magnetic card (*.xml)\0*.xml\0All files\0*.*\0\0";
 }
 static bool card_returned(void) {
@@ -1071,8 +1073,24 @@ static bool choose(HWND w, char *path, bool save, const char *filter) {
     if (strstr(filter, pattern))
       o.lpstrDefExt = extensions[i];
   }
+  /* Wine checks OFN_FILEMUSTEXIST before adding .prog. Check the resulting
+     filename here instead, before Insert Card can change anything. */
+  bool program_card = !save && filter == hp65_card_open_filter;
+  if (program_card) {
+    o.lpstrDefExt = "prog";
+    o.Flags &= ~OFN_FILEMUSTEXIST;
+  }
   const unsigned asked = calculator_number;
-  return (save ? GetSaveFileNameA(&o) : GetOpenFileNameA(&o)) && asked == calculator_number;
+  if (!(save ? GetSaveFileNameA(&o) : GetOpenFileNameA(&o)) || asked != calculator_number)
+    return false;
+  if (program_card) {
+    DWORD attributes = GetFileAttributesA(path);
+    if (attributes == INVALID_FILE_ATTRIBUTES || (attributes & FILE_ATTRIBUTE_DIRECTORY)) {
+      MessageBoxA(w, "Cannot find the card file. Check the name and try again.", "Insert Card", MB_ICONERROR);
+      return false;
+    }
+  }
+  return true;
 }
 /* File > Save State As, and Save in the question at close. path: the name offered, may be "". False: not saved. */
 static bool state_save_as(HWND w,char *path) {

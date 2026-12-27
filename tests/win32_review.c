@@ -88,8 +88,14 @@ static int paper_text_notices;
    open dialog returns and answers the layout question. */
 static char rom_question[1200], rom_refusal[600], rom_open_path[MAX_PATH];
 static char state_open_path[MAX_PATH];
+static bool card_default;
+static bool hp75_defaults;
+static const char *load_default, *dos_default;
 static int rom_questions, rom_answer = IDCANCEL, rom_opens;
 static BOOL WINAPI choose_open(OPENFILENAMEA *dialog) {
+  if (hp75_defaults) { load_default = dialog->lpstrDefExt; return FALSE; }
+  if (!strcmp(scenario,"blank-card"))
+    card_default = dialog->lpstrDefExt && !strcmp(dialog->lpstrDefExt,"prog") && !(dialog->Flags & OFN_FILEMUSTEXIST);
   if (live_open) live_switch();
   if (*state_open_path) { strcpy(dialog->lpstrFile, state_open_path); return TRUE; }   /* File > Open State */
   if (!*rom_open_path) { fprintf(stderr, "Unexpected open dialog\n"); exit(2); }
@@ -145,6 +151,8 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     replace_questions++;
     return replace_answer;
   }
+  if (!strcmp(scenario, "blank-card") && !strcmp(title, "Insert Card") && strstr(text, "Cannot find"))
+    return IDOK;
   if (!strcmp(scenario, "blank-card") && !strcmp(title, "Blank card")) {
     require((flags & MB_TYPEMASK) == MB_OKCANCEL && (flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel by default");
     require(strstr(text, "RUN") && strstr(text, "erase") && strstr(text, "W/PRGM") && strstr(text, "record"), text);
@@ -250,6 +258,7 @@ static int export_dialogs;
 static BOOL WINAPI choose_export(OPENFILENAMEA *dialog) {
   export_dialogs++;
   if (export_cancelled) return FALSE;
+  if (hp75_defaults) { dos_default = dialog->lpstrDefExt; return FALSE; }
   require(*export_path && strlen(export_path) < dialog->nMaxFile, "test export destination");
   strcpy(dialog->lpstrFile,export_path);
   return TRUE;
@@ -3489,8 +3498,11 @@ static int blank_card(HWND w) {
   require(blank_questions == 1 && !np_card_band(app), "Insert Blank Card must ask before erasing the program");
   SendMessage(w, WM_COMMAND, CARD_OPEN, 0);
   DeleteFileA(state_open_path);
+  char path[4096]="";
+  require(!choose(w,path,false,card_open_filter()), "reject a missing card file");
   *state_open_path = 0;
   require(blank_questions == 2 && !np_card_band(app), "opening a blank file must ask too");
+  require(card_default, "Insert Card defaults to .prog before checking that the file exists");
   require(np_hp65_card_text(app, &copy) && !strcmp(copy, program), "Cancel keeps the program");
   free(copy);
   sim_set_switch(app->sim, 1, 1);
@@ -5500,6 +5512,14 @@ static int tools_case(HWND w) {
     np_hp75_set_hpil(app, &h);
     SendMessage(w, WM_COMMAND, HP75_HPIL, 0);
     require(IsWindow(hp75_hpil_window), "the HP-75 HP-IL Devices window opens");
+    hp75_defaults = true;
+    hp75_load_choose(w);
+    hp75_hpil_command(hp75_hpil_window, HP75IL_DOS_OUT_CHOOSE);
+    hp75_defaults = false;
+    printf("HP-75 default extensions: Load Program %s, DOSLINK output %s\n",
+           load_default ? load_default : "-", dos_default ? dos_default : "-");
+    require(load_default && !strcmp(load_default,"dat") && dos_default && !strcmp(dos_default,"dat"),
+            "HP-75 file defaults stay .dat");
     GetDlgItemTextA(hp75_hpil_window, HP75IL_DRIVE_ABOUT + 1, about, sizeof about);
     require(strstr(about, "128 KB") != NULL, "HDRIVE2 shows its cassette");
     require(IsDlgButtonChecked(hp75_hpil_window, HP75IL_DRIVE2_ON) == BST_CHECKED, "HDRIVE2 is on the loop");

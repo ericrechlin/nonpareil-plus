@@ -48,6 +48,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Save Returned Card on Windows** stays grayed out until the reader has a completed card. Showing a label alone does not make a card available to save.
 - **Read Card on the HP-41.** On Windows, Linux, macOS and Android, you can read a `.raw` program card without installing a reader module. As on the HP 82104A, the program ends at the permanent `.END.`. If the last program has no END of its own, **Read Card** warns you before replacing it. To keep it, cancel and press **GTO . .** first, or use **Import** in Program Memory to add the program. A truncated card or one with no steps leaves memory unchanged.
 - **Program card updates.** Program Memory and the Wand’s **My programs** list update as soon as a card is read. Export uses the new program’s name. Unapplied listing edits stay in the editor.
+- **Insert Card on Windows.** You can leave off the .prog extension when opening an HP-65 card.
 - **HP-41 program endings.** Importing a program no longer overwrites the last byte of a preceding GTO. A program without an END of its own now appears in the program list, Write Card and Export even when its last step is a GTO or text.
 - **HP-41 listings.** After a program runs, Program Memory and its text export still show GTO and XEQ with their labels. For example, you’ll see `GTO 01` instead of `BYTES B2 50`. The instructions in memory are unchanged.
 - **HP-41 Modules on Windows.** Each port’s list opens wide enough to read the full module names.
