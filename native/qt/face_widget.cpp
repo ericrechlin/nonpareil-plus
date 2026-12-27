@@ -112,8 +112,17 @@ void FaceWidget::fitToWidget(bool followDesign) {
     auto *win = qobject_cast<MainWindow *>(window());
     const char heldLock = npq_orientation_lock(app_);
     if (letterbox_ && !heldLock && win && win->shapeTurnsFace() && npq_has_two_orientations(app_)) {
-      npq_fit(app_, int(std::lround(width() * ratio())), int(std::lround(height() * ratio())));
-      int dw = 0, dh = 0;
+      // The two designs need not be quarter turns of one another (e.g. DM Style).
+      const auto area = [this](int w, int h) {
+        const QSizeF fit = QSizeF(w, h).scaled(size(), Qt::KeepAspectRatio);
+        return fit.width() * fit.height();
+      };
+      int dw, dh, aw, ah;
+      if (npq_shown_design_size(app_, &dw, &dh) && npq_alt_design_size(app_, &aw, &ah) && area(aw, ah) > area(dw, dh)) {
+        npq_set_orientation_lock(app_, npq_shown_orientation(app_) == 'P' ? 'L' : 'P');
+        npq_fit(app_, int(std::lround(width() * ratio())), int(std::lround(height() * ratio())));
+        npq_set_orientation_lock(app_, 0);
+      }
       if (npq_shown_design_size(app_, &dw, &dh)) { designWidth_ = dw; designHeight_ = dh; }
     }
     const bool holdShown = win && win->proportionsHeld() && !allowOrientationTurn_ && npq_has_two_orientations(app_) && !heldLock;
