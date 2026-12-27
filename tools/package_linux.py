@@ -138,7 +138,7 @@ def payload(exe, calculators, source=ROOT):
     files = {PROGRAM: exe, **user_documents(source)}
     files.update(app_notices('linux', source))
     files.update(qt_notices())
-    files.update({str(k): v for k, v in runtime_files(calculators, required).items()})
+    files.update(runtime_files(calculators, required, target='linux'))
     for prefix, folder, relatives in (('cards/', 'cards', pacs), ('programs/', 'programs', programs),
                                       ('overlays/', 'overlays', overlays)):
         for relative in relatives:

@@ -45,6 +45,7 @@ static np_resample_cache face_scale_cache,paper_scale_cache;
 #include "flag_info.h"
 #include "dis_dialect.h"
 static void debug_refresh(void);
+static void card_tools_changed(void);
 static void db_calculator_changed(void);
 static void pd_calculator_changed(void);
 static void capabilities_menu(HWND w);
@@ -1652,20 +1653,18 @@ static void recent_open(HWND w,const char *entry) {
 }
 
 /* Dialect preference lives in Settings; architecture fallback is shared-core policy. */
-/* File > Firmware (the Q2; it stays in the File menu): the open
-   model's firmware, the running one checked; one entry for a model with a
-   single firmware. */
+/* File takes the list once. The submenu and its commands use the same names. */
+static int firmware_choices;
 static void firmware_refresh(void) {
   while(GetMenuItemCount(firmware_menu)>0)DeleteMenu(firmware_menu,0,MF_BYPOSITION);
-  int n=app?np_firmware_count(app):0;
-  if(n<2) {AppendMenuA(firmware_menu,MF_STRING|MF_GRAYED,FIRMWARE_ITEM,"This calculator has one firmware");return;}
+  if(!app)return;
   const char *now=np_firmware_current(app);
-  for(int i=0;i<n;i++)
+  for(int i=0;i<firmware_choices;i++)
     AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_ITEM,np_firmware_label(app,i));
   /* Panamatik's calculators can be kept from sleeping; one
      setting for all of them, offered while one runs. */
   if(np_lp_present(app->sim)) {
-    AppendMenuA(firmware_menu,MF_SEPARATOR,0,NULL);
+    if(firmware_choices)AppendMenuA(firmware_menu,MF_SEPARATOR,0,NULL);
     AppendMenuA(firmware_menu,MF_STRING|(np_lp_keep_awake()?MF_CHECKED:0),LP_NO_SLEEP,"Disable Sleep Mode");
     /* The default face shows the keys of the calculator picked on the firmware's menu. */
     AppendMenuA(firmware_menu,MF_STRING|(np_lp_guise()?MF_CHECKED:0),LP_GUISE,"Show Panamatik Calculator's Keys");
@@ -2754,6 +2753,16 @@ static LRESULT CALLBACK memoryeditproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
 }
 #include "win32_modules.h"
 #include "win32_wand.h"
+/* Synchronous reads must reach the open tools before the next command,
+   including Export. The HP-67/97 can finish later, on a timer tick. */
+static void card_tools_changed(void) {
+  if (!app) return;
+  if (np_pm.window && app->programs_read != np_pm.programs_read) np_pm_memory_changed();
+  if (wand_window) wand_fill();
+  if (memory_edit_window) memory_editor_refresh(memory_edit_window);
+  if (np_rw.window) np_rw_refresh();
+  debug_refresh();
+}
 #include "win32_hp75_modules.h"
 #include "win32_hp75_hpil.h"
 #include "win32_hp75_load.h"
@@ -3023,7 +3032,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     double sx=app?r.right/(double)base_width():1;
     double sy=app?(r.bottom-(int)wp)/(double)base_height():1;
     if((int)wp!=np_cl_strip_height())fit_scale(w,sx<sy?sx:sy);
-    last_tick=GetTickCount64();debug_refresh();return 0;
+    last_tick=GetTickCount64();card_tools_changed();return 0;
   }
   case WM_ERASEBKGND:return 1;
   case WM_NCCALCSIZE:
@@ -3168,7 +3177,6 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     /* Read Card and Write Card move a program card's contents (.raw) in and out
        of program memory directly, so they work on any HP-41, with or without the 82104A
        (147 had grayed Read Card without it). */
-    /* Firmware discovers custom files only when its submenu opens. */
     {
       int variants=appearance_variant_count(current_pack());
       HMENU top=np_main_menu(w);
@@ -3176,7 +3184,13 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         HMENU parent=GetSubMenu(top,m);
         for(int i=0;parent&&i<GetMenuItemCount(parent);i++) {
           HMENU sub=GetSubMenu(parent,i);
-          if(sub==firmware_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(app?MF_ENABLED:MF_GRAYED));
+          if(sub==firmware_menu && parent==(HMENU)wp) {
+            firmware_choices=app?np_firmware_count(app):0;
+            if(firmware_choices==1 && !strcmp(np_firmware_current(app),np_firmware_name(app,0)))
+              firmware_choices=0;
+            bool enabled=firmware_choices || (app && np_lp_present(app->sim));
+            EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(enabled?MF_ENABLED:MF_GRAYED));
+          }
           if(sub==variant_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(variants>0?MF_ENABLED:MF_GRAYED));
         }
       }
@@ -3888,20 +3902,23 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       np_win32_program_memory_show(w,&app,ui_font,210,160);
       break;
     case CARD_OPEN:
-      if (app && choose(w, path, false, card_open_filter())) {
+      if (app && choose(w, path, false, card_open_filter()) && np_cl_confirm_card(w,&app,path)) {
         np_cl_clear_active();
         if(!np_card_insert(app, path, false, false))
         MessageBoxA(w,
                     "Cannot insert card. Check format, reader availability, "
                     "and whether a card is already in use.",
                     "Card reader", MB_ICONERROR);
+        else card_tools_changed();
       }
       break;
     case CARD_NEW:
+      if (app && !np_card_band(app) && !np_cl_confirm_card(w,&app,NULL)) break;
       np_cl_clear_active();
       if (app && !(np_card_band(app) ? np_card_remove(app) : np_card_insert(app, NULL, true, false)))
         MessageBoxA(w, "Card reader unavailable or busy.", "Card reader",
                     MB_ICONERROR);
+      else card_tools_changed();
       break;
     case CARD_RECORD:
       if (!np_card_record(app)) MessageBoxA(w,"Set W/PRGM and use a writable card with the reader idle.","Write to Card",MB_OK);

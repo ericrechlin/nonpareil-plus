@@ -578,6 +578,15 @@ static bool whole_card(const uint8_t *code, size_t len, size_t program) {
       return false;
   return step;
 }
+const char *np_hp41_card_warning(np_app *a) {
+  if (!(np_capabilities(a) & NP_CAP_HP41) || user_program_runs(a)) return NULL;
+  uint8_t code[8192];
+  bool open;
+  read_code_open(a, code, true, &open);
+  return open ? "The last program has no END. Reading a card will replace it. "
+                "To keep it, cancel and press GTO . . first.\n\nContinue?" : NULL;
+}
+
 bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info) {
   uint8_t code[8192];
   size_t len = read_program_file(path, code, NULL, 0);
@@ -603,7 +612,9 @@ bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info) {
     }
     free(r);
   }
-  return info->missing_registers <= 0 && import_raw_bytes(a, code, len, true, true, replace);
+  if (info->missing_registers > 0 || !import_raw_bytes(a, code, len, true, true, replace)) return false;
+  a->programs_read++;
+  return true;
 }
 static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
                         bool closed_previous, bool replace_last) {

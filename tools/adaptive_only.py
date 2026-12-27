@@ -73,7 +73,7 @@ def check_shipped(names, prefix='faceplates/', variants=frozenset()):
 
 
 def shipped_json(document):
-    """The packaged models.json bytes (the same in every package and the APK)."""
+    """The full adaptive catalog, before runtime layout and platform packaging."""
     return (json.dumps(shipped_models(document), indent=2) + '\n').encode()
 
 

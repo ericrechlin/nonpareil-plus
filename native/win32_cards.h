@@ -54,6 +54,14 @@ static void np_cl_free_pictures(void) {
   np_card_vector_free(&np_cl.drawn);np_cl.has_drawn=false;
 }
 static np_app *np_cl_app(void) {return np_cl.app?*np_cl.app:NULL;}
+static bool np_cl_confirm_card(HWND w,np_app **current,const char *path) {
+  np_app *a=*current;
+  const char *warning=np_card_erase_warning(a,path);
+  if(!warning)return true;
+  sim_t *sim=a->sim;
+  return MessageBoxA(w,warning,"Blank card",MB_OKCANCEL|MB_ICONWARNING|MB_DEFBUTTON2)==IDOK &&
+         a==*current && sim==a->sim;
+}
 static void np_cl_wide(const char *s,WCHAR *out,int size) {
   if(!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,s,-1,out,size))out[0]=0;
 }
@@ -903,6 +911,7 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         bool confirmed=MessageBoxW(w,text,caption,MB_OKCANCEL|MB_ICONQUESTION)==IDOK;
         if(!confirmed||owner!=calculator_number||app!=np_cl_app()||selected!=np_cl.selected_library||index!=np_cl.selected_index||
            (held&&held!=np_cl.validation)) {np_cl_validation_release(held);return 0;}
+        int old_strip=np_cl_strip_height();
         bool loaded=hp41?np_card_hp41_load(app,library,index,bundled,proof,ticket,detail,sizeof detail):
                          np_card_translation_load(app,library,index,bundled,ticket,detail,sizeof detail);
         np_cl_validation_release(held);
@@ -910,6 +919,7 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
           np_cl_clear_active();
           if (np_card_band(app)) np_cl_bind_slot(app);
           InvalidateRect(np_cl.owner,NULL,FALSE);
+          SendMessage(np_cl.owner,WM_APP+41,(WPARAM)old_strip,0);
         }
         np_cl_status(detail);
         return 0;
@@ -931,6 +941,13 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
            !np_card_preview_hp41(a,library,index,current,sizeof current)||strcmp(preview,current)){
           np_cl_status("Calculator memory or modules changed. Select the card again.");return 0;
         }
+      } else {
+        int selected=np_cl.selected_library,index=np_cl.selected_index;
+        np_card_library *library=np_cl.libraries[selected];
+        char path[4200];
+        if(np_card_data_path(library,index,path,sizeof path) &&
+           (!np_cl_confirm_card(w,np_cl.app,path) || selected!=np_cl.selected_library ||
+            index!=np_cl.selected_index || library!=np_cl.libraries[selected]))return 0;
       }
       np_release(np_cl_app());
       int old_strip=np_cl_strip_height();bool running=sim_running(np_cl_app()->sim);

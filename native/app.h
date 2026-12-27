@@ -552,6 +552,9 @@ bool np_paper_save(np_app *a, const char *path);
 bool np_paper_png(const np_app *a, bool blue, unsigned char **png, size_t *size);
 bool np_paper_save_png(np_app *a, const char *path, bool blue);
 #endif
+/* Ask before feeding a blank card in RUN. NULL path means new media.
+   Returns a static message or NULL, without touching the reader or program. */
+const char *np_card_erase_warning(np_app *a, const char *path);
 bool np_card_insert(np_app *a, const char *path, bool blank, bool protect);
 const char *np_card_slot_field(const np_app *a, unsigned field);
 /* The card the band shows: the shown card, else the reader's,

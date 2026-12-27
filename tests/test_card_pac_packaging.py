@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Runtime ZIP/APK path and completeness checks; no emulator/toolchain required."""
+import hashlib
 import json
 from pathlib import Path
 import os
@@ -281,6 +282,7 @@ class CardPackagingTest(unittest.TestCase):
         with zipfile.ZipFile(dist / asset_names(self.source)['source']) as archive:
             names = set(archive.namelist())
         self.assertLessEqual({'nonpareil-plus/' + n for n in docs}, names)
+        self.assertNotIn('nonpareil-plus/LICENSES/logo_code.gif', names)
         self.assertNotIn('nonpareil-plus/doc/native/evidence/release-0.67/run.log', names)
         self.assertIn('nonpareil-plus/nui/stock-art-omitted.txt', names)
         vendor = 'nonpareil-plus/third_party/libxml2/'
@@ -308,6 +310,9 @@ class CardPackagingTest(unittest.TestCase):
             self.assertTrue((dist / names[kind]).is_file(), names[kind])
         self.assertFalse((dist / 'nonpareil-plus-win64.zip').exists())
         manifest = (dist / 'SHA256SUMS').read_text().splitlines()
+        for line in manifest:
+            digest, name = line.split('  ', 1)
+            self.assertEqual(hashlib.sha256((dist / name).read_bytes()).hexdigest(), digest)
         self.assertEqual(sorted(line.split('  ')[1] for line in manifest),
                          sorted(names.values()))
         native_package(self.build, self.assets, self.apk, dist, self.source, include_source=False)

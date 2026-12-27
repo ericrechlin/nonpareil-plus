@@ -45,7 +45,7 @@ def win64_files(windows_build, calculators, source, required, pacs, programs, ov
     files = {'nonpareil.exe': windows_build / 'nonpareil.exe'}
     files.update(user_documents(source))
     files.update(app_notices("windows", source))
-    files.update(runtime_files(calculators, required))
+    files.update(runtime_files(calculators, required, target='windows'))
     for relative in pacs:
         files['cards/' + relative.as_posix()] = calculators.parent / 'cards' / relative
     # The Program Library; nonpareil.exe looks for programs/library.xml beside itself.

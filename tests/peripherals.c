@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "app.h"
 #include "paper_render.h"
-#include "crc.h"
+#include "magcard.h"
 #include "arch.h"
 #include "digit_ops.h"
 #include "proc_int.h"
@@ -25,6 +25,7 @@ int main(int argc, char **argv) {
   sim_advance(a->sim, 100000);
   if (a->card_chip) {
     int program_switch = !strcmp(a->kml->model, "67") ? 1 : 2;
+    CHECK(!np_card_erase_warning(a, NULL));
     sim_set_switch(a->sim, program_switch, 0);
     sim_advance(a->sim, 10000);
     CHECK(np_card_insert(a, NULL, true, false));
@@ -34,17 +35,48 @@ int main(int argc, char **argv) {
       sim_advance(a->sim, 10000);
     CHECK(!a->card_busy);
     CHECK(a->card_completed == 1);
+    CHECK(a->programs_read == 0);
     CHECK(((crc_card_side_t *)a->card)->dirty);
     sim_set_switch(a->sim, program_switch, 1);
     sim_advance(a->sim, 10000);
     CHECK(np_card_save(a, "test-card.xml"));
+    /* An empty program recorded by the ROM is a single track (3).
+       Reopening it clears both blocks of 112 program steps. */
+    uint64_t one = 1, word;
+    CHECK(sim_write_ram(a->sim, 0x2f, &one) && sim_write_ram(a->sim, 0x10, &one));
+    CHECK(np_card_erase_warning(a, "test-card.xml"));
+    CHECK(sim_read_ram(a->sim, 0x2f, &word) && word == one);
     CHECK(np_card_insert(a, "test-card.xml", false, true));
     for (int i = 0; i < 100 && a->card_busy; i++)
       sim_advance(a->sim, 10000);
     CHECK(!a->card_busy);
     CHECK(((crc_card_side_t *)a->card)->write_protect);
+    CHECK(a->programs_read == 1);
+    CHECK(sim_read_ram(a->sim, 0x2f, &word) && !word);
+    CHECK(sim_read_ram(a->sim, 0x10, &word) && !word);
+    CHECK(!np_card_erase_warning(a, "test-card.xml"));
     remove("test-card.xml");
     sim_advance(a->sim, 20000);
+    /* A completely unrecorded card has header zero. The ROM handles
+       that as track 4, leaving the first 112 steps alone. */
+    crc_card_side_t blank = {0};
+    CHECK(np_magcard_write("zero-card.xml", &blank));
+    CHECK(sim_write_ram(a->sim, 0x2f, &one));
+    CHECK(!np_card_erase_warning(a, NULL) && !np_card_erase_warning(a, "zero-card.xml"));
+    CHECK(sim_write_ram(a->sim, 0x10, &one));
+    CHECK(np_card_erase_warning(a, NULL) && np_card_erase_warning(a, "zero-card.xml"));
+    sim_set_switch(a->sim, program_switch, 0);
+    CHECK(!np_card_erase_warning(a, NULL) && !np_card_erase_warning(a, "zero-card.xml"));
+    sim_set_switch(a->sim, program_switch, 1);
+    CHECK(np_card_insert(a, "zero-card.xml", false, false));
+    for (int i = 0; i < 100 && a->card_busy; i++)
+      sim_advance(a->sim, 10000);
+    CHECK(!a->card_busy);
+    CHECK(a->programs_read == 2);
+    CHECK(sim_read_ram(a->sim, 0x2f, &word) && word == one);
+    CHECK(sim_read_ram(a->sim, 0x10, &word) && !word);
+    remove("zero-card.xml");
+    printf("PASS HP-%s blank media clears 113-224, recorded empty program clears 1-224\n", a->kml->model);
     CHECK(np_card_insert(a, NULL, true, false));
     sim_reset(a->sim);
     CHECK(!a->card_busy);

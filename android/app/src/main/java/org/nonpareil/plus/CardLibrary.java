@@ -313,8 +313,10 @@ private void fillPane(){
        return;
       }
       if(hp65){
-       if(MainActivity.libraryHp41Load(handle,entry.collection.handle,entry.index,entry.collection.bundled,proof,ticket))
+       if(MainActivity.libraryHp41Load(handle,entry.collection.handle,entry.index,entry.collection.bundled,proof,ticket)){
         clearActive(model);
+        activity.cardChanged();
+       }
        activity.cardMessage(MainActivity.libraryMessage());
       }else load(entry,model);
      }).show();
@@ -372,7 +374,14 @@ private void fillPane(){
    return;
   }
   about.setText(e.fields[4]);
-  dialog.setPositiveButton("Load card",(d,w)->{finishList.run();load(e,model);})
+  dialog.setPositiveButton("Load card",(d,w)->{
+    if(!collections.contains(e.collection))return;
+    String path=MainActivity.libraryDataPath(e.collection.handle,e.index);
+    activity.confirmCard(path,()->{
+     if(!collections.contains(e.collection))return;
+     finishList.run();load(e,model);
+    });
+   })
    .setNeutralButton("Show",(d,w)->{finishList.run();activity.showLibraryCard(e.collection.handle,e.index,model);})
    .show();
  }

@@ -67,7 +67,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505715; }
+int npw_bridge_abi(void) { return 0x4e505717; }
 
 static char open_bridge_error[640];
 
@@ -1931,6 +1931,12 @@ int npw_lod_export(const char *path) { return np_hp41_export_lod(app, path); }
 /* ---- Magnetic cards -------------------------------------------------- */
 
 EMSCRIPTEN_KEEPALIVE
+const char *npw_card_erase_warning(const char *path) {
+  const char *warning = np_card_erase_warning(app, path);
+  return warning ? warning : "";
+}
+
+EMSCRIPTEN_KEEPALIVE
 int npw_card_insert(const char *path, int blank, int protect) {
   return np_card_insert(app, path, blank != 0, protect != 0);
 }
@@ -1962,6 +1968,8 @@ int npw_card_save(const char *path) { return np_card_save(app, path); }
  * frontend polls it to refresh card UI state. */
 EMSCRIPTEN_KEEPALIVE
 unsigned npw_card_completed(void) { return app ? app->card_completed : 0; }
+EMSCRIPTEN_KEEPALIVE
+unsigned npw_programs_read(void) { return app ? app->programs_read : 0; }
 
 /* Library handles are checked integers, never caller-supplied C pointers.
  * Catalogs outlive calculator switches; the page owns their staged files. */

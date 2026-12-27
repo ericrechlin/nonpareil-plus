@@ -432,6 +432,46 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   npq::settings().setValue("proportions", false);
 }
 
+// While the size changes the last picture is stretched, and the keys are where it shows them; then the face is drawn for the size it ended
+// with. Also where one drawing takes longer than the time between two sizes of a drag (a large window on a screen of a high scale).
+static void checkStretchedResize(const QString &root, const QString &adaptive) {
+  npq::settings().setValue("proportions", false);
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(adaptive);
+  w.setCtrlForTest(0);
+  npq::FaceWidget *face = w.face();
+  npq_app *a = face->app();
+  QElapsedTimer t;
+  const auto settle = [&](int ms) { t.restart(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
+  double ratio = 1;
+  const auto sharp = [&] { return std::abs(npq_width(a) - face->width() * ratio) < 1 && std::abs(npq_height(a) - face->height() * ratio) < 1; };
+  w.resize(700, 480);
+  for (qint64 took = 0; took < 110 && ratio < 16; ) {   // until a drawing takes longer than the 80 ms that a drag's sizes are apart
+    ratio *= 1.5;
+    settle(400);
+    face->setRatioForTest(ratio);
+    t.restart();
+    face->refresh();
+    took = t.elapsed();
+  }
+  settle(400);
+  w.resize(720, 490);
+  CHECK(sharp(), "the first size of a drag: the face is %dx%d for %dx%d", npq_width(a), npq_height(a), face->width(), face->height());
+  const int drawn = npq_width(a);
+  for (int i = 1; i <= 5; i++) w.resize(720 + 20 * i, 490 + 6 * i);
+  CHECK(npq_width(a) == drawn && !sharp(), "a face that is slow to draw (scale %.1f) was drawn again while the size changed", ratio);
+  int xs[256], ys[256], off = 0;
+  const int keys = npq_key_centers(a, xs, ys, 256);
+  for (int i = 0; i < keys; i++) {
+    const QPoint at = face->coreAt(QPointF((xs[i] + .5) * face->width() / npq_width(a), (ys[i] + .5) * face->height() / npq_height(a)));
+    if (std::abs(at.x() - xs[i]) > 1 || std::abs(at.y() - ys[i]) > 1) off++;
+  }
+  CHECK(keys > 0 && !off, "stretched, %d of %d keys are not where the picture shows them", off, keys);
+  settle(1500);
+  CHECK(sharp(), "after a drag the face is %dx%d for %dx%d at scale %.1f", npq_width(a), npq_height(a), face->width(), face->height(), ratio);
+}
+
 // Linux test 7 feedback on the window: the Search label, Rotate offered only where the face turns, the zoom a variant keeps, the zoom list
 // with a size between its steps, the menu bar hiding without stretching the face, and maximizing with Keep Proportions on.
 // ---- The window's shape (where transparency cannot show, the window is cut to the face, but only when the face is the whole window) ----
@@ -3917,6 +3957,53 @@ static void checkResetStays(const QString &root) {
   m.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
 }
 
+static void checkFirmwareMenu(const QString &root) {
+  QTemporaryDir folder;
+  CHECK(folder.isValid(), "temporary firmware folder");
+  if (!folder.isValid()) return;
+  for (const QString model : {"10c", "25c"}) {
+    QDir source(root + "/" + model + "-adaptive");
+    for (const QString &name : source.entryList(QDir::Files))
+      CHECK(QFile::copy(source.filePath(name), folder.filePath(name)), "copy %s", qPrintable(name));
+    npq::MainWindow w(root);
+    w.show();
+    if (!w.openDocument(folder.filePath(model + ".kml"))) { CHECK(false, "open firmware fixture"); return; }
+    QMenu *file = w.menu("File");
+    QAction *item = w.action("Firmware");
+    if (!file || !item || !item->menu()) { CHECK(false, "missing File > Firmware"); return; }
+    auto open = [&] {
+      emit file->aboutToShow();
+      return item->isEnabled();
+    };
+    if (model == "10c") {
+      CHECK(!open(), "Firmware enabled without an alternative");
+      QString copy = folder.filePath("10c-test.ncd");
+      CHECK(QFile::copy(folder.filePath("10c.ncd"), copy), "copy 10C firmware");
+      CHECK(open(), "File missed an added 10C firmware");
+      CHECK(QFile::remove(copy), "remove firmware while File is open");
+      emit item->menu()->aboutToShow();
+      CHECK(item->menu()->actions().size() == 2 && item->menu()->actions().last()->text() == "10c-test",
+            "own firmware missing from submenu");
+      CHECK(!open(), "File missed a removed 10C firmware");
+      CHECK(QFile::copy(folder.filePath("10c.ncd"), copy) && open(), "restore own firmware");
+      CHECK(npq_firmware_select(w.face()->app(), "10c-test"), "run own firmware");
+      CHECK(QFile::remove(copy) && open(), "cannot return to the original firmware");
+      emit item->menu()->aboutToShow();
+      CHECK(item->menu()->actions().size() == 1 && item->menu()->actions().first()->text() == "10c",
+            "original firmware missing");
+      w.chooseFirmware("10c", false);
+      CHECK(!open(), "Firmware enabled after switching back");
+    } else {
+      CHECK(npq_firmware_select(w.face()->app(), "25c-lp"), "start LP board");
+      CHECK(QFile::remove(folder.filePath("25c.ncd")), "remove alternate firmware");
+      CHECK(open(), "Firmware disabled while Low Power settings apply");
+      emit item->menu()->aboutToShow();
+      CHECK(w.action("Disable Sleep Mode") && w.action("Show Panamatik Calculator's Keys"), "missing LP settings");
+    }
+    for (const QString &name : QDir(folder.path()).entryList(QDir::Files)) QFile::remove(folder.filePath(name));
+  }
+}
+
 static void checkFirmwareSaves(const QString &root) {
   const auto read = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
   {   // The LP board can run an HP-25 or an HP-27. Its files still belong to the HP-25C.
@@ -4089,6 +4176,103 @@ static void checkTypedTextKept(const QString &root) {
   g_expectSettings = false;
 }
 
+static void checkReadCard(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/41cx/41cx.kml")), "no HP-41CX");
+  run(w.face(), 1.0);
+  QTemporaryDir dir;
+  QFile file(dir.filePath("first.raw"));
+  CHECK(file.open(QIODevice::WriteOnly), "cannot create program card");
+  file.write(QByteArray::fromHex("c000f2005011c0000d"));
+  file.close();
+  int asked = 0, picked = 0;
+  QTimer poll;
+  QObject::connect(&poll, &QTimer::timeout, [&] {
+    QWidget *modal = QApplication::activeModalWidget();
+    if (auto *dialog = qobject_cast<QFileDialog *>(modal)) {
+      ++picked;
+      static_cast<QDialog *>(dialog)->reject();
+    } else if (auto *box = qobject_cast<QMessageBox *>(modal)) {
+      ++asked;
+      CHECK(box->text().contains("no END") && box->text().contains("GTO . .") &&
+            box->text().contains("replace"), "missing Read Card warning");
+      CHECK(box->defaultButton() == box->button(QMessageBox::Cancel), "Read Card default is not Cancel");
+      const QString shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+      if (!shots.isEmpty()) box->QWidget::grab().save(shots + "/read-card.png");
+      box->reject();
+    }
+  });
+  g_expectAsk = true;
+  poll.start(30);
+  QAction *read = w.action("Read Card...");
+  CHECK(read && read->isVisible(), "Read Card is not offered");
+  if (read) read->trigger();
+  CHECK(!asked && picked == 1, "asked before reading into empty memory");
+  bool ok = false;
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok, "cannot seed open HP-41 program");
+  if (read) read->trigger();
+  CHECK(asked == 1 && picked == 1, "Read Card must ask before replacing an open program");
+  g_expectAsk = false;
+  poll.stop();
+  w.showProgramMemory();
+  auto *pm = w.programMemory();
+  CHECK(pm->listing().contains("\"P\""), "initial card listing");
+  CHECK(file.open(QIODevice::WriteOnly), "cannot create replacement card");
+  file.write(QByteArray::fromHex("c000f2005112c0000d"));
+  file.close();
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok && pm->listing().contains("\"Q\"") && !pm->listing().contains("\"P\""), "stale program after Q");
+  QMetaObject::invokeMethod(pm, "showText");
+  auto *listing = pm->findChild<QPlainTextEdit *>();
+  listing->insertPlainText("UNFINISHED");
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok && listing->isVisible() && listing->toPlainText().contains("UNFINISHED") && pm->status().contains("Reload"),
+        "Read Card must keep and mark the draft");
+}
+
+static void checkBlankCard(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/65/65.kml")), "no HP-65");
+  run(w.face(), 1.0);
+  QTemporaryDir dir;
+  QFile program(dir.filePath("program.prog"));
+  CHECK(program.open(QIODevice::WriteOnly), "cannot create program card");
+  program.write("PROG 2\n84\n24\n");
+  program.close();
+  const QString blank = dir.filePath("blank.prog");
+  int asked = 0;
+  auto answer = QMessageBox::Cancel;
+  QTimer poll;
+  QObject::connect(&poll, &QTimer::timeout, [&] {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (!box) return;
+    ++asked;
+    CHECK(box->defaultButton() == box->button(QMessageBox::Cancel), "Cancel is not the default");
+    CHECK(box->text().contains("RUN") && box->text().contains("erase") && box->text().contains("W/PRGM") &&
+          box->text().contains("record"), "missing warning: %s", qPrintable(box->text()));
+    const QString shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+    if (asked == 1 && !shots.isEmpty()) box->QWidget::grab().save(shots + "/blank-card.png");
+    if (auto *button = box->button(answer)) button->click(); else box->reject();
+  });
+  g_expectAsk = true;
+  poll.start(30);
+  CHECK(w.cardInsertBlank() && w.cardSave(blank) && w.cardInsertBlank(), "read and remove on the power-on program");
+  CHECK(w.cardInsert(program.fileName()) && !asked, "read a real program without asking");
+  w.showProgramMemory();
+  const QString before = w.programMemory()->listing();
+  CHECK(!w.cardInsert(blank) && asked == 1 && npq_card_present(w.face()->app()), "Cancel must keep the inserted program card");
+  CHECK(w.cardInsertBlank() && asked == 1, "Remove Card must not ask");
+  CHECK(!w.cardInsertBlank() && asked == 2 && !npq_card_present(w.face()->app()), "Insert Blank Card must ask before erasing the program");
+  answer = QMessageBox::Ok;
+  CHECK(w.cardInsertBlank() && asked == 3 && npq_card_present(w.face()->app()), "OK must insert the card");
+  CHECK(w.programMemory()->listing() != before, "Insert Blank Card must refresh Program Memory");
+  CHECK(w.cardInsert(blank) && asked == 3, "no question once empty");
+  g_expectAsk = false;
+}
+
 static void checkWand(const QString &root) {
   npq::MainWindow m(root);
   m.show();
@@ -4202,11 +4386,27 @@ static void checkWand(const QString &root) {
   entry->setText("6.02214076E+23");
   why = modules->remove(2);
   CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));
+  QTemporaryDir folder;
+  const QString bare = folder.filePath("bare.nst"), cv = folder.filePath("cv.nst");
+  CHECK(npq_state_save(m.face()->app(), qPrintable(bare)), "save CX without Wand");
+  {
+    npq::MainWindow other(root);
+    CHECK(other.openFresh(catalogPath("/41cv/41cv.kml")), "open CV");
+    other.showModules();
+    CHECK(other.modulesWindow()->load(1, path).isEmpty() && npq_state_save(other.face()->app(), qPrintable(cv)),
+          "save CV with Wand");
+  }
   modules->load(1, path);
   CHECK(wand->isVisible() && !window->isVisible(), "reinstall reopened the window");
   wand->trigger();
   CHECK(entry->text() == "6.02214076E+23", "unscanned number lost");
-  modules->remove(1);
+  const bool autosave = m.option(NPQ_OPT_AUTOSAVE);
+  m.setOption(NPQ_OPT_AUTOSAVE, true);
+  const QRect before = window->geometry();
+  CHECK(m.openDocument(cv) && window->isVisible() && window->geometry() == before && entry->text() == "6.02214076E+23",
+        "Wand must stay open across CX to CV restore");
+  CHECK(m.openDocument(bare) && !window->isVisible(), "Wand must close after restore without module");
+  m.setOption(NPQ_OPT_AUTOSAVE, autosave);
 }
 
 static void checkModuleDraft(const QString &root) {
@@ -4766,7 +4966,7 @@ int main(int argc, char **argv) {
   QTimer modalGuard;
   QObject::connect(&modalGuard, &QTimer::timeout, [] {
     if (QWidget *m = QApplication::activeModalWidget()) {
-      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || m->objectName() == "toolEditsAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
+      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "cardAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || m->objectName() == "toolEditsAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
       if (g_expectSettings) return;   // File > Settings: its test closes it
       QString text;
       if (auto *box = qobject_cast<QMessageBox *>(m)) text = box->windowTitle() + ": " + box->text();
@@ -4809,6 +5009,16 @@ int main(int argc, char **argv) {
     if (argc > 2) return failures ? 1 : 0;
   }
   if (argc > 3 && QString(argv[2]) == "--signal-during-question") return signalDuringQuestion(root, argv[3]);
+  if (argc > 2 && QString(argv[2]) == "--only-read-card") {
+    checkReadCard(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
+  if (argc > 2 && QString(argv[2]) == "--only-blank-card") {
+    checkBlankCard(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
   if (argc > 2 && QString(argv[2]) == "--only-wand") {
     checkWand(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
@@ -4885,6 +5095,7 @@ int main(int argc, char **argv) {
     return failures ? 1 : 0;
   }
   if (argc > 2 && QString(argv[2]) == "--only-kept-work") {
+    checkFirmwareMenu(root);
     checkSkinKeepsEdits(root);
     checkResetStays(root);
     checkFirmwareSaves(root);
@@ -5066,6 +5277,9 @@ int main(int argc, char **argv) {
   // Menu items that are not in this version are not shown at all, grayed or not: with a calculator open every
   // item is on, except the ones that depend on the model (Keyboard Mappings) or on an empty list (Recent).
   {
+    // File checks Firmware when it opens. This HP-35 has two choices.
+    // checkFirmwareMenu also checks that a stock HP-10C has none.
+    if (QMenu *file = window.menu("File")) emit file->aboutToShow();
     QList<QAction *> all;
     std::function<void(QMenu *)> walk = [&](QMenu *m) {
       for (QAction *a : m->actions()) { if (a->isSeparator()) continue; all << a; if (a->menu()) walk(a->menu()); }
@@ -5641,11 +5855,14 @@ int main(int argc, char **argv) {
       QString adaptive;
       for (size_t i = 0; i < count && adaptive.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/15c-adaptive/15c.kml")) adaptive = path; }
       CHECK(!adaptive.isEmpty(), "no adaptive HP-15C face to test free resizing with");
-      if (!adaptive.isEmpty()) { checkLateRestore(root, adaptive); checkFreeResize(root, adaptive); }
+      if (!adaptive.isEmpty()) { checkLateRestore(root, adaptive); checkFreeResize(root, adaptive); checkStretchedResize(root, adaptive); }
       checkSkinKeepsEdits(root);
       checkResetStays(root);
+      checkFirmwareMenu(root);
       checkFirmwareSaves(root);
       checkTypedTextKept(root);
+      checkBlankCard(root);
+      checkReadCard(root);
       checkWand(root);
       checkProgramMemoryFollows(root);
       if (!adaptive.isEmpty()) checkWindowItems(root, fifteen, adaptive, thirty5Path(count));
@@ -6825,6 +7042,8 @@ int main(int argc, char **argv) {
       CHECK(firmware && firmware->menu(), "File > Firmware is missing");
       if (firmware && firmware->menu()) {
         CHECK(firmware->menu()->isEmpty(), "Firmware was filled before the submenu opened");
+        emit fw.menu("File")->aboutToShow();
+        CHECK(firmware->isEnabled(), "HP-15C firmware disabled");
         emit firmware->menu()->aboutToShow();
         QStringList names;
         for (QAction *a : firmware->menu()->actions()) names << a->text();
@@ -6835,6 +7054,8 @@ int main(int argc, char **argv) {
         const QString before = QString::fromUtf8(npq_firmware_current(fw.face()->app()));
         fw.chooseFirmware(before == "15c-ce" ? "15c" : "15c-ce", false);
         CHECK(QString::fromUtf8(npq_firmware_current(fw.face()->app())) != before, "the firmware did not change");
+        emit fw.menu("File")->aboutToShow();
+        CHECK(firmware->isEnabled(), "HP-15C firmware disabled after switch");
         emit firmware->menu()->aboutToShow();
         int marked = 0;
         for (QAction *a : firmware->menu()->actions()) if (a->isChecked()) marked++;

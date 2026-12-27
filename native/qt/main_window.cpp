@@ -202,7 +202,7 @@ void MainWindow::tick() {
   if (face_->app() && npq_hpil_doslink_error(face_->app()))
     notice(tr("DOSLINK"), tr("The output file could not be written completely. Check the folder and free space, use Clear pointer and send again."), true);
   keeperRetry(now);
-  if (programMemory_ && programMemory_->isVisible() && programMemory_->cardRead()) programReplaced();
+  if (programMemory_ && programMemory_->isVisible() && programMemory_->cardRead()) cardChanged();
   // The Panamatik board's calculator can change at any time (its own model menu): the keys and the name under them follow, as on Windows.
   if (face_->app() && npq_lp_present(face_->app()) && toolModel_ != QString::fromUtf8(npq_model(face_->app()))) {
     followTools(true, true);
@@ -943,7 +943,14 @@ void MainWindow::buildFileMenu() {
   needsCalculator_ << skinMenu_->menuAction();
   connect(skinMenu_, &QMenu::aboutToShow, this, [this] { refreshSkinMenus(); });
   firmwareMenu_ = fileMenu_->addMenu(tr("F&irmware"));
-  needsCalculator_ << firmwareMenu_->menuAction();
+  firmwareMenu_->menuAction()->setEnabled(false);
+  connect(fileMenu_, &QMenu::aboutToShow, this, [this] {
+    npq_app *a = face_->app();
+    firmwareChoices_ = a ? npq_firmware_count(a) : 0;
+    if (firmwareChoices_ == 1 && !qstrcmp(npq_firmware_current(a), npq_firmware_name(a, 0)))
+      firmwareChoices_ = 0;
+    firmwareMenu_->menuAction()->setEnabled(firmwareChoices_ || (a && npq_lp_present(a)));
+  });
   connect(firmwareMenu_, &QMenu::aboutToShow, this, [this] { refreshFirmwareMenu(); });
   recentMenu_ = fileMenu_->addMenu(tr("&Recent Calculators"));
   fileMenu_->addSeparator();
@@ -1152,7 +1159,8 @@ void MainWindow::updateTools() {
     }
   }
   toolsMenu_->menuAction()->setVisible(anyInTools);
-  if (wand_ && wand_->isVisible()) wand_->refresh();
+  // During restore the new calculator appears briefly without its modules.
+  if (!restoringTools_ && wand_ && wand_->isVisible()) wand_->refresh();
 }
 
 // ---- the printer's paper ----
@@ -1192,6 +1200,17 @@ void MainWindow::buildPrinterTools() {
 
 // ---- the card reader ----
 
+static bool confirmCard(MainWindow *window, const QString &title, const char *warning) {
+  if (!warning) return true;
+  npq_app *a = window->face()->app();
+  const auto sim = npq_debug_sim_id(a);
+  QMessageBox box(QMessageBox::Warning, title, QString::fromUtf8(warning),
+                  QMessageBox::Ok | QMessageBox::Cancel, window);
+  box.setObjectName("cardAsk");
+  box.setDefaultButton(QMessageBox::Cancel);
+  return box.exec() == QMessageBox::Ok && a == window->face()->app() && npq_debug_sim_id(a) == sim;
+}
+
 void MainWindow::buildCardTools() {
   const auto card = [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_CARD); };
   addToolIn(4, tr("Insert Card..."), card, [this] {
@@ -1203,8 +1222,13 @@ void MainWindow::buildCardTools() {
   });
   const auto hp41 = [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41); };
   addToolIn(4, tr("Read Card..."), hp41, [this] {
-    const QString path = QFileDialog::getOpenFileName(this, tr("Read Card: replaces the last program if it has no END (GTO . . first keeps it)"), QString(), tr("HP-41 program card dump (*.raw);;All files (*)"));
-    if (path.isEmpty()) return;
+    npq_app *a = face_->app();
+    const auto sim = npq_debug_sim_id(a);
+    const char *warning = npq_card41_warning(a);
+    if (!confirmCard(this, tr("Read Card"), warning)) return;
+    const QString path = QFileDialog::getOpenFileName(this, tr("Read Card"), QString(), tr("HP-41 program card dump (*.raw);;All files (*)"));
+    if (path.isEmpty() || face_->app() != a || npq_debug_sim_id(a) != sim) return;
+    if (!warning && !confirmCard(this, tr("Read Card"), npq_card41_warning(a))) return;
     bool ok = false;
     const QString message = readCard41(path, &ok);
     if (ok) notice(tr("Read Card"), message); else error(tr("Read Card"), message);
@@ -1271,23 +1295,35 @@ void MainWindow::buildCardTools() {
   });
 }
 
+void MainWindow::cardChanged() {
+  face_->refresh();
+  if (programMemory_ && programMemory_->isVisible() && programMemory_->cardRead()) programReplaced();
+  if (wand_ && wand_->isVisible()) wand_->refresh();
+  if (stack_ && stack_->isVisible()) stack_->refresh();
+  for (DebuggerWindow *d : {programDebugger_, internalDebugger_})
+    if (d && d->isVisible()) d->refresh();
+  refreshMemoryTools(false);
+}
+
 bool MainWindow::cardInsert(const QString &path) {
   npq_app *a = face_->app();
-  if (!a) return false;
+  if (!a || !confirmCard(this, tr("Blank card"), npq_card_erase_warning(a, path.toUtf8().constData()))) return false;
   if (!npq_card_insert(a, path.toUtf8().constData(), false)) {
     error(tr("Card reader"), tr("Cannot insert card. Check format, reader availability, and whether a card is already in use."));
     return false;
   }
-  face_->refresh();
+  cardChanged();
   return true;
 }
 
 bool MainWindow::cardInsertBlank() {
   npq_app *a = face_->app();
   if (!a) return false;
-  const bool ok = npq_card_present(a) ? npq_card_remove(a) : npq_card_insert(a, nullptr, true);
+  const bool remove = npq_card_present(a);
+  if (!remove && !confirmCard(this, tr("Blank card"), npq_card_erase_warning(a, nullptr))) return false;
+  const bool ok = remove ? npq_card_remove(a) : npq_card_insert(a, nullptr, true);
   if (!ok) error(tr("Card reader"), tr("Card reader unavailable or busy."));
-  face_->refresh();
+  if (ok) cardChanged();
   return ok;
 }
 
@@ -1335,10 +1371,7 @@ QString MainWindow::readCard41(const QString &path, bool *ok) {
   npq_app *a = face_->app();
   const bool done = a && npq_card41_read(a, path.toUtf8().constData(), message, sizeof message) != NPQ_CARD41_FAILED;
   if (ok) *ok = done;
-  if (done) {
-    face_->refresh();
-    if (programMemory_ && programMemory_->isVisible()) programMemory_->refresh();
-  }
+  if (done) cardChanged();
   return a ? QString::fromUtf8(message) : tr("No calculator is open.");
 }
 
@@ -1364,7 +1397,7 @@ void MainWindow::showCardLibrary() {
   if (!face_->app()) return;
   if (!cardLibrary_) {
     cardLibrary_ = new CardLibraryWindow(face_, cardCatalog_, this);
-    connect(cardLibrary_, &CardLibraryWindow::cardChanged, this, [this] { face_->refresh(); });
+    connect(cardLibrary_, &CardLibraryWindow::cardChanged, this, &MainWindow::cardChanged);
   } else {
     cardLibrary_->refresh();
   }
@@ -2540,7 +2573,7 @@ void MainWindow::rotate() {
 
 // ---- firmware, Factory Reset, Paste ----
 
-// The marks and entries that belong to one calculator (Compact, Select skin, Variant, Firmware, the printer's mode, the
+// The marks and entries that belong to one calculator (Compact, Select skin, Variant, the printer's mode, the
 // View items for the HP-41 and the HP-75) are read from the calculator that is open every time it changes, not when
 // a menu is next opened, so they never show the calculator that was open before.
 void MainWindow::refreshModelMenus() {
@@ -2556,12 +2589,8 @@ void MainWindow::refreshModelMenus() {
 void MainWindow::refreshFirmwareMenu() {
   firmwareMenu_->clear();
   npq_app *a = face_->app();
-  const int n = a ? npq_firmware_count(a) : 0;
-  if (n < 2) {
-    firmwareMenu_->addAction(tr("This calculator has one firmware"))->setEnabled(false);
-    return;
-  }
-  for (int i = 0; i < n; i++) {
+  if (!a) return;
+  for (int i = 0; i < firmwareChoices_; i++) {
     const QString name = QString::fromUtf8(npq_firmware_name(a, i));
     QString text = QString::fromUtf8(npq_firmware_label(a, i));
     text.replace('&', "&&");
@@ -2571,7 +2600,7 @@ void MainWindow::refreshFirmwareMenu() {
     connect(item, &QAction::triggered, this, [this, name] { chooseFirmware(name); });
   }
   if (npq_lp_present(a)) {   // Panamatik's calculators: one setting for all of them
-    firmwareMenu_->addSeparator();
+    if (firmwareChoices_) firmwareMenu_->addSeparator();
     QAction *sleep = firmwareMenu_->addAction(tr("Disable Sleep Mode"));
     sleep->setCheckable(true);
     sleep->setChecked(npq_lp_keep_awake());
@@ -2664,13 +2693,8 @@ void MainWindow::followTools(bool replaced, bool board) {
     if (d && replaced) d->calculatorChanged();
     else if (visible) d->refresh();
   }
-  for (int i = 0; i < 4; i++) {
-    const bool visible = keep(memoryTools_[i], has(i == 2 ? NPQ_CAP_NUT_RAM : NPQ_CAP_HP41));
-    if (!visible && !(memoryTools_[i] && i == 3 && replaced)) continue;
-    if (i < 2) static_cast<ReportWindow *>(memoryTools_[i])->refresh();
-    else if (i == 2) static_cast<NutRamWindow *>(memoryTools_[i])->refresh();
-    else static_cast<MemoryEditWindow *>(memoryTools_[i])->refresh(replaced);
-  }
+  for (int i = 0; i < 4; i++) keep(memoryTools_[i], has(i == 2 ? NPQ_CAP_NUT_RAM : NPQ_CAP_HP41));
+  refreshMemoryTools(replaced);
   if (keep(hp75Modules_, has(NPQ_CAP_HP75))) {
     if (replaced) hp75Modules_->calculatorChanged(); else hp75Modules_->refresh();
   }
@@ -2685,6 +2709,16 @@ void MainWindow::followTools(bool replaced, bool board) {
     if (keep(link, has(bit))) link->refresh();
   }
   if (keep(paper_, has(NPQ_CAP_PRINTER))) paper_->refresh();
+}
+
+void MainWindow::refreshMemoryTools(bool replaced) {
+  for (int i = 0; i < 4; i++) {
+    auto *tool = memoryTools_[i];
+    if (!tool || (!tool->isVisible() && !(i == 3 && replaced))) continue;
+    if (i < 2) static_cast<ReportWindow *>(tool)->refresh();
+    else if (i == 2) static_cast<NutRamWindow *>(tool)->refresh();
+    else static_cast<MemoryEditWindow *>(tool)->refresh(replaced);
+  }
 }
 
 void MainWindow::calculatorReplaced(bool replaced) {
@@ -3153,10 +3187,10 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
         tellLeftOut(tr("Restore state"));
       }
       else {
-        followTools(true);
+        calculatorReplaced();
         setStateAside(tr("Restore state"), saved, QString::fromUtf8(npq_state_notice()));
       }
-    } else followTools(true);
+    } else calculatorReplaced();
   }
   applySavedZoom();
   npq_set_paper_blue(face_->app(), bluePrint());

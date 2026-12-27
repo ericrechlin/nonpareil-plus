@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Every skin a release offers must resolve to files inside that release.
 
-The frontends build their skin menus from models.json: each model's
+The web menu uses models.json. Desktop menus scan the packaged files. Check
+both against the full catalog during packaging, and a standalone desktop ZIP
+against the matching source manifests. Check each model's
 stock skin (<id>/), its orientation variant (<id>-<variant>/) and, where listed,
 its adaptive face (<id>-adaptive/). A packaged Web or Windows ZIP that carries a
 menu entry without its files fails at runtime (preview 0.15 candidate: the Web
@@ -50,7 +52,18 @@ def offered_skins(document):
             yield name, adaptive.get('display_label') or 'adaptive', f'{name}-adaptive', adaptive.get('files') or []
 
 
-def check(names, read):
+def desktop_models():
+    """Expected built-in faces and ROMs for a Windows ZIP without a model list."""
+    from hp75_roms import FILES
+    from prepare_models import default_faces
+    return {'models': [
+        {'id': model, 'stock': False, 'adaptive': {'variant': 'adaptive'},
+         'appearance_variants': [{'variant': v} for v in variants],
+         'roms': [*FILES, 'README.md'] if model == '75c' else []}
+        for model, (_, variants) in default_faces().items()]}
+
+
+def check(names, read, reference=None):
     """Problems (list of str) and the number of skins checked, for an archive
     with member names `names` whose bytes read(name) returns."""
     names = set(names)
@@ -58,7 +71,18 @@ def check(names, read):
         return ['models.json is missing'], 0
     document = json.loads(read('models.json'))
     problems, count = [], 0
-    # Every skin folder in the archive is one models.json offers: a package
+    if 'nonpareil.exe' in names and 'models' not in document:
+        from prepare_models import variant_lines
+        folders = sorted(name.split('/')[1] for name in names
+                         if name.startswith('cards/') and name.endswith('/manifest.xml') and name.count('/') == 2)
+        collections = [{'id': folder} for folder in folders]
+        if document != {'card_pacs': {'collections': collections}}:
+            problems.append('models.json: expected the ordered IDs of the packaged card collections')
+        document = reference if reference is not None else desktop_models()
+        path = 'faceplates/variants.txt'
+        if path not in names or read(path) != variant_lines(document['models']).encode():
+            problems.append(f'{path}: missing or incorrect variant order')
+    # Every skin folder in the archive is one the catalog offers: a package
     # without its bitmap skins must not carry them unlisted, and a
     # listed skin must not go missing.
     offered = {folder for _, _, folder, _ in offered_skins(document)}
@@ -66,7 +90,7 @@ def check(names, read):
         if name.startswith(PREFIX) and name.count('/') >= 2:
             folder = name[len(PREFIX):].split('/', 1)[0]
             if folder not in offered:
-                problems.append(f'{name}: in a skin folder models.json does not offer')
+                problems.append(f'{name}: in a skin folder the catalog does not offer')
                 offered.add(folder)   # one report per folder
     if not any(m.get('adaptive') for m in document.get('models', [])):
         problems.append('no model offers an adaptive face')
@@ -89,7 +113,7 @@ def check(names, read):
     roms = {f'calculators/{m["id"]}/roms/{rom}' for m in document.get('models', [])
             for rom in m.get('roms', [])}
     for path in sorted(roms - names):
-        problems.append(f'{path}: listed in models.json but missing')
+        problems.append(f'{path}: listed in the catalog but missing')
     for name in sorted(names):
         if name in roms:
             continue
@@ -108,10 +132,10 @@ def check_zip(path):
         return check(names, archive.read)
 
 
-def check_payload(files):
+def check_payload(files, reference=None):
     """files: {archive name: source path} as returned by the packagers' dry runs."""
     return check(files.keys(), lambda name: files[name] if isinstance(files[name], bytes)
-                 else Path(files[name]).read_bytes())
+                 else Path(files[name]).read_bytes(), reference)
 
 
 def dry_run(calculators, source=ROOT):
@@ -151,8 +175,9 @@ def main():
         except ValueError as ex:
             print(f'FAIL packager dry run: {ex}')
             return 1
+        reference = json.loads(payloads['web']['models.json'])
         for label, files in payloads.items():
-            ok &= report(f'{label} payload', *check_payload(files))
+            ok &= report(f'{label} payload', *check_payload(files, reference))
             if 'programs/library.xml' not in files:
                 print(f'FAIL {label} payload: no Program Library (programs/library.xml)')
                 ok = False

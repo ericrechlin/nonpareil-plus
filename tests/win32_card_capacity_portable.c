@@ -52,14 +52,22 @@ int main(int argc,char **argv) {
   char root[]="/tmp/np-win-capacity-XXXXXX",inventory[64];assert(mkdtemp(root));snprintf(inventory,sizeof inventory,"%s/models.json",root);
   /* One collection over the limit: the two the inventory lists come first, the last of the rest is named. */
   char listed[160];snprintf(listed,sizeof listed,"{\"models\":[],\"card_pacs\":{\"version\":1,\"collections\":[{\"id\":\"p%03d\",\"cards\":[]},{\"id\":\"p%03d\"}]}}",NP_CL_LIBRARIES,NP_CL_LIBRARIES-1);
-  write_file(inventory,listed);
   for(int i=NP_CL_LIBRARIES;i>=0;i--)make(root,i,1);
-  np_cl_discover(root,inventory);
   char top[8],next[8],skipped[64];snprintf(top,sizeof top,"p%03d",NP_CL_LIBRARIES);snprintf(next,sizeof next,"p%03d",NP_CL_LIBRARIES-1);
   snprintf(skipped,sizeof skipped,"p%03d (over the limit of %d collections",NP_CL_LIBRARIES-2,NP_CL_LIBRARIES);
-  assert(np_cl.count==NP_CL_LIBRARIES&&loaded(top)&&loaded(next)&&!loaded(skipped)&&strstr(np_cl.notes,skipped));
-  np_card_library *first=np_cl.libraries[0];np_cl_discover(root,inventory);assert(np_cl.count==NP_CL_LIBRARIES&&np_cl.libraries[0]==first);
-  close_all();
+  char compact[128];snprintf(compact,sizeof compact,"{\"card_pacs\":{\"collections\":[{\"id\":\"%s\"},{\"id\":\"%s\"}]}}",top,next);
+  for(int packaged=0;packaged<=1;packaged++) {
+    write_file(inventory,packaged?compact:listed);
+    np_cl_discover(root,inventory);
+    assert(np_cl.count==NP_CL_LIBRARIES&&strstr(np_cl.notes,skipped));
+    assert(np_cl.bundled[0]&&strstr(np_cl.paths[0],next)&&np_cl.bundled[1]&&strstr(np_cl.paths[1],top));
+    for(unsigned i=2;i<np_cl.count;i++) {
+      char name[16];snprintf(name,sizeof name,"/p%03u/",i-2);
+      assert(!np_cl.bundled[i]&&strstr(np_cl.paths[i],name));
+    }
+    np_card_library *first=np_cl.libraries[0];np_cl_discover(root,inventory);assert(np_cl.count==NP_CL_LIBRARIES&&np_cl.libraries[0]==first);
+    close_all();
+  }
   /* An unreadable manifest is named; everything else still loads. */
   char bad[4096];snprintf(bad,sizeof bad,"%s/broken",root);mkdir(bad,0700);strcat(bad,"/manifest.xml");write_file(bad,"<library");
   for(int i=8;i<=NP_CL_LIBRARIES;i++){char n[8];snprintf(n,sizeof n,"p%03d",i);remove_one(root,n);}

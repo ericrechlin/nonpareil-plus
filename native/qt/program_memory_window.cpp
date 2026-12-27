@@ -489,7 +489,7 @@ bool ProgramMemoryWindow::writeFile(const QString &path, const QByteArray &data)
 }
 
 bool ProgramMemoryWindow::rawBlocked() {
-  if (!textMode() && !npq_pm_has_edits(pm_)) return false;
+  if (!changedUnderDraft_ && !textMode() && !hasEdits()) return false;
   setStatus(tr("Apply or Reload first: a .raw file holds the programs as they are in calculator memory."));
   return true;
 }

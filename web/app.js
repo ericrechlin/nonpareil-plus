@@ -3819,6 +3819,8 @@ function tickFrame(now, token) {
   const seconds = Math.max(0, (now - lastFrame) / 1000);
   if (Number.isFinite(now)) lastFrame = now;
   cCall('tick', Number.isFinite(seconds) ? seconds : 0);
+  // On the HP-67 and HP-97 the ROM reads a card over several ticks.
+  if (currentModel === '67' || currentModel === '97') programCardChanged();
   if (cCall('hp75_doslink_error'))
     note('DOSLINK could not write the complete output file. Use Clear pointer and send again.');
   guiseTick();
@@ -6542,7 +6544,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505715; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505717; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify
@@ -8097,7 +8099,8 @@ function showLibraryResult(message) {
  * Apply, which clears program memory and keys every step in through the
  * keyboard, verifying each one. A failed apply restores the snapshot, so
  * the running program survives. */
-const progmemState = { steps: [], selected: -1, history: false, ready: false, index: 0, mode: "", choices: [] };
+const progmemState = { steps: [], selected: -1, history: false, ready: false, index: 0, mode: "", choices: [],
+  reads: null, changedUnderDraft: false };
 
 function progmemParseRows(rows) {
   const steps = [];
@@ -8290,7 +8293,7 @@ function progmemButtons() {
   $('progmem-change').disabled = editing || !any;
   $('progmem-remove').disabled = editing || !any;
   $('progmem-insert').disabled = editing || !progmemState.ready;
-  $('progmem-apply').disabled = editing || !progmemState.ready;
+  $('progmem-apply').disabled = editing || !progmemState.ready || progmemState.changedUnderDraft;
   $('progmem-reload').disabled = editing;
   $('progmem-mnemonics').disabled = $('progmem-codes').disabled = editing;
 }
@@ -8313,6 +8316,8 @@ function editProgram(command, row, value = '') {
 }
 function progmemReload(discard = false) {
   if (frozenPanels.has('programs') || (!discard && programHasEdits())) return;
+  progmemState.reads = cCall('programs_read');
+  progmemState.changedUnderDraft = false;
   toolInputs.delete('progmem-codes');
   if (progmemState.mode === 'hp41' || progmemState.mode === 'hp95c') refreshProgramNames();
   const result = editorCommand('open', progmemState.index);
@@ -8373,7 +8378,8 @@ const PROGRAM_FILLER = {
 };
 
 function programReset(mode) {
-  Object.assign(progmemState, {steps: [], choices: [], selected: -1, ready: false, index: 0, mode});
+  Object.assign(progmemState, {steps: [], choices: [], selected: -1, ready: false, index: 0, mode,
+    reads: null, changedUnderDraft: false});
   progmemRender();
   pmEditorShow(false);
   $('pm-export-dialog').close();
@@ -8463,7 +8469,7 @@ function pmEditorShow(editing) {
 function pmEditing() { return !$('pm-editor').hidden; }
 let originalListing = '';
 function pmPendingRaw(what) {
-  if (!programHasEdits()) return false;
+  if (!progmemState.changedUnderDraft && !programHasEdits()) return false;
   progmemMessage('Apply or Reload first: ' + what + ' holds the programs as they are in calculator memory.');
   return true;
 }
@@ -10226,6 +10232,30 @@ function withCardLabels(labels, use, pointers = []) {
   if (pointers.length === 5) return use(...pointers);
   return cStr(labels[pointers.length], p => withCardLabels(labels, use, [...pointers, p]));
 }
+function programCardChanged() {
+  if (progmemState.reads === null || frozenPanels.has('programs')) return;
+  const reads = cCall('programs_read');
+  if (reads === progmemState.reads) return;
+  if (programHasEdits()) {
+    progmemState.reads = reads;
+    progmemState.changedUnderDraft = true;
+    progmemButtons();
+    progmemMessage('Program memory changed. Copy your edits before choosing Reload.');
+    return;
+  }
+  if (pmEditing()) pmEditorShow(false);
+  progmemReload();
+}
+function cardToolsChanged() {
+  programCardChanged();
+  for (const name of shownPanels()) if (name !== 'programs') refreshPanel(name);
+}
+async function confirmBlankCard(warning) {
+  const generation = modelGeneration;
+  return await confirmAction('Blank card', warning,
+    [{id: 'confirm-blank-card', label: 'Erase program', value: true}]) && generation === modelGeneration;
+}
+
 $('library-load').onclick = async () => {
   if (!selectedCard || !currentModel) return cardMessage('Select a card first.');
   if (translationCandidate(selectedCard)) {
@@ -10247,6 +10277,7 @@ $('library-load').onclick = async () => {
       activeCard = null;
       restoreInsertedCard(card);
       showActiveCard();
+      cardToolsChanged();
     }
     return cardMessage(text('library_message'));
   }
@@ -10262,6 +10293,10 @@ $('library-load').onclick = async () => {
     if (generation !== modelGeneration || selectedCard !== card) return;
     if (text('library_card_preview', card.lib.handle, card.index) !== preview)
       return cardMessage('Calculator memory or modules changed. Select the card again.');
+  } else {
+    const card = selectedCard;
+    const warning = cStr(card.lib.dir + '/' + card.file, p => text('card_erase_warning', p));
+    if (warning && (!await confirmBlankCard(warning) || selectedCard !== card)) return;
   }
   releaseInputs();
   if (!cCall('library_load', selectedCard.lib.handle, selectedCard.index)) {
@@ -10274,6 +10309,7 @@ $('library-load').onclick = async () => {
   if (cCall('card_flags')) restoreInsertedCard(selectedCard);
   cardPictureText = false;
   showActiveCard();
+  cardToolsChanged();
   cardMessage(text('library_message'));
 };
 
@@ -10388,6 +10424,8 @@ $('card-insert').onclick = async () => {
   if (!file || !currentModel)
     return;
   const protect = $('card-protect').checked ? 1 : 0;
+  const warning = withStaged(file.name, file.data, p => cStr(p, q => text('card_erase_warning', q)));
+  if (warning && !await confirmBlankCard(warning)) return;
   const ok = withStaged(file.name, file.data,
     (p) => cStr(p, q => cCall('card_insert', q, 0, protect)));
   if (!ok) {
@@ -10396,11 +10434,12 @@ $('card-insert').onclick = async () => {
   }
   restoreInsertedCard();
   showActiveCard();
+  cardToolsChanged();
   $('card-out').textContent =
     'Inserted ' + file.name + (protect ? ' (write-protected).' : '.');
 };
 
-$('card-blank').onclick = () => {
+$('card-blank').onclick = async () => {
   if (!currentModel)
     return;
   if (activeCard) {
@@ -10411,11 +10450,14 @@ $('card-blank').onclick = () => {
     activeCard = null;
     $('card-out').textContent = 'Card removed.';
   } else {
+    const warning = text('card_erase_warning', 0);
+    if (warning && (!await confirmBlankCard(warning) || activeCard)) return;
     if (!cCall('card_insert', 0, 1, 0)) {
       $('card-out').textContent = 'Blank card insert failed.';
       return;
     }
     restoreInsertedCard();
+    cardToolsChanged();
     $('card-out').textContent = 'Blank card inserted.';
   }
   showActiveCard();

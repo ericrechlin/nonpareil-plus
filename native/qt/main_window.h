@@ -212,6 +212,8 @@ private:
   void setHp75Hints(bool on);
   void updateViewExtras();
   void buildCardTools();
+  void cardChanged();
+  void refreshMemoryTools(bool replaced);
   void buildHelpMenu();
   size_t scanCatalog();
   void refreshCatalog();
@@ -333,6 +335,7 @@ private:
   QMenu *fileMenu_ = nullptr, *chooseMenu_ = nullptr, *recentMenu_ = nullptr, *speedMenu_ = nullptr,
         *zoomMenu_ = nullptr, *editMenu_ = nullptr, *viewMenu_ = nullptr, *toolsMenu_ = nullptr, *helpMenu_ = nullptr;
   QMenu *skinMenu_ = nullptr, *variantMenu_ = nullptr, *firmwareMenu_ = nullptr;
+  int firmwareChoices_ = 0;
   npq_paste *paste_ = nullptr;
   QElapsedTimer pasteClock_;
   QString pasteNotice_;

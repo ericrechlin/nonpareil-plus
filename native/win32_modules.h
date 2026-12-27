@@ -272,20 +272,31 @@ static void modules_move(HWND w, int port) {
 /* Program cards, through the tested RAW import and export. They move the card's
    program bytes in and out of program memory directly, not through the emulated reader, so they are
    offered on any HP-41, with or without the 82104A. */
+static bool card41_confirm(HWND w, const char *warning) {
+  return !warning || MessageBoxA(w, warning, "Read Card", MB_OKCANCEL | MB_ICONWARNING | MB_DEFBUTTON2) == IDOK;
+}
 static void card41_read(HWND w) {
   char path[4096] = "";
   if (!app || !(np_capabilities(app) & NP_CAP_HP41)) return;
-  choose_title = "Read Card: replaces the last program if it has no END (GTO . . first keeps it)";
-  if (!choose(w, path, false, "HP-41 program card dump (*.raw)\0*.raw\0All files\0*.*\0\0")) return;
-  np_raw_info info; bool read = np_hp41_read_card(app, path, &info);
   const char *title = "Read Card";
+  np_app *target = app;
+  sim_t *sim = app->sim;
+  const char *warning = np_hp41_card_warning(app);
+  if (!card41_confirm(w, warning) || target != app || sim != app->sim) return;
+  choose_title = title;
+  if (!choose(w, path, false, "HP-41 program card dump (*.raw)\0*.raw\0All files\0*.*\0\0")) return;
+  if (target != app || sim != app->sim) return;
+  /* A running program can stop while the picker is open. */
+  if (!warning && !card41_confirm(w, np_hp41_card_warning(app))) return;
+  if (target != app || sim != app->sim) return;
+  np_raw_info info; bool read = np_hp41_read_card(app, path, &info);
   if (info.kind == NP_RAW_INVALID) { MessageBoxA(w, "This file holds no complete HP-41 program. Only program cards can be read.", title, MB_ICONERROR); return; }
   if (info.missing_registers > 0) {
     char message[160]; snprintf(message, sizeof message, "Not enough program memory: %d more register(s) needed.", info.missing_registers);
     MessageBoxA(w, message, title, MB_ICONERROR); return;
   }
   if (!read) { MessageBoxA(w, "The program could not be added to memory.", title, MB_ICONERROR); return; }
-  np_cl_clear_active(); np_win32_registers_changed(); debug_refresh();
+  np_cl_clear_active(); np_win32_registers_changed(); card_tools_changed();
   if (IsWindow(module_window)) modules_status(module_window, "Program card read into program memory.");
   if (info.kind == NP_RAW_FOREIGN)
     MessageBoxA(w, "Read a program written by another calculator or tool; its jump offsets were normalized.", title, MB_OK);

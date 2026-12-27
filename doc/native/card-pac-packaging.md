@@ -55,6 +55,11 @@ the Windows archive. The browser packager applies the same inventory check and
 includes card files in its complete archive checksum manifest. Both packages
 retain collection provenance and their existing top-level license materials.
 
+After validation, Windows and Linux packages keep only the ordered collection
+IDs in `models.json` under `card_pacs.collections`. The desktop card library
+uses those IDs to admit bundled collections first when space is limited.
+Development builds, Android and the web keep the full inventory.
+
 The packagers and the APK build's Gradle `preBuild` check
 (`tools/verify_android_assets.py`) need nothing built beforehand: the drawn cards
 ship as `<card file>.vector` (the side's transcribed block of `pacs/card-vector`),

@@ -189,12 +189,17 @@ static void handbook(void) {
 
   snprintf(context, sizeof context, "two cards");
   start();
+  CHECK(!np_hp41_card_warning(a));
   CHECK(np_hp41_read_card(a, cards[LAST].file, &info));
+  CHECK(np_hp41_card_warning(a));
   go_to_end();
+  CHECK(!np_hp41_card_warning(a));
   CHECK(np_hp41_read_card(a, cards[WITH_END].file, &info));
+  CHECK(np_hp41_card_warning(a));
   CHECK(np_hp41_programs(a, list, 4) == 2);
   CHECK(np_hp41_read_card(a, cards[WITH_END].file, &info));
   CHECK(np_hp41_programs(a, list, 4) == 2);
+  CHECK(a->programs_read == 3);
   execute("X");
   CHECK(strstr(np_display_text(a), "345"));
   stop();
@@ -204,6 +209,7 @@ static void handbook(void) {
   key_program("Q", "22", false);
   static memory before, after;
   look(&before);
+  CHECK(np_hp41_card_warning(a));
   CHECK(!np_hp41_read_card(a, kml, &info) && info.kind == NP_RAW_INVALID);
   CHECK(!np_hp41_read_card(a, "no-such-file.raw", &info) && info.kind == NP_RAW_INVALID);
   /* Damaged ones: an empty END and half a program, only an END, a whole program and part of the next. */
@@ -216,7 +222,9 @@ static void handbook(void) {
     FILE *f = fopen(file, "wb");
     CHECK(f && fwrite(damaged[i].bytes, 1, damaged[i].length, f) == damaged[i].length);
     if (f) fclose(f);
+    unsigned reads = a->programs_read;
     CHECK(!np_hp41_read_card(a, file, &info) && info.kind == NP_RAW_INVALID);
+    CHECK(a->programs_read == reads);
     remove(file);
   }
   look(&after);
@@ -278,6 +286,7 @@ static void handbook(void) {
   CHECK(strstr(np_display_text(a), "9."));
   go_to("S"); key(84); run(2);           /* Read Card, too, never takes a running program */
   CHECK(strstr(np_display_text(a), "CARD"));
+  CHECK(!np_hp41_card_warning(a));
   CHECK(np_hp41_read_card(a, cards[WITH_END].file, &info) && np_hp41_has_global_label(a, "S"));
   stop();
   start();

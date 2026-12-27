@@ -345,6 +345,7 @@ bool npq_module_question(npq_app *a, int op, int port, int to, const char *path,
 
 
 /* ---- the magnetic card reader (HP-65, HP-67, HP-97, and the HP-41's 82104A) ---- */
+const char *npq_card_erase_warning(npq_app *a, const char *path);
 bool npq_card_insert(npq_app *a, const char *path, bool blank);
 bool npq_card_present(npq_app *a);                        /* a card is on the band */
 bool npq_card_remove(npq_app *a);
@@ -408,7 +409,7 @@ typedef struct { bool ready, can_show; char action[24]; char status[400]; } npq_
    the card reader this runs the card in a copy of the calculator first, which takes a moment. */
 void npq_cards_state(npq_card_catalog *c, npq_app *a, int library, int index, npq_card_state *out);
 /* Load: a translation or an HP-41 load asks for confirmation (offer returns the text to confirm), then loads. */
-bool npq_cards_offer(npq_card_catalog *c, npq_app *a, int library, int index, char *text, size_t size);   /* the text to confirm; false: why not */
+bool npq_cards_offer(npq_card_catalog *c, npq_app *a, int library, int index, char *text, size_t size, bool *erases);   /* the text to confirm; false: why not */
 bool npq_cards_load(npq_card_catalog *c, npq_app *a, int library, int index, char *message, size_t size);  /* after the confirmation */
 bool npq_cards_show(npq_card_catalog *c, npq_app *a, int library, int index, char *message, size_t size);
 
@@ -437,6 +438,7 @@ bool npq_programs_load_dup(npq_program_lib *p, npq_app *a, int index, bool repla
 /* ---- HP-41 program cards (Tools > Read Card, Write Card): a card dump (.raw) moves a program in or out of program memory ---- */
 typedef enum { NPQ_CARD41_FAILED = 0, NPQ_CARD41_READ = 1, NPQ_CARD41_READ_FOREIGN = 2 } npq_card41_result;
 /* Read a program card dump into program memory; message says what happened or why not. */
+const char *npq_card41_warning(npq_app *a);
 npq_card41_result npq_card41_read(npq_app *a, const char *path, char *message, size_t size);
 size_t npq_card41_programs(npq_app *a);   /* the programs in memory (Write Card writes the only one) */
 bool npq_card41_write(npq_app *a, const char *path);

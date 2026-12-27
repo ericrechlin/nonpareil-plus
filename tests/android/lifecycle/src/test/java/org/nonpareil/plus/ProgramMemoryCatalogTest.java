@@ -413,6 +413,49 @@ public class ProgramMemoryCatalogTest {
         assertEquals(part + part, restored.getText().toString());
     }
 
+    @Test public void readCardUpdatesProgramPaneBeforeExport() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("41cv").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        Path card = a.getCacheDir().toPath().resolve("card.raw");
+        byte[] bytes = {(byte)0xc0, 0, (byte)0xf2, 0, 'A', 0x11, (byte)0xc0, 0, 0x0d};
+        a.finishReadCard41(Files.write(card, bytes).toFile());
+        a.getPreferences(0).edit().putBoolean(MainActivity.SIDE_PANE, true)
+                .putInt(MainActivity.SIDE_PANE_TOOL, MainActivity.PANE_PROGRAMS).commit();
+        a.applySidePane();
+        assertTrue(a.sidePaneShowing(MainActivity.PANE_PROGRAMS));
+        View pane = org.robolectric.util.ReflectionHelpers.getField(a, "sidePane");
+        Spinner names = org.robolectric.util.ReflectionHelpers.getField(a.programMemory, "programs");
+        assertTrue(names.getSelectedItem().toString().startsWith("A ("));
+        bytes[4] = 'B';
+        bytes[5] = 0x12;
+        a.finishReadCard41(Files.write(card, bytes).toFile());
+        assertTrue("Read Card must update the selected program", names.getSelectedItem().toString().startsWith("B ("));
+        export(pane);
+        assertNotNull(org.robolectric.Shadows.shadowOf(a).getNextStartedActivity());
+        assertTrue(new String(Files.readAllBytes(a.getCacheDir().toPath().resolve("progmem-export.txt")),
+                StandardCharsets.UTF_8).contains("\"B\""));
+        a.onActivityResult(ProgramMemory.SAVE_TEXT, Activity.RESULT_CANCELED, null);
+        menu(pane, EXPORT);
+        ListView formats = getLatestAlertDialog().getListView();
+        click(formats, formats.getCount() - 1);
+        Intent output = org.robolectric.Shadows.shadowOf(a).getNextStartedActivity();
+        assertEquals("B.raw", output.getStringExtra(Intent.EXTRA_TITLE));
+        byte[] raw = Files.readAllBytes(a.getCacheDir().toPath().resolve("progmem.raw"));
+        assertEquals('B', raw[4]);
+        assertEquals(0x12, raw[5]);
+        a.onActivityResult(ProgramMemory.SAVE_RAW, Activity.RESULT_CANCELED, null);
+        menu(pane, EDIT);
+        EditText input = control(getLatestAlertDialog().getWindow().getDecorView(), EditText.class, null);
+        input.setText("UNFINISHED");
+        bytes[4] = 'C';
+        a.finishReadCard41(Files.write(card, bytes).toFile());
+        assertEquals("UNFINISHED", input.getText().toString());
+        assertTrue(a.programMemory.hasEdits());
+        assertTrue(a.programMemory.lastMessage.contains("Reload"));
+        assertFalse(control(pane, Button.class, "Apply").isEnabled());
+    }
+
     @Test public void newNamedDraftSurvivesRecreation() throws Exception {
         useFrameClock();
         org.robolectric.android.controller.ActivityController<MainActivity> controller =

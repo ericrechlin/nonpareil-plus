@@ -118,10 +118,26 @@ static int closing_note_seen;
 static int startup_notices;
 /* What happens while a message is up. */
 static void (*message_open)(void);
+static int blank_questions, blank_answer = IDCANCEL;
+static int replace_questions, replace_answer = IDCANCEL;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
   if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
   if (message_open) message_open();
+  if (!strcmp(scenario, "read-card-41") && !strcmp(title, "Read Card") && (flags & MB_TYPEMASK) == MB_OKCANCEL) {
+    require((flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel is the default for replacement");
+    require(strstr(text, "no END") && strstr(text, "replace") && strstr(text, "GTO . ."), text);
+    printf("Read Card: %s\n", text);
+    replace_questions++;
+    return replace_answer;
+  }
+  if (!strcmp(scenario, "blank-card") && !strcmp(title, "Blank card")) {
+    require((flags & MB_TYPEMASK) == MB_OKCANCEL && (flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel by default");
+    require(strstr(text, "RUN") && strstr(text, "erase") && strstr(text, "W/PRGM") && strstr(text, "record"), text);
+    printf("Blank card: %s\n", text);
+    blank_questions++;
+    return blank_answer;
+  }
   if ((!strcmp(scenario, "startup-error") || !strcmp(scenario, "startup-off")) && !strcmp(title, "Command line")) {
     printf("%s: %s\n", title, text);
     startup_notices++;
@@ -224,10 +240,11 @@ static BOOL WINAPI choose_export(OPENFILENAMEA *dialog) {
 #define GetSaveFileNameA choose_export
 
 /* The same for the Program Memory export, which also picks a file type. */
-static WCHAR export_wide[MAX_PATH], export_filter[640];
+static WCHAR export_wide[MAX_PATH], export_filter[640], export_suggestion[MAX_PATH];
 static DWORD export_type;
 static BOOL WINAPI choose_typed_export(OPENFILENAMEW *dialog) {
   require(*export_wide && wcslen(export_wide) < dialog->nMaxFile, "test export destination");
+  lstrcpynW(export_suggestion, dialog->lpstrFile, MAX_PATH);
   wcscpy(dialog->lpstrFile, export_wide);
   /* Keep the labels and patterns, separated by "|". */
   size_t used = 0;
@@ -560,6 +577,7 @@ static INT_PTR review_dialog_box(HINSTANCE module, LPCDLGTEMPLATEA dialog, HWND 
 static bool pick_cassette;
 #define TrackPopupMenu(menu, ...) (pick_cassette ? GetMenuItemID(menu, 0) : TrackPopupMenu(menu, __VA_ARGS__))
 #include "../native/win32.c"
+#include "hp65_card.h"
 #undef TrackPopupMenu
 #undef fwrite
 static char live_title[128];
@@ -3263,6 +3281,103 @@ static void card_through(HWND w, const char *path) {
   require(!app->card_busy && app->card_completed != completed, "the card went through the reader");
   pump(60);
 }
+static int read_card_41(HWND w) {
+  sim_advance(app->sim, 300000);
+  char why[512] = "";
+  require(np_module_install(app, "build/all-calculators/modules/WAND.MOD", 1, why, sizeof why), why);
+  sim_advance(app->sim, 300000);
+  capabilities_menu(w);
+  unsigned char card[] = {0xc0, 0, 0xf2, 0, 'P', 0x11, 0xc0, 0, 0x0d};
+  GetTempPathA(sizeof state_open_path, state_open_path);
+  strcat(state_open_path, "np-read-card.raw");
+  FILE *f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write first card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(!replace_questions && np_hp41_has_global_label(app, "P"), "no question with empty memory");
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
+  WCHAR name[96];
+  GetWindowTextW(np_pm.catalog, name, ARRAYSIZE(name));
+  require(name[0] == 'P' && wand.snapshot && strstr(wand.snapshot, "XEQ \"P\""), "P in both tools");
+  card[4] = 'Q';
+  card[5] = 0x12;
+  f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write second card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(replace_questions == 1 && np_hp41_has_global_label(app, "P") && !np_hp41_has_global_label(app, "Q"),
+          "Read Card must ask before replacing an open program");
+  replace_answer = IDOK;
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(replace_questions == 2 && !np_hp41_has_global_label(app, "P") && np_hp41_has_global_label(app, "Q"),
+          "OK replaces the open program");
+  GetWindowTextW(np_pm.catalog, name, ARRAYSIZE(name));
+  require(name[0] == 'Q', "Read Card must update the selected program before export");
+  require(strstr(wand.snapshot, "XEQ \"Q\"") && !strstr(wand.snapshot, "XEQ \"P\""), "Wand CAT 1 follows Read Card");
+  for (int raw = 0; raw <= 1; raw++) {
+    require(GetTempPathW(MAX_PATH, export_wide), "temporary folder");
+    wcscat(export_wide, raw ? L"np-read-back.raw" : L"np-read-back.txt");
+    export_type = 1;
+    SendMessage(np_pm.window, WM_COMMAND, NP_PM_FILE_OUT, 0);
+    require(!wcscmp(export_suggestion, L"Q"), "both exports suggest Q");
+    char saved[512] = "";
+    f = _wfopen(export_wide, L"rb");
+    require(f && fread(saved, 1, sizeof saved - 1, f), "read exported program");
+    fclose(f);
+    DeleteFileW(export_wide);
+    require(raw ? saved[4] == 'Q' && saved[5] == 0x12 : strstr(saved, "\"Q\"") != NULL, "both exports contain Q");
+  }
+  SendMessage(np_pm.window, WM_COMMAND, NP_PM_TEXT, 0);
+  SendMessageW(np_pm.listing, EM_SETSEL, 0, 0);
+  SendMessageW(np_pm.listing, EM_REPLACESEL, TRUE, (LPARAM)L"; typed\r\n");
+  card[4] = 'R';
+  f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write third card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  DeleteFileA(state_open_path);
+  *state_open_path = 0;
+  GetWindowTextW(np_pm.listing, name, ARRAYSIZE(name));
+  require(np_hp41_has_global_label(app, "R") && wcsstr(name, L"; typed") && np_pm_has_edits() &&
+          np_pm.changed_under_draft && !IsWindowEnabled(np_pm.apply) && np_pm_raw_blocked(), "keep draft over R");
+  require(strstr(wand.snapshot, "XEQ \"R\"") != NULL, "Wand follows the live calculator even with a draft");
+  return 0;
+}
+static int blank_card(HWND w) {
+  sim_advance(app->sim, 300000);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(np_card_band(app) && !blank_questions, "unmodified power-on program takes a blank card");
+  GetTempPathA(sizeof state_open_path, state_open_path);
+  strcat(state_open_path, "np-empty.prog");
+  require(np_card_save(app, state_open_path), "save the empty card");
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  const char *program = "PROG 2\n84\n24\n";
+  char why[256], *copy = NULL;
+  require(np_hp65_import_text(app, program, why, sizeof why), "seed HP-65");
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  char before[4096], after[4096], live[4096];
+  shown_program(before, sizeof before);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(blank_questions == 1 && !np_card_band(app), "Insert Blank Card must ask before erasing the program");
+  SendMessage(w, WM_COMMAND, CARD_OPEN, 0);
+  DeleteFileA(state_open_path);
+  *state_open_path = 0;
+  require(blank_questions == 2 && !np_card_band(app), "opening a blank file must ask too");
+  require(np_hp65_card_text(app, &copy) && !strcmp(copy, program), "Cancel keeps the program");
+  free(copy);
+  sim_set_switch(app->sim, 1, 1);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(blank_questions == 2 && app->card && !strcmp(app->card, program), "W/PRGM records without asking");
+  sim_set_switch(app->sim, 1, 0);
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(!np_card_band(app) && blank_questions == 2, "removing does not ask");
+  blank_answer = IDOK;
+  SendMessage(w, WM_COMMAND, CARD_NEW, 0);
+  require(blank_questions == 3 && np_hp65_card_text(app, &copy) && !strcmp(copy, "PROG 0\n"), "OK reads the blank card");
+  shown_program(after, sizeof after);
+  live_program(live, sizeof live);
+  require(strcmp(before, after) && !strcmp(after, live), "Insert Blank Card must refresh Program Memory");
+  free(copy);
+  return 0;
+}
 static int program_memory_card(HWND w) {
   static char before[16384], shown[16384], now[16384], draft[16384];
   char path[MAX_PATH], data[MAX_PATH], line[256], status[256] = "";
@@ -5468,7 +5583,8 @@ static int calculator_question(HWND w) {
   int boxes = live_boxes, enabled = live_enabled;
   live_answer = IDCANCEL;
   live_open = "build/all-calculators/67-adaptive/67.kml";
-  firmware_refresh();
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)capability_menus[0], 0);
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
   SendMessage(w, WM_MENUCOMMAND, f, (LPARAM)firmware_menu);
   live_open = NULL;
   live_answer = IDYES;
@@ -6124,7 +6240,38 @@ static int menu_letters_of(HMENU menu, const char *name, bool all) {
   }
   return failures;
 }
+static int file_firmware_enabled(HWND w) {
+  HMENU file = capability_menus[0];
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)file, 0);
+  for (int i = 0; i < GetMenuItemCount(file); ++i)
+    if (GetSubMenu(file, i) == firmware_menu) {
+      char label[64];
+      GetMenuStringA(file, i, label, sizeof label, MF_BYPOSITION);
+      require(!strcmp(label, "F&irmware"), "Firmware still uses I");
+      return !(GetMenuState(file, i, MF_BYPOSITION) & (MF_GRAYED | MF_DISABLED));
+    }
+  require(0, "File has Firmware");
+  return 0;
+}
 static int menu_letters(HWND w) {
+  char scratch[MAX_PATH], skin[MAX_PATH], copy[MAX_PATH];
+  require(GetEnvironmentVariableA("TMP", scratch, sizeof scratch) > 0, "scratch folder");
+  snprintf(skin, sizeof skin, "%s\\10c.kml", scratch);
+  snprintf(copy, sizeof copy, "%s\\10c-test.ncd", scratch);
+  np_set_saved(app);
+  require(load(w, "build/all-calculators/10c-adaptive/10c.kml"), "open HP-10C");
+  np_firmware_skin(app, skin);
+  require(!file_firmware_enabled(w), "Firmware must be gray on a stock 10C");
+  require(CopyFileA(app->ncd, copy, TRUE) && file_firmware_enabled(w), "File sees a new firmware beside the KML");
+  require(DeleteFileA(copy), "remove firmware while File is open");
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
+  require(GetMenuItemCount(firmware_menu) == 2, "stock and own firmware");
+  require(!file_firmware_enabled(w), "File sees the removed firmware");
+  require(CopyFileA(app->ncd, copy, TRUE) && np_firmware_select(app, "10c-test"), "run own firmware");
+  require(DeleteFileA(copy) && file_firmware_enabled(w), "can return to stock after removing running firmware");
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
+  require(GetMenuItemCount(firmware_menu) == 1 && !strcmp(np_firmware_name(app, 0), "10c"), "only stock remains");
+  require(np_firmware_select(app, "10c") && !file_firmware_enabled(w), "gray after returning to stock");
   static const char *const faces[] = {"41cx-adaptive/41cx", "15c-adaptive/15c", "97-adaptive/97", "75c-adaptive/75c", "35/35"};
   int failures = 0;
   for (unsigned f = 0; f < sizeof faces / sizeof *faces; f++) {
@@ -6160,7 +6307,8 @@ static int firmware_draft_80(HWND w) {
   char value[128];
   for(int attempt=0;attempt<2;attempt++){
     discard_answer=attempt?IDOK:IDCANCEL;
-    firmware_refresh();
+    require(file_firmware_enabled(w), "HP-80 firmware choices");
+    SendMessage(w,WM_INITMENUPOPUP,(WPARAM)firmware_menu,0);
     require(np_firmware_count(app)==2 && !strcmp(np_firmware_name(app,1),"80-regular"),"second HP-80 firmware");
     SendMessage(w,WM_MENUCOMMAND,1,(LPARAM)firmware_menu);
     require(discard_questions==attempt+1 && strstr(discard_prompt,"Stack and Registers"),"question names the stack");
@@ -6433,6 +6581,8 @@ static const struct review_case {
   {"back-collector",L"build/all-calculators/15c-adaptive/15c.kml",back_collector_case},
   {"modules-choose",L"build/all-calculators/41cv/41cv.kml",modules_choose},
   {"wand",L"build/all-calculators/41cx-adaptive/41cx.kml",wand_case},
+  {"blank-card",L"build/all-calculators/65/65.kml",blank_card},
+  {"read-card-41",L"build/all-calculators/41cx/41cx.kml",read_card_41},
   {"modules-open",L"build/all-calculators/41cv-adaptive/41cv.kml",modules_open},
   {"paper-kept",L"build/all-calculators/41cv/41cv.kml",paper_kept},
   {"paper-question-97",L"build/all-calculators/97/97.kml",paper_question},

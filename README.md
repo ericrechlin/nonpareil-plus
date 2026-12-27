@@ -272,6 +272,9 @@ Pac authors can find the manifest and build instructions in the source tree’s
 3. Open the calculator and choose **File > Firmware > 10c-my_rom**.
    Your files appear in name order after the built-in choices.
 
+Opening **File** checks both folders for firmware names. If a network
+folder is unavailable, the menu may wait for the system to time out.
+
 Keep the file with its original name. A saved calculator needs that firmware
 to reopen. If the file is missing, put it back and open the state again.
 

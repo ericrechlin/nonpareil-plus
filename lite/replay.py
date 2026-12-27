@@ -811,6 +811,37 @@ def check_slots(page, main=None):
             assert re.search(rf"(?m)^{letter}-001[ \t]+(?:0?{i + 1}[ \t]+)?{i + 1}[ \t]*$", text), text
 
 
+def cancel_blank_card(page):
+    choose_install(page, page.locator("#card-open"),
+                   {"name": "blank.prog", "mimeType": "text/plain", "buffer": b"PROG 0\n"})
+    page.locator("#confirm").wait_for(state="visible", timeout=5000)
+    warning = page.locator("#confirm-text").inner_text()
+    assert all(word in warning for word in ("RUN", "erase", "W/PRGM", "record")), warning
+    assert page.evaluate("document.activeElement.value") == "cancel"
+    page.keyboard.press("Enter")
+    page.locator("#confirm").wait_for(state="hidden")
+
+
+def read_with_editor(page, fixture):
+    page.locator("#programs-link").click()
+    listing = page.locator("#program-text")
+    before = listing.input_value()
+    open_cards(page)
+    assert listing.is_visible()
+    for draft in (False, True):
+        if draft:
+            listing.fill("UNFINISHED")
+        choose_install(page, page.locator("#card-open"), fixture)
+        wait_for(page, "() => document.querySelector('#card-status').textContent === 'Card read.'")
+        if draft:
+            assert listing.input_value() == "UNFINISHED"
+            listing.fill(loaded)
+        else:
+            loaded = listing.input_value()
+            assert loaded != before, "stale Program Memory after card read"
+    page.locator("#program-close").click()
+
+
 def check_family_card(page, main, model, switches):
     card = MODELS[model]["card"]
     is_prog = card["extension"] == "prog"
@@ -825,11 +856,12 @@ def check_family_card(page, main, model, switches):
                 steps.pop()
             return steps
         return card_words(data)
-    open_cards(page)
-    choose_install(page, page.locator("#card-open"), fixture)
-    wait_for(page, "() => document.querySelector('#card-status').textContent === 'Card read.'")
+    read_with_editor(page, fixture)
     media = download_card(page)
     assert content(media) and content(media) == content(fixture.read_bytes())
+    if is_prog:
+        cancel_blank_card(page)
+        assert download_card(page) == media
     close_cards(page)
     settings(page)
     main.evaluate(MAIN_STATE, {"save": False, "data": list(download_state(page))})

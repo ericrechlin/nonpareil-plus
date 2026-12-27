@@ -846,6 +846,16 @@ JNIEXPORT jboolean JNICALL JNI(state)(JNIEnv *e, jclass c, jlong h,
   (*e)->ReleaseStringUTFChars(e, path, p);
   return ok;
 }
+JNIEXPORT jint JNICALL JNI(programsRead)(JNIEnv *e, jclass c, jlong h) {
+  np_app *a = (np_app *)(intptr_t)h;
+  return a ? (jint)a->programs_read : 0;
+}
+JNIEXPORT jstring JNICALL JNI(cardEraseWarning)(JNIEnv *e, jclass c, jlong h, jstring path) {
+  const char *p = path ? (*e)->GetStringUTFChars(e, path, NULL) : NULL;
+  const char *warning = np_card_erase_warning((np_app *)(intptr_t)h, p);
+  if (p) (*e)->ReleaseStringUTFChars(e, path, p);
+  return warning ? (*e)->NewStringUTF(e, warning) : NULL;
+}
 JNIEXPORT jboolean JNICALL JNI(card)(JNIEnv *e, jclass c, jlong h, jstring path,
                                      jint action) {
   np_app *a = (np_app *)(intptr_t)h;
@@ -2248,6 +2258,10 @@ JNIEXPORT jstring JNICALL JNI(moduleRemoveChecked)(JNIEnv *e, jclass c, jlong h,
 JNIEXPORT jstring JNICALL JNI(stateNotice)(JNIEnv *e, jclass c) {
   const char *text = np_state_notice();
   return (*e)->NewStringUTF(e, text ? text : "");
+}
+JNIEXPORT jstring JNICALL JNI(cardWarning41)(JNIEnv *e, jclass c, jlong h) {
+  const char *warning = np_hp41_card_warning((np_app *)(intptr_t)h);
+  return warning ? (*e)->NewStringUTF(e, warning) : NULL;
 }
 /* 82104A Read Card for a program card dump (.raw), worded as on Win32:
    {"ok"|"foreign"|"error", message}. */
