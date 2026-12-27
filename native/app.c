@@ -2575,15 +2575,14 @@ static void hp75_auto(np_app *a, double seconds) {
   hp75_auto_display(a, seconds);
   sim_set_changed(a->sim, changed);
 }
-static bool hp75_dot(const hp75_display_t *d, int cell, int col, int row, bool blink_on) {
+static uint8_t hp75_row(const hp75_display_t *d, int cell, int row, bool blink_on) {
   unsigned char c = (unsigned char)d->lcd[cell];
   /* The cursor flashes in place of the character under it: the controller's
      characters 127, the replace cursor, and 126, the insert cursor (Owner's
      Manual section 2; Service Manual Figure 4-2). */
   if (d->cursor == cell && blink_on)
     c = d->cursor_type == 1 ? 126 : 127;
-  bool on = (hp75_lcd_font[c & 0x7f][row] >> (4 - col)) & 1;
-  return on || (row == HP75_LCD_UNDERLINE_ROW && (c & 0x80));
+  return row == HP75_LCD_UNDERLINE_ROW && (c & 0x80) ? 0x1f : hp75_lcd_font[c & 0x7f][row];
 }
 /* The dots the LCD shows now, a row of 5 (bit 4 at the left) per cell and
    row, without the cursor: for tests (tests/hp75_app.c). */
@@ -2594,12 +2593,8 @@ bool np_hp75_lcd_dots(np_app *a, uint8_t dots[HP75_LCD_CHARS][HP75_LCD_ROWS]) {
   capricorn_display(a->sim, &d);
   d.cursor = -1;
   for (int cell = 0; cell < HP75_LCD_CHARS; cell++)
-    for (int row = 0; row < HP75_LCD_ROWS; row++) {
-      dots[cell][row] = 0;
-      for (int col = 0; col < 5; col++)
-        if (hp75_dot(&d, cell, col, row, false))
-          dots[cell][row] |= (uint8_t)(1 << (4 - col));
-    }
+    for (int row = 0; row < HP75_LCD_ROWS; row++)
+      dots[cell][row] = hp75_row(&d, cell, row, false);
   return true;
 }
 int np_hp75_lcd_cursor(np_app *a, uint8_t dots[HP75_LCD_ROWS]) {
@@ -2609,12 +2604,8 @@ int np_hp75_lcd_cursor(np_app *a, uint8_t dots[HP75_LCD_ROWS]) {
   capricorn_display(a->sim, &d);
   if (d.cursor < 0 || d.cursor >= HP75_LCD_CHARS)
     return -1;
-  for (int row = 0; row < HP75_LCD_ROWS; row++) {
-    dots[row] = 0;
-    for (int col = 0; col < 5; col++)
-      if (hp75_dot(&d, d.cursor, col, row, true))
-        dots[row] |= (uint8_t)(1 << (4 - col));
-  }
+  for (int row = 0; row < HP75_LCD_ROWS; row++)
+    dots[row] = hp75_row(&d, d.cursor, row, true);
   return d.cursor;
 }
 const np_hp75_size np_hp75_screen_sizes[] = {{40, 25}, {80, 25}, {80, 43}, {80, 50}, {80, 60}};
@@ -2857,6 +2848,57 @@ void np_hp75_screen_sync(np_app *a) {
   a->hp75_auto_display = 0;
   a->hp75_still = 0;
 }
+/* Keep a one-pixel gap once the pitch reaches three pixels. Between two
+   and three the dot stays two pixels wide and the gap opens gradually. */
+static int hp75_gap(int span, int dots) {
+  return span <= 2 * dots ? 0 : span >= 3 * dots ? dots : span - 2 * dots;
+}
+
+/* As in np_dm_paint, use exact areas in units of 1/192 by 1/9 pixel.
+   At small sizes several dots can share a pixel. Add their contributions
+   before rounding the color, one scan line at a time. */
+static void hp75_paint_lcd(np_app *a, const hp75_display_t *d, np_face_box box,
+                           uint32_t fg, bool blink_on) {
+  enum { cols = 6 * HP75_LCD_CHARS, rows = HP75_LCD_ROWS, whole = cols * rows };
+  if (box.w < 1 || box.h < 1 || box.w > NP_FACE_MAX_SIZE) return;
+  int gx = hp75_gap(box.w, cols), gy = hp75_gap(box.h, rows);
+  uint16_t area[NP_FACE_MAX_SIZE];
+  for (int y = 0; y < box.h; y++) {
+    if ((unsigned)(box.y + y) >= (unsigned)a->height) continue;
+    memset(area, 0, box.w * sizeof *area);
+    int top = y * rows, bottom = top + rows;
+    for (int row = top / box.h; row * box.h < bottom; row++) {
+      int y0 = row * box.h, y1 = y0 + box.h - gy;
+      int dy = (y1 < bottom ? y1 : bottom) - (y0 > top ? y0 : top);
+      if (dy <= 0) continue;
+      for (int cell = 0; cell < HP75_LCD_CHARS; cell++) {
+        unsigned bits = hp75_row(d, cell, row, blink_on);
+        for (int col = cell * 6 + 4; bits; col--, bits >>= 1) {
+          if (!(bits & 1)) continue;
+          int left = col * box.w, right = left + box.w - gx;
+          for (int x = left / cols; x * cols < right; x++) {
+            int x0 = x * cols, x1 = x0 + cols;
+            int dx = (x1 < right ? x1 : right) - (x0 > left ? x0 : left);
+            area[x] += dx * dy;
+          }
+        }
+      }
+    }
+    for (int x = 0; x < box.w; x++) {
+      unsigned ink = area[x];
+      if (!ink || (unsigned)(box.x + x) >= (unsigned)a->width) continue;
+      uint32_t *p = &a->pixels[(box.y + y) * a->width + box.x + x];
+      uint32_t color = fg;
+      if (ink < whole) {
+        uint32_t bg = *p;
+        color = 0xff000000u;
+        for (int s = 0; s < 24; s += 8)
+          color |= (((fg >> s & 255) * ink + (bg >> s & 255) * (whole - ink) + whole / 2) / whole) << s;
+      }
+      *p = color;
+    }
+  }
+}
 static void hp75_paint(np_app *a, uint32_t bg, uint32_t fg) {
   kml_t *k = a->kml;
   hp75_display_t d;
@@ -2874,23 +2916,7 @@ static void hp75_paint(np_app *a, uint32_t bg, uint32_t fg) {
       box = (np_face_box){k->display_offset.x, k->display_offset.y,
                           k->display_size.width, k->display_size.height};
   }
-  bool blink_on = hp75_blink_half() == 0;
-  for (int cell = 0; cell < HP75_LCD_CHARS; cell++)
-    for (int col = 0; col < 5; col++)
-      for (int row = 0; row < HP75_LCD_ROWS; row++) {
-        if (!hp75_dot(&d, cell, col, row, blink_on))
-          continue;
-        int dx = cell * 6 + col;
-        int x0 = box.x + dx * box.w / 192, x1 = box.x + (dx + 1) * box.w / 192;
-        int y0 = box.y + row * box.h / HP75_LCD_ROWS, y1 = box.y + (row + 1) * box.h / HP75_LCD_ROWS;
-        /* a gap between dots once they are big enough to show one */
-        if (x1 - x0 >= 3) x1--;
-        if (y1 - y0 >= 3) y1--;
-        for (int y = y0; y < y1; y++)
-          for (int x = x0; x < x1; x++)
-            pixel(a, x, y, fg);
-      }
-  (void)bg;
+  hp75_paint_lcd(a, &d, box, fg, hp75_blink_half() == 0);
   static const uint8_t ann_bit[5] = {0, 8, 4, 2, 1};
   for (int n = 1; n <= 4; n++) {
     kml_annunciator_t *an = k->annunciator[n];

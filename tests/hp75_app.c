@@ -1203,6 +1203,40 @@ static void check_video_print(np_app *a) {
   }
   np_hp75_blink_hold(-1);
 }
+/* Each | lights one column. Compare its area with the fractional dot
+   pitch, allowing for the rounding of both edges on the shaded glass. */
+static void check_lcd_pitch(np_app *a) {
+  CHECK(np_set_render_size(a, 600, 300), "resize for LCD test");
+  np_face_box box = a->dm_matrix;
+  hp75_t *m = capricorn_machine(a->sim);
+  uint8_t saved[HP75_LCD_CHARS];
+  memcpy(saved, m->regLCD, sizeof saved);
+  uint32_t blank[384];
+  if (box.w < 192 || box.w > 384) {
+    CHECK(false, "expected a dot pitch between one and two pixels");
+    return;
+  }
+  np_hp75_blink_hold(1);
+  memset(m->regLCD, ' ', sizeof saved);
+  a->dirty = true;
+  np_render(a);
+  memcpy(blank, a->pixels + box.y * a->width + box.x, box.w * sizeof *blank);
+  memset(m->regLCD, '|', sizeof saved);
+  a->dirty = true;
+  np_render(a);
+  for (int i = 0; i < HP75_LCD_CHARS; i++) {
+    double ink = 0;
+    for (int x = i * box.w / HP75_LCD_CHARS; x < (i + 1) * box.w / HP75_LCD_CHARS; x++) {
+      int p = box.y * a->width + box.x + x;
+      int glass = blank[x] & 255, dot = a->kml->display_color[2]->b;
+      ink += (glass - (int)(a->pixels[p] & 255)) / (double)(glass - dot);
+    }
+    CHECK(fabs(ink - box.w / 192.0) < .02, "LCD stroke %d covers %.3f pixels", i, ink);
+  }
+  memcpy(m->regLCD, saved, sizeof saved);
+  np_hp75_blink_hold(-1);
+  a->dirty = true;
+}
 static void check_switch(np_app *a, const char *path, const char *what) {
   char error[256];
   bool ok = np_select_skin(a, path, error, sizeof error);
@@ -1223,6 +1257,7 @@ static void check_variant_switch(const char *small) {
   np_hp75_set_host_clock(true);
   np_app *a = np_open(small);
   for (int i = 0; i < 200 && lcd(a)[0] != '>'; i++) np_tick(a, 0.05);
+  check_lcd_pitch(a);
   /* the sequence: VER$ on the LCD face, then the Large Screen */
   tick_type(a, "VER$\n");
   ticks(a, 0.5);

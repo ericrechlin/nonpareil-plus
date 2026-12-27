@@ -83,6 +83,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Printer on the web.** The Printer tab now lists the HP-75C with LPRTER1.
 - **HP-75C.** Keys typed immediately after RTN, CLR or ATTN are no longer lost on slower devices. SHIFT and CTL stay down while you hold them with a finger. Two quick keystrokes also register at ¼ speed.
 - **HP-75C on Windows.** With `PRINTER IS ':TV'`, the Large Screen now shows each line as the program prints it, without waiting for a key press or mouse click.
+- **HP-75C.** Letters and numbers on the single-line display keep even strokes and spacing as you resize the window.
 - **Faces and overlays.** Portrait Compact mode on the HP-10C through 16C no longer clips the rightmost keys or gold brackets. HP-41 overlay labels line up in landscape, FIRE is larger on the PINBALL overlay, and overlays saved with Face Editor 1.0 open correctly. On the HP-35 Version 4, SIN, LN, R and the x in CLx are easier to read.
 - **Linux sound.** Tones start sooner and return after the sound service restarts. If the service first starts after you open Nonpareil+, reopen the app to hear tones.
 
