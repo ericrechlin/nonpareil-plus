@@ -3963,9 +3963,10 @@ faceCanvas.addEventListener('pointerdown', event => {
   }
   if (cCall('power_switch_at', point.x, point.y)) sliders.add(event.pointerId);
   cCall('input_time', event.timeStamp);
-  cCall('pointer_id', slot, point.x, point.y, 1);
+  const key = cCall('pointer_id', slot, point.x, point.y, 1);
   if (event.pointerType !== 'mouse')
     armLongPress(event.pointerId, slot, LONG_PRESS_MS, 0);
+  if (key && event.pointerType === 'touch') faceCanvas.ownerDocument.defaultView?.navigator.vibrate?.(8);
 });
 function pointerEnd(event) {
   sliders.delete(event.pointerId);
@@ -6557,7 +6558,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505717; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505718; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify

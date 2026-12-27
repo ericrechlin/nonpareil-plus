@@ -67,7 +67,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505717; }
+int npw_bridge_abi(void) { return 0x4e505718; }
 
 static char open_bridge_error[640];
 
@@ -531,8 +531,9 @@ void npw_key_identity(int source, int key, int down) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-void npw_pointer_id(unsigned source, int x, int y, int down) {
+int npw_pointer_id(unsigned source, int x, int y, int down) {
   np_pointer_id(app, source, x, y, down != 0);
+  return down && np_point_on_key(app, x, y);
 }
 
 /* Shared keyboard map and multi-key input (doc/native/keyboard-mapping.md). */

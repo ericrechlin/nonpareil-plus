@@ -19,9 +19,28 @@ def cursor(page):
     return page.evaluate("getComputedStyle(document.getElementById('face')).cursor")
 
 
+def touch_keys(check, browser, base):
+    with browser.new_context(has_touch=True, is_mobile=True, viewport={'width': 390, 'height': 844}) as phone:
+        page = phone.new_page()
+        page.goto(base + '/#15c')
+        page.wait_for_function("window.nonpareilTest?.currentModel === '15c'")
+        box = page.locator('#face').bounding_box()
+        x, y, w, h, W, H = button_box(base, '15c', 41, box['width'] / box['height'])
+        key = box['x'] + (x + w / 2) * box['width'] / W, box['y'] + (y + h / 2) * box['height'] / H
+        page.evaluate('() => { window.buzz = []; navigator.vibrate = ms => buzz.push(ms); }')
+        page.mouse.click(*key)
+        page.touchscreen.tap(box['x'] + 3, box['y'] + 3)
+        check('no vibration from the mouse or the bezel', page.evaluate('buzz') == [])
+        page.touchscreen.tap(*key)
+        check('one short vibration on a key', page.evaluate('buzz') == [8])
+        check('no tap highlight', page.locator('#face').evaluate(
+            "e => getComputedStyle(e).webkitTapHighlightColor") == 'rgba(0, 0, 0, 0)')
+
+
 def main():
     args = arguments(__doc__, ROOT / 'doc' / 'native' / 'evidence' / 'web-0.19-2026-11-18')
     with served(args.url) as base, chromium() as browser:
+        touch_keys(check, browser, base)
         page = new_page(browser, base, scale=1, width=1400, height=1100)
         open_model(page, '15c', 'adaptive')
         page.wait_for_timeout(300)

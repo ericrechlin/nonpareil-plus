@@ -1399,6 +1399,16 @@ def run_model(browser, playwright, base, file, reference, output, model):
     phone = browser.new_context(viewport=PHONE, has_touch=True, is_mobile=True, offline=True)
     page, requests, errors = offline(phone, file)
     assert arithmetic(page, model, "main canvas", LITE, keys, switches, touch=True) == first
+    if model == "15c":
+        page.evaluate("() => { window.buzz = []; navigator.vibrate = ms => buzz.push(ms); }")
+        press(page, "main canvas", (.01, .01), touch=True)
+        assert page.evaluate("buzz") == []
+        press(page, "main canvas", keys["41"], touch=True)
+        assert page.evaluate("buzz") == [8]
+        assert page.locator("main canvas").evaluate(
+            "e => getComputedStyle(e).webkitTapHighlightColor") == "rgba(0, 0, 0, 0)"
+        press(page, "main canvas", keys["41"])
+        assert page.evaluate("buzz") == [8]
     check_views(page, model, output, "phone", dimension)
     if model == "97":
         press(page, "main canvas", keys["-14"], touch=True)
