@@ -10,7 +10,8 @@ static uint64_t registers(np_app *a) {
  uint64_t h=0xcbf29ce484222325ULL;
  for(chip_t *c=sim_get_next_chip(a->sim,NULL);c;c=sim_get_next_chip(a->sim,c))for(int r=0;r<sim_get_reg_count(a->sim,c);r++) {
   const reg_info_t *info=sim_get_register_info(a->sim,c,r);for(int i=0;i<info->array_element_count;i++){uint64_t v=0;assert(sim_read_register(a->sim,c,r,i,&v));h=(h^v)*0x100000001b3ULL;}
- }return h;
+ }
+ return h;
 }
 /* Mode checks happen at a settled gap boundary: with the pacing a
    sleeping CPU settles on the first tick without CPU progress, so tick

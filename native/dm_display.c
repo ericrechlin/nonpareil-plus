@@ -309,7 +309,7 @@ bool np_dm_step_codes(const segment_bitmap_t display[NP_DM_CELLS], char *codes, 
       token = true;
       continue;
     }
-    if (seg == 0 || tail && !dot) {   /* a blank cell: tokens are separated */
+    if (seg == 0 || (tail && !dot)) {   /* a blank cell: tokens are separated */
       if (token) {
         codes[used++] = ' ';
         token = false;
