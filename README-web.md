@@ -38,8 +38,9 @@ JavaScript frontend.
   double-click restores it); open panels and widths are remembered. **Reset** offers the power-on reset and
   **Factory Reset**, which clears continuous memory. Zoom defaults
   to **Fit**, using the largest scale that fits the available viewport width
-  and height. Zoom offers 0.5×, 0.75× and half steps from 1× to 3× or more,
-  as far as the face fits the screen. The corner handle sets any scale, with its
+  and height. Zoom offers 0.5×, 0.75× and half steps from 1× to at least 3×.
+  You can choose a size larger than the screen.
+  The corner handle sets any scale, with its
   arrow keys in steps of 0.1×. The scale is remembered per viewer. Double-click the handle, or press Home on it, to return to Fit. Taps hit-test through the on-screen size. The
   printer paper fits the panel width (never scrolls sideways) and scrolls only
   when it is taller than the Printer panel.
@@ -84,8 +85,9 @@ JavaScript frontend.
   with per-architecture support flags.
 - Save/restore: states download as the same `.nst` XML the native
   frontends write, and restore validates before committing, so a bad
-  upload leaves the running calculator untouched. What the calculator held
-  before is kept: **Open state** offers the five newest backups. A state with
+  upload leaves the running calculator untouched. To go back, use **Open state**.
+  It lists the five newest backups for this model and any others made within
+  24 hours of the newest one. A state with
   an HP-41 module of your own needs the module's file: the page finds it by
   its SHA-256 among the files you gave it, or asks for it by name
   (`python3 tools/test_web_state_module.py`).
@@ -136,11 +138,11 @@ JavaScript frontend.
   button in the top bar turns the calculator to its other orientation: a
   Default face turns in place at the same size; a bitmap skin switches to its
   paired portrait or landscape skin. A faceplate with one orientation shows no
-  button, and Lock orientation grays it. The **Compact
-  mode** checkbox in Appearance shows a Default face without its case,
-  nameplate and margins, keeping the key size (remembered per model as
-  `nonpareil.compact.<id>`); it is grayed for a faceplate without a compact
-  view. `python3 tools/test_web_rotate_compact.py` checks both.
+  button, and Lock orientation grays it. In **Appearance**, check **Compact**
+  to hide the case, nameplate and margins. The keys keep their size.
+  The page remembers your choice for each model as `nonpareil.compact.<id>`.
+  It hides the checkbox on faces without a compact view, including Photo
+  and Classic. `python3 tools/test_web_rotate_compact.py` checks both.
 - **Magnify display**, also in Appearance, grows the digits inside the same
   display window, as View > Magnify Display in Nonpareil+ (not on the HP-75C;
   remembered per model and orientation as `nonpareil.magnify.<id>.L` or `.P`).
