@@ -348,7 +348,8 @@ public class ProgramMemoryCatalogTest {
         menu(pane, EDIT);
         AlertDialog editor = getLatestAlertDialog();
         EditText text = control(editor.getWindow().getDecorView(), EditText.class, null);
-        text.setText("01 incomplete line");
+        String raw = "01  incomplete line\n";  // Two spaces mark 01 as a step number, not a key code.
+        text.setText(raw);
         editor.cancel();  // Back
         settle();
         AlertDialog question = getLatestAlertDialog();
@@ -357,7 +358,7 @@ public class ProgramMemoryCatalogTest {
         assertTrue(question.getButton(AlertDialog.BUTTON_NEUTRAL).hasFocus());
         question.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
         settle();
-        assertEquals("01 incomplete line", text.getText().toString());
+        assertEquals(raw, text.getText().toString());
         editor.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
         getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
         settle();
