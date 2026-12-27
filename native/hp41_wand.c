@@ -165,11 +165,22 @@ static void leaf(tree *t, int depth, const char *name, const char *detail, np_wa
   } else result(t, depth, name, detail, token);
 }
 
-static void label(void *user, const char *name, const uint8_t *bytes, size_t length) {
-  char text[80];
-  snprintf(text, sizeof text, "XEQ \"%s\"", name);
+static void label(void *user, const uint8_t *bytes, size_t length) {
+  /* The listing's ASCII approximation can turn distinct labels into the
+     same command. Keep the original glyphs. Add the bytes for the two
+     diamonds and for characters outside the HP-41 printer repertoire. */
+  char name[32] = "", hex[18] = " [", text[80];
+  bool ambiguous = false;
+  for (size_t i = 0; i < length; i++) {
+    unsigned c = bytes[i];
+    if (c == 0 || c == 10 || c >= 128) ambiguous = true;
+    strcat(name, np_hp41_alpha_glyph(c));
+    snprintf(hex + 2 + 2*i, 3, "%02X", c);
+  }
+  strcat(hex, "]");
+  snprintf(text, sizeof text, "XEQ \"%s\"%s", name, ambiguous ? hex : "");
   leaf(user, 1, text, "Run program", np_wand_direct(0x1e, bytes, length));
-  snprintf(text, sizeof text, "GTO \"%s\"", name);
+  snprintf(text, sizeof text, "GTO \"%s\"%s", name, ambiguous ? hex : "");
   leaf(user, 1, text, "Go to label", np_wand_direct(0x1d, bytes, length));
 }
 

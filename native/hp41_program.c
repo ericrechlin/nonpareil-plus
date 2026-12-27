@@ -990,9 +990,7 @@ void np_hp41_labels(np_app *a, np_hp41_label_fn visit, void *user) {
     if (decode(&d, code[i]) != GLOBAL_LBL) continue;
     unsigned n = code[i] & 15;
     if (n < 2 || n > 8 || i + n >= len) continue;
-    char name[64];
-    label_text(name, code + i + 2, n - 1);
-    visit(user, name, code + i + 2, n - 1);
+    visit(user, code + i + 2, n - 1);
   }
 }
 

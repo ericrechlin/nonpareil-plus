@@ -300,6 +300,30 @@ static void wand_functions(np_app *a, const char *state) {
   puts("PASS XEQ runs FOO, data during BAR, GTO and XEQ stored as a program line");
 }
 
+static void label_names(np_app *a) {
+  const uint8_t code[] = {0xc0,0,0xf3,0,'A',2,0x11,0,0x85,
+                          0xc0,0,0xf3,0,'A','?',0x12,0,0x85,
+                          0xc0,0,0xf3,0,'B',0,0x13,0,0x85,
+                          0xc0,0,0xf3,0,'B',10,0x14,0,0x85,0xc0,0,0x0d};
+  CHECK(np_hp41_import_raw_bytes(a, code, sizeof code));
+  char *tree = np_wand_tree(a, "CAT 1");
+  CHECK(tree && strstr(tree, "A1401E4102:XEQ \"Ax̄\"") && strstr(tree, "DE401E413F:XEQ \"A?\""));
+  CHECK(strstr(tree, "A0401D4102:GTO \"Ax̄\"") && strstr(tree, "DD401D413F:GTO \"A?\""));
+  CHECK(strstr(tree, "XEQ \"B◆\" [4200]") && strstr(tree, "XEQ \"B◆\" [420A]"));
+  free(tree);
+  tree = np_wand_tree(a, "Characters");
+  CHECK(tree);
+  for (unsigned i = 0; i < 128; i++) {
+    np_wand_row row = np_wand_key(NP_WAND_CHAR, i);
+    char name[80];
+    snprintf(name, sizeof name, "Character %03u\t%02X%02X:%s\n", i, row.bytes[0], row.bytes[1],
+             i == ' ' ? "Space" : np_hp41_alpha_glyph(i));
+    CHECK(strstr(tree, name));
+  }
+  free(tree);
+  puts("PASS distinct CAT 1 labels and tokens, all 128 character keys");
+}
+
 static uint64_t r00(np_app *a) {
   uint64_t partition, value;
   CHECK(sim_read_ram(a->sim, 13, &partition));
@@ -355,6 +379,7 @@ static int duplicate(const char *kml, const char *countries, const char *wand, c
   sim_advance(a->sim, 100000);
   CHECK(!wand_flag(a) && r00(a) == 0);
   puts("PASS XROM 30,11 priority, disabled and stale scans, R00 kept until 7CLREG");
+  label_names(a);
   np_close(a);
   cur = NULL;
   return 0;

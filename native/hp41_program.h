@@ -75,7 +75,7 @@ const char *np_hp41_card_entry_keys(const uint8_t *code, size_t length);
 void np_hp41_entry_label(const char label[8], uint8_t bytes[NP_HP41_ENTRY_LABEL_BYTES]);
 
 /* Every global label in memory order, including secondary entry points. */
-typedef void (*np_hp41_label_fn)(void *user, const char *name, const uint8_t *bytes, size_t length);
+typedef void (*np_hp41_label_fn)(void *user, const uint8_t *bytes, size_t length);
 void np_hp41_labels(np_app *a, np_hp41_label_fn visit, void *user);
 
 /* Check every global label, including those after a program's first label. */
