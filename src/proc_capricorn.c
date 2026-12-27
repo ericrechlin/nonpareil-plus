@@ -1352,7 +1352,7 @@ void capricorn_hpil_devices(sim_t *sim, const capricorn_hpil_config *c)
   r->printer.print = print_char;
   r->printer.print_ref = sim;
   r->printer_on = c->printer;
-  if (c->doslink && device_joins(r, r->doslink_on, CAPRICORN_DEV_DOSLINK)) {
+  if (c->doslink && device_joins(r, r->doslink_on, CAPRICORN_DEV_DOSLINK) && !r->doslink.resume_output) {
     hp75_ilper_clear(&r->doslink);
     hp75_ilper_doslink_init(&r->doslink);
   }
@@ -1361,7 +1361,7 @@ void capricorn_hpil_devices(sim_t *sim, const capricorn_hpil_config *c)
   if (!same_path(r->doslink.out_path, c->dos_out))
     hp75_ilper_set_out_file(&r->doslink, c->dos_out);
   if (!c->doslink)
-    hp75_ilper_clear(&r->doslink);
+    hp75_ilper_doslink_pause(&r->doslink);
   r->doslink_on = c->doslink;
   rebuild_loop(r);
 }

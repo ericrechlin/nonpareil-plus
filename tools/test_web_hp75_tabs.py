@@ -127,6 +127,36 @@ def off_loop(check, browser, base):
     first.context.close()
 
 
+def doslink_resume(check, browser, base):
+    """Taking DOSLINK off the loop does not select another output file."""
+    page = new_page(browser, base)
+    open_model(page, '75c')
+    send = """async ([toggles, lines]) => {
+      stopLoop();
+      for (let i = 0; i < toggles; i++) {
+        document.getElementById('hp75-doslink').click();
+        await hp75Changes;
+      }
+      const tick = n => { for (let i = 0; i < n; i++) M._npw_tick(.07); };
+      const key = k => { M._npw_key(k, 1); tick(1); M._npw_key(k, 0); tick(1); };
+      tick(60); key(27); tick(8);
+      for (const line of lines) {
+        for (const c of line) key(c.charCodeAt(0));
+        key(13); tick(28);
+      }
+      lastFrame = performance.now();
+      checkpointSession();
+      return M.FS.analyzePath(HP75_DOS_OUT).exists && M.FS.readFile(HP75_DOS_OUT, {encoding:'utf8'});
+    }"""
+    before = page.evaluate(send, [1, ["ASSIGN IO ':D1,:PR,:DL'", "PRINTER IS ':DL'", "PRINT 'AB';"]])
+    page.reload()
+    page.wait_for_function("window.nonpareilTest?.currentModel === '75c'")
+    after = page.evaluate(send, [2, ["PRINT 'C';"]])
+    check('DOSLINK continues the same output after reload and off/on',
+          before == 'AB' and after == 'ABC', [before, after])
+    page.context.close()
+
+
 def doslink(check, browser, base):
     def choose(page, text):
         with page.expect_file_chooser() as chosen:
@@ -138,6 +168,11 @@ def doslink(check, browser, base):
     open_model(first, '75c')
     first.evaluate("document.getElementById('hp75-doslink').click()")
     first.wait_for_timeout(300)
+    first.evaluate("M.FS.writeFile(HP75_DOS_OUT, new Uint8Array([65, 0, 255])); checkpointSession()")
+    first.reload()
+    first.wait_for_function("window.nonpareilTest?.currentModel === '75c'")
+    check('DOSLINK output comes back with the calculator',
+          first.evaluate("M.FS.analyzePath(HP75_DOS_OUT).exists && Array.from(M.FS.readFile(HP75_DOS_OUT))") == [65, 0, 255])
     choose(first, 'OLD')
     second = other_tab(first, base)
     choose(first, 'NEW')
@@ -160,6 +195,7 @@ def main():
     with served(args.url) as base, chromium() as browser:
         without_locks(check, browser, base)
         off_loop(check, browser, base)
+        doslink_resume(check, browser, base)
         doslink(check, browser, base)
         first = new_page(browser, base)
         open_model(first, '75c')
