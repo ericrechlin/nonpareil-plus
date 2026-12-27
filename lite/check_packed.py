@@ -222,6 +222,54 @@ def tabs(browser, file, old, new):
     print('two windows: the second one says why it does not save; New Calculator forgets both sessions')
 
 
+def aside(browser, file, old, new):
+    """Two windows start with nothing stored but a calculator set aside. One is used and saves; the other, untouched, opens
+    the one set aside. Then a session of 1.0 that nobody has seen here: it is set aside, too."""
+    texts = """async () => { const note = await noteInTime(note => note) || {};
+      return [note.aside, note.swap, ...(note.earlier || [])].filter(Boolean).map(entry => entry.session || entry); }"""
+    def opens_aside(page):
+        page.click('#settings-link')
+        page.click('#aside-open')
+        page.click('#confirm-action')
+        page.wait_for_timeout(1500)
+        wait_for(page, "document.body.dataset.ready === 'true'", 60)
+        page.wait_for_timeout(500)
+    t = Page(browser, file)
+    t.page.evaluate('session => noteInTime(note => ({aside: session}))', old)
+    load(t.page)
+    first = t.page
+    second = t.open(file)
+    first.bring_to_front()
+    t.page = first
+    t.key('7')
+    first.wait_for_timeout(500)
+    used = first.evaluate(NEW)
+    first.close()
+    second.bring_to_front()
+    second.wait_for_timeout(500)
+    t.page = second
+    closed = second.evaluate(NEW)   # the first window saved once more when it closed
+    print('  the other window at its close, addresses changed since its key:', second.evaluate("""([one, other]) => {
+      const lines = text => new Map(Array.from(byteText(unpackState(JSON.parse(text).packed)).matchAll(/<loc addr="(\\w+)" data="(\\w+)"/g), m => [m[1], m[2]]));
+      const a = lines(one), b = lines(other);
+      return [...new Set([...a.keys(), ...b.keys()])].filter(at => a.get(at) !== b.get(at)); }""", [used, closed]))
+    opens_aside(second)
+    kept = [json.loads(text) for text in second.evaluate(texts)]
+    assert any(session.get('packed') == json.loads(closed)['packed'] for session in kept), 'the calculator of the other window is lost'
+    assert json.loads(second.evaluate(NEW))['state'] == json.loads(old)['state'], 'the one set aside is not stored'
+    t.done()
+    t = Page(browser, file)
+    t.page.evaluate('session => noteInTime(note => ({stored: true, aside: session}))', new)
+    t.store(old=old, new=new)
+    t.ready()
+    newer = json.dumps({**json.loads(old), 'theme': 'dark'})
+    t.page.evaluate('text => localStorage.setItem(stateKey, text)', newer)
+    opens_aside(t.page)
+    assert newer in t.page.evaluate(texts) and t.page.evaluate(OLD) == newer and not t.question(), 'the session of 1.0 is hidden'
+    t.done()
+    print('the calculator set aside takes the place of one that another window, or 1.0, saved: that one is set aside')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--file', required=True, type=Path, help='75c.html')
@@ -239,8 +287,9 @@ def main():
         damaged(browser, file, old, new)
         full(browser, file, old, new)
         tabs(browser, file, old, new)
+        aside(browser, file, old, new)
         browser.close()
-    print('5 parts passed')
+    print('6 parts passed')
 
 
 if __name__ == '__main__':
