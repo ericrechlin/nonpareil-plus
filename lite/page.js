@@ -556,6 +556,7 @@ async function tearPaper() {
   save();
 }
 
+showTabFocus(canvas);
 function focusCalculator() {
   canvas.focus({preventScroll: true});
 }
@@ -569,7 +570,6 @@ canvas.addEventListener("pointerdown", event => {
   const [x, y] = point(event);
   const paper = printer && engine._lite_printed_paper_at(x, y);
   pointers.set(event.pointerId, {source, paper, slide: !paper && engine._lite_power_switch(x, y)});
-  canvas.classList.add("pointer-focus");
   focusCalculator();
   canvas.setPointerCapture(event.pointerId);
   event.preventDefault();
@@ -592,7 +592,6 @@ canvas.addEventListener("pointermove", event => {
 canvas.addEventListener("pointerleave", () => { canvas.style.cursor = ""; });
 for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
   canvas.addEventListener(event, releasePointer);
-canvas.addEventListener("blur", () => canvas.classList.remove("pointer-focus"));
 
 const namedKeys = {Backspace: 8, Tab: 9, Enter: 13, Escape: 27, Delete: 127, PageDown: 0x1100};
 function scancode(event) {
@@ -607,7 +606,6 @@ document.body.addEventListener("keydown", event => {
   if (!ready || surface.document.querySelector("dialog[open]") || event.defaultPrevented || event.metaKey ||
       event.target.isContentEditable || event.target.closest?.("button, input, a, select, textarea, aside") ||
       (!hp75 && (event.ctrlKey || event.altKey) && !event.getModifierState("AltGraph"))) return;
-  if (event.target === canvas) canvas.classList.remove("pointer-focus");
   if (event.key === "Tab" && surface.document.activeElement !== canvas) return;
   if (event.key === "Escape" && (!hp75 || event.shiftKey) && surface.document.activeElement === canvas) {
     (preferences.collapsed ? expandHeader : $(hp75 ? "hp75-link" : "stack-link")).focus();

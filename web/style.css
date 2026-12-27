@@ -184,10 +184,8 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 #face-frame.pixel-aligned #face { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 #face.smooth { image-rendering: auto; }
 
-/* The faceplate takes focus for calculator keys (app.js: tabIndex 0). Its
-   browser focus ring drew a box around the whole faceplate
-   (a regression of his 0.4 report); the focus stays, so keys still work. */
 #face:focus, #face:focus-visible { outline: none; }
+#face.tab-focus:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* Resize handle at the faceplate's lower-right corner (any scale 0.5-6x). */
 #face-frame { position: relative; display: inline-block; line-height: 0; }

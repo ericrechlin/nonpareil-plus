@@ -627,6 +627,9 @@ def check_views(page, model, output, size, dimension):
     page.keyboard.press("Tab")
     assert page.locator("main canvas").evaluate(
         "el => document.activeElement === el && getComputedStyle(el).outlineStyle === 'solid'")
+    page.locator("#about-link").focus()
+    page.locator("#face").focus()
+    assert page.locator("#face").evaluate("el => getComputedStyle(el).outlineStyle === 'none'")
     settings(page)
     assert page.locator("#settings").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     assert page.locator("#modules-link").is_visible() == bool(spec.get("modules"))

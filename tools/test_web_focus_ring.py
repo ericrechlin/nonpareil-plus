@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Web: the browser must not draw a box around the
-faceplate. The faceplate canvas takes focus so its keys reach the calculator
-(app.js: tabIndex 0), and the browser's default focus ring drew the box. The
-ring is removed; the focus is kept, so the calculator still takes its keys.
+"""The faceplate has a focus ring only when reached by Tab or Shift+Tab.
 
     python3 tools/test_web_focus_ring.py [--url URL] [--output DIR]
 """
@@ -50,12 +47,14 @@ def main():
         page.wait_for_timeout(300)
         check('keys-still-reach-calculator-after-focus', '7' in display(page), display(page))
 
-        page.keyboard.press('Tab')                                  # keyboard focus, not a click
-        page.wait_for_timeout(150)
+        page.locator('#docs-button').press('Tab')
+        check('tab-shows-focus', outline(page)['style'] == 'solid')
+        page.keyboard.press('8')
+        check('digit-clears-outline', outline(page)['style'] == 'none')
+        page.locator('#docs-button').focus()
         page.evaluate("document.getElementById('face').focus()")
-        page.wait_for_timeout(150)
         o = outline(page)
-        check('no-focus-visible-outline-either', o['style'] == 'none', o)
+        check('no-outline-after-script-focus', o['style'] == 'none', o)
         check('no-page-errors', not page.errors, page.errors)
     return check.finish()
 
