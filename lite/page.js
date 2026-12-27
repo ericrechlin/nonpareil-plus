@@ -1154,14 +1154,16 @@ function fileName(path) {
   return path.split(/[\\/]/).pop();
 }
 
-// Before a state file replaces a calculator that holds something: "save", "open", or nothing.
+// Starting a download does not tell us whether the user kept the file.
 async function askReplace() {
   const dialog = $("replace");
   dialog.returnValue = "";
   dialog.showModal();
   await new Promise(resolve => dialog.addEventListener("close", resolve, {once: true}));
-  if (dialog.returnValue === "save") download(payload.model + ".nst", snapshot());
-  return ["save", "open"].includes(dialog.returnValue) && dialog.returnValue;
+  if (dialog.returnValue !== "save") return dialog.returnValue === "open";
+  download(payload.model + ".nst", snapshot());
+  return confirmChoice("Open State", "Check that the file is in your downloads before replacing this calculator.",
+    "Open the Other File");
 }
 
 async function restoreState(data, supplied = [], interactive = false) {
@@ -1210,12 +1212,10 @@ async function restoreState(data, supplied = [], interactive = false) {
     restored.set(file.path, file);
   }
   const state = encoder.encode(new XMLSerializer().serializeToString(doc));
-  let answer = true;
   engine.FS.writeFile("/session.nst", state);
   if (interactive && sessionUsed) {
     if (!call("open", "number", kml, 2)) throw new Error(message() || "This state could not be opened.");
-    answer = await askReplace();
-    if (!answer) return false;
+    if (!await askReplace()) return false;
     engine.FS.writeFile("/session.nst", state);   // a save came between
   }
   const hadPaper = interactive && printer && engine._lite_paper_lines() > 0 && engine._lite_paper(1);
@@ -1225,7 +1225,7 @@ async function restoreState(data, supplied = [], interactive = false) {
   for (const file of moduleFiles.values())
     if (!file.builtIn && !restored.has(file.path)) engine.FS.unlink(file.path);
   moduleFiles = restored;
-  return answer;
+  return true;
 }
 
 $("state-open").addEventListener("click", async () => {
@@ -1242,8 +1242,7 @@ $("state-open").addEventListener("click", async () => {
     applyPreferences();
     followCalculator();
     changed();
-    settingsMessage((hp75 && message() || "State opened.") + (opened === "save" ?
-      " Look in your downloads for " + payload.model + ".nst, the calculator before it." : ""));
+    settingsMessage(hp75 && message() || "State opened.");
   } catch (error) {
     settingsMessage(error.message);
   } finally {
