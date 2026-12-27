@@ -28,9 +28,15 @@ The firmware menu offers the HP-01 patent version, early HP-35 and HP-45 version
 the HP-80 patent version (the default) and Teenix's regular version, HP-12C Improved,
 HP-15C CE and CE 15.2, and HP-16C Extended Memory and 16C+. The HP-10 uses
 Tony Nixon's replacement firmware. The HP-95C uses reconstructed firmware.
-On the HP-80, CHS can show the wrong exponent in either version, for example
-after orange prefix, 7, 1, SAVE↑, 2, ÷ in the patent version or after
-1000000, SAVE↑, 1000000, × in Teenix's regular version.
+
+**HP-80 patent version.** In scientific notation, CHS can display a negative
+exponent incorrectly. The value stays correct. Press **x↔y twice** to restore
+the display, as described in the *HP-80 Owner's Handbook* (00080-90001
+Rev. 4/73, page 68).
+
+**Warning for Teenix's regular version.** CHS can overwrite the stored number
+and change the next result. For example, `7 STO 5 CHS RCL` gives `-5.00`
+instead of `7.00`. CHS can also display a positive exponent incorrectly.
 
 The HP-21, HP-22, HP-25, HP-25C, HP-27 and HP-29C, and the Spice series
 HP-31E, HP-32E, HP-33E, HP-33C, HP-34C, HP-37E, HP-38E and HP-38C, also offer

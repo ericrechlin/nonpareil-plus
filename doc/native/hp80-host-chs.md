@@ -1,4 +1,33 @@
-# HP-80 host CHS mapping
+# HP-80 CHS
+
+## Patent version (default)
+
+In scientific notation, CHS can show the wrong negative exponent. Try
+**orange key, 7, 1, SAVE↑, 2, ÷, CHS**. The display shows `-5. -99`, but X
+holds −0.5. Press **x↔y twice** to bring back `-5. -01` without changing
+the stack. The *HP-80 Owner's Handbook* (00080-90001 Rev. 4/73, page 68,
+“Scientific Notation”) describes this behavior and the two keypresses.
+
+In US Patent 3,863,060, ROM 0, lines 248–249, CHS copies the exponent
+directly from C to A and jumps to the display routine. The internal
+exponent for −1 is 999 in ten's complement. The display needs a minus
+sign and the digits 01.
+
+## Teenix's regular version
+
+**CHS can overwrite the stored number and change the next result.**
+Start with a fresh calculator for each example.
+
+- `7 STO 5 CHS RCL` gives `-5.00` instead of `7.00`.
+- **Orange key, 7, 1, SAVE↑, 2, ÷, CHS** gives `-5. -01`, but pressing
+  `1 ×` next gives zero instead of −0.5.
+- `1000000 SAVE↑ 1000000 × CHS` shows `-1. -88` even though X holds −10¹².
+
+In the first two examples, a borrow in the CHS routine prevents the jump
+at octal address 0373. Execution continues into STO, which replaces the
+stored number with X and prevents the next digit from lifting the stack.
+
+## Host key mapping
 
 The canonical `nui/classic/80/80.kml` maps host `c` to user key 43.
 `ncd/80/80.ncd.tmpl` maps user key 43 to octal hardware address 072
