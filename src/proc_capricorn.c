@@ -221,7 +221,10 @@ static const reg_detail_t registers[] = {
 #define CAP_DEV_BASE (CAP_VIDEO_BASE + CAP_VIDEO_BYTES)
 #define CAP_DEV_BYTES CAPRICORN_DEV_BYTES
 #define CAP_DEV_ILPER(i) (HP75_ILDEV_STATE_BYTES + (i) * HP75_ILPER_STATE_BYTES)
-_Static_assert(CAP_DEV_ILPER(3) <= CAP_DEV_BYTES, "the HP-IL devices' state fits");
+/* The unfinished printer line uses spare bytes after DOSLINK, all zero in 1.0. */
+#define CAP_PRINT_LINE CAP_DEV_ILPER(3)
+_Static_assert(CAP_PRINT_LINE + 2 + sizeof(((capricorn_reg_t *)0)->print_line) <= CAP_DEV_BYTES,
+               "the HP-IL devices' state fits");
 /* then the Expansion Pod's electronic disc: a byte that is always there
    (its size in KB / 8), then the memory, of which only the bytes that are
    not 0 are in the file. The first byte clears the disc when a state is
@@ -926,8 +929,18 @@ static void event_fn(sim_t *sim, chip_t *chip UNUSED, event_id_t event,
     if (r->devices_restoring) {
       r->devices_restoring = false;
       r->devices_restored = 0;
-      if (hp75_ildev_load(&r->printer, r->dev_image))
+      if (hp75_ildev_load(&r->printer, r->dev_image)) {
         r->devices_restored |= 1u << CAPRICORN_DEV_PRINTER;
+        const uint8_t *line = r->dev_image + CAP_PRINT_LINE;
+        unsigned count = line[0];
+        /* CR flushes the whole line. Control characters never occupy a cell. */
+        bool valid = count <= sizeof r->print_line && line[1] <= 1 && !(count && line[1]);
+        for (unsigned i = 0; valid && i < count; i++)
+          valid = line[2 + i] >= 32;
+        r->print_column = valid ? count : 0;
+        r->print_cr = valid && line[1];
+        memcpy(r->print_line, line + 2, r->print_column);
+      }
       if (hp75_ilper_load(&r->disc[0], r->dev_image + CAP_DEV_ILPER(0)))
         r->devices_restored |= 1u << CAPRICORN_DEV_DISC1;
       if (hp75_ilper_load(&r->disc[1], r->dev_image + CAP_DEV_ILPER(1)))
@@ -1513,6 +1526,10 @@ static bool read_ram(sim_t *sim, addr_t addr, uint64_t *val)
         hp75_ilper_save(&r->disc[i], r->dev_image + CAP_DEV_ILPER(i), !disc_in_use(sim, r, i), pending);
       }
       hp75_ilper_save(&r->doslink, r->dev_image + CAP_DEV_ILPER(2), false, false);
+      uint8_t *line = r->dev_image + CAP_PRINT_LINE;
+      line[0] = (uint8_t)r->print_column;
+      line[1] = r->print_cr;
+      memcpy(line + 2, r->print_line, r->print_column);
     }
     *val = r->dev_image[addr - CAP_DEV_BASE];
     return true;
