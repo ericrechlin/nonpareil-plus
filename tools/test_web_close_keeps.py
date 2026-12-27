@@ -423,12 +423,37 @@ def lost_write(check, name, browser, base, output):
     context.close()
 
 
+def listing(check, name, browser, base):
+    page = new_page(browser, base)
+    open_model(page, '15c')
+    page.click('[data-tab="programs"]')
+    page.click('#pm-edit-text')
+    text = page.locator('#pm-text')
+    original = text.input_value()
+    leave = "!dispatchEvent(new Event('beforeunload', {cancelable: true}))"
+    check(f'{name}: unchanged listing leaves quietly', not page.evaluate(leave))
+    text.fill('bad instruction')
+    page.click('#pm-accept')
+    check(f'{name}: failed conversion still warns on leaving', page.evaluate(leave))
+    text.fill(original)
+    check(f'{name}: restoring the text clears the warning', not page.evaluate(leave))
+    for button in ('cancel', 'accept'):
+        text.fill('01  07\n02  03\n03  40')
+        check(f'{name}: leaving with typed lines warns', page.evaluate(leave))
+        page.click('#pm-' + button)
+        check(f'{name}: no warning after {button}', not page.evaluate(leave))
+        if button == 'cancel':
+            page.click('#pm-edit-text')
+    page.context.close()
+
+
 def main():
     args = arguments(__doc__)
     check = Checks()
     with served(args.url) as base:
         for name, launch in (('chromium', chromium), ('firefox', firefox)):
             with launch() as browser:
+                listing(check, name, browser, base)
                 refused_drive(check, name, browser, base, args.output)
                 lost_write(check, name, browser, base, args.output)
                 released(check, name, browser, base)

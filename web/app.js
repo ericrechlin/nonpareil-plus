@@ -5908,7 +5908,7 @@ function programHasEdits() {
     !!$('progmem-rows').querySelector('[data-dirty]') ||
     ($('progmem-new-dialog').open && !!$('progmem-new-name').value) ||
     (progmemState.ready && editorCommand('unapplied') === 'yes') ||
-    (pmEditing() && $('pm-text').value !== originalListing);
+    pmTextChanged();
 }
 
 async function allowToolSwitch(generation, {clearing = false, action = 'changing calculators'} = {}) {
@@ -8476,10 +8476,19 @@ function pmEditorShow(editing) {
     $('pm-text').focus();
     $('pm-text').setSelectionRange(0, 0);
     $('pm-text').scrollTop = 0;
-  }
+  } else window.removeEventListener('beforeunload', leavingListing);
 }
 function pmEditing() { return !$('pm-editor').hidden; }
 let originalListing = '';
+function pmTextChanged() { return pmEditing() && $('pm-text').value !== originalListing; }
+function leavingListing(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+$('pm-text').addEventListener('input', () => {
+  if (pmTextChanged()) window.addEventListener('beforeunload', leavingListing);
+  else window.removeEventListener('beforeunload', leavingListing);
+});
 function pmPendingRaw(what) {
   if (!progmemState.changedUnderDraft && !programHasEdits()) return false;
   progmemMessage('Apply or Reload first: ' + what + ' holds the programs as they are in calculator memory.');

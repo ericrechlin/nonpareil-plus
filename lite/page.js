@@ -366,11 +366,15 @@ async function openAside() {
     return;
   }
   heldBack = true;   // this page writes nothing more
+  reloadSession();
+}
+
+function reloadSession() {
+  window.onbeforeunload = null;
   location.reload();
 }
 
-/* Before the calculator is shown. False: the page loads again. It does so by itself once in ten minutes;
-   after that the user decides. */
+// Retry startup once in ten minutes, then ask.
 async function findSession() {
   if (storageBase === null) {
     if (storageBlocked) return true;
@@ -384,7 +388,7 @@ async function findSession() {
     if (Math.abs(now - note.reloaded) < 600000 && await confirmChoice("Saved Calculator",
         "Your saved calculator could not be read. Reloading the page usually brings it back.", "Start New", "Reload"))
       await noteInTime(note => ({...note, startNew: true}));
-    location.reload();
+    reloadSession();
     return false;
   }
   const note = await noteInTime(note => ({stored: true, ...setAside(note)}));

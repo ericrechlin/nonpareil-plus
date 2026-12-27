@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 let programIndex = 0, programBaseline = "";
+const listing = $("program-text");
 const oldListingComment = /^\uFEFF?# Nonpareil program listing 1(?:\r?\n|$)/;
 const modelLine = /^[\t ]*model:[\t ]*([^\r\n]*)\r?\n?/im;
 
@@ -23,7 +24,6 @@ function selectProgram(index) {
   $("program-name-row").hidden = index >= 0 || !is41;
   $("program-name").value = "";
   programBaseline = listingBody(call("program_text", "string", index) || "");
-  const listing = $("program-text");
   listing.value = programBaseline;
   listing.setSelectionRange(0, 0);
   listing.scrollTop = 0;
@@ -32,12 +32,17 @@ function selectProgram(index) {
 }
 
 function refreshProgramButtons() {
-  $("program-revert").disabled = $("program-text").value === programBaseline;
+  const edited = listing.value !== programBaseline;
+  window.onbeforeunload = edited ? event => {
+    event.preventDefault();
+    event.returnValue = true;
+  } : null;
+  $("program-revert").disabled = !edited;
   $("program-delete").hidden = !is41;
   $("program-delete").disabled = programIndex < 0;
 }
 
-$("program-text").addEventListener("input", refreshProgramButtons);
+listing.addEventListener("input", refreshProgramButtons);
 
 $("program-revert").addEventListener("click", async () => {
   if ($("program-revert").disabled ||
@@ -45,7 +50,7 @@ $("program-revert").addEventListener("click", async () => {
   const name = $("program-name").value;
   selectProgram(programIndex);
   $("program-name").value = name;
-  $("program-text").focus();
+  listing.focus();
 });
 
 $("program-delete").addEventListener("click", async () => {
@@ -73,7 +78,7 @@ function programMenu() {
 }
 
 function programHasDraft() {
-  return $("program-text").value !== programBaseline || Boolean($("program-name").value);
+  return listing.value !== programBaseline || Boolean($("program-name").value);
 }
 
 function allowDiscard() {
@@ -89,6 +94,7 @@ async function closeProgram() {
   $("confirm-action").before(apply);
   const discard = await confirmChoice("Program Memory", "Apply your edits before closing?", "Discard edits");
   apply.remove();
+  if (discard) window.onbeforeunload = null;
   return discard || ($("confirm").returnValue === "apply" && applyProgram());
 }
 
@@ -104,7 +110,7 @@ sidebar("programs", () => {
   $("program-editor").hidden = false;
   $("program-library").hidden = true;
   refreshProgramEditor(true);
-  $("program-text").focus();
+  listing.focus();
 }, "program-close");
 
 $("program-select").addEventListener("change", async event => {
@@ -119,7 +125,7 @@ function applyProgram() {
   const showError = text => { out.textContent = text.startsWith("Error: ") ? text : `Error: ${text}`; };
   let text;
   try {
-    text = listingText($("program-text").value);
+    text = listingText(listing.value);
   } catch (error) {
     showError(error.message);
     return;
@@ -145,7 +151,7 @@ $("program-open").addEventListener("click", async () => {
     const text = await file.text();
     listingText(text);
     if (await allowDiscard()) {
-      $("program-text").value = listingBody(text);
+      listing.value = listingBody(text);
       refreshProgramButtons();
     }
   } catch (error) {
@@ -154,7 +160,7 @@ $("program-open").addEventListener("click", async () => {
 });
 $("program-save").addEventListener("click", () => {
   try {
-    let text = listingText($("program-text").value).replace(oldListingComment, "");
+    let text = listingText(listing.value).replace(oldListingComment, "");
     if (!is41) {
       text = call("program_export", "string", programIndex, text);
       if (!text) throw new Error(message() || "Invalid program listing.");
