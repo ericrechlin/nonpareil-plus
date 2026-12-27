@@ -7,13 +7,13 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 **New in 1.1**
 
 - **Wand for the HP-41.** Plug in the HP 82153A Barcode Wand. Choose **Tools → 82153A Barcode Wand...** on Windows, Linux or macOS, or **Wand...** on Android or the web. All sections start closed. **My programs** (CAT 1) comes first, even on an empty calculator, and follows the global labels in memory. **Module functions** (CAT 2) and **Functions** (CAT 3) come next. **Characters** lists ordinary characters first and flags printer symbols that look different on the display. Short searches match only the text on each line. Three or more characters also match group names, module names and alternate spellings. Click or tap an entry to scan it. Confirmations clear after a few seconds and errors stay until your next action. You can also scan typed data as **Number**, **ALPHA text** or **Append to ALPHA**. On small Android screens, tap **Scan as…** for these choices. Nonpareil-Lite has no Wand tool.
-- **macOS.** You can build Nonpareil+ on a Mac. There’s no signed download. Fast typing, Keep Proportions, Maximize and Rotate have been tested on a Mac. Resizing can be slow. Opening saved calculators from the Finder, sound and the extra key on ISO keyboards still need testing. Thanks to Warren Young for the Mac port.
+- **macOS.** Open the DMG and drag Nonpareil+ to Applications. The app requires macOS 14.4 or later. Thanks to Warren Young for the Mac port.
 - **Command line.** You can load programs and HP-41 modules, press keys and read or check the display without opening a window. Thanks to Warren Young for this feature.
 - **Your own firmware.** On Windows, Linux and macOS, put a modified file such as `10c-my_rom.ncd` beside `10c.ncd`. Choose **File → Firmware → 10c-my_rom**. Nonpareil+ also checks the model’s installed faceplate folders. Changing the faceplate keeps your firmware. Keep the file under its original name so you can reopen your saved calculators. The Firmware menu is grayed out when there’s nothing to choose.
 - **HP-80.** The patent firmware from 1.0 remains the default. If CHS displays a negative exponent incorrectly, press **x↔y twice** to correct the display (see the *HP-80 Owner’s Handbook*, page 68). You can also select Teenix’s regular version under Firmware. Lite has a separate page for each version. **In Teenix’s regular version, CHS can overwrite the stored number.** For example, `7 STO 5 CHS RCL` gives `-5.00` instead of `7.00`.
-- **Web.** Choose **On top** to keep the calculator above other windows in browsers that support it. Close the small window to return to its tab. Closing the tab closes both.
+- **Web.** You can install the site in its own window without an address bar. You can keep using the calculator while **Settings** is open.
+- **Web and Lite.** In supported browsers, choose **On top** to keep the calculator above other windows. Close the small window to return to the tab. Closing the tab closes both.
 - **HP-01.** Stack and Registers shows the stopwatch, alarm and clock even when the watch display is dark. Use the watch keys to set them.
-- **Nonpareil-Lite.** In browsers that support it, choose **On top** to keep the calculator above other windows. Close the small window to return to the tab. Closing the tab closes both.
 
 **Keeping your work**
 

@@ -89,11 +89,11 @@ loading a program types it in as a BASIC file. See [the HP-75C](doc/package/doc/
   `sudo apt install ./nonpareil-plus-<version>-amd64.deb`, then run `nonpareil-plus`
   (or pick Nonpareil+ in the application menu). Or run the one-file `*.AppImage`:
   `chmod +x` it and start it; nothing is installed. It uses Qt 6 (see `Qt-notice.txt`).
-- **macOS**. There is no download: you build the program yourself, as described in
-  [Build the macOS version](#build-the-macos-version). It has no Apple
-  developer signature. Fast typing, Keep Proportions, Maximize and Rotate have
-  been tried on a Mac. Opening files from the Finder, sound and the extra key of
-  ISO keyboards still need testing there.
+- **macOS 14.4 or later**. Open the DMG, drag **Nonpareil+** to Applications
+  and open it there. The app has no Apple Developer ID signature. If macOS
+  blocks it, check that you downloaded it from the project before choosing
+  **System Settings → Privacy & Security → Open Anyway**.
+  You can also [build the macOS version](#build-the-macos-version).
 - **Android 8.0 or later**. Install `nonpareil-plus-<version>.apk` on an ARM64 or x86-64
   device and open Nonpareil+. The APK includes the models, cards and programs.
   Install a new version over the old one: calculators, programs, settings and faceplate
