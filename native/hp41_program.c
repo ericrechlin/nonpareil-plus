@@ -982,6 +982,20 @@ static void label_text(char out[64], const uint8_t *bytes, size_t n) {
   *p = 0;
 }
 
+void np_hp41_labels(np_app *a, np_hp41_label_fn visit, void *user) {
+  uint8_t code[8192];
+  size_t len = read_code_held(a, code, true);
+  decoder d = {FIRST, 0};
+  for (size_t i = 0; i < len; i++) {
+    if (decode(&d, code[i]) != GLOBAL_LBL) continue;
+    unsigned n = code[i] & 15;
+    if (n < 2 || n > 8 || i + n >= len) continue;
+    char name[64];
+    label_text(name, code + i + 2, n - 1);
+    visit(user, name, code + i + 2, n - 1);
+  }
+}
+
 size_t np_hp41_programs(np_app *a, np_program_info *items, size_t capacity) {
   uint8_t code[8192];
   /* The catalog is a pure view, like the listing:

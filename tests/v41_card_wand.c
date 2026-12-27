@@ -251,9 +251,22 @@ static void wand_functions(np_app *a, const char *state) {
   const uint8_t prog[] = {0xc0,0,0xf4,0,'F','O','O',0x14,0x12,0,0x85,
                           0xc0,0,0xf4,0,'B','A','R',0x13,0x10,0,0x62,0xa6,0xc1,0x85,0xc0,0,0x0d};
   CHECK(np_hp41_import_raw_bytes(a, prog, sizeof prog));
-  np_wand_row xeq_foo = np_wand_direct(0x1e, (const uint8_t *)"FOO", 3);
-  scan(a, xeq_foo);
+  char *tree = np_wand_tree(a, "");
+  CHECK(tree && strstr(tree, "\tSTO\t") && strstr(tree, "\tSIN\t") && strstr(tree, "\tPACK\t"));
+  CHECK(strstr(tree, "\tWNDDTA\tXROM 27,01") && strstr(tree, "\t7CLREG\tXROM 30,11"));
+  CHECK(strstr(tree, "Reads programs and data from bar code."));
+  CHECK(strstr(tree, "XEQ \"FOO\"") && strstr(tree, "GTO \"BAR\""));
+  free(tree);
+  tree = np_wand_tree(a, "wndd");
+  CHECK(tree && strstr(tree, "WNDDTA") && strstr(tree, "WNDDTX") && !strstr(tree, "WNDTST"));
+  free(tree);
+  CHECK(*np_wand_send(a, "CEC1:OLD", "") && !wand_flag(a));
+  CHECK(!*np_wand_send(a, "43401E464F4F:XEQ \"FOO\"", ""));
+  sim_advance(a->sim, 60000);
   CHECK(atoi(np_display_text(a)) == 42);
+  puts("PASS paper keyboard and live CAT 1/2, search and stale action rejected");
+  np_wand_row xeq_foo = np_wand_direct(0x1e, (const uint8_t *)"FOO", 3);
+
   np_wand_row bar = np_wand_direct(0x1e, (const uint8_t *)"BAR", 3);
   CHECK(sim_wand_scan(a->sim, bar.bytes, bar.count));
   for (int i = 0; i < 10000 && wand_flag(a); i++) sim_advance(a->sim, 1);

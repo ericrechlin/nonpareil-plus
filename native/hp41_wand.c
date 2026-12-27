@@ -3,6 +3,14 @@
  * pp. 8-12, 43-44 and 50-54. Only the wand ROM interprets a row. */
 #include "hp41_wand.h"
 #include <string.h>
+#include "hp41_display_table.h"
+#include "hp41_listing_tables.inc"
+#include "hp41_module_browser.h"
+#include "hp41_program.h"
+#include "module_info.h"
+#include "paper_text.h"
+#include <stdlib.h>
+#include <strings.h>
 
 np_wand_row np_wand_digit(unsigned value) {
   if (value > 13) return (np_wand_row){0};
@@ -82,4 +90,192 @@ np_wand_row np_wand_number(const char *number) {
     row.bytes[(3 + i) / 2] |= (digit - digits) << (i % 2 ? 4 : 0);
   }
   return checked(row);
+}
+
+typedef struct {
+  char name[160], detail[256];
+  bool emitted;
+} branch;
+
+typedef struct {
+  branch parents[2];
+  const char *search, *action;
+  np_wand_row selected;
+  char *out;
+  size_t size, used;
+  bool failed;
+} tree;
+
+static bool matches(const char *s, const char *query) {
+  size_t n = strlen(query);
+  for (; *s; s++)
+    if (!strncasecmp(s, query, n)) return true;
+  return false;
+}
+
+static void field(char *out, size_t cap, const char *s) {
+  snprintf(out, cap, "%s", s);
+  for (; *out; out++)
+    if (*out == '\t' || *out == '\n' || *out == '\r') *out = ' ';
+}
+
+static void heading(tree *t, int depth, const char *name, const char *detail) {
+  branch *b = &t->parents[depth];
+  field(b->name, sizeof b->name, name);
+  field(b->detail, sizeof b->detail, detail);
+  b->emitted = false;
+}
+
+static void line(tree *t, int depth, const char *name, const char *detail, const char *token) {
+  size_t need = t->used + strlen(name) + strlen(detail) + strlen(token) + 6;
+  if (t->failed) return;
+  if (need > t->size) {
+    size_t size = 2 * need + 4096;
+    char *p = realloc(t->out, size);
+    if (!p) { t->failed = true; return; }
+    t->out = p;
+    t->size = size;
+  }
+  t->used += snprintf(t->out + t->used, t->size - t->used, "%d\t%s\t%s\t%s\n", depth, name, detail, token);
+}
+
+static void leaf(tree *t, int depth, const char *name, const char *detail, np_wand_row row) {
+  if (!row.count) return;
+  char key[2 * SIM_WAND_MAX + 1], token[192];
+  for (unsigned i = 0; i < row.count; i++)
+    snprintf(key + 2*i, 3, "%02X", row.bytes[i]);
+  snprintf(token, sizeof token, "%s:%s", key, name);
+  if (t->action) {
+    if (!strcmp(token, t->action)) t->selected = row;
+    return;
+  }
+  bool hit = !*t->search || matches(name, t->search) || matches(detail, t->search);
+  for (int i = 0; !hit && i < depth; i++)
+    hit = matches(t->parents[i].name, t->search) || matches(t->parents[i].detail, t->search);
+  if (!hit) return;
+  for (int i = 0; i < depth; i++) {
+    branch *b = &t->parents[i];
+    if (!b->emitted) line(t, i, b->name, b->detail, "-");
+    b->emitted = true;
+  }
+  line(t, depth, name, detail, token);
+}
+
+static void label(void *user, const char *name, const uint8_t *bytes, size_t length) {
+  char text[80];
+  snprintf(text, sizeof text, "XEQ \"%s\"", name);
+  leaf(user, 1, text, "Run program", np_wand_direct(0x1e, bytes, length));
+  snprintf(text, sizeof text, "GTO \"%s\"", name);
+  leaf(user, 1, text, "Go to label", np_wand_direct(0x1d, bytes, length));
+}
+
+static void module(void *user, unsigned page, unsigned id, int fn, const char *name, const char *file) {
+  if (fn < 0) {
+    char title[160], detail[256] = "";
+    snprintf(title, sizeof title, "%X  %s", page, name);
+#ifndef NP_LITE_CORE
+    const np_module_info *info = np_module_info_by_file(file);
+    if (info) np_module_description_short(info->description, 60, detail, sizeof detail);
+#else
+    /* Lite keeps its own small subset of the module catalog in the page. */
+    if (*file) snprintf(detail, sizeof detail, "%s", file);
+#endif
+    heading(user, 1, title, detail);
+  } else {
+    char detail[32];
+    snprintf(detail, sizeof detail, "XROM %02u,%02d", id, fn);
+    leaf(user, 2, name, detail, np_wand_xrom(id, fn));
+  }
+}
+
+typedef struct { const char *name; unsigned code; } function;
+static int by_name(const void *a, const void *b) {
+  return strcmp(((const function *)a)->name, ((const function *)b)->name);
+}
+
+static void catalog(np_app *a, tree *t) {
+  static const char *const digits[] = {"0","1","2","3","4","5","6","7","8","9",".","EEX","CHS","Backspace"};
+  static const char *const special[] = {"CAT", "GTO .", "DEL", "COPY", "CLP", "R/S", "SIZE", "BST",
+                                        "SST", "ON", "PACK", "DELETE", "ALPHA", "PRGM", "USER", "ASN"};
+  heading(t, 0, "Numbers and keys", "");
+  for (unsigned i = 0; i < 14; i++)
+    leaf(t, 1, digits[i], "", np_wand_digit(i));
+  leaf(t, 1, "ENTER", "", np_wand_key(NP_WAND_FUNCTION, 0x83));
+  leaf(t, 1, "R/S", "Run or stop", np_wand_key(NP_WAND_NONPROG, 5));
+  leaf(t, 1, "IND", "Indirect", np_wand_key(NP_WAND_IND, 0));
+  heading(t, 0, "Characters", "ALPHA");
+  for (unsigned k = 0; k < 128; k++) {
+    unsigned c = (k + 'A') % 128;
+    char detail[24];
+    snprintf(detail, sizeof detail, "Character %03u", c);
+    leaf(t, 1, c == ' ' ? "Space" : np_hp41_alpha_glyph(c), detail, np_wand_key(NP_WAND_CHAR, c));
+  }
+  heading(t, 0, "Functions", "CAT 3");
+  function f[128] = {{"END", 0xc0}, {"LBL", 0xcf}, {"GTO", 0xd0}, {"XEQ", 0xe0}};
+  size_t n = 4;
+  for (unsigned i = 0x40; i <= 0x8f; i++)
+    f[n++] = (function){hp41_canonical[i], i};
+  for (unsigned i = 0; i < sizeof operands / sizeof *operands; i++)
+    f[n++] = (function){operands[i].name, operands[i].code};
+  qsort(f, n, sizeof *f, by_name);
+  for (size_t i = 0; i < n; i++)
+    leaf(t, 1, f[i].name, f[i].code >= 0x90 && f[i].code != 0xc0 ? "Takes an argument" : "",
+         np_wand_key(NP_WAND_FUNCTION, f[i].code));
+  heading(t, 0, "Non-programmable", "");
+  for (unsigned i = 0; i < 16; i++)
+    leaf(t, 1, special[i], "", np_wand_key(NP_WAND_NONPROG, i));
+  leaf(t, 1, "GTO ..", "End of memory", np_wand_direct(1, (const uint8_t[]){15,255}, 2));
+  heading(t, 0, "My programs", "CAT 1");
+  np_hp41_labels(a, label, t);
+  heading(t, 0, "Module functions", "CAT 2");
+  np_module_functions(a, module, t);
+}
+
+char *np_wand_tree(np_app *a, const char *search) {
+  if (!a || !sim_wand_present(a->sim)) return NULL;
+  tree t = {.search = search ? search : ""};
+  catalog(a, &t);
+  if (t.failed) { free(t.out); return NULL; }
+  return t.out ? t.out : calloc(1, 1);
+}
+
+static np_wand_row alpha(const char *text, bool append) {
+  uint8_t bytes[14];
+  size_t n = 0;
+  while (*text && n < sizeof bytes) {
+    if ((unsigned char)*text < 128) bytes[n++] = *text++;
+    else {
+      unsigned c = 0;
+      while (c < 128) {
+        const char *glyph = np_hp41_alpha_glyph(c);
+        if (!strncmp(text, glyph, strlen(glyph))) break;
+        c++;
+      }
+      if (c == 128) return (np_wand_row){0};
+      text += strlen(np_hp41_alpha_glyph(c));
+      bytes[n++] = c;
+    }
+  }
+  return *text ? (np_wand_row){0} : np_wand_text(bytes, n, append);
+}
+
+const char *np_wand_send(np_app *a, const char *action, const char *data) {
+  if (!a || !sim_wand_present(a->sim)) return "Plug in the HP 82153A wand.";
+  if (!action || !data) return "Choose a scan.";
+  np_wand_row row;
+  if (!strcmp(action, "number")) {
+    row = np_wand_number(data);
+    if (!row.count) return "Enter a number of up to 29 characters.";
+  } else if (!strcmp(action, "text") || !strcmp(action, "append")) {
+    row = alpha(data, *action == 'a');
+    if (!row.count) return "Enter 1 to 14 HP-41 characters.";
+  } else {
+    /* A program or module may have gone away since the window was drawn.
+       Resolve the same name AND code against the live calculator. */
+    tree t = {.action = action};
+    catalog(a, &t);
+    row = t.selected;
+    if (!row.count) return "Choose an entry in the current catalog.";
+  }
+  return sim_wand_scan(a->sim, row.bytes, row.count) ? "" : "The wand is still reading the previous scan.";
 }

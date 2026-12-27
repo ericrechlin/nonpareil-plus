@@ -17,4 +17,11 @@ np_wand_row np_wand_xrom(unsigned id, unsigned function);
 np_wand_row np_wand_direct(unsigned opcode, const uint8_t *arguments, size_t length);
 np_wand_row np_wand_number(const char *number);
 np_wand_row np_wand_text(const uint8_t *text, size_t length, bool append);
+
+/* Caller frees the filtered tree: depth, name, detail and action separated
+   by tabs, one line per node. "-" means a branch. Leaf actions are opaque. */
+char *np_wand_tree(np_app *a, const char *search);
+/* A leaf action or "number", "text", "append" with the entry field as data.
+   Success is an empty string. The ROM handles scan errors on the calculator. */
+const char *np_wand_send(np_app *a, const char *action, const char *data);
 #endif
