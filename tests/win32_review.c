@@ -2783,7 +2783,7 @@ static int close_question(HWND w) {
 #endif
 /* A window's client pixels as it paints them: a malloc'd BGRA array W x H
    (as tests/win32_settings_window.c reads the Printer Paper window). */
-static uint32_t *client_pixels(HWND window, int *W, int *H) {
+static uint32_t *read_client_pixels(HWND window, int *W, int *H, bool repaint) {
   RECT c;
   require(GetClientRect(window, &c) && c.right > 0 && c.bottom > 0, "a client area");
   *W = c.right; *H = c.bottom;
@@ -2797,8 +2797,10 @@ static uint32_t *client_pixels(HWND window, int *W, int *H) {
   require(dib != NULL && bits != NULL, "dib");
   HGDIOBJ old = SelectObject(dc, dib);
   memset(bits, 0xee, (size_t)*W * *H * 4);
-  RedrawWindow(window, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_UPDATENOW);
-  BOOL printed = PrintWindow(window, dc, PW_CLIENTONLY | PW_RENDERFULLCONTENT);
+  if (repaint) {
+    RedrawWindow(window, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_UPDATENOW);
+    PrintWindow(window, dc, PW_CLIENTONLY | PW_RENDERFULLCONTENT);
+  }
   GdiFlush();
   /* Where PrintWindow leaves the buffer untouched (Wine on a private
      desktop), read the window's own surface instead. */
@@ -2807,7 +2809,7 @@ static uint32_t *client_pixels(HWND window, int *W, int *H) {
   for (size_t i = 0; i < (size_t)*W * *H; i++) if (seen[i] != 0xeeeeeeeeu) { painted = true; break; }
   if (!painted) {
     HDC own = GetDC(window);
-    printed = own && BitBlt(dc, 0, 0, *W, *H, own, 0, 0, SRCCOPY);
+    BOOL printed = own && BitBlt(dc, 0, 0, *W, *H, own, 0, 0, SRCCOPY);
     if (own) ReleaseDC(window, own);
     GdiFlush();
     painted = printed != FALSE;
@@ -2816,6 +2818,9 @@ static uint32_t *client_pixels(HWND window, int *W, int *H) {
   if (copy) memcpy(copy, bits, (size_t)*W * *H * 4);
   SelectObject(dc, old); DeleteObject(dib); DeleteDC(dc);
   return copy;
+}
+static uint32_t *client_pixels(HWND window, int *W, int *H) {
+  return read_client_pixels(window, W, H, true);
 }
 /* Optional client-area screenshots for local evidence, in the caller's directory. */
 static void save_review_bitmap(const char *name, const uint32_t *pixels, int width, int height) {
@@ -5331,6 +5336,33 @@ static int tools_case(HWND w) {
   char shot[64]; snprintf(shot, sizeof shot, "tools-%s", model);
   menu_shot(w, tools, shot);
   printf("%s: Tools groups 0x%x in order, separators only between groups\n", model, seen);
+  if (!strcmp(model, "41cx")) {
+    close_run(100);  /* Let the HP-41 initialize its memory before reading the division. */
+    close_key('1');
+    stack_forget_edit_mode();
+    SendMessage(w, WM_COMMAND, USER_STACK, 0);
+    pump(5);
+    require(stack_panel.note && stack_panel.storage, "HP-41 memory and register labels");
+    int failures = 0;
+    for (int on = 1; on >= 0; --on) {
+      stack_edit_mode(on);
+      pump(5);
+      save_screen(on ? "stack-on" : "stack-off", user_stack_window, 0);
+      /* A full repaint must not change the text that the resize left on screen. */
+      HWND label = GetDlgItem(user_stack_window, on ? STACK_NOTE : STACK_STORAGE_TITLE);
+      int width, height, x, y;
+      uint32_t *before = read_client_pixels(label, &width, &height, false);
+      RedrawWindow(label, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_UPDATENOW);
+      uint32_t *after = read_client_pixels(label, &x, &y, false);
+      require(before && after && width == x && height == y, "stack label pixels");
+      int changed = 0;
+      for (int i = 0; i < width * height; ++i) changed += ((before[i] ^ after[i]) & 0xffffff) != 0;
+      free(before); free(after);
+      printf("Edit Mode %s: %d label pixels changed on repaint\n", on ? "on" : "off", changed);
+      failures += changed != 0;
+    }
+    return failures;
+  }
   if (!strcmp(model, "75c")) {
     /* HP-75 HP-IL Devices, with a new cassette image in HDRIVE2 */
     char text[64] = "";

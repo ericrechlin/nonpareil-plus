@@ -306,6 +306,9 @@ static void stack_toggle_edit_mode(void) {
   stack_reread();
   stack_register_show();
   matrix_show();
+  /* Resizing can copy parts of the old memory note and Registers heading
+     over the controls in their new positions. Paint the finished layout. */
+  RedrawWindow(user_stack_window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
 }
 /* In Edit Mode a click on a register puts its value, selected, in
    the box below, ready to be typed over. The arrow keys only fill the box. */
