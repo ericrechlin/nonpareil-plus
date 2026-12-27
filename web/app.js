@@ -6597,7 +6597,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505718; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505719; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify
