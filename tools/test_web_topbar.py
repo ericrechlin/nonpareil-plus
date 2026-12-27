@@ -60,6 +60,27 @@ def open_model(page, url, model):
 OUTPUT = Path('/tmp/np-topbar')
 
 
+def on_top(browser, url):
+    # Use a popup in headless browsers. The tab must keep the only core
+    # while a model change, a dialog and the face move between documents.
+    page = browser.new_page()
+    page.add_init_script("""Object.defineProperty(window, 'documentPictureInPicture',
+        {value: {requestWindow: async () => window.open()}})""")
+    open_model(page, url, '41cx')
+    page.evaluate('() => { window.first = [nonpareilTest.module(), document.body]; }')
+    with page.expect_popup() as opened:
+        page.get_by_role('button', name='On top', exact=True).click()
+    small = opened.value
+    small.select_option('#model-select', '97')
+    page.wait_for_function("nonpareilTest.currentModel === '97'")
+    small.click('#settings-button')
+    small.wait_for_selector('#settings-dialog:modal')
+    small.close()
+    page.wait_for_selector('#settings-dialog:modal')
+    assert page.evaluate('first[0] === nonpareilTest.module() && first[1] === document.body')
+    page.close()
+
+
 def check_wand(page, url, output):
     open_model(page, url, '41cv')
     button = page.locator('[data-tab=wand]')
@@ -186,6 +207,11 @@ def run(check, page, url, name, phone):
         bar = page.evaluate(BAR)
         check(f'{name} {model}: left group', bar['left'] == want['left'], bar['left'])
         expect = [b for b in RIGHT if b not in want['no_right']]
+        if page.evaluate("!!window.documentPictureInPicture?.requestWindow"):
+            expect.insert(expect.index('settings-button'), 'on-top')
+            pin = page.get_by_role('button', name='On top', exact=True)
+            check(f'{name} {model}: On top icon', pin.is_visible() and
+                  pin.get_attribute('title') == 'On top' and pin.locator('svg').is_visible())
         check(f'{name} {model}: right group, in order', bar['right'] == expect, bar['right'])
         check(f'{name} {model}: nothing off screen or scrolling', bar['outside'] == 0 and max(bar['scroll']) <= 0,
               (bar['outside'], bar['scroll']))
@@ -922,6 +948,8 @@ def main():
                     lists_and_labels(check, page, url, name)
                     if phone:
                         folded_fit(check, browser.new_page(), url, engine.name, OUTPUT)
+                        on_top(browser, url)
+                        check(f'{name}: On top keeps the calculator and open dialog', True)
                 except Exception as error:  # report it and go on to the next browser
                     import traceback; traceback.print_exc()
                     page.screenshot(path=str(args.output / (name.replace(' ', '-') + '.png')))

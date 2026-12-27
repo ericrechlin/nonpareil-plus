@@ -11,7 +11,7 @@ assert(a >= 0 && b > a);
 const listened = [];
 const t = vm.createContext({
   M: {}, Promise, listened, resumes: 0, state: 'suspended', allow: '1', supported: true,
-  document: { addEventListener: type => listened.push(type) },
+  document: { body: { addEventListener: type => listened.push(type) } },
   readPreference: () => t.allow, beepSupported: () => t.supported,
 });
 vm.runInContext(`const ALLOW_BEEP = 'nonpareil.allowBeep';

@@ -24,6 +24,7 @@ const context = vm.createContext({ Number, Math,
   }
 });
 vm.runInContext('let lastFrame=0, currentModel="41cx", lastPaperRevision=0, lastPaperKey="";',context);
+context.surface = context;
 const loop = source.slice(source.indexOf('let loopToken = 0;'), source.indexOf('function updateStatusLine()'));
 assert(loop.includes('function tickFrame('));
 vm.runInContext(loop, context);
