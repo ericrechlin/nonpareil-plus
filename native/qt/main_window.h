@@ -303,7 +303,9 @@ private:
   void chooseSkin(const QString &kml, bool remember);
   void browseSkin();
   void rotate();
-  void sizeToFace();   // the window takes the size of the face at its zoom
+  void rememberSize();
+  bool pendingZoom_ = false;
+  void sizeToFace(bool reopening = false);   // the window takes the size of the face at its zoom
   void fitWindowToDesign(const QSize &design, double scale);
   void toggleLock();
   void applyOrientation();

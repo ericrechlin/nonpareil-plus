@@ -3205,6 +3205,50 @@ static void checkSizeOpenedAgain(const QString &root) {
       CHECK(w.size() == first, "opened again, the window is %dx%d, not %dx%d", w.width(), w.height(), first.width(), first.height());
     }
   }
+  {   // A drag between zoom steps, followed by a reopen and Zoom In.
+    const QString path = catalogPath("/15c-adaptive/15c.kml");
+    npq::settings().setValue("proportions", true);
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openFresh(path), "open HP-15C");
+    const bool small = w.screen()->availableGeometry().width() < 610;
+    const int drag = small ? 255 : 510;
+    w.zoomTo(small ? .25 : .5);
+    settle();
+    w.windowHandle()->resize(drag, w.height());
+    settle();
+    CHECK(w.width() == drag && std::abs(w.zoom() * 600 - drag) <= 1, "dragged to %d wide, zoom %g", w.width(), w.zoom());
+    npq::MainWindow next(root);
+    next.show();
+    CHECK(next.openFresh(path), "reopen HP-15C");
+    settle();
+    CHECK(next.width() == drag, "reopened at %d instead of %d", next.width(), drag);
+    w.zoomBy(1);
+    CHECK(w.width() == (small ? 300 : 600), "Zoom In after dragging to %d gave %d", drag, w.width());
+    npq::settings().setValue("proportions", false);
+    w.windowHandle()->resize(330, 240);
+    settle();
+    CHECK(next.openFresh(path) && next.size() == w.size(), "freely resized window changed on reopen");
+    w.rotateOrientation();
+    settle();
+    npq::MainWindow turned(root);
+    turned.show();
+    CHECK(turned.openFresh(path), "reopen after Rotate");
+    settle();
+    CHECK(w.height() > w.width() && turned.size() == w.size(), "Rotate left %dx%d, reopened %dx%d",
+          w.width(), w.height(), turned.width(), turned.height());
+    w.windowHandle()->resize(320, 500);
+    settle();
+    w.toggleCompact();
+    settle();
+    npq::MainWindow compact(root);
+    compact.show();
+    CHECK(compact.openFresh(path), "reopen after Compact");
+    settle();
+    CHECK(npq_compact(compact.face()->app()) && compact.size() == w.size(), "Compact left %dx%d, reopened %dx%d",
+          w.width(), w.height(), compact.width(), compact.height());
+    for (const char *key : {"zoom/15c", "freeSize/15c", "shownOrientation/15c", "compact/15c"}) npq::settings().remove(key);
+  }
   npq::settings().remove("proportions");
   npq::settings().remove("zoom/41cx");
 }

@@ -834,7 +834,7 @@ void MainWindow::changeEvent(QEvent *e) {
     const bool large = isMaximized() || isFullScreen();
     const bool wasLarge = static_cast<QWindowStateChangeEvent *>(e)->oldState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
     npq_app *a = face_->app();
-    if (large) largeSize_ = size();
+    if (large) { largeSize_ = size(); pendingZoom_ = false; }
     if (large && !wasLarge && a) {
       normalShown_ = npq_shown_orientation(a);
       if (normalSize_.isEmpty()) normalSize_ = ownSize_.isEmpty() ? settled_ : ownSize_;   // also a size set a moment ago, as by Zoom
@@ -1067,6 +1067,7 @@ void MainWindow::buildViewMenu() {
       needsCalculator_ << lock_;
     } else if (command == NPQ_VIEW_PROPORTIONS) {
       QAction *a = add(viewMenu_, text, [this] {
+        if (face_->app()) settings().remove("freeSize/" + QString::fromUtf8(npq_model(face_->app())));
         settings().setValue("proportions", !keepProportions());
         updateBoxing();
         QResizeEvent again(size(), size());
@@ -2261,6 +2262,7 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
     resizedFrom_ = undone ? correctedFrom_ : settled_;
     if (!undone) uncorrected_ = QSize();
   }
+  pendingZoom_ = e->spontaneous() && e->oldSize().isValid() && normalSize_.isEmpty();
   if (e->spontaneous()) followResize();   // else the size was set by this program
   else face_->setSizing(false);
   snapTimer_.start(kStill);
@@ -2382,9 +2384,11 @@ void MainWindow::snapToProportions() {
 void MainWindow::checkRealSize() {
   if (const qint64 still = lastResize_.isValid() ? lastResize_.elapsed() : kStill; still < kStill && !realTries_) return realTimer_.start(int(kStill - still) + 30);
   constexpr int kTries = 12, kPointerWaits = 600;   // about two seconds; about a minute, should a button never seem to be let go
-  x11::Window real;
-  const auto done = [this] {
+  x11::Window real{};
+  const auto done = [this, &real] {
     realTries_ = pointerWaits_ = 0;
+    if (std::exchange(pendingZoom_, false) && !largeSeen_ && !real.large && isVisible() &&
+        !isMinimized() && !isMaximized() && !isFullScreen()) rememberSize();
     // Where the button is not reported the drag may go on after a pause: the manager then still has the proportions.
     if (dragged_ && !std::exchange(buttonSeen_, false)) hintTimer_.start(1500);
     else { dragged_ = false; dragCtrl_ = -1; }
@@ -2495,6 +2499,7 @@ void MainWindow::chooseSkin(const QString &kml, bool remember) {
     else if (npq_skin_folder(kml.toUtf8().constData(), folder, sizeof folder))
       settings().setValue("variant/" + model, QString::fromUtf8(folder));
   }
+  settings().remove("freeSize/" + model);   // a different skin has its own shape
   applyOrientation();
   applySavedZoom();
   sizeToFace();
@@ -2554,6 +2559,8 @@ void MainWindow::fitWindowToDesign(const QSize &design, double scale) {
     if (room < 1.0) { width = int(width * room); height = int(height * room); }
   }
   resize(width + (this->width() - face_->width()), height + (this->height() - face_->height()));
+  // Rotate and Compact replace the rectangle from the last free drag.
+  if (settings().contains("freeSize/" + QString::fromUtf8(npq_model(face_->app())))) rememberSize();
 }
 
 // Magnify Display (each orientation's own choice), Compact Mode and Show Keyboard Mappings are kept per calculator, as on Windows:
@@ -2626,6 +2633,7 @@ void MainWindow::rotate() {
     if (isMaximized() || isFullScreen()) {   // stays as it is: the face turns inside the window, in its own proportions
       const char lock = npq_orientation_lock(a), other = npq_shown_orientation(a) == 'L' ? 'P' : 'L';
       if (lock) {
+        settings().remove("freeSize/" + QString::fromUtf8(npq_model(a)));
         npq_set_orientation_lock(a, other);
         settings().setValue("orientationLock/" + QString::fromUtf8(npq_model(a)), QString(QChar(other)));
       } else {
@@ -3234,6 +3242,7 @@ void MainWindow::pruneReplaced(const QString &model, const QString &opened, cons
 // The size a calculator was last left at, or the default size; never one that does not fit this screen. A face that was swapped
 // (another variant) comes back at 1x from the face widget, so it is set here too, not only when a calculator is opened.
 void MainWindow::applySavedZoom() {
+  pendingZoom_ = false;
   if (!face_->app()) return;
   const QString key = QString("zoom/%1").arg(QString::fromUtf8(npq_model(face_->app())));
   face_->setZoom(1.0);
@@ -3288,7 +3297,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
     if (settings().contains("display/hp75Hints")) npq_hp75_set_key_hints(face_->app(), settings().value("display/hp75Hints").toBool());
   }
   // adjustSize() clears the maximized state and can replace the saved normal size.
-  if (!isMaximized() && !isFullScreen()) sizeToFace();
+  if (!isMaximized() && !isFullScreen()) sizeToFace(true);
   remember(path);
   refreshModelMenus();
   return true;
@@ -3439,14 +3448,37 @@ void MainWindow::setSpeed(int index) {
 
 // adjustSize() makes no window larger than two thirds of the screen. The zoom is already one that fits the screen
 // (applySavedZoom, the Zoom menu), and a face cut off that way was then drawn smaller to keep its proportions.
-void MainWindow::sizeToFace() {
+void MainWindow::sizeToFace(bool reopening) {
   ensurePolished();
   layout()->activate();
-  resize(sizeHint());   // in one step: the proportions would be kept from a step between
+  QSize target = sizeHint();
+  if (reopening && face_->adaptive() && !keepProportions()) {
+    const QSize saved = settings().value("freeSize/" + QString::fromUtf8(npq_model(face_->app()))).toSize();
+    const ZoomGeometry g = zoomGeometry();
+    if (!saved.isEmpty() && saved.width() <= g.workW - g.frameW && saved.height() <= g.workH - g.frameH)
+      target += saved - face_->sizeHint();
+  }
+  resize(target);   // in one step: the proportions would be kept from a step between
+}
+
+// A window manager can send many intermediate sizes. Use the final face, after
+// the correction for proportions, and leave the normal zoom alone on maximize.
+void MainWindow::rememberSize() {
+  if (!face_->app() || face_->size().isEmpty()) return;
+  const QSizeF one = face_->oneX();
+  const double scale = std::max(face_->width(), face_->height()) / std::max(one.width(), one.height());
+  if (!np_zoom_storable(scale)) return;
+  const QString model = QString::fromUtf8(npq_model(face_->app()));
+  face_->setZoom(scale);
+  settings().setValue("zoom/" + model, scale);
+  if (face_->adaptive() && !keepProportions()) settings().setValue("freeSize/" + model, face_->size());
+  else settings().remove("freeSize/" + model);
 }
 
 void MainWindow::zoomTo(double zoom) {
   if (!face_->app()) return;
+  pendingZoom_ = false;
+  settings().remove("freeSize/" + QString::fromUtf8(npq_model(face_->app())));
   face_->setZoom(zoom);
   refreshShape();
   settings().setValue(QString("zoom/%1").arg(QString::fromUtf8(npq_model(face_->app()))), zoom);
