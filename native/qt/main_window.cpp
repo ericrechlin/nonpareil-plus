@@ -2236,6 +2236,7 @@ void MainWindow::paintEvent(QPaintEvent *e) {
   });
 }
 
+constexpr int kHintWait = 1500;   // ms to allow for an unreported mouse button
 constexpr int kStill = 250;   // ms without a new size: the drag is over, or rests. A remote desktop sends 10 to 15 sizes a second.
 
 // Resizing keeps the face's proportions, as the Windows window does, so the face never has a black margin:
@@ -2386,7 +2387,7 @@ void MainWindow::checkRealSize() {
   const auto done = [this] {
     realTries_ = pointerWaits_ = 0;
     // Where the button is not reported the drag may go on after a pause: the manager then still has the proportions.
-    if (dragged_ && !std::exchange(buttonSeen_, false)) hintTimer_.start(1500);
+    if (dragged_ && !std::exchange(buttonSeen_, false)) hintTimer_.start(kHintWait);
     else { dragged_ = false; dragCtrl_ = -1; }
     updateAspect();
     face_->setSizing(false);
@@ -2411,6 +2412,13 @@ void MainWindow::checkRealSize() {
   }
   const auto near = [](const QSize &a, const QSize &b, int by) { return std::abs(a.width() - b.width()) <= by && std::abs(a.height() - b.height()) <= by; };
   if (near(now, want, 1)) want = now;   // whole pixels: the window manager may round the other way
+  // Without a button report, the pointer may still be holding this size.
+  // Mutter fights a small correction then. Give it the same quiet time as
+  // the aspect hint, but still correct the final pixels after release.
+  else if (dragged_ && !buttonSeen_ && !realTries_ && lastResize_.isValid() && near(now, want, 8)) {
+    const qint64 still = lastResize_.elapsed();
+    if (still < kHintWait) return realTimer_.start(int(kHintWait - still) + 30);
+  }
   if (debugResize())
     std::fprintf(stderr, "NPQ_DEBUG_RESIZE: the real window is %dx%d, Qt's %dx%d, wanted %dx%d\n", now.width(), now.height(), width(), height(), want.width(), want.height());
   const bool agreed = now == want && near(size(), now, scale == 1 ? 0 : 1);
