@@ -246,7 +246,9 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
 /* Pick a disposable sibling file in the card export dialog. */
 static char export_path[MAX_PATH];
 static bool export_cancelled;   /* Cancel in that dialog */
+static int export_dialogs;
 static BOOL WINAPI choose_export(OPENFILENAMEA *dialog) {
+  export_dialogs++;
   if (export_cancelled) return FALSE;
   require(*export_path && strlen(export_path) < dialog->nMaxFile, "test export destination");
   strcpy(dialog->lpstrFile,export_path);
@@ -3456,8 +3458,23 @@ static int read_card_41(HWND w) {
 }
 static int blank_card(HWND w) {
   sim_advance(app->sim, 300000);
+  HMENU tools = capability_menus[1];
+  export_cancelled = true;
+  int unavailable = 0;
+  for (int i=0;i<2;i++) {
+    if (i) strcpy(app->shown.id,"label");
+    SendMessage(w,WM_INITMENUPOPUP,(WPARAM)tools,0);
+    SendMessage(w,WM_COMMAND,CARD_SAVE,0);
+    unavailable += !export_dialogs && (GetMenuState(tools,CARD_SAVE,MF_BYCOMMAND)&MF_GRAYED);
+  }
+  *app->shown.id=0;
   SendMessage(w, WM_COMMAND, CARD_NEW, 0);
   require(np_card_band(app) && !blank_questions, "unmodified power-on program takes a blank card");
+  SendMessage(w,WM_INITMENUPOPUP,(WPARAM)tools,0);
+  SendMessage(w,WM_COMMAND,CARD_SAVE,0);
+  printf("Save disabled without a card: %d/2, file dialogs: %d\n",unavailable,export_dialogs);
+  require(!(GetMenuState(tools,CARD_SAVE,MF_BYCOMMAND)&MF_GRAYED), "save a returned card");
+  export_cancelled=false;
   GetTempPathA(sizeof state_open_path, state_open_path);
   strcat(state_open_path, "np-empty.prog");
   require(np_card_save(app, state_open_path), "save the empty card");
@@ -3488,6 +3505,7 @@ static int blank_card(HWND w) {
   shown_program(after, sizeof after);
   live_program(live, sizeof live);
   require(strcmp(before, after) && !strcmp(after, live), "Insert Blank Card must refresh Program Memory");
+  require(unavailable==2 && export_dialogs==1, "only a completed card opens the file dialog");
   free(copy);
   return 0;
 }

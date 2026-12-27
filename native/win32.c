@@ -1035,6 +1035,9 @@ static const char *card_open_filter(void) {
                "Magnetic card (*.xml)\0*.xml\0All files\0*.*\0\0"
              : "Magnetic card (*.xml)\0*.xml\0All files\0*.*\0\0";
 }
+static bool card_returned(void) {
+  return app && app->card && !app->card_busy;
+}
 static const char *card_save_filter(void) {
   return app && app->kml && strcmp(app->kml->model, "65") == 0
              ? "HP-65 program card (*.prog)\0*.prog\0\0"
@@ -3258,6 +3261,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                   np_card_band(app) ? "Remove Card" : "Insert Blank Card");   /* a shown card too (548c) */
       EnableMenuItem((HMENU)wp,CARD_RECORD,MF_BYCOMMAND|(np_card_writable(app) && !app->card_busy ? MF_ENABLED : MF_GRAYED));
       EnableMenuItem((HMENU)wp,CARD_LABEL,MF_BYCOMMAND|(np_card_band(app) ? MF_ENABLED : MF_GRAYED));
+      EnableMenuItem((HMENU)wp,CARD_SAVE,MF_BYCOMMAND|(card_returned() ? MF_ENABLED : MF_GRAYED));
     }
     if((HMENU)wp==known_menu)known_refresh();
     if((HMENU)wp==docs_menu)docs_menu_refresh();
@@ -4038,7 +4042,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         np_cl_clear_active();
       break;
     case CARD_SAVE:
-      if (app && choose(w, path, true, card_save_filter()) &&
+      if (card_returned() && choose(w, path, true, card_save_filter()) &&
           !np_card_save(app, path))
         MessageBoxA(
             w, "No completed card to save, or the file could not be written.",
