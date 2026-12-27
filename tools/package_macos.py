@@ -153,7 +153,7 @@ def payload(exe, calculators, source=ROOT, universal=True):
     files = {'README.md': source / 'README.md'}
     files.update(app_notices('macos', source))
     files.update(qt_notices())
-    files.update({str(k): v for k, v in runtime_files(calculators, required).items()})
+    files.update({str(k): v for k, v in runtime_files(calculators, required, target='macos').items()})
     for prefix, folder, relatives in (('cards/', 'cards', pacs), ('programs/', 'programs', programs),
                                       ('overlays/', 'overlays', overlays)):
         for relative in relatives:

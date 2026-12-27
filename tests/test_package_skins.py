@@ -36,6 +36,7 @@ from runtime_layout import runtime_files  # noqa: E402
 from verify_android_assets import ROOT, validate_assets  # noqa: E402
 import adaptive_only  # noqa: E402
 import package_linux  # noqa: E402
+import package_macos  # noqa: E402
 import package_web  # noqa: E402
 from web_assets import named  # noqa: E402
 
@@ -142,9 +143,11 @@ class PackageSkinsTest(SkinPackageFixture):
         windows = win64_payload(self.build, self.assets, self.source)
         with patch.object(package_linux, 'check_exe'), patch.object(package_linux, 'qt_notices', return_value={}):
             linux = package_linux.payload(self.build / 'nonpareil.exe', self.assets, self.source)
+        with patch.object(package_macos, 'check_exe'):
+            macos = package_macos.payload(self.build / 'nonpareil.exe', self.assets, self.source)
         expected = [{'id': entry['id']} for entry in self.card_inventory['collections']]
         self.assertTrue(expected)
-        for platform, files in (('windows', windows), ('linux', linux)):
+        for platform, files in (('windows', windows), ('linux', linux), ('macos', macos)):
             with self.subTest(platform=platform):
                 self.assertEqual(list(json.loads(files['models.json'])), ['card_pacs'])
                 self.assertEqual(json.loads(files['models.json']), {'card_pacs': {'collections': expected}})

@@ -3,12 +3,14 @@
 """tools/package_macos.py and tools/macos_deploy.py: the app bundle layout, Info.plist version,
 Resources payload paths, ad-hoc signature, both architectures while universal is possible,
 the fixed DMG name, and the deploy gate refusing to publish when a stubbed check fails."""
+import json
 import plistlib
 import stat
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -61,6 +63,29 @@ check(b'replace' in notices['Qt-notice.txt'], 'the Qt notice says Qt can be repl
 check(b'QtMultimedia' in notices['Qt-notice.txt'] and b'Darwin' in notices['Qt-notice.txt'],
       'the notice covers Qt Multimedia and its Darwin plugin')
 check('qtmultimedia' in pm.QT_ARCHIVES, 'the macOS kit includes Qt Multimedia')
+
+# The same Qt program as on Linux: faces from the folders and variants.txt, models.json only for the card collections.
+with tempfile.TemporaryDirectory() as tmp:
+    calculators = Path(tmp) / 'calculators'
+    face = calculators / 'x-adaptive'
+    face.mkdir(parents=True)
+    names = ('x.face', 'x.kml', 'x.ncd')
+    for item in names:
+        (face / item).write_bytes(b'fixture')
+    (calculators / 'x').mkdir()
+    (calculators / 'x' / 'x.kml').write_bytes(b'fixture')
+    (calculators / 'models.json').write_text(json.dumps({
+        'card_pacs': {'collections': [{'id': 'second', 'cards': [1]}, {'id': 'first', 'cards': []}]},
+        'models': [{'id': 'x', 'adaptive': {'variant': 'adaptive', 'files': list(names)}}]}))
+    required = {Path('models.json'), *(Path('x-adaptive', item) for item in names)}
+    with patch.object(pm, 'check_exe'), patch.object(pm, 'validate_assets', return_value=required), \
+            patch.object(pm, 'validate_card_pacs', return_value=[]), \
+            patch.object(pm, 'validate_program_library', return_value=[]):
+        files = pm.payload(calculators / 'unused', calculators)
+    check(json.loads(files['models.json']) == {'card_pacs': {'collections': [{'id': 'second'}, {'id': 'first'}]}},
+          'models.json holds only the card collections, in their order')
+    check('faceplates/variants.txt' in files and 'faceplates/x-adaptive/x.kml' in files,
+          'the faces come with their folders and variants.txt')
 
 # Check the bundle inventory even on a machine without the Apple tools.
 with tempfile.TemporaryDirectory() as tmp:
