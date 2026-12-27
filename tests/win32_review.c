@@ -578,6 +578,7 @@ static INT_PTR review_dialog_box(HINSTANCE module, LPCDLGTEMPLATEA dialog, HWND 
 static bool pick_cassette;
 #define TrackPopupMenu(menu, ...) (pick_cassette ? GetMenuItemID(menu, 0) : TrackPopupMenu(menu, __VA_ARGS__))
 #include "../native/win32.c"
+#include "dm41.h"
 #include "hp65_card.h"
 #undef TrackPopupMenu
 #undef fwrite
@@ -4456,6 +4457,18 @@ static int keymap_case(HWND w) {
   SendMessage(w, WM_COMMAND, KEYMAP_LABELS, 0);
   require(keymap_state(w) == 0 && !np_keymap_labels(app) && !review_keymap_models[0][0], "unchecked and forgotten");
   printf("%s: Show Keyboard Mappings on and off OK\n", model);
+  if (!strcmp(model,"41cx")) {
+    char path[4096];
+    require(load(w,"build/all-calculators/41cx-dmstyle/41cx.kml") && app->dm41 && np_blank(app) &&
+            autosave_path(path,sizeof path) && autosave_save(w,true) && GetFileAttributesA(path)==INVALID_FILE_ATTRIBUTES,
+            "a DM Style calculator left alone has no save");
+    SendMessage(w,WM_KEYDOWN,VK_F8,0);
+    SendMessage(w,WM_KEYUP,VK_F8,0);
+    unsigned view = np_dm41_views(app->dm41);
+    require(view && !np_blank(app) && autosave_save(w,true), "DISP alone counts as use");
+    np_dm41_set_views(app->dm41,0);
+    require(np_state_restore(app,path) && np_dm41_views(app->dm41)==view, "automatic save restores the DISP choice");
+  }
   return 0;
 }
 static int realtime_menu(HWND w) {

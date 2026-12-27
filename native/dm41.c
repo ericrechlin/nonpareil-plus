@@ -445,6 +445,7 @@ void np_dm41_next_view(np_app *a) {
     a->dm41->program_view = (a->dm41->program_view + 1) % NP_DM41_PROGRAM_VIEWS;
   else
     a->dm41->view = (a->dm41->view + 1) % NP_DM41_VIEWS;
+  np_set_changed(a, true);  /* DISP is a user choice. Restoring a view uses np_dm41_set_views. */
   a->dm41->read = false;
   a->dirty = true;
 }
