@@ -302,6 +302,23 @@ static void checkProportions(const QString &root, const QString &thirty5) {
     t.restart();
     while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
     CHECK(rw.face()->faceRect() == rw.face()->rect() && std::abs(want - double(rw.face()->width()) / rw.face()->height()) < 0.02, "after the drag the face is %dx%d", rw.face()->width(), rw.face()->height());
+    // The left and the top edge are dragged: the face stays at the right and the bottom one, and so does the corrected window.
+    QWindow *handle = rw.windowHandle();
+    handle->setGeometry(400, 300, rw.width(), rw.height());
+    t.restart();
+    while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
+    const QRect from = handle->geometry();
+    for (int i = 1; i <= 6; i++) {
+      handle->setGeometry(from.adjusted(-25 * i, -5 * i, 0, 0));
+      t.restart();
+      while (t.elapsed() < 100) { QApplication::processEvents(); QThread::msleep(5); }
+      const QRect box = rw.face()->faceRect(), all = rw.face()->rect();
+      CHECK(box.bottomRight() == all.bottomRight() && box != all, "dragged at the left and the top, the face is %dx%d at %d,%d in %dx%d", box.width(), box.height(), box.x(), box.y(), all.width(), all.height());
+    }
+    t.restart();
+    while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
+    CHECK(handle->geometry().bottomRight() == from.bottomRight() && rw.face()->faceRect() == rw.face()->rect(), "dragged at the left and the top, the corrected window ends at %d,%d, not %d,%d",
+          handle->geometry().right(), handle->geometry().bottom(), from.right(), from.bottom());
   }
 }
 

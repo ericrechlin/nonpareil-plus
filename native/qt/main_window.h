@@ -389,6 +389,7 @@ private:
   int realTries_ = 0, pointerWaits_ = 0;
   void followResize();     // the user resizes the window
   void correctSize(const QSize &to);
+  QRect realPlace() const;
   QElapsedTimer lastResize_, asked_;   // since the last new size, and since the X server was last asked about it
   qint64 askTook_ = 0;
   QRect lastPlace_;        // where the window was at the last size

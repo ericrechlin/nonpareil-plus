@@ -67,6 +67,7 @@
 
 #ifdef Q_OS_LINUX
 #include <QResource>
+#include <QWindow>
 static QIcon applicationIcon() {
   Q_INIT_RESOURCE(app_icons);
   QIcon icon;
@@ -2239,8 +2240,11 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
 
 void MainWindow::moveEvent(QMoveEvent *e) {
   QMainWindow::moveEvent(e);
-  if (size() == lastPlace_.size()) lastPlace_ = geometry();   // moved only; while it is resized, followResize compares the two
+  if (size() == lastPlace_.size()) lastPlace_ = realPlace();   // moved only; while it is resized, followResize compares the two
 }
+
+// Where the window is by the last word of the window system: in a resize event geometry() still has the old position.
+QRect MainWindow::realPlace() const { return windowHandle() ? windowHandle()->geometry() : geometry(); }
 
 // While the user drags the border the window is never sized from here: the window manager would answer with the size of the
 // mouse, and the window would jump between the two. Under X11 the manager is told the proportions and holds them itself. Until
@@ -2248,7 +2252,7 @@ void MainWindow::moveEvent(QMoveEvent *e) {
 void MainWindow::followResize() {
   const bool again = lastResize_.isValid() && lastResize_.elapsed() < 2 * kStill;
   lastResize_.start();
-  const QRect was = std::exchange(lastPlace_, geometry()), now = lastPlace_;
+  const QRect was = std::exchange(lastPlace_, realPlace()), now = lastPlace_;
   if (was.isValid() && now.left() != was.left()) keepRight_ = std::abs(now.right() - was.right()) <= 1;
   else if (now.width() != was.width()) keepRight_ = false;
   if (was.isValid() && now.top() != was.top()) keepBottom_ = std::abs(now.bottom() - was.bottom()) <= 1;
@@ -2279,14 +2283,14 @@ void MainWindow::followResize() {
 
 // The size that keeps the proportions, set once the window stands still, from the edges that did not move.
 void MainWindow::correctSize(const QSize &to) {
-  QRect place = geometry();
+  QRect place = realPlace();
   if (keepRight_) place.setLeft(place.right() + 1 - to.width());
   if (keepBottom_) place.setTop(place.bottom() + 1 - to.height());
   place.setSize(to);
   fitting_ = true;
-  if (place.topLeft() == geometry().topLeft()) resize(to); else setGeometry(place);
+  if (place.topLeft() == realPlace().topLeft()) resize(to); else setGeometry(place);
   fitting_ = false;
-  lastPlace_ = geometry();
+  lastPlace_ = place;
 }
 
 // Ctrl as the window system has it now. keyboardModifiers() is the state at the last key or mouse event this program
