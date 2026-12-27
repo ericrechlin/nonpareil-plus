@@ -138,6 +138,7 @@ static void autosave_own(void);
    done with it since. */
 typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;long long time;int same;} own_file;   /* a file as this program wrote it: win32_settings_ui.h */
 static char autosave_from[65];
+static own_file session_file;   /* the session's file as written or taken over */
 static bool autosave_touched;
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool tools_may_go(HWND w);
@@ -1445,10 +1446,14 @@ static bool known_open(HWND w,const np_known_calculator *item) {
   }
   bool loaded=load_state(w,item->path,resume?copy:NULL,resume?state:NULL,again,&resume);
   if(resume&&loaded) {
-    /* A newer autosave under this name belongs to the calculator left behind. */
+    /* While Save Changes was open, another writer could have replaced the
+       file even with the same date. Claim only the copy we actually resumed. */
     char own[4096];
     if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
-       !CompareFileTime(&data.ftLastWriteTime,&when)){autosave_not_own=false;autosave_own();}
+       !CompareFileTime(&data.ftLastWriteTime,&when)&&*autosave_from) {
+      autosave_own();
+      autosave_not_own=strcmp(session_file.hash,autosave_from)!=0;
+    }
   }
   if(copy[0])DeleteFileA(copy);
   return loaded;

@@ -2193,12 +2193,22 @@ static int paper_question(HWND w) {
 static int close_answer, close_asked;   /* 0: Escape */
 static char close_text[512];
 static HWND close_box;
+static const char *replace_while_asking;
 static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD now) {
   (void)h; (void)msg; (void)id; (void)now;
   HWND box = FindWindowA("#32770", "Save Changes");
   if (!box || !GetDlgItem(box, IDNO)) { close_box = NULL; return; }
   if (box == close_box) return;
   close_box = box;
+  if (replace_while_asking) {
+    HANDLE f = CreateFileA(replace_while_asking, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0, NULL);
+    FILETIME time;
+    DWORD n;
+    require(f != INVALID_HANDLE_VALUE && GetFileTime(f,NULL,NULL,&time) &&
+            WriteFile(f,"!",1,&n,NULL) && n == 1 && SetFileTime(f,NULL,NULL,&time) && CloseHandle(f),
+            "another writer changes the state without changing its size or date");
+    replace_while_asking = NULL;
+  }
   if (!close_asked++) {
     static const struct { int id; const char *label; } buttons[] = {{IDYES, "Save..."}, {IDNO, "Don't Save"}, {IDCANCEL, "Cancel"}};
     char label[80];
@@ -2291,6 +2301,22 @@ static int change_question(HWND w) {
   companion = false;
   close_asked = 0;
   require(load(w, p35) && !close_asked && GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES, "Auto Save Files saves without a question");
+  window_settings.flags = (window_settings.flags & ~(NP_WS_AUTOSAVE | NP_WS_KNOWN_FRESH)) | NP_WS_KNOWN_RESUME;
+  own_file original, changed, kept;
+  require(own_look(path,&original), "the session's save");
+  np_set_changed(app,true);
+  close_answer = IDNO;
+  close_box = NULL;
+  replace_while_asking = path;
+  const np_known_calculator *item = np_known_find(&known_calculators,"25");
+  require(item && known_open(w,item) && !replace_while_asking && shows("741"), "resume the copy made before asking");
+  require(own_look(path,&changed) && changed.size == original.size && changed.time == original.time && !own_same(&changed,&original),
+          "same size and date as the session file");
+  close_key('2');
+  require(autosave_save(w,true), "save the resumed calculator");
+  char aside[4400];
+  autosave_newest(aside,sizeof aside,"kept");
+  require(*aside && own_look(aside,&kept) && own_same(&changed,&kept), "keep the replacement byte for byte");
   if (failures) return failures;
   puts("PASS the question when the calculator changes");
   return 0;
