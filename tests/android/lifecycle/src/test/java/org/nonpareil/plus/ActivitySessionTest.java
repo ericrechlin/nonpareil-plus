@@ -373,7 +373,7 @@ public class ActivitySessionTest {
         assertFalse(panel.buttons.getChildAt(0).isEnabled());
         assertEquals(3, panel.list.getCount());
         // Phone portrait, a short landscape pane and a tablet pane.
-        for (int[] size : new int[][]{{180, 640}, {320, 480}, {360, 240}, {600, 800}}) {
+        for (int[] size : new int[][]{{120, 640}, {180, 640}, {280, 480}, {320, 480}, {360, 240}, {600, 800}}) {
             int w = a.dp(size[0]), h = a.dp(size[1]);
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
@@ -393,7 +393,7 @@ public class ActivitySessionTest {
             assertEquals(top, panel.list.getTop());
             assertFalse(buttons.getVisibility() == View.VISIBLE || compact.getVisibility() == View.VISIBLE);
             panel.entry.setText("avogadro");
-            if (size[0] == 180 || size[1] == 240) {
+            if (size[0] < 280 || size[1] == 240 || (size[0] == 280 && compact.getVisibility() == View.VISIBLE)) {
                 assertEquals(View.GONE, buttons.getVisibility());
                 assertEquals(View.VISIBLE, compact.getVisibility());
                 assertTrue(compact.getHeight() >= a.dp(48));
@@ -404,6 +404,9 @@ public class ActivitySessionTest {
             for (int i = 0; i < buttons.getChildCount(); i++) {
                 assertTrue(buttons.getChildAt(i).getHeight() >= a.dp(48));
                 assertTrue(buttons.getChildAt(i).getWidth() >= a.dp(48));
+                android.widget.Button action = (android.widget.Button) buttons.getChildAt(i);
+                assertTrue(action.getWidth() - action.getPaddingLeft() - action.getPaddingRight()
+                        >= action.getPaint().measureText(action.getText().toString()));
             }
         }
         panel.entry.setText("wndd");

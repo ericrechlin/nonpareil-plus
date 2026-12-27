@@ -17,6 +17,7 @@ Type in **Search, or type your own data** to narrow the tree. Click a
 match once to scan it. To scan the entry itself, use the choices under
 **Scan what you typed as** (on a narrow Android screen, tap **Scan as…**).
 **Number** becomes available for a complete number such as `-2.25E-3`.
+Only **Number** ignores spaces at the start and end of the entry.
 **ALPHA text** replaces the ALPHA register and **Add to ALPHA** appends
 to it. Clear the field to hide these choices and see the whole tree.
 

@@ -117,13 +117,13 @@ def check_wand(page, url, output):
     constant.click()
     page.wait_for_function("""() => { const m = nonpareilTest.module();
         return m.UTF8ToString(m._npw_display_text()).trim().startsWith('1.618'); }""")
-    entry.fill('6.02214076E+23')
+    entry.fill(' 6.02214076E+23 ')
     remove()
     assert page.is_hidden('#tab-wand')
     install()
     assert page.is_hidden('#tab-wand')
     button.click()
-    assert entry.input_value() == '6.02214076E+23'
+    assert entry.input_value() == ' 6.02214076E+23 '
     assert number.is_enabled()
     number.click()
     page.wait_for_function("""() => { const m = nonpareilTest.module();

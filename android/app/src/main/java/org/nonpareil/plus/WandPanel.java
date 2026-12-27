@@ -29,6 +29,7 @@ final class WandPanel extends LinearLayout {
     private final TextView status, display, prompt;
     private final Button number;
     private boolean menu;
+    private int buttonWidth;
     private final LinearLayout search;
     final LinearLayout buttons;
     final Button compact;
@@ -60,6 +61,7 @@ final class WandPanel extends LinearLayout {
         label.setLabelFor(entry.getId());
         addView(label);
         entry.setSingleLine();
+        entry.setImeOptions(entry.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         entry.setMinHeight(owner.dp(48));
         entry.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
         entry.setText(owner.wandInput);
@@ -132,7 +134,8 @@ final class WandPanel extends LinearLayout {
     @Override protected void onMeasure(int width, int height) {
         int w = MeasureSpec.getSize(width);
         boolean shortPane = MeasureSpec.getSize(height) < activity.dp(280);
-        boolean narrow = w < activity.dp(280) || shortPane;
+        boolean narrow = w < activity.dp(280) || shortPane ||
+                w - getPaddingLeft() - getPaddingRight() < buttonWidth;
         if (menu != narrow) {
             menu = narrow;
             updateActions();
@@ -154,7 +157,11 @@ final class WandPanel extends LinearLayout {
         button.setText(title);
         button.setAllCaps(false);
         button.setOnClickListener(v -> scan(action, title));
-        bar.addView(button, new LayoutParams(0, -2, 1));
+        // Fit each label first, then share spare space. Larger system fonts
+        // can switch to the menu even when the usual three buttons would fit.
+        int width = Math.max(activity.dp(48), (int) Math.ceil(button.getPaint().measureText(title)) + activity.dp(12));
+        buttonWidth += width;
+        bar.addView(button, new LayoutParams(width, -2, 1));
         return button;
     }
 

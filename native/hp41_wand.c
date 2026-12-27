@@ -78,7 +78,7 @@ np_wand_row np_wand_text(const uint8_t *text, size_t length, bool append) {
 
 /* A type 6 row can encode the individual characters of an unfinished
    number. Only offer a scan for a complete number in the HP-41's range. */
-static bool numeric_input(const char *p) {
+static bool numeric_input(const char *p, const char *end) {
   if (*p == '+' || *p == '-') p++;
   int digits = 0, first = -1, point = -1;
   while ((*p >= '0' && *p <= '9') || (*p == '.' && point < 0)) {
@@ -101,13 +101,17 @@ static bool numeric_input(const char *p) {
     if (negative) exponent = -exponent;
   }
   if (first >= 0) exponent += (point < 0 ? digits : point) - first - 1;
-  return !*p && exponent >= -99 && exponent <= 99;
+  return p == end && exponent >= -99 && exponent <= 99;
 }
 
 np_wand_row np_wand_number(const char *number) {
   static const char digits[] = "0123456789 .+-E";
-  size_t n = number ? strlen(number) : 0;
-  if (!n || n > 29 || !numeric_input(number)) return (np_wand_row){0};
+  static const char spaces[] = " \t\r\n\f\v";
+  if (!number) return (np_wand_row){0};
+  number += strspn(number, spaces);
+  size_t n = strlen(number);
+  while (n && strchr(spaces, number[n - 1])) n--;
+  if (!n || n > 29 || !numeric_input(number, number + n)) return (np_wand_row){0};
   /* Pad with nulls to a whole byte and a minimum of three bytes. */
   size_t count = n == 1 ? 3 : n | 1;
   np_wand_row row = {{0, 0x60}, 2 + count / 2};
