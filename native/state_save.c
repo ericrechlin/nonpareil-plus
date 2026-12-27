@@ -198,9 +198,11 @@ static bool anything_held(const np_app *a) {
    A key code that waits to be read stays, as after a release: the HP-10's key_flag and the HP-41's key_down mean that. */
 static uint64_t let_go(const np_app *a, sim_t *sim, chip_t *c, const char *name, uint64_t value) {
   if (c != sim_get_next_chip(sim, NULL)) return value;
+#ifndef NP_LITE_CORE
   /* Like the scan buffer, the wand's data-ready line is transient. */
   if (!strcmp(name, "ext_flag") && sim_wand_present(sim))
     value &= ~((uint64_t)1 << EF_WAND_DATA_AVAIL);
+#endif
   if (!a) return value;
   int arch = calcdef_get_arch(sim_get_calcdef(sim));
   bool key = !np_inputs_idle(a);

@@ -372,6 +372,7 @@ void sim_remove_module_pages(sim_t *sim,plugin_module_t *module) {
     n->bank_group[p]=active?active->bank_group:0;
   }
 }
+#ifndef NP_LITE_CORE
 enum { WAND_ADDRESS = 0xfe };
 static void nut_latch_key(sim_t *sim, nut_reg_t *nut_reg, int keycode);
 
@@ -433,6 +434,8 @@ bool sim_wand_scan(sim_t *sim, const uint8_t *bytes, size_t count) {
   wand_wake(sim, n);
   return true;
 }
+
+#endif
 
 void sim_rambox_reconfigure(sim_t *sim) {
   if(!sim || sim->arch!=ARCH_NUT)return;
@@ -2799,14 +2802,14 @@ static void nut_event_fn (sim_t      *sim,
       break;
     case event_sleep:
       nut_kbd_scanner_sleep (nut_reg);
-#ifdef NP_NATIVE
+#if defined(NP_NATIVE) && !defined(NP_LITE_CORE)
       /* A scan that arrived during a calculation still asserts wake. */
       if (nut_reg->wand_count) wand_wake(sim, nut_reg);
 #endif
       break;
     case event_reset:
       nut_reset (sim);
-#ifdef NP_NATIVE
+#if defined(NP_NATIVE) && !defined(NP_LITE_CORE)
       if (nut_reg->coconut_keyboard) wand_clear(nut_reg);
 #endif
       break;
@@ -2814,7 +2817,9 @@ static void nut_event_fn (sim_t      *sim,
     case event_restore_completed:
       if (nut_reg->coconut_keyboard)
         {
+#ifndef NP_LITE_CORE
           wand_clear(nut_reg);
+#endif
           /* Release the old host's physical keys, keeping the ROM's
              latched key code and execution position. */
           nut_release_key (sim, -1);

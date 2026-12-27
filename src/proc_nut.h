@@ -172,8 +172,10 @@ typedef struct nut_reg_t
   // Peripherals:
 #ifdef NP_NATIVE
   chip_t *hyster_chip;
+#ifndef NP_LITE_CORE
   // One optical scan, outside the saved CPU register set.
   uint8_t wand_bytes[SIM_WAND_MAX], wand_pos, wand_count;
+#endif
 #endif
   uint16_t max_pf;
   uint8_t pf_addr;  // selected peripheral address

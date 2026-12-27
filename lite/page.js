@@ -1253,7 +1253,6 @@ async function start() {
   applyPreferences();
   lastPaper = engine._lite_paper_revision();
   if (hp75) setupHp75();
-  if (is41) refreshPorts();
   ready = true;
   fit();
   setIcon();

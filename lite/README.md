@@ -9,7 +9,7 @@ or your keyboard. Escape returns keyboard focus from the face to the header
 or its restore button. On the HP-75C, Escape is ATTN and Shift+Escape
 returns focus to the header.
 
-The header opens Stack, Programs, Cards, Modules, HP-41 Wand and Back Label sidebars where
+The header opens Stack, Programs, Cards, Modules and Back Label sidebars where
 available. Wide windows fit two sidebars. Opening another closes the oldest one.
 On phones, sidebars open over the calculator, and showing or loading a card
 closes the Cards sidebar. The theme
@@ -35,8 +35,6 @@ HP-97 use XML. Click or tap printed paper to tear it off after confirmation.
 **Page Down** advances the paper on the HP-91, HP-92, HP-95C and HP-97.
 Paper rolls and cards are retained in the browser session.
 The HP-41C also offers the single and Quad Memory Modules.
-Plug in the HP 82153A Barcode Wand under **Modules** to use **HP-41 Wand**.
-Choose a key, function or program, or enter a number or text to scan.
 The HP-41 series offers built-in application pacs and other ROMs through
 **Modules**, which also accepts .MOD files. Keep the corresponding .MOD file for any exported state that uses
 an uploaded module. The browser saves the session for the current file path

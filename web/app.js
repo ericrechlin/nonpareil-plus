@@ -5447,8 +5447,7 @@ let moduleBrowserRow = -1, moduleBrowserPort = 1;
 /** The module picked in the browser, for its port, until it is loaded. @type {{port: number, file: string, generation: number} | null} */
 let moduleBrowserPick = null;
 
-/* BEGIN WAND panel shared with Nonpareil-Lite */
-function wandPanel(host, catalog, scan, describe) {
+function wandPanel(host, catalog, scan) {
   host.classList.add('wand');
   const entry = document.createElement('input');
   entry.id = 'wand-entry';
@@ -5503,7 +5502,7 @@ function wandPanel(host, catalog, scan, describe) {
       }
       if (detail) {
         const info = document.createElement('small');
-        info.textContent = token === '-' && depth === 1 ? describe(detail) : detail;
+        info.textContent = detail;
         item.append(info);
       }
     }
@@ -5511,12 +5510,10 @@ function wandPanel(host, catalog, scan, describe) {
   entry.addEventListener('input', refresh);
   return refresh;
 }
-/* END WAND */
 
 const refreshWand = wandPanel($('tab-wand'),
   query => withStr(query, q => text('wand_tree', q)),
-  (action, data) => withStr(action, a => withStr(data, s => text('wand_send', a, s))),
-  detail => detail);
+  (action, data) => withStr(action, a => withStr(data, s => text('wand_send', a, s))));
 
 /* Module configuration, restore and removal all change which panels
  * apply, so every such path re-runs this. */

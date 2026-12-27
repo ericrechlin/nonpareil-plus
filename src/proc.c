@@ -1041,7 +1041,9 @@ plugin_module_t *sim_install_module (sim_t *sim,
 #ifdef NP_NATIVE
   read_private_labels(module);
   sim_rambox_reconfigure(sim);
+#ifndef NP_LITE_CORE
   if (module->header.Hardware == HARDWARE_WAND) sim_wand_reconfigure(sim);
+#endif
   sim->changed = true;
 #endif
 
@@ -1072,7 +1074,9 @@ bool sim_remove_module (sim_t *sim,
     sim->changed = true;
     if(module->prev)module->prev->next=module->next;else sim->first_module=module->next;
     if(module->next)module->next->prev=module->prev;else sim->last_module=module->prev;
+#ifndef NP_LITE_CORE
     if (module->header.Hardware == HARDWARE_WAND) sim_wand_reconfigure(sim);
+#endif
     free(module->labels);free(module->name);free(module->path);free(module);
     return true;
   }

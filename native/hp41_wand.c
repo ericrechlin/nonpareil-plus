@@ -192,13 +192,8 @@ static void module(void *user, const np_function_page *source, int fn, const cha
     snprintf(title, sizeof title, "%X  %s", source->page, name);
     /* The name and XROM alone cannot identify a module after a port change. */
     snprintf(t->module, sizeof t->module, "@%X.%X.%s", source->page, source->bank, source->digest);
-#ifndef NP_LITE_CORE
     const np_module_info *info = np_module_info_by_file(file);
     if (info) np_module_description_short(info->description, 60, detail, sizeof detail);
-#else
-    /* Lite keeps its own small subset of the module catalog in the page. */
-    if (*file) snprintf(detail, sizeof detail, "%s", file);
-#endif
     heading(t, 1, title, detail);
   } else {
     char detail[96];
