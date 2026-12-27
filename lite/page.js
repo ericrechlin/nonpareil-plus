@@ -252,7 +252,14 @@ function currentModules(state) {
 
 /* Chromium can show a page that was opened from a file an empty localStorage, although a session is stored: for
    as long as that page is open, and what it writes is not kept. IndexedDB notes that this file has a session. */
-let noted = false;
+let noted;
+// Keep only the settings in the note, never a second copy of the state or its files.
+function settingsFrom(session) {
+  const values = {...defaults};
+  for (const [key, value] of Object.entries(defaults))
+    if (typeof session?.[key] === typeof value) values[key] = session[key];
+  return values;
+}
 function saveNote(change) {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open("nonpareil-lite-saves", 1);
@@ -379,9 +386,12 @@ async function findSession() {
   if (storageBase === null) {
     if (storageBlocked) return true;
     const now = Date.now();
-    const note = await noteInTime(note => note?.stored ? {...note, reloaded: now, startNew: false} : note);
+    const note = await noteInTime(note => {
+      if (note?.startNew) return {...setAside(note), settings: note.settings};
+      return note?.stored ? {...note, reloaded: now} : note;
+    });
     if (!note?.stored || note.startNew) {
-      if (note) await noteInTime(setAside);
+      if (note?.settings) Object.assign(preferences, settingsFrom(note.settings));
       showAsides(note);
       return true;
     }
@@ -391,8 +401,12 @@ async function findSession() {
     reloadSession();
     return false;
   }
-  const note = await noteInTime(note => ({stored: true, ...setAside(note)}));
-  noted = Boolean(note);
+  const values = settingsFrom(saved);
+  const note = await noteInTime(note => {
+    if (storageBlocked) return {...note, stored: true};
+    return mayReplace(storageBase) ? {stored: true, settings: values, ...setAside(note)} : note;
+  });
+  if (note) noted = values;
   asideId = saved?.asideId;
   showAsides(note);
   if (note?.startNew && (saved?.state || saved?.packed) && await confirmChoice("Saved Calculator",
@@ -434,9 +448,10 @@ function save() {
       storageBase = value;
     }
     engine._lite_kept();
-    if (!noted) {
-      noted = true;
-      saveNote(note => ({...note, stored: true})).catch(() => { noted = false; });
+    if (!noted || Object.keys(defaults).some(key => noted[key] !== preferences[key])) {
+      const values = noted = {...preferences};
+      saveNote(note => noted === values && mayReplace(storageBase) ? {...note, stored: true, settings: values} : note)
+        .catch(() => { if (noted === values) noted = undefined; });
     }
   } catch {
     storageFailure();
@@ -1122,7 +1137,7 @@ async function resetSession() {
   if (!await confirmChoice("New Calculator", "This clears this file’s state, programs, modules and settings.", "Start Fresh")) return;
   // First: a note without a session would ask about one. What was set aside stays.
   const note = await noteInTime(setAside);
-  noted = false;
+  noted = undefined;
   if (!openCore(false)) {
     settingsMessage(message() || "Could not start a new calculator.");
     return;
@@ -1335,10 +1350,7 @@ async function start() {
   }
   heldBack = unopened !== "";
   if (!sessionUsed && !openCore(false)) throw new Error(message() || "Could not open calculator.");
-  if (saved) {
-    for (const [key, value] of Object.entries(defaults))
-      if (typeof saved[key] === typeof value) preferences[key] = saved[key];
-  }
+  if (saved) Object.assign(preferences, settingsFrom(saved));
   if (!speeds.includes(preferences.speed)) preferences.speed = defaults.speed;
   if (!["0", "1"].includes(preferences.mapping)) preferences.mapping = defaults.mapping;
   if (!["blue", "black"].includes(preferences.color)) preferences.color = defaults.color;

@@ -254,6 +254,33 @@ def unread_a_week_later(browser, file, session, output):
 
 
 @case
+def settings_without_session(browser, file, session, output):
+    """Only localStorage is lost. Start New keeps the speed. New Calculator clears it."""
+    c = with_session(browser, file, session)
+    c.page.click('#settings-link')
+    c.page.locator('#speed').fill('3')
+    c.page.evaluate('save()')
+    assert json.loads(c.stored())['speed'] == '8'
+    settings = c.note()['settings']
+    assert settings['speed'] == '8' and not {'state', 'packed', 'modules', 'paper'}.intersection(settings)
+    c.page.evaluate('localStorage.removeItem(stateKey)')
+    c.again()
+    c.expect(2, asked=UNREAD)
+    c.choose('Start New')
+    c.expect(3)
+    assert c.page.input_value('#speed') == '3', 'lost 8x speed'
+    assert c.stored() is None
+    c.again()
+    assert c.page.input_value('#speed') == '3', 'lost speed on the next visit'
+    c.page.click('#settings-link')
+    c.page.click('#reset')
+    c.page.click('#confirm-action')
+    c.page.wait_for_timeout(500)
+    c.again()
+    assert c.page.input_value('#speed') == '0' and c.note() is None
+
+
+@case
 def gone_for_good(browser, file, session, output):
     """Only localStorage is lost: Start New, a key, an ordinary close, and nothing is asked"""
     c = with_session(browser, file, session)
