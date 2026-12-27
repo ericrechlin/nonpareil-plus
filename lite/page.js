@@ -173,21 +173,25 @@ function sizeFace(width, height, scale) {
 function placeHeaderControl() {
   const face = canvas.getBoundingClientRect(), area = viewport.getBoundingClientRect();
   const scaleX = engine._lite_width() / face.width, scaleY = engine._lite_height() / face.height;
-  for (const size of [40, 32, 24]) {
-    for (const [x, y] of [[area.left, area.top], [area.right - size, area.top],
-                          [area.left, area.bottom - size], [area.right - size, area.bottom - size]]) {
+  // Fit the restore arrow into a clear corner of the finished face.
+  for (const size of [40, 32, 24, 16, 12]) {
+    const width = Math.max(24, size);
+    for (const [x, y] of [[area.left, area.top], [area.right - width, area.top],
+                          [area.left, area.bottom - size], [area.right - width, area.bottom - size]]) {
       const left = Math.floor((x - face.left) * scaleX);
       const top = Math.floor((y - face.top) * scaleY);
-      const right = Math.ceil((x + size - face.left) * scaleX);
+      const right = Math.ceil((x + width - face.left) * scaleX);
       const bottom = Math.ceil((y + size - face.top) * scaleY);
       if (!engine._lite_corner_clear(left, top, right - left, bottom - top)) continue;
       expandHeader.style.left = x + "px";
       expandHeader.style.top = y + "px";
       expandHeader.style.setProperty("--expand-size", size + "px");
-      return true;
+      return;
     }
   }
-  return false;
+  expandHeader.style.left = area.left + "px";
+  expandHeader.style.top = area.top + "px";
+  expandHeader.style.setProperty("--expand-size", "12px");
 }
 
 function cacheFaceShadow() {
@@ -211,13 +215,8 @@ function cacheFaceShadow() {
 function fit() {
   if (!ready) return;
   const width = engine._lite_design_width(), height = engine._lite_design_height();
-  const {availableWidth, scale} = faceFit(width, height, preferences.collapsed);
-  sizeFace(width, height, scale);
-  if (preferences.collapsed && !placeHeaderControl()) {
-    // Leave room at the corner of a tight fit whose controls reach all four corners.
-    sizeFace(width, height, Math.min(scale, Math.max(1, availableWidth - 50) / width));
-    placeHeaderControl();
-  }
+  sizeFace(width, height, faceFit(width, height));
+  if (preferences.collapsed) placeHeaderControl();
   draw(true);
   cacheFaceShadow();
 }

@@ -40,7 +40,7 @@
     content: ""; width: 0; height: 0; border-inline: 4px solid transparent;
     border-bottom: 5px solid currentColor }
   #expand-header { position: fixed; z-index: 3; padding: 0; min-height: 0; color: #dedede;
-    width: var(--expand-size, 36px); height: var(--expand-size, 36px) }
+    width: max(24px, var(--expand-size, 36px)); height: var(--expand-size, 36px) }
   #expand-header::before { transform: rotate(180deg); filter: drop-shadow(0 1px 1px #000) }
   .toolbar #theme svg { display: none }
   .toolbar #theme svg[data-icon="auto"],
@@ -56,6 +56,11 @@
   }
   @media (max-width: 335px) {
     header:has(#on-top:not([hidden])) strong { display: none }
+  }
+  @media (display-mode: picture-in-picture) and (max-height: 240px) {
+    header { max-height: 50dvh; overflow: auto; scrollbar-width: thin; padding-block: 0 }
+    header strong { display: none }
+    .toolbar { min-width: 0 }
   }
   button, select, input, textarea { font: inherit }
   button { padding: .2rem .5rem }

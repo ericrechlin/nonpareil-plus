@@ -576,8 +576,12 @@ def check_views(page, model, output, size, dimension):
     assert restore.evaluate("el => el === document.activeElement && el.offsetWidth >= 24")
     assert page.locator("header").bounding_box() is None
     assert page.locator("main").bounding_box()["y"] == 0
+    folded = page.locator("#face").bounding_box()
+    for side in ("width", "height"):
+        assert folded[side] >= box[side], (box, folded)
     capture(page, output, model, size, "collapsed")
     restore.press("Space")
+    assert page.locator("#face").bounding_box() == box
     assert page.locator("#collapse-header").evaluate("el => el === document.activeElement")
     assert page.locator("#stack-link").is_visible() == (model != "10")
     if model != "10":

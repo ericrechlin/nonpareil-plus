@@ -59,6 +59,9 @@ header {
 }
 header .actions, header .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; min-height: 2rem; }
 header .toolbar { gap: .15rem; margin-left: auto; justify-content: flex-end; flex: 1 1 0; min-width: 14rem; }
+@media (display-mode: picture-in-picture) and (max-height: 240px) {
+  header { max-height: 50dvh; overflow: auto; scrollbar-width: thin; padding-block: 0; }
+}
 .toolbar-button, #collapse-header, #expand-header {
   display: inline-grid; place-items: center; flex: none; width: 2rem; min-height: 2rem; padding: 0;
   color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: .35rem;
@@ -75,7 +78,7 @@ header button:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--t
 #collapse-header::before, #expand-header::before {
   content: ""; width: 0; height: 0; border-inline: 4px solid transparent; border-bottom: 5px solid currentColor;
 }
-#expand-header { position: fixed; top: 4px; left: 4px; z-index: 3; }
+#expand-header { position: fixed; top: 4px; left: 4px; z-index: 3; height: 2rem; min-height: 0; }
 #expand-header::before { transform: rotate(180deg); }
 .toolbar #theme svg { display: none; }
 .toolbar #theme svg[data-icon="auto"],
