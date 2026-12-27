@@ -8,12 +8,12 @@ import re
 TABLE = Path(__file__).resolve().parents[1] / "native/hp41_constants.inc"
 GROUPS = {
     "Physical constants": {"CODATA22"},
-    "Unit conversions": {"SP811", "UK1985", "CFR27"},
+    "Unit conversions": {"SP811", "UK1985", "CFR27", "UK1985_CODATA22_SP811"},
     "Mathematical constants": {"DLMF", "SQRT", "LOG"},
     "Atomic weights": {"CIAAW24", "ABRIDGED24"},
 }
 NUMBER = r"(-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:E-?[0-9]{1,2})?)"
-VALUE = re.compile(r'VALUE\(([A-Z0-9]+), "([^"\t]+)", "([^"\t]+)", ' + NUMBER + ', ' + NUMBER + r'\)')
+VALUE = re.compile(r'VALUE\(([A-Z0-9_]+), "([^"\t]+)", "([^"\t]+)", ' + NUMBER + ', ' + NUMBER + r'\)')
 
 
 def check():

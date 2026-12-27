@@ -249,7 +249,7 @@ static void constants(np_app *a) {
     }
     line = end + 1;
   }
-  CHECK(count == 148);
+  CHECK(count == 150);
   free(rows);
   rows = np_wand_tree(a, "hydrogen");
   CHECK(rows && strstr(rows, "Hydrogen (H)\t1.0080 unitless (conventional)") && !strstr(rows, "Helium"));

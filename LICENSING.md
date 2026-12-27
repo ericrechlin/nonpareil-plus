@@ -116,6 +116,22 @@ back-label drawings (free for anyone to use for documenting HP calculators), and
 the HPprinter font (from teenix.org). Hewlett-Packard's HP
 Simplified typeface is not redistributed (`tools/source_policy.py`).
 
+## HP-41 Wand constants
+
+Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024
+© CIAAW 2024 ([standard](https://ciaaw.org/atomic-weights.htm) and
+[abridged](https://ciaaw.org/abridged-atomic-weights.htm) values, IUPAC).
+The source of the pound definition is Schedule 1 of the UK Weights and
+Measures Act 1985. Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+Physical constants follow the [2022 CODATA adjustment](https://doi.org/10.1063/5.0279860)
+as published by NIST. Conversion factors and mathematical constants use
+NIST SP 811 Appendix B.8, 27 CFR §19.1, NIST DLMF §3.12 and the definitions
+in [HP-41 card reader and wand](doc/native/v41-card-wand.md). The keyboard
+uses selected values rounded for the calculator. The downloaded reference
+tables are separate from the program and its packages.
+
 ## Calculator firmware
 
 The calculator firmware (ROM images in `ncd/`, `roms/` and the module files)

@@ -476,7 +476,7 @@ int main(int argc, char **argv) {
      versionName). */
   {
     CHECK(NP_VERSION_NAME[0] >= '0' && NP_VERSION_NAME[0] <= '9');
-    char about[512];
+    char about[1024];
     np_about_text(about, sizeof about, "Native Win32 frontend; original Nonpareil KML\n");
     CHECK(strstr(about, NP_VERSION_NAME) == about + strlen("Nonpareil+ "));
     CHECK(strstr(about, "Eric Smith"));
@@ -484,7 +484,8 @@ int main(int argc, char **argv) {
     CHECK(strstr(about, NP_VERSION_NAME) == about + strlen("Nonpareil+ "));
     /* The Windows About text contains the release and credits. */
     char win[1024];
-    np_about_windows(win, sizeof win);
+    CHECK(np_about_windows(win, sizeof win) < sizeof win);
+    CHECK(strstr(win, "CIAAW 2024") && strstr(win, "Open Government Licence v3.0"));
     CHECK(strstr(win, NP_VERSION_NAME) == win + strlen("Nonpareil+ "));
     CHECK(strstr(win, "\n\nAn emulator for pre-Saturn HP calculators.  Microcode-level "
           "calculator simulator copyright 1995-2025 "

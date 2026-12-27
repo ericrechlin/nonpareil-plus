@@ -91,7 +91,7 @@ def math_values(folder):
     return {"DLMF": result, "SQRT": roots, "LOG": logs}
 
 
-def factors(folder):
+def factors(folder, gravity):
     # SP 811 B.8 prints exact factors in bold. Do not use its rounded
     # seven-digit entries for the pound, ounce or US gallon.
     exact = {}
@@ -114,19 +114,21 @@ def factors(folder):
         "Day": ("day (d)", "second (s)"),
     }
     si = {name: D(exact[key]) for name, key in names.items()}
+    si["Foot per second"] = D(exact["foot per second (ft/s)", "meter per second (m/s)"]) * si["Hour"] / 1000
     uk = plain((folder / "weights.xml").read_text(encoding="utf-8")).replace(" ", "")
     pound = D(re.search(r"POUND[^0-9]{0,12}([0-9.]+)kilogram", uk)[1])
     assert "1/16pound" in uk
     us = plain((folder / "gallon.xml").read_text(encoding="utf-8"))
     inches = D(re.search(r"Gallon or wine gallon.*?([0-9]+) cubic inches", us)[1])
     return {"SP811": si, "UK1985": {"Pound": pound, "Ounce": pound*1000/16},
+            "UK1985_CODATA22_SP811": {"Pound-force per square inch": guard(pound*gravity/(si["Inch"]/100)**2)},
             "CFR27": {"US liquid gallon": inches*si["Inch"]**3/1000}}
 
 
 def check(folder):
     tables = math_values(folder)
     constants = physical(folder, tables["DLMF"]["Pi"])
-    tables.update(factors(folder))
+    tables.update(factors(folder, D(constants["standard acceleration of gravity"][0])))
     atoms = atomic(folder)
     counts = Counter()
     for row in TABLE.read_text(encoding="utf-8").splitlines():

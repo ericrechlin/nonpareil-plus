@@ -39,9 +39,18 @@ The unit 1 means a dimensionless quantity, shown as “unitless”.
 
 Each row of `native/hp41_constants.inc` gives the source, name, unit,
 reference value and number scanned. Decimal rounding is to nearest,
-with ties away from zero. The unit conversions retain the exact source
-factor in the reference column, even when the last digit cannot fit in X.
+with ties away from zero. The unit conversions use exact definitions,
+even when the last digit cannot fit in X. The psi conversion is a
+nonterminating decimal.
 The HP-41 precision says nothing about measurement uncertainty.
+
+Standard gravity g, the gravitational constant G, the molar gas constant R
+and standard atmosphere (atm) are listed by name. The labels use nmi for
+nautical mile (no agreed international symbol), mph for mi/h, cal_th for
+the thermochemical calorie, kW h for kilowatt hour and deg for degrees (°).
+Multiply by 1.09728 to convert ft/s to km/h. The Pa/psi factor
+(UK1985_CODATA22_SP811) is 0.45359237 × 9.80665 / 0.0254², using
+the avoirdupois pound, standard gravity and the international inch.
 
 | Source | Primary table and local filename |
 | --- | --- |
@@ -53,10 +62,15 @@ The HP-41 precision says nothing about measurement uncertainty.
 | CIAAW24 | [IUPAC CIAAW, Standard Atomic Weights 2024](https://ciaaw.org/atomic-weights.htm) · `atomic-weights.html` |
 | ABRIDGED24 | [IUPAC CIAAW, Abridged Standard Atomic Weights 2024](https://ciaaw.org/abridged-atomic-weights.htm) · `abridged.html` |
 
+Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024
+© CIAAW 2024. Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
 The atomic weights cover all 84 elements with standard values in this
 edition. For each of the 14 published intervals the entry marked
-“conventional” uses the central value from the abridged table. Actual
-samples can differ. Other entries use the full table's single value.
+“conventional” uses the representative value from the abridged table.
+It can differ from the interval midpoint and from actual samples.
+Other entries use the full table's single value.
 
 For CODATA entries ending in an ellipsis the comparison script evaluates
 the defining equations using exact SI constants, checking the published
