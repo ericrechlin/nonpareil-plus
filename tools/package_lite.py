@@ -27,8 +27,10 @@ Calculator simulators as single web pages. Each .html file is one calculator
 and works on its own, offline: save the one you want and open it in a browser.
 index.html lists them all and links to the files beside it.
 
-A browser keeps the calculator for the file you opened. To keep a copy, use
-Settings, Save State As. If your saved calculator cannot be read, try Reload.
+If local storage is available, your browser keeps your session when you use
+the same file path and browser profile.
+To keep a copy, use Settings, Save State As.
+If your saved calculator cannot be read, try Reload.
 If it becomes readable after Start New, choose Open It to continue, or Save It
 as a File to download it first.
 

@@ -40,8 +40,8 @@ Paper rolls and cards are retained in the browser session.
 The HP-41C also offers the single and Quad Memory Modules.
 The HP-41 series offers built-in application pacs and other ROMs through
 **Modules**, which also accepts .MOD files. Keep the corresponding .MOD file for any exported state that uses
-an uploaded module. The browser saves the session for the current file path
-when Local Storage is available. To keep a copy, use
+an uploaded module. If local storage is available, your browser keeps your
+session when you use the same file path and browser profile. To keep a copy, use
 **Settings → Save State As**; **Settings → Open State** reads it.
 Now and then Chrome shows a page opened from a file an empty Local Storage. The
 page then loads itself again once, and if that does not help, it asks. Try Reload

@@ -70,9 +70,11 @@ The HP-75C is ported from J-F Garnier's Emu75. What you type on the PC
 keyboard goes to it as text, and PC keys stand for its other keys (F1 to F11,
 the arrows, Shift and Ctrl held for SHIFT and CTL, Caps Lock for its LOCK).
 On Windows, Linux and macOS, F12 held runs it at 16× speed, as on every model.
-Its clock is set from the computer's at a cold start. **View → Variant →
-Large Screen** adds an HP-IL video interface whose 80-column screen fills the
-display, as in Emu71+. Emu75's HP-IL drive, printer and DOSLINK are on its
+Its clock is set from the computer's at a cold start. **Large Screen** adds
+an HP-IL video interface whose 80-column screen fills the display, as in Emu71+.
+On Windows, choose **View → Variant → Large Screen**.
+On the web, choose **Appearance → Variant → Large Screen**.
+Emu75's HP-IL drive, printer and DOSLINK are on its
 loop, and HP-75 Modules holds the Math and I/O ROMs, other ROM images, the
 8 KB memory module and the Expansion Pod. Its Program Library has the
 Users' Library Solutions books Math I, Math II, Math III, Statistics, Test
@@ -111,9 +113,9 @@ display scaling, and more at higher scaling: 900 at 150%. The HP-01 watch is
 half that, 300. **View → Zoom** offers 0.5×, 0.75× and 1×, then every 0.5× up
 to the largest size that fits the monitor (5.5× for a Voyager on a 4K monitor
 at 100%), and always up to 3×, graying any size whose window would not fit the
-screen. The web's zoom menu does the same for the screen it is on. **Zoom In** (Ctrl+=) and **Zoom
-Out** (Ctrl+-) at the top of that menu go to the next size up or down, from
-any size. A calculator opens at the largest size
+screen. **Zoom In** (Ctrl+=) and **Zoom Out** (Ctrl+-) at the top of the
+menu take you to the next size up or down.
+A calculator opens at the largest size
 of at least 1× that keeps it no taller than half the screen: 1.8× on a 4K
 screen at 100%. Where 1× is already taller than that, it opens at 1×, or at the
 largest size that fits if 1× does not. **Default Zoom** (Ctrl+0) returns to that
@@ -121,6 +123,9 @@ size. A size you choose or drag to is remembered for that model and face. On
 the Photo and Classic faceplates, 1× is the photograph's own pixels. With the
 title and menu bars hidden, dragging an edge snaps those faceplates to 0.5× and
 to 1×, 1.5×, 2× and so on; the other faces take any size.
+
+On the web, **Zoom** defaults to **Fit**. The menu offers the same steps
+through at least 3×. You can choose a size larger than the screen.
 
 On Windows, Linux and macOS, **View → Keep Proportions** is on by default.
 Your choice in 1.0 still applies. On a Default face, hold Ctrl while dragging
@@ -136,13 +141,14 @@ the wordmark and the margins are left out, with the same margin left and
 right. A printing desktop keeps the lower half of its paper, where new lines
 appear, and a portrait Woodstock keeps room under its keys for a Panamatik
 board's name. It is off at first and remembered for each model.
-On Windows it is **View → Compact Mode**, on Android **View → Preferences →
-Compact mode**, and on the web the **Compact mode** checkbox after the skin
-menu and Rotate. On Windows the keys keep their size and the window shrinks
-around them, and the zoom sizes keep meaning the same key size. On the HP-01
-watch it shows the crystal alone, without the band or the case. The Photo
-and Classic faceplates have no compact view, so the setting is grayed out
-there.
+On the HP-01 watch it shows the crystal alone, without the band or the case.
+
+On Windows, choose **View → Compact Mode**. The window shrinks around the
+keys, which keep their size at each zoom level.
+On Android, choose **View → Preferences → Compact mode**.
+Both gray out this option on Photo and Classic faceplates.
+On the web, open **Appearance** and check **Compact**. This option is
+hidden on Photo and Classic faceplates.
 
 **Show Keyboard Mappings** works on vector faces with keys, including the
 Default face. Each calculator key shows the computer key that presses it
@@ -166,9 +172,12 @@ the card stays in the window while you load others from the same program. Loadin
 from another program or choosing Remove Card takes it away. Use the
 Program Library for loadable program listings, or the HP-41 Modules menu for
 HP-41 application pacs; its **Browse Modules…** opens the HP-41
-Modules Browser, which describes every bundled module. The keyboard overlays under **View → Overlay**, for
-the HP-41 and the HP-15C, are files in the `overlays` folder beside
-`nonpareil.exe` or `index.html`: edit one, or add your own and list it in
+Modules Browser, which describes every bundled module.
+
+The HP-41 and HP-15C have keyboard overlays. On Windows, choose
+**View → Overlay**. On the web, select the **Adaptive** faceplate and
+open **Overlay** on the toolbar. The files are in the `overlays` folder beside
+`nonpareil.exe` or `index.html`. Edit one, or add your own and list it in
 `overlays/overlays.xml`. [overlays/README.md](nui/overlays/README.md)
 describes the format (the folder is `nui/overlays` in the source).
 
@@ -218,9 +227,12 @@ If you use your own firmware, open the state on a desktop with that same
 firmware installed under its original file name. Printed paper is a file
 of its own and does not travel in the state file.
 
-To recover a calculator after opening another state, look in **Open state**
-on Android or in the browser. It lists backups for the current model,
-including up to five from opening state files.
+To recover a calculator after opening a state file, look for a backup
+of the current model. On Android, **Open state** lists up to five backups
+from opening files. On the web, use **Open state**.
+It keeps the five backups most recently made or opened, plus any others
+made or opened within 24 hours of the latest.
+
 On the desktop, use **File → Open State** and look for the model and date.
 Automatic saves are on unless **Auto Save On Exit** and **Auto Save Files**
 are both off. A new calculator that nobody used is not saved.
@@ -260,8 +272,10 @@ traverse. The reading stays fixed while paused.
 
 Every calculator opens on its vector face, measured from Eric Rechlin’s Real
 Calcs photographs. Some faces have variants, such as the HP-35’s four versions
-or DM Style on the Voyagers: choose them under **View → Variant** (on Android
-**Calculator → Variant**, on the web **Variant**).
+or DM Style on the Voyagers. On Windows, choose **View → Variant**.
+On Android, choose **Calculator → Variant**.
+On the web, choose **Adaptive** under **Appearance → Faceplate**, then
+pick a built-in **Variant**.
 
 Faceplate pacs add more appearances. Classic Nonpareil adds 18 appearances from Nonpareil 0.78 and 13 from Eric Smith’s
 upstream repository. Photo adds 37 photographed faces courtesy of Eric Rechlin.
@@ -281,7 +295,7 @@ firmware. If a saved skin is removed, the bundled face opens on the next launch.
 The web distribution’s `serve.py` discovers installed pacs. On static hosts,
 Classic and Photo are discovered directly on reload. For other pacs, run
 `python3 serve.py --index-pacs` after installing or removing them and publish
-the updated catalog. Open `?debug=pacs` to list discovered pacs in About. Choose **Default** to select a built-in **Variant**.
+the updated catalog. Open `?debug=pacs` to list discovered pacs in About.
 Windows remembers the window scale for each calculator and skin pack. At 1×
 on Windows and web, a bitmap pac uses one screen pixel per image pixel.
 Pac authors can find the manifest and build instructions in the source tree’s
@@ -318,11 +332,13 @@ Open and Save dialogs use the appearance supplied by the installed Windows
 theme. Windows high contrast takes precedence. Older systems and Wine use
 their available native controls when dark theme parts are missing.
 
-The web frontend follows the browser’s color-scheme preference for its
-header, tool panels, dialogs and form controls. Its light setting retains
-the original charcoal palette. On Android, the menu drawer and Material
-dialogs follow the system night setting. Tool content shared by a dialog
-and the side pane uses the same colors in both places.
+By default, the web page follows the browser’s color scheme for the header,
+tool panels, dialogs and form controls. Light mode uses cream backgrounds
+and dark text.
+
+On Android, the menu drawer and Material dialogs follow the system night
+setting. Tool content shared by a dialog and the side pane uses the same
+colors in both places.
 
 Calculator faces, displays, back labels, magnetic cards and printed paper
 keep their original colors in either mode. They depict the calculator and
