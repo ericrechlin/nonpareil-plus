@@ -773,6 +773,7 @@ void MainWindow::changeEvent(QEvent *e) {
     const bool large = isMaximized() || isFullScreen();
     const bool wasLarge = static_cast<QWindowStateChangeEvent *>(e)->oldState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
     npq_app *a = face_->app();
+    if (large) largeSize_ = size();
     if (large && !wasLarge && a) {
       normalShown_ = npq_shown_orientation(a);
       if (normalSize_.isEmpty()) normalSize_ = settled_;
@@ -2130,6 +2131,7 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
     std::fprintf(stderr, "NPQ_DEBUG_RESIZE: resize %dx%d -> %dx%d, platform '%s', %s%s\n", e->oldSize().width(), e->oldSize().height(),
                  e->size().width(), e->size().height(), qPrintable(QGuiApplication::platformName()), fitting_ ? "(set by the snap) " : "",
                  debugResize() > 1 ? "(snap off)" : "");
+  if (isMaximized() || isFullScreen()) largeSize_ = e->size();
   if (debugResize() > 1) return;
   if (fitting_ || !face_->app() || isMaximized() || isFullScreen()) return;
   if (!settled_.isValid()) settled_ = e->oldSize().isValid() ? e->oldSize() : e->size();
@@ -2182,6 +2184,8 @@ void MainWindow::snapToProportions(bool resizing) {
       settled_ = normal;
       return;
     }
+    // Restored, but still as large: the size comes later, and the snap then follows it, or the desktop keeps the window so.
+    if (!x && !resizing && size() == largeSize_ && size() != normal) return;
   }
   if (resizing && x) {
     dragged_ = true;
