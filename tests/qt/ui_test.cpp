@@ -967,7 +967,7 @@ static void checkPaperQuestion(const QString &root) {
 static bool dropFiles(npq::MainWindow &w, const QList<QUrl> &urls) {
   QMimeData data;
   data.setUrls(urls);
-  QDragEnterEvent enter(QPoint(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+  QDragEnterEvent enter(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
   QApplication::sendEvent(&w, &enter);
   if (!enter.isAccepted()) return false;
   QDropEvent drop(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
