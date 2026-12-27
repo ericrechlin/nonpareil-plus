@@ -330,11 +330,12 @@ public class ActivitySessionTest {
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
             assertTrue(panel.entry.getHeight() >= a.dp(48));
-            assertTrue(panel.list.getHeight() >= a.dp(48));
+            assertTrue("Pane " + w + " x " + h + ", list " + panel.list.getHeight(),
+                    panel.list.getHeight() >= a.dp(48));
             assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
-            ViewGroup buttons = (ViewGroup) panel.getChildAt(2);
-            View compact = panel.getChildAt(3);
-            if (size[0] == 180) {
+            ViewGroup buttons = panel.buttons;
+            View compact = panel.compact;
+            if (size[0] == 180 || size[1] == 240) {
                 assertEquals(View.GONE, buttons.getVisibility());
                 assertEquals(View.VISIBLE, compact.getVisibility());
                 assertTrue(compact.getHeight() >= a.dp(48));

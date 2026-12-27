@@ -26,8 +26,9 @@ final class WandPanel extends LinearLayout {
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final TextView status, display;
-    private final LinearLayout buttons;
-    private final Button compact;
+    private final LinearLayout search;
+    final LinearLayout buttons;
+    final Button compact;
     final EditText entry;
     final ListView list;
     private String catalog = "";
@@ -43,6 +44,7 @@ final class WandPanel extends LinearLayout {
         display.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         display.setTextColor(owner.getColor(R.color.tool_text));
         display.setTextSize(18);
+        display.setSingleLine();
         addView(display);
         entry = new EditText(owner);
         entry.setSingleLine();
@@ -59,12 +61,14 @@ final class WandPanel extends LinearLayout {
                 refresh();
             }
         });
-        addView(entry);
+        search = new LinearLayout(owner);
+        search.addView(entry, new LayoutParams(-1, owner.dp(48)));
+        addView(search);
         buttons = new LinearLayout(owner);
         button(buttons, "Scan number", "number");
         button(buttons, "Scan text", "text");
         button(buttons, "Append text", "append");
-        addView(buttons);
+        addView(buttons, new LayoutParams(-1, owner.dp(52)));
         // A portrait phone's side pane can be less than 180 dp wide.
         compact = new Button(owner);
         compact.setText("Scan as…");
@@ -78,8 +82,9 @@ final class WandPanel extends LinearLayout {
             }
             popup.show();
         });
-        addView(compact);
+        search.addView(compact, new LayoutParams(-1, owner.dp(48)));
         status = new TextView(owner);
+        status.setMaxLines(2);
         status.setTextColor(owner.getColor(R.color.tool_secondary));
         status.setText("Tap a key or function to scan it.");
         status.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -98,9 +103,18 @@ final class WandPanel extends LinearLayout {
     }
 
     @Override protected void onMeasure(int width, int height) {
-        boolean narrow = MeasureSpec.getSize(width) < activity.dp(280);
-        buttons.setVisibility(narrow ? GONE : VISIBLE);
-        compact.setVisibility(narrow ? VISIBLE : GONE);
+        int w = MeasureSpec.getSize(width);
+        boolean shortPane = MeasureSpec.getSize(height) < activity.dp(280);
+        boolean menu = w < activity.dp(280) || shortPane;
+        buttons.setVisibility(menu ? GONE : VISIBLE);
+        compact.setVisibility(menu ? VISIBLE : GONE);
+        // Leave room for the list above the keyboard and in landscape.
+        boolean inline = shortPane && w >= activity.dp(220);
+        search.setOrientation(inline ? HORIZONTAL : VERTICAL);
+        LayoutParams field = (LayoutParams) entry.getLayoutParams();
+        field.width = inline ? 0 : LayoutParams.MATCH_PARENT;
+        field.weight = inline ? 1 : 0;
+        compact.getLayoutParams().width = inline ? activity.dp(100) : LayoutParams.MATCH_PARENT;
         super.onMeasure(width, height);
     }
 
@@ -167,7 +181,7 @@ final class WandPanel extends LinearLayout {
             view.setGravity(Gravity.CENTER_VERTICAL);
             view.setTextSize(15);
             int y = activity.dp(10);
-            boolean narrow = compact.getVisibility() == VISIBLE;
+            boolean narrow = parent.getWidth() < activity.dp(280);
             int indent = narrow ? 7 : 14;
             view.setPadding(activity.dp(4 + indent * Integer.parseInt(row[0])), y, activity.dp(4), y);
             view.setTextColor(activity.getColor(R.color.tool_text));
