@@ -963,7 +963,7 @@ function sessionNotKept(id) {
   if (id === '75c' && hp75Refused) return note(HP75_NO_SAVE);
   note((readPreference(SESSION_KEY + id) !== sessionBase(id) ? 'Another tab saved this calculator, so this tab does not. ' :
     'The browser could not keep this session. ') + 'Use Save state as to keep a copy.' +
-    (id === '75c' ? ' Download any changed discs too.' : ''));
+    (id === '75c' ? ' Download any changed discs and DOSLINK output too.' : ''));
 }
 
 /* A state as it is stored: with the files of the modules the user gave. */
@@ -1684,7 +1684,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) keepP
  * image by name in IndexedDB ('nonpareil-hp75', store 'files', HDRIVE1.DAT the first
  * drive's from the start); the HP-75 uses copies in /hp75, read back before the
  * first HP-75 opens and written as soon as the HP-75 pauses its writing and when the
- * page is hidden or closed. DOSLINK's input is kept too; its output lives in the session, to download.
+ * page is hidden or closed. DOSLINK's input is kept too. Its output travels with the saved calculator.
  * The choices are kept in localStorage. */
 const HP75_DIR = '/hp75', HP75_DOS_IN = HP75_DIR + '/doslink/EMU_IN.DAT', HP75_DOS_OUT = HP75_DIR + '/doslink/EMU_OUT.DAT';
 const HP75_HPIL_KEY = 'nonpareil-hp75-hpil', HP75_DOS_IN_KEY = '#doslink-in';
@@ -1778,6 +1778,8 @@ function keepHp75Pair(key, previous, session) {
   // A retry after a model switch still needs the drives. The printer lock
   // now belongs to a different calculator and says nothing about them.
   if (hp75RecoveryBlocked || hp75Refused) throw new Error('Disc unavailable');
+  if (M.FS.analyzePath(HP75_DOS_OUT).exists)
+    session = asciiJson({...JSON.parse(session), dosOut: sessionBase64(M.FS.readFile(HP75_DOS_OUT))});
   let copy = '';
   const changes = hp75DiscChanges();
   if (changes.length) {
@@ -1970,7 +1972,7 @@ async function applyHp75Hpil(emptied) {
   const ro = (h.readOnly[0] ? 1 : 0) | (h.readOnly[1] ? 2 : 0);
   const disc = h.disc.map((name, i) => devices & bits[i] && name ? hp75ImagePath(name) : '');
   const set = (one, two) => withStr(one, d1 => withStr(two, d2 =>
-    withStr(h.dosIn ? HP75_DOS_IN : '', dosIn => withStr(devices & HP75_DOSLINK ? HP75_DOS_OUT : '', dosOut =>
+    withStr(h.dosIn ? HP75_DOS_IN : '', dosIn => withStr(HP75_DOS_OUT, dosOut =>
       cCall('hp75_hpil_set', devices, ro, d1, d2, dosIn, dosOut)))));
   /* Another image under the name of the one in the drive is a new medium only after an empty drive. */
   if (emptied >= 0) set(...disc.map((path, i) => i === emptied ? '' : path));
@@ -1994,6 +1996,10 @@ async function restoreHp75Disc() {
   } catch (e) { /* the defaults */ }
   try { M.FS.mkdir(HP75_DIR); } catch (e) { /* exists */ }
   try { M.FS.mkdir(HP75_DIR + '/doslink'); } catch (e) { /* exists */ }
+  try {
+    const output = JSON.parse(sessionBase('75c'))?.dosOut;
+    if (output !== undefined) M.FS.writeFile(HP75_DOS_OUT, sessionBytes(output));
+  } catch (e) { blockedSessions.add('75c'); }
   try {
     const input = await hp75StoreGet(HP75_DOS_IN_KEY);
     // Version 1.0 kept just the bytes and used the name in the settings.

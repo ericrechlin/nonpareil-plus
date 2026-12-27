@@ -709,6 +709,8 @@ void hp75_ilper_doslink_init(hp75_ilper *d)
    the next display update. A new transfer starts with a clean status. */
 static void doslink_close_output(hp75_ilper *d)
 {
+  if (d->fpcout)
+    d->resume_output = true;
   if (d->fpcout && fclose(d->fpcout) != 0 && !d->status) {
     d->output_error = true;
     d->status = 29;
@@ -717,10 +719,21 @@ static void doslink_close_output(hp75_ilper *d)
   d->fpcout = NULL;
 }
 
+static void doslink_reset_output(hp75_ilper *d)
+{
+  d->resume_output = false;
+  d->output_size = d->output_sum = 0;
+}
+
 /* CDosLinkDev::SetOutFile */
 void hp75_ilper_set_out_file(hp75_ilper *d, const char *path)
 {
-  doslink_close_output(d);
+  /* The host supplies the first path after loading the device. Choosing
+     another file later starts a fresh transfer. */
+  if (!d->resume_output || d->out_path[0]) {
+    doslink_close_output(d);
+    doslink_reset_output(d);
+  }
   snprintf(d->out_path, sizeof d->out_path, "%s", path ? path : "");
 }
 
@@ -734,8 +747,9 @@ void hp75_ilper_set_in_file(hp75_ilper *d, const char *path)
   snprintf(d->in_path, sizeof d->in_path, "%s", path ? path : "");
 }
 
-/* CDosLinkDev::ClearDevice: close the DOS input and output files */
-static void doslink_clear_device(hp75_ilper *d)
+/* A file held by another window takes DOSLINK off the loop. Keep the
+   output check for the next time the same file becomes available. */
+void hp75_ilper_doslink_pause(hp75_ilper *d)
 {
   if (d->fpcin != NULL) {
     fclose(d->fpcin);
@@ -744,16 +758,49 @@ static void doslink_clear_device(hp75_ilper *d)
   doslink_close_output(d);
 }
 
+/* CDosLinkDev::ClearDevice: start the next transfer from the beginning. */
+static void doslink_clear_device(hp75_ilper *d)
+{
+  hp75_ilper_doslink_pause(d);
+  doslink_reset_output(d);
+}
+
+/* A saved calculator can be older than its file. Never replace or add to
+   a different printout. In 1.0 the saved length was always zero. */
+static FILE *doslink_resume(const hp75_ilper *d)
+{
+  FILE *f = fopen(d->out_path, d->output_size ? "r+b" : "a+b");
+  if (!f) return NULL;
+  long size;
+  if (!fseek(f, 0, SEEK_END) && (size = ftell(f)) >= 0 && (unsigned long)size == d->output_size &&
+      !fseek(f, 0, SEEK_SET)) {
+    uint32_t sum = 0, count = 0;
+    int ch;
+    while (count < d->output_size && (ch = fgetc(f)) != EOF) {
+      sum = (sum ^ (uint8_t)ch) * 0x01000193u;
+      count++;
+    }
+    if (count == d->output_size && sum == d->output_sum && !fseek(f, 0, SEEK_END))
+      return f;
+  }
+  fclose(f);
+  return NULL;
+}
+
 /* CDosLinkDev::InData: write an incoming character to the DOS file */
 static void doslink_in_data(hp75_ilper *d, uint16_t frame)
 {
   if (d->status) /* never restart with just the tail of a failed transfer */
     return;
   if (!d->fpcout && d->out_path[0])
-    d->fpcout = fopen(d->out_path, "wb");
-  if (!d->fpcout || fputc(frame & 255, d->fpcout) == EOF || fflush(d->fpcout) != 0) {
+    d->fpcout = d->resume_output ? doslink_resume(d) : fopen(d->out_path, "wb");
+  if (!d->fpcout || d->output_size == UINT32_MAX || fputc(frame & 255, d->fpcout) == EOF || fflush(d->fpcout) != 0) {
     d->status = 29; /* cannot write */
     d->output_error = true;
+  } else {
+    d->resume_output = false;
+    d->output_size++;
+    d->output_sum = (d->output_sum ^ (uint8_t)frame) * 0x01000193u;
   }
 }
 
@@ -819,6 +866,11 @@ void hp75_ilper_save(const hp75_ilper *d, uint8_t out[HP75_ILPER_STATE_BYTES], b
       p[4] = 2;
   }
   p = out + 4 + 24;
+  if (d->kind == HP75_ILPER_DOSLINK) { /* DOSLINK has no sector buffers. */
+    set_dword(p, d->output_size);
+    set_dword(p + 4, d->output_sum);
+    return;
+  }
   memcpy(p, d->buf0, 256);
   memcpy(p + 256, d->buf1, 256);
 }
@@ -844,7 +896,11 @@ bool hp75_ilper_load(hp75_ilper *d, const uint8_t in[HP75_ILPER_STATE_BYTES])
   d->lost = false;
   memcpy(d->buf0, in + 4 + 24, 256);
   memcpy(d->buf1, in + 4 + 24 + 256, 256);
-  if (d->kind == HP75_ILPER_DOSLINK)
+  if (d->kind == HP75_ILPER_DOSLINK) {
     doslink_clear_device(d);
+    d->output_size = get_dword(d->buf0);
+    d->output_sum = get_dword(d->buf0 + 4);
+    d->resume_output = true;
+  }
   return true;
 }

@@ -41,6 +41,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **HP-41 modules on the web.** Open a state in a different browser and the page asks for any missing module file by name.
 - **Web and Lite.** A running program is saved once a minute, even if an HP-41 alarm started it. The HP-97’s paper and files copied to an HP-75C disk are saved right away. The web app can recover the end of an interrupted disk write the next time you open it.
 - **HP-75C.** Closing the calculator during a file copy no longer risks losing the disk directory. The copy resumes if the disks haven’t changed. If you closed 1.0 during a copy or changed disks before reopening, **copy the file again** even if the HP-75C showed no error.
+- **HP-75C DOSLINK.** Reopening a saved calculator continues the output file where it left off. If the file has changed, DOSLINK warns you and leaves it alone.
 - **HP-75C printer.** Saving and reopening the calculator in the middle of a printed line keeps the characters already sent to the printer.
 - **HP-75C disks on the web.** A background save during a copy now keeps the calculator and the disk together, even while a tab is closing.
 - **HP-75C disks.** Leave HP-IL Devices open while copying a file. The file count updates when the copy finishes.

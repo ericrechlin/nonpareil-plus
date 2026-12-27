@@ -353,6 +353,17 @@ static void command(np_app *a, const char *text) {
   type(a, text);
   run(a, 1);
 }
+static pid_t hold_file(const char *path, int ready, int done) {
+  pid_t child = fork();
+  if (child == 0) {
+    np_claim *held = np_claim_file(path);
+    char c = held ? 'y' : 'n';
+    if (write(ready, &c, 1) != 1) _exit(2);
+    if (read(done, &c, 1) < 0) _exit(2);
+    _exit(0);
+  }
+  return child;
+}
 /* The HP-IL devices (doc/native/hp75.md) from BASIC: ASSIGN IO names
    them; HDRIVE1 takes INITIALIZE and a program copied out and back, and
    HDRIVE2, a new cassette image, a copy from HDRIVE1, but nothing once it
@@ -526,6 +537,21 @@ static void check_hpil_devices(np_app *a) {
   printf("output file [%s]\n", got);
   CHECK(!strcmp(got, "TO HOST\r\n"), "DOSLINK did not write the output file");
   CHECK(!np_hp75_doslink_error(a), "warning after successful PRINT");
+  char state[] = "/tmp/np-hp75-hpil-state-XXXXXX";
+  int fd = mkstemp(state);
+  if (fd >= 0) close(fd);
+  CHECK(np_state_save(a, state), "save DOSLINK output");
+  for (int pass = 0; pass < 2; pass++) {
+    CHECK(np_state_restore(a, state), "restore DOSLINK");
+    settle(a, 1);
+    command(a, "PRINT \"MORE\"\n");
+    CHECK(np_hp75_doslink_error(a) == (pass != 0), "expected a warning only with a newer output file");
+    f = fopen(out, "rb");
+    CHECK(f && fread(got, 1, sizeof got, f) == 15 && !memcmp(got, "TO HOST\r\nMORE\r\n", 15),
+          "lost or repeated DOSLINK output on pass %d", pass);
+    if (f) fclose(f);
+  }
+  np_hp75_doslink_clear(a);
   command(a, "PRINTER IS ':PR'\n");
   for (int pass = 0; pass < 2; pass++) {
     command(a, "ENTER ':DL' ; A$\n");
@@ -539,12 +565,8 @@ static void check_hpil_devices(np_app *a) {
   /* Save in the middle of a line, before its first carriage return. */
   hp75_ildev *printer = &capricorn_reg(a->sim)->printer;
   for (const char *c = "PART "; *c; c++) printer->print(printer->print_ref, *c);
-  char state[] = "/tmp/np-hp75-hpil-state-XXXXXX";
-  int fd = mkstemp(state);
-  if (fd >= 0) close(fd);
   CHECK(np_state_save(a, state), "state save");
   CHECK(np_state_restore(a, state), "state restore");
-  remove(state);
   settle(a, 1);
   lines = a->paper_lines;
   command(a, "PRINT \"RESTORED\"\n");
@@ -579,14 +601,7 @@ static void check_hpil_devices(np_app *a) {
   np_hp75_set_hpil(a, &none);  /* releases this HP-75's claims */
   CHECK(write(done[1], "x", 1) == 1, "pipe");
   waitpid(child, NULL, 0);
-  child = fork();
-  if (child == 0) {
-    np_claim *held = np_claim_file(disc);
-    c = held ? 'y' : 'n';
-    if (write(ready[1], &c, 1) != 1) _exit(2);
-    if (read(done[0], &c, 1) < 0) _exit(2);
-    _exit(0);
-  }
+  child = hold_file(disc, ready[1], done[0]);
   CHECK(read(ready[0], &c, 1) == 1 && c == 'y', "the other window could not claim a free disc image");
   CHECK(!np_hp75_new_image(disc, 0, err, sizeof err) && strstr(err, "in use"),
         "New image must respect the other window's claim: %s", err);
@@ -599,6 +614,36 @@ static void check_hpil_devices(np_app *a) {
   waitpid(child, NULL, 0);
   np_hp75_set_hpil(a, &h);
   CHECK(!np_hp75_hpil_refused(a), "the drive did not come back when the claim was free");
+  /* A refused output stays protected when a drive change retries the claim. */
+  hp75_ilper *dl = &capricorn_reg(a->sim)->doslink;
+  hp75_ilper_frame(dl, 0x49a);
+  hp75_ilper_frame(dl, 0x43d);
+  hp75_ilper_frame(dl, 'A');
+  hp75_ilper_frame(dl, 'B');
+  CHECK(np_state_save(a, state), "save DOSLINK after AB");
+  hp75_ilper_frame(dl, 'C');
+  np_hp75_set_hpil(a, &none);
+  child = hold_file(out, ready[1], done[0]);
+  CHECK(read(ready[0], &c, 1) == 1 && c == 'y', "the other window could not claim the output");
+  np_hp75_set_hpil(a, &h);
+  CHECK(np_state_restore(a, state) && np_hp75_hpil_refused(a) == NP_HP75_DOSLINK, "restore with DOSLINK refused");
+  remove(state);
+  CHECK(write(done[1], "x", 1) == 1, "pipe");
+  waitpid(child, NULL, 0);
+  np_hp75_hpil retry = h;
+  retry.read_only[0] = !retry.read_only[0];
+  np_hp75_set_hpil(a, &retry);
+  CHECK(!np_hp75_hpil_refused(a), "DOSLINK still refused");
+  dl = &capricorn_reg(a->sim)->doslink;
+  hp75_ilper_frame(dl, 'D');
+  f = fopen(out, "rb");
+  size_t bytes = f ? fread(got, 1, sizeof got, f) : 0;
+  if (f) fclose(f);
+  printf("DOSLINK after refusal: %.*s and status %u\n", (int)bytes, got, dl->status);
+  CHECK(bytes == 3 && !memcmp(got, "ABC", 3) && dl->status == 29 && np_hp75_doslink_error(a),
+        "expected ABC and status 29 after refusal, got %.*s and %u", (int)bytes, got, dl->status);
+  np_hp75_doslink_clear(a);
+  np_hp75_set_hpil(a, &h);
   close(ready[0]); close(ready[1]); close(done[0]); close(done[1]);
   /* The devices left the loop during the claim check. Give them their
      addresses again and confirm PRINT reaches the output before the collision. */

@@ -65,6 +65,8 @@ typedef struct {
   /* CDosLinkDev */
   char in_path[1024], out_path[1024]; /* m_strInFile, m_strOutFile */
   FILE *fpcin, *fpcout;
+  uint32_t output_size, output_sum;
+  bool resume_output;
   bool output_error; /* pending warning for the host, independent of SST */
 } hp75_ilper;
 
@@ -94,6 +96,8 @@ void hp75_ilper_doslink_init(hp75_ilper *d);
 /* CDosLinkDev::SetInFile and SetOutFile; NULL or "" for none */
 void hp75_ilper_set_in_file(hp75_ilper *d, const char *path);
 void hp75_ilper_set_out_file(hp75_ilper *d, const char *path);
+/* Take DOSLINK off the loop without forgetting the output already sent. */
+void hp75_ilper_doslink_pause(hp75_ilper *d);
 /* ClearDevice: DOSLINK closes its files (ILPer's "C" button) */
 void hp75_ilper_clear(hp75_ilper *d);
 /* CIldevBase::Device: a frame through the device, and the one it passes on */
