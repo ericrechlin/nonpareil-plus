@@ -86,8 +86,8 @@ JavaScript frontend.
 - Save/restore: states download as the same `.nst` XML the native
   frontends write, and restore validates before committing, so a bad
   upload leaves the running calculator untouched. To go back, use **Open state**.
-  It lists the five newest backups for this model and any others made within
-  24 hours of the newest one. A state with
+  It keeps the five backups most recently made or opened, plus any others
+  made or opened within 24 hours of the latest. A state with
   an HP-41 module of your own needs the module's file: the page finds it by
   its SHA-256 among the files you gave it, or asks for it by name
   (`python3 tools/test_web_state_module.py`).
@@ -139,7 +139,8 @@ JavaScript frontend.
   Default face turns in place at the same size; a bitmap skin switches to its
   paired portrait or landscape skin. A faceplate with one orientation shows no
   button, and Lock orientation grays it. In **Appearance**, check **Compact**
-  to hide the case, nameplate and margins. The keys keep their size.
+  to hide the case, nameplate and margins.
+  At a fixed zoom the keys keep their size. Fit scales the face again.
   The page remembers your choice for each model as `nonpareil.compact.<id>`.
   It hides the checkbox on faces without a compact view, including Photo
   and Classic. `python3 tools/test_web_rotate_compact.py` checks both.

@@ -229,8 +229,9 @@ of its own and does not travel in the state file.
 
 To recover a calculator after opening a state file, look for a backup
 of the current model. On Android, **Open state** lists up to five backups
-from opening files. On the web, **Open state** lists the five newest
-backups and any others made within 24 hours of the newest one.
+from opening files. On the web, use **Open state**.
+It keeps the five backups most recently made or opened, plus any others
+made or opened within 24 hours of the latest.
 
 On the desktop, use **File → Open State** and look for the model and date.
 Automatic saves are on unless **Auto Save On Exit** and **Auto Save Files**
