@@ -57,7 +57,7 @@ final class StackRegisters extends LinearLayout {
     private EditText registerEdit;
     private Button registerSet;
     private String storage = "";
-    private boolean wide;
+    private boolean wide, narrow;
     private ListView list;
     private RegisterAdapter adapter;
 
@@ -234,12 +234,33 @@ final class StackRegisters extends LinearLayout {
     @Override protected void onMeasure(int w, int h) {
         boolean sideBySide = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
                 && MeasureSpec.getSize(w) >= activity.dp(560);
-        if (wide != sideBySide && shape != null) {
+        // The full page and the 440 dp stack column have room for one line.
+        boolean split = activity.stackValues == this && activity.sidePaneShowing(MainActivity.PANE_STACK)
+                && MeasureSpec.getSize(w) < activity.dp(440);
+        if (shape != null && (wide != sideBySide || narrow != split)) {
             wide = sideBySide;
-            build();
-            updateFields();
+            narrow = split;
+            reflow();
         }
         super.onMeasure(w, h);
+    }
+
+    // A splitter drag changes only the layout. Keep edits that have not yet
+    // reached the calculator, including the selected register or matrix cell.
+    private void reflow() {
+        String[] drafts = new String[values.size()];
+        for (int i = 0; i < drafts.length; i++)
+            if (dirty.get(i)) drafts[i] = values.get(i).getText().toString();
+        int row = selected;
+        String register = registerDirty ? registerEdit.getText().toString() : null;
+        String cell = elementDirty ? elementEdit.getText().toString() : null;
+        build();
+        selected = row;
+        updateFields();
+        for (int i = 0; i < drafts.length; i++)
+            if (drafts[i] != null) values.get(i).setText(drafts[i]);
+        if (register != null) registerEdit.setText(register);
+        if (cell != null) elementEdit.setText(cell);
     }
 
     private TextView text(String caption, boolean heading) {
@@ -280,7 +301,7 @@ final class StackRegisters extends LinearLayout {
             LinearLayout line = new LinearLayout(activity);
             line.setGravity(Gravity.CENTER_VERTICAL);
             TextView label = text(row[1],false);
-            line.addView(label,activity.dp(60),-2);
+            line.addView(label,narrow ? new LayoutParams(0,-2,1) : new LayoutParams(activity.dp(60),-2));
             EditText value = new EditText(activity);
             value.setText(row[2]);
             value.setTextSize(15);
@@ -296,14 +317,20 @@ final class StackRegisters extends LinearLayout {
             box.setStroke(activity.dp(1),activity.getColor(R.color.tool_rule));
             value.setBackground(box);
             value.setPadding(activity.dp(8),activity.dp(4),activity.dp(8),activity.dp(4));
-            line.addView(value,new LayoutParams(0,-2,1));
+            if (!narrow) line.addView(value,new LayoutParams(0,-2,1));
             final int index = values.size();
             final String name = row[1];
             Button undo = new Button(activity);
             undo.setText("Undo");
-            undo.setVisibility(INVISIBLE);
+            int hidden = narrow ? GONE : INVISIBLE;
+            undo.setVisibility(hidden);
             Button set = new Button(activity);
             set.setText("Set");
+            if (narrow) for (Button button : new Button[]{undo, set}) {
+                button.setMinWidth(activity.dp(48));
+                button.setMinimumWidth(activity.dp(48));
+                button.setPadding(activity.dp(8),0,activity.dp(8),0);
+            }
             if (name.equals("Alpha")) {
                 value.setSingleLine(false);
                 value.setHorizontallyScrolling(false);
@@ -325,13 +352,13 @@ final class StackRegisters extends LinearLayout {
             });
             undo.setOnClickListener(v -> {
                 dirty.set(index, false);
-                undo.setVisibility(INVISIBLE);
+                undo.setVisibility(hidden);
                 reread();
             });
             set.setOnClickListener(v -> {
                 if (set('S', name, value.getText().toString())) {
                     dirty.set(index, false);
-                    undo.setVisibility(INVISIBLE);
+                    undo.setVisibility(hidden);
                     reread();
                 }
             });
@@ -343,8 +370,13 @@ final class StackRegisters extends LinearLayout {
                 }
                 return false;
             });
-            line.setPadding(0,0,0,activity.dp(4));
-            fields.addView(line);
+            if (narrow) {
+                fields.addView(line);
+                fields.addView(value,new LayoutParams(-1,-2));
+            } else {
+                line.setPadding(0,0,0,activity.dp(4));
+                fields.addView(line);
+            }
             values.add(value);
             undos.add(undo);
             sets.add(set);

@@ -305,6 +305,55 @@ public class ActivitySessionTest {
         assertEquals("calculator restored from the task", "15c", restored.currentModel());
     }
 
+    @Config(qualifiers = "land")
+    @Test public void narrowStackFitsSignedExponent() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        MainActivity a = prepared("25").create().start().resume().visible().get();
+        for (int i = 0; i < 60; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        a.sidePane.open(MainActivity.PANE_STACK);
+        StackRegisters stack = a.stackValues;
+        String number = "-1.234567890E-99";
+        // 30% of a 1600 px landscape phone at 280 dpi. Drag past both
+        // layout changes with an edit, then return to the default width.
+        boolean first = true;
+        for (int width : new int[]{274, 460, 640, 274}) {
+            int w = a.dp(width), h = a.dp(330);
+            stack.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            stack.layout(0, 0, w, h);
+            java.util.List<android.widget.EditText> values = ReflectionHelpers.getField(stack, "values");
+            java.util.List<android.widget.Button> undo = ReflectionHelpers.getField(stack, "undos");
+            android.widget.EditText top = values.get(0);
+            if (width == 274) {
+                int usable = top.getWidth() - top.getCompoundPaddingLeft() - top.getCompoundPaddingRight();
+                android.graphics.Paint larger = new android.graphics.Paint(top.getPaint());
+                larger.setTextSize(top.getTextSize() * 1.5f);
+                assertTrue("usable stack width " + usable + " of " + w,
+                        usable >= w - a.dp(41) && usable >= larger.measureText(number));
+            } else {
+                assertSame("wide row", top.getParent(), undo.get(0).getParent());
+            }
+            if (first) {
+                assertEquals(View.GONE, undo.get(0).getVisibility());
+                top.setText(number);
+                first = false;
+            }
+            assertEquals(View.VISIBLE, undo.get(0).getVisibility());
+            assertTrue(stack.hasEdits());
+            assertEquals(number, top.getText().toString());
+        }
+        java.util.List<android.widget.Button> buttons = ReflectionHelpers.getField(stack, "undos");
+        buttons.get(0).performClick();
+        assertFalse(stack.hasEdits());
+        assertEquals(View.GONE, buttons.get(0).getVisibility());
+        java.util.List<android.widget.EditText> fields = ReflectionHelpers.getField(stack, "values");
+        java.util.List<android.widget.Button> sets = ReflectionHelpers.getField(stack, "sets");
+        fields.get(0).setText("123");
+        sets.get(0).performClick();
+        assertFalse(stack.hasEdits());
+        assertEquals(View.GONE, buttons.get(0).getVisibility());
+    }
+
     @Test public void sidePaneFollowsSelection() throws Exception {
         ActivityController<MainActivity> controller = prepared("41cv").create().start().resume();
         MainActivity a = controller.get();
