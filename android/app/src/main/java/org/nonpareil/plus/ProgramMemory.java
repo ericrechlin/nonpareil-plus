@@ -55,6 +55,8 @@ final class ProgramMemory {
  private String pickerShift="";
  private final ArrayList<Step> instructions=new ArrayList<>();
  private int displayedProgram=-1;
+ private int programsRead;
+ private boolean changedUnderDraft;
  private boolean edited;
  private Bundle pendingDraft;
  // Capture edited LP steps while their model is still active. A board key
@@ -255,7 +257,7 @@ final class ProgramMemory {
   }
   if(newButton!=null)newButton.setEnabled(ready&&!pendingSteps);
   insertButton.setEnabled(ready);
-  applyButton.setEnabled(ready);
+  applyButton.setEnabled(ready&&!changedUnderDraft);
   boolean any=selected()>=0;
   changeButton.setEnabled(any);
   removeButton.setEnabled(any);
@@ -279,7 +281,20 @@ final class ProgramMemory {
   return true;
  }
 
+ void cardChanged(){
+  if(content==null)return;
+  int reads=MainActivity.programsRead(activity.registerHandle());
+  if(reads==programsRead)return;
+  programsRead=reads;
+  if(hasEdits()){
+   changedUnderDraft=true;
+   applyButton.setEnabled(false);
+   setStatus("Program memory changed. Copy your edits before choosing Reload.");
+  }else if(programs!=null)reloadCatalog();else reload();
+ }
  private void reload(){
+  programsRead=MainActivity.programsRead(activity.registerHandle());
+  changedUnderDraft=false;
   displayedProgram=index();
   String result=command("open",displayedProgram,"");
   ready=result!=null;
@@ -346,7 +361,7 @@ final class ProgramMemory {
  private AlertDialog guard;
  boolean hasEdits(){return pendingDraft!=null||unapplied()||unconverted()!=null;}
  boolean owns(AlertDialog d){return d==dialog||d==textDialog||d==guard;}
- boolean canApply(){return pendingDraft==null&&unconverted()==null&&unapplied();}
+ boolean canApply(){return !changedUnderDraft&&pendingDraft==null&&unconverted()==null&&unapplied();}
  void resolve(String action,Runnable proceed){
   if(guard!=null&&guard.isShowing())return;
   guard=activity.dialogs.builder().setTitle("Pending program edits")
@@ -357,6 +372,7 @@ final class ProgramMemory {
  }
 
  private boolean apply(){
+  if(changedUnderDraft)return false;
   java.io.File state=new java.io.File(activity.getCacheDir(),"program-memory-"+UUID.randomUUID()+".state");
   if(programs!=null){
    String result=command("apply",-1,state.getPath());
@@ -621,7 +637,7 @@ final class ProgramMemory {
  private boolean hp41(){return activity.toolModel().startsWith("41");}
  /** A .raw file holds programs as calculator memory has them, so a draft is applied first. */
  private boolean rawBlocked(){
-  if(!unapplied())return false;
+  if(!changedUnderDraft&&!hasEdits())return false;
   setStatus("Apply or Reload first: a .raw file holds the programs as they are in calculator memory.");
   return true;
  }
