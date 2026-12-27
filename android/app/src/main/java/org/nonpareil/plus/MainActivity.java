@@ -2464,10 +2464,17 @@ private Set<String> pendingToolEdits(){
 }
 private AlertDialog toolQuestion;
 private void beforeLeaving(String action,Runnable proceed){
+ resolveToolEdits(action,proceed,true);
+}
+private void beforeClearing(String action,Runnable proceed){
+ // Applying to the calculator about to be erased would lose the edit too.
+ resolveToolEdits(action,proceed,false);
+}
+private void resolveToolEdits(String action,Runnable proceed,boolean allowApply){
  if(showing(toolQuestion))return;
  Set<String> names=pendingToolEdits();
  if(names.isEmpty()){proceed.run();return;}
- if(names.size()==1){
+ if(allowApply&&names.size()==1){
   if(names.contains(REGISTER_EDITS)){registerEditor.resolve(action,proceed,true);return;}
   if(names.contains(PROGRAM_EDITS)&&programMemory.canApply()){programMemory.resolve(action,proceed);return;}
  }
@@ -2475,6 +2482,9 @@ private void beforeLeaving(String action,Runnable proceed){
    .setMessage("Discard unapplied edits before "+action+"?\n\n"+String.join("\n",names))
    .setNegativeButton("Discard edits",(d,w)->proceed.run())
    .setNeutralButton("Cancel",null).show();
+ Button cancel=toolQuestion.getButton(AlertDialog.BUTTON_NEUTRAL);
+ cancel.setFocusableInTouchMode(true);
+ cancel.requestFocus();
 }
 @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);openFromIntent(intent);}
 /** The menu button, as Emu71Android's (content_main.xml
@@ -3807,7 +3817,7 @@ private static final Object[][] MENU={
   case 3:{File kept=savedStateFile(model);if(!kept.isFile())kept=new File(statePath());if(kept.isFile())openState(kept);break;}
   case 4:paused=running(handle);pause(handle,paused);item.setChecked(paused);if(page==2)refreshDebugger();break;
   case 5:dialogs.builder().setMessage("Reset calculator?").setPositiveButton("Reset",(d,w)->{reset(handle);closeSessionDialogs();cardLibrary.clearActive(model);}).setNegativeButton("Cancel",null).show();break;
-  case MENU_FACTORY_RESET:beforeLeaving("resetting the calculator",this::factoryResetDialog);break;
+  case MENU_FACTORY_RESET:beforeClearing("resetting the calculator",this::factoryResetDialog);break;
   case MENU_PASTE_X:pasteFromClipboard();break;
   case 6:startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),100);break;
   case MENU_RECORD_CARD:if(!card(handle,null,4))message("Set W/PRGM and use a writable card with the reader idle.");break;
@@ -3835,7 +3845,7 @@ private static final Object[][] MENU={
   case MENU_NUT_RAM:if(!paneRoute(PANE_NUT_RAM))showPage(PANE_NUT_RAM);break;
   case MENU_PROGRAM_MEMORY:if(!paneRoute(PANE_PROGRAMS)&&page!=PANE_PROGRAMS)programMemory.show();break;
   case 49:writeCard41();break;
-  case 46:newSessionDialog();break;
+  case 46:beforeClearing("starting a new HP-41 session",this::newSessionDialog);break;
   case 18:
    LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(24,8,24,8);
    EditText peer=new EditText(this);peer.setHint("Peer IPv4 address");peer.setText("127.0.0.1");fields.addView(peer);
@@ -4183,7 +4193,7 @@ void modulesChanged(){
  }
  private void newSession(boolean remove){
   if(!hp41New(handle,remove))message("Cannot start a new session: a module file is unavailable. Nothing changed.");
-  else{closeSessionDialogs();modulesChanged();}
+  else{followCalculator();modulesChanged();}
  }
  private void confirmPaperTear(Runnable afterClear){
   if(handle==0)return;
@@ -4537,7 +4547,7 @@ private void chooseFirmware(){
    if(names[which].equals(current))return;
    dialogs.builder().setTitle("Switch to "+labels[which]+"?")
     .setMessage("This clears the calculator's memory (as a battery change) and starts it afresh.")
-    .setPositiveButton("Switch",(d2,w)->beforeLeaving("switching firmware",()->{
+    .setPositiveButton("Switch",(d2,w)->beforeClearing("switching firmware",()->{
      if(!firmwareSelect(handle,names[which])){message("The firmware could not be loaded. Nothing changed.");return;}
      previousToolModel=toolModel();
      applyBeepPreference();

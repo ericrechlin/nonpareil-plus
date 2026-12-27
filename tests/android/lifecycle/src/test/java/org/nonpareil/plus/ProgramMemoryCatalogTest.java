@@ -287,6 +287,78 @@ public class ProgramMemoryCatalogTest {
         assertNotEquals("123", fields.get(0).getText().toString());
     }
 
+    private static AlertDialog discardOnly(String editor) {
+        settle();
+        AlertDialog prompt = getLatestAlertDialog();
+        String message = ((android.widget.TextView) prompt.findViewById(android.R.id.message)).getText().toString();
+        Button apply = prompt.getButton(AlertDialog.BUTTON_POSITIVE);
+        assertFalse("Apply would be erased: " + message, apply != null && apply.isShown());
+        assertTrue(message, message.contains(editor));
+        assertEquals("Discard edits", prompt.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
+        Button cancel = prompt.getButton(AlertDialog.BUTTON_NEUTRAL);
+        assertEquals("Cancel", cancel.getText().toString());
+        assertTrue("Cancel should have focus", cancel.hasFocus());
+        return prompt;
+    }
+
+    private static void clearWithProgramDraft(boolean firmware) throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller = ActivitySessionTest.prepared("15c");
+        String file = "calculators/15c/15c-ce.ncd";
+        Files.copy(Paths.get(System.getProperty("np.test.payload"), file),
+                controller.get().getFilesDir().toPath().resolve(file));
+        MainActivity a = controller.create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        a.getPreferences(0).edit().putBoolean(MainActivity.SIDE_PANE, true)
+                .putInt(MainActivity.SIDE_PANE_TOOL, MainActivity.PANE_PROGRAMS).commit();
+        a.applySidePane();
+        settle();
+        View pane = org.robolectric.util.ReflectionHelpers.getField(a, "sidePane");
+        Spinner choices = instructionPicker(pane);
+        for (int i = 1; i < choices.getCount(); i++)
+            if (choices.getItemAtPosition(i).toString().matches("^0?7:.*")) choices.setSelection(i);
+        control(pane, Button.class, "Insert step").performClick();
+        assertTrue("insert step 7", a.programMemory.canApply());
+        for (boolean discard : new boolean[]{false, true}) {
+            if (firmware) {
+                a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(56));
+                assertEquals("15c-ce", MainActivity.firmwareName(a.registerHandle(), 1));
+                click(getLatestAlertDialog().getListView(), 1);
+                getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick(); // Switch
+            } else a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(MainActivity.MENU_FACTORY_RESET));
+            discardOnly("Program Memory").getButton(discard ? AlertDialog.BUTTON_NEGATIVE : AlertDialog.BUTTON_NEUTRAL).performClick();
+            settle();
+            if (!discard) {
+                assertEquals("15c", MainActivity.firmwareCurrent(a.registerHandle()));
+                assertTrue("Cancel keeps step 7", a.programMemory.canApply());
+            } else if (!firmware) {
+                getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick(); // Factory reset
+                settle();
+            }
+        }
+        assertFalse("confirmed clear left an edit", a.programMemory.hasEdits());
+        assertEquals(firmware ? "15c-ce" : "15c", MainActivity.firmwareCurrent(a.registerHandle()));
+    }
+
+    @Test public void firmwareClearsProgramDraft() throws Exception { clearWithProgramDraft(true); }
+    @Test public void factoryClearsProgramDraft() throws Exception { clearWithProgramDraft(false); }
+
+    @Test public void newSessionClearsRegisterDraft() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("41cx").create().start().resume().visible().get();
+        a.registerEditor.refresh();
+        a.registerEditor.rows.values().iterator().next().draft = "123";
+        for (boolean discard : new boolean[]{false, true}) {
+            a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(46));
+            discardOnly("registers").getButton(discard ? AlertDialog.BUTTON_NEGATIVE : AlertDialog.BUTTON_NEUTRAL).performClick();
+            settle();
+            assertTrue(a.registerEditor.dirty());
+        }
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick(); // Keep modules
+        settle();
+        assertFalse(a.registerEditor.dirty());
+    }
+
     @Test public void oneQuestionForProgramAndRegisters() throws Exception {
         useFrameClock();
         MainActivity a = ActivitySessionTest.prepared("25c", "25").create().start().resume().visible().get();
