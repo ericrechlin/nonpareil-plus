@@ -35,7 +35,7 @@ function harness() {
     stagedResult:(name,fn)=>{const p='/stage/'+name;try{return fn(p)?FS.readFile(p):null;}finally{FS.unlink(p);}},
     indexedDB:{open(){const req={};queueMicrotask(()=>{req.result={close(){},transaction(store,mode){const tx={objectStore(){return {get(){const r={};queueMicrotask(()=>{r.result=snapshot;r.onsuccess();});return r;},put(value){snapshot=value;puts++;queueMicrotask(()=>tx.oncomplete());}};}};return tx;}};req.onsuccess();});return req;}}
   });
-  vm.runInContext('let currentModel="67", modelGeneration=0, bundledCardInventory=null, cardBandCache=null;',context);
+  vm.runInContext('let currentModel="67", modelGeneration=0, bundledCardInventory=null, cardBandCache=null; const toolInputs=new Set();',context);
   const panel=source.slice(source.indexOf('const cardLibraries = [];'),source.indexOf("$('card-insert').onclick"));
   vm.runInContext(panel,context);
   const run=s=>vm.runInContext(s,context);
