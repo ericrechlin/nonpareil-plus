@@ -76,6 +76,30 @@ def asked(page):
     return page.evaluate("!!document.querySelector('#replace')?.open")
 
 
+def refused_download(browser, file, session, shown, other):
+    """A download refused by the browser must not authorize a replacement."""
+    with browser.new_context(accept_downloads=False) as context:
+        page = context.new_page()
+        page.goto(file.resolve().as_uri())
+        load(page)
+        released(page, session, shown)
+        page.click('#settings-link')
+        choose(page, other)
+        with page.expect_download():
+            page.click('#replace [value=save]')
+        page.wait_for_timeout(1500)  # let an unintended replacement autosave
+        cancel = page.locator('#confirm [value=cancel]:focus')
+        asked_again = cancel.is_visible()
+        if asked_again:
+            page.keyboard.press('Enter')
+            page.wait_for_selector('#confirm', state='hidden')
+        before = display(page)
+        load(page)
+        assert before == display(page) == shown, ('refused download', shown, before, display(page))
+        assert asked_again, 'Cancel must be the default after Save as a File'
+        print(file.stem, 'refused download, Cancel and reload kept', shown)
+
+
 def opened_over(browser, file, session, output):
     """Open State over a calculator that came back from the store, without a key pressed since."""
     context = browser.new_context(viewport={'width': 360, 'height': 640}, accept_downloads=True)
@@ -97,6 +121,7 @@ def opened_over(browser, file, session, output):
     page.wait_for_timeout(1500)
     load(page)
     assert display(page) == newer
+    refused_download(browser, file, page.evaluate(STORED), newer, older)
     page.click('#settings-link')
     for name, data in (('no state', b'no state'), ('half a state', older[:len(older) // 2]),
                        ('a state without registers', older.split(b'>', 2)[0] + b'></state>')):
@@ -120,8 +145,13 @@ def opened_over(browser, file, session, output):
     with page.expect_download() as saved:
         page.keyboard.press('Enter')
     kept = Path(saved.value.path()).read_bytes()
+    page.locator('#confirm').wait_for()
+    assert display(page) == newer and 'your downloads' in page.text_content('#confirm-text')
+    if output:
+        page.screenshot(path=str(output / 'lite-check-download-360.png'))
+    page.get_by_role('button', name='Open the Other File').click()
     page.wait_for_timeout(500)
-    assert display(page) == first and 'your downloads' in page.text_content('#settings-status')
+    assert display(page) == first and 'State opened.' in page.text_content('#settings-status')
     choose(page, kept)
     page.locator('#replace').get_by_role('button', name='Open Without Saving').click()
     page.wait_for_timeout(500)
