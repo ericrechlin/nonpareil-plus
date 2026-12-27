@@ -8,6 +8,8 @@ firmware, the magnetic cards, the program books and the HP-41 modules are all in
 - **Windows**: extract the whole ZIP and run `nonpareil.exe`. Keep the other folders beside it.
 - **Linux**: run `nonpareil-plus`, or choose Nonpareil+ in the application menu. The AppImage runs as it is, once it
   is marked as executable (`chmod +x`). If the sound service starts later, reopen Nonpareil+ to hear tones.
+- **Mac**: open `nonpareil-plus.dmg`, drag Nonpareil+ to Applications and start it there. It needs macOS 14.4 or later.
+  If macOS refuses the first start, open **System Settings > Privacy & Security** and choose **Open Anyway**.
 
 **File > Choose Calculator** changes the calculator.
 
@@ -23,7 +25,8 @@ Files** is on. Your settings from 1.0 still apply.
 - **File > Save State As** saves the calculator in a file of your own, and **File > Open State** opens it. The file also
   opens in Nonpareil+ on Android and in a browser.
 - The automatic saves are in `%LOCALAPPDATA%\NonpareilPlus\Autosave` on Windows, and on Linux in the folders `autosave`
-  and `state` of `~/.local/share/nonpareil-plus/Nonpareil+`.
+  and `state` of `~/.local/share/nonpareil-plus/Nonpareil+`. On a Mac the two folders are in
+  `~/Library/Application Support/nonpareil-plus/Nonpareil+`.
 
 ## Use it
 
@@ -34,7 +37,7 @@ Files** is on. Your settings from 1.0 still apply.
 - **Faces**: **View > Variant** offers other versions of a face where there are any. For the photographed faces or
   those of Nonpareil 0.78, extract the Photo or Classic faceplate ZIP, start Nonpareil+ again and choose
   **File > Select skin**. On Windows it is extracted beside `nonpareil.exe`, on Linux into
-  `~/.local/share/nonpareil-plus/Nonpareil+`.
+  `~/.local/share/nonpareil-plus/Nonpareil+`, on a Mac into `~/Library/Application Support/nonpareil-plus/Nonpareil+`.
 - **Firmware**: **File > Firmware** has other versions, among them Bernhard Emese's Panamatik LP for the Woodstock and
   Spice calculators. Hold **1** for three seconds to open its calculator menu: **+** and **-** step through it,
   **ENTER** starts the calculator shown and **CLx** leaves the menu.
@@ -54,7 +57,8 @@ Files** is on. Your settings from 1.0 still apply.
   You can also scan your entry
   as **Number**, **ALPHA text** or **Append to ALPHA**. Clear the field to return to your place in the list.
 - **Keyboard overlays**: **View > Overlay**, for calculators that have them. They are text files in the `overlays`
-  folder, and `overlays/README.md` describes how to make your own.
+  folder, and `overlays/README.md` describes how to make your own. On a Mac, keep your own overlay outside the app and
+  open it with **View > Overlay > Browse...**.
 - **Debugging**: **Tools > Program Debugger** follows a program's steps, **Tools > Internal Debugger** the firmware's
   instructions.
 

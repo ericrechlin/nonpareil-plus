@@ -6,7 +6,7 @@
         --calculators build/all-calculators --macdeployqt QT/bin/macdeployqt
 
 The DMG name is fixed. VERSION is written into the app's Info.plist. The payload is the
-Windows ZIP's (tools/package_native.py): README, the notices of tools/release_notices.py,
+Windows ZIP's (tools/package_native.py): README and guides, the notices of tools/release_notices.py,
 the faceplates and calculators of runtime_layout.py, the card pacs, the Program Library
 and the keyboard overlays. Data lives in Contents/Resources so the bundled program finds
 it at ../Resources/faceplates. The app icon is generated from native/macos/icon.png. Qt is copied
@@ -16,6 +16,9 @@ on this Mac; Developer ID and notarization are out of scope.
 While the official kit and the toolchain still provide x86_64, the program and the
 bundled Qt must be universal (arm64 and x86_64). When they no longer do, a host-arch
 app is packed under the same DMG name.
+
+Every file of ours has the time of its own last change and Qt's files that of the kit, as in the Linux
+packages (tools/package_times.py). That needs the full Git history; without it the DMG is made all the same.
 """
 import argparse
 import hashlib
@@ -37,7 +40,9 @@ from native_version import version_pair  # noqa: E402
 from verify_android_assets import validate_assets  # noqa: E402
 from card_pac_assets import validate as validate_card_pacs  # noqa: E402
 from program_library import validate as validate_program_library  # noqa: E402
-from package_native import keyboard_overlays  # noqa: E402
+from package_native import keyboard_overlays, user_documents  # noqa: E402
+from package_linux import finish, package_time  # noqa: E402
+from package_times import PackageTimes  # noqa: E402
 
 PROGRAM = 'nonpareil-plus'
 APP_NAME = 'Nonpareil+'
@@ -150,7 +155,7 @@ def payload(exe, calculators, source=ROOT, universal=True):
     pacs = validate_card_pacs(calculators.parent / 'cards', document.get('card_pacs'), source / 'pacs')
     programs = validate_program_library(calculators.parent / 'programs', document.get('program_library'))
     overlays = keyboard_overlays(calculators, document)
-    files = {'README.md': source / 'README.md'}
+    files = user_documents(source)
     files.update(app_notices('macos', source))
     files.update(qt_notices())
     files.update({str(k): v for k, v in runtime_files(calculators, required, target='macos').items()})
@@ -255,6 +260,30 @@ def assemble_app(exe, files, app, universal=True):
     return app
 
 
+def stamp_app(app, files, times, qt_root, when):
+    """Give every file in the app its time and every folder the newest in it (package_linux.finish). files: the payload in
+    Contents/Resources; qt_root: the kit Qt was copied from; when: the time of what is made here (links, the signature)."""
+    contents = Path(app) / 'Contents'
+    epochs = times.epochs
+    script = epochs['tools/package_macos.py']
+    ours = {f'Resources/{name}': stamp for name, stamp in times.files(list(files), 'macos').items()}
+    ours.update({
+        f'Resources/{ICON_FILE}': max(epochs['native/macos/icon.png'], epochs['tools/macos_iconset.py']),
+        'Info.plist': max(epochs['VERSION'], script),
+        'PkgInfo': script,
+        f'MacOS/{PROGRAM}': epochs[times.program('macos')]})
+    stamps = {}
+    for path in contents.rglob('*'):
+        name = path.relative_to(contents)
+        if name.as_posix() in ours:
+            stamps[f'Contents/{name.as_posix()}'] = ours[name.as_posix()]
+            continue
+        kit = Path(qt_root) / {'Frameworks': 'lib', 'PlugIns': 'plugins'}.get(name.parts[0], '') / Path(*name.parts[1:])
+        copied = name.parts[0] in ('Frameworks', 'PlugIns') and not path.is_symlink() and kit.is_file()
+        stamps[f'Contents/{name.as_posix()}'] = int(kit.stat().st_mtime) if copied else when
+    finish(Path(app), stamps)
+
+
 DARWIN_PLUGIN = 'libdarwinmediaplugin.dylib'
 FFMPEG = ('libffmpeg', 'libavcodec.', 'libavformat.', 'libavutil.', 'libavfilter.', 'libavdevice.',
           'libswscale.', 'libswresample.', 'libpostproc.')
@@ -312,7 +341,10 @@ def write_dmg(app, output):
     with tempfile.TemporaryDirectory(prefix='np-dmg-') as tmp:
         stage = Path(tmp) / 'stage'
         stage.mkdir()
-        shutil.copytree(app, stage / Path(app).name, symlinks=True)
+        copy = stage / Path(app).name
+        shutil.copytree(app, copy, symlinks=True)
+        # stamp_app ran after signing: what goes into the image must still pass.
+        subprocess.run(['codesign', '--verify', '--deep', '--strict', str(copy)], check=True)
         os.symlink('/Applications', stage / 'Applications')
         subprocess.run(
             ['hdiutil', 'create', '-volname', APP_NAME, '-srcfolder', str(stage),
@@ -327,6 +359,13 @@ def package(exe, calculators, output_dir, macdeployqt, source=ROOT, universal=No
     files = payload(exe, calculators, source, universal=universal)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        if not (Path(source) / '.git').exists():
+            raise ValueError('not a Git checkout')   # nor the repository around it, which has other files
+        times = PackageTimes(source)
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        times = None   # a source ZIP or a shallow clone
+        print(f'package_macos: the files keep the time of this build ({error})', file=sys.stderr)
     with tempfile.TemporaryDirectory(prefix='np-macos-') as tmp:
         app = Path(tmp) / f'{APP_NAME}.app'
         assemble_app(exe, files, app, universal=universal)
@@ -335,6 +374,8 @@ def package(exe, calculators, output_dir, macdeployqt, source=ROOT, universal=No
             check_bundle_qt(app, universal)
             refuse_build_paths(app)
         sign_app(app)
+        if times:   # after signing, which writes the programs again; a signature does not cover the times
+            stamp_app(app, files, times, Path(macdeployqt).resolve().parent.parent, package_time(source))
         dmg = write_dmg(app, output_dir / DMG_NAME)
     return dmg
 
