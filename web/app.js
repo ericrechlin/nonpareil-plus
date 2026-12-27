@@ -5482,6 +5482,7 @@ function wandPanel(host, catalog, scan) {
     query = entry.value;
     tree.replaceChildren();
     if (!rows) { tree.textContent = 'No matches'; return; }
+    /** @type {HTMLElement[]} */
     const parents = [tree];
     for (const line of rows.trimEnd().split('\n')) {
       const [level, name, detail, token] = line.split('\t');
