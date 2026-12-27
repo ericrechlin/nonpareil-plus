@@ -6604,7 +6604,11 @@ async function loadWebRuntime() {
     if (!wasm?.ok)   // a cached copy that is an error or fails integrity: ask the host once more
       wasm = await fetch(runtimeURL('nonpareil_js.wasm'), {cache: 'reload', integrity});
     if (!wasm.ok) throw new Error('HTTP ' + wasm.status);
-    compiled = await WebAssembly.compile(await wasm.arrayBuffer());
+    // Streaming requires the exact WASM media type. Some hosts serve a generic binary file.
+    compiled = typeof WebAssembly.compileStreaming === 'function' &&
+      wasm.headers.get('Content-Type')?.toLowerCase() === 'application/wasm'
+      ? await WebAssembly.compileStreaming(wasm)
+      : await WebAssembly.compile(await wasm.arrayBuffer());
   } catch (error) {
     throw new Error(RUNTIME_MISMATCH + ' Cannot verify nonpareil_js.wasm against SHA256SUMS: ' + error.message);
   }
