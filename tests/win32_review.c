@@ -7034,8 +7034,10 @@ static int doslink_case(HWND w) {
     doslink_wait(doslink_event("leave"), "the first program is asked to close");
   } else if (!strcmp(program_step, "refused")) {
     /* This program was saved after AB; the file has gone on to ABC. */
-    bool refused = np_hp75_hpil_refused(app) == NP_HP75_DOSLINK;
-    printf("%s refused, the other program has the file: DOSLINK %s\n", refused ? "ok  " : "FAIL", refused ? "off the loop" : "ON");
+    unsigned off = np_hp75_hpil_refused(app);   /* HDRIVE1's image, too: both programs have the same folder */
+    bool refused = off == (NP_HP75_DOSLINK | NP_HP75_DISC);
+    printf("%s refused, the other program has the files: DOSLINK %s, HDRIVE1 %s\n", refused ? "ok  " : "FAIL",
+           off & NP_HP75_DOSLINK ? "off the loop" : "ON", off & NP_HP75_DISC ? "off the loop" : "ON");
     bad += !refused;
     doslink_line("PRINT 'D';");
     bad += doslink_is("ABC", "D sent while the other program has the file");
