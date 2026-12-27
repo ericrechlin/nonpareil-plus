@@ -612,7 +612,9 @@ bool np_hp41_read_card(np_app *a, const char *path, np_raw_info *info) {
     }
     free(r);
   }
-  return info->missing_registers <= 0 && import_raw_bytes(a, code, len, true, true, replace);
+  if (info->missing_registers > 0 || !import_raw_bytes(a, code, len, true, true, replace)) return false;
+  a->programs_read++;
+  return true;
 }
 static bool import_code(np_app *a, const uint8_t *code, size_t len, bool write,
                         bool closed_previous, bool replace_last) {

@@ -37,10 +37,11 @@ static void card_returned(sim_t *sim, chip_t *chip, void *ref, void *data) {
   np_app *a = ref;
   a->card_busy = false;
   a->card_completed++;
-  /* Tracks 3 and 4 hold a program, 1 and 2 data. A card written to, or refused as protected, brought nothing. */
+  /* Tracks 3 and 4 hold a program, 1 and 2 data. The ROM reads a blank as track 4.
+     A card written to, or refused as protected, brought nothing. */
   const crc_card_side_t *side = a->card;
   unsigned type = side ? side->word[0] >> 24 : 0;
-  if (side && !side->dirty && !side->write_blocked && (type == 3 || type == 4))
+  if (side && !side->dirty && !side->write_blocked && (type == 0 || type == 3 || type == 4))
     a->programs_read++;
   /* Retain the returned side for explicit Save Card. Never overwrite input. */
 }

@@ -35,6 +35,7 @@ int main(int argc, char **argv) {
       sim_advance(a->sim, 10000);
     CHECK(!a->card_busy);
     CHECK(a->card_completed == 1);
+    CHECK(a->programs_read == 0);
     CHECK(((crc_card_side_t *)a->card)->dirty);
     sim_set_switch(a->sim, program_switch, 1);
     sim_advance(a->sim, 10000);
@@ -50,6 +51,7 @@ int main(int argc, char **argv) {
       sim_advance(a->sim, 10000);
     CHECK(!a->card_busy);
     CHECK(((crc_card_side_t *)a->card)->write_protect);
+    CHECK(a->programs_read == 1);
     CHECK(sim_read_ram(a->sim, 0x2f, &word) && !word);
     CHECK(sim_read_ram(a->sim, 0x10, &word) && !word);
     CHECK(!np_card_erase_warning(a, "test-card.xml"));
@@ -70,6 +72,7 @@ int main(int argc, char **argv) {
     for (int i = 0; i < 100 && a->card_busy; i++)
       sim_advance(a->sim, 10000);
     CHECK(!a->card_busy);
+    CHECK(a->programs_read == 2);
     CHECK(sim_read_ram(a->sim, 0x2f, &word) && word == one);
     CHECK(sim_read_ram(a->sim, 0x10, &word) && !word);
     remove("zero-card.xml");

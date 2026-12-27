@@ -911,6 +911,7 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         bool confirmed=MessageBoxW(w,text,caption,MB_OKCANCEL|MB_ICONQUESTION)==IDOK;
         if(!confirmed||owner!=calculator_number||app!=np_cl_app()||selected!=np_cl.selected_library||index!=np_cl.selected_index||
            (held&&held!=np_cl.validation)) {np_cl_validation_release(held);return 0;}
+        int old_strip=np_cl_strip_height();
         bool loaded=hp41?np_card_hp41_load(app,library,index,bundled,proof,ticket,detail,sizeof detail):
                          np_card_translation_load(app,library,index,bundled,ticket,detail,sizeof detail);
         np_cl_validation_release(held);
@@ -918,6 +919,7 @@ static LRESULT CALLBACK np_cl_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
           np_cl_clear_active();
           if (np_card_band(app)) np_cl_bind_slot(app);
           InvalidateRect(np_cl.owner,NULL,FALSE);
+          SendMessage(np_cl.owner,WM_APP+41,(WPARAM)old_strip,0);
         }
         np_cl_status(detail);
         return 0;

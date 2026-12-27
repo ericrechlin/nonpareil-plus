@@ -212,6 +212,8 @@ private:
   void setHp75Hints(bool on);
   void updateViewExtras();
   void buildCardTools();
+  void cardChanged();
+  void refreshMemoryTools(bool replaced);
   void buildHelpMenu();
   size_t scanCatalog();
   void refreshCatalog();

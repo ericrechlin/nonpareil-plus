@@ -296,7 +296,7 @@ static void card41_read(HWND w) {
     MessageBoxA(w, message, title, MB_ICONERROR); return;
   }
   if (!read) { MessageBoxA(w, "The program could not be added to memory.", title, MB_ICONERROR); return; }
-  np_cl_clear_active(); np_win32_registers_changed(); debug_refresh();
+  np_cl_clear_active(); np_win32_registers_changed(); card_tools_changed();
   if (IsWindow(module_window)) modules_status(module_window, "Program card read into program memory.");
   if (info.kind == NP_RAW_FOREIGN)
     MessageBoxA(w, "Read a program written by another calculator or tool; its jump offsets were normalized.", title, MB_OK);

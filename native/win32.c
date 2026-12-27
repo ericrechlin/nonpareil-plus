@@ -45,6 +45,7 @@ static np_resample_cache face_scale_cache,paper_scale_cache;
 #include "flag_info.h"
 #include "dis_dialect.h"
 static void debug_refresh(void);
+static void card_tools_changed(void);
 static void db_calculator_changed(void);
 static void pd_calculator_changed(void);
 static void capabilities_menu(HWND w);
@@ -2752,6 +2753,16 @@ static LRESULT CALLBACK memoryeditproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
 }
 #include "win32_modules.h"
 #include "win32_wand.h"
+/* Synchronous reads must reach the open tools before the next command,
+   including Export. The HP-67/97 can finish later, on a timer tick. */
+static void card_tools_changed(void) {
+  if (!app) return;
+  if (np_pm.window && app->programs_read != np_pm.programs_read) np_pm_memory_changed();
+  if (wand_window) wand_fill();
+  if (memory_edit_window) memory_editor_refresh(memory_edit_window);
+  if (np_rw.window) np_rw_refresh();
+  debug_refresh();
+}
 #include "win32_hp75_modules.h"
 #include "win32_hp75_hpil.h"
 #include "win32_hp75_load.h"
@@ -3021,7 +3032,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     double sx=app?r.right/(double)base_width():1;
     double sy=app?(r.bottom-(int)wp)/(double)base_height():1;
     if((int)wp!=np_cl_strip_height())fit_scale(w,sx<sy?sx:sy);
-    last_tick=GetTickCount64();debug_refresh();return 0;
+    last_tick=GetTickCount64();card_tools_changed();return 0;
   }
   case WM_ERASEBKGND:return 1;
   case WM_NCCALCSIZE:
@@ -3898,6 +3909,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                     "Cannot insert card. Check format, reader availability, "
                     "and whether a card is already in use.",
                     "Card reader", MB_ICONERROR);
+        else card_tools_changed();
       }
       break;
     case CARD_NEW:
@@ -3906,6 +3918,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       if (app && !(np_card_band(app) ? np_card_remove(app) : np_card_insert(app, NULL, true, false)))
         MessageBoxA(w, "Card reader unavailable or busy.", "Card reader",
                     MB_ICONERROR);
+      else card_tools_changed();
       break;
     case CARD_RECORD:
       if (!np_card_record(app)) MessageBoxA(w,"Set W/PRGM and use a writable card with the reader idle.","Write to Card",MB_OK);

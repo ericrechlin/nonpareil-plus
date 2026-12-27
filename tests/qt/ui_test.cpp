@@ -4215,6 +4215,21 @@ static void checkReadCard(const QString &root) {
   if (read) read->trigger();
   CHECK(asked == 1 && picked == 1, "Read Card must ask before replacing an open program");
   g_expectAsk = false;
+  poll.stop();
+  w.showProgramMemory();
+  auto *pm = w.programMemory();
+  CHECK(pm->listing().contains("\"P\""), "initial card listing");
+  CHECK(file.open(QIODevice::WriteOnly), "cannot create replacement card");
+  file.write(QByteArray::fromHex("c000f2005112c0000d"));
+  file.close();
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok && pm->listing().contains("\"Q\"") && !pm->listing().contains("\"P\""), "stale program after Q");
+  QMetaObject::invokeMethod(pm, "showText");
+  auto *listing = pm->findChild<QPlainTextEdit *>();
+  listing->insertPlainText("UNFINISHED");
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok && listing->isVisible() && listing->toPlainText().contains("UNFINISHED") && pm->status().contains("Reload"),
+        "Read Card must keep and mark the draft");
 }
 
 static void checkBlankCard(const QString &root) {
@@ -4246,11 +4261,14 @@ static void checkBlankCard(const QString &root) {
   poll.start(30);
   CHECK(w.cardInsertBlank() && w.cardSave(blank) && w.cardInsertBlank(), "read and remove on the power-on program");
   CHECK(w.cardInsert(program.fileName()) && !asked, "read a real program without asking");
+  w.showProgramMemory();
+  const QString before = w.programMemory()->listing();
   CHECK(!w.cardInsert(blank) && asked == 1 && npq_card_present(w.face()->app()), "Cancel must keep the inserted program card");
   CHECK(w.cardInsertBlank() && asked == 1, "Remove Card must not ask");
   CHECK(!w.cardInsertBlank() && asked == 2 && !npq_card_present(w.face()->app()), "Insert Blank Card must ask before erasing the program");
   answer = QMessageBox::Ok;
   CHECK(w.cardInsertBlank() && asked == 3 && npq_card_present(w.face()->app()), "OK must insert the card");
+  CHECK(w.programMemory()->listing() != before, "Insert Blank Card must refresh Program Memory");
   CHECK(w.cardInsert(blank) && asked == 3, "no question once empty");
   g_expectAsk = false;
 }
