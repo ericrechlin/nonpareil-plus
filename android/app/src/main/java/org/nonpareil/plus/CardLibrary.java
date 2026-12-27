@@ -173,7 +173,7 @@ void showPacs(){
  column.addView(view,new LinearLayout.LayoutParams(-1,0,1));
  int sides=0;for(Pac pac:list)sides+=pac.cards.size();
  String modelPrefix=filtered?"HP-"+model.toUpperCase(Locale.ROOT)+" · ":"";
- pacDialog=new AlertDialog.Builder(activity).setTitle("Card library · "+modelPrefix+list.size()+" pacs, "+sides+" sides").setView(column)
+ pacDialog=activity.dialogs.builder().setTitle("Card library · "+modelPrefix+list.size()+" pacs, "+sides+" sides").setView(column)
   .setPositiveButton("Close",null).setNeutralButton("Capture returned card",(d,w)->capture()).create();
  view.setOnItemClickListener((p,v,index,id)->{pacDialog.dismiss();showPac(list.get(index));});
  all.setOnCheckedChangeListener((b,on)->{allModels=on;pacDialog.dismiss();showPacs();});
@@ -184,7 +184,7 @@ AlertDialog cardDialog;
 void showPac(Pac pac){
  ListView view=new ListView(activity);
  view.setAdapter(cardAdapter(view.getContext(),pac));
- cardDialog=new AlertDialog.Builder(activity).setTitle(pac.name).setView(view)
+ cardDialog=activity.dialogs.builder().setTitle(pac.name).setView(view)
   .setPositiveButton("Close",null).setNegativeButton("Back to pacs",(d,w)->showPacs()).create();
  AlertDialog list=cardDialog;
  view.setOnItemClickListener((p,v,index,id)->details(pac.cards.get(index),list::dismiss));
@@ -258,7 +258,7 @@ private void fillPane(){
    hp65=entry.fields[3].equals("65");
    action=MainActivity.libraryIsProgram(entry.collection.handle,entry.index)?"Translate card":"Load card";
   }
-  boolean current(){return currentDetails(entry,handle,model,generation);}
+  boolean current(){return activity.dialogs.current(card)&&currentDetails(entry,handle,model,generation);}
   String offer(){
    return MainActivity.libraryHp41Offer(handle,entry.collection.handle,entry.index,entry.collection.bundled,proof);
   }
@@ -306,7 +306,7 @@ private void fillPane(){
     if(!result.equals(offer())){refreshOffer();return;}
     card.dismiss();
     finishList.run();
-    new AlertDialog.Builder(activity).setTitle(action.equals("Translate card")?"Translate "+entry.name:"Load "+entry.name)
+    activity.dialogs.builder().setTitle(action.equals("Translate card")?"Translate "+entry.name:"Load "+entry.name)
      .setMessage(detail).setNegativeButton("Cancel",null).setPositiveButton(action,(confirm,which)->{
       if(!current()||!result.equals(offer())){
        activity.cardMessage("The card, reader or calculator memory changed. Preview the card again.");
@@ -329,7 +329,7 @@ private void fillPane(){
   preview=new CardPreview(activity,e);column.addView(preview,new LinearLayout.LayoutParams(-1,-2));
   TextView about=new TextView(activity);about.setPadding(0,pad/2,0,0);column.addView(about);
   ScrollView scroll=new ScrollView(activity);scroll.addView(column);
-  AlertDialog.Builder dialog=new AlertDialog.Builder(activity).setTitle(e.name+" — "+e.fields[2]).setView(scroll).setNegativeButton("Close",null);
+  AlertDialog.Builder dialog=activity.dialogs.builder().setTitle(e.name+" — "+e.fields[2]).setView(scroll).setNegativeButton("Close",null);
   String model=activity.currentModel();
   if(model.startsWith("41")){
    AlertDialog card=dialog.setPositiveButton(MainActivity.libraryIsProgram(e.collection.handle,e.index)?
@@ -348,7 +348,7 @@ private void fillPane(){
    about.setText(ticket.isEmpty()?detail+"\n\n"+e.fields[4]:e.fields[4]);
    AlertDialog card=dialog.setPositiveButton(ticket.isEmpty()?"Incompatible":"Translate card",(d,w)->{
     finishList.run();
-    new AlertDialog.Builder(activity).setTitle("Translate "+e.name).setMessage(detail)
+    activity.dialogs.builder().setTitle("Translate "+e.name).setMessage(detail)
      .setNegativeButton("Cancel",null).setPositiveButton("Translate card",(confirm,button)->{
       if(h!=activity.registerHandle()||!model.equals(activity.currentModel())||!collections.contains(e.collection)){
        activity.cardMessage("The selected calculator or card changed. Preview the translation again.");return;

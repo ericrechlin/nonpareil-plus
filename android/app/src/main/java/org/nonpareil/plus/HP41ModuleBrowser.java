@@ -104,9 +104,9 @@ final class HP41ModuleBrowser {
    public void onTextChanged(CharSequence s,int st,int b,int c){}
    public void afterTextChanged(Editable s){fill();}
   });
-  dialog=new AlertDialog.Builder(a).setTitle("HP-41 Modules Browser").setView(root)
+  dialog=a.dialogs.builder().setTitle("HP-41 Modules Browser").setView(root)
    .setPositiveButton("Select",null).setNegativeButton("Cancel",null).create();
-  dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->choose()));
+  dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{if(a.dialogs.current(d))choose();}));
   dialog.show();
   dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);
   fill();

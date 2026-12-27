@@ -428,9 +428,9 @@ try:
  menu('Show calculator');menu('Pause / Resume')
  for landscape in (False,True):rotate(landscape,'65-labels-'+str(landscape));assert active_labels()
  print('PASS HP-65 labels in both orientations',flush=True)
- menu('Save state');saved_state=read_file('files/65.nst');saved_labels=active_labels()
- write_file('files/65.nst',b'<invalid/>');menu('Restore state');dismiss_message();assert active_labels()==saved_labels,'Failed restore cleared labels'
- write_file('files/65.nst',saved_state);menu('Restore state');assert not active_labels(),'Successful restore retained stale labels'
+ menu('Save state');manual='files/saved-states/65.nst';saved_state=read_file(manual);saved_labels=active_labels()
+ write_file(manual,b'<invalid/>');menu('Restore state');dismiss_message();assert active_labels()==saved_labels,'Failed restore cleared labels'
+ write_file(manual,saved_state);menu('Restore state');assert not active_labels(),'Successful restore retained stale labels'
  load_card('STD08A','65')
  print('PASS successful restore clears labels; failed restore preserves labels',flush=True)
  # Capture an actual ROM/program snapshot after a W/PRGM blank-card write.
