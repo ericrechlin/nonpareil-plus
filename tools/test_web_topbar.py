@@ -259,6 +259,14 @@ def run(check, page, url, name, phone):
             check(f'{name} {model}: On top icon', pin.is_visible() and
                   pin.get_attribute('title') == 'On top' and pin.locator('svg').is_visible())
         check(f'{name} {model}: right group, in order', bar['right'] == expect, bar['right'])
+        check(f'{name} {model}: all tool buttons have matching titles, labels and icons', page.evaluate("""() =>
+            [...document.querySelectorAll('#toolbar .toolbar-button')].every(b => {
+                const label = b.getAttribute('aria-label');
+                if (!label || !b.querySelector('svg')) return false;
+                if (b.id === 'rotate-button')
+                    return label === 'Rotate' && (b.hidden && b.title === label || /^Rotate to (portrait|landscape)/.test(b.title));
+                return b.title === label;
+            })"""))
         check(f'{name} {model}: nothing off screen or scrolling', bar['outside'] == 0 and max(bar['scroll']) <= 0,
               (bar['outside'], bar['scroll']))
         check(f'{name} {model}: bar height (one row, two on a phone)', bar['height'] <= (80 if phone else 52),
@@ -590,10 +598,10 @@ def run(check, page, url, name, phone):
     page.click('#tabs button[data-tab="debugger"]')
     page.click('#pause')
     check(f'{name}: paused is marked on the debugger button',
-          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal Debugger (paused)')
+          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal debugger (paused)')
     page.click('#pause')
     check(f'{name}: and cleared on resume',
-          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal Debugger')
+          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal debugger')
     page.click('.panel:not([hidden]) .panel-close')
 
     check(f'{name}: at a server\'s root there is no site name', not page.is_visible('#home-link'))
@@ -681,7 +689,7 @@ def run(check, page, url, name, phone):
     check(f'{name}: Show keyboard mappings is checked, above the map list',
           page.is_checked('#keymap-labels') and box['y'] + box['height'] <= scheme['y'] + 1, (box, scheme))
     check(f'{name}: Keyboard Labels and Back Label', page.get_attribute('#tabs button[data-tab="keyboard"]',
-          'title') == 'Keyboard Labels' and page.get_attribute('#tabs button[data-tab="back"]', 'title') == 'Back Label')
+          'title') == 'Keyboard labels' and page.get_attribute('#tabs button[data-tab="back"]', 'title') == 'Back label')
     named = lambda: page.evaluate('!!window.nonpareilTest.module()._npw_keymap_labels()')
     check(f'{name}: the keys carry names while the panel is open', named())
     page.uncheck('#keymap-labels')

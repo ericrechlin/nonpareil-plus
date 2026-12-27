@@ -29,10 +29,10 @@ on an originally running calculator is retained.
 **Show selected card** puts the selected card above A–E without reading it
 (memory is unchanged). It stays there while the cards loaded are from its pac;
 a card from another pac, a card file, a blank card or Eject card replaces it.
-The shown card is saved in state files, and Label Card… letters it.
+The shown card is saved in state files, and Label card… letters it.
 
-The Card Library doesn't edit labels: **Label Card…** labels the card in the
-calculator (each label less than 40 UTF-8 bytes), as on Windows. **Export my
+**Label card…** in **Card library** labels the card in the calculator.
+Each label must be less than 40 UTF-8 bytes, as on Windows. **Export my
 library ZIP** includes the manifest with its labels and the unchanged recorded
 program files; it is for your own libraries (imported, or added from a card
 snapshot), and is disabled while a bundled card is selected. Import checks flat filenames,

@@ -31,10 +31,10 @@ checks it against every KML.
 
 ## Proposal
 
-### Two schemes, chosen in Settings
+### Choosing a keyboard map
 
-**Settings → Keyboard: Semantic / Alphabetic**, on Win32 (Settings dialog) and the
-Web (Settings panel). The default is Semantic. Both schemes share these keys:
+Choose Semantic or Alphabetic in **Settings → Keyboard** on Win32 or
+**Keyboard labels → Map** on the web. The default is Semantic. Both schemes share these keys:
 
 | Host key | Calculator key |
 |---|---|
@@ -212,8 +212,8 @@ drift from the map.
 ### On the keys: Show Keyboard Mappings
 
 **Help → Show Keyboard Mappings** (Windows), **Help → Show keyboard mappings**
-(Android) and the Keyboard tab's **Show keyboard mappings on the keys** (Web; there they show while the Keyboard Labels
-panel is open)
+(Android) and **Show keyboard mappings on the keys** (on the web, while the
+**Keyboard labels** panel is open)
 print on each key of a Default face the computer keys that press it, in a box
 like a key of a computer keyboard, over the key's own legends, which stay at
 about a third of their opacity (`np_face_apply_keymap`, native/face.c). A key

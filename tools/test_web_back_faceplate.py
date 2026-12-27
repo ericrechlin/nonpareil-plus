@@ -191,8 +191,8 @@ def main():
         # reached and used from the keyboard (Tab, then Enter or Space).
         open_model(page, '15c')
         button = page.locator(TAB)
-        check('tab-named-back-label', button.get_attribute('aria-label') == 'Back Label' and
-              button.get_attribute('title') == 'Back Label', button.get_attribute('title'))
+        check('tab-named-back-label', button.get_attribute('aria-label') == 'Back label' and
+              button.get_attribute('title') == 'Back label', button.get_attribute('title'))
         page.evaluate("document.querySelectorAll('.panel:not([hidden]) .panel-close').forEach(b => b.click())")
         page.focus('#tabs button[data-tab="library"]')    # the button before it on a 15C
         page.keyboard.press('Tab')

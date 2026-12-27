@@ -77,7 +77,7 @@ def main():
 
         check('65-explains-where-own-listings-are',
               page.locator('#program-hp65 p').text_content() ==
-              "The HP-65's own programs are in the Card Library. "
+              "The HP-65's own programs are in the Card library. "
               "These are programs from other calculators that can be translated.")
         page.locator('#program-library-panel').screenshot(path=str(args.output / '578-hp65-program-library.png'))
         page.locator('#program-card-library').click()

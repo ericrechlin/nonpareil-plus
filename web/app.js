@@ -2191,7 +2191,7 @@ function syncRotateControl() {
   button.hidden = !two;
   if (!two) return;
   button.disabled = false;
-  button.title = 'Turn the calculator to ' + ROTATIONS[otherOrientation()].toLowerCase() +
+  button.title = 'Rotate to ' + ROTATIONS[otherOrientation()].toLowerCase() +
     (isAdaptive() && cCall('orientation_lock') !== 0 ? ' (the orientation lock follows)' : '');
 }
 async function rotateTo(orientation) {
@@ -3997,7 +3997,7 @@ function updateStatusLine() {
   $('pause').dataset.paused = paused ? '1' : '0';
   $('pause').textContent = paused ? 'Resume' : 'Pause';
   const debuggerButton = /** @type {HTMLElement} */ (surface.document.querySelector('#tabs button[data-tab="debugger"]'));
-  const debuggerName = 'Internal Debugger' + (paused ? ' (paused)' : '');
+  const debuggerName = 'Internal debugger' + (paused ? ' (paused)' : '');
   if (debuggerButton.title !== debuggerName) {
     debuggerButton.title = debuggerName;
     debuggerButton.setAttribute('aria-label', debuggerName);
@@ -4940,7 +4940,7 @@ function showPausedNotice() {
   notice.textContent = text('pause_notice_text') + ': press ';
   const resume = document.createElement('b');
   resume.textContent = 'Resume';
-  notice.append(resume, ' in the Internal Debugger to run it');
+  notice.append(resume, ' in the Internal debugger to run it');
   notice.hidden = false;
   $('pause').classList.add('attention');
   clearTimeout(pausedNoticeTimer);
@@ -5989,8 +5989,8 @@ const toolFields = [
   ['Inspect execution and memory', 'inspect-value', 'inspect-address'],
   ['HP-41 Memory Editor RAM', 'mem-value', 'mem-index'],
   ['HP-41 Memory Editor ALPHA', 'mem-alpha'],
-  ['Card Library', 'card-title'],
-  ['Program Memory', 'progmem-codes'],
+  ['Card library', 'card-title'],
+  ['Program memory', 'progmem-codes'],
   ['', 'mem-flag', 'mem-xm', 'bp-add-text', 'dbg-count', 'trace-bank', 'trace-first', 'trace-last']
 ];
 const toolInputs = new Set();
@@ -6094,9 +6094,9 @@ function programHasEdits() {
 async function allowToolSwitch(generation, {clearing = false, action = 'changing calculators'} = {}) {
   const drafts = [];
   if (registerDirtyFields().length) drafts.push('Full register editor');
-  if (programHasEdits()) drafts.push('Program Memory');
-  if (stackHasEdits()) drafts.push('Stack and Registers');
-  if (nutRamEditing) drafts.push('Nut RAM Editor');
+  if (programHasEdits()) drafts.push('Program memory');
+  if (stackHasEdits()) drafts.push('Stack and registers');
+  if (nutRamEditing) drafts.push('Nut RAM editor');
   for (const [name, value] of toolFields)
     if (name && !drafts.includes(name) && toolInputs.has(value)) drafts.push(name);
   if (drafts.length) {
@@ -7630,7 +7630,7 @@ function refreshStack() {
           const question = info ? (set ? info.set : info.clear) : '';
           if (question) {
             box.checked = !set; /* unchanged until the answer */
-            const yes = await confirmAction('Stack and Registers', question,
+            const yes = await confirmAction('Stack and registers', question,
               [{id: 'confirm-yes', label: 'Yes', value: true}], 'No');
             if (!yes) return;
           }
@@ -8863,7 +8863,7 @@ async function refreshProgramLibrary() {
   try {
     await ensureProgramLibrary();
   } catch (error) {
-    $('program-details').textContent = 'The Program Library is not available: ' + error.message;
+    $('program-details').textContent = 'The Program library is not available: ' + error.message;
     return;
   }
   if (generation !== modelGeneration || !currentModel) return;

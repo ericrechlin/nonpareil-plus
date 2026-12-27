@@ -35,17 +35,18 @@ available, opens a smaller window with the browser's own title bar.
   Mouse/touch taps hit-test through the same KML button geometry, and
   host keyboard events go through the shared keyboard map
   ([keyboard-mapping.md](doc/native/keyboard-mapping.md)): Semantic or
-  Alphabetic, chosen in the **Keyboard Labels** panel, which also
+  Alphabetic, chosen in the **Keyboard labels** panel, which also
   lists the current model's keys. Several keys can be held at once;
   right-click or a mouse drag off a key latches it, and on touch screens a
   half-second long-press latches it. On the HP-41C, CV and CX, only ON
   latches by touch while the calculator is on. Lift your finger to run
   a function or wait for NULL and lift to cancel.
 - The page is one top bar and the calculator, centered and as large as the
-  window allows. Left: fold the bar away, the model, **Appearance**,
-  **Rotate**, the overlay, **Firmware** and **Zoom**. Right: the panel buttons,
-  the theme (system, light or dark), **Keyboard Labels**, **Reset**, the
-  **Internal Debugger**, **Settings** and **Help**. A button that does not
+  window allows. On the left you can fold the bar away, choose the model or
+  overlay, or use **Appearance**, **Rotate** and **Firmware**.
+  The right side has **Zoom**, the panel buttons,
+  the theme (system, light or dark), **Keyboard labels**, **Reset**, the
+  **Internal debugger**, **On top**, **Settings** and **Help**. A button that does not
   apply to the calculator is hidden. You can use the calculator while
   **Settings** is open. Panels open beside the calculator, several
   at once while it keeps room (the oldest close first), or below it in a narrow
@@ -92,8 +93,8 @@ available, opens a smaller window with the browser's own title bar.
   Tab presses the calculator's first shift key.
 - The browser tab shows the active calculator's icon. It shows an HP-35
   icon before a calculator opens. `python3 tools/test_web.py` checks the load, the switches and the fallback.
-- **Program Debugger** follows the calculator program pointer and supports Into, Over, Out, run to cursor and per-program breakpoints. Its controls and listing accept F2, F5–F9 and F11 while focused. Expand Stack and Registers to inspect a stop.
-- **Internal Debugger** offers architecture-aware register and stack reports,
+- **Program debugger** follows the calculator program pointer and supports Into, Over, Out, run to cursor and per-program breakpoints. Its controls and listing accept F2, F5–F9 and F11 while focused. Expand Stack and registers to inspect a stop.
+- **Internal debugger** offers architecture-aware register and stack reports,
   raw memory view, bank-aware breakpoints (address, `bank#addr`, or
   HP-41 global labels), single-step, step-N, run-to-breakpoint,
   instruction tracing with CPU/clock/IR/octal/HP-IL options, and the
@@ -117,7 +118,7 @@ available, opens a smaller window with the browser's own title bar.
   with white labels on black and the card name/ID above them. Eject restores
   the skin's default legends without removing the loaded program. The shared
   native fitter keeps text within each cell. The **Original card art** setting
-  (Card Library panel, default on, remembered in browser preferences) instead draws the
+  (Card library panel, default on, remembered in browser preferences) instead draws the
   card's original printed labels from its scan sidecars (`<card>.art.xml`,
   `.art.bmp`, `.art-anchors.xml`, fetched lazily for the loaded card only) when
   the native core verifies them and admits every region for this skin's band
@@ -133,7 +134,7 @@ available, opens a smaller window with the browser's own title bar.
   size they are seen. The faceplate bitmap band underneath is unchanged.
   `python3 tools/test_web_card_library_014.py` checks it.
 - The HP-41C/CV/CX, the Voyagers (10C, 11C, 12C, 15C and 16C), and the
-  HP-35/65/67 have a **Back Label** button in the top bar. It shows the same
+  HP-35/65/67 have a **Back label** button in the top bar. It shows the same
   vector artwork as Windows and Android while the calculator stays open.
   See `doc/native/back-labels-sources.txt` for the artwork sources. Drag the lower-right handle
   to set the preferred size for that model. The panel grows with the label.
@@ -145,7 +146,7 @@ available, opens a smaller window with the browser's own title bar.
   `python3 tools/test_web_tabs.py` check it.
 - Load a listing in **Programs** with **Import…**, then **Apply**. Use
   **Edit as Text** to add steps to an existing listing before applying.
-  [Program Memory guide](doc/native/program-memory.md)
+  [Program memory guide](doc/native/program-memory.md)
 - Adaptive skins: one adaptive skin per model, portrait
   when the canvas is taller than square and landscape when wider; the
   emulator switches faces as the canvas changes shape. **Lock orientation**
@@ -165,14 +166,14 @@ available, opens a smaller window with the browser's own title bar.
   remembered per model and orientation as `nonpareil.magnify.<id>.L` or `.P`).
   `python3 tools/test_web_magnify.py` checks it.
 - Copy display: the "Copy display as text" and "Copy display as
-  image" buttons at the foot of the **Stack and Registers** panel, and Ctrl+Shift+C (text; Chrome and
+  image" buttons at the foot of the **Stack and registers** panel, and Ctrl+Shift+C (text; Chrome and
   Firefox may keep it for their developer tools) and Ctrl+Alt+C (image, the
   display's rectangle as a PNG). `python3 tools/test_web_copy_display.py`
   checks it. **Ctrl+C** copies the display as a value and **Ctrl+V** pastes a
   number into X, or one line in EDIT mode on the HP-75C (Cmd on a Mac), without a question by the browser; selected
   text, text fields and open dialogs keep the browser's own copy and paste.
   `lite/clipboard_replay.py` checks both, on this page and in Nonpareil-Lite.
-- Program Library: under it, HP's application books for the
+- Program library: under it, HP's application books for the
   current calculator, book then program, with the book, part number,
   edition, example page, credit, source and any correction note. Load asks
   the CLEAR PRGM question and keys the listing in. If a program exceeds the
@@ -195,7 +196,7 @@ available, opens a smaller window with the browser's own title bar.
   bundles in `modules/`, listed in `models.json` "modules" and
   offered in that order: HP's modules first, named "HP 82143A Printer", then
   the third-party ones by name; plus arbitrary uploads), RAW import, export
-  and Export All in the Programs tab's Program Memory, DM41 dump
+  and Export All in the Programs tab's Program memory, DM41 dump
   import/export and V41 LOD import/export — all through the same core code paths as the
   native frontends.
 - **Wand.** On an HP-41, open **Modules**, select **HP 82153A Barcode Wand**
@@ -217,7 +218,7 @@ available, opens a smaller window with the browser's own title bar.
   or move asks first and says, in the core's words, what it loses (or
   "Nothing in memory is lost."); a plug into an empty port asks only when
   something is lost. The four ports and the active-bank page report update
-  at the foot of **Stack and Registers**. After Restore state or a V41 import, the page
+  at the foot of **Stack and registers**. After **Open state** or a V41 import, the page
   shows the core's notice when a file's modules had to be re-placed or left
   out (`tools/test_web_module_memory.py`).
 - On models with sound, **Settings → Play calculator beeps** is on by default.
