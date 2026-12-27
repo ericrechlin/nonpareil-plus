@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <unistd.h>
 
 static np_app *cur;
@@ -386,6 +387,84 @@ static void wand_functions(np_app *a, const char *state) {
   puts("PASS XEQ runs FOO, data during BAR, GTO and XEQ stored as a program line");
 }
 
+static char *next_leaf(char **cursor) {
+  while (**cursor) {
+    char *line = *cursor;
+    *cursor = strchr(line, '\n');
+    *(*cursor)++ = 0;
+    if (strcmp(strrchr(line, '\t') + 1, "-")) return line;
+  }
+  return NULL;
+}
+
+/* Match both visible fields in order, with no missing or extra leaves. */
+static void short_search(np_app *a, bool powers, const char *query) {
+  char *all = np_wand_tree_for_font(a, "", powers);
+  char *filtered = np_wand_tree_for_font(a, query, powers);
+  CHECK(all && filtered);
+  char *source = all, *results = filtered, *line;
+  while ((line = next_leaf(&source))) {
+    char *token = strrchr(line, '\t');
+    char *p = line + 2;
+    while (p < token && strncasecmp(p, query, strlen(query))) p++;
+    if (p == token) continue;
+    char *next = next_leaf(&results);
+    if (!next || strcmp(line, next)) {
+      fprintf(stderr, "Query [%s] expected [%s], got [%s]\n", query, line, next ? next : "");
+      CHECK(false);
+    }
+  }
+  CHECK(!next_leaf(&results));
+  free(filtered);
+  free(all);
+}
+
+static void wand_catalog(np_app *a) {
+  const char *empty = "0\tMy programs\tCAT 1\t-\n1\tNo programs in memory\t\t!\n"
+                      "0\tModule functions\tCAT 2\t-\n";
+  char *rows = np_wand_tree(a, "");
+  CHECK(rows && !strncmp(rows, empty, strlen(empty)));
+  char *functions = strstr(rows, "0\tFunctions\tCAT 3\t-\n");
+  char *numbers = strstr(rows, "0\tNumbers and keys\t\t-\n");
+  CHECK(functions && numbers && functions < numbers && strstr(numbers, "\t7\t\tE7:7\n"));
+  free(rows);
+
+  /* PRGM, LBL "AB", 1, PRGM. There is no explicit END yet. */
+  key(a, 3); key(a, 31); key(a, 33); key(a, 4); text(a, "ab"); key(a, 4);
+  text(a, "1"); key(a, 3);
+  rows = np_wand_tree(a, "");
+  CHECK(rows && strstr(rows, "XEQ \"AB\"") && strstr(rows, "GTO \"AB\"") && !strstr(rows, "No programs"));
+  free(rows);
+  rows = np_wand_tree(a, "No programs");
+  CHECK(rows && !*rows);
+  free(rows);
+  for (int powers = 0; powers <= 1; powers++) {
+    for (const char *q = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; *q; q++)
+      short_search(a, powers, (char[]){*q, 0});
+    short_search(a, powers, "nu");
+    short_search(a, powers, "un");
+    short_search(a, powers, "⁻¹");
+  }
+  rows = np_wand_tree(a, "num");
+  CHECK(rows && strstr(rows, "\t7\t\tE7:7\n"));
+  free(rows);
+  rows = np_wand_tree(a, "wan");
+  CHECK(rows && strstr(rows, "\tWNDDTA\t"));
+  free(rows);
+  char error[256];
+  CHECK(np_hp41_delete_program(a, 0, error, sizeof error));
+  rows = np_wand_tree(a, "");
+  CHECK(rows && !strncmp(rows, empty, strlen(empty)) && !strstr(rows, "XEQ \"AB\""));
+  free(rows);
+  const uint8_t unnamed[] = {0x11, 0x85, 0xc0, 0, 0x0d};
+  CHECK(np_hp41_import_raw_bytes(a, unnamed, sizeof unnamed));
+  rows = np_wand_tree(a, "CAT 1");
+  CHECK(rows && strstr(rows, "\tNo global labels in memory\t\t!\n"));
+  free(rows);
+  CHECK(np_hp41_delete_program(a, 0, error, sizeof error));
+  puts("PASS CAT 1 empty, keyed label, deletion and unnamed program, A-Z and 0-9 with both unit spellings");
+}
+
 static void label_names(np_app *a) {
   const uint8_t code[] = {0xc0,0,0xf3,0,'A',2,0x11,0,0x85,
                           0xc0,0,0xf3,0,'A','?',0x12,0,0x85,
@@ -465,6 +544,7 @@ static int duplicate(const char *kml, const char *countries, const char *wand, c
   sim_advance(a->sim, 100000);
   CHECK(!wand_flag(a) && r00(a) == 0);
   puts("PASS XROM 30,11 priority, disabled and stale scans, R00 kept until 7CLREG");
+  wand_catalog(a);
   label_names(a);
   np_close(a);
   cur = NULL;
