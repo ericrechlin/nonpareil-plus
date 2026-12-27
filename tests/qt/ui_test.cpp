@@ -3188,6 +3188,20 @@ static void checkReplacedInFront(const QString &root) {
 static void checkSizeOpenedAgain(const QString &root) {
   const QString p41 = catalogPath("/41cx-adaptive/41cx.kml");
   const auto settle = [] { QElapsedTimer t; t.start(); while (t.elapsed() < 700) { QApplication::processEvents(); QThread::msleep(5); } };
+  {   // DM Style has two different aspect ratios. A tall window can still fit more in landscape.
+    npq::settings().setValue("proportions", true);
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openFresh(root + "/41cx-dmstyle/41cx.kml"), "open DM Style");
+    w.showMaximized();
+    settle();
+    w.face()->resize(512, 600);
+    w.face()->refresh();
+    CHECK(npq_shown_orientation(w.face()->app()) == 'L', "the larger DM Style layout is landscape at 512x600");
+    w.face()->resize(400, 600);
+    w.face()->refresh();
+    CHECK(npq_shown_orientation(w.face()->app()) == 'P', "the larger DM Style layout is portrait at 400x600");
+  }
   for (bool hold : {true, false}) {
     npq::settings().setValue("proportions", hold);
     npq::MainWindow w(root);
