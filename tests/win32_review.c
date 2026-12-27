@@ -5571,6 +5571,18 @@ static int wand_case(HWND w) {
   save_screen("win32-wand-search", w, 0);
   printf("XEQ ANSWER: [%s]\n", np_display_text(app));
   require(program && atoi(np_display_text(app)) == 42, "scan XEQ ANSWER");
+  SetWindowTextW(wand.entry, L"avogadro");
+  HTREEITEM group = TreeView_GetChild(wand.tree, TreeView_GetRoot(wand.tree));
+  HTREEITEM constant = TreeView_GetChild(wand.tree, group);
+  require(group && constant && strstr(wand.snapshot, "6.02214076E23 mol^-1"), "Avogadro constant");
+  TreeView_SelectItem(wand.tree, constant);
+  wand_activate(constant);
+  rom_run(1);
+  uint64_t x;
+  require(sim_read_ram(app->sim, 3, &x) && x == 0x06022140760023ULL, "scanned constant in X");
+  SetWindowTextW(wand.entry, L"physical constants");
+  pump(6);
+  save_screen("win32-wand-constants", w, 0);
   rom_key(44);
   SetWindowTextW(wand.entry, L"wndd");
   require(strstr(wand.snapshot, "WNDDTA") && !strstr(wand.snapshot, "WNDSUB"), "filtered module");

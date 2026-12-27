@@ -4077,6 +4077,18 @@ static void checkWand(const QString &root) {
   CHECK(display(m.face()).trimmed().startsWith("42"), "XEQ gave [%s]", qPrintable(display(m.face())));
   entry->setText("answer");
   picture("qt-wand-search");
+  entry->setText("physical constants");
+  const auto constants = tree->findItems("Avogadro constant", Qt::MatchExactly | Qt::MatchRecursive);
+  CHECK(constants.size() == 1, "missing Avogadro constant");
+  if (!constants.isEmpty()) {
+    auto *row = constants.first();
+    CHECK(row->text(1) == "6.02214076E23 mol^-1", "wrong Avogadro value");
+    tree->setCurrentItem(row);
+    emit tree->itemClicked(row, 0);
+    run(m.face(), 1);
+    CHECK(display(m.face()).trimmed().startsWith("6.022"), "constant gave [%s]", qPrintable(display(m.face())));
+    picture("qt-wand-constants");
+  }
   entry->setText("wndd");
   CHECK(tree->findItems("WNDDTA", Qt::MatchExactly | Qt::MatchRecursive).size() == 1, "missing live WNDDTA");
   entry->setText("7");
