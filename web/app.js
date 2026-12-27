@@ -1183,7 +1183,7 @@ async function keepFrontState(generation, act, replaces) {
 async function importOverFront(generation, replaces, run) {
   if (!await allowToolSwitch(generation, {action: 'importing calculator memory'})) return undefined;
   // Permission to discard earlier edits does not cover input during a slow backup.
-  const area = document.querySelector('main');
+  const area = faceCanvas.closest('main');
   const events = ['input', 'pointerdown', 'keydown'];
   let interrupted = false;
   const stop = () => { interrupted = true; };
