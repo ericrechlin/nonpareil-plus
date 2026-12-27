@@ -819,11 +819,15 @@ def check_slots(page, main=None):
             assert re.search(rf"(?m)^{letter}-001[ \t]+(?:0?{i + 1}[ \t]+)?{i + 1}[ \t]*$", text), text
 
 
-def cancel_blank_card(page):
+def cancel_blank_card(page, is_prog):
+    blank = b"PROG 0\n" if is_prog else (
+        b'<magcard version="1.0" word-size="28" word-count="34"><word>3100000</word>' +
+        b'<word>0</word>' * 33 + b'</magcard>')
     choose_install(page, page.locator("#card-open"),
-                   {"name": "blank.prog", "mimeType": "text/plain", "buffer": b"PROG 0\n"})
+                   {"name": "blank.prog" if is_prog else "blank.xml", "mimeType": "text/plain", "buffer": blank})
     page.locator("#confirm").wait_for(state="visible", timeout=5000)
     warning = page.locator("#confirm-text").inner_text()
+    assert page.locator("#confirm-action").inner_text() == ("Erase program" if is_prog else "Erase steps")
     assert all(word in warning for word in ("RUN", "erase", "W/PRGM", "record")), warning
     assert page.evaluate("document.activeElement.value") == "cancel"
     page.keyboard.press("Enter")
@@ -849,9 +853,8 @@ def check_family_card(page, main, model, switches):
     wait_for(page, "() => document.querySelector('#card-status').textContent === 'Card read.'")
     media = download_card(page)
     assert content(media) and content(media) == content(fixture.read_bytes())
-    if is_prog:
-        cancel_blank_card(page)
-        assert download_card(page) == media
+    cancel_blank_card(page, is_prog)
+    assert download_card(page) == media
     close_cards(page)
     settings(page)
     main.evaluate(MAIN_STATE, {"save": False, "data": list(download_state(page))})

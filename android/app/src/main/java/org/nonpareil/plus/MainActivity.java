@@ -240,7 +240,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean card(long h,String path,int action);
  static native String cardEraseWarning(long h,String path);
  void confirmCard(String path,Runnable insert){
-  confirmCard("Blank card",cardEraseWarning(handle,path),"Erase program",insert);
+  confirmCard("Blank card",cardEraseWarning(handle,path),"65".equals(model)?"Erase program":"Erase steps",insert);
  }
  private void confirmCard(String title,String warning,String action,Runnable insert){
   if(warning==null){insert.run();return;}

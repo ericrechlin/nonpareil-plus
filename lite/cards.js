@@ -111,6 +111,7 @@ const cardList = $("card-list"), cardPreview = $("card-preview");
 const cardLabelMeasure = document.createElement("canvas").getContext("2d");
 const cardGraphemes = new Intl.Segmenter();
 const cardNameOrder = new Intl.Collator("en", {numeric: true});
+const eraseCardLabel = payload.model === "65" ? "Erase program" : "Erase steps";
 const cardLines = payload.model === "65" ? 3 : 2;
 const labelKeys = [..."ABCDE"].map(key => {
   const label = document.createElement("label"), input = document.createElement("textarea");
@@ -287,7 +288,7 @@ $("card-load").addEventListener("click", async () => {
   if (!entry) return;
   stageCardCollection(entry.collection);
   const warning = call("card_erase_warning", "string", entry.path);
-  if (warning && !await confirmChoice("Blank Card", warning, "Erase Program")) return;
+  if (warning && !await confirmChoice("Blank Card", warning, eraseCardLabel)) return;
   if (performCardAction(entry, false)) {
     if (!programs.hidden && $("program-text").value === programBaseline) selectProgram(programIndex);
     if (overlaySidebar.matches) closeSidebar("cards");
@@ -322,7 +323,7 @@ $("card-open").addEventListener("click", async () => {
   try {
     engine.FS.writeFile("/card-input", new Uint8Array(await file.arrayBuffer()));
     const warning = call("card_erase_warning", "string", "/card-input");
-    if (warning && !await confirmChoice("Blank Card", warning, "Erase Program")) return;
+    if (warning && !await confirmChoice("Blank Card", warning, eraseCardLabel)) return;
     insertCard("/card-input", false);
   } catch (error) {
     cardText(error.message);
