@@ -432,6 +432,46 @@ static void checkFreeResize(const QString &root, const QString &adaptive) {
   npq::settings().setValue("proportions", false);
 }
 
+// While the size changes the last picture is stretched, and the keys are where it shows them; then the face is drawn for the size it ended
+// with. Also where one drawing takes longer than the time between two sizes of a drag (a large window on a screen of a high scale).
+static void checkStretchedResize(const QString &root, const QString &adaptive) {
+  npq::settings().setValue("proportions", false);
+  npq::MainWindow w(root);
+  w.show();
+  w.openDocument(adaptive);
+  w.setCtrlForTest(0);
+  npq::FaceWidget *face = w.face();
+  npq_app *a = face->app();
+  QElapsedTimer t;
+  const auto settle = [&](int ms) { t.restart(); while (t.elapsed() < ms) { QApplication::processEvents(); QThread::msleep(5); } };
+  double ratio = 1;
+  const auto sharp = [&] { return std::abs(npq_width(a) - face->width() * ratio) < 1 && std::abs(npq_height(a) - face->height() * ratio) < 1; };
+  w.resize(700, 480);
+  for (qint64 took = 0; took < 110 && ratio < 16; ) {   // until a drawing takes longer than the 80 ms that a drag's sizes are apart
+    ratio *= 1.5;
+    settle(400);
+    face->setRatioForTest(ratio);
+    t.restart();
+    face->refresh();
+    took = t.elapsed();
+  }
+  settle(400);
+  w.resize(720, 490);
+  CHECK(sharp(), "the first size of a drag: the face is %dx%d for %dx%d", npq_width(a), npq_height(a), face->width(), face->height());
+  const int drawn = npq_width(a);
+  for (int i = 1; i <= 5; i++) w.resize(720 + 20 * i, 490 + 6 * i);
+  CHECK(npq_width(a) == drawn && !sharp(), "a face that is slow to draw (scale %.1f) was drawn again while the size changed", ratio);
+  int xs[256], ys[256], off = 0;
+  const int keys = npq_key_centers(a, xs, ys, 256);
+  for (int i = 0; i < keys; i++) {
+    const QPoint at = face->coreAt(QPointF((xs[i] + .5) * face->width() / npq_width(a), (ys[i] + .5) * face->height() / npq_height(a)));
+    if (std::abs(at.x() - xs[i]) > 1 || std::abs(at.y() - ys[i]) > 1) off++;
+  }
+  CHECK(keys > 0 && !off, "stretched, %d of %d keys are not where the picture shows them", off, keys);
+  settle(1500);
+  CHECK(sharp(), "after a drag the face is %dx%d for %dx%d at scale %.1f", npq_width(a), npq_height(a), face->width(), face->height(), ratio);
+}
+
 // Linux test 7 feedback on the window: the Search label, Rotate offered only where the face turns, the zoom a variant keeps, the zoom list
 // with a size between its steps, the menu bar hiding without stretching the face, and maximizing with Keep Proportions on.
 // ---- The window's shape (where transparency cannot show, the window is cut to the face, but only when the face is the whole window) ----
@@ -5620,7 +5660,7 @@ int main(int argc, char **argv) {
       QString adaptive;
       for (size_t i = 0; i < count && adaptive.isEmpty(); i++) { const QString path = QString::fromUtf8(npq_catalog_item(i)->path); if (path.endsWith("/15c-adaptive/15c.kml")) adaptive = path; }
       CHECK(!adaptive.isEmpty(), "no adaptive HP-15C face to test free resizing with");
-      if (!adaptive.isEmpty()) { checkLateRestore(root, adaptive); checkFreeResize(root, adaptive); }
+      if (!adaptive.isEmpty()) { checkLateRestore(root, adaptive); checkFreeResize(root, adaptive); checkStretchedResize(root, adaptive); }
       checkSkinKeepsEdits(root);
       checkResetStays(root);
       checkFirmwareSaves(root);

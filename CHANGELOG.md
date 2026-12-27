@@ -14,6 +14,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **On Linux and macOS, a maximized or full-screen window shows the orientation that fills it better.** This applies when Keep Proportions is on and Lock Orientation is off. Restoring the window brings back its earlier size and orientation.
 - **On Linux and macOS, Keep Proportions no longer fits the calculator to the maximized size when you restore the window.** This could happen when the system reported the earlier size late, and the window then stayed too large.
 - **On Linux and macOS, the window keeps its size when the same calculator is opened again.** One taller than two thirds of the screen became smaller.
+- **On Linux and macOS, dragging the window's edge is smoother.** The picture is stretched while the size changes and drawn sharp when it stays the same. Contributed by Warren Young.
 - **On Linux, tones start sooner and sound returns after the sound service restarts.** If the service starts for the first time after you open the calculator, reopen the program. The Mac version uses the same sound code, but we have not tested it on a Mac.
 - **Ctrl+Tab no longer runs the calculator at 16×.** Hold F12 on Windows and Linux, or Ctrl+Shift+Period on the web. Tab and Shift+Tab stay the calculator's shift keys.
 - **Licenses.** What comes from Eric Smith's Nonpareil is now under GPL version 3, the new code of Nonpareil+ stays GPL version 2 or later, and six calculator definitions made for Nonpareil+ say who made them and what they are based on.
