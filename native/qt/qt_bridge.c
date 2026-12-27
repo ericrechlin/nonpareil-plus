@@ -158,7 +158,10 @@ bool npq_aspect_fit(int edge, long *width, long *height, long frame_w, long fram
 
 npq_app *npq_open(const char *kml_path) {
   np_app *a = np_open(kml_path);
-  if (a) np_render(a);
+  if (a) {
+    np_known_firmware_faces(&catalog, a);
+    np_render(a);
+  }
   return (npq_app *)a;
 }
 const char *npq_open_error(void) { return np_open_error(); }

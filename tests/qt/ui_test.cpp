@@ -3957,7 +3957,65 @@ static void checkResetStays(const QString &root) {
   m.setOption(NPQ_OPT_EXIT_SAVE, exitSave);
 }
 
+static void checkFirmwareAcrossFaces(const QString &root) {
+  // The installed layout shares one calculator folder between both faces.
+  QTemporaryDir tree;
+  if (!tree.isValid()) { CHECK(false, "temporary faceplate tree"); return; }
+  const QString faces = tree.filePath("faceplates"), rom = tree.filePath("calculators/10c");
+  CHECK(QDir().mkpath(rom), "calculator folder");
+  for (const QString skin : {"10c-adaptive", "10c-dmstyle"}) {
+    QDir source(root + "/" + skin), target(faces + "/" + skin);
+    CHECK(QDir().mkpath(target.path()), "faceplate folder");
+    for (const QString &name : source.entryList(QDir::Files))
+      if (!name.endsWith(".ncd"))
+        CHECK(QFile::copy(source.filePath(name), target.filePath(name)), "copy %s", qPrintable(name));
+  }
+  const QString copy = faces + "/10c-adaptive/10c-test.ncd", state = tree.filePath("dm.nst");
+  CHECK(QFile::copy(root + "/10c-adaptive/10c.ncd", rom + "/10c.ncd") &&
+        QFile::copy(rom + "/10c.ncd", copy), "install 10C firmware");
+  const auto listed = [](npq::MainWindow &w) {
+    emit w.menu("File")->aboutToShow();
+    QAction *item = w.action("Firmware");
+    emit item->menu()->aboutToShow();
+    return item->isEnabled() && w.action("10c-test") && w.action("10c-test")->isChecked();
+  };
+  const auto read = [&] { QFile f(state); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  QSettings &prefs = npq::settings();
+  const QVariant old = prefs.value("variant/10c");
+  npq::MainWindow w(faces);
+  w.show();
+  if (!w.openFresh(faces + "/10c-adaptive/10c.kml")) { CHECK(false, "open 10C"); return; }
+  w.chooseFirmware("10c-test", false);
+  if (QAction *dm = w.action("DM Style")) dm->trigger();
+  CHECK(prefs.value("variant/10c").toString() == "10c-dmstyle" && listed(w), "DM Style lost the running firmware");
+  run(w.face(), 0.5);
+  tapOn(w.face());
+  run(w.face(), 0.5);
+  press(w.face(), Qt::Key_Backspace, QString(), 22);
+  run(w.face(), 0.3);
+  setR1(w, "42.75");
+  CHECK(npq_state_save(w.face()->app(), state.toUtf8().constData()), "save on DM Style");
+  const QByteArray original = read();
+  CHECK(!original.isEmpty() && npq_state_restore(w.face()->app(), state.toUtf8().constData()),
+        "in-place restore after changing face");
+  npq::MainWindow again(faces);
+  // Dismiss the error on a failing build so the test can report the refusal.
+  QTimer::singleShot(0, &again, [] {
+    if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) box->accept();
+  });
+  CHECK(again.openDocument(state) && again.action("DM Style") && again.action("DM Style")->isChecked() &&
+        listed(again) && holds(again, "42.75"), "new window did not restore the remembered face and firmware");
+  CHECK(QFile::remove(copy) && !npq_state_restore(w.face()->app(), state.toUtf8().constData()),
+        "missing firmware accepted");
+  const QString why = QString::fromUtf8(npq_state_notice());
+  CHECK(why.contains("10c-test.ncd") && why.contains(rom) && read() == original,
+        "missing firmware location or state changed: %s", qPrintable(why));
+  if (old.isValid()) prefs.setValue("variant/10c", old); else prefs.remove("variant/10c");
+  npq_catalog_scan(root.toUtf8().constData());
+}
+
 static void checkFirmwareMenu(const QString &root) {
+  checkFirmwareAcrossFaces(root);
   QTemporaryDir folder;
   CHECK(folder.isValid(), "temporary firmware folder");
   if (!folder.isValid()) return;
