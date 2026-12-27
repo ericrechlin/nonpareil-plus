@@ -700,6 +700,7 @@ void MainWindow::autosaveDue() {
 // A key that is held stays so, and is not down in the file; the previous file is kept when a save fails.
 bool MainWindow::autosaveNow() {
   if (!face_->app() || !npq_save_ready(face_->app())) return false;
+  keepPaper();   // The recovery file must not get ahead of the two-second paper timer.
   const QString model = QString::fromUtf8(npq_loaded_model(face_->app()));
   if (!saveUnder(companion_ ? companionPath(model) : autosavePath(model), true)) return false;
   autosaveFailed_ = false;

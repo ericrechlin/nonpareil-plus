@@ -28,6 +28,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Windows.** With Auto Save Files on, choosing the same calculator again saves your last keystrokes before offering to resume. Nonpareil+ keeps the ten most recent automatic saves in a series of resumed sessions. It preserves files you or another window changed and saves from separate fresh starts.
 - **Resuming on Windows.** If another program changes the file while you answer Save Changes, Nonpareil+ keeps that file even if its size and date stay the same.
 - **Linux and macOS.** Nonpareil+ resumes the newest save even if the system clock was set back. If another window or a different file has replaced a save, Nonpareil+ keeps a separate copy and tells you where to find it at the next start.
+- **Printer paper on Linux and macOS.** Automatic recovery saves now keep the latest printout even if the program stops before the next paper save.
 - **Linux.** If Auto Save On Exit fails, the window stays open and tells you why. Running out of disk space no longer empties your settings.
 - **Android and the web.** Opening a state file for the current calculator or importing a DM41 dump or V41 configuration keeps a backup of what it replaces. Look for it under **Open state**.
 - **Nonpareil-Lite.** Before replacing a calculator you’ve used, **Open State** lets you download it. If you choose to save first, check your downloads before selecting **Open the Other File**. In Settings, **Open Set-Aside Calculator** swaps a previous calculator with the current one.
