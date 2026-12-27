@@ -172,6 +172,7 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   cursor: default;   /* app.js shows a hand over keys and switches (0.16) */
 }
 

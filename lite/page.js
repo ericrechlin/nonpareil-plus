@@ -548,8 +548,9 @@ canvas.addEventListener("pointerdown", event => {
   event.preventDefault();
   if (paper) return;
   engine._lite_input_time(event.timeStamp);
-  engine._lite_pointer(source, x, y, 1);
+  const key = engine._lite_pointer(source, x, y, 1);
   changed();
+  if (key && event.pointerType === "touch") canvas.ownerDocument.defaultView?.navigator.vibrate?.(8);
 });
 
 canvas.addEventListener("pointermove", event => {

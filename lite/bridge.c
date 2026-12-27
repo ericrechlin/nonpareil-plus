@@ -231,8 +231,9 @@ void lite_key(int source, int key, int down) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-void lite_pointer(unsigned source, int x, int y, int down) {
+int lite_pointer(unsigned source, int x, int y, int down) {
   np_pointer_id(app, source, x, y, down);
+  return down && np_point_on_key(app, x, y);
 }
 
 EMSCRIPTEN_KEEPALIVE
