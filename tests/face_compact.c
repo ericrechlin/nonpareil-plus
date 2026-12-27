@@ -34,6 +34,7 @@
  */
 #include "app.h"
 #include "face.h"
+#include "platform.h"
 #include <dirent.h>
 #include <math.h>
 #include <stdio.h>
@@ -81,15 +82,39 @@ static bool spaced(const np_face_layout *L, const np_face_draw *d) {
   return letters >= 8;
 }
 
+/* Portrait Voyagers have one stroked rim per key. The gold brackets reach
+   farther out than the rims, and their vertical hooks carry no text. */
+static void check_voyager_edges(const char *name, const np_face_layout *L, int w) {
+  double left = w, right = w;
+  int rims = 0, hooks = 0;
+  for (size_t i = 0; i < L->draw_count; i++) {
+    const np_face_draw *d = &L->draw[i];
+    if (d->kind == NP_FACE_RECT && d->stroke) {
+      rims++;
+      left = fmin(left, d->x - d->width / 2);
+      right = fmin(right, w - (d->x + d->w + d->width / 2));
+    } else if (d->kind == NP_FACE_LINE && d->tag == NP_FACE_TAG_LEGEND && d->w == 0) {
+      hooks++;
+      CHECK(d->x - d->width / 2 >= 0 && d->x + d->width / 2 <= w,
+            "%s: bracket hook at %.2f outside width %d", name, d->x, w);
+    }
+  }
+  CHECK(hooks >= 2 && rims == L->key_count, "%s: %d hooks and %d rims for %d keys", name, hooks, rims, L->key_count);
+  CHECK(left > 0 && right > 0 && fabs(left - right) <= 1,
+        "%s: margins at the key rims are %.2f and %.2f", name, left, right);
+}
+
 /* Every text above, on or below a key and across it (three quarters of the key's height either
    way) is inside the compact view: no legend is cropped off. Letter-spaced lettering is no
    legend. */
-static void check_legends(const char *name, const np_face *f, int w, int h) {
+static void check_legends(const char *name, const np_face *f, int w, int h, bool voyager) {
   np_face_layout L = {0};
   if (!np_face_resolve(f, w, h, &L)) {
     CHECK(0, "%s: resolve %dx%d", name, w, h);
     return;
   }
+  if (voyager && w < h)
+    check_voyager_edges(name, &L, w);
   for (size_t i = 0; i < L.draw_count; i++) {
     const np_face_draw *d = &L.draw[i];
     if (d->kind != NP_FACE_TEXT || !d->text || d->tag == NP_FACE_TAG_WORDMARK || d->tag == NP_FACE_TAG_FRAME ||
@@ -212,7 +237,7 @@ static void check_face(np_app *a, const char *name, const np_face *f, const char
         "%s: face rect %d,%d %dx%d at %dx%d", name, rect[0], rect[1], rect[2], rect[3], w, h);
   check_bottom(a, name, w, h);
   CHECK(np_set_render_size(a, 2 * w, 2 * h) && np_render(a), "%s: compact at 2x", name);
-  check_legends(name, f, w, h);
+  check_legends(name, f, w, h, calcdef_get_platform(sim_get_calcdef(a->sim)) == PLATFORM_VOYAGER);
   /* The paper shows as far as the view goes (a Topcat's top half is cropped), its print line in it. */
   if (a->kml->has_paper)
     CHECK(a->kml->paper_offset.x >= 0 && a->kml->paper_offset.y >= 0 && a->kml->paper_size.height > 0 &&
@@ -264,7 +289,7 @@ static const struct {
   const char *face;
   int x, y, w, h;
 } pinned[] = {
-    {"15c-adaptive/15c.face", 68, 30, 1159, 717},        {"15c-adaptive/15c-portrait.face", 22, 21, 533, 1053},
+    {"15c-adaptive/15c.face", 68, 30, 1159, 717},        {"15c-adaptive/15c-portrait.face", 22, 21, 544, 1053},
     {"25-adaptive/25-landscape.face", 46, 30, 1197, 669}, {"25-adaptive/25.face", 50, 30, 550, 1163},
     {"35-adaptive/35-landscape.face", 98, 41, 1246, 698}, {"35-adaptive/35.face", 86, 41, 641, 1336},
     {"19c-adaptive/19c.face", 79, 13, 657, 1436},         {"65-adaptive/65.face", 93, 50, 626, 1358},
