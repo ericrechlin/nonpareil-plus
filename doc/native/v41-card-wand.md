@@ -8,11 +8,19 @@ The wand can occupy any free port. They work together.
 
 Plug in **HP 82153A Barcode Wand** under Modules and open **HP-41 Wand**.
 On the web, use the pen beside Modules. On Android, use the side panel
-or the Wand page. The offline Lite pages have no wand.
+or open **HP-41 → HP-41 Wand** for a full page with the calculator display.
+The offline Lite pages have no wand.
 Choose a key once to scan it. Try **3**, **0**, **STO**, **0**, **0**,
 then **SIN** in degrees mode. The display shows 0.5 and R00 still holds 30.
-Use the search field to narrow the tree. The same field accepts data for
-**Scan number**, **Scan text** (replace ALPHA) and **Append text**.
+
+Type in **Search, or type your own data** to narrow the tree. Click a
+match once to scan it. To scan the entry itself, use the choices under
+**Scan what you typed as** (on a narrow Android screen, tap **Scan as…**).
+**Number** becomes available for a complete number such as `-2.25E-3`.
+Only **Number** ignores spaces at the start and end of the entry.
+**ALPHA text** replaces the ALPHA register and **Add to ALPHA** appends
+to it. Clear the field to hide these choices and see the whole tree.
+
 Scan data when the wand ROM asks for it with WNDDTA or WNDDTX, or send
 a row directly. The calculator displays the ROM's own prompts and errors.
 

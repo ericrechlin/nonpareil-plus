@@ -7,6 +7,7 @@
 #include <QHeaderView>
 #include <QSettings>
 #include <QSplitter>
+#include <QStackedLayout>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
@@ -314,20 +315,39 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   resize(450, 510);
   auto *layout = new QVBoxLayout(this);
   entry_ = new QLineEdit(this);
-  entry_->setPlaceholderText(tr("Search the paper keyboard or enter data"));
+  auto *label = new QLabel(tr("Search, or type your own data"), this);
+  label->setBuddy(entry_);
+  entry_->setAccessibleName(label->text());
+  layout->addWidget(label);
   entry_->setClearButtonEnabled(true);
   layout->addWidget(entry_);
+  // Reserve the taller page's height so typing never moves the tree.
+  auto *actions = new QStackedLayout;
+  layout->addLayout(actions);
+  actions->addWidget(new QLabel(tr("Click a key or function below to scan it."), this));
+  auto *group = new QWidget(this);
+  group->setAccessibleName(tr("Scan what you typed as:"));
+  auto *box = new QVBoxLayout(group);
+  box->setContentsMargins(0, 0, 0, 0);
+  box->addWidget(new QLabel(group->accessibleName(), group));
   auto *buttons = new QHBoxLayout;
-  layout->addLayout(buttons);
-  auto add = [this, buttons](const QString &title, const QString &action) {
-    auto *button = new QPushButton(title, this);
+  box->addLayout(buttons);
+  actions->addWidget(group);
+  auto add = [this, group, buttons](const QString &title, const QString &action) {
+    auto *button = new QPushButton(title, group);
     button->setAutoDefault(false);
     connect(button, &QPushButton::clicked, this, [this, action, title] { scan(action, title); });
     buttons->addWidget(button);
+    return button;
   };
-  add(tr("Scan number"), "number");
-  add(tr("Scan text"), "text");
-  add(tr("Append text"), "append");
+  auto *number = add(tr("Number"), "number");
+  number->setEnabled(false);
+  add(tr("ALPHA text"), "text");
+  add(tr("Add to ALPHA"), "append");
+  connect(entry_, &QLineEdit::textChanged, this, [actions, number](const QString &text) {
+    number->setEnabled(npq_wand_number_valid(text.toUtf8()));
+    actions->setCurrentIndex(text.isEmpty() ? 0 : 1);
+  });
   tree_ = new QTreeWidget(this);
   tree_->setHeaderLabels({tr("Paper keyboard"), tr("Details")});
   tree_->setColumnWidth(0, 230);
@@ -336,7 +356,7 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   tree_->setIndentation(16);
   tree_->setExpandsOnDoubleClick(false);
   layout->addWidget(tree_, 1);
-  status_ = new QLabel(tr("Click a key or function to scan it."), this);
+  status_ = new QLabel(this);
   status_->setTextFormat(Qt::PlainText);
   status_->setWordWrap(true);
   layout->addWidget(status_);

@@ -4387,8 +4387,29 @@ static void checkWand(const QString &root) {
   }
   picture("qt-wand");
   CHECK(display(m.face()).trimmed().startsWith("42"), "XEQ gave [%s]", qPrintable(display(m.face())));
+  const QRect treeBefore = tree->geometry();
+  const auto buttons = window->findChildren<QPushButton *>();
+  CHECK(buttons.size() == 3 && !buttons[0]->isVisible() && !buttons[1]->isVisible() &&
+        !buttons[2]->isVisible(), "empty Wand field hides scan buttons");
+  CHECK(entry->accessibleName() == "Search, or type your own data", "Wand input label");
+  if (buttons.size() != 3) return;
   entry->setText("answer");
+  QApplication::processEvents();
+  CHECK(tree->geometry() == treeBefore, "typing moved the paper keyboard");
+  CHECK(buttons[0]->text() == "Number" && !buttons[0]->isEnabled() &&
+        buttons[1]->text() == "ALPHA text" && buttons[2]->text() == "Add to ALPHA", "Wand text choices");
+  for (auto *b : buttons) CHECK(b->isVisible() && !b->autoDefault(), "typing must not pick a default action");
   picture("qt-wand-search");
+  entry->setText("-1.25e3");
+  CHECK(buttons[0]->isEnabled(), "valid number disabled");
+  press(entry, Qt::Key_Return, "\r", 0);
+  run(m.face(), 1);
+  CHECK(window->isVisible() && display(m.face()).trimmed().startsWith("42"), "Enter sent an unwanted scan");
+  entry->setText("-1.25e");
+  CHECK(!buttons[0]->isEnabled(), "unfinished exponent enabled");
+  entry->clear();
+  QApplication::processEvents();
+  CHECK(!buttons[1]->isVisible() && tree->geometry() == treeBefore, "clearing the field moved the tree");
   entry->setText("physical constants");
   const auto constants = tree->findItems("Avogadro constant", Qt::MatchExactly | Qt::MatchRecursive);
   CHECK(constants.size() == 1, "missing Avogadro constant");

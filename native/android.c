@@ -1069,6 +1069,13 @@ JNIEXPORT jstring JNICALL JNI(wandTree)(JNIEnv *e, jclass c, jlong h, jstring qu
   free(rows);
   return result;
 }
+JNIEXPORT jboolean JNICALL JNI(wandNumberValid)(JNIEnv *e, jclass c, jstring data) {
+  const char *text = (*e)->GetStringUTFChars(e, data, NULL);
+  if (!text) return false;
+  bool ok = np_wand_number(text).count != 0;
+  (*e)->ReleaseStringUTFChars(e, data, text);
+  return ok;
+}
 JNIEXPORT jstring JNICALL JNI(wandSend)(JNIEnv *e, jclass c, jlong h, jstring action, jstring data) {
   const char *token = (*e)->GetStringUTFChars(e, action, NULL);
   if (!token) return NULL;

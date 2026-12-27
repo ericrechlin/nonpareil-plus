@@ -334,7 +334,9 @@ public class ActivitySessionTest {
     }
 
     @Test public void wandFollowsTheModule() throws Exception {
-        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume();
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume().visible();
         MainActivity a = controller.get();
         long handle = a.registerHandle();
         String path = PAYLOAD.resolve("modules/WAND.MOD").toString();
@@ -346,13 +348,34 @@ public class ActivitySessionTest {
         a.modulesChanged();
         assertTrue(wand.available());
         for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
+        assertFalse(a.sidePaneOpen());
+        android.view.Menu menu = new android.widget.PopupMenu(a, a.sidePane).getMenu();
+        a.populateMenu(menu, true);
+        a.prepareMenu(menu);
+        android.view.MenuItem item = menu.findItem(MainActivity.MENU_WAND);
+        assertTrue(item.isVisible());
+        assertEquals("HP-41 Wand", item.getTitle().toString());
+        a.onOptionsItemSelected(item);
+        assertFalse(a.sidePaneOpen());
+        assertTrue(a.wandPanel.isShown());
+        assertEquals(new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8),
+                ((android.widget.TextView) a.wandPanel.getChildAt(0)).getText().toString());
+        a.onOptionsItemSelected(menu.findItem(27)); // Show calculator
         a.sidePane.open(wand.id());
         WandPanel panel = a.wandPanel;
         assertTrue(a.sidePane.showing(wand.id()));
+        assertFalse("empty field hides scan choices", panel.buttons.getVisibility() == View.VISIBLE);
+        assertFalse(panel.compact.getVisibility() == View.VISIBLE);
+        assertEquals("Search, or type your own data", ((android.widget.TextView) panel.getChildAt(1)).getText());
+        assertEquals(panel.entry.getId(), panel.getChildAt(1).getLabelFor());
+        String[] labels = {"Number", "ALPHA text", "Add to ALPHA"};
+        for (int i = 0; i < labels.length; i++)
+            assertEquals(labels[i], ((android.widget.Button) panel.buttons.getChildAt(i)).getText().toString());
         panel.entry.setText("avogadro");
+        assertFalse(panel.buttons.getChildAt(0).isEnabled());
         assertEquals(3, panel.list.getCount());
         // Phone portrait, a short landscape pane and a tablet pane.
-        for (int[] size : new int[][]{{180, 640}, {320, 480}, {360, 240}, {600, 800}}) {
+        for (int[] size : new int[][]{{120, 640}, {180, 640}, {280, 480}, {320, 480}, {360, 240}, {600, 800}}) {
             int w = a.dp(size[0]), h = a.dp(size[1]);
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
@@ -364,7 +387,15 @@ public class ActivitySessionTest {
             assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
             ViewGroup buttons = panel.buttons;
             View compact = panel.compact;
-            if (size[0] == 180 || size[1] == 240) {
+            int top = panel.list.getTop();
+            panel.entry.setText("");
+            panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            panel.layout(0, 0, w, h);
+            assertEquals(top, panel.list.getTop());
+            assertFalse(buttons.getVisibility() == View.VISIBLE || compact.getVisibility() == View.VISIBLE);
+            panel.entry.setText("avogadro");
+            if (size[0] < 280 || size[1] == 240 || (size[0] == 280 && compact.getVisibility() == View.VISIBLE)) {
                 assertEquals(View.GONE, buttons.getVisibility());
                 assertEquals(View.VISIBLE, compact.getVisibility());
                 assertTrue(compact.getHeight() >= a.dp(48));
@@ -375,11 +406,22 @@ public class ActivitySessionTest {
             for (int i = 0; i < buttons.getChildCount(); i++) {
                 assertTrue(buttons.getChildAt(i).getHeight() >= a.dp(48));
                 assertTrue(buttons.getChildAt(i).getWidth() >= a.dp(48));
+                android.widget.Button action = (android.widget.Button) buttons.getChildAt(i);
+                assertTrue(action.getWidth() - action.getPaddingLeft() - action.getPaddingRight()
+                        >= action.getPaint().measureText(action.getText().toString()));
             }
         }
+        int width = a.dp(410), height = a.dp(89);
+        panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        panel.layout(0, 0, width, height);
+        View search = (View) panel.entry.getParent();
+        assertTrue("landscape keyboard cuts off Scan as", search.getTop() + panel.compact.getBottom() <= height);
+        assertEquals(View.VISIBLE, panel.compact.getVisibility());
         panel.entry.setText("wndd");
         assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
         panel.entry.setText("7");
+        assertTrue(panel.buttons.getChildAt(0).isEnabled());
         View digit = panel.list.getAdapter().getView(1, null, panel.list);
         assertEquals("7", ((android.widget.TextView) digit).getText().toString());
         panel.list.performItemClick(digit, 1, 1);
@@ -396,6 +438,7 @@ public class ActivitySessionTest {
         assertFalse(a.sidePane.showing(wand.id()));
         a.sidePane.open(wand.id());
         assertEquals("6.02214076E+23", a.wandPanel.entry.getText().toString());
+        assertTrue(a.wandPanel.buttons.getChildAt(0).isEnabled());
         controller.pause().stop().destroy();
     }
 

@@ -2,7 +2,8 @@
 /* Modeless HP-41 paper keyboard, included by win32.c. */
 #include "hp41_wand.h"
 
-enum { WAND_ENTRY = 11, WAND_NUMBER, WAND_TEXT, WAND_APPEND, WAND_TREE, WAND_STATUS };
+enum { WAND_ENTRY = 11, WAND_NUMBER, WAND_TEXT, WAND_APPEND, WAND_TREE, WAND_STATUS,
+       WAND_PROMPT, WAND_HINT };
 static struct {
   HWND entry, tree, status;
   int dpi;
@@ -22,9 +23,12 @@ static void wand_layout(void) {
   int button = (width - 2*m) / 3;
   MoveWindow(GetDlgItem(wand_window, 10), m, m, width, wand_px(20), TRUE);
   MoveWindow(wand.entry, m, m + wand_px(20), width, h, TRUE);
+  int prompt = 2*m+h+wand_px(20);
+  MoveWindow(GetDlgItem(wand_window, WAND_HINT), m, prompt, width, wand_px(20)+h, TRUE);
+  MoveWindow(GetDlgItem(wand_window, WAND_PROMPT), m, prompt, width, wand_px(20), TRUE);
   for (int i = 0; i < 3; i++)
-    MoveWindow(GetDlgItem(wand_window, WAND_NUMBER + i), m+i*(button+m), 2*m+h+wand_px(20), button, h, TRUE);
-  int top = 3*m + 2*h + wand_px(20), y = r.bottom - m - wand_px(36);
+    MoveWindow(GetDlgItem(wand_window, WAND_NUMBER + i), m+i*(button+m), prompt+wand_px(20), button, h, TRUE);
+  int top = prompt+wand_px(20)+h+m, y = r.bottom - m - wand_px(36);
   MoveWindow(wand.tree, m, top, width, y-m-top, TRUE);
   MoveWindow(wand.status, m, y, width, wand_px(36), TRUE);
 }
@@ -33,6 +37,17 @@ static void wand_entry(char *data, int size) {
   wchar_t input[129];
   GetWindowTextW(wand.entry, input, 129);
   if (!WideCharToMultiByte(CP_UTF8, 0, input, -1, data, size, NULL, NULL)) *data = 0;
+}
+
+static void wand_actions(void) {
+  char input[520];
+  wand_entry(input, sizeof input);
+  int show = *input ? SW_SHOWNA : SW_HIDE;
+  ShowWindow(GetDlgItem(wand_window, WAND_HINT), *input ? SW_HIDE : SW_SHOWNA);
+  ShowWindow(GetDlgItem(wand_window, WAND_PROMPT), show);
+  EnableWindow(GetDlgItem(wand_window, WAND_NUMBER), np_wand_number(input).count != 0);
+  for (int i = WAND_NUMBER; i <= WAND_APPEND; i++)
+    ShowWindow(GetDlgItem(wand_window, i), show);
 }
 
 static void wand_fill(void) {
@@ -136,7 +151,10 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     else wand_fill();
     return 0;
   case WM_COMMAND:
-    if (LOWORD(wp) == WAND_ENTRY && HIWORD(wp) == EN_CHANGE) wand_fill();
+    if (LOWORD(wp) == WAND_ENTRY && HIWORD(wp) == EN_CHANGE) {
+      wand_actions();
+      wand_fill();
+    }
     if (LOWORD(wp) == WAND_NUMBER) wand_send("number");
     if (LOWORD(wp) == WAND_TEXT) wand_send("text");
     if (LOWORD(wp) == WAND_APPEND) wand_send("append");
@@ -175,12 +193,15 @@ static void show_wand(HWND owner) {
     wand_window = tool_create(owner, NP_UX_WAND, "NonpareilWand", NULL, 140, 140,
                               wand_px(465), wand_px(515), 0, NULL);
     if (!wand_window) return;
-    wand_child(10, L"STATIC", L"Search the paper keyboard or enter data", SS_NOPREFIX);
+    wand_child(10, L"STATIC", L"Search, or type your own data", SS_NOPREFIX);
     wand.entry = wand_child(WAND_ENTRY, L"EDIT", wand_draft, ES_AUTOHSCROLL | WS_TABSTOP);
     SendMessageW(wand.entry, EM_SETLIMITTEXT, 128, 0);
-    wand_child(WAND_NUMBER, L"BUTTON", L"Scan number", WS_TABSTOP);
-    wand_child(WAND_TEXT, L"BUTTON", L"Scan text", WS_TABSTOP);
-    wand_child(WAND_APPEND, L"BUTTON", L"Append text", WS_TABSTOP);
+    wand_child(WAND_HINT, L"STATIC", L"Click a key or function below to scan it.", SS_CENTERIMAGE | SS_NOPREFIX);
+    wand_child(WAND_PROMPT, L"STATIC", L"Scan what you typed as:", SS_NOPREFIX);
+    wand_child(WAND_NUMBER, L"BUTTON", L"Number", WS_TABSTOP);
+    wand_child(WAND_TEXT, L"BUTTON", L"ALPHA text", WS_TABSTOP);
+    wand_child(WAND_APPEND, L"BUTTON", L"Add to ALPHA", WS_TABSTOP);
+    wand_actions();
     wand.tree = wand_child(WAND_TREE, WC_TREEVIEWW, L"", WS_TABSTOP | TVS_HASBUTTONS |
                             TVS_LINESATROOT | TVS_HASLINES | TVS_SHOWSELALWAYS);
     dc = GetDC(wand.tree);
@@ -192,7 +213,7 @@ static void show_wand(HWND owner) {
     SelectObject(dc, previous);
     ReleaseDC(wand.tree, dc);
     SendMessageW(wand.tree, TVM_SETITEMHEIGHT, wand_px(22), 0);
-    wand.status = wand_child(WAND_STATUS, L"STATIC", L"Click a key or function to scan it.", SS_NOPREFIX);
+    wand.status = wand_child(WAND_STATUS, L"STATIC", L"", SS_NOPREFIX);
     wand_layout();
     SetTimer(wand_window, 1, 1000, NULL);
   }
