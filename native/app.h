@@ -284,7 +284,7 @@ enum { NP_CAP_HP41=1, NP_CAP_CARD=2, NP_CAP_PRINTER=4, NP_CAP_HPIL=8,
        NP_CAP_INFRARED=16, NP_CAP_PRINTER82143=32, NP_CAP_MEMORY=64,
        /* An 82104A Card Reader module is plugged into the HP-41 (its ROM;
           the reader hardware itself is not emulated, see hp41_ports.h). */
-       NP_CAP_HP41_CARD_READER=128,
+       NP_CAP_HP41_CARD_READER=128, NP_CAP_HP41_WAND=256,
        /* The Program Library is offered: the listing models and the HP-41s
           (RAW programs, native/program_library.h). */
        NP_CAP_PROGRAM_LIBRARY=512,

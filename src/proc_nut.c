@@ -372,6 +372,59 @@ void sim_remove_module_pages(sim_t *sim,plugin_module_t *module) {
     n->bank_group[p]=active?active->bank_group:0;
   }
 }
+enum { WAND_ADDRESS = 0xfe };
+
+static void wand_clear(nut_reg_t *n) {
+  n->wand_pos = n->wand_count = 0;
+  n->ext_flag[EF_WAND_DATA_AVAIL] = false;
+}
+
+static bool wand_read(sim_t *sim, int reg UNUSED) {
+  nut_reg_t *n = get_chip_data(sim->first_chip);
+  if (!n->wand_count) return false;
+  unsigned byte = n->wand_bytes[n->wand_pos++];
+  n->c[0] = byte & 15;
+  n->c[1] = byte >> 4;
+  if (n->wand_pos == n->wand_count) wand_clear(n);
+  return true;
+}
+
+void sim_wand_reconfigure(sim_t *sim) {
+  if (sim->platform != PLATFORM_COCONUT) return;
+  nut_reg_t *n = get_chip_data(sim->first_chip);
+  bool present = false;
+  for (plugin_module_t *m = sim_get_next_module(sim, NULL); m; m = sim_get_next_module(sim, m))
+    if (plugin_module_get_hardware(m) == HARDWARE_WAND) present = true;
+  n->pf_exists[WAND_ADDRESS] = present;
+  n->rd_n_fcn[WAND_ADDRESS] = present ? wand_read : NULL;
+  if (!present) wand_clear(n);
+}
+
+bool sim_wand_present(sim_t *sim) {
+  if (!sim || sim->platform != PLATFORM_COCONUT) return false;
+  nut_reg_t *n = get_chip_data(sim->first_chip);
+  return n->pf_exists[WAND_ADDRESS];
+}
+
+static void wand_wake(sim_t *sim, nut_reg_t *n) {
+  if (!n->awake) {
+    n->awake = true;
+    chip_event(sim, NULL, event_wake, 0, 0, NULL);
+  }
+}
+
+bool sim_wand_scan(sim_t *sim, const uint8_t *bytes, size_t count) {
+  if (!bytes || !count || count > SIM_WAND_MAX || !sim_wand_present(sim)) return false;
+  nut_reg_t *n = get_chip_data(sim->first_chip);
+  if (n->wand_count) return false;
+  memcpy(n->wand_bytes, bytes, count);
+  n->wand_count = count;
+  n->ext_flag[EF_WAND_DATA_AVAIL] = true;
+  sim_set_changed(sim, true);
+  wand_wake(sim, n);
+  return true;
+}
+
 void sim_rambox_reconfigure(sim_t *sim) {
   if(!sim || sim->arch!=ARCH_NUT)return;
   nut_reg_t *n=get_chip_data(sim->first_chip);
@@ -2737,14 +2790,22 @@ static void nut_event_fn (sim_t      *sim,
       break;
     case event_sleep:
       nut_kbd_scanner_sleep (nut_reg);
+#ifdef NP_NATIVE
+      /* A scan that arrived during a calculation still asserts wake. */
+      if (nut_reg->wand_count) wand_wake(sim, nut_reg);
+#endif
       break;
     case event_reset:
       nut_reset (sim);
+#ifdef NP_NATIVE
+      if (nut_reg->coconut_keyboard) wand_clear(nut_reg);
+#endif
       break;
 #ifdef NP_NATIVE
     case event_restore_completed:
       if (nut_reg->coconut_keyboard)
         {
+          wand_clear(nut_reg);
           /* Release the old host's physical keys, keeping the ROM's
              latched key code and execution position. */
           nut_release_key (sim, -1);

@@ -1,11 +1,14 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* 82104A card reader and 82153A wand admitted as ROM-only modules, as in
- * V41 R9O (empty 0xFC/0xFE peripheral handlers). See doc/native/v41-card-wand.md.
+/* 82104A card reader and 82153A wand with the original ROMs. See doc/native/v41-card-wand.md.
  *
  *   np-v41-card-wand-test <41xx.kml> <CARD-RDR.MOD> <WAND.MOD>
  *   np-v41-card-wand-test hepmem <41xx.kml> <HEPAX.MOD> <HEP-MEM.MOD> <HEP-2MEM.MOD>
  */
 #include "app.h"
+#include "hp41_power.h"
+#include "hp41_program.h"
+#include "hp41_wand.h"
+#include "memory_edit.h"
 #include "module_info.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -140,6 +143,137 @@ static void card_functions(np_app *a) {
   printf("PASS 7DSP2 display \"%s\"\n", np_display_text(a));
 }
 
+static uint64_t wand_flag(np_app *a) {
+  chip_t *cpu = sim_get_next_chip(a->sim, NULL);
+  int reg = sim_find_register(a->sim, cpu, "ext_flag");
+  uint64_t flags;
+  CHECK(reg >= 0 && sim_read_register(a->sim, cpu, reg, 0, &flags));
+  return (flags >> 2) & 1;
+}
+
+static void scan(np_app *a, np_wand_row row) {
+  CHECK(sim_wand_scan(a->sim, row.bytes, row.count));
+  CHECK(awake(a) && wand_flag(a));
+  sim_advance(a->sim, 60000);
+  CHECK(!wand_flag(a));
+}
+
+static void row_is(np_wand_row row, const char *bytes, unsigned count) {
+  CHECK(row.count == count && !memcmp(row.bytes, bytes, count));
+}
+
+static void encoder(void) {
+  row_is(np_wand_digit(1), "\x81", 1);
+  row_is(np_wand_digit(13), "\xbd", 1);
+  row_is(np_wand_key(NP_WAND_FUNCTION, 0x91), "\xa0\x91", 2);
+  row_is(np_wand_key(NP_WAND_CHAR, 'A'), "\xa1\x81", 2);
+  row_is(np_wand_key(NP_WAND_IND, 0), "\xa2\x80", 2);
+  row_is(np_wand_xrom(27, 1), "\xce\xc1", 2);
+  row_is(np_wand_direct(0x1e, (const uint8_t *)"FOO", 3), "\x43\x40\x1e" "FOO", 6);
+  row_is(np_wand_number("3"), "\x0e\x63\xaa", 3);
+  row_is(np_wand_number("12"), "\x8b\x61\x2a", 3);
+  row_is(np_wand_text((const uint8_t *)"ABC", 3, false), "\x3a\x73" "ABC", 5);
+  CHECK(np_wand_number("12345678901234567890123456789").count == SIM_WAND_MAX);
+  CHECK(!np_wand_number("123456789012345678901234567890").count);
+  CHECK(!np_wand_number("X").count && !np_wand_number("").count);
+  CHECK(!np_wand_text((const uint8_t *)"123456789012345", 15, true).count);
+  CHECK(!np_wand_digit(14).count && !np_wand_xrom(32, 0).count && !np_wand_xrom(1, 64).count);
+}
+
+/* A pending row belongs to the wand. Saving neither consumes it nor
+   rearms it when the state is opened. The ROM and stack survive. */
+static void pending(np_app *a, const char *state) {
+  scan(a, np_wand_number("123"));
+  uint64_t x = x_reg(a);
+  np_wand_row row = np_wand_number("45");
+  CHECK(sim_wand_scan(a->sim, row.bytes, row.count));
+  CHECK(!sim_wand_scan(a->sim, row.bytes, row.count));
+  CHECK(np_state_save(a, state) && wand_flag(a));
+  sim_advance(a->sim, 60000);
+  CHECK(!wand_flag(a) && atoi(np_display_text(a)) == 45);
+  CHECK(np_state_restore(a, state) && !wand_flag(a) && sim_wand_present(a->sim));
+  sim_advance(a->sim, 60000);
+  CHECK(!wand_flag(a) && x_reg(a) == x);
+  puts("PASS pending scan is transient, saving leaves the live row intact");
+}
+
+static void wand_functions(np_app *a, const char *state) {
+  encoder();
+  CHECK((np_capabilities(a) & NP_CAP_HP41_WAND) && !wand_flag(a));
+  scan(a, np_wand_digit(3));
+  CHECK(atoi(np_display_text(a)) == 3);
+  scan(a, np_wand_digit(0));
+  scan(a, np_wand_key(NP_WAND_FUNCTION, 0x91)); /* STO, then 00 */
+  CHECK(strstr(np_display_text(a), "STO"));
+  scan(a, np_wand_digit(0));
+  scan(a, np_wand_digit(0));
+  scan(a, np_wand_key(NP_WAND_FUNCTION, 0x59)); /* SIN 30 degrees */
+  CHECK(x_reg(a) == 0x05000000000999ULL);
+  np_wand_row recall = np_wand_direct(0x90, (const uint8_t[]){0}, 1);
+  scan(a, recall);
+  CHECK(atoi(np_display_text(a)) == 30);
+  scan(a, np_wand_xrom(30, 11)); /* 7CLREG in the other plug-in ROM */
+  scan(a, recall);
+  CHECK(x_reg(a) == 0);
+  puts("PASS digits, STO 00, SIN, direct RCL 00 and XROM 30,11");
+  scan(a, np_wand_xrom(27, 1));
+  CHECK(strstr(np_display_text(a), "SCAN DATA"));
+  scan(a, np_wand_number("-2.5E+2"));
+  CHECK(atoi(np_display_text(a)) == -250);
+  scan(a, np_wand_number("2"));
+  scan(a, np_wand_xrom(27, 2));
+  CHECK(strstr(np_display_text(a), "SC TO"));
+  scan(a, np_wand_number("123"));
+  scan(a, np_wand_direct(0x90, (const uint8_t[]){2}, 1));
+  CHECK(atoi(np_display_text(a)) == 123);
+  scan(a, np_wand_xrom(27, 1));
+  scan(a, np_wand_text((const uint8_t *)"HELLO", 5, false));
+  scan(a, np_wand_text((const uint8_t *)"!", 1, true));
+  char alpha[NP_MEM_ALPHA_CAPACITY + 1];
+  CHECK(np_mem_alpha_read(a, alpha) == NP_MEM_OK && !strcmp(alpha, "HELLO!"));
+  puts("PASS WNDDTA number and ALPHA, WNDDTX R02, text append");
+  np_wand_row bad = np_wand_number("12");
+  bad.bytes[0] ^= 1;
+  scan(a, bad);
+  CHECK(strstr(np_display_text(a), "CKSUM ERR"));
+  printf("PASS ROM refused damaged scan: %s\n", np_display_text(a));
+  key(a, 44);
+  pending(a, state);
+  key(a, 1);
+  sim_advance(a->sim, 100000);
+  CHECK(np_hp41_is_off(a->sim));
+  scan(a, np_wand_digit(5));
+  printf("after scan from OFF: [%s]\n", np_display_text(a));
+  CHECK(!np_hp41_is_off(a->sim));
+  key(a, 44);
+  /* A running program reaches WNDDTA after calculating 30 factorial.
+     The wand can be scanned when the CPU is busy, before the prompt. */
+  const uint8_t prog[] = {0xc0,0,0xf4,0,'F','O','O',0x14,0x12,0,0x85,
+                          0xc0,0,0xf4,0,'B','A','R',0x13,0x10,0,0x62,0xa6,0xc1,0x85,0xc0,0,0x0d};
+  CHECK(np_hp41_import_raw_bytes(a, prog, sizeof prog));
+  np_wand_row xeq_foo = np_wand_direct(0x1e, (const uint8_t *)"FOO", 3);
+  scan(a, xeq_foo);
+  CHECK(atoi(np_display_text(a)) == 42);
+  np_wand_row bar = np_wand_direct(0x1e, (const uint8_t *)"BAR", 3);
+  CHECK(sim_wand_scan(a->sim, bar.bytes, bar.count));
+  for (int i = 0; i < 10000 && wand_flag(a); i++) sim_advance(a->sim, 1);
+  sim_advance(a->sim, 3500);
+  CHECK(!wand_flag(a) && awake(a) && !strstr(np_display_text(a), "SCAN DATA"));
+  scan(a, np_wand_number("83"));
+  CHECK(atoi(np_display_text(a)) == 83 && !awake(a));
+  scan(a, np_wand_direct(0x1d, (const uint8_t *)"FOO", 3));
+  key(a, 3);
+  scan(a, xeq_foo);
+  uint8_t raw[128];
+  size_t size = np_hp41_all_program_bytes(a, raw, sizeof raw);
+  bool found = false;
+  for (size_t i = 0; i + 5 <= size; i++)
+    if (!memcmp(raw + i, "\x1e\xf3" "FOO", 5)) found = true;
+  CHECK(found);
+  key(a, 3);
+  puts("PASS XEQ runs FOO, data during BAR, GTO and XEQ stored as a program line");
+}
+
 static int hepmem(int argc, char **argv) {
   if (argc != 6)
     return 2;
@@ -179,12 +313,14 @@ int main(int argc, char **argv) {
   np_app *a = np_open(argv[1]);
   cur = a;
   CHECK(a);
+  CHECK(!sim_wand_present(a->sim) && !sim_wand_scan(a->sim, (const uint8_t[]){0x81}, 1));
   CHECK(np_module_load(a, argv[2]));
   CHECK(np_module_load(a, argv[3]));
   expect_modules(a);
   printf("PASS card reader page E (XROM 30, 37 fns) and wand page 8 (XROM 27) admitted\n");
   sim_advance(a->sim, 200000);
   key(a, 44);
+  wand_functions(a, state);
   card_functions(a);
   bounded(a, "RDTA");
   bounded(a, "WNDDTA");

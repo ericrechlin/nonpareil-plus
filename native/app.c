@@ -1567,6 +1567,7 @@ unsigned np_capabilities(np_app *a) {
   if (np_printer_mode(a,-1) >= 0) caps |= NP_CAP_PRINTER82143;
   /* The HP-75C's RAM is bytes, saved with its state; the Memory window shows registers. */
   if (sim_get_max_ram_addr(a->sim) && !np_is_hp75(a)) caps |= NP_CAP_MEMORY;
+  if (sim_wand_present(a->sim)) caps |= NP_CAP_HP41_WAND;
   if (caps & NP_CAP_HP41)
     for (plugin_module_t *m = sim_get_next_module(a->sim, NULL); m; m = sim_get_next_module(a->sim, m))
       if (plugin_module_get_hardware(m) == HARDWARE_CARDREADER) caps |= NP_CAP_HP41_CARD_READER;
