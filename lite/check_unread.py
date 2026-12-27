@@ -423,6 +423,32 @@ def set_aside_refused(browser, file, session, output):
 
 
 @case
+def set_aside_program_draft(browser, file, session, output):
+    """A listing that is not applied: asked before the calculator that was set aside opens, as Open State does"""
+    c = with_session(browser, file, session)
+    front, other = another(c)
+    c.note({'aside': other})
+    c.again()
+    c.page.click('#programs-link')
+    c.page.fill('#program-text', '001 1 1')
+    stored = c.stored()
+    for answer in ('Cancel', 'Discard Changes'):
+        if not c.page.locator('#settings').is_visible():
+            c.page.click('#settings-link')
+        c.page.click('#aside-open')
+        c.page.click('#confirm-action')
+        c.page.wait_for_timeout(1000)
+        assert c.page.locator('#confirm-title').is_visible(), 'the draft is gone without a question'
+        assert c.page.text_content('#confirm-title') == 'Discard Program Changes?', c.page.text_content('#confirm-title')
+        c.page.locator('#confirm').get_by_role('button', name=answer).click()
+        c.page.wait_for_timeout(1500)
+        c.settle()
+        if answer == 'Cancel':
+            assert c.page.input_value('#program-text') == '001 1 1' and c.stored() == stored, 'not left alone'
+    assert c.shown() != '42' and c.held(front) and c.held(other)
+
+
+@case
 def set_aside_then_version_1(browser, file, session, output):
     """Version 1.0 stores its session without the mark: what was set aside is all there, and a copy of the one it used"""
     c = with_session(browser, file, session)

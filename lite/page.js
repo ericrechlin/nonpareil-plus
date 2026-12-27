@@ -321,6 +321,7 @@ async function openAside() {
   const wanted = asideShown[$("aside-list").value];
   if (!wanted || !await confirmChoice("Set-Aside Calculator", "Open the calculator that was set aside? The one you " +
       "have now is set aside in its place.", "Open")) return;
+  if (programs && !programs.hidden && !await allowDiscard()) return;
   dirty ||= sessionUsed;
   save();
   if (dirty || storageWarned) {
