@@ -260,9 +260,15 @@ static INT_PTR CALLBACK changes_ask_dialog(HWND d,UINT msg,WPARAM wp,LPARAM lp) 
     SetWindowTextA(d,"Save Changes");
     SetWindowPos(d,NULL,0,0,436,196,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
     keeper_model_name(app,name,sizeof name);
-    snprintf(text,sizeof text,"Do you want to save the changes to the %s?\n\n"
-             "If you don't save, its programs and data are lost.\n\n"
-             "Settings > General > %s saves without asking.",name,lp?"Auto Save On Exit":"Auto Save Files");
+    if(companion&&(window_settings.flags&NP_WS_AUTOSAVE))
+      snprintf(text,sizeof text,"The %s is also open in another window, which keeps the automatic save.\n\n"
+               "Do you want to save this copy under a name?",name);
+    else {
+      const char *loss=(np_capabilities(app)&(NP_CAP_PROGRAM_MEMORY|NP_CAP_PROGRAM_LIBRARY))?
+        "If you don't save, its programs and data are lost.":"Unsaved changes will be lost.";
+      snprintf(text,sizeof text,"Do you want to save the changes to the %s?\n\n%s\n\n"
+               "Settings > General > %s saves without asking.",name,loss,lp?"Auto Save On Exit":"Auto Save Files");
+    }
     modules_control(d,"STATIC",text,SS_EDITCONTROL|SS_NOPREFIX,16,14,400,96,0);
     HWND save=modules_control(d,"BUTTON","Save...",BS_DEFPUSHBUTTON|WS_TABSTOP,96,122,100,28,IDYES);
     modules_control(d,"BUTTON","Don't Save",WS_TABSTOP,204,122,100,28,IDNO);
@@ -714,12 +720,30 @@ static bool front_keep(char *copy,size_t size,own_file *made) {
   }
   *copy=0;return false;
 }
+/* Reject only empty files and obvious plain text. Leave markup, leading
+   whitespace, encoded XML and compressed files to the normal state reader. */
+static bool state_plain_text(HANDLE file) {
+  unsigned char prefix[64];DWORD n;
+  if(!ReadFile(file,prefix,sizeof prefix,&n,NULL))return false;
+  bool text=false;
+  for(DWORD i=0;i<n;i++) {
+    if(isspace(prefix[i]))continue;
+    if(prefix[i]=='<'||prefix[i]<32||prefix[i]>=127)return false;
+    text=true;
+  }
+  return !n||text;
+}
 /* A state of another calculator opens that one. */
 static bool settings_restore_state(HWND w,const char *selected_path) {
-  clipboard_cancel(w,false);
-  if(!tools_may_go(w))return false;
   HANDLE selected=CreateFileA(selected_path,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
   if(selected==INVALID_HANDLE_VALUE){MessageBoxA(w,"Cannot read and protect the selected state. Restore was cancelled.","Restore state",MB_OK|MB_ICONERROR);return false;}
+  if(state_plain_text(selected)) {
+    CloseHandle(selected);
+    MessageBoxA(w,"Cannot read a Nonpareil state from this file.","Restore state",MB_OK|MB_ICONERROR);
+    return false;
+  }
+  clipboard_cancel(w,false);
+  if(!tools_may_go(w)){CloseHandle(selected);return false;}
   bool checkpoint=true,aside=false;
   if(app&&(window_settings.flags&NP_WS_AUTOSAVE)) {
     char normal[4096];

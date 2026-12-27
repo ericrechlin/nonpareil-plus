@@ -172,7 +172,8 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     rotate_dialogs++;
     return IDOK;
   }
-  if (!strncmp(scenario, "state-", 6) && (!strcmp(title, "Restore state") || !strcmp(title, "DM41 import"))) {
+  if ((!strncmp(scenario, "state-", 6) || !strcmp(scenario, "change-question-25")) &&
+      (!strcmp(title, "Restore state") || !strcmp(title, "DM41 import"))) {
     printf("%s: %s\n", title, text);
     state_messages++;
     return IDOK;
@@ -2190,6 +2191,7 @@ static int paper_question(HWND w) {
 
 /* Closing the window after a change, with Auto Save On Exit off: Save, Don't Save or Cancel. */
 static int close_answer, close_asked;   /* 0: Escape */
+static char close_text[512];
 static HWND close_box;
 static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD now) {
   (void)h; (void)msg; (void)id; (void)now;
@@ -2205,7 +2207,9 @@ static VOID CALLBACK close_question_timer(HWND h, UINT msg, UINT_PTR id, DWORD n
       require(!strcmp(label, buttons[i].label), "the question's buttons");
     }
     require(LOWORD(SendMessageA(box, DM_GETDEFID, 0, 0)) == IDYES && GetFocus() == GetDlgItem(box, IDYES), "Save is the default");
-    save_screen(!strcmp(scenario, "change-question-25") ? "win-change-question" : "win-close-question", box, 0);
+    require(GetDlgItemTextA(box, 0, close_text, sizeof close_text) > 0, "the question's text");
+    save_screen(companion ? "win-companion-question" : !strcmp(scenario, "change-question-25") ? "win-change-question" :
+                !strcmp(app->kml->model, "25") ? "win-close-question" : app->kml->model, box, 0);
   }
   if (close_answer) PostMessageA(box, WM_COMMAND, MAKEWPARAM(close_answer, BN_CLICKED), (LPARAM)GetDlgItem(box, close_answer));
   else PostMessageA(GetDlgItem(box, IDCANCEL), WM_KEYDOWN, VK_ESCAPE, 1);
@@ -2253,6 +2257,13 @@ static int change_question(HWND w) {
   np_app *mine = app;
   close_answer = IDCANCEL;
   close_asked = 0;
+  char bad[MAX_PATH + 40];
+  snprintf(bad, sizeof bad, "%.200s\\bad.nst", folder);
+  require(np_write_file_atomic(bad, "bad save\n", 9), "write plain text");
+  require(!settings_restore_state(w, bad) && app == mine && np_changed(app) && shows("74"), "bad file keeps 74");
+  printf("Plain text: %d save questions, %d restore errors\n", close_asked, state_messages);
+  int failures = close_asked != 0 || state_messages != 1;
+  close_asked = 0;
   require(!load(w, p35) && app == mine && close_asked == 1, "Cancel keeps the calculator");
   require(!settings_restore_state(w, seven) && app == mine && shows("74") && close_asked == 2, "Cancel: its own state is not opened");
   require(!settings_restore_state(w, other) && app == mine && shows("74") && close_asked == 3, "Cancel: a state of the HP-35 is not opened");
@@ -2273,7 +2284,14 @@ static int change_question(HWND w) {
   require(!load(w, p35) && close_asked == 1, "Auto Save On Exit saves only at the end: the question is asked");
   window_settings.flags = (window_settings.flags & ~NP_WS_EXIT_SAVE) | NP_WS_AUTOSAVE;
   close_asked = 0;
+  companion = true;
+  require(!load(w, p35) && close_asked == 1 && shows("741"), "Cancel keeps the second window's changes");
+  printf("Second window: %s\n", close_text);
+  failures += !strstr(close_text, "another window") || !strstr(close_text, "name") || strstr(close_text, "Auto Save Files");
+  companion = false;
+  close_asked = 0;
   require(load(w, p35) && !close_asked && GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES, "Auto Save Files saves without a question");
+  if (failures) return failures;
   puts("PASS the question when the calculator changes");
   return 0;
 }
@@ -2694,6 +2712,23 @@ static int close_question(HWND w) {
   if (!close_box) SetTimer(NULL, 0, 30, close_question_timer);
   close_asked = 0;
   require(changes_may_go(w, true) && !close_asked, "a calculator just opened: no question");
+  if (!strcmp(scenario, "close-question-25")) {
+    const char *faces[] = {"01", "80", "75c"};
+    int failures = 0;
+    for (int i = 0; i < 3; i++) {
+      char face[128];
+      snprintf(face, sizeof face, "build/all-calculators/%s-adaptive/%s.kml", faces[i], faces[i]);
+      require(load(w, face), face);
+      np_set_changed(app, true);
+      require(close_with(w, IDCANCEL) == 1 && IsWindow(w), "Cancel after a change");
+      printf("HP-%s: %s\n", faces[i], close_text);
+      failures += i == 2 ? !strstr(close_text, "programs and data") :
+                           !strstr(close_text, "Unsaved changes will be lost.") || strstr(close_text, "programs");
+      np_set_changed(app, false);  /* Undo the test change even while the HP-75 starts. */
+    }
+    require(load(w, "build/all-calculators/25/25.kml"), "back to HP-25");
+    if (failures) return failures;
+  }
   close_run(50);   /* it drops a key while it starts */
   close_key('7');
   if (!strcmp(scenario, "close-dont-save-25")) {
@@ -2711,6 +2746,7 @@ static int close_question(HWND w) {
   }
   np_app *mine = app;
   require(close_with(w, IDCANCEL) == 1 && IsWindow(w) && app == mine, "Cancel keeps the window");
+  require(strstr(close_text, "programs and data") != NULL, "HP-25 warns about programs");
   require(close_with(w, 0) == 1 && IsWindow(w) && app == mine, "Escape keeps the window");
   close_asked = 0;
   SendMessage(w, WM_QUERYENDSESSION, 0, 0);
@@ -2747,7 +2783,7 @@ static int close_question(HWND w) {
 #endif
 /* A window's client pixels as it paints them: a malloc'd BGRA array W x H
    (as tests/win32_settings_window.c reads the Printer Paper window). */
-static uint32_t *client_pixels(HWND window, int *W, int *H) {
+static uint32_t *read_client_pixels(HWND window, int *W, int *H, bool repaint) {
   RECT c;
   require(GetClientRect(window, &c) && c.right > 0 && c.bottom > 0, "a client area");
   *W = c.right; *H = c.bottom;
@@ -2761,8 +2797,10 @@ static uint32_t *client_pixels(HWND window, int *W, int *H) {
   require(dib != NULL && bits != NULL, "dib");
   HGDIOBJ old = SelectObject(dc, dib);
   memset(bits, 0xee, (size_t)*W * *H * 4);
-  RedrawWindow(window, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_UPDATENOW);
-  BOOL printed = PrintWindow(window, dc, PW_CLIENTONLY | PW_RENDERFULLCONTENT);
+  if (repaint) {
+    RedrawWindow(window, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_UPDATENOW);
+    PrintWindow(window, dc, PW_CLIENTONLY | PW_RENDERFULLCONTENT);
+  }
   GdiFlush();
   /* Where PrintWindow leaves the buffer untouched (Wine on a private
      desktop), read the window's own surface instead. */
@@ -2771,7 +2809,7 @@ static uint32_t *client_pixels(HWND window, int *W, int *H) {
   for (size_t i = 0; i < (size_t)*W * *H; i++) if (seen[i] != 0xeeeeeeeeu) { painted = true; break; }
   if (!painted) {
     HDC own = GetDC(window);
-    printed = own && BitBlt(dc, 0, 0, *W, *H, own, 0, 0, SRCCOPY);
+    BOOL printed = own && BitBlt(dc, 0, 0, *W, *H, own, 0, 0, SRCCOPY);
     if (own) ReleaseDC(window, own);
     GdiFlush();
     painted = printed != FALSE;
@@ -2780,6 +2818,9 @@ static uint32_t *client_pixels(HWND window, int *W, int *H) {
   if (copy) memcpy(copy, bits, (size_t)*W * *H * 4);
   SelectObject(dc, old); DeleteObject(dib); DeleteDC(dc);
   return copy;
+}
+static uint32_t *client_pixels(HWND window, int *W, int *H) {
+  return read_client_pixels(window, W, H, true);
 }
 /* Optional client-area screenshots for local evidence, in the caller's directory. */
 static void save_review_bitmap(const char *name, const uint32_t *pixels, int width, int height) {
@@ -5295,6 +5336,33 @@ static int tools_case(HWND w) {
   char shot[64]; snprintf(shot, sizeof shot, "tools-%s", model);
   menu_shot(w, tools, shot);
   printf("%s: Tools groups 0x%x in order, separators only between groups\n", model, seen);
+  if (!strcmp(model, "41cx")) {
+    close_run(100);  /* Let the HP-41 initialize its memory before reading the division. */
+    close_key('1');
+    stack_forget_edit_mode();
+    SendMessage(w, WM_COMMAND, USER_STACK, 0);
+    pump(5);
+    require(stack_panel.note && stack_panel.storage, "HP-41 memory and register labels");
+    int failures = 0;
+    for (int on = 1; on >= 0; --on) {
+      stack_edit_mode(on);
+      pump(5);
+      save_screen(on ? "stack-on" : "stack-off", user_stack_window, 0);
+      /* A full repaint must not change the text that the resize left on screen. */
+      HWND label = GetDlgItem(user_stack_window, on ? STACK_NOTE : STACK_STORAGE_TITLE);
+      int width, height, x, y;
+      uint32_t *before = read_client_pixels(label, &width, &height, false);
+      RedrawWindow(label, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_UPDATENOW);
+      uint32_t *after = read_client_pixels(label, &x, &y, false);
+      require(before && after && width == x && height == y, "stack label pixels");
+      int changed = 0;
+      for (int i = 0; i < width * height; ++i) changed += ((before[i] ^ after[i]) & 0xffffff) != 0;
+      free(before); free(after);
+      printf("Edit Mode %s: %d label pixels changed on repaint\n", on ? "on" : "off", changed);
+      failures += changed != 0;
+    }
+    return failures;
+  }
   if (!strcmp(model, "75c")) {
     /* HP-75 HP-IL Devices, with a new cassette image in HDRIVE2 */
     char text[64] = "";
@@ -6305,13 +6373,23 @@ static int menu_letters(HWND w) {
   require(np_state_save(app, state), "save with DM Style");
   require(file_firmware_enabled(w), "File still offers Firmware");
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
-  int kept = GetMenuItemCount(firmware_menu) == 2 && np_state_restore(app, state);
+  int kept = GetMenuItemCount(firmware_menu) == 2 && settings_restore_state(w, state);
   require(DeleteFileA(state) && DeleteFileA(copy), "remove test files");
   require(kept, "DM Style lost the running firmware");
   require(file_firmware_enabled(w), "can return to stock after removing running firmware");
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
   require(GetMenuItemCount(firmware_menu) == 1 && !strcmp(np_firmware_name(app, 0), "10c"), "only stock remains");
   require(np_firmware_select(app, "10c") && !file_firmware_enabled(w), "gray after returning to stock");
+  /* A standalone skin literally named .kml uses .ncd. It saves and restores
+     even though there is no firmware name to look up in the catalog. */
+  const char *dot = "build/all-calculators/10c-adaptive/.kml", *ncd = "build/all-calculators/10c-adaptive/.ncd";
+  require(CopyFileA("build/all-calculators/10c-adaptive/10c.kml", dot, TRUE) && CopyFileA(app->ncd, ncd, TRUE), "standalone skin");
+  require(load(w, dot) && !*np_firmware_current(app) && np_state_save(app, state), "save with .ncd");
+  np_set_changed(app, true);
+  bool restored = settings_restore_state(w, state);
+  require(DeleteFileA(state) && DeleteFileA(dot) && DeleteFileA(ncd), "remove standalone files");
+  printf("Open State with .ncd: %s\n", restored ? "restored" : "rejected");
+  require(restored, "a state with an empty firmware stem opens");
   static const char *const faces[] = {"41cx-adaptive/41cx", "15c-adaptive/15c", "97-adaptive/97", "75c-adaptive/75c", "35/35"};
   int failures = 0;
   for (unsigned f = 0; f < sizeof faces / sizeof *faces; f++) {
