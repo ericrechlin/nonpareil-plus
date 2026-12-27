@@ -5222,6 +5222,9 @@ int main(int argc, char **argv) {
   // Menu items that are not in this version are not shown at all, grayed or not: with a calculator open every
   // item is on, except the ones that depend on the model (Keyboard Mappings) or on an empty list (Recent).
   {
+    // File checks Firmware when it opens. This HP-35 has two choices.
+    // checkFirmwareMenu also checks that a stock HP-10C has none.
+    if (QMenu *file = window.menu("File")) emit file->aboutToShow();
     QList<QAction *> all;
     std::function<void(QMenu *)> walk = [&](QMenu *m) {
       for (QAction *a : m->actions()) { if (a->isSeparator()) continue; all << a; if (a->menu()) walk(a->menu()); }
