@@ -8,7 +8,7 @@ const a = source.indexOf('const SESSION_QUIET_MS'), b = source.indexOf("window.a
 assert(a >= 0 && b > a, 'the page keeps its session only when it is hidden or closed');
 const t = vm.createContext({
   clock: 5000, saves: [], idle: 1, stored: null, notes: 0, runs: 0, changed: 0,
-  performance: { now: () => t.clock }, document: { addEventListener() {} },
+  performance: { now: () => t.clock }, document: { body: { addEventListener() {} } },
   pointers: new Map(), keyboardOwners: new Map(), SESSION_KEY: 'session.',
   readPreference: () => t.stored, sessionBase: () => null, sessionNotKept: () => { t.notes++; },
   cStr: (s, f) => f(s), stagedResult: (name, produce) => produce(name) ? 'state' : null,

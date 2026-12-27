@@ -164,6 +164,9 @@
     <button type="button" data-tab="keyboard" class="toolbar-button" aria-label="Keyboard Labels" title="Keyboard Labels" aria-expanded="false" aria-controls="side-pane"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6.5 9.5h1m4 0h1m4 0h1m-11 4h1m3.5 0h6.5"/></svg></button>
     <button type="button" id="reset-button" class="toolbar-button" aria-label="Reset" title="Reset" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
     <button type="button" data-tab="debugger" class="toolbar-button" aria-label="Internal Debugger" title="Internal Debugger" aria-expanded="false" aria-controls="side-pane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8v6a4 4 0 0 1-8 0Zm1 0a3 3 0 0 1 6 0M12 12v7M3 13h5m8 0h5M4 8l4 3m12-3-4 3M5 20l4-3m10 3-4-3"/></svg></button>
+    <button type="button" class="toolbar-button" id="on-top" aria-label="On top" title="On top" hidden disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M10 14 21 3m-7 0h7v7"/></svg>
+    </button>
     <button type="button" id="settings-button" class="toolbar-button" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.6 2.5 1.7 1 2.5-.8 2 3.5-1.9 1.7v2.1l1.9 1.8-2 3.5-2.5-.8-1.7 1-.6 2.5h-4l-.6-2.5-1.7-1-2.5.8-2-3.5 1.9-1.8v-2.1L3.2 9.2l2-3.5 2.5.8 1.7-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <span id="docs-wrap">
     <button id="docs-button" type="button" aria-haspopup="menu" aria-expanded="false"
@@ -192,26 +195,27 @@
         <button type="button">Dismiss</button>
       </div>
       <script>
+        const faceFrame = document.currentScript.parentElement;
         // A failed download is reported where the ring turned. Without a retry of its own,
         // Try again loads the page again; null offers no retry. A calculator that still runs
         // can be gone back to with Dismiss.
         function faceFailed(message, retry, running) {
-          const frame = document.getElementById("face-frame"), box = document.getElementById("face-failed");
-          const [again, dismiss] = box.querySelectorAll("button"), loading = document.getElementById("face-loading");
+          const box = faceFrame.querySelector("#face-failed");
+          const [again, dismiss] = box.querySelectorAll("button"), loading = faceFrame.querySelector("#face-loading");
           if (loading) loading.hidden = true;
-          frame.removeAttribute("data-loading");
-          frame.toggleAttribute("data-failed", !running);
+          faceFrame.removeAttribute("data-loading");
+          faceFrame.toggleAttribute("data-failed", !running);
           box.querySelector("p").textContent = message;
           again.hidden = retry === null;
           dismiss.hidden = !running;
-          const close = () => { faceRecovered(); document.getElementById("face").focus(); };
+          const close = () => { faceRecovered(); faceFrame.querySelector("#face").focus(); };
           again.onclick = retry ? () => { close(); retry(); } : () => location.reload();
           dismiss.onclick = close;
           box.hidden = false;
         }
         function faceRecovered() {
-          document.getElementById("face-failed").hidden = true;
-          document.getElementById("face-frame").removeAttribute("data-failed");
+          faceFrame.querySelector("#face-failed").hidden = true;
+          faceFrame.removeAttribute("data-failed");
         }
         // The connection can break in the middle of the page itself. Firefox then ends the
         // page; Chromium says nothing at all, so 20 seconds in which nothing arrives count

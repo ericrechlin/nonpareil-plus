@@ -89,6 +89,11 @@ header button:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--t
   header .toolbar { gap: .08rem; flex-basis: 100%; }
   #zoom { width: 4.3rem; padding-inline: 2px; }
 }
+/* With On top the HP-41 needs the narrower zoom control a little sooner. */
+@media (max-width: 405px) {
+  header .toolbar:has(#on-top:not([hidden])) { gap: 0; }
+  header .toolbar:has(#on-top:not([hidden])) #zoom { width: 3.5rem; }
+}
 /* 360 px phones: the right group still fits one row */
 @media (max-width: 379px) {
   header { padding-inline: .1rem; }

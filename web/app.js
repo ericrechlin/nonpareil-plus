@@ -18,10 +18,42 @@ let modelFiles = [];      // prepared model manifest entries
 let lastFrame = 0;
 let audio = { ctx: null, node: null, gain: null, buffer: 0, on: false, module: null, turn: 0 };
 
+// Only the view changes windows. Storage, downloads and the emulator belong
+// to the tab, even while another document supplies input and animation frames.
+let surface = window;
+const viewBindings = [];
+function bindView(start) {
+  viewBindings.push({start, stop: start()});
+}
+function onResize(callback) {
+  bindView(() => {
+    surface.addEventListener('resize', callback);
+    return () => surface.removeEventListener('resize', callback);
+  });
+}
+function observeSize(callback, ...elements) {
+  bindView(() => {
+    const observer = new surface.ResizeObserver(callback);
+    for (const element of elements) observer.observe(element);
+    return () => observer.disconnect();
+  });
+}
+function viewInterval(callback, ms) {
+  bindView(() => {
+    const timer = surface.setInterval(callback, ms);
+    return () => surface.clearInterval(timer);
+  });
+}
+function inputTime(event) {
+  return event.timeStamp + (surface.performance.timeOrigin - performance.timeOrigin);
+}
+
 /** The page's elements are looked up by id and used as the input, canvas, select or dialog they are
  *  in index.html; `any` keeps the checker from demanding a cast at each of the ~200 uses.
  *  @param {string} id @returns {any} */
-const $ = (id) => document.getElementById(id);
+const $ = (id) => surface.document.getElementById(id);
+const onTop = $('on-top');
+onTop.hidden = window !== top || !window.documentPictureInPicture?.requestWindow;
 
 /* Preferences are optional: private/embedded contexts can deny storage,
  * and writes can exhaust quota. Neither may interrupt a core transaction. */
@@ -1381,7 +1413,7 @@ function sessionInput(event) {
   unkept.used = true;
 }
 for (const type of ['keydown', 'keyup', 'pointerdown', 'pointerup', 'change', 'paste', 'drop'])
-  document.addEventListener(type, sessionInput, true);
+  document.body.addEventListener(type, sessionInput, true);
 function sessionTimer(display) {
   const now = performance.now();
   if (unkept.model !== currentModel) {
@@ -2368,7 +2400,7 @@ async function switchSkin(id, skin, retry) {
     configureSkinSelector();
     updateStatusLine();
     /* A face can have a back label of its own (the Collector's Editions'). */
-    requestAnimationFrame(renderBackTab);
+    surface.requestAnimationFrame(renderBackTab);
     refreshHp75Screen();
   } catch (error) {
     if (generation !== modelGeneration) return;   /* another choice came between */
@@ -2907,7 +2939,7 @@ function paintCardPreview(sizeOnly = false) {
   canvas.hidden = !card;
   canvas.style.cursor = previewDrawn ? 'pointer' : 'default';
   if (!card) return;
-  const ratio = window.devicePixelRatio || 1;
+  const ratio = surface.devicePixelRatio || 1;
   const w = Math.max(64, Math.round((canvas.clientWidth || 645) * ratio));
   const h = Math.max(10, Math.round(w / cCall('card_vector_aspect')));
   if (canvas.width !== w || canvas.height !== h) {
@@ -2974,8 +3006,8 @@ function scheduleCardPreviewResize() {
     if ($('library-preview').clientWidth) paintCardPreview(true);
   }, 100);
 }
-new ResizeObserver(scheduleCardPreviewResize).observe($('library-preview'));
-window.addEventListener('resize', scheduleCardPreviewResize); // device-pixel ratio can change at the same CSS width
+observeSize(scheduleCardPreviewResize, $('library-preview'));
+onResize(scheduleCardPreviewResize); // device-pixel ratio can change at the same CSS width
 
 /* The faceplate bitmap is enlarged by CSS, so a band
  * drawn into it at skin resolution is blurred or blocky, and the original
@@ -2999,7 +3031,7 @@ function drawCardOverlay() {
   if (!M || !currentModel || !W || !H || !activeCard || !cardBandCache ||
       !cardBandCache.geometry || isAdaptive()) return hide();
   const rect = faceCanvas.getBoundingClientRect();
-  const scale = rect.width * (window.devicePixelRatio || 1) / W;
+  const scale = rect.width * (surface.devicePixelRatio || 1) / W;
   if (!(scale > 1.05)) return hide(); // the bitmap band is already at screen size
   const [bx, by, bw, bh] = cardBandCache.geometry[0];
   overlay.style.left = (bx / W * 100) + '%';
@@ -3028,7 +3060,7 @@ function drawCardOverlay() {
   faceCardKey = key;
   faceCardBand = band;
 }
-window.addEventListener('resize', () => drawCardOverlay());
+onResize(() => drawCardOverlay());
 
 function drawFace() {
   const width = cCall('width'), height = cCall('height');
@@ -3168,7 +3200,7 @@ function isAdaptive() {
 
 /* Bitmap pac zoom is measured in physical pixels per source pixel. */
 function bitmapZoomUnit() {
-  return currentSkin && currentSkin.startsWith('pac-') ? 1 / (window.devicePixelRatio || 1) : 1;
+  return currentSkin && currentSkin.startsWith('pac-') ? 1 / (surface.devicePixelRatio || 1) : 1;
 }
 
 /* At high DPI Chromium can round the CSS canvas bounds before painting.
@@ -3178,7 +3210,7 @@ function alignBitmapFrame(frame, width, height, dpr) {
   frame.style.width = faceCanvas.style.width;
   frame.style.height = faceCanvas.style.height;
   const rect = frame.getBoundingClientRect();
-  const x = rect.left + window.scrollX, y = rect.top + window.scrollY;
+  const x = rect.left + surface.scrollX, y = rect.top + surface.scrollY;
   frame.style.left = -x + 'px';
   frame.style.top = -y + 'px';
   frame.style.transform = `translate3d(${Math.round(x * dpr) / dpr}px, ${Math.round(y * dpr) / dpr}px, 0)`;
@@ -3190,11 +3222,11 @@ function alignBitmapFrame(frame, width, height, dpr) {
 
 function fittedFaceScale(width, height) {
   const area = $('calc-pane');
-  const inset = Math.min(window.innerWidth, window.innerHeight) * 0.007;
+  const inset = Math.min(surface.innerWidth, surface.innerHeight) * 0.007;
   const strip = $('card-label-strip');
   const across = area.clientWidth - 2 * inset;
   const down = area.clientHeight - 2 * inset -
-    (strip.hidden ? 0 : strip.offsetHeight + (parseFloat(getComputedStyle(area).rowGap) || 0));
+    (strip.hidden ? 0 : strip.offsetHeight + (parseFloat(surface.getComputedStyle(area).rowGap) || 0));
   let scale = Math.min(Math.max(1, across) / width, Math.max(1, down) / height);
   /* Fit beside or below the restore button, whichever leaves more room.
    * Shift a centered face only as far as needed to clear the button. */
@@ -3219,7 +3251,7 @@ function syncAdaptiveSize() {
     adaptiveSize = null;
     return false;
   }
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = surface.devicePixelRatio || 1;
   let renderScale = dpr;
   if (fitFace) {
     let w = cCall('design_width'), h = cCall('design_height');
@@ -3273,7 +3305,7 @@ function applyZoom() {
       faceCanvas.height = height;
       imageData = null;
     }
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = surface.devicePixelRatio || 1;
     const cssWidth = fitFace ? Math.min(width / dpr, adaptiveSize.w) : width / dpr;
     const cssHeight = fitFace ? Math.min(height / dpr, adaptiveSize.h) : height / dpr;
     faceCanvas.style.width = cssWidth + 'px';
@@ -3287,7 +3319,7 @@ function applyZoom() {
     if (fitFace) faceScale = fittedFaceScale(width, height) / unit;
     faceCanvas.style.width = width * faceScale * unit + 'px';
     faceCanvas.style.height = height * faceScale * unit + 'px';
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = surface.devicePixelRatio || 1;
     if (unit !== 1 && !fitFace && Number.isInteger(faceScale))
       alignBitmapFrame(frame, width, height, dpr);
     /* Fractional scales are smoothed so skin pixels are duplicated evenly. */
@@ -3372,14 +3404,12 @@ function applyZoom() {
 })();
 syncZoomSelect();
 /* Browser zoom and moving between displays change devicePixelRatio. */
-window.addEventListener('resize', () => {
+onResize(() => {
   if (currentModel) applyZoom();
 });
-const fitLayoutObserver = new ResizeObserver(() => {
+observeSize(() => {
   if (fitFace || $('face-frame').classList.contains('pixel-aligned')) applyZoom();
-});
-fitLayoutObserver.observe($('calc-pane'));
-fitLayoutObserver.observe($('card-label-strip'));
+}, $('calc-pane'), $('card-label-strip'));
 
 /* The core bakes the paper into the skin with nearest sampling at
  * skin resolution (168 dots onto e.g. 222 px on the HP-97, so every third
@@ -3412,7 +3442,7 @@ function drawEmbeddedPaper() {
   facePaper.style.width = (w / W * 100) + '%';
   facePaper.style.height = (h / H * 100) + '%';
   facePaper.style.display = 'block';
-  const ratio = window.devicePixelRatio || 1;
+  const ratio = surface.devicePixelRatio || 1;
   const cw = Math.max(1, Math.round(faceCanvas.getBoundingClientRect().width * w / W * ratio));
   const ch = Math.max(1, Math.round(faceCanvas.getBoundingClientRect().height * h / H * ratio));
   const font = paperFontOn() && paperFontFace !== undefined && paperFontFace;
@@ -3525,6 +3555,7 @@ async function loadPaperFont() {
     const face = new FontFace('HPprinter', await fetchBinary('HPprinter.ttf'));
     await face.load();
     document.fonts.add(face);
+    if (surface !== window) surface.document.fonts.add(face);
     paperFontFace = face;
   } catch (error) {
     paperFontFace = null;
@@ -3832,7 +3863,7 @@ function paperWithoutFontCells(dots, dotsWide, rows, decoded, paper) {
   }
   return emptied;
 }
-window.addEventListener('resize', () => drawEmbeddedPaper());
+onResize(() => drawEmbeddedPaper());
 
 /* The simulation loop owns its own lifetime token, separate from the
  * model-generation guard used by async staging operations: opening a
@@ -3851,7 +3882,7 @@ const HIDDEN_TICK_MS = 50;
 let hiddenClock = null;
 
 function hiddenTick() {
-  if (!document.hidden || !statusTimer || !currentModel) return;
+  if (!surface.document.hidden || !statusTimer || !currentModel) return;
   const now = performance.now();
   let seconds = Math.max(0, now - lastFrame) / 1000;
   lastFrame = now;
@@ -3863,7 +3894,7 @@ function hiddenTick() {
 }
 
 function syncHiddenClock() {
-  if (!document.hidden) {
+  if (!surface.document.hidden) {
     hiddenClock?.stop();
     hiddenClock = null;
   } else if (!hiddenClock) {
@@ -3881,19 +3912,19 @@ function syncHiddenClock() {
   }
 }
 
-function startLoop() {
+function startLoop(from = performance.now()) {
   stopLoop();
   const token = ++loopToken;
-  lastFrame = performance.now();
-  requestAnimationFrame((now) => tickFrame(now, token));
-  statusTimer = setInterval(updateStatusLine, 200);
+  lastFrame = from;
+  surface.requestAnimationFrame(() => tickFrame(performance.now(), token));
+  statusTimer = surface.setInterval(updateStatusLine, 200);
   syncHiddenClock();                  // a page opened in a background tab
 }
 
 function stopLoop() {
   loopToken++; /* retires any in-flight frame chain */
   if (statusTimer) {
-    clearInterval(statusTimer);
+    surface.clearInterval(statusTimer);
     statusTimer = 0;
   }
 }
@@ -3939,7 +3970,7 @@ function tickFrame(now, token) {
     lastPaperKey = paperKey;
     drawPaper();
   }
-  requestAnimationFrame((next) => tickFrame(next, token));
+  surface.requestAnimationFrame(() => tickFrame(performance.now(), token));
 }
 
 function updateStatusLine() {
@@ -3953,7 +3984,7 @@ function updateStatusLine() {
   const paused = !running;
   $('pause').dataset.paused = paused ? '1' : '0';
   $('pause').textContent = paused ? 'Resume' : 'Pause';
-  const debuggerButton = /** @type {HTMLElement} */ (document.querySelector('#tabs button[data-tab="debugger"]'));
+  const debuggerButton = /** @type {HTMLElement} */ (surface.document.querySelector('#tabs button[data-tab="debugger"]'));
   const debuggerName = 'Internal Debugger' + (paused ? ' (paused)' : '');
   if (debuggerButton.title !== debuggerName) {
     debuggerButton.title = debuggerName;
@@ -4035,7 +4066,7 @@ faceCanvas.addEventListener('pointerdown', event => {
   if (event.pointerType === 'mouse' && event.button === 2) {
     /* Emu48-style right click: latch the key down (keyboard-mapping.md). */
     const point = canvasPoint(event);
-    cCall('input_time', event.timeStamp);
+    cCall('input_time', inputTime(event));
     if (cCall('pointer_latch', point.x, point.y)) event.preventDefault();
     return;
   }
@@ -4056,7 +4087,7 @@ faceCanvas.addEventListener('pointerdown', event => {
     return;
   }
   if (cCall('power_switch_at', point.x, point.y)) sliders.add(event.pointerId);
-  cCall('input_time', event.timeStamp);
+  cCall('input_time', inputTime(event));
   const key = cCall('pointer_id', slot, point.x, point.y, 1);
   if (event.pointerType !== 'mouse')
     armLongPress(event.pointerId, slot, LONG_PRESS_MS, 0);
@@ -4105,10 +4136,17 @@ faceCanvas.addEventListener('contextmenu', event => {
 faceCanvas.addEventListener('pointerup', pointerEnd);
 faceCanvas.addEventListener('pointercancel', pointerEnd);
 faceCanvas.addEventListener('lostpointercapture', pointerEnd);
-window.addEventListener('blur', releaseInputs);
-document.addEventListener('visibilitychange', () => {
+function visibilityChanged() {
   releaseInputs();
   syncHiddenClock();                  // sound stays on: an alarm is to be heard
+}
+bindView(() => {
+  surface.addEventListener('blur', releaseInputs);
+  surface.document.addEventListener('visibilitychange', visibilityChanged);
+  return () => {
+    surface.removeEventListener('blur', releaseInputs);
+    surface.document.removeEventListener('visibilitychange', visibilityChanged);
+  };
 });
 
 /* Host key codes shared with native/keymap.h: single characters are their
@@ -4172,7 +4210,7 @@ async function copyDisplayText() {
   if (!currentModel) return note('Open a calculator first.');
   const value = text('display_text');
   try {
-    await navigator.clipboard.writeText(value);
+    await surface.navigator.clipboard.writeText(value);
     note('Display copied as text: ' + value.trim());
   } catch (error) {
     note('Could not copy the display text (the browser refused the clipboard).');
@@ -4191,7 +4229,7 @@ async function copyDisplayImage() {
   try {
     const blob = await new Promise((resolve, reject) =>
       crop.toBlob(b => b ? resolve(b) : reject(new Error('no PNG')), 'image/png'));
-    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    await surface.navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
     note('Display copied as an image (' + w + ' by ' + h + ' pixels).');
   } catch (error) {
     note('Could not copy the display image (the browser refused the clipboard).');
@@ -4199,7 +4237,7 @@ async function copyDisplayImage() {
 }
 $('copy-display-text').onclick = copyDisplayText;
 $('copy-display-image').onclick = copyDisplayImage;
-window.addEventListener('keydown', event => {
+document.body.addEventListener('keydown', event => {
   if (event.code !== 'KeyC' || !event.ctrlKey || event.metaKey || event.repeat ||
       event.getModifierState('AltGraph')) return;
   const action = event.shiftKey && !event.altKey ? copyDisplayText :
@@ -4213,15 +4251,15 @@ window.addEventListener('keydown', event => {
 function keyboardIdentity(event) {
   return event.code || event.key + ':' + event.location;
 }
-window.addEventListener('keydown', event => {
+document.body.addEventListener('keydown', event => {
   /* AltGr (Ctrl+Alt on Windows) types characters on European layouts. */
   const altGraph = event.getModifierState && event.getModifierState('AltGraph');
-  if (!currentModel || document.querySelector('dialog[open]')) return;
+  if (!currentModel || surface.document.querySelector('dialog[open]')) return;
   const target = /** @type {HTMLElement} */ (event.target);
   if (target.isContentEditable || (target.closest &&
       target.closest('input, select, textarea, button, a, dialog, [role="dialog"]'))) return;
   const identity = keyboardIdentity(event);
-  const calculatorFocused = document.activeElement === faceCanvas || document.activeElement === document.body;
+  const calculatorFocused = surface.document.activeElement === faceCanvas || surface.document.activeElement === surface.document.body;
   const speedChord = event.ctrlKey && !event.altKey && !event.metaKey && event.shiftKey && event.code === 'Period';
   if (calculatorFocused && (identity === speedHoldKey || speedChord)) {
     event.preventDefault();
@@ -4240,7 +4278,7 @@ window.addEventListener('keydown', event => {
       keyboardIdentities.set(identity, keyboardIdentities.size + 1);
     const source = keyboardIdentities.get(identity);
     keyboardOwners.set(identity, source);
-    cCall('input_time', event.timeStamp);
+    cCall('input_time', inputTime(event));
     cCall('key_identity', source, chord, 1);
     return;
   }
@@ -4254,7 +4292,7 @@ window.addEventListener('keydown', event => {
       keyboardIdentities.set(identity, keyboardIdentities.size + 1);
     const source = keyboardIdentities.get(identity);
     keyboardOwners.set(identity, source);
-    cCall('input_time', event.timeStamp);
+    cCall('input_time', inputTime(event));
     cCall('key_identity', source, modifier, 1);
     return;
   }
@@ -4270,7 +4308,7 @@ window.addEventListener('keydown', event => {
     keyboardIdentities.set(identity, keyboardIdentities.size + 1);
   const source = keyboardIdentities.get(identity);
   keyboardOwners.set(identity, source);
-  cCall('input_time', event.timeStamp);
+  cCall('input_time', inputTime(event));
   cCall('key_identity', source, key, 1);
 });
 /* A paste message goes away at the next key press, or after the time the
@@ -4284,25 +4322,25 @@ function pasteNotice(message) {
 function dismissPasteNotice() {
   if ($('paste-status').textContent) pasteNotice('');
 }
-window.addEventListener('keydown', dismissPasteNotice, true);
+document.body.addEventListener('keydown', dismissPasteNotice, true);
 faceCanvas.addEventListener('pointerdown', dismissPasteNotice, true);
 /* Ctrl+C and Ctrl+V (Cmd on a Mac) are the browser's own copy and paste events, which
  * ask for no permission. Text fields and open dialogs keep them. */
 function clipboardIsForCalculator(event) {
   const target = /** @type {HTMLElement} */ (event.target);
-  return !!currentModel && !document.querySelector('dialog[open]') && !target?.isContentEditable &&
+  return !!currentModel && !surface.document.querySelector('dialog[open]') && !target?.isContentEditable &&
     !target?.closest?.('input, select, textarea');
 }
 /* Copy Display as Value; selected text on the page is copied as always. */
-document.addEventListener('copy', event => {
-  if (!clipboardIsForCalculator(event) || String(document.getSelection())) return;
+document.body.addEventListener('copy', event => {
+  if (!clipboardIsForCalculator(event) || String(surface.document.getSelection())) return;
   const value = text('copy_value');
   if (!value) return note('The display is blank. Nothing was copied.');
   event.clipboardData.setData('text/plain', value);
   event.preventDefault();
   note('Display copied as a value: ' + value);
 });
-document.addEventListener('paste', event => {
+document.body.addEventListener('paste', event => {
   if (!clipboardIsForCalculator(event)) return;
   if (pasteText(event.clipboardData?.getData('text/plain'))) event.preventDefault();
 });
@@ -4323,7 +4361,7 @@ function pasteText(clipboard) {
   if (!error) checkpointSession();
   return true;
 }
-window.addEventListener('keyup', event => {
+document.body.addEventListener('keyup', event => {
   const identity = keyboardIdentity(event);
   if (speedHoldKey && (identity === speedHoldKey || !event.ctrlKey || !event.shiftKey)) {
     if (identity === speedHoldKey) {
@@ -4465,10 +4503,10 @@ function backDesign(portrait) {
  * calculator, reached by scrolling, takes 80% of the window as before. */
 const BACK_HANDLE_ROOM = 16;
 function backFitHeight(frame) {
-  const tall = window.innerHeight * 0.8;
-  const top = frame.getBoundingClientRect().top + window.scrollY;
-  const below = window.innerHeight - top - BACK_HANDLE_ROOM;
-  return top < window.innerHeight / 2 ? Math.max(BACK_SIZE_MIN, Math.min(tall, below)) : tall;
+  const tall = surface.innerHeight * 0.8;
+  const top = frame.getBoundingClientRect().top + surface.scrollY;
+  const below = surface.innerHeight - top - BACK_HANDLE_ROOM;
+  return top < surface.innerHeight / 2 ? Math.max(BACK_SIZE_MIN, Math.min(tall, below)) : tall;
 }
 
 function drawBackLabel(canvas = document.createElement('canvas')) {
@@ -4490,7 +4528,7 @@ function drawBackLabel(canvas = document.createElement('canvas')) {
   const {width: dw, height: dh} = design;
   if (!dw || !dh) return canvas;
 
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = surface.devicePixelRatio || 1;
   const requested = typeof backSizing === 'number' ? backSizing : fit(design);
   const renderRatio = customSize
     ? Math.min(Math.max(dpr, 1 / (64 * requested)), BACK_SIZE_MAX / Math.max(across, down))
@@ -4547,7 +4585,7 @@ function drawBackLabel(canvas = document.createElement('canvas')) {
  * once it is shown again). */
 function backTabOnShow() {
   return !$('side-pane').classList.contains('collapsed') &&
-         document.getElementById('tab-back').classList.contains('active') &&
+         surface.document.getElementById('tab-back').classList.contains('active') &&
          hasBack() && $('tab-back-frame').clientWidth >= 100;
 }
 function renderBackTab() {
@@ -4620,9 +4658,9 @@ function repaintBackTab() {
 })();
 
 let backResize = 0;
-window.addEventListener('resize', () => {
+onResize(() => {
   /* $() is getElementById: the canvas is a descendant, so query for it. */
-  if (!document.querySelector('#tab-back-scroll canvas'))
+  if (!surface.document.querySelector('#tab-back-scroll canvas'))
     return;
   clearTimeout(backResize);
   backResize = setTimeout(repaintBackTab, 150);
@@ -4778,7 +4816,7 @@ function docsMenuOpen(open) {
  * wraps on narrow windows, which can put the button at the left). */
 function placeDocsMenu() {
   const menu = $('docs-menu'), button = $('docs-button').getBoundingClientRect();
-  const leftward = button.right > window.innerWidth / 2;
+  const leftward = button.right > surface.innerWidth / 2;
   menu.style.right = leftward ? '0' : 'auto';
   menu.style.left = leftward ? 'auto' : '0';
   if (leftward) keepMenuOnScreen(menu);
@@ -4841,16 +4879,16 @@ function buildDocsMenu() {
   menu.append(document.createElement('hr'), about);
 }
 $('docs-button').onclick = () => docsMenuOpen($('docs-menu').hidden);
-document.addEventListener('click', (e) => {
+document.body.addEventListener('click', (e) => {
   if (!$('docs-wrap').contains(e.target)) docsMenuOpen(false);
 });
-document.addEventListener('keydown', (e) => {
+document.body.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('docs-menu').hidden) { docsMenuOpen(false); $('docs-button').focus(); }
 });
-document.addEventListener('click', (e) => {
+document.body.addEventListener('click', (e) => {
   if (!$('overlay-wrap').contains(e.target)) overlayMenuOpen(false);
 });
-document.addEventListener('keydown', (e) => {
+document.body.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('overlay-menu').hidden) { overlayMenuOpen(false); $('overlay-button').focus(); }
 });
 $('overlay-file').onchange = async () => {
@@ -4915,7 +4953,7 @@ faceCanvas.addEventListener('pointerdown', event => {
 });
 /* Only keys the calculator handler above accepted (it prevents their default
  * action: the shared keymap, AltGr and Tab-focus rules); then the shared rule. */
-window.addEventListener('keydown', event => {
+document.body.addEventListener('keydown', event => {
   if (!currentModel || event.repeat || !event.defaultPrevented) return;
   const key = eventToScancode(event);
   if (key !== null && cCall('pause_notice_key', key)) showPausedNotice();
@@ -4988,7 +5026,7 @@ function startAudio(event) {
   if (!audio.on) setAudio(true);
   else if (audio.ctx && audio.ctx.state !== 'running') Promise.resolve(audio.ctx.resume()).catch(() => {});
 }
-for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) document.addEventListener(type, startAudio, true);
+for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) document.body.addEventListener(type, startAudio, true);
 
 function setAudio(on) {
   audio.on = on;
@@ -5082,7 +5120,7 @@ function executionPanel(program) {
     for (const b of $('inspect-tools').children) b.onclick = () => {
       const target = $(b.dataset.target);
       const pane = target.closest('.tab');
-      selectTab(document.querySelector('[data-tab="' + pane.id.slice(4) + '"]'));
+      selectTab(surface.document.querySelector('[data-tab="' + pane.id.slice(4) + '"]'));
       target.scrollIntoView({block:'start'});
     };
     /* hex, or on the HP-75 a name the debugger knows (EDFILE, DISP) */
@@ -5174,7 +5212,7 @@ function executionPanel(program) {
   });
   function setDisabled(button, disabled) {
     // Keep keyboard focus in the debugger when an action disables its button.
-    if (disabled && document.activeElement === button) panel.focus({preventScroll:true});
+    if (disabled && surface.document.activeElement === button) panel.focus({preventScroll:true});
     button.disabled = disabled;
   }
   function update() {
@@ -5201,7 +5239,7 @@ function executionPanel(program) {
     if (!program && $('machine-inspect').open) {
       for (const b of $('inspect-tools').children) {
         const target = $(b.dataset.target);
-        b.hidden = b.dataset.target === 'tab-programs' ? document.querySelector('[data-tab="programs"]').hasAttribute('hidden') :
+        b.hidden = b.dataset.target === 'tab-programs' ? surface.document.querySelector('[data-tab="programs"]').hasAttribute('hidden') :
           b.dataset.target === 'module-pages' || b.dataset.target === 'hp41-memory-tools' ? !currentModel.startsWith('41') :
           /* the RAM listing is of register words; the HP-75's bytes are in Show RAM */
           b.dataset.target === 'memory' && ((f => !+f[3] || +f[4] > 16)(text('debug_view',0,9,0,-1,1).split('\t')));
@@ -5261,7 +5299,7 @@ function executionPanel(program) {
       const pages = Math.ceil(limit / 16);
       $('inspect-page').max = pages;
       $('inspect-pages').textContent = pages ? `of ${pages}` : '';
-      if (document.activeElement !== $('inspect-page')) $('inspect-page').value = page;
+      if (surface.document.activeElement !== $('inspect-page')) $('inspect-page').value = page;
       $('inspect-prev').disabled = !(page > 1 && page <= pages);
       $('inspect-next').disabled = !(page >= 1 && page < pages);
       $('inspect-ram').disabled = !limit;
@@ -5286,7 +5324,7 @@ function executionPanel(program) {
 const updateProgramDebugger = executionPanel(true);
 const updateInternalDebugger = executionPanel(false);
 let stopGeneration=-1, previousStop=0;
-setInterval(() => {
+viewInterval(() => {
   if (!currentModel) return;
   const generation=cCall('core_generation'), stop=cCall('debug_stop_event');
   if (generation===stopGeneration && (stop>>>1)!==(previousStop>>>1) && !cCall('running')) {
@@ -5463,7 +5501,7 @@ function refreshRegisterEditor() {
     field.row = row;
     field.current.textContent = row.value;
     field.decoded.textContent = row.decoded;
-    if (!field.dirty && document.activeElement !== field.input) field.input.value = row.value;
+    if (!field.dirty && surface.document.activeElement !== field.input) field.input.value = row.value;
   }
   displayRegisterPage();
 }
@@ -5539,7 +5577,7 @@ $('register-copy').onclick = async () => {
   const report = snapshot.rows.map(row => (row.gap ? '\n' : '') + row.label + ' = ' + row.value +
     (row.decoded ? '  ' + row.decoded : '')).join('\n');
   $('register-copy-text').textContent = report;
-  try { await navigator.clipboard.writeText(report); registerMessage('All register values copied as plaintext.'); }
+  try { await surface.navigator.clipboard.writeText(report); registerMessage('All register values copied as plaintext.'); }
   catch (_) {
     $('register-copy-text').closest('details').open = true;
     registerMessage('Clipboard unavailable; select the full plaintext report below to copy.');
@@ -5581,7 +5619,7 @@ function fillDialects() {
 /* Raw memory and the HP-41 memory tools close
  * the Debugger tab (the Memory tab that held them is retired), so the raw
  * memory refreshes while that tab is on show, live or not, as it did. */
-setInterval(() => {
+viewInterval(() => {
   if (!currentModel || !$('tab-debugger').classList.contains('active'))
     return;
   if ($('dbg-live').checked || !cCall('running'))
@@ -5671,7 +5709,7 @@ function renderPaperBand() {
 
 function schedulePaperDraw() {
   if (paperFrameRequest) return;
-  paperFrameRequest = requestAnimationFrame(() => {
+  paperFrameRequest = surface.requestAnimationFrame(() => {
     paperFrameRequest = 0;
     drawPaper();
   });
@@ -5712,7 +5750,7 @@ function drawPaper() {
   const oldScroll = paperHolder.scrollTop;
   const oldRollHeight = oldCssWidth ? paperLayout.height * oldCssWidth / paperLayout.width : 0;
   const follow = oldRollHeight - oldCssHeight - oldScroll < 12;
-  const width = Math.min(8192, Math.round(cssWidth * (window.devicePixelRatio || 1)));
+  const width = Math.min(8192, Math.round(cssWidth * (surface.devicePixelRatio || 1)));
   const ratio = width / cssWidth;
   const height = Math.round(rows * width / columns);
   paperLayout = { width, height, cssWidth, cssHeight, rows, columns, font };
@@ -5727,9 +5765,9 @@ function drawPaper() {
   renderPaperBand();
 }
 
-new ResizeObserver(schedulePaperDraw).observe(paperHolder);
+observeSize(schedulePaperDraw, paperHolder);
 paperHolder.addEventListener('scroll', schedulePaperDraw, { passive: true });
-window.addEventListener('resize', schedulePaperDraw);
+onResize(schedulePaperDraw);
 let paperDrag = null;
 paperHandle.addEventListener('pointerdown', event => {
   if (event.button !== 0) return;
@@ -5917,7 +5955,7 @@ function modulePagesVisible() {
 }
 
 /* The report follows the active banks, which the ROM can change while running. */
-setInterval(() => {
+viewInterval(() => {
   if (modulePagesVisible()) refreshModulePages();
   if (currentModel && $('tab-wand').classList.contains('active')) refreshWand();
 }, 1000);
@@ -6004,7 +6042,7 @@ function followCalculator(previous = '') {
     matrixDirty = storageDirty = false;
     matrixSelected = '';
   }
-  for (const panel of document.querySelectorAll('.tab'))
+  for (const panel of surface.document.querySelectorAll('.tab'))
     if (!frozenPanels.has(panel.id.slice(4))) resetToolFields(panel);
   if (!frozenPanels.has('programs')) $('pm-text').value = '';
   $('inspect-report').textContent = $('register-copy-text').textContent = '';
@@ -6060,7 +6098,7 @@ function configureModelPanels(replaced = false) {
   if (!M || !currentModel)
     return;
   panelModel = text('active_model');
-  const programTab = /** @type {HTMLButtonElement} */ (document.querySelector('[data-tab="program-debugger"]'));
+  const programTab = /** @type {HTMLButtonElement} */ (surface.document.querySelector('[data-tab="program-debugger"]'));
   programTab.hidden = !cCall('debug_program_supported');
   const hasActCard = !!cCall('has_card');
   const hasHp41Card = !!cCall('has_hp41_card');
@@ -6074,17 +6112,17 @@ function configureModelPanels(replaced = false) {
   }
   const hasCard = hasActCard || hasHp41Card;
   /* The Back Label tab is offered only while the model has a rear plate to show. */
-  const backTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="back"]'));
+  const backTab = /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="back"]'));
   backTab.hidden = !hasBack();
   if (!backTab.hidden && backTab.classList.contains('active'))
-    requestAnimationFrame(renderBackTab);
-  const cardsTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="cards"]'));
+    surface.requestAnimationFrame(renderBackTab);
+  const cardsTab = /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="cards"]'));
   cardsTab.style.display = hasCard ? '' : 'none';
   /* Card-reader models open every bundled pac automatically, like Win32
    * and Android, and the library follows the calculator. */
   if (hasCard && bundledLibrariesMissing()) addBundledLibraries();
   else refreshLibrary();
-  const printerTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="printer"]'));
+  const printerTab = /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="printer"]'));
   printerTab.style.display = hasPrinter ? '' : 'none';
   /* The tab sits right after the Back Label tab,
    * and attaching or detaching a printer (an HP-41's module) only adds or
@@ -6110,15 +6148,15 @@ function configureModelPanels(replaced = false) {
   else $('module-pages').textContent = '';
   for (const id of ['hp41-transfer', 'hp41-new']) $(id).hidden = !isHp41;
   const isHp75 = cCall('hp75_pod') !== -1;
-  /** @type {HTMLElement} */ (document.querySelector('[data-tab="modules"]')).hidden = !isHp41 && !isHp75;
-  /** @type {HTMLElement} */ (document.querySelector('[data-tab="library"]')).hidden = !cCall('program_library_supported');
+  /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="modules"]')).hidden = !isHp41 && !isHp75;
+  /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="library"]')).hidden = !cCall('program_library_supported');
   $('hp75-key-hints-label').hidden = !isHp75;
   $('hp41-data-tracks').hidden = !hasHp41Card;
   $('act-card-controls').hidden = !hasActCard;
   /* Programmable models without cards or modules. */
   /* The Programs tab, the friendly program-memory
    * viewer/editor (native/program_memory.h), on the loader's models. */
-  const programsTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="programs"]'));
+  const programsTab = /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="programs"]'));
   const catalog = text("progmem_catalog_model");
   programsTab.hidden = !frozenPanels.has('programs') && !cCall('progmem_supported') && !catalog;
   if (!frozenPanels.has('programs') && (replaced || !programHasEdits())) {
@@ -6134,7 +6172,7 @@ function configureModelPanels(replaced = false) {
   }
   $('program-library-out').textContent = '';
   /* The Nut RAM Editor, on the 41 series and the Voyagers. */
-  const nutRamTab = /** @type {HTMLElement} */ (document.querySelector('[data-tab="nut-ram"]'));
+  const nutRamTab = /** @type {HTMLElement} */ (surface.document.querySelector('[data-tab="nut-ram"]'));
   nutRamTab.hidden = !cCall('nut_ram_supported');
   nutRamText = '';
   nutRamOpen.clear();
@@ -6218,7 +6256,7 @@ function modelName(id) {
 }
 function updateModelTitle() {
   $('model-short').textContent = modelName(currentModel);
-  document.title = (modelTitle(text('title')) || modelName(currentModel)) + ' — nonpareil-web';
+  surface.document.title = document.title = (modelTitle(text('title')) || modelName(currentModel)) + ' — nonpareil-web';
 }
 
 /* The Variant select beside the skin menu. A variant is a
@@ -6411,7 +6449,7 @@ async function switchLoadedSkin(id, key) {
   configureVariantSelector();
   configureSkinSelector();
   updateStatusLine();
-  requestAnimationFrame(renderBackTab);
+  surface.requestAnimationFrame(renderBackTab);
   note('Skin: ' + modelTitle(skin.title) + ' (loaded).');
 }
 /* A ZIP, or several files at once (a KML and its images). The KML for the
@@ -6844,7 +6882,7 @@ async function boot() {
       // Preserve deliberate keyboard navigation and never steal focus from an
       // editor the user entered while assets were loading.
       if (returnToFace && currentModel === requestedModel &&
-          currentSkin === requestedSkin && document.activeElement === select)
+          currentSkin === requestedSkin && surface.document.activeElement === select)
         faceCanvas.focus({preventScroll: true});
     }).catch((error) => {
       if (request !== modelSelectionRequest) return;
@@ -7001,7 +7039,7 @@ $('reset').onclick = async () => {
  * the file and the running calculator untouched. */
 $('new').onclick = async () => {
   if (!currentModel) return;
-  document.body.dataset.newOutcome = 'pending';
+  surface.document.body.dataset.newOutcome = 'pending';
   const model = currentModel, skin = currentSkin;
   const name = modelName(model);
   const ok = await confirmAction('Factory reset the ' + name + '?',
@@ -7011,13 +7049,13 @@ $('new').onclick = async () => {
     'to keep them.',
     [{id: 'confirm-new', label: 'Factory reset', value: true}]);
   if (!ok) {
-    document.body.dataset.newOutcome = 'cancelled';
+    surface.document.body.dataset.newOutcome = 'cancelled';
     note('Factory reset cancelled \u2014 memory kept');
     return;
   }
   if (currentModel !== model) {
     /* The dialog outlived a model switch (or the calculator closed). */
-    document.body.dataset.newOutcome = 'model-changed';
+    surface.document.body.dataset.newOutcome = 'model-changed';
     note('Factory reset cancelled \u2014 the calculator changed; memory kept');
     return;
   }
@@ -7025,21 +7063,21 @@ $('new').onclick = async () => {
   try {
     opened = await openModel(model, skin, {fresh: true});
   } catch (error) {
-    document.body.dataset.newOutcome = 'failed';
+    surface.document.body.dataset.newOutcome = 'failed';
     note('Factory reset failed: ' + error.message + ' (memory kept).');
     return;
   }
   /* Superseded, or the skin did not reattach: another flow owns the page,
    * and the saved session is left untouched. The outcome is recorded for
    * the browser tests: the status line note is transient by design. */
-  if (!opened) { document.body.dataset.newOutcome = 'not-current'; return; }
+  if (!opened) { surface.document.body.dataset.newOutcome = 'not-current'; return; }
   /* Commit point: delete the old saved session, here and now. */
   try {
     const path = statePath(model);
     if (M.FS.analyzePath(path).exists) M.FS.unlink(path);
   } catch (error) { /* already gone */ }
   dropSession(model);
-  document.body.dataset.newOutcome = 'cleared';
+  surface.document.body.dataset.newOutcome = 'cleared';
   $('settings-dialog').close();
   $('reset-dialog').close();
   note('Factory reset: the ' + name + '\u2019s continuous memory is cleared.');
@@ -7100,29 +7138,29 @@ let openPanels = (() => {
   return names.filter((name, i) => Object.prototype.hasOwnProperty.call(PANEL_REM, name) && names.indexOf(name) === i);
 })();
 function panelButton(name) {
-  return /** @type {HTMLElement} */ (document.querySelector('#tabs button[data-tab="' + name + '"]'));
+  return /** @type {HTMLElement} */ (surface.document.querySelector('#tabs button[data-tab="' + name + '"]'));
 }
 function panelApplies(name) {
   const button = panelButton(name);
   return !button.hidden && button.style.display !== 'none';
 }
 function shownPanels() { return openPanels.filter(panelApplies); }
-function panelsStacked() { return window.matchMedia('(max-width: 719px)').matches; }
-function remPixels() { return parseFloat(getComputedStyle(document.documentElement).fontSize); }
+function panelsStacked() { return surface.matchMedia('(max-width: 719px)').matches; }
+function remPixels() { return parseFloat(surface.getComputedStyle(surface.document.documentElement).fontSize); }
 /* The calculator keeps at least 360 px, and 30% of the window. */
-function panelRoom() { return window.innerWidth - Math.max(360, 0.3 * window.innerWidth); }
+function panelRoom() { return surface.innerWidth - Math.max(360, 0.3 * surface.innerWidth); }
 function panelWidth(name) {
   const least = PANEL_MIN_REM * remPixels(), most = Math.max(least, panelRoom());
   const stored = Number(readPreference(PANEL_WIDTH_PREFERENCE + name));
-  let width = stored > 0 ? stored : Math.min(PANEL_REM[name] * remPixels(), 0.45 * window.innerWidth);
+  let width = stored > 0 ? stored : Math.min(PANEL_REM[name] * remPixels(), 0.45 * surface.innerWidth);
   const content = property => parseFloat($('side-pane').style.getPropertyValue(property)) || 0;
   if (name === 'back' && !(stored > 0) && content('--back-fit'))
     width = Math.max(20 * remPixels(), Math.min(width, content('--back-fit') + 36));
   /* a label or a paper the user has sized larger takes its column with it */
   if (name === 'back' && content('--back-width'))
-    width = Math.max(width, Math.min(0.8 * window.innerWidth, content('--back-width') + 36));
+    width = Math.max(width, Math.min(0.8 * surface.innerWidth, content('--back-width') + 36));
   if (name === 'printer' && !(stored > 0))
-    width = Math.max(width, Math.min(0.8 * window.innerWidth, (content('--paper-width') || 336) + 42));
+    width = Math.max(width, Math.min(0.8 * surface.innerWidth, (content('--paper-width') || 336) + 42));
   return Math.round(Math.min(most, Math.max(least, width)));
 }
 /* A panel with an edit not yet applied is never closed to make room. */
@@ -7171,7 +7209,7 @@ function refreshPanel(name) {
   if (name === 'stack') refreshStack();
   if (name === 'keyboard') refreshHp75Screen();
   if (name === 'nut-ram') { nutRamText = ''; refreshNutRam(); }
-  if (name === 'back') requestAnimationFrame(renderBackTab);
+  if (name === 'back') surface.requestAnimationFrame(renderBackTab);
   if (name === 'printer') drawPaper();
   if (name === 'modules' && modulePagesVisible()) refreshModulePages();
   if (name === 'wand') refreshWand();
@@ -7189,7 +7227,7 @@ function showPanel(name) {
   savePanels();
   refreshPanel(name);
   /* after the panel has drawn: a back label or a paper gives it its height only then */
-  if (panelsStacked()) requestAnimationFrame(() => requestAnimationFrame(() =>
+  if (panelsStacked()) surface.requestAnimationFrame(() => surface.requestAnimationFrame(() =>
     panels.get(name).scrollIntoView({ block: 'nearest' })));
 }
 function closePanel(name) {
@@ -7303,7 +7341,7 @@ function refreshNutRam() {
   tree.replaceChildren(fragment);
   tree.scrollTop = scroll;
 }
-setInterval(() => {
+viewInterval(() => {
   if ($('tab-nut-ram').classList.contains('active') && !$('side-pane').classList.contains('collapsed'))
     refreshNutRam();
 }, 250);
@@ -7389,7 +7427,7 @@ $('storage-values').addEventListener('click', event => {
 $('stack-copy').onclick = async () => {
   const report = currentModel ? text('register_clipboard') : '';
   if (!report) return;
-  try { await navigator.clipboard.writeText(report.replace(/\r\n/g, '\n')); }
+  try { await surface.navigator.clipboard.writeText(report.replace(/\r\n/g, '\n')); }
   catch (error) { note('Could not copy to the clipboard: ' + error.message); }
 };
 
@@ -7613,7 +7651,7 @@ function refreshStack() {
   storageShow();
   matrixShow();
 }
-setInterval(() => {
+viewInterval(() => {
   if ($('tab-stack').classList.contains('active') && !$('side-pane').classList.contains('collapsed'))
     refreshStack();
   if ($('appearance-dialog').open && !$('hp75-hpil').hidden)
@@ -8015,7 +8053,7 @@ function setPanelWidth(name, width) {
   layoutPanels();
 }
 function panelResized(name) { if (name === 'back' || name === 'printer') refreshPanel(name); }
-for (const button of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('#tabs button[data-tab]'))) {
+for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.querySelectorAll('#tabs button[data-tab]'))) {
   const name = button.dataset.tab, title = button.title, tab = $('tab-' + name);
   const panel = document.createElement('section');
   panel.className = 'panel';
@@ -8093,7 +8131,7 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (document.querySelec
     showPanel(name);
   });
 }
-window.addEventListener('resize', () => syncPanels());
+onResize(() => syncPanels());
 
 $('dbg-run').onclick = () => {
   lastFrame = performance.now();
@@ -8467,7 +8505,7 @@ function showEditorRows(result, selected) {
 function editProgram(command, row, value = '') {
   const ok = showEditorRows(editorCommand(command, row, value), row);
   if (ok && (command === 'replace' || command === 'insert')) toolInputs.delete('progmem-codes');
-  if (ok && document.activeElement === document.body)
+  if (ok && surface.document.activeElement === surface.document.body)
     ($('progmem-rows').children[progmemState.selected] || $('progmem-insert')).focus();
   return ok;
 }
@@ -8561,7 +8599,7 @@ function programReset(mode) {
   $('progmem-program-picker').hidden = mode === 'hp65';
   $('hp41-programs').replaceChildren();
   progmemMessage('');
-  const codeHeader = document.querySelector('#tab-programs thead th:nth-child(2)');
+  const codeHeader = surface.document.querySelector('#tab-programs thead th:nth-child(2)');
   codeHeader.textContent = codeHeading(mode === 'hp41');
 }
 
@@ -8732,14 +8770,14 @@ $('pm-export-all').onclick = () => {
 };
 $('pm-copy').onclick = async () => {
   try {
-    await navigator.clipboard.writeText(pmEditing() ? $('pm-text').value : programListingText(true));
+    await surface.navigator.clipboard.writeText(pmEditing() ? $('pm-text').value : programListingText(true));
     progmemMessage('Listing copied.');
   } catch (e) { progmemMessage(e.message); }
 };
 $('pm-paste').onclick = async () => {
   const target = programTarget();
   try {
-    const value = await navigator.clipboard.readText();
+    const value = await surface.navigator.clipboard.readText();
     if (target !== programTarget()) throw new Error('Program selection changed.');
     importProgramText(value, true);
     pmEditorShow(false);
@@ -8901,7 +8939,7 @@ async function showProgramPreview(program, serial) {
      * with the card reader (it records the listing on an HP-67/97 card),
      * so let the page paint the list and the button first. */
     await new Promise(painted => {
-      requestAnimationFrame(() => setTimeout(painted, 0));
+      surface.requestAnimationFrame(() => setTimeout(painted, 0));
       setTimeout(painted, 100);
     });
     if (serial !== programPreviewSerial || generation !== modelGeneration) return;
@@ -8961,7 +8999,7 @@ function showProgramEntry() {
   ].filter(Boolean).join('\n');
   if (translated) programPreviewPending = showProgramPreview(program, serial);
 }
-$('program-card-library').onclick = () => selectTab(document.querySelector('#tabs button[data-tab="cards"]'));
+$('program-card-library').onclick = () => selectTab(surface.document.querySelector('#tabs button[data-tab="cards"]'));
 $('program-book').onchange = showProgramBook;
 $('program-all-models').onchange = () => {
   const checked = $('program-all-models').checked;
@@ -9236,7 +9274,7 @@ $('state-restore').onclick = async () => {
 
 function traceFlags() {
   let flags = 0;
-  for (const box of /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('#trace-flags input')))
+  for (const box of /** @type {NodeListOf<HTMLInputElement>} */ (surface.document.querySelectorAll('#trace-flags input')))
     if (box.checked)
       flags |= parseInt(box.value, 10);
   return flags;
@@ -9435,7 +9473,7 @@ moduleBrowserSplit(parseFloat(readPreference(MODULE_SPLIT_KEY) || '') || 0.56);
   /** @type {{y: number, list: number, both: number} | null} */
   let drag = null;
   /* the panes' CSS heights, which add up to --module-panes */
-  const height = (/** @type {string} */ id) => parseFloat(getComputedStyle($(id)).height) || 0;
+  const height = (/** @type {string} */ id) => parseFloat(surface.getComputedStyle($(id)).height) || 0;
   splitter.addEventListener('pointerdown', (/** @type {PointerEvent} */ event) => {
     const list = height('module-browser-rows');
     drag = {y: event.clientY, list, both: list + height('module-browser-details')};
@@ -10709,7 +10747,7 @@ $('paper-save-png').onclick = () => {
  * body.dataset.paperText keeps the outcome for the browser tests (the
  * status line is the page's to rewrite). */
 function paperTextOutcome(outcome, message) {
-  document.body.dataset.paperText = outcome;
+  surface.document.body.dataset.paperText = outcome;
   note(message);
 }
 function paperPlainText() {
@@ -10726,7 +10764,7 @@ $('paper-copy-text').onclick = async () => {
   const value = paperPlainText();
   if (value === null) return;
   try {
-    await navigator.clipboard.writeText(value);
+    await surface.navigator.clipboard.writeText(value);
     paperTextOutcome('copied', 'Printer paper copied as text.');
   } catch (error) {
     paperTextOutcome('refused', 'Could not copy the paper text (the browser refused the clipboard).');
@@ -10787,7 +10825,7 @@ Object.defineProperty(window, 'nonpareilTest', {
     get faviconUpdates() { return faviconUpdates; },
     /* The last New outcome ('pending' ... 'cleared'), a durable signal for
      * the browser tests; the status note lives under 200 ms. */
-    newOutcome: () => document.body.dataset.newOutcome || '',
+    newOutcome: () => surface.document.body.dataset.newOutcome || '',
     get currentSkin() { return currentSkin; },
     /* A loaded skin's staged KML path, for the fault tests. */
     loadedSkinKml: (key) => (loadedSkins.get(key) || {}).kml || '',
@@ -10820,7 +10858,7 @@ Object.defineProperty(window, 'nonpareilTest', {
   },
 });
 
-boot().catch((error) => {
+boot().then(() => offerFloating(onTop, floatingSize, moveView, note)).catch((error) => {
   loadFailed('Boot failed: ' + error.message, 'The calculator could not be started. ' + loadProblem(error),
              location.protocol === 'file:' ? null : undefined);
   console.error(error);
@@ -10833,7 +10871,7 @@ let shadowPending = false;
 function scheduleFaceShadow() {
   if (shadowPending) return;
   shadowPending = true;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  surface.requestAnimationFrame(() => surface.requestAnimationFrame(() => {
     shadowPending = false;
     const shadow = $('face-shadow');
     const width = faceCanvas.clientWidth, height = faceCanvas.clientHeight, margin = 10;
@@ -10859,7 +10897,7 @@ let toastTimer = 0;
 function showToast() {
   const toast = $('status'), message = toast.textContent;
   clearTimeout(toastTimer);
-  const host = document.querySelector('dialog[open]') || document.body;
+  const host = surface.document.querySelector('dialog[open]') || surface.document.body;
   if ($('toasts').parentElement !== host) host.append($('toasts'));
   const error = /fail|could not|not loaded|not saved|not set|refused|cannot|boot/i.test(message);
   toast.classList.toggle('error', error);
@@ -10875,10 +10913,10 @@ function openDialog(id) {
   docsMenuOpen(false);
   $(id).showModal();
 }
-for (const dialog of document.querySelectorAll('dialog')) {
+for (const dialog of surface.document.querySelectorAll('dialog')) {
   dialog.addEventListener('close', () => {
-    (document.querySelector('dialog[open]') || document.body).append($('toasts'));
-    if (dialog.classList.contains('panel-dialog') && !document.querySelector('dialog[open]'))
+    (surface.document.querySelector('dialog[open]') || surface.document.body).append($('toasts'));
+    if (dialog.classList.contains('panel-dialog') && !surface.document.querySelector('dialog[open]'))
       faceCanvas.focus({preventScroll: true});
   });
 }
@@ -10911,7 +10949,7 @@ new MutationObserver(() => { $('firmware-button').hidden = $('firmware-select').
 /* Appearance shows the faceplate and variant lists as radio buttons; the
  * (unshown) selects remain the lists themselves. */
 function radioGroup(holder, name, select, choices) {
-  const held = holder.contains(document.activeElement) ? /** @type {HTMLInputElement} */ (document.activeElement).value : null;
+  const held = holder.contains(surface.document.activeElement) ? /** @type {HTMLInputElement} */ (surface.document.activeElement).value : null;
   holder.replaceChildren(...choices.map(option => {
     const label = document.createElement('label'), input = document.createElement('input');
     label.className = 'check';
@@ -10962,7 +11000,7 @@ $('skin-remove').onclick = () => {
 $('paste-button').onclick = async () => {
   if (!currentModel) return;
   let value;
-  try { value = await navigator.clipboard.readText(); }
+  try { value = await surface.navigator.clipboard.readText(); }
   catch (error) { pasteNotice('The browser did not give the clipboard. Press Ctrl+V with the calculator focused.'); return; }
   pasteText(value);
 };
@@ -10971,8 +11009,10 @@ $('paste-button').onclick = async () => {
 const THEME_PREFERENCE = 'nonpareil.theme';
 const THEMES = ['auto', 'light', 'dark'];
 function applyTheme(choice) {
-  if (choice === 'auto') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = choice;
+  for (const root of new Set([document.documentElement, surface.document.documentElement])) {
+    if (choice === 'auto') delete root.dataset.theme;
+    else root.dataset.theme = choice;
+  }
   const label = 'Theme: ' + choice[0].toUpperCase() + choice.slice(1);
   $('theme').title = label;
   $('theme').setAttribute('aria-label', label);
@@ -11000,8 +11040,8 @@ for (const [id, collapsed] of /** @type {[string, boolean][]} */ ([['collapse-he
     setHeaderCollapsed(collapsed);
     $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
   };
-new ResizeObserver(() => document.body.style.setProperty('--header-height', $('toolbar').offsetHeight + 'px'))
-  .observe($('toolbar'));
+observeSize(() => surface.document.body.style.setProperty('--header-height', $('toolbar').offsetHeight + 'px'),
+            $('toolbar'));
 
 /* Restore the saved layout. The first open checks which panels apply. */
 syncPanels();
@@ -11019,4 +11059,48 @@ applyKeyHitAreas();
   try { name = decodeURIComponent(folder); } catch { /* shown as written */ }
   $('home-link').textContent = name;
   $('home-link').hidden = !name;
+}
+
+function floatingSize() {
+  const ratio = faceCanvas.width / faceCanvas.height;
+  const width = Math.max(360, Math.min(560, Math.round(600 * ratio)));
+  return {width, height: Math.min(610, Math.round(width / ratio)) + ($('toolbar').hidden ? 6 : 86)};
+}
+
+function moveView(next) {
+  if (next === surface) return;
+  const running = statusTimer !== 0;
+  stopLoop();
+  if (paperFrameRequest) surface.cancelAnimationFrame(paperFrameRequest);
+  paperFrameRequest = 0;
+  shadowPending = false;
+  for (const binding of viewBindings) binding.stop();
+  surface = next;
+  releaseInputs();
+  function layout() {
+    if (surface !== next) return;
+    syncPanels();
+    applyZoom();
+    repaintBackTab();
+    schedulePaperDraw();
+  }
+  if (surface !== window) {
+    const link = surface.document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = /** @type {HTMLLinkElement} */ (document.querySelector('link[rel="stylesheet"]')).href;
+    link.onload = layout;
+    link.onerror = () => {
+      if (surface !== next) return;
+      next.close();
+      note('Could not load the style sheet for On top.');
+    };
+    surface.document.head.append(link);
+  }
+  $('home-link').target = surface === window ? '' : '_blank';
+  applyTheme(themeChoice);
+  for (const binding of viewBindings) binding.stop = binding.start();
+  layout();
+  if (running) startLoop(lastFrame);
+  if (!pageClosing && lastFrame !== savedFrame) checkpointUsed();
+  if (!surface.document.querySelector('dialog[open]')) faceCanvas.focus({preventScroll: true});
 }
