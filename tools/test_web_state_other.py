@@ -128,6 +128,102 @@ def backups_stay(check, browser, base):
     page.context.close()
 
 
+def refused_backup(check, browser, base):
+    """The other tab may prune as soon as a backup opens, even if its first change of number failed."""
+    page = new_page(browser, base)
+    open_model(page, '25')
+    keys(page, '77')
+    expected = display(page)
+    oldest = page.evaluate("""async () => {
+      const value = currentSession();
+      await keptStateStore('readwrite', store => {
+        store.put(value, ['25', 1]);
+        for (let n = 2; n <= 4; ++n) store.put(value + ' ', ['25', n]);
+        return store.count();
+      });
+      return value;
+    }""")
+    tab = page.context.new_page()
+    tab.goto(base + '/#25')
+    tab.wait_for_function("window.nonpareilTest?.currentModel === '25' && keptStates.keys.length === 4")
+    keys(tab, '3')
+    offered(tab)
+    tab.evaluate("""() => {
+      keepSession = () => undefined;
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.transaction.db.name !== 'nonpareil-kept-states') return put.apply(this, args);
+        IDBObjectStore.prototype.put = put;
+        throw new DOMException('', 'QuotaExceededError');
+      };
+    }""")
+    tab.click('#open-state-1')
+    tab.wait_for_timeout(1000)
+    check('Retry opening the backup after one refused write', display(tab) == expected and '77' in expected, display(tab))
+    page.evaluate("""async () => listKeptStates('25', await keepReplacedState('25', currentSession() + ' '))""")
+    check('A second tab still has the opened backup after pruning',
+          oldest in page.evaluate("keptStateStore('readonly', store => store.getAll())"))
+    keys(tab, '4')
+    before = display(tab)
+    offered(tab)
+    tab.evaluate("""() => { IDBObjectStore.prototype.put = () => { throw new DOMException('', 'QuotaExceededError'); }; }""")
+    tab.click('#open-state-3')
+    tab.wait_for_selector('#download-backup')
+    with tab.expect_download() as download:
+        tab.click('#download-backup')
+    import base64
+    import json
+    check('No room to protect a backup: offer the state and leave the calculator alone',
+          display(tab) == before and download.value.path().read_bytes() == base64.b64decode(json.loads(oldest)['state']))
+    page.context.close()
+
+
+def backup_modules(check, browser, base):
+    """A backup may be the only remaining copy of a module. Reopen its download in a new page."""
+    from test_web_state_module import RELEASED, answer
+    import zipfile
+
+    def fresh():
+        page = new_page(browser, base)
+        open_model(page, '41cx')
+        page.wait_for_timeout(1200)
+        return page
+
+    page = fresh()
+    with page.expect_download() as saved:
+        page.evaluate("document.getElementById('state-save').click()")
+    with zipfile.ZipFile(RELEASED) as archive:
+        module = archive.read('own-module.mod')
+        choose_state(page, archive.read('own-module.nst'))
+    answer(page, 'own.mod', module)
+    installed = "document.getElementById('module-ports').textContent.includes('OWN MODULE')"
+    page.wait_for_function(installed)
+    open_state(page, saved.value.path().read_bytes())
+    page.reload()
+    page.wait_for_function("window.nonpareilTest?.currentModel === '41cx' && keptStates.keys.length === 2")
+    full = """() => { IDBObjectStore.prototype.put = () => { throw new DOMException('', 'QuotaExceededError'); }; }"""
+    page.evaluate(full)
+    offered(page)
+    page.locator('#confirm-buttons button').nth(1).click()
+    with page.expect_download() as saved:
+        page.click('#download-backup')
+    if not check('The backup download includes the module', zipfile.is_zipfile(saved.value.path())):
+        page.context.close()
+        return
+    with zipfile.ZipFile(saved.value.path()) as archive:
+        state, mod = sorted(archive.namelist(), key=lambda name: name.endswith('.mod'))
+        files = archive.read(state), archive.read(mod)
+    page.context.close()
+    page = fresh()
+    page.evaluate(full)
+    choose_state(page, files[0], state)
+    answer(page, mod, files[1])
+    page.click('#open-without-backup')
+    page.wait_for_function(installed)
+    check('The files alone restore the HP-41 while storage is still full', files[1] == module)
+    page.context.close()
+
+
 def opened_and_closed(check, browser, base):
     """The state that was opened is what comes back, also when no key was pressed after it."""
     page = new_page(browser, base)
@@ -190,6 +286,8 @@ def main():
     model = 'nonpareilTest.currentModel'
     with served(args.url) as base, chromium() as browser:
         conflicted_backup(check, browser, base)
+        refused_backup(check, browser, base)
+        backup_modules(check, browser, base)
         backups_stay(check, browser, base)
         opened_and_closed(check, browser, base)
         page = new_page(browser, base)
