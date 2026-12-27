@@ -774,7 +774,9 @@ const char *npq_card_field(npq_app *a, unsigned field) { return np_card_slot_fie
 bool npq_is_hp65(npq_app *a) { return APP(a)->kml && !strcmp(APP(a)->kml->model, "65"); }
 
 /* ---- the HP-41's memory tools ---- */
-char *npq_wand_tree(npq_app *a, const char *search) { return np_wand_tree(APP(a), search); }
+char *npq_wand_tree(npq_app *a, const char *search, int powers) {
+  return np_wand_tree_for_font(APP(a), search, powers != 0);
+}
 const char *npq_wand_send(npq_app *a, const char *action, const char *data) {
   return np_wand_send(APP(a), action, data);
 }

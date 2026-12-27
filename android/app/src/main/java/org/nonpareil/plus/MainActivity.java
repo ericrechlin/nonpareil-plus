@@ -78,7 +78,7 @@ public final class MainActivity extends Activity {
  static native void tick(long h,double seconds);
  static native boolean setSpeed(long h,double ratio);
  static native int capabilities(long h);
- static native String wandTree(long h,String query);
+ static native String wandTree(long h,String query,boolean superscripts);
  static native String wandSend(long h,String action,String data);
  static final int CAP_WAND=256, PANE_WAND=12, MENU_WAND=122;
  String wandInput="";

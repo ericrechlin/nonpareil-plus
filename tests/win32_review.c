@@ -5575,7 +5575,8 @@ static int wand_case(HWND w) {
   SetWindowTextW(wand.entry, L"avogadro");
   HTREEITEM group = TreeView_GetChild(wand.tree, TreeView_GetRoot(wand.tree));
   HTREEITEM constant = TreeView_GetChild(wand.tree, group);
-  require(group && constant && strstr(wand.snapshot, "6.02214076E23 mol^-1"), "Avogadro constant");
+  require(group && constant && strstr(wand.snapshot, wand.superscripts ? "6.02214076E23 mol⁻¹" :
+                                     "6.02214076E23 mol^-1"), "Avogadro constant");
   TreeView_SelectItem(wand.tree, constant);
   wand_activate(constant);
   rom_run(1);

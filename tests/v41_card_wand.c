@@ -252,7 +252,16 @@ static void constants(np_app *a) {
   CHECK(count == 150);
   free(rows);
   rows = np_wand_tree(a, "hydrogen");
-  CHECK(rows && strstr(rows, "Hydrogen (H)\t1.0080 unitless (conventional)") && !strstr(rows, "Helium"));
+  CHECK(rows && strstr(rows, "Hydrogen (H)\t1.0080 (conventional)") && !strstr(rows, "Helium"));
+  free(rows);
+  rows = np_wand_tree(a, "unitless");
+  CHECK(rows && strstr(rows, "Golden ratio\t1.618033989\t") && !strstr(rows, "unitless"));
+  free(rows);
+  rows = np_wand_tree(a, "mol^-1");
+  CHECK(rows && strstr(rows, "6.02214076E23 mol⁻¹"));
+  free(rows);
+  rows = np_wand_tree_for_font(a, "mol⁻¹", false);
+  CHECK(rows && strstr(rows, "6.02214076E23 mol^-1"));
   free(rows);
   scan(a, np_wand_number("-1.234567891E-99"));
   CHECK(x_reg(a) == 0x91234567891901ULL);

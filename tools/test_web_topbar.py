@@ -92,7 +92,7 @@ def check_wand(page, url, output):
         return m.UTF8ToString(m._npw_display_text()).trim().startsWith('7'); }""")
     entry.fill('golden ratio')
     constant = page.locator('#tab-wand .wand-tree button')
-    assert '1.618033989 unitless' in constant.inner_text()
+    assert '1.618033989' in constant.inner_text() and 'unitless' not in constant.inner_text()
     constant.click()
     page.wait_for_function("""() => { const m = nonpareilTest.module();
         return m.UTF8ToString(m._npw_display_text()).trim().startsWith('1.618'); }""")

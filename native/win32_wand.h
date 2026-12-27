@@ -6,6 +6,7 @@ enum { WAND_ENTRY = 11, WAND_NUMBER, WAND_TEXT, WAND_APPEND, WAND_TREE, WAND_STA
 static struct {
   HWND entry, tree, status;
   int dpi;
+  bool superscripts;
   char *snapshot, *items; /* Tree item tokens point into items. */
 } wand;
 /* Reopening after a calculator or peripheral change keeps unscanned text. */
@@ -38,7 +39,7 @@ static void wand_fill(void) {
   if (!wand.tree || !app) return;
   char query[520];
   wand_entry(query, sizeof query);
-  char *rows = np_wand_tree(app, query);
+  char *rows = np_wand_tree_for_font(app, query, wand.superscripts);
   if (!rows || (wand.snapshot && !strcmp(wand.snapshot, rows))) { free(rows); return; }
   char *items = strdup(rows);
   if (!items) { free(rows); return; }
@@ -182,6 +183,14 @@ static void show_wand(HWND owner) {
     wand_child(WAND_APPEND, L"BUTTON", L"Append text", WS_TABSTOP);
     wand.tree = wand_child(WAND_TREE, WC_TREEVIEWW, L"", WS_TABSTOP | TVS_HASBUTTONS |
                             TVS_LINESATROOT | TVS_HASLINES | TVS_SHOWSELALWAYS);
+    dc = GetDC(wand.tree);
+    HGDIOBJ previous = SelectObject(dc, ui_font);
+    WORD glyphs[5];
+    wand.superscripts = GetGlyphIndicesW(dc, L"⁻¹²³⁴", 5, glyphs, GGI_MARK_NONEXISTING_GLYPHS) == 5;
+    for (int i = 0; wand.superscripts && i < 5; i++)
+      if (!glyphs[i] || glyphs[i] == 0xffff) wand.superscripts = false;
+    SelectObject(dc, previous);
+    ReleaseDC(wand.tree, dc);
     SendMessageW(wand.tree, TVM_SETITEMHEIGHT, wand_px(22), 0);
     wand.status = wand_child(WAND_STATUS, L"STATIC", L"Click a key or function to scan it.", SS_NOPREFIX);
     wand_layout();

@@ -359,7 +359,10 @@ void WandWindow::refresh() {
     return;
   }
   if (!timer_->isActive()) timer_->start();
-  char *text = npq_wand_tree(face_->app(), entry_->text().toUtf8());
+  bool powers = true;
+  const auto metrics = tree_->fontMetrics();
+  for (QChar c : QStringLiteral("⁻¹²³⁴")) powers &= metrics.inFont(c);
+  char *text = npq_wand_tree(face_->app(), entry_->text().toUtf8(), powers);
   const QString rows = QString::fromUtf8(text);
   npq_free(text);
   if (rows == rows_) return;

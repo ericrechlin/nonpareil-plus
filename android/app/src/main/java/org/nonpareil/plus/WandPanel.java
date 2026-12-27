@@ -25,6 +25,7 @@ final class WandPanel extends LinearLayout {
     private final HashMap<String, Boolean> expanded = new HashMap<>();
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
+    private final boolean superscripts;
     private final TextView status, display;
     private final LinearLayout search;
     final LinearLayout buttons;
@@ -36,6 +37,9 @@ final class WandPanel extends LinearLayout {
     WandPanel(MainActivity owner) {
         super(owner);
         activity = owner;
+        android.graphics.Paint paint = new android.graphics.Paint();
+        superscripts = paint.hasGlyph("⁻") && paint.hasGlyph("¹") && paint.hasGlyph("²")
+                && paint.hasGlyph("³") && paint.hasGlyph("⁴");
         setOrientation(VERTICAL);
         setBackgroundColor(owner.getColor(R.color.tool_surface));
         int pad = owner.dp(8);
@@ -139,7 +143,7 @@ final class WandPanel extends LinearLayout {
         if (h == 0 || (MainActivity.capabilities(h) & MainActivity.CAP_WAND) == 0) return;
         String lcd = new String(MainActivity.displayText(h), StandardCharsets.UTF_8);
         if (!lcd.contentEquals(display.getText())) display.setText(lcd);
-        String data = MainActivity.wandTree(h, entry.getText().toString());
+        String data = MainActivity.wandTree(h, entry.getText().toString(), superscripts);
         if (data.equals(catalog)) return;
         catalog = data;
         rebuild();

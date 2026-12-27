@@ -35,7 +35,9 @@ Run mode one click sends a numeric data row to X. For a conversion, enter
 the original amount, choose the factor, then multiply. For example,
 **Foot** shows 0.3048 m/ft. Multiply 5 by this factor to get 1.524 m.
 Values use at most ten significant digits and exponents from −99 to 99.
-The unit 1 means a dimensionless quantity, shown as “unitless”.
+The table uses 1 for dimensionless quantities. The tree leaves their units
+blank. Search for “unitless” to find them. A search for “mol^-1” or “mol⁻¹”
+finds the same values even when the display font lacks superscripts.
 
 Each row of `native/hp41_constants.inc` gives the source, name, unit,
 reference value and number scanned. Decimal rounding is to nearest,

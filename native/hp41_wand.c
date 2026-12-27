@@ -100,6 +100,8 @@ typedef struct {
 typedef struct {
   branch parents[2];
   const char *search, *action;
+  const char *alias;
+  bool superscripts;
   char module[80];
   np_wand_row selected;
   char *out;
@@ -142,7 +144,8 @@ static void line(tree *t, int depth, const char *name, const char *detail, const
 
 static void result(tree *t, int depth, const char *name, const char *detail, const char *token) {
   if (t->action) return;
-  bool hit = !*t->search || matches(name, t->search) || matches(detail, t->search);
+  bool hit = !*t->search || matches(name, t->search) || matches(detail, t->search)
+             || (t->alias && matches(t->alias, t->search));
   for (int i = 0; !hit && i < depth; i++)
     hit = matches(t->parents[i].name, t->search) || matches(t->parents[i].detail, t->search);
   if (!hit) return;
@@ -213,6 +216,27 @@ static int by_name(const void *a, const void *b) {
   return strcmp(((const function *)a)->name, ((const function *)b)->name);
 }
 
+/* Format only unit exponents. The number and the scan token stay unchanged. */
+static void unit_text(char *out, size_t size, const char *s) {
+  static const char *const powers[] = {"¹", "²", "³", "⁴"};
+  for (; *s && size >= 7; s++) {
+    if (*s == '^') {
+      bool negative = s[1] == '-';
+      char exponent = s[1 + negative];
+      if (exponent >= '1' && exponent <= '4') {
+        int n = snprintf(out, size, "%s%s", negative ? "⁻" : "", powers[exponent - '1']);
+        out += n;
+        size -= n;
+        s += 1 + negative;
+        continue;
+      }
+    }
+    *out++ = *s;
+    size--;
+  }
+  *out = 0;
+}
+
 static void constants(tree *t) {
   static const struct {
     const char *name, *unit, *number, *source;
@@ -229,12 +253,19 @@ static void constants(tree *t) {
       heading(t, 1, entries[i].name, entries[i].unit);
       continue;
     }
-    char detail[96];
+    char detail[128], formatted[96];
     const char *unit = entries[i].unit;
-    snprintf(detail, sizeof detail, "%s %s%s", entries[i].number,
-             !strcmp(unit, "1") ? "unitless" : unit,
+    unit_text(formatted, sizeof formatted, unit);
+    const char *shown = t->superscripts ? formatted : unit;
+    t->alias = t->superscripts ? unit : formatted;
+    if (!strcmp(unit, "1")) {
+      shown = "";
+      t->alias = "unitless";
+    }
+    snprintf(detail, sizeof detail, "%s%s%s%s", entries[i].number, *shown ? " " : "", shown,
              !strcmp(entries[i].source, "ABRIDGED24") ? " (conventional)" : "");
     leaf(t, 2, entries[i].name, detail, np_wand_number(entries[i].number));
+    t->alias = NULL;
   }
 }
 
@@ -279,8 +310,12 @@ static void catalog(np_app *a, tree *t) {
 }
 
 char *np_wand_tree(np_app *a, const char *search) {
+  return np_wand_tree_for_font(a, search, true);
+}
+
+char *np_wand_tree_for_font(np_app *a, const char *search, bool superscripts) {
   if (!a || !sim_wand_present(a->sim)) return NULL;
-  tree t = {.search = search ? search : ""};
+  tree t = {.search = search ? search : "", .superscripts = superscripts};
   catalog(a, &t);
   if (t.failed) { free(t.out); return NULL; }
   return t.out ? t.out : calloc(1, 1);

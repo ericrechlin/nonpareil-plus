@@ -4082,7 +4082,8 @@ static void checkWand(const QString &root) {
   CHECK(constants.size() == 1, "missing Avogadro constant");
   if (!constants.isEmpty()) {
     auto *row = constants.first();
-    CHECK(row->text(1) == "6.02214076E23 mol^-1", "wrong Avogadro value");
+    CHECK(row->text(1) == "6.02214076E23 mol⁻¹" || row->text(1) == "6.02214076E23 mol^-1",
+          "wrong Avogadro value");
     tree->setCurrentItem(row);
     emit tree->itemClicked(row, 0);
     run(m.face(), 1);

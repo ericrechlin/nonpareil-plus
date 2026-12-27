@@ -356,7 +356,7 @@ bool npq_is_hp65(npq_app *a);                             /* the HP-65's card fo
 
 
 /* ---- the HP-41's memory tools: ROM pages, module report, nut RAM tree, memory editor ---- */
-char *npq_wand_tree(npq_app *a, const char *search);  /* free with npq_free */
+char *npq_wand_tree(npq_app *a, const char *search, int powers);  /* free with npq_free */
 const char *npq_wand_send(npq_app *a, const char *action, const char *data);
 char *npq_module_text(npq_app *a, bool full);           /* ROM pages (false) or the module report (true), UTF-8; free with npq_free */
 bool npq_nut_ram_supported(npq_app *a);

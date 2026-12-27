@@ -1054,10 +1054,10 @@ JNIEXPORT jstring JNICALL JNI(flagTable)(JNIEnv *e, jclass c, jlong h) {
   free(table);
   return result;
 }
-JNIEXPORT jstring JNICALL JNI(wandTree)(JNIEnv *e, jclass c, jlong h, jstring query) {
+JNIEXPORT jstring JNICALL JNI(wandTree)(JNIEnv *e, jclass c, jlong h, jstring query, jboolean powers) {
   const char *q = (*e)->GetStringUTFChars(e, query, NULL);
   if (!q) return NULL;
-  char *rows = np_wand_tree((np_app *)(intptr_t)h, q);
+  char *rows = np_wand_tree_for_font((np_app *)(intptr_t)h, q, powers);
   (*e)->ReleaseStringUTFChars(e, query, q);
   jstring result = utf8_string(e, rows ? rows : "");
   free(rows);

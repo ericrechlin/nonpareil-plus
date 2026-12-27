@@ -23,6 +23,8 @@ np_wand_row np_wand_alpha(const char *utf8, bool append);
    by tabs, one line per node. "-" means a branch, "!" a disabled leaf.
    Other leaf actions are opaque and must be rechecked on activation. */
 char *np_wand_tree(np_app *a, const char *search);
+/* A font without superscript digits and minus can use the table's ASCII spelling. */
+char *np_wand_tree_for_font(np_app *a, const char *search, bool superscripts);
 /* A leaf action or "number", "text", "append" with the entry field as data.
    Success is an empty string. The ROM handles scan errors on the calculator. */
 const char *np_wand_send(np_app *a, const char *action, const char *data);
