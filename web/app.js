@@ -1182,11 +1182,29 @@ async function keepFrontState(generation, act, replaces) {
 }
 /* An import into the calculator in front; undefined when the user stopped it. */
 async function importOverFront(generation, replaces, run) {
-  const copy = await keepFrontState(generation, 'Import', replaces);
+  if (!await allowToolSwitch(generation, {action: 'importing calculator memory'})) return undefined;
+  // Permission to discard earlier edits does not cover input during a slow backup.
+  const area = document.querySelector('main');
+  const events = ['input', 'pointerdown', 'keydown'];
+  let interrupted = false;
+  const stop = () => { interrupted = true; };
+  for (const event of events) area.addEventListener(event, stop, true);
+  const copy = await keepFrontState(generation, 'Import', replaces).finally(() => {
+    for (const event of events) area.removeEventListener(event, stop, true);
+  });
   if (copy === undefined) return undefined;
+  if (interrupted) {
+    if (copy) dropKeptState(copy);
+    note('Import cancelled because you used the calculator while it was saving.');
+    return undefined;
+  }
   let ok = false;
   try { ok = run(); } finally { if (!ok && copy) dropKeptState(copy); }
-  if (ok) listKeptStates(currentModel, copy);
+  if (ok) {
+    ++modelGeneration;
+    listKeptStates(currentModel, copy);
+    followCalculator();
+  }
   return ok;
 }
 /* Only a new copy (made) makes older ones go: those over the five that are also a day of numbers behind it. */
@@ -9471,14 +9489,11 @@ $('dump-import').onclick = async () => {
   const file = await pickModelFile('.dmp,.bin');
   if (!file || !currentModel)
     return;
-  if (!await resolveRegisterDrafts('importing calculator state') || generation !== modelGeneration) return;
   const ok = await importOverFront(generation, 'The dump replaces it.', () => withStaged(file.name, file.data,
     (p) => cStr(p, (q) => cCall('dump_import', q))));
   if (ok === undefined) return;
   note(ok ? 'Dump imported; press ON.'
           : 'Dump import rejected; calculator unchanged.');
-  if (ok)
-    refreshCapabilities();
 };
 
 $('dump-export').onclick = () => {
@@ -9544,25 +9559,20 @@ $('lod-import').onclick = async () => {
     try {
       const lods = entries.filter(entry => /\.lod$/i.test(entry.name));
       if (lods.length !== 1) throw new Error('ZIP must contain exactly one LOD document.');
-      if (!await resolveRegisterDrafts('importing a calculator configuration') || generation !== modelGeneration) return;
       const ok = await importOverFront(generation, 'The configuration replaces it.', () => retainDependencies(entries, dir =>
         cStr(dir + '/' + lods[0].name, p => cCall('lod_import', p))));
       if (ok === undefined) return;
       note(ok ? 'LOD bundle imported.' : 'LOD import rejected; calculator unchanged.' + lodReason());
-      if (ok) { refreshCapabilities(); showStateNotice('V41 configuration imported'); }
+      if (ok) showStateNotice('V41 configuration imported');
     } catch (error) { note('ZIP rejected: ' + error.message); }
     return;
   }
-  if (!await resolveRegisterDrafts('importing a calculator configuration') || generation !== modelGeneration) return;
   const ok = await importOverFront(generation, 'The configuration replaces it.', () => withStaged(file.name, file.data,
     (p) => cStr(p, (q) => cCall('lod_import', q))));
   if (ok === undefined) return;
   note(ok ? 'LOD imported.'
           : 'LOD import rejected; calculator unchanged.' + lodReason());
-  if (ok) {
-    refreshCapabilities();
-    showStateNotice('V41 configuration imported');
-  }
+  if (ok) showStateNotice('V41 configuration imported');
 };
 
 function lodReason() {

@@ -33,6 +33,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 
 **Cards, programs and registers**
 
+- **HP-41 imports on the web.** Before importing a DM41 dump or V41 configuration, the page asks about unfinished edits. Export uses the program names from the imported calculator.
 - **Blank cards.** In RUN, a blank card can erase the program on an HP-65 or some of the steps on an HP-67 or HP-97. Nonpareil+ asks before erasing your work. Cancel and switch to **W/PRGM** to record instead. There’s no warning for empty memory or the HP-65’s unchanged power-on program.
 - **Read Card on the HP-41.** On Windows, Linux, macOS and Android, you can read a `.raw` program card without installing a reader module. As on the HP 82104A, the program ends at the permanent `.END.`. If the last program has no END of its own, **Read Card** warns you before replacing it. To keep it, cancel and press **GTO . .** first, or use **Import** in Program Memory to add the program. A truncated card or one with no steps leaves memory unchanged.
 - **Program card updates.** Program Memory and the Wand’s **My programs** list update as soon as a card is read. Export uses the new program’s name. Unapplied listing edits stay in the editor.
