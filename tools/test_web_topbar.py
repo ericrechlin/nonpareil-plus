@@ -50,6 +50,41 @@ BAR = """() => {
 }"""
 
 
+# The restore arrow and the face under it. Keys, switches and display are asked of the simulator at every
+# pixel; "inner" is the box around all of them, with the
+# legends between them.
+ARROW = """() => {
+  const m = window.nonpareilTest.module(), face = document.getElementById('face'), button = document.getElementById('expand-header');
+  const a = button.getBoundingClientRect(), f = face.getBoundingClientRect();
+  const [x, y, w, h] = m.UTF8ToString(m._npw_display_box()).split(' ').map(Number);
+  const inner = [x, y, x + w, y + h], covered = new Set();
+  for (let j = 0; j < face.height; j++)
+    for (let i = 0; i < face.width; i++)
+      if (m._npw_key_at(i, j) || m._npw_control_at(i, j)) {
+        inner[0] = Math.min(inner[0], i); inner[1] = Math.min(inner[1], j);
+        inner[2] = Math.max(inner[2], i + 1); inner[3] = Math.max(inner[3], j + 1);
+      }
+  const px = v => Math.floor((v - f.left) * face.width / f.width), py = v => Math.floor((v - f.top) * face.height / f.height);
+  const left = Math.max(0, px(a.left)), top = Math.max(0, py(a.top));
+  const right = Math.min(face.width - 1, px(a.right)), bottom = Math.min(face.height - 1, py(a.bottom));
+  for (let j = top; j <= bottom; j++)
+    for (let i = left; i <= right; i++) {
+      if (m._npw_key_at(i, j)) covered.add('key');
+      if (m._npw_control_at(i, j)) covered.add('switch');
+      if (i >= x && i < x + w && j >= y && j < y + h) covered.add('display');
+      if (i >= inner[0] && j >= inner[1]) covered.add('legends');
+    }
+  const middle = (a.left + a.right) / 2, half = (a.top + a.bottom) / 2;
+  const reached = [[middle, half], [a.left + 1, half], [a.right - 1, half], [middle, a.top + 1], [middle, a.bottom - 1]]
+    .every(([i, j]) => button.contains(document.elementFromPoint(i, j)));
+  const over = right >= left && bottom >= top;
+  return {covered: [...covered], size: [a.width, a.height], reached,
+          inside: a.left >= 0 && a.top >= 0 && a.right <= innerWidth && a.bottom <= innerHeight,
+          over: over ? [a.right - Math.max(a.left, f.left), a.bottom - Math.max(a.top, f.top)] : null,
+          display: w > 0 && h > 0, inner, pixels: over ? [left, top, right, bottom] : null};
+}"""
+
+
 def open_model(page, url, model):
     page.goto(url + '/index.html#' + model)
     page.wait_for_function("""m => document.getElementById('model-select').value === m &&
@@ -287,10 +322,12 @@ def run(check, page, url, name, phone):
     check(f'{name}: the triangle folds the bar away',
           not page.is_visible('#toolbar') and page.is_visible('#expand-header'))
     page.wait_for_timeout(200)
-    face, button = page.evaluate(BAR)['face'], page.locator('#expand-header').bounding_box()
-    check(f'{name}: the restore button is clear of the calculator',
-          button['x'] + button['width'] <= face[0] + 1 or button['y'] + button['height'] <= face[1] + 1,
-          (button, face))
+    arrow = page.evaluate(ARROW)
+    check(f'{name}: the restore arrow covers no display, key, switch or legend',
+          arrow['display'] and arrow['covered'] == [], arrow)
+    check(f'{name}: the restore arrow is fully visible and can be clicked', arrow['inside'] and arrow['reached'], arrow)
+    check(f'{name}: the restore arrow lies over nothing but the corner of the case',
+          not arrow['over'] or min(arrow['over']) <= 8 and min(arrow['size'][0] - 12, arrow['size'][1] - 8) <= 0.5, arrow)
     page.reload()
     page.wait_for_selector('#expand-header', state='visible')
     check(f'{name}: folded is remembered', not page.is_visible('#toolbar'))
