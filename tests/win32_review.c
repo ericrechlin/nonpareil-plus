@@ -507,7 +507,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "wand", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -6955,11 +6955,11 @@ static int follow_windows(HWND w) {
 /* DOSLINK's output across program starts. Each step is a start of this program of its own, on one shared
    APPDATA: write AB, continue with C, be refused beside a program that has the file, switch DOSLINK off and
    on. doslink_programs runs them in turn; a step returns nonzero when the file is not as it should be. */
-static const char *doslink_step;
-static char doslink_folder[MAX_PATH + 1];
+static const char *program_step;
+static char program_folder[MAX_PATH + 1];
 static HANDLE doslink_event(const char *name) {
   char full[96], run[32];
-  require(GetEnvironmentVariableA("NP_DOSLINK_RUN", run, sizeof run) > 0, "started by the case itself");
+  require(GetEnvironmentVariableA("NP_PROGRAM_RUN", run, sizeof run) > 0, "started by the case itself");
   snprintf(full, sizeof full, "Local\\np-doslink-%s-%s", run, name);
   HANDLE event = CreateEventA(NULL, TRUE, FALSE, full);
   require(event != NULL, "event between the programs");
@@ -6974,16 +6974,16 @@ static int doslink_is(const char *want, const char *when) {
   if (f) fclose(f);
   got[n] = 0;
   bool ok = n == strlen(want) && !memcmp(got, want, n);
-  printf("%s %s, %s: [%s]%s\n", ok ? "ok  " : "FAIL", doslink_step, when, got, ok ? "" : " WRONG");
+  printf("%s %s, %s: [%s]%s\n", ok ? "ok  " : "FAIL", program_step, when, got, ok ? "" : " WRONG");
   if (!ok) printf("     expected [%s]\n", want);
   return !ok;
 }
 /* The calculator's own time, not the clock's: the result does not depend on the load. */
-static void doslink_ticks(int count) { while (count--) np_tick(app, .07); }
+static void program_ticks(int count) { while (count--) np_tick(app, .07); }
 static void doslink_line(const char *text) {
-  np_key(app, 27, true); doslink_ticks(1); np_key(app, 27, false); doslink_ticks(8);
-  for (const char *c = text; *c; c++) { np_key(app, *c, true); doslink_ticks(1); np_key(app, *c, false); doslink_ticks(1); }
-  np_key(app, 13, true); doslink_ticks(1); np_key(app, 13, false); doslink_ticks(28);
+  np_key(app, 27, true); program_ticks(1); np_key(app, 27, false); program_ticks(8);
+  for (const char *c = text; *c; c++) { np_key(app, *c, true); program_ticks(1); np_key(app, *c, false); program_ticks(1); }
+  np_key(app, 13, true); program_ticks(1); np_key(app, 13, false); program_ticks(28);
   hp75_display_t d;
   if (capricorn_display(app->sim, &d)) printf("     %s -> [%s]\n", text, d.lcd);
 }
@@ -6995,14 +6995,14 @@ static void doslink_click(HWND w, int id) {
 static void doslink_off_on(HWND w) {
   doslink_click(w, HP75IL_DOS_ON);
   require(!(np_hp75_hpil_devices(app) & NP_HP75_DOSLINK), "DOSLINK off the loop");
-  doslink_ticks(10);
+  program_ticks(10);
   doslink_click(w, HP75IL_DOS_ON);
   require(np_hp75_hpil_devices(app) & NP_HP75_DOSLINK, "DOSLINK on the loop again");
-  doslink_ticks(10);
+  program_ticks(10);
 }
-static void doslink_save(const char *name) {
+static void program_save(const char *name) {
   char path[MAX_PATH + 16];
-  snprintf(path, sizeof path, "%s\\%s.nst", doslink_folder, name);
+  snprintf(path, sizeof path, "%s\\%s.nst", program_folder, name);
   require(np_state_save(app, path), "save the state");
   np_set_saved(app);
 }
@@ -7013,26 +7013,26 @@ static void doslink_wait(HANDLE event, const char *what) {
 static int doslink_case(HWND w) {
   int bad = 0;
   require(np_is_hp75(app), "the HP-75C is open");
-  if (!strcmp(doslink_step, "write")) {
+  if (!strcmp(program_step, "write")) {
     require(!np_hp75_hpil_refused(app), "DOSLINK is free");
-    doslink_ticks(60);
+    program_ticks(60);
     doslink_line("ASSIGN IO ':D1,:PR,:DL'");
     doslink_line("PRINTER IS ':DL'");
     doslink_line("PRINT 'AB';");
     bad += doslink_is("AB", "first output");
-    doslink_save("ab");
-  } else if (!strcmp(doslink_step, "append")) {
+    program_save("ab");
+  } else if (!strcmp(program_step, "append")) {
     bad += doslink_is("AB", "opened again");
     doslink_line("PRINT 'C';");
     bad += doslink_is("ABC", "after C");
     doslink_off_on(w);
     bad += doslink_is("ABC", "DOSLINK off and on");
-    doslink_save("abc");
-  } else if (!strcmp(doslink_step, "hold")) {
+    program_save("abc");
+  } else if (!strcmp(program_step, "hold")) {
     require(!np_hp75_hpil_refused(app), "the first program has DOSLINK");
     SetEvent(doslink_event("held"));
     doslink_wait(doslink_event("leave"), "the first program is asked to close");
-  } else if (!strcmp(doslink_step, "refused")) {
+  } else if (!strcmp(program_step, "refused")) {
     /* This program was saved after AB; the file has gone on to ABC. */
     bool refused = np_hp75_hpil_refused(app) == NP_HP75_DOSLINK;
     printf("%s refused, the other program has the file: DOSLINK %s\n", refused ? "ok  " : "FAIL", refused ? "off the loop" : "ON");
@@ -7059,11 +7059,11 @@ static int doslink_case(HWND w) {
   }
   return !!bad;
 }
-static HANDLE doslink_start(const char *step) {
+static HANDLE program_start(const char *step) {
   char self[MAX_PATH], line[MAX_PATH + 64];
   DWORD n = GetModuleFileNameA(NULL, self, sizeof self);
   require(n > 0 && n < sizeof self, "the executable's name");
-  snprintf(line, sizeof line, "\"%s\" doslink-75c %s", self, step);
+  snprintf(line, sizeof line, "\"%s\" %s %s", self, scenario, step);
   STARTUPINFOA startup = {.cb = sizeof startup, .dwFlags = STARTF_USESTDHANDLES, .hStdInput = GetStdHandle(STD_INPUT_HANDLE),
                           .hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE), .hStdError = GetStdHandle(STD_ERROR_HANDLE)};
   PROCESS_INFORMATION process;
@@ -7072,7 +7072,7 @@ static HANDLE doslink_start(const char *step) {
   CloseHandle(process.hThread);
   return process.hProcess;
 }
-static int doslink_end(HANDLE process, const char *step) {
+static int program_end(HANDLE process, const char *step) {
   DWORD code = 1;
   if (WaitForSingleObject(process, 180000) != WAIT_OBJECT_0) {
     TerminateProcess(process, 3);
@@ -7091,21 +7091,94 @@ static void doslink_word(HANDLE event, HANDLE process) {
 static int doslink_programs(void) {
   char run[32];
   snprintf(run, sizeof run, "%lu", GetCurrentProcessId());
-  require(SetEnvironmentVariableA("NP_DOSLINK_RUN", run), "name the run");
-  int bad = doslink_end(doslink_start("write"), "write");
-  bad += doslink_end(doslink_start("append"), "append");
+  require(SetEnvironmentVariableA("NP_PROGRAM_RUN", run), "name the run");
+  int bad = program_end(program_start("write"), "write");
+  bad += program_end(program_start("append"), "append");
   HANDLE held = doslink_event("held"), asked = doslink_event("asked"), leave = doslink_event("leave"), gone = doslink_event("gone");
-  HANDLE first = doslink_start("hold");
+  HANDLE first = program_start("hold");
   doslink_word(held, first);
-  HANDLE second = doslink_start("refused");
+  HANDLE second = program_start("refused");
   doslink_word(asked, second);
   SetEvent(leave);
-  bad += doslink_end(first, "hold");
+  bad += program_end(first, "hold");
   SetEvent(gone);
-  bad += doslink_end(second, "refused");
-  bad += doslink_end(doslink_start("switch"), "switch");
+  bad += program_end(second, "refused");
+  bad += program_end(program_start("switch"), "switch");
   CloseHandle(held); CloseHandle(asked); CloseHandle(leave); CloseHandle(gone);
   printf("DOSLINK in five starts of the program: %s\n", bad ? "WRONG" : "ABC kept, D only behind it");
+  return !!bad;
+}
+
+/* One model of every family, saved in one start of the program and opened by its file in the next. */
+static const struct { const char *family, *model; } reopen_families[] = {
+  {"Classic","45"}, {"Woodstock","25"}, {"Topcat","97"}, {"Hawkeye","67"}, {"Spice","34c"}, {"Clyde","19c"},
+  {"Voyager","15c"}, {"Coconut","41cx"}, {"Cricket","01"}, {"Kiss","10"}, {"Kangaroo","75c"}};
+#define REOPEN_FAMILIES (sizeof reopen_families / sizeof reopen_families[0])
+static void reopen_text(char *out, size_t size) {
+  hp75_display_t d;
+  snprintf(out, size, "%s", np_is_hp75(app) && capricorn_display(app->sim, &d) ? d.lcd : np_display_text(app));
+}
+static int reopen_case(HWND w) {
+  const char *model = strchr(program_step, ':') + 1;
+  char path[MAX_PATH + 32], shown[128], saved[128] = "";
+  require(!strcmp(app->kml->model, model), "the model of this step is open");
+  snprintf(path, sizeof path, "%s\\%s.txt", program_folder, model);
+  if (!strncmp(program_step, "open:", 5)) {
+    reopen_text(shown, sizeof shown);
+    FILE *f = fopen(path, "rb");
+    require(f != NULL, "what the first start showed");
+    saved[fread(saved, 1, sizeof saved - 1, f)] = 0;
+    fclose(f);
+    bool same = !strcmp(shown, saved);
+    printf("%s HP-%s opened again: [%s]\n", same ? "ok  " : "FAIL", model, shown);
+    if (!same) printf("     expected [%s]\n", saved);
+    return !same;
+  }
+  program_ticks(60);
+  for (const char *c = "789"; *c; c++) {
+    SendMessage(w, WM_CHAR, *c, 1); program_ticks(4);
+    SendMessage(w, WM_KEYUP, *c, 1); program_ticks(4);
+  }
+  program_ticks(20);
+  reopen_text(shown, sizeof shown);
+  char digits[8] = ""; size_t n = 0;
+  for (const char *c = shown; *c && n < sizeof digits - 1; c++) if (*c >= '0' && *c <= '9') digits[n++] = *c;
+  digits[n] = 0;
+  if (!strstr(digits, "789")) { printf("FAIL HP-%s shows [%s], not the 789 typed\n", model, shown); return 1; }
+  FILE *f = fopen(path, "wb");
+  require(f && fwrite(shown, 1, strlen(shown), f) == strlen(shown) && !fclose(f), "note what is shown");
+  program_save(model);
+  return 0;
+}
+static int reopen_programs(void) {
+  known_find_root();
+  known_read_catalog();
+  printf("%u entries in the list of calculators\n", known_calculators.count);
+  require(known_calculators.count > 0, "THE LIST OF CALCULATORS IS EMPTY: no state could be opened by its file");
+  char run[32];
+  snprintf(run, sizeof run, "%lu", GetCurrentProcessId());
+  require(SetEnvironmentVariableA("NP_PROGRAM_RUN", run), "name the run");
+  int bad = 0;
+  for (unsigned i = 0; i < known_calculators.count; i++) {   /* a family added later belongs in the table */
+    bool named = false;
+    for (unsigned k = 0; k < REOPEN_FAMILIES; k++) named |= !strcmp(known_calculators.item[i].family, reopen_families[k].family);
+    if (!named) { printf("FAIL no model of the family %s of HP-%s is tested\n", known_calculators.item[i].family, known_calculators.item[i].id); bad++; }
+  }
+  for (unsigned k = 0; k < REOPEN_FAMILIES; k++) {
+    const char *model = reopen_families[k].model;
+    const np_known_calculator *item = np_known_find(&known_calculators, model);
+    if (!item || strcmp(item->id, model) || strcmp(item->family, reopen_families[k].family)) {
+      printf("FAIL HP-%s, for the family %s, is not in the list of calculators\n", model, reopen_families[k].family);
+      bad++;
+      continue;
+    }
+    char step[32];
+    snprintf(step, sizeof step, "save:%s", model);
+    int failed = program_end(program_start(step), step);
+    if (!failed) { snprintf(step, sizeof step, "open:%s", model); failed = program_end(program_start(step), step); }
+    bad += failed;
+  }
+  printf("%u families saved and opened again, %d wrong\n", (unsigned)REOPEN_FAMILIES, bad);
   return !!bad;
 }
 
@@ -7140,6 +7213,7 @@ static const struct review_case {
   {"tools-97",L"build/all-calculators/97-adaptive/97.kml",tools_case},
   {"tools-75c",L"build/all-calculators/75c-adaptive/75c.kml",tools_case},
   {"doslink-75c",L"build/all-calculators/75c-adaptive/75c.kml",doslink_case},
+  {"reopen-families",L"",reopen_case},
   {"recent-calculators",L"build/all-calculators/35/35.kml",recent_case},
   {"keymap-15c",L"build/all-calculators/15c-adaptive/15c.kml",keymap_case},
   {"keymap-41cx",L"build/all-calculators/41cx-adaptive/41cx.kml",keymap_case},
@@ -7251,8 +7325,8 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
 }
 
 int main(int argc, char **argv) {
-  if (argc==3 && !strcmp(argv[1],"doslink-75c")) doslink_step = argv[2];
-  for (size_t i=0; (argc==2 || doslink_step) && i<sizeof cases/sizeof cases[0]; i++)
+  if (argc==3 && (!strcmp(argv[1],"doslink-75c") || !strcmp(argv[1],"reopen-families"))) program_step = argv[2];
+  for (size_t i=0; (argc==2 || program_step) && i<sizeof cases/sizeof cases[0]; i++)
     if (!strcmp(argv[1],cases[i].name)) selected = &cases[i];
   if (!selected) {
     fputs("Supply one review case. Available cases:\n",stderr);
@@ -7263,12 +7337,17 @@ int main(int argc, char **argv) {
   swprintf(command_line, sizeof command_line / sizeof *command_line,L"audit.exe %ls",selected->arguments);
   char name[96], scratch[MAX_PATH+1] = {0};
   /* Cases run beside each other in Wine prefixes of their own can have the same process number and clock. */
-  if (doslink_step) {   /* one of several programs on the files of the case that started it */
-    require(GetEnvironmentVariableA("NP_DOSLINK_RUN",name,sizeof name) && GetEnvironmentVariableA("APPDATA",doslink_folder,sizeof doslink_folder),
+  if (program_step) {   /* one of several programs on the files of the case that started it */
+    require(GetEnvironmentVariableA("NP_PROGRAM_RUN",name,sizeof name) && GetEnvironmentVariableA("APPDATA",program_folder,sizeof program_folder),
             "started by the case itself");
-    if (strcmp(doslink_step,"write"))
-      swprintf(command_line, sizeof command_line / sizeof *command_line,L"audit.exe \"%hs\\%hs.nst\"",doslink_folder,
-               !strcmp(doslink_step,"append") || !strcmp(doslink_step,"refused") ? "ab" : "abc");
+    const char *model = strchr(program_step,':');
+    if (model)
+      swprintf(command_line, sizeof command_line / sizeof *command_line,
+               strncmp(program_step,"open:",5) ? L"audit.exe /model %hs%hs" : L"audit.exe \"%hs\\%hs.nst\"",
+               strncmp(program_step,"open:",5) ? "" : program_folder, model+1);
+    else if (strcmp(program_step,"write"))
+      swprintf(command_line, sizeof command_line / sizeof *command_line,L"audit.exe \"%hs\\%hs.nst\"",program_folder,
+               !strcmp(program_step,"append") || !strcmp(program_step,"refused") ? "ab" : "abc");
   } else for (unsigned attempt = 0; ; attempt++) {
     snprintf(name,sizeof name,"build\\np-win32-review-%lu-%llu-%u", GetCurrentProcessId(),
              (unsigned long long)GetTickCount64(), attempt);
@@ -7278,7 +7357,7 @@ int main(int argc, char **argv) {
     require(GetLastError() == ERROR_ALREADY_EXISTS && attempt < 1000, "create scratch directory");
   }
   scratch[strlen(scratch)+1] = 0; /* the cleanup below reads a double-NUL terminated list */
-  require(doslink_step || (SetEnvironmentVariableA("APPDATA",scratch) && SetEnvironmentVariableA("LOCALAPPDATA",scratch)
+  require(program_step || (SetEnvironmentVariableA("APPDATA",scratch) && SetEnvironmentVariableA("LOCALAPPDATA",scratch)
           && SetEnvironmentVariableA("TMP",scratch) && SetEnvironmentVariableA("TEMP",scratch)), "isolate files");
   snprintf(name,sizeof name,"NpReview-%lu",GetCurrentProcessId());
   HWINSTA station = CreateWindowStationA(NULL,0,WINSTA_ALL_ACCESS,NULL);
@@ -7287,9 +7366,23 @@ int main(int argc, char **argv) {
   require(desktop && SetThreadDesktop(desktop), "private desktop");
   if (selected->run == startup_keys) startup_state(!strcmp(scenario, "startup-off") ? "build/np-start-off.nst" : "build/np-start-error.nst");
   if (!strcmp(scenario,"state-argument")) state_of_a_25("build/np-review-argument.nst");
-  if (selected->run == doslink_case && !doslink_step) result = doslink_programs();
+  /* A start with a state file finds the calculator in the list. A case that is missing from prepared_tree_case
+     has an empty list, or one without the model, and must say so rather than look like a refused file. */
+  wchar_t *state = wcsstr(command_line,L".nst");
+  if (state) {
+    char path[MAX_PATH+16];
+    wchar_t *start = wcschr(command_line,L' ')+1;
+    if (*start == L'"') start++;
+    snprintf(path,sizeof path,"%.*ls",(int)(state+4-start),start);
+    known_find_root();
+    known_read_catalog();
+    require(known_calculators.count > 0, "THE LIST OF CALCULATORS IS EMPTY: add this case to prepared_tree_case");
+    require(state_calculator(path) != NULL, "the list of calculators lacks the model of this state: add this case to prepared_tree_case");
+  }
+  if (selected->run == doslink_case && !program_step) result = doslink_programs();
+  else if (selected->run == reopen_case && !program_step) result = reopen_programs();
   else audit_application_main(GetModuleHandle(NULL),NULL,NULL,SW_SHOWNORMAL);
-  if (doslink_step) return result;
+  if (program_step) return result;
   if (selected->run == startup_keys) {
     DeleteFileA(!strcmp(scenario, "startup-off") ? "build/np-start-off.nst" : "build/np-start-error.nst");
     DeleteFileA(startup_listing_path);
