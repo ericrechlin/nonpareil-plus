@@ -340,6 +340,46 @@ public class ProgramMemoryCatalogTest {
         assertEquals(firmware ? "15c-ce" : "15c", MainActivity.firmwareCurrent(a.registerHandle()));
     }
 
+    @Test public void closingTypedListingKeepsTextUntilAnswered() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("25c").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        View pane = a.programMemory.paneContent();
+        menu(pane, EDIT);
+        AlertDialog editor = getLatestAlertDialog();
+        EditText text = control(editor.getWindow().getDecorView(), EditText.class, null);
+        text.setText("01 incomplete line");
+        editor.cancel();  // Back
+        settle();
+        AlertDialog question = getLatestAlertDialog();
+        assertTrue("Back lost the listing", question != editor && editor.isShowing() && question.isShowing());
+        assertEquals("Discard edits", question.getButton(AlertDialog.BUTTON_NEGATIVE).getText().toString());
+        assertTrue(question.getButton(AlertDialog.BUTTON_NEUTRAL).hasFocus());
+        question.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        assertEquals("01 incomplete line", text.getText().toString());
+        editor.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        settle();
+        assertTrue("bad lines must remain editable", editor.isShowing() && a.programMemory.hasEdits());
+        if (getLatestAlertDialog().isShowing()) getLatestAlertDialog().dismiss();  // listing errors
+        editor.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        settle();
+        assertFalse(editor.isShowing());
+        assertFalse(a.programMemory.hasEdits());
+        menu(pane, EDIT);
+        editor = getLatestAlertDialog();
+        control(editor.getWindow().getDecorView(), EditText.class, null).setText("model: 25c\n01  07\n02  13 00\n");
+        editor.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        settle();
+        assertFalse(a.programMemory.lastMessage, editor.isShowing() || a.programMemory.hasEdits());
+        menu(pane, EDIT);
+        assertTrue(control(getLatestAlertDialog().getWindow().getDecorView(), EditText.class, null)
+                .getText().toString().contains("7"));
+    }
+
     @Test public void firmwareClearsProgramDraft() throws Exception { clearWithProgramDraft(true); }
     @Test public void factoryClearsProgramDraft() throws Exception { clearWithProgramDraft(false); }
 
