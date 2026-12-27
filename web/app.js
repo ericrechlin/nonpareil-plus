@@ -1127,8 +1127,9 @@ function putNewest(store, id, time, act) {
   return newest;
 }
 /* Opening a backup moves it to the front in every tab. If the move fails, another tab could
- * still prune it before this one saves. Retry once, then offer only a download. */
-async function openKeptState(key, retry = true) {
+ * still prune it before this one saves. Keep what we read for download even if another
+ * tab removes the backup before the retry. Only a successful move allows opening it. */
+async function openKeptState(key, retry = true, copy = null) {
   let held;
   try {
     await keptStateStore('readwrite', store => {
@@ -1139,10 +1140,10 @@ async function openKeptState(key, retry = true) {
       };
       return read;
     });
-    return held;
+    return {saved: held, copy};
   } catch (error) {
-    if (retry) return openKeptState(key, false);
-    throw error;
+    if (retry) return openKeptState(key, false, held);
+    return {saved: null, copy: held || copy || await keptStateStore('readonly', store => store.get(key))};
   }
 }
 /* The key of the new copy, or null when the calculator held nothing. */
@@ -9055,20 +9056,17 @@ $('state-restore').onclick = async () => {
   let file = null;
   if (kept) {
     try {
-      let saved;
-      try { saved = await openKeptState(kept); }
-      catch (error) {
-        const copy = await keptStateStore('readonly', store => store.get(kept));
-        if (generation !== modelGeneration) return;
-        if (!copy) throw error;
+      const {saved, copy} = await openKeptState(kept);
+      if (generation !== modelGeneration) return;
+      if (!saved) {
+        if (!copy) throw new Error('Backup unavailable');
         if (await confirmAction('Backup not opened',
-            'Another tab could replace this backup. Your calculator has not changed. Save a copy and open the .nst file ' +
+            'The browser could not keep this backup safe. Your calculator has not changed. Save a copy and open the .nst file ' +
             'with Open State. If you get a ZIP, extract it first and choose the .mod files when asked.',
             [{id: 'download-backup', label: 'Save as a file', value: true}]))
           downloadStoredSession(kept[0], copy);
         return;
       }
-      if (generation !== modelGeneration) return;
       file = {name: 'the backup', data: sessionState(saved)};
     } catch (error) {
       note('State restore failed; calculator unchanged.');

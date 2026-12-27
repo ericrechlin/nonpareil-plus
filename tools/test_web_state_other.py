@@ -175,6 +175,28 @@ def refused_backup(check, browser, base):
     import json
     check('No room to protect a backup: offer the state and leave the calculator alone',
           display(tab) == before and download.value.path().read_bytes() == base64.b64decode(json.loads(oldest)['state']))
+    # Let the other tab make its next backup between the refused write and the retry.
+    offered(tab)
+    tab.evaluate("""() => {
+      const store = keptStateStore;
+      keptStateStore = (...args) => store(...args).catch(async error => {
+        keptStateStore = store;
+        await new Promise(done => { window.retryBackup = done; });
+        throw error;
+      });
+    }""")
+    tab.click('#open-state-3')
+    tab.wait_for_function('!!window.retryBackup')
+    page.evaluate("""async () => listKeptStates('25', await keepReplacedState('25', currentSession()))""")
+    check('The other tab retired the selected backup', ['25', 3] not in page.evaluate(THERE))
+    tab.evaluate('retryBackup()')
+    tab.wait_for_function("""document.querySelector('#download-backup')?.offsetWidth ||
+      document.querySelector('#status').textContent.includes('State restore failed')""")
+    if check('Offer the backup already read even after pruning', tab.is_visible('#download-backup')):
+        with tab.expect_download() as copy:
+            tab.click('#download-backup')
+        check('The download still holds the selected state', display(tab) == before and
+              copy.value.path().read_bytes() == download.value.path().read_bytes())
     page.context.close()
 
 
