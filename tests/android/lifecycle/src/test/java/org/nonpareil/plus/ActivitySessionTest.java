@@ -334,6 +334,8 @@ public class ActivitySessionTest {
     }
 
     @Test public void wandFollowsTheModule() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
         ActivityController<MainActivity> controller = prepared("41cv").create().start().resume().visible();
         MainActivity a = controller.get();
         long handle = a.registerHandle();
