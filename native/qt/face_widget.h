@@ -6,6 +6,7 @@
 #include <QImage>
 #include <QWidget>
 #include <QHash>
+#include <QTimer>
 #include "qt_bridge.h"
 
 namespace npq {
@@ -95,6 +96,7 @@ private:
   QPoint onFace(const QPointF &pos) const;
   void grab();
   void fitToWidget(bool followDesign = false);   // followDesign: the face shown sets the proportions to keep (a resize)
+  bool resizeTurnsFace() const;                  // a free resize whose shape would show the other orientation
   QPoint toCore(const QPointF &p) const;
   double ratio() const { return ratioForTest_ > 0 ? ratioForTest_ : devicePixelRatioF(); }
   double fittedRatio_ = 0;     // the screen's scale the face was last drawn for
@@ -125,6 +127,10 @@ private:
   int designWidth_ = 0, designHeight_ = 0;   // the face as opened, in core pixels, at zoom 1
   bool letterbox_ = false, dragAnywhere_ = false, transparent_ = false, frameless_ = false;
   bool allowOrientationTurn_ = false;
+  bool fittedOnce_ = false;                  // the face has been drawn for a real widget size
+  bool liveResize_ = false;                  // stretch the last raster until the size stops changing
+  qint64 lastResizeMs_ = 0;
+  QTimer settleFit_;                         // draws the face again at the size the resize ended at
   Qt::Edges edgesAt(const QPointF &p) const;
   bool pressing_ = false;                    // the left button went down on the face and is still down
   QHash<int, int> down_;                     // physical key -> host code, for its release
