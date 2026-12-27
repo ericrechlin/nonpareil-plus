@@ -364,7 +364,7 @@ async function openAside() {
       if (session && !kept.some(entry => entry.session === session))
         kept.push({session, at: Date.now(), id: newId()});
     known = now;
-    return {stored: true, earlier: kept};
+    return {stored: true, settings: note.settings, earlier: kept};
   }, 10000);
   waiting = false;
   try {

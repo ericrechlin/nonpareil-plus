@@ -501,6 +501,7 @@ def set_aside_refused(browser, file, session, output):
         c.note({'aside': other, 'earlier': []})
         c.again()
         stored = c.stored()
+        settings = c.note()['settings']
         c.page.evaluate('code => { (0, eval)(code); }', fault)
         c.open_aside(settles=False)
         end = time.monotonic() + 15   # ten seconds to swap, two to refresh the list
@@ -511,6 +512,8 @@ def set_aside_refused(browser, file, session, output):
         now = differences(stored, c.stored())
         print('  after the refusal the stored one differs in:', now, flush=True)
         assert set(now) <= {BLINK}, 'replaced: ' + fault
+        if fault != HANGS:
+            assert c.note().get('settings') == settings, 'lost the second copy of settings: ' + fault
         c.page.evaluate('() => { heldBack = true; }')
         c.again()
         assert c.held(front) and c.held(other), 'lost: ' + fault
