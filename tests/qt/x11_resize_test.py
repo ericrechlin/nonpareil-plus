@@ -275,7 +275,8 @@ def large(model, case):
         wrong = []
         if case == "closed after resizing":
             start = d.place()[2:]
-            d.drag(*DRAGS["corner"])
+            if model == "15c": d.drag(.9, .9, -120, -70)   # already as wide as the screen
+            else: d.drag(*DRAGS["corner"])
             if d.place()[2:] == start: wrong.append("the first drag did not resize the window")
         place, face = d.place(), d.drawn()[-1]
         d.sh("wmctrl -ir %s -b add,%s" % (d.id, states)); time.sleep(1.5)
@@ -298,6 +299,22 @@ def large(model, case):
         d.drag(*DRAGS["corner"])
         if shape(*d.drawn()[-1][2:]) != shape(*face[2:]): wrong.append("a drag after that turned the face")
         return "%dx%d, large %dx%d, back %dx%d" % (*face[2:], w, h, *after[1][2:]), wrong
+    finally:
+        d.stop()
+
+
+def tile():
+    """A desktop can assign half the work area without reporting a mouse drag."""
+    d = Desktop("41cx", screen=(1920, 1200))
+    try:
+        d.sh("wmctrl -ir %s -e 0,0,0,950,1150" % d.id)
+        time.sleep(2)
+        _, _, w, h = d.place()
+        outer = list(map(int, re.findall(r"\d+", d.sh("xprop -id %s _NET_FRAME_EXTENTS" % d.id).split("=")[-1])))
+        wrong = []
+        if h + sum(outer[2:]) > 1200 or h < 1100: wrong.append("tiled height does not fit the screen")
+        if d.drawn()[-1][:2] != d.drawn()[-1][2:]: wrong.append("face does not fill the window")
+        return "950x1150 to %dx%d" % (w, h), wrong
     finally:
         d.stop()
 
@@ -326,6 +343,7 @@ def quick(model):
 MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
 TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
          for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Ctrl, let go with the mouse", "Keep Proportions off")]
+TESTS.append(("tiled HP-41CX", tile, ()))
 TESTS += [("maximized right after a zoom, %s" % model, quick, (model,)) for model in ("15c", "41cx")]
 TESTS += [("large: %s, %s" % (model, case), large, (model, case)) for model in ("15c", "41cx")
           for case in ("maximized", "full screen", "turned there", "closed and started again", "closed after resizing")]

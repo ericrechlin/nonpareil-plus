@@ -304,15 +304,15 @@ static void checkProportions(const QString &root, const QString &thirty5) {
     while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
     CHECK(rw.face()->faceRect() == rw.face()->rect() && std::abs(want - double(rw.face()->width()) / rw.face()->height()) < 0.02, "after the drag the face is %dx%d", rw.face()->width(), rw.face()->height());
     // Corrected in a pause of the drag, the window gets the size of the mouse once more at its end: it is corrected to the same size again.
-    const QSize wide = rw.size() + QSize(100, 0);
+    const QSize narrower = rw.size() - QSize(80, 0);   // the first drag can already reach the screen height
     QSize ended[2];
     for (QSize &end : ended) {
-      rw.windowHandle()->resize(wide);
+      rw.windowHandle()->resize(narrower);
       t.restart();
       while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
       end = rw.size();
     }
-    CHECK(ended[0] == ended[1] && ended[0].width() == wide.width(), "corrected to %dx%d, then to %dx%d", ended[0].width(), ended[0].height(), ended[1].width(), ended[1].height());
+    CHECK(ended[0] == ended[1] && ended[0].width() == narrower.width(), "corrected to %dx%d, then to %dx%d", ended[0].width(), ended[0].height(), ended[1].width(), ended[1].height());
     // The left and the top edge are dragged: the face stays at the right and the bottom one, and so does the corrected window.
     QWindow *handle = rw.windowHandle();
     handle->setGeometry(400, 300, rw.width(), rw.height());
@@ -3217,6 +3217,14 @@ static void checkSizeOpenedAgain(const QString &root) {
       CHECK(w.openDocument(p41), "the HP-41CX does not open again");
       settle();
       CHECK(w.size() == first, "opened again, the window is %dx%d, not %dx%d", w.width(), w.height(), first.width(), first.height());
+    }
+    const auto g = w.zoomGeometry();
+    CHECK(g.frameH == w.frameGeometry().height() - w.face()->height(), "zoom ignored window decorations");
+    if (!hold) {   // The previous screen had more room. Notify Qt without changing the test desktop.
+      w.resize(w.width(), int(g.workH + 100));
+      w.windowHandle()->screenChanged(w.screen());
+      settle();
+      CHECK(w.frameGeometry().height() <= g.workH, "the frame is too tall for the new screen");
     }
   }
   {   // A drag between zoom steps, followed by a reopen and Zoom In.
