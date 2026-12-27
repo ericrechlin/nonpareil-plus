@@ -140,9 +140,10 @@ static void wand_fill(void) {
       expand[level-1] = false;
     }
   }
+  SendMessageW(wand.tree, WM_SETREDRAW, TRUE, 0);
+  /* The tree recalculates its scroll range when redraw resumes. */
   if (selected) TreeView_SelectItem(wand.tree, selected);
   if (first) TreeView_SelectSetFirstVisible(wand.tree, first);
-  SendMessageW(wand.tree, WM_SETREDRAW, TRUE, 0);
   InvalidateRect(wand.tree, NULL, TRUE);
 }
 

@@ -5742,6 +5742,7 @@ static int wand_case(HWND w) {
   HTREEITEM chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
   TreeView_Expand(wand.tree, chars, TVE_EXPAND);
   TreeView_SelectSetFirstVisible(wand.tree, TreeView_GetChild(wand.tree, chars));
+  require(TreeView_GetFirstVisible(wand.tree) == TreeView_GetChild(wand.tree, chars), "scroll to the first character");
   SetWindowTextW(wand.entry, L"WNDDTA");
   SetWindowTextW(wand.entry, L"");
   chars = TreeView_GetNextSibling(wand.tree, TreeView_GetRoot(wand.tree));
