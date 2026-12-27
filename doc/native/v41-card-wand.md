@@ -1,72 +1,69 @@
-# HP-41 card reader and wand ROMs
+# HP-41 card reader and wand
 
-The 82104A card
-reader (`CARD-RDR.MOD`, MOD hardware code 2) and the 82153A barcode wand
-(`WAND.MOD`, code 4) now load on the HP-41C, CV and CX as **ROM-only modules**.
-This matches V41 R9O: `HP41File.cpp` sets `fCardReader`/`fWand`, but
-`HP41Kernel.cpp` handles peripheral addresses `0xFC` (card reader) and `0xFE`
-(wand) with empty cases. V41 has no magnetic-card or barcode input, and
-neither does this port. Their XROM functions are present and run through the
-real ROMs.
+The HP-41C, CV and CX run the 82104A card reader and 82153A wand ROMs in
+`CARD-RDR.MOD` and `WAND.MOD`. The card reader has a fixed page E in port 4.
+The wand can occupy any free port. They work together.
 
-## Change
+## Scanning
 
-`src/proc.c` adds codes 2 and 4 to the native capability preflight. Like the
-W&W RAMBOX bank latch, they need no chip. No peripheral chip is registered,
-so an unequipped `0xFC`/`0xFE` select behaves like any absent peripheral.
+Plug in **HP 82153A Barcode Wand** under Modules and open **HP-41 Wand**.
+Choose a key once to scan it. Try **3**, **0**, **STO**, **0**, **0**,
+then **SIN** in degrees mode. The display shows 0.5 and R00 still holds 30.
+Use the search field to narrow the tree. The same field accepts data for
+**Scan number**, **Scan text** (replace ALPHA) and **Append text**.
+Scan data when the wand ROM asks for it with WNDDTA or WNDDTX, or send
+a row directly. The calculator displays the ROM's own prompts and errors.
 
-Previously these two modules were refused before anything changed. Native state,
-V41 LOD export/import and the module report needed no change: they already handle
-fixed-page read-only modules.
+The paper keyboard has numbers, characters, CAT 3 functions and
+non-programmable keys. CAT 1 lists XEQ and GTO for the global labels in
+program memory. In PRGM mode the ROM enters XEQ as a program instruction.
+CAT 2 reads the active pages of installed modules. If two modules share
+an XROM number and function, the unavailable entry is dimmed and names
+the page that takes precedence. A scan checks the page, bank, module
+identity and function against the live catalog again.
 
-## Acceptance
+Removing the wand closes its window. Reinstalling it makes the command
+available again. An unsubmitted entry remains available when the window
+is reopened in the same session.
 
-Module corpus over V41 R9O's 138 bundled MODs at the change
-(`tools/test_module_corpus.py`, headless):
+## Data path
 
-| Model | Before (`df5ecc2`) | After |
-| --- | --- | --- |
-| 41CV | 128 / 138 | **130 / 138** |
-| 41CX | 126 / 138 | **128 / 138** |
+`native/hp41_wand.c` builds one row of up to 16 bytes, excluding the
+physical start and stop bars. It follows HP's
+[Creating Your Own HP-41 Bar Code](https://literature.hpcalc.org/items/354),
+pp. 8–12, 43–44 and 50–54, the
+[Paper Keyboard](https://literature.hpcalc.org/items/2229) and the
+[Wand Owner's Manual](https://literature.hpcalc.org/items/412).
 
-The remaining refusals are unchanged and expected: other operating systems
-(`NUT-*`), memory beyond the model's capacity (`MEM`, `QUADMEM`), the duplicate
-Time clock on the CX, and `HEP-MEM`/`HEP-2MEM` (below).
+| Row | Encoding |
+| --- | --- |
+| Numeric keypad | One byte with the digit or key and its mirror image |
+| Other paper keys and XROM | Two bytes including a four-bit end-around carry checksum |
+| Direct execution | Type 4 with opcode and optional argument bytes, including XEQ and GTO names |
+| Numeric data | Type 6 with up to 29 packed digits, signs, decimal point and exponent marker |
+| ALPHA data | Types 7 and 8 with up to 14 calculator character bytes |
 
-`np-v41-card-wand-test` (CTest `v41-card-wand-41c`/`-41cv`/`-41cx`) uses the
-unchanged V41 MOD files committed under `roms/41-modules/`:
+The longer rows start with an eight-bit end-around carry checksum.
+`src/proc_nut.c` asserts the wand data flag, wakes the Nut and returns one
+byte per read at peripheral address 0xFE. The last read drops the flag.
+The ROM handles decoding and execution. A second scan while bytes are
+pending leaves the first row intact. The scanner holds no queue of future
+actions. Physical optics and multi-row program sheet input are outside
+this paper keyboard.
 
-- **Placement and FAT.** The card reader is page E, XROM 30, 37 functions; the
-  wand is page 8, XROM 27, 7 functions. Both come from the module report.
-- **Real ROM computation.** `5 STO 00`, `XEQ "7CLREG"`, then `RCL 00` gives 0.
-  `XEQ "7DSP2"` then `1.23456 ENTER` displays ` 1.23`.
-- **Bounded hardware waits.** `RDTA` shows `CARD` and `WNDDTA` shows
-  `W: SCAN DATA`. As in V41, the ROM then polls for a card or scan that can
-  never arrive. The Nut stays busy until the ROM's own inactivity timeout
-  powers the calculator off. In this test that was cycle 4.5 M (`RDTA`) and
-  4.0 M (`WNDDTA`), measured in 0.5 M-cycle steps on 41CV and 41CX. After ON
-  and backarrow, `2 ENTER 3 +` gives 5. These cycle counts characterise this
-  test's sequence; they are not a claim about real card-reader timing.
-- **Persistence.** Native XML state save and restore into a fresh simulator
-  keeps both modules, and arithmetic still works.
-- **V41 LOD round trip.** Export (with module sidecars), then import into a
-  fresh simulator: both modules sit at the same pages, and `7CLREG`/`7DSP2`
-  pass again.
+The scan buffer lives in the running simulator. The state file has the
+same chips and register layout as before. Saving clears the transient
+data-ready bit only in the saved copy. Restoring resumes the CPU and ROM
+with any unread bytes discarded. An empty 0xFE and the unequipped card
+reader peripheral 0xFC return zero. Card transfers use the separate
+card tools.
 
-## Recorded differences and limits
+## Checks
 
-- **Peripheral read value.** V41's `0xFC`/`0xFE` read branches leave C
-  unchanged. This port's `C=REG` clears C before checking for a responder, so
-  an unequipped peripheral reads 0. That corresponds to the HP-41's data lines
-  being pulled low, V41's own nonexistent-RAM `rdata` path and V41 R9M's note
-  ("peripheral read for not equipped devices, return 0"). It was not changed.
-  No test above depends on it, because the ROMs only poll card/wand status
-  through flags.
-- **HEP-MEM / HEP-2MEM (HEPAX 8K/16K memory expansion)** were refused here
-  (hardware-code-7 modules with only QRAM pages). They now load, alone and
-  after `HEPAX.MOD`, on the 41CV and 41CX (`np-v41-card-wand-test hepmem` reports
-  LOADED in all four cases); see [HEPAX memory](v41-hepax-memory.md).
-- No card or barcode data path exists. Magnetic card I/O for the HP-41 and wand
-  scanning would go beyond V41 parity and are not planned here.
-- `interval_init() called more than once` warnings come from opening several
-  simulators in one test process. They are pre-existing and harmless.
+The `hp41-checks` cases in `tests/v41_card_wand.c` use the original module
+files. They exercise key and data scans, a bad checksum, program labels,
+the module catalog, power and state transitions. The duplicate XROM case
+uses COUNTRIES and the card reader. The card checks also run 7CLREG and
+7DSP2, exercise the ROM waits with no input, and reopen both modules from
+a native state and a V41 LOD export. For HEP-MEM and HEP-2MEM see
+[HEPAX memory](v41-hepax-memory.md).

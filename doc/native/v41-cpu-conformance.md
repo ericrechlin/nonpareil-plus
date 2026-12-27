@@ -52,7 +52,7 @@ tests.
   state as V41. A GOTO executes NOPs in the empty page instead of staying put.
   That is hardware-like and was left unchanged; no release note covers it.
 - **Peripheral `0xFC`/`0xFE` read value.** V41's empty card-reader/wand read
-  branches leave C unchanged. This port returns 0, as R9M and the data lines do.
+  branches leave C unchanged. Without a pending wand scan this port returns 0.
   See [v41-card-wand](v41-card-wand.md).
 - **9N Time/IR FI-bit sharing** has no dedicated test. Code review shows both
   chips already gate FI by selection: Phineas sets flag 12 only while selected

@@ -156,6 +156,11 @@ the HP-41 and the HP-15C, are files in the `overlays` folder beside
 `overlays/overlays.xml`. [overlays/README.md](nui/overlays/README.md)
 describes the format (the folder is `nui/overlays` in the source).
 
+Plug in the **HP 82153A Barcode Wand** on an HP-41 to open the **HP-41 Wand**
+tool. Choose a key, function, module command or program label to scan it.
+The search box also accepts numbers and ALPHA text. The calculator's wand
+ROM reads each [scan](doc/native/v41-card-wand.md).
+
 An HP-41 with the HP-IL module can talk to the Virtual HP-IL programs for
 Windows, such as ILVideo (a video interface) and ILDoslink (file transfer),
 through **Tools → Virtual HP-IL**. The
