@@ -2577,6 +2577,296 @@ static void checkFreshStart(const QString &root) {
   for (int i = 0; i < 4; i++) was.setOption(bits[i], before[i]);
 }
 
+// A resumed calculator replaces the state it was resumed from and older ones, never another one: what a second window wrote while
+// this one asked, or a newer state beside one whose time lies in the future.
+static void checkOtherState(const QString &root) {
+  const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml");
+  CHECK(!p25.isEmpty() && !p35.isEmpty(), "the HP-25 and HP-35 faces are needed");
+  if (p25.isEmpty() || p35.isEmpty()) return;
+  const auto bytes = [](const QString &path) { QFile f(path); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+  npq::MainWindow was(root);
+  QSettings &conf = npq::settings();
+  const unsigned bits[] = {NPQ_OPT_AUTOSAVE, NPQ_OPT_EXIT_SAVE, NPQ_OPT_KNOWN_FRESH, NPQ_OPT_KNOWN_RESUME};
+  bool before[4];
+  for (int i = 0; i < 4; i++) before[i] = was.option(bits[i]);
+  const QVariant told = conf.value("kept/25");
+  conf.setValue("kept/25", "told");   // a new calculator was mentioned long ago
+  const QString own = was.autosavePath("25"), state = was.savedStatePath("25");
+  const auto files = [&](const QString &pattern) {
+    QStringList all;
+    for (const QString &file : {own, state})
+      for (const QFileInfo &f : QFileInfo(file).dir().entryInfoList({pattern}, QDir::Files)) all << f.filePath();
+    return all;
+  };
+  const auto clear = [&] { for (const QString &path : files("25*.nst")) QFile::remove(path); };
+  const auto type = [](npq::MainWindow &w, int key) { press(w.face(), key, QString(QChar(key)), key - Qt::Key_1 + 10); run(w.face(), 0.3); };
+  const auto session = [&](int key) {   // one proper session, with this key
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openDocument(p25), "no HP-25");
+    run(w.face(), 0.3);
+    type(w, key);
+    CHECK(w.autosaveNow() && w.close(), "the session with %c is not saved", key);
+  };
+  // Whether the state is kept under another name, and the next start says so, once.
+  const auto keptAndTold = [&](const QByteArray &content, const char *name) {
+    QString kept;
+    for (const QString &path : files("25-kept-*.nst")) if (bytes(path) == content) kept = path;
+    CHECK(!kept.isEmpty(), "%s: the other state is gone", name);
+    for (const bool again : {false, true}) {
+      npq::MainWindow w(root);
+      w.show();
+      QCoreApplication::processEvents();
+      QString text;
+      for (auto *box : w.findChildren<QMessageBox *>()) { text += box->text(); box->close(); }
+      CHECK(again ? text.isEmpty() : text.contains("HP-25") && text.contains("-kept-") && text.contains(QDir::toNativeSeparators(QFileInfo(kept).absolutePath())),
+            "%s: start %d after it says '%s'", name, again + 1, qPrintable(text));
+      w.close();
+    }
+  };
+  was.setOption(NPQ_OPT_KNOWN_FRESH, false);
+  was.setOption(NPQ_OPT_KNOWN_RESUME, false);
+
+  // Auto Save On Exit alone. A has the HP-25. B, on a changed HP-35, chooses it too and answers Yes; A is closed before B answers
+  // the question about the HP-35.
+  for (const bool used : {false, true}) {
+    const char *name = used ? "closed in between, then a key" : "closed in between";
+    clear();
+    was.setOption(NPQ_OPT_AUTOSAVE, true);
+    was.setOption(NPQ_OPT_EXIT_SAVE, true);
+    session(Qt::Key_1);
+    QFile::remove(own);
+    was.setOption(NPQ_OPT_AUTOSAVE, false);
+    const QByteArray first = bytes(state);
+    auto a = std::make_unique<npq::MainWindow>(root);
+    a->show();
+    CHECK(a->openDocument(p25), "no HP-25");
+    run(a->face(), 0.3);
+    const QString one = display(a->face());
+    type(*a, Qt::Key_2);
+    CHECK(one.contains("1") && display(a->face()) != one, "the first window shows '%s', then '%s'", qPrintable(one), qPrintable(display(a->face())));
+    npq::MainWindow b(root);
+    b.show();
+    CHECK(b.openDocument(p35), "no HP-35");
+    run(b.face(), 0.3);
+    type(b, Qt::Key_5);
+    QByteArray second;
+    int questions = 0;
+    QTimer answers;
+    QObject::connect(&answers, &QTimer::timeout, [&] {
+      auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+      if (!box) return;
+      if (box->objectName() == "resumeAsk") { questions |= 1; box->button(QMessageBox::Yes)->click(); }
+      else if (box->objectName() == "changesAsk") {
+        questions |= 2;
+        if (a) { a->close(); a.reset(); second = bytes(state); }
+        for (QAbstractButton *button : box->buttons()) if (button->text().remove('&') == "Don't Save") button->click();
+      }
+    });
+    answers.start(20);
+    g_expectAsk = true;
+    g_answerChanges = false;
+    b.chooseCalculator(p25);
+    g_answerChanges = true;
+    g_expectAsk = false;
+    answers.stop();
+    run(b.face(), 0.3);
+    CHECK(questions == 3 && !second.isEmpty() && second != first, "%s: questions %d, the first window wrote %d bytes", name, questions, int(second.size()));
+    CHECK(display(b.face()) == one, "%s: the second window shows '%s', not '%s'", name, qPrintable(display(b.face())), qPrintable(one));
+    if (used) type(b, Qt::Key_3);
+    for (auto *box : b.findChildren<QMessageBox *>()) box->close();
+    b.close();
+    if (used) {
+      CHECK(bytes(state) != second && bytes(state) != first, "%s: the second window is not saved", name);
+      keptAndTold(second, name);
+    } else if (bytes(state) != second) keptAndTold(second, name);
+  }
+
+  // Both switches: a proper exit, work, the save of every minute, a crash. The clock was set back, so the exit state has the later
+  // date, in the future or by now past as well; or all is in order. The order of the saves tells which is newer. Without it (the
+  // files of version 1.0, or a file someone put there) the dates only decide which one opens, and the other is kept.
+  was.setOption(NPQ_OPT_AUTOSAVE, true);
+  was.setOption(NPQ_OPT_EXIT_SAVE, true);
+  const struct { const char *name; int exit, autosave; } dates[] = {
+    {"the exit is in the future", 3600, 0}, {"both are in the past", -3600, -7200}, {"in order", -7200, -3600}};
+  QTemporaryDir elsewhere;
+  const QString external = elsewhere.path() + "/33.nst";
+  {
+    clear();
+    was.setOption(NPQ_OPT_AUTOSAVE, false);
+    was.setOption(NPQ_OPT_EXIT_SAVE, false);
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openDocument(p25), "no HP-25");
+    run(w.face(), 0.3);
+    type(w, Qt::Key_9);
+    CHECK(npq_state_save(w.face()->app(), external.toUtf8().constData()), "no state elsewhere");
+    npq_set_saved(w.face()->app());
+    was.setOption(NPQ_OPT_AUTOSAVE, true);
+    was.setOption(NPQ_OPT_EXIT_SAVE, true);
+  }
+  enum { AtStart, Chosen, OpenState };   // OpenState: a state from elsewhere, with an HP-35 in front
+  for (const bool ordered : {true, false})
+    for (const int way : {AtStart, Chosen, OpenState})
+      for (const auto &date : dates) {
+        const QByteArray name = QByteArray(date.name) + (ordered ? "" : ", no list") + (way == Chosen ? ", chosen" : way == OpenState ? ", Open State" : "");
+        clear();
+        QFile::remove(QFileInfo(own).absolutePath() + "/25-order.list");
+        session(Qt::Key_1);
+        {
+          npq::MainWindow w(root);   // ends without its exit save
+          w.show();
+          CHECK(w.openDocument(p25), "no HP-25");
+          run(w.face(), 0.3);
+          type(w, Qt::Key_2);
+          CHECK(w.autosaveNow(), "%s: no recovery", name.constData());
+        }
+        const QByteArray older = bytes(state), newer = bytes(own);
+        CHECK(!older.isEmpty() && !newer.isEmpty() && older != newer, "%s: no two states", name.constData());
+        for (const auto &[path, seconds] : {std::pair(state, date.exit), std::pair(own, date.autosave)}) {
+          QFile f(path);
+          CHECK(f.open(QIODevice::ReadWrite) && f.setFileTime(QDateTime::currentDateTime().addSecs(seconds), QFileDevice::FileModificationTime), "%s: no date", name.constData());
+        }
+        if (!ordered) QFile::remove(QFileInfo(own).absolutePath() + "/25-order.list");
+        const bool newest = ordered || date.exit < date.autosave;
+        {
+          npq::MainWindow w(root);
+          w.show();
+          if (way != AtStart) CHECK(w.openDocument(p35), "no HP-35");
+          if (way == OpenState) CHECK(w.openDocument(external), "%s: the state does not open", name.constData());
+          else if (way == Chosen) {
+            w.setOption(NPQ_OPT_KNOWN_RESUME, true);
+            w.chooseCalculator(p25);
+            w.setOption(NPQ_OPT_KNOWN_RESUME, false);
+          } else CHECK(w.openDocument(p25), "no HP-25");
+          run(w.face(), 0.3);
+          CHECK(way == OpenState ? display(w.face()).contains("9") : display(w.face()).contains("2") == newest, "%s: it shows '%s'", name.constData(), qPrintable(display(w.face())));
+          type(w, Qt::Key_3);
+          CHECK(w.autosaveNow() && w.close(), "%s: not saved", name.constData());
+        }
+        if (way == OpenState) {
+          QList<QByteArray> all;
+          for (const QString &path : files("25-*.nst")) all << bytes(path);
+          CHECK(all.contains(newer) && (ordered || all.contains(older)), "%s: what was saved is gone: older %d, newer %d", name.constData(), int(all.contains(older)), int(all.contains(newer)));
+        }
+        if (ordered) CHECK(files("25-kept-*.nst").isEmpty(), "%s: an older state was put aside", name.constData());
+        else keptAndTold(newest ? older : newer, name.constData());
+      }
+  // Two windows went on from the same state: A was saved by the minute and crashed, B exited later. A is older, but it is not in B.
+  // First as it comes; then with A's file and its line of the list in place, as a program that did not put it aside leaves them.
+  for (const bool inPlace : {false, true}) {
+    const char *name = inPlace ? "a line that split, both files there" : "a line that split";
+    const QString list = QFileInfo(own).absolutePath() + "/25-order.list";
+    const auto entry = [&](const char *which) {
+      for (const QByteArray &line : bytes(list).split('\n')) if (line.startsWith(which)) return line + "\n";
+      return QByteArray();
+    };
+    clear();
+    QFile::remove(list);
+    session(Qt::Key_1);
+    QByteArray a, entryA;
+    {
+      npq::MainWindow w(root);
+      w.show();
+      CHECK(w.openDocument(p25), "no HP-25");
+      run(w.face(), 0.3);
+      type(w, Qt::Key_2);
+      CHECK(w.autosaveNow(), "%s: A is not saved", name);
+      a = bytes(own);
+      entryA = entry("autosave");
+    }
+    was.setOption(NPQ_OPT_AUTOSAVE, false);
+    {
+      npq::MainWindow w(root);
+      w.show();
+      CHECK(w.openDocument(p25) && !display(w.face()).contains("2"), "%s: B shows '%s'", name, qPrintable(display(w.face())));
+      run(w.face(), 0.3);
+      type(w, Qt::Key_3);
+      w.close();
+    }
+    was.setOption(NPQ_OPT_AUTOSAVE, true);
+    const QByteArray b = bytes(state);
+    CHECK(!a.isEmpty() && !b.isEmpty() && a != b, "%s: no two states", name);
+    if (inPlace) {
+      for (const QString &path : files("25-kept-*.nst")) QFile::remove(path);
+      conf.remove("keptOther/25");
+      QFile f(own), l(list);
+      CHECK(f.open(QIODevice::WriteOnly) && f.write(a) == a.size() && f.flush() &&
+            f.setFileTime(QDateTime::currentDateTime().addSecs(-60), QFileDevice::FileModificationTime), "%s: A is not in place", name);
+      const QByteArray text = entryA + entry("state");
+      if (!entryA.isEmpty()) CHECK(l.open(QIODevice::WriteOnly) && l.write(text) == text.size(), "%s: no list", name);
+    }
+    {
+      npq::MainWindow w(root);
+      w.show();
+      CHECK(w.openDocument(p25) && display(w.face()).contains("3"), "%s: C shows '%s'", name, qPrintable(display(w.face())));
+      run(w.face(), 0.3);
+      type(w, Qt::Key_4);
+      CHECK(w.autosaveNow() && w.close(), "%s: C is not saved", name);
+    }
+    if (inPlace) keptAndTold(a, name);
+    else {
+      bool there = false;
+      for (const QString &path : files("25*.nst")) there = there || bytes(path) == a;
+      CHECK(there, "%s: A is gone", name);
+      conf.remove("keptOther/25");
+    }
+  }
+
+  // Between two saves of one session another program puts a state in place of the calculator's file, or a new one beside it.
+  for (const bool beside : {false, true}) {
+    const char *name = beside ? "a file beside it from outside" : "a file in its place from outside";
+    clear();
+    const QByteArray outside = bytes(external);
+    {
+      npq::MainWindow w(root);
+      w.show();
+      CHECK(w.openDocument(p25), "no HP-25");
+      run(w.face(), 0.3);
+      type(w, Qt::Key_1);
+      CHECK(w.autosaveNow(), "%s: not saved", name);
+      QFile f(beside ? state : own);
+      CHECK(QDir().mkpath(QFileInfo(f).absolutePath()) && f.open(QIODevice::WriteOnly) && f.write(outside) == outside.size(), "%s: not there", name);
+      f.close();
+      type(w, Qt::Key_2);
+      CHECK(w.autosaveNow() && bytes(own) != outside, "%s: not saved again", name);
+      type(w, Qt::Key_3);
+      CHECK(w.autosaveNow() && w.close() && files("25-kept-*.nst").size() == 1, "%s: %d files are kept", name, int(files("25-kept-*.nst").size()));
+    }
+    keptAndTold(outside, name);
+  }
+
+  // A calculator that is resumed in its own window while its program runs: what it saved itself in between is not another state.
+  const QString p41 = catalogPath("/41cv/41cv.kml");
+  CHECK(!p41.isEmpty(), "the HP-41CV face is needed");
+  if (!p41.isEmpty()) {
+    npq::MainWindow w(root);
+    w.show();
+    CHECK(w.openDocument(p41), "no HP-41CV");
+    const auto kept41 = [&] {
+      int count = 0;
+      for (const QString &file : {w.autosavePath("41cv"), w.savedStatePath("41cv")})
+        count += int(QFileInfo(file).dir().entryList({"41cv-kept-*.nst"}, QDir::Files).size());
+      return count;
+    };
+    run(w.face(), 1);
+    CHECK(ui_running_41_start(w.face()->app()), "the counting program did not start");
+    w.autosaveNow();
+    const int earlier = kept41();
+    w.setOption(NPQ_OPT_KNOWN_RESUME, true);
+    for (int i = 0; i < 3; i++) { w.chooseCalculator(p41); run(w.face(), 0.3); CHECK(w.autosaveNow(), "the running HP-41CV is not saved"); }
+    w.setOption(NPQ_OPT_KNOWN_RESUME, false);
+    CHECK(kept41() == earlier, "%d of its own states were put aside", kept41() - earlier);
+    w.close();
+    QFile::remove(w.autosavePath("41cv"));
+    QFile::remove(w.savedStatePath("41cv"));
+  }
+  clear();
+  if (told.isValid()) conf.setValue("kept/25", told);
+  else conf.remove("kept/25");
+  for (int i = 0; i < 4; i++) was.setOption(bits[i], before[i]);
+}
+
 // The same for a state file of the calculator that is open already, with each of the two switches and both.
 static void checkReplacedInFront(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml");
@@ -2643,7 +2933,8 @@ static void checkReplacedInFront(const QString &root) {
       if (a) npq_close(a);
     }
     CHECK(copies == 1, "%s: 789 is in %d copies, not in one", qPrintable(how), copies);
-    CHECK(folder.entryList({"25-saved-*.nst"}, QDir::Files).size() == 5, "%s: %d copies, not 5", qPrintable(how), int(folder.entryList({"25-saved-*.nst"}, QDir::Files).size()));
+    // The five are in no list of what the program wrote: they stay.
+    CHECK(folder.entryList({"25-saved-*.nst"}, QDir::Files).size() == 6 && folder.entryList({"25-saved-2999*.nst"}, QDir::Files).size() == 5, "%s: %d copies, not 6", qPrintable(how), int(folder.entryList({"25-saved-*.nst"}, QDir::Files).size()));
     CHECK(bytes(aside) == bytes(other) && QFile::remove(aside), "%s: what was put aside is gone or changed", qPrintable(how));
   }
   // The import of a DM41 dump replaces the memory too. One that cannot be read changes nothing and leaves no copy.
@@ -2843,6 +3134,45 @@ static void checkReplacedState(const QString &root) {
   const QStringList kept = copies();
   CHECK(!kept.isEmpty() && w.openDocument(p35) && w.openDocument(own) && copies() == kept, "opening the Auto Save itself made a copy of it");
   CHECK(!kept.isEmpty() && w.openDocument(folder.filePath(kept.last())), "Open State does not open the copy");
+  // The user's own files under such names, new, in place of a copy or a changed copy, survive twenty openings; the program's own
+  // copies stay five. Without a readable list nothing is deleted.
+  {
+    const QString mine = folder.filePath("25-saved-mine.nst"), dated = folder.filePath("25-saved-20200101-000000000.nst"),
+                  copy = folder.filePath(kept.value(4)), list = folder.filePath("25-saved.list");
+    CHECK(QFile::copy(carried, mine) && QFile::copy(carried, dated), "no files of the user");
+    QFile changed(copy);   // the same size and time, other content
+    const QDateTime time = QFileInfo(copy).lastModified();
+    QByteArray other = bytes(copy);
+    CHECK(!other.isEmpty(), "no copy to change");
+    if (!other.isEmpty()) other[other.size() - 1] = ' ';
+    CHECK(changed.open(QIODevice::WriteOnly) && changed.write(other) == other.size() && changed.flush() && changed.setFileTime(time, QFileDevice::FileModificationTime), "not changed");
+    changed.close();
+    const auto round = [&](int i) {
+      CHECK(w.openDocument(p35) && w.openDocument(p25), "no HP-25");
+      press(w.face(), Qt::Key_1 + i % 9, QString(QChar(Qt::Key_1 + i % 9)), 10 + i % 9);
+      run(w.face(), 0.1);
+      CHECK(w.autosaveNow() && w.openDocument(p35) && w.openDocument(carried), "round %d", i);
+      QThread::msleep(5);
+    };
+    for (int i = 0; i < 20; i++) round(i);
+    CHECK(bytes(mine) == bytes(carried) && bytes(dated) == bytes(carried) && bytes(copy) == other, "a file of the user was deleted: %d %d %d",
+          QFileInfo::exists(mine), QFileInfo::exists(dated), QFileInfo::exists(copy));
+    CHECK(copies().size() == 8, "%d files instead of the user's 3 and 5 copies", int(copies().size()));
+    const QStringList then = copies();
+    for (const QByteArray &text : {QByteArray("25-saved-mine.nst 1 2 3\n"), QByteArray()}) {   // damaged, then gone
+      if (text.isEmpty()) QFile::remove(list);
+      else {
+        QFile f(list);
+        CHECK(f.open(QIODevice::WriteOnly) && f.write(text) == text.size(), "the list was not damaged");
+        f.close();
+      }
+      round(3);
+    }
+    for (const QString &name : then) CHECK(QFileInfo::exists(folder.filePath(name)), "%s was deleted without a list", qPrintable(name));
+    for (const QString &name : copies()) QFile::remove(folder.filePath(name));
+    for (int i = 0; i < 6; i++) round(i);
+    CHECK(copies().size() == 5, "%d copies instead of 5 in a new list", int(copies().size()));
+  }
   // Its calculator cannot be told: nothing opens, the copies stay.
   QFile out(half);
   CHECK(out.open(QIODevice::WriteOnly) && out.write("no state") == 8, "not written");
@@ -4093,6 +4423,7 @@ int main(int argc, char **argv) {
   if (argc > 2 && QString(argv[2]) == "--only-fresh") {
     checkDefaults(root);
     checkFreshStart(root);
+    checkOtherState(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
     return failures ? 1 : 0;
   }
@@ -6171,6 +6502,7 @@ int main(int argc, char **argv) {
   checkExitSaveFails(root);
   checkDefaults(root);
   checkFreshStart(root);
+  checkOtherState(root);
   checkReplacedInFront(root);
   checkFileOpenEvent(root);
   checkMenuLetters(root);
