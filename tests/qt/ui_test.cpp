@@ -4347,11 +4347,27 @@ static void checkWand(const QString &root) {
   entry->setText("6.02214076E+23");
   why = modules->remove(2);
   CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));
+  QTemporaryDir folder;
+  const QString bare = folder.filePath("bare.nst"), cv = folder.filePath("cv.nst");
+  CHECK(npq_state_save(m.face()->app(), qPrintable(bare)), "save CX without Wand");
+  {
+    npq::MainWindow other(root);
+    CHECK(other.openFresh(catalogPath("/41cv/41cv.kml")), "open CV");
+    other.showModules();
+    CHECK(other.modulesWindow()->load(1, path).isEmpty() && npq_state_save(other.face()->app(), qPrintable(cv)),
+          "save CV with Wand");
+  }
   modules->load(1, path);
   CHECK(wand->isVisible() && !window->isVisible(), "reinstall reopened the window");
   wand->trigger();
   CHECK(entry->text() == "6.02214076E+23", "unscanned number lost");
-  modules->remove(1);
+  const bool autosave = m.option(NPQ_OPT_AUTOSAVE);
+  m.setOption(NPQ_OPT_AUTOSAVE, true);
+  const QRect before = window->geometry();
+  CHECK(m.openDocument(cv) && window->isVisible() && window->geometry() == before && entry->text() == "6.02214076E+23",
+        "Wand must stay open across CX to CV restore");
+  CHECK(m.openDocument(bare) && !window->isVisible(), "Wand must close after restore without module");
+  m.setOption(NPQ_OPT_AUTOSAVE, autosave);
 }
 
 static void checkModuleDraft(const QString &root) {

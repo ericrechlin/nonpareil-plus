@@ -1159,7 +1159,8 @@ void MainWindow::updateTools() {
     }
   }
   toolsMenu_->menuAction()->setVisible(anyInTools);
-  if (wand_ && wand_->isVisible()) wand_->refresh();
+  // During restore the new calculator appears briefly without its modules.
+  if (!restoringTools_ && wand_ && wand_->isVisible()) wand_->refresh();
 }
 
 // ---- the printer's paper ----
@@ -3174,10 +3175,10 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
         tellLeftOut(tr("Restore state"));
       }
       else {
-        followTools(true);
+        calculatorReplaced();
         setStateAside(tr("Restore state"), saved, QString::fromUtf8(npq_state_notice()));
       }
-    } else followTools(true);
+    } else calculatorReplaced();
   }
   applySavedZoom();
   npq_set_paper_blue(face_->app(), bluePrint());
