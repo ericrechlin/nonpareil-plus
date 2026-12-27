@@ -524,6 +524,9 @@ static void check_hpil_devices(np_app *a) {
   }
   /* a saved state keeps the addresses: the printer prints after a restore */
   command(a, "PRINTER IS ':PR'\n");
+  /* Save in the middle of a line, before its first carriage return. */
+  hp75_ildev *printer = &capricorn_reg(a->sim)->printer;
+  for (const char *c = "PART "; *c; c++) printer->print(printer->print_ref, *c);
   char state[] = "/tmp/np-hp75-hpil-state-XXXXXX";
   int fd = mkstemp(state);
   if (fd >= 0) close(fd);
@@ -534,6 +537,9 @@ static void check_hpil_devices(np_app *a) {
   lines = a->paper_lines;
   command(a, "PRINT \"RESTORED\"\n");
   CHECK(a->paper_lines > lines, "the printer is gone after a restore");
+  text = np_paper_text(a, "\n", NULL);
+  CHECK(text && strstr(text, "PART RESTORED"), "partial printer line lost after restore: %s", text ? text : "");
+  free(text);
   command(a, "PRINTER IS *\n");
   CHECK(np_hp75_port_change(a, 1, NULL, why, sizeof why), "port 1 empty: %s", why);
   settle(a, 3);
