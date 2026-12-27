@@ -7627,8 +7627,8 @@ function changeHp75Hpil(change, done, emptied) {
 function hp75CanReplace(name) {
   const held = hp75Held.get(name);
   if (!held) return true;
-  const stamp = hp75Stamp(hp75ImagePath(name));
-  if (stamp === held.stamp || stamp === held.downloaded) return true;
+  const path = hp75ImagePath(name), stamp = hp75Stamp(path);
+  if (stamp === held.stamp || (held.downloaded && stamp && sameHp75Image(held.downloaded, M.FS.readFile(path)))) return true;
   note(name + ' has not been saved. Download the image before changing discs.');
   return false;
 }
@@ -7715,14 +7715,21 @@ for (const n of [1, 2]) {
   };
   $('hp75-download-' + n).onclick = async () => {
     const name = hp75Hpil.disc[i];
-    keepHp75Disc(name);
+    const saving = keepHp75Disc(name);
     try {
       const held = hp75Held.get(name);
       const path = hp75ImagePath(name);
-      const bytes = held && hp75Stamp(path) ? M.FS.readFile(path) : await hp75StoreGet(name);
+      const stamp = held && hp75Stamp(path);
+      const bytes = stamp ? M.FS.readFile(path) : await hp75StoreGet(name);
       if (!bytes) { note(name + ' is a blank medium: INITIALIZE prepares it.'); return; }
       download(name, bytes);
-      if (held) held.downloaded = hp75Stamp(path);
+      await saving;
+      // Starting a download does not tell us whether the browser kept the file.
+      if (stamp && hp75Held.get(name) === held && stamp !== held.stamp && !$('confirm-dialog').open &&
+          await confirmAction('Did you get ' + name + '?',
+            'This browser could not save the disc. Check your downloads before changing discs.',
+            [{id: 'hp75-downloaded', label: 'I have the file', value: true}]))
+        held.downloaded = bytes;
     }
     catch (e) { note('Could not read ' + name + ' for download.'); }
   };
