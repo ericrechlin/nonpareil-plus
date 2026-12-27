@@ -302,6 +302,16 @@ static void checkProportions(const QString &root, const QString &thirty5) {
     t.restart();
     while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
     CHECK(rw.face()->faceRect() == rw.face()->rect() && std::abs(want - double(rw.face()->width()) / rw.face()->height()) < 0.02, "after the drag the face is %dx%d", rw.face()->width(), rw.face()->height());
+    // Corrected in a pause of the drag, the window gets the size of the mouse once more at its end: it is corrected to the same size again.
+    const QSize wide = rw.size() + QSize(100, 0);
+    QSize ended[2];
+    for (QSize &end : ended) {
+      rw.windowHandle()->resize(wide);
+      t.restart();
+      while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
+      end = rw.size();
+    }
+    CHECK(ended[0] == ended[1] && ended[0].width() == wide.width(), "corrected to %dx%d, then to %dx%d", ended[0].width(), ended[0].height(), ended[1].width(), ended[1].height());
     // The left and the top edge are dragged: the face stays at the right and the bottom one, and so does the corrected window.
     QWindow *handle = rw.windowHandle();
     handle->setGeometry(400, 300, rw.width(), rw.height());

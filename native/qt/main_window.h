@@ -385,6 +385,7 @@ private:
   void updateAspect();     // X11: the window manager holds the face's proportions while it resizes the window
   QTimer aspectTimer_;
   QSize beside_;           // what the window holds beside the face: the menu bar
+  QSize uncorrected_, correctedFrom_;   // the size the last correction found, and resizedFrom_ then
   QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
   int realTries_ = 0, pointerWaits_ = 0;
   void followResize();     // the user resizes the window
