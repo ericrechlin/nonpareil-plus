@@ -8,6 +8,7 @@ from test_web import button_center, JS_HELPERS
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
+from web_test_support import past_backups  # noqa: E402
 p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:8771');p.add_argument('--models',default='41cv,15c,35,25,31e,01,10');p.add_argument('--output',type=Path,default=Path('/tmp/np-web-register-evidence'));a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
 SNAP='JSON.parse(window.__np.text("register_snapshot"))'
 def snapshot(page):return page.evaluate(SNAP)
@@ -35,7 +36,7 @@ def click_key(page,calc,button):
 def upload(page,data):
     with page.expect_file_chooser() as picker:
         page.locator('#state-restore').click()
-        if page.locator('#open-state-file').is_visible():page.locator('#open-state-file').click()   # the list of backups
+        past_backups(page,picker)
     picker.value.set_files({'name':'registers.nst','mimeType':'application/xml','buffer':data})
 
 with sync_playwright() as pw:
