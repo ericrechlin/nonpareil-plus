@@ -484,11 +484,12 @@ final class ProgramMemory {
     else document(true,which==0?null:formats.get(which));
    }).show();
  }
+ private static final int LISTING_BYTES=256*1024;
  private boolean importText(String value){
   return importText(value,false);
  }
  private boolean importText(String value,boolean editing){
-  if(value==null||value.length()>262144||value.indexOf(0)>=0){setStatus((editing?"Error: ":"")+"Invalid or oversized listing.");return false;}
+  if(value==null||value.length()>LISTING_BYTES||value.indexOf(0)>=0){setStatus((editing?"Error: ":"")+"Invalid or oversized listing.");return false;}
   if(perform(editing?"convert-text":"import",-1,value))return true;
   // Every bad line; the status line holds the first.
   String errors=command("errors",0,"");
@@ -505,6 +506,19 @@ final class ProgramMemory {
   initialListing=text;listingInput=input;
   input.setTypeface(EditorFont.get(activity));input.setMinLines(6);input.setMaxLines(16);
   input.setText(restoredListing==null?text:restoredListing);
+  // Apply the editor's byte limit before accepting a paste. Until conversion the raw
+  // listing travels in the Activity's saved state, which must fit in a Binder transaction.
+  input.setFilters(new android.text.InputFilter[]{(source,start,end,dest,from,to)->{
+   int length=dest.length()-(to-from)+(end-start);
+   if(start==end||length<=LISTING_BYTES/3)return null;
+   if(length<=LISTING_BYTES){
+    String next=new StringBuilder(length).append(dest,0,from).append(source,start,end)
+     .append(dest,to,dest.length()).toString();
+    if(next.getBytes(StandardCharsets.UTF_8).length<=LISTING_BYTES)return null;
+   }
+   input.post(()->input.setError("The listing would exceed 256 KiB. The edit was not inserted."));
+   return dest.subSequence(from,to);
+  }});
   AlertDialog editor=activity.dialogs.builder().setTitle("Edit as text").setView(input)
    .setPositiveButton("Convert Text to Steps",null).setNegativeButton("Cancel",null).create();
   if(hp41())editor.setMessage("Text line \"ABC\", append |-\"ABC\", raw bytes BYTES F2 41 42.");
@@ -637,7 +651,7 @@ final class ProgramMemory {
      java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
      byte[] buffer=new byte[4096];int n;
      while((n=in.read(buffer))!=-1){
-      if(bytes.size()+n>262144)throw new java.io.IOException("Listing exceeds 256 KiB.");
+      if(bytes.size()+n>LISTING_BYTES)throw new java.io.IOException("Listing exceeds 256 KiB.");
       bytes.write(buffer,0,n);
      }
      String name=displayName(data.getData());

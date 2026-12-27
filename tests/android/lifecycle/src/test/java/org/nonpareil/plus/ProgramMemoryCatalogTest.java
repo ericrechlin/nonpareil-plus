@@ -176,6 +176,33 @@ public class ProgramMemoryCatalogTest {
         }
     }
 
+    @Test public void oversizedPasteKeepsTheLastAcceptedDraftSmallEnoughForHome() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("25c").create().start().resume().visible();
+        MainActivity a = controller.get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        menu(a.programMemory.paneContent(), EDIT);
+        EditText input = control(getLatestAlertDialog().getWindow().getDecorView(), EditText.class, null);
+        String part = new String(new char[120000]).replace('\0', '7');
+        input.setText(part);
+        for (int i = 1; i < 10; i++) input.append(part);
+        android.os.Parcel parcel = android.os.Parcel.obtain();
+        try {
+            parcel.writeBundle(a.programMemory.saveDraft());
+            assertTrue("draft sent through Binder: " + parcel.dataSize(), parcel.dataSize() < 300000);
+        } finally { parcel.recycle(); }
+        settle();
+        assertNotNull("oversized paste reported", input.getError());
+        assertEquals(part + part, input.getText().toString());
+        // Count UTF-8 bytes and leave selected text untouched when replacement is refused.
+        input.getText().replace(0, 500, new String(new char[10000]).replace('\0', '中'));
+        assertEquals(part + part, input.getText().toString());
+        ActivitySessionTest.recreate(controller);
+        EditText restored = control(getLatestAlertDialog().getWindow().getDecorView(), EditText.class, null);
+        assertEquals(part + part, restored.getText().toString());
+    }
+
     @Test public void newNamedDraftSurvivesRecreation() throws Exception {
         useFrameClock();
         org.robolectric.android.controller.ActivityController<MainActivity> controller =
