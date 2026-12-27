@@ -523,7 +523,7 @@ dialog::backdrop { background: #0008; }
 /* Help > HP Documentation: built like the Overlay menu. */
 #docs-wrap { position: relative; display: inline-block; }
 #docs-menu {
-  position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; width: max-content; min-width: 18em; max-width: min(34em, 92vw); max-height: 75vh; overflow: auto;
+  position: absolute; top: calc(100% + 4px); z-index: 30; width: max-content; overflow: auto; overflow-wrap: anywhere;
   background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }

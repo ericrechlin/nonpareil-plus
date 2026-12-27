@@ -4824,15 +4824,19 @@ function docsMenuOpen(open) {
   if (open) placeDocsMenu();
   $('docs-button').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
-/* Under the button, opening toward the side with more room (the toolbar
- * wraps on narrow windows, which can put the button at the left). */
+/* The toolbar can wrap, leaving the button in the middle of the last row. */
 function placeDocsMenu() {
-  const menu = $('docs-menu'), button = $('docs-button').getBoundingClientRect();
-  const leftward = button.right > surface.innerWidth / 2;
-  menu.style.right = leftward ? '0' : 'auto';
-  menu.style.left = leftward ? 'auto' : '0';
-  if (leftward) keepMenuOnScreen(menu);
+  const menu = $('docs-menu');
+  if (menu.hidden) return;
+  const button = $('docs-wrap').getBoundingClientRect(), bar = $('toolbar').getBoundingClientRect();
+  menu.style.maxWidth = 'min(34em, ' + (bar.width - 8) + 'px)';
+  menu.style.maxHeight = 'calc(100dvh - ' + (button.bottom + 8) + 'px - var(--safe-bottom, 0px))';
+  const width = menu.getBoundingClientRect().width;
+  const left = Math.max(bar.left + 4, Math.min(button.right - width, bar.right - 4 - width));
+  menu.style.left = (left - button.left) + 'px';
 }
+observeSize(placeDocsMenu, $('toolbar'));
+onResize(placeDocsMenu);
 function buildDocsMenu() {
   const menu = $('docs-menu');
   menu.replaceChildren();
@@ -4890,7 +4894,10 @@ function buildDocsMenu() {
   };
   menu.append(document.createElement('hr'), about);
 }
-$('docs-button').onclick = () => docsMenuOpen($('docs-menu').hidden);
+$('docs-button').onclick = event => {
+  docsMenuOpen($('docs-menu').hidden);
+  if (!event.detail && !$('docs-menu').hidden) $('docs-menu').querySelector('button:enabled').focus();
+};
 document.body.addEventListener('click', (e) => {
   if (!$('docs-wrap').contains(e.target)) docsMenuOpen(false);
 });
