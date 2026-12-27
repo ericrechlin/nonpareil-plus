@@ -31,9 +31,88 @@ def rows_text(page):
       .map(tr => [Number(tr.cells[0].textContent), tr.cells[2].textContent].join('\\t')).join('\\n')""")
 
 
+def import_over_draft(browser, base):
+    """A DM41 dump or V41 file replaces A with B. Cancel keeps the draft. Export must name the bytes it saves."""
+    import zipfile
+
+    def one(name):
+        page = new_page(browser, base)
+        open_model(page, '41cx')
+        page.wait_for_timeout(1500)
+        data = bytes.fromhex('C0 00 F2 00') + name.encode() + bytes.fromhex('25 C0 00 0D')
+        import_raws(page, program=data)
+        page.click('[data-tab="programs"]')
+        assert rows_text(page).startswith(f'1\tLBL "{name}"'), rows_text(page)
+        return page
+
+    def raw(page):
+        page.click('#pm-export')
+        with page.expect_download() as file:
+            page.click('#pm-export-raw')
+        return file.value.suggested_filename, file.value.path().read_bytes()
+
+    source = one('B')
+    expected = raw(source)
+    with source.expect_download() as dump:
+        source.click('#dump-export')
+    with source.expect_download() as bundle:
+        source.click('#lod-export')
+    with zipfile.ZipFile(bundle.value.path()) as archive:
+        lod = archive.read('calculator.lod')
+    for kind, name, data in (('dump', 'B.dmp', dump.value.path().read_bytes()), ('lod', 'B.lod', lod),
+                             ('lod', 'B.zip', bundle.value.path().read_bytes())):
+        page = one('A')
+        page.click('#pm-edit-text')
+
+        def bring():
+            with page.expect_file_chooser() as chosen:
+                page.click('#' + kind + '-import')
+            chosen.value.set_files({'name': name, 'mimeType': 'application/octet-stream', 'buffer': data})
+            page.wait_for_timeout(750)
+
+        # Start an import with no edits, then paste a listing while the backup waits.
+        page.evaluate("""() => {
+          const keep = keepReplacedState;
+          keepReplacedState = async (...args) => {
+            keepReplacedState = keep;
+            const key = await keep(...args);
+            await new Promise(resolve => { window.finishBackup = resolve; });
+            return key;
+          };
+        }""")
+        bring()
+        page.wait_for_function("!!window.finishBackup")
+        page.fill('#pm-text', 'my draft')
+        page.evaluate('finishBackup()')
+        page.wait_for_timeout(300)
+        if not check(name + ' protects a new draft during the backup',
+                     page.input_value('#pm-text') == 'my draft' and page.text_content('#hp41-programs')[:1] == 'A' and
+                     page.evaluate("!dispatchEvent(new Event('beforeunload', {cancelable: true}))") and
+                     not page.evaluate("keptStateStore('readonly', store => store.count())")):
+            page.context.close()
+            continue
+        bring()
+        if check(name + ' asks about Program Memory', page.locator('#discard-program').is_visible()):
+            page.click('#confirm-cancel')
+            check(name + ' cancelled', page.input_value('#pm-text') == 'my draft' and
+                  page.text_content('#hp41-programs')[:1] == 'A' and not page.evaluate('keptStates.keys.length'))
+            bring()
+            page.click('#discard-program')
+            page.wait_for_timeout(750)
+        if page.locator('#confirm-dialog').is_visible():
+            page.click('#confirm-cancel')
+        if page.evaluate("!document.getElementById('pm-editor').hidden"):
+            page.click('#pm-cancel')
+        got = raw(page)
+        check(name + ' exports B under its own name', got == expected and got[0] == 'B.raw', got)
+        page.context.close()
+    source.context.close()
+
+
 def main():
     args = arguments(__doc__)
     with served(args.url) as base, chromium() as browser:
+        import_over_draft(browser, base)
         page = new_page(browser, base)
         open_model(page, '41cx')
         page.click('#tabs button[data-tab="programs"]')
