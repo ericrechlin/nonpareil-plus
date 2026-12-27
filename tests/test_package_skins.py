@@ -32,8 +32,10 @@ from check_package_skins import check, check_payload, check_zip  # noqa: E402
 from release_notices import ROOT as NOTICE_ROOT, WEB_SDK, app_notices, app_sources
 from package_native import user_documents, win64_payload  # noqa: E402
 from package_web import MODULES, RUNTIME, package  # noqa: E402
+from runtime_layout import runtime_files  # noqa: E402
 from verify_android_assets import ROOT, validate_assets  # noqa: E402
 import adaptive_only  # noqa: E402
+import package_linux  # noqa: E402
 import package_web  # noqa: E402
 from web_assets import named  # noqa: E402
 
@@ -134,6 +136,38 @@ class SkinPackageFixture(unittest.TestCase):
 
 
 class PackageSkinsTest(SkinPackageFixture):
+    def test_desktop_catalog_preserves_only_bundled_ids_in_order(self):
+        prepared = (self.assets / 'models.json').read_bytes()
+        windows = win64_payload(self.build, self.assets, self.source)
+        with patch.object(package_linux, 'check_exe'), patch.object(package_linux, 'qt_notices', return_value={}):
+            linux = package_linux.payload(self.build / 'nonpareil.exe', self.assets, self.source)
+        expected = [{'id': entry['id']} for entry in self.card_inventory['collections']]
+        self.assertTrue(expected)
+        for platform, files in (('windows', windows), ('linux', linux)):
+            with self.subTest(platform=platform):
+                self.assertEqual(list(json.loads(files['models.json'])), ['card_pacs'])
+                self.assertEqual(json.loads(files['models.json']), {'card_pacs': {'collections': expected}})
+                self.assertIn('faceplates/variants.txt', files)
+        self.assertEqual((self.assets / 'models.json').read_bytes(), prepared)
+        web = package_web.payload(self.build, self.assets, self.source)
+        self.assertEqual(json.loads(web['models.json'])['card_pacs'], self.card_inventory)
+        windows['models.json'] = b'{"card_pacs":{"collections":[]}}'
+        problems, _ = check_payload(windows, self.document)
+        self.assertIn('models.json: expected the ordered IDs of the packaged card collections', problems)
+
+    def test_license_files_for_each_reader(self):
+        for platform in ('windows', 'linux', 'macos', 'web', 'android'):
+            with self.subTest(platform=platform):
+                files = app_notices(platform, self.source, self.build)
+                self.assertNotIn('LICENSES/logo_code.gif', list(files))
+                self.assertIn('LICENSES/CC-BY-SA-2.5.html', files)
+                self.assertIn(b'License Grant', files['LICENSES/index.html'])
+                for name in ('LICENSES/catalog.tsv', 'LICENSES/CC-BY-SA-2.5-display.txt'):
+                    self.assertEqual(name in files, platform == 'android', name)
+                if platform == 'android':
+                    for row in files['LICENSES/catalog.tsv'].decode().splitlines():
+                        self.assertIn(row.split('\t')[1], files)
+
     def test_web_zip_ships_every_offered_skin(self):
         output = self.root / 'web.zip'
         package(self.build, self.assets, output, self.source)
@@ -177,7 +211,11 @@ class PackageSkinsTest(SkinPackageFixture):
         files = win64_payload(self.build, self.assets, self.source)
         for name in ADAPTIVE:
             self.assertIn('calculators/x/x.ncd' if name == 'x.ncd' else 'faceplates/x-adaptive/' + name, files)
-        self.assertEqual(check_payload(files), ([], 3))
+        self.assertEqual(check_payload(files, self.document), ([], 3))
+        del files['faceplates/x-adaptive/x.kml']
+        problems, count = check_payload(files, self.document)
+        self.assertEqual(count, 3)
+        self.assertIn("x skin 'HP-X Adaptive': faceplates/x-adaptive/x.kml is missing", problems)
 
     def test_validate_assets_requires_adaptive_files(self):
         self.assertTrue({Path('x-adaptive') / n for n in ADAPTIVE} <= validate_assets(self.assets, self.source / 'nui'))
@@ -237,7 +275,7 @@ class AdaptiveOnlyTest(SkinPackageFixture):
         output = self.root / 'web.zip'
         package(self.build, self.assets, output, self.source)
         self.assertEqual(check_zip(output), ([], 1))
-        self.assertEqual(check_payload(win64_payload(self.build, self.assets, self.source)), ([], 1))
+        self.assertEqual(check_payload(win64_payload(self.build, self.assets, self.source), self.document), ([], 1))
 
     def test_stray_bitmap_in_adaptive_only_tree_is_rejected(self):
         self.strip_bitmaps()
@@ -254,8 +292,8 @@ class AdaptiveOnlyTest(SkinPackageFixture):
         self.strip_bitmaps()
         files = win64_payload(self.build, self.assets, self.source)
         files['faceplates/x-landscape/x.kml'] = b'global end\n'
-        problems, _ = check_payload(files)
-        self.assertEqual(problems, ['faceplates/x-landscape/x.kml: in a skin folder models.json does not offer'])
+        problems, _ = check_payload(files, self.document)
+        self.assertEqual(problems, ['faceplates/x-landscape/x.kml: in a skin folder the catalog does not offer'])
 
     def test_flag_on_packages_only_adaptive_faces(self):
         """The step 3 flip itself, from the development tree with its bitmaps."""
@@ -277,15 +315,15 @@ class AdaptiveOnlyTest(SkinPackageFixture):
         adaptive_only.SHIP_ADAPTIVE_ONLY = True
         files = win64_payload(self.build, self.assets, self.source)
         self.assertEqual(adaptive_only.check_shipped(files), [])
-        self.assertEqual(check_payload(files), ([], 1))
-        self.assertEqual(json.loads(files['models.json'])['models'][0]['stock'], False)
+        self.assertEqual(check_payload(files, adaptive_only.shipped_models(self.document)), ([], 1))
+        self.assertNotIn('models', json.loads(files['models.json']))
         android = self.root / 'android'
         shutil.copytree(self.assets, android)
         self.assertEqual(adaptive_only.prune_tree(android), ['x', 'x-landscape'])
         self.assertEqual(sorted(p.name for p in android.iterdir()), ['models.json', 'modules', 'x-adaptive'])
-        # The APK copy validates, and its models.json is byte-identical to the ZIPs'.
-        validate_assets(android, self.source / 'nui')
-        self.assertEqual(json.loads(files['models.json'])['models'][0]['adaptive']['files'],
+        # The APK and the development runtime still need the full catalog.
+        staged = runtime_files(android, validate_assets(android, self.source / 'nui'))
+        self.assertEqual(json.loads(staged['models.json'])['models'][0]['adaptive']['files'],
                          [n for n in ADAPTIVE if not n.endswith('.ncd')])
 
 
