@@ -7,6 +7,8 @@ The wand can occupy any free port. They work together.
 ## Scanning
 
 Plug in **HP 82153A Barcode Wand** under Modules and open **HP-41 Wand**.
+On the web, use the pen beside Modules. On Android, use the side panel
+or the Wand page. The offline Lite pages have no wand.
 Choose a key once to scan it. Try **3**, **0**, **STO**, **0**, **0**,
 then **SIN** in degrees mode. The display shows 0.5 and R00 still holds 30.
 Use the search field to narrow the tree. The same field accepts data for
@@ -25,6 +27,50 @@ identity and function against the live catalog again.
 Removing the wand closes its window. Reinstalling it makes the command
 available again. An unsubmitted entry remains available when the window
 is reopened in the same session.
+
+## Constants
+
+Open **Constants** or search for a name, unit, value or group. In normal
+Run mode one click sends a numeric data row to X. For a conversion, enter
+the original amount, choose the factor, then multiply. For example,
+**Foot** shows 0.3048 m/ft. Multiply 5 by this factor to get 1.524 m.
+Values use at most ten significant digits and exponents from −99 to 99.
+The unit 1 means a dimensionless quantity, shown as “unitless”.
+
+Each row of `native/hp41_constants.inc` gives the source, name, unit,
+reference value and number scanned. Decimal rounding is to nearest,
+with ties away from zero. The unit conversions retain the exact source
+factor in the reference column, even when the last digit cannot fit in X.
+The HP-41 precision says nothing about measurement uncertainty.
+
+| Source | Primary table and local filename |
+| --- | --- |
+| CODATA22 | [NIST, 2022 CODATA adjustment](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) · `codata.txt` |
+| SP811 | [NIST SP 811, Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) · `units.html` |
+| UK1985 | [Weights and Measures Act 1985, Schedule 1](https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/data.xml) · `weights.xml` |
+| CFR27 | [27 CFR §19.1, gallon](https://www.govinfo.gov/content/pkg/CFR-2024-title27-vol1/xml/CFR-2024-title27-vol1-sec19-1.xml) · `gallon.xml` |
+| DLMF | [NIST Digital Library of Mathematical Functions §3.12](https://dlmf.nist.gov/3.12) · `math.html` |
+| CIAAW24 | [IUPAC CIAAW, Standard Atomic Weights 2024](https://ciaaw.org/atomic-weights.htm) · `atomic-weights.html` |
+| ABRIDGED24 | [IUPAC CIAAW, Abridged Standard Atomic Weights 2024](https://ciaaw.org/abridged-atomic-weights.htm) · `abridged.html` |
+
+The atomic weights cover all 84 elements with standard values in this
+edition. For each of the 14 published intervals the entry marked
+“conventional” uses the central value from the abridged table. Actual
+samples can differ. Other entries use the full table's single value.
+
+For CODATA entries ending in an ellipsis the comparison script evaluates
+the defining equations using exact SI constants, checking the published
+prefix as well. The US liquid gallon is 231 cubic inches. The ounce is
+one sixteenth of an avoirdupois pound. DLMF provides pi, e and Euler's
+constant. SQRT and LOG use the defining square roots and logarithms,
+including (1 + √5)/2 for the golden ratio. Nonterminating derived values
+keep 15 significant digits before calculator rounding.
+
+Run `python3 tests/test_wand_constants.py` for format, range and rounding.
+Save the seven linked tables under the filenames above in one directory,
+then run `python3 -I tools/check_wand_sources.py DIRECTORY` to compare the
+reference values. Neither check downloads data. The HP-41CV test also
+scans each entry with the original ROM and compares the packed X register.
 
 ## Data path
 
