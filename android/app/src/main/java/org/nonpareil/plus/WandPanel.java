@@ -43,7 +43,7 @@ final class WandPanel extends LinearLayout {
         setOrientation(VERTICAL);
         setBackgroundColor(owner.getColor(R.color.tool_surface));
         int pad = owner.dp(8);
-        setPadding(pad, 0, pad, pad);
+        setPadding(pad, pad, pad, pad);
         display = new TextView(owner);
         display.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         display.setTextColor(owner.getColor(R.color.tool_text));

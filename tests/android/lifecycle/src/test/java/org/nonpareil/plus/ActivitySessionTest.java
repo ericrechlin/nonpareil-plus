@@ -357,6 +357,7 @@ public class ActivitySessionTest {
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
+            assertEquals(a.dp(8), panel.getChildAt(0).getTop());
             assertTrue(panel.entry.getHeight() >= a.dp(48));
             assertTrue("Pane " + w + " x " + h + ", list " + panel.list.getHeight(),
                     panel.list.getHeight() >= a.dp(48));
