@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "app.h"
+static unsigned calculator_number;   /* No calculator switches in this test. */
 #include "win32_cards.h"
 #define CHECK(x) do {if(!(x)){fprintf(stderr,"discovery line %d: %s\n",__LINE__,#x);exit(1);}}while(0)
 static void write_text(const char *path,const char *text) {

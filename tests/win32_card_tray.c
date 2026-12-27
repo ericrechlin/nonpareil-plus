@@ -7,6 +7,7 @@
 #include <string.h>
 #include "app.h"
 #include "face.h"
+static unsigned calculator_number;   /* No calculator switches in this test. */
 #include "win32_cards.h"
 
 #define CHECK(condition) do { if (!(condition)) { \
