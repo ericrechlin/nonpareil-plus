@@ -289,6 +289,9 @@ with sync_playwright() as pw:
     assert page.locator('#card-label-strip span').all_inner_texts() == [k + '—' for k in 'ABCDE']
     print('PASS existing raw-card file chooser and stale-label clearing', flush=True)
 
+    page.evaluate("showPanel('programs')")
+    first = page.locator('#progmem-rows tr').first.locator('td')
+    assert first.all_text_contents() != ['01', '35 01', 'NOP']
     blank = io.BytesIO()
     with zipfile.ZipFile(blank, 'w') as z:
         z.writestr('manifest.xml', '<library version="1"><pac id="empty"/><card><pac>empty</pac>'
@@ -304,8 +307,17 @@ with sync_playwright() as pw:
     page.locator('#library-load').click()
     page.locator('#confirm-blank-card').click()
     assert 'Loaded' in page.locator('#card-out').inner_text()
+    assert first.all_text_contents() == ['01', '35 01', 'NOP'], 'stale Program Memory after library read'
+    page.locator('#pm-edit-text').click()
+    page.locator('#pm-text').fill('UNFINISHED')
     page.locator('#library-load').click()
     assert not page.locator('#confirm-dialog').is_visible()
+    assert page.locator('#pm-text').input_value() == 'UNFINISHED'
+    assert 'Reload' in page.locator('#progmem-status').text_content()
+    page.locator('#pm-cancel').click()
+    assert page.locator('#progmem-apply').is_disabled()
+    page.locator('#progmem-reload').click()
+    page.evaluate("closePanel('programs')")
     print('PASS empty library card, Cancel, erase and read again with empty memory', flush=True)
 
     # 120 selectable metadata entries with archived bytes; no fabricated pac data.

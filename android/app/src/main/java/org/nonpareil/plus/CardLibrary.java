@@ -313,8 +313,10 @@ private void fillPane(){
        return;
       }
       if(hp65){
-       if(MainActivity.libraryHp41Load(handle,entry.collection.handle,entry.index,entry.collection.bundled,proof,ticket))
+       if(MainActivity.libraryHp41Load(handle,entry.collection.handle,entry.index,entry.collection.bundled,proof,ticket)){
         clearActive(model);
+        activity.cardChanged();
+       }
        activity.cardMessage(MainActivity.libraryMessage());
       }else load(entry,model);
      }).show();

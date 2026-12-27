@@ -131,6 +131,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native String[] romConvert(String path,String name,String dir,int hint);
  static native String moduleMoveTo(long h,int from,int to);
  static native String[] cardRead41(long h,String path);
+ static native int programsRead(long h);
  static native String cardWarning41(long h);
  /* 0.16 module memory (doc/native/hp41-module-memory.md). */
  static native String[] moduleChangePreview(long h,int op,int port,int to,String path);
@@ -251,8 +252,17 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
   cancel.setFocusableInTouchMode(true);
   cancel.requestFocus();
  }
+ void cardChanged(){
+  programMemory.cardChanged();
+  if(wandPanel!=null)wandPanel.refresh();
+  refreshStack();
+  refreshNutRam();
+  if(page==PANE_DEBUGGER||page==PANE_PROGRAM_DEBUGGER||sidePaneShowing(PANE_DEBUGGER)||sidePaneShowing(PANE_PROGRAM_DEBUGGER))
+   refreshDebugger();
+  if(view!=null)view.invalidate();
+ }
  private void insertCard(String path,int action){
-  if(card(handle,path,action))cardLibrary.clearActive(model);
+  if(card(handle,path,action)){cardLibrary.clearActive(model);cardChanged();}
   else message(action==0?"Cannot insert this card: invalid format or reader busy. The transaction may have changed calculator state.":"Card reader unavailable or busy.");
  }
  static native String[][] registerSnapshot(long h);
@@ -302,12 +312,14 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
   boolean ok=libraryLoad(handle,library,index);
   paused=!running(handle);if(paused||!resumed)pause(handle,true);tickLast=System.nanoTime();
   if(!ok||hasHp41Reader())message(libraryMessage());
+  if(ok)cardChanged();
   return ok;
  }
  boolean loadTranslatedLibraryCard(long library,int index,boolean bundled,String ticket){
   boolean ok=libraryTranslate(handle,library,index,bundled,ticket);
   paused=!running(handle);if(paused||!resumed)pause(handle,true);tickLast=System.nanoTime();
   message(libraryMessage());
+  if(ok)cardChanged();
   return ok;
  }
  /** Show the selected card in the card window without reading it. */
@@ -747,6 +759,8 @@ static native int[] faceRect(long h,int width,int height);
    if(programListingVisible && !visible)debugHideProgram(handle);
    programListingVisible=visible;
    if(registerEditor!=null)registerEditor.frame(now);
+   // The HP-67 and HP-97 finish a read during emulation, after the file picker returns.
+   if("67".equals(model)||"97".equals(model))programMemory.cardChanged();
    /* The face is drawn when something shown changed (Calculator.wantsDraw), not at every display frame:
       the simulation above still ticks every frame, at the same times, so programs, timers, alarms and
       sound run as before. drawContinuously (the tests) draws every frame as the app used to. */
@@ -4093,7 +4107,7 @@ private static final Object[][] MENU={
   modules.say(result[1]);
   if(result[0].equals("error")||result[0].equals("foreign"))message(result[1]);
   else{Toast.makeText(this,result[1],Toast.LENGTH_SHORT).show();}
-  if(!result[0].equals("error")){cardLibrary.clearActive(model);if(page==2)refreshDebugger();if(view!=null)view.invalidate();}
+  if(!result[0].equals("error")){cardLibrary.clearActive(model);cardChanged();}
  }
  /** Write card: one program is saved at once; with several, choose first. */
  void writeCard41(){

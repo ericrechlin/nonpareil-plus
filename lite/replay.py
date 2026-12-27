@@ -422,9 +422,7 @@ def check_hp97(page, main, keys, switches, output):
     capture(page, output, "97", "desktop", "paper")
 
     card = ROOT / "pacs/cards-hp67-97-business/BD-19A.xml"
-    open_cards(page)
-    choose_install(page, page.locator("#card-open"), card)
-    wait_for(page, "() => document.querySelector('#card-status').textContent === 'Card read.'")
+    read_with_editor(page, card, draft=True)
     assert card_words(download_card(page)) == card_words(card.read_bytes())
     close_cards(page)
 
@@ -839,6 +837,31 @@ def cancel_blank_card(page, is_prog):
     page.locator("#confirm").wait_for(state="hidden")
 
 
+def read_with_editor(page, fixture, draft=False):
+    # Phone width permits only one sidebar. Open the editor beside the reader.
+    viewport = page.viewport_size
+    page.set_viewport_size(DESKTOP)
+    page.locator("#programs-link").click()
+    listing = page.locator("#program-text")
+    before = listing.input_value()
+    open_cards(page)
+    assert listing.is_visible()
+    if draft:
+        listing.fill("UNFINISHED")
+    revision = page.evaluate("engine._lite_card_revision()")
+    choose_install(page, page.locator("#card-open"), fixture)
+    wait_for(page, """rev => engine._lite_card_revision() !== rev &&
+        document.querySelector('#card-status').textContent === 'Card read.'""", revision)
+    if draft:
+        assert listing.input_value() == "UNFINISHED"
+        listing.fill(before)
+    else:
+        assert listing.input_value() != before, "stale Program Memory after card read"
+    page.locator("#program-close").click()
+    page.locator("#programs").wait_for(state="hidden")
+    page.set_viewport_size(viewport)
+
+
 def check_family_card(page, main, model, switches):
     card = MODELS[model]["card"]
     is_prog = card["extension"] == "prog"
@@ -853,9 +876,7 @@ def check_family_card(page, main, model, switches):
                 steps.pop()
             return steps
         return card_words(data)
-    open_cards(page)
-    choose_install(page, page.locator("#card-open"), fixture)
-    wait_for(page, "() => document.querySelector('#card-status').textContent === 'Card read.'")
+    read_with_editor(page, fixture)
     media = download_card(page)
     assert content(media) and content(media) == content(fixture.read_bytes())
     cancel_blank_card(page, is_prog)

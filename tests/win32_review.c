@@ -240,10 +240,11 @@ static BOOL WINAPI choose_export(OPENFILENAMEA *dialog) {
 #define GetSaveFileNameA choose_export
 
 /* The same for the Program Memory export, which also picks a file type. */
-static WCHAR export_wide[MAX_PATH], export_filter[640];
+static WCHAR export_wide[MAX_PATH], export_filter[640], export_suggestion[MAX_PATH];
 static DWORD export_type;
 static BOOL WINAPI choose_typed_export(OPENFILENAMEW *dialog) {
   require(*export_wide && wcslen(export_wide) < dialog->nMaxFile, "test export destination");
+  lstrcpynW(export_suggestion, dialog->lpstrFile, MAX_PATH);
   wcscpy(dialog->lpstrFile, export_wide);
   /* Keep the labels and patterns, separated by "|". */
   size_t used = 0;
@@ -3282,6 +3283,10 @@ static void card_through(HWND w, const char *path) {
 }
 static int read_card_41(HWND w) {
   sim_advance(app->sim, 300000);
+  char why[512] = "";
+  require(np_module_install(app, "build/all-calculators/modules/WAND.MOD", 1, why, sizeof why), why);
+  sim_advance(app->sim, 300000);
+  capabilities_menu(w);
   unsigned char card[] = {0xc0, 0, 0xf2, 0, 'P', 0x11, 0xc0, 0, 0x0d};
   GetTempPathA(sizeof state_open_path, state_open_path);
   strcat(state_open_path, "np-read-card.raw");
@@ -3289,7 +3294,13 @@ static int read_card_41(HWND w) {
   require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write first card");
   SendMessage(w, WM_COMMAND, CARD41_READ, 0);
   require(!replace_questions && np_hp41_has_global_label(app, "P"), "no question with empty memory");
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
+  WCHAR name[96];
+  GetWindowTextW(np_pm.catalog, name, ARRAYSIZE(name));
+  require(name[0] == 'P' && wand.snapshot && strstr(wand.snapshot, "XEQ \"P\""), "P in both tools");
   card[4] = 'Q';
+  card[5] = 0x12;
   f = fopen(state_open_path, "wb");
   require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write second card");
   SendMessage(w, WM_COMMAND, CARD41_READ, 0);
@@ -3297,10 +3308,37 @@ static int read_card_41(HWND w) {
           "Read Card must ask before replacing an open program");
   replace_answer = IDOK;
   SendMessage(w, WM_COMMAND, CARD41_READ, 0);
-  DeleteFileA(state_open_path);
-  *state_open_path = 0;
   require(replace_questions == 2 && !np_hp41_has_global_label(app, "P") && np_hp41_has_global_label(app, "Q"),
           "OK replaces the open program");
+  GetWindowTextW(np_pm.catalog, name, ARRAYSIZE(name));
+  require(name[0] == 'Q', "Read Card must update the selected program before export");
+  require(strstr(wand.snapshot, "XEQ \"Q\"") && !strstr(wand.snapshot, "XEQ \"P\""), "Wand CAT 1 follows Read Card");
+  for (int raw = 0; raw <= 1; raw++) {
+    require(GetTempPathW(MAX_PATH, export_wide), "temporary folder");
+    wcscat(export_wide, raw ? L"np-read-back.raw" : L"np-read-back.txt");
+    export_type = 1;
+    SendMessage(np_pm.window, WM_COMMAND, NP_PM_FILE_OUT, 0);
+    require(!wcscmp(export_suggestion, L"Q"), "both exports suggest Q");
+    char saved[512] = "";
+    f = _wfopen(export_wide, L"rb");
+    require(f && fread(saved, 1, sizeof saved - 1, f), "read exported program");
+    fclose(f);
+    DeleteFileW(export_wide);
+    require(raw ? saved[4] == 'Q' && saved[5] == 0x12 : strstr(saved, "\"Q\"") != NULL, "both exports contain Q");
+  }
+  SendMessage(np_pm.window, WM_COMMAND, NP_PM_TEXT, 0);
+  SendMessageW(np_pm.listing, EM_SETSEL, 0, 0);
+  SendMessageW(np_pm.listing, EM_REPLACESEL, TRUE, (LPARAM)L"; typed\r\n");
+  card[4] = 'R';
+  f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write third card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  DeleteFileA(state_open_path);
+  *state_open_path = 0;
+  GetWindowTextW(np_pm.listing, name, ARRAYSIZE(name));
+  require(np_hp41_has_global_label(app, "R") && wcsstr(name, L"; typed") && np_pm_has_edits() &&
+          np_pm.changed_under_draft && !IsWindowEnabled(np_pm.apply) && np_pm_raw_blocked(), "keep draft over R");
+  require(strstr(wand.snapshot, "XEQ \"R\"") != NULL, "Wand follows the live calculator even with a draft");
   return 0;
 }
 static int blank_card(HWND w) {
@@ -3314,6 +3352,9 @@ static int blank_card(HWND w) {
   const char *program = "PROG 2\n84\n24\n";
   char why[256], *copy = NULL;
   require(np_hp65_import_text(app, program, why, sizeof why), "seed HP-65");
+  SendMessage(w, WM_COMMAND, PROGRAM_MEMORY, 0);
+  char before[4096], after[4096], live[4096];
+  shown_program(before, sizeof before);
   SendMessage(w, WM_COMMAND, CARD_NEW, 0);
   require(blank_questions == 1 && !np_card_band(app), "Insert Blank Card must ask before erasing the program");
   SendMessage(w, WM_COMMAND, CARD_OPEN, 0);
@@ -3331,6 +3372,9 @@ static int blank_card(HWND w) {
   blank_answer = IDOK;
   SendMessage(w, WM_COMMAND, CARD_NEW, 0);
   require(blank_questions == 3 && np_hp65_card_text(app, &copy) && !strcmp(copy, "PROG 0\n"), "OK reads the blank card");
+  shown_program(after, sizeof after);
+  live_program(live, sizeof live);
+  require(strcmp(before, after) && !strcmp(after, live), "Insert Blank Card must refresh Program Memory");
   free(copy);
   return 0;
 }

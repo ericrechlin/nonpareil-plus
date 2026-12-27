@@ -846,6 +846,10 @@ JNIEXPORT jboolean JNICALL JNI(state)(JNIEnv *e, jclass c, jlong h,
   (*e)->ReleaseStringUTFChars(e, path, p);
   return ok;
 }
+JNIEXPORT jint JNICALL JNI(programsRead)(JNIEnv *e, jclass c, jlong h) {
+  np_app *a = (np_app *)(intptr_t)h;
+  return a ? (jint)a->programs_read : 0;
+}
 JNIEXPORT jstring JNICALL JNI(cardEraseWarning)(JNIEnv *e, jclass c, jlong h, jstring path) {
   const char *p = path ? (*e)->GetStringUTFChars(e, path, NULL) : NULL;
   const char *warning = np_card_erase_warning((np_app *)(intptr_t)h, p);

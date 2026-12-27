@@ -67,7 +67,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505716; }
+int npw_bridge_abi(void) { return 0x4e505717; }
 
 static char open_bridge_error[640];
 
@@ -1968,6 +1968,8 @@ int npw_card_save(const char *path) { return np_card_save(app, path); }
  * frontend polls it to refresh card UI state. */
 EMSCRIPTEN_KEEPALIVE
 unsigned npw_card_completed(void) { return app ? app->card_completed : 0; }
+EMSCRIPTEN_KEEPALIVE
+unsigned npw_programs_read(void) { return app ? app->programs_read : 0; }
 
 /* Library handles are checked integers, never caller-supplied C pointers.
  * Catalogs outlive calculator switches; the page owns their staged files. */

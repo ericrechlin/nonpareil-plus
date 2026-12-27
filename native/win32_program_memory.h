@@ -543,7 +543,7 @@ static void np_pm_saved(const WCHAR *path) {
 }
 /* A .raw file holds programs as calculator memory has them, so a draft must be applied first. */
 static bool np_pm_raw_blocked(void) {
-  if (!IsWindowVisible(np_pm.listing) && !np_editor_has_edits(&np_pm.editor))
+  if (!np_pm.changed_under_draft && !IsWindowVisible(np_pm.listing) && !np_pm_has_edits())
     return false;
   np_pm_status("Apply or Reload first: a .raw file holds the programs as they are in calculator "
                "memory.");

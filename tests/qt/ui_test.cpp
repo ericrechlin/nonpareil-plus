@@ -4318,6 +4318,21 @@ static void checkReadCard(const QString &root) {
   if (read) read->trigger();
   CHECK(asked == 1 && picked == 1, "Read Card must ask before replacing an open program");
   g_expectAsk = false;
+  poll.stop();
+  w.showProgramMemory();
+  auto *pm = w.programMemory();
+  CHECK(pm->listing().contains("\"P\""), "initial card listing");
+  CHECK(file.open(QIODevice::WriteOnly), "cannot create replacement card");
+  file.write(QByteArray::fromHex("c000f2005112c0000d"));
+  file.close();
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok && pm->listing().contains("\"Q\"") && !pm->listing().contains("\"P\""), "stale program after Q");
+  QMetaObject::invokeMethod(pm, "showText");
+  auto *listing = pm->findChild<QPlainTextEdit *>();
+  listing->insertPlainText("UNFINISHED");
+  w.readCard41(file.fileName(), &ok);
+  CHECK(ok && listing->isVisible() && listing->toPlainText().contains("UNFINISHED") && pm->status().contains("Reload"),
+        "Read Card must keep and mark the draft");
 }
 
 static void checkBlankCard(const QString &root) {
@@ -4349,11 +4364,14 @@ static void checkBlankCard(const QString &root) {
   poll.start(30);
   CHECK(w.cardInsertBlank() && w.cardSave(blank) && w.cardInsertBlank(), "read and remove on the power-on program");
   CHECK(w.cardInsert(program.fileName()) && !asked, "read a real program without asking");
+  w.showProgramMemory();
+  const QString before = w.programMemory()->listing();
   CHECK(!w.cardInsert(blank) && asked == 1 && npq_card_present(w.face()->app()), "Cancel must keep the inserted program card");
   CHECK(w.cardInsertBlank() && asked == 1, "Remove Card must not ask");
   CHECK(!w.cardInsertBlank() && asked == 2 && !npq_card_present(w.face()->app()), "Insert Blank Card must ask before erasing the program");
   answer = QMessageBox::Ok;
   CHECK(w.cardInsertBlank() && asked == 3 && npq_card_present(w.face()->app()), "OK must insert the card");
+  CHECK(w.programMemory()->listing() != before, "Insert Blank Card must refresh Program Memory");
   CHECK(w.cardInsert(blank) && asked == 3, "no question once empty");
   g_expectAsk = false;
 }
@@ -4471,11 +4489,27 @@ static void checkWand(const QString &root) {
   entry->setText("6.02214076E+23");
   why = modules->remove(2);
   CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));
+  QTemporaryDir folder;
+  const QString bare = folder.filePath("bare.nst"), cv = folder.filePath("cv.nst");
+  CHECK(npq_state_save(m.face()->app(), qPrintable(bare)), "save CX without Wand");
+  {
+    npq::MainWindow other(root);
+    CHECK(other.openFresh(catalogPath("/41cv/41cv.kml")), "open CV");
+    other.showModules();
+    CHECK(other.modulesWindow()->load(1, path).isEmpty() && npq_state_save(other.face()->app(), qPrintable(cv)),
+          "save CV with Wand");
+  }
   modules->load(1, path);
   CHECK(wand->isVisible() && !window->isVisible(), "reinstall reopened the window");
   wand->trigger();
   CHECK(entry->text() == "6.02214076E+23", "unscanned number lost");
-  modules->remove(1);
+  const bool autosave = m.option(NPQ_OPT_AUTOSAVE);
+  m.setOption(NPQ_OPT_AUTOSAVE, true);
+  const QRect before = window->geometry();
+  CHECK(m.openDocument(cv) && window->isVisible() && window->geometry() == before && entry->text() == "6.02214076E+23",
+        "Wand must stay open across CX to CV restore");
+  CHECK(m.openDocument(bare) && !window->isVisible(), "Wand must close after restore without module");
+  m.setOption(NPQ_OPT_AUTOSAVE, autosave);
 }
 
 static void checkModuleDraft(const QString &root) {

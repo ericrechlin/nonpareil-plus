@@ -199,6 +199,7 @@ static void handbook(void) {
   CHECK(np_hp41_programs(a, list, 4) == 2);
   CHECK(np_hp41_read_card(a, cards[WITH_END].file, &info));
   CHECK(np_hp41_programs(a, list, 4) == 2);
+  CHECK(a->programs_read == 3);
   execute("X");
   CHECK(strstr(np_display_text(a), "345"));
   stop();
@@ -221,7 +222,9 @@ static void handbook(void) {
     FILE *f = fopen(file, "wb");
     CHECK(f && fwrite(damaged[i].bytes, 1, damaged[i].length, f) == damaged[i].length);
     if (f) fclose(f);
+    unsigned reads = a->programs_read;
     CHECK(!np_hp41_read_card(a, file, &info) && info.kind == NP_RAW_INVALID);
+    CHECK(a->programs_read == reads);
     remove(file);
   }
   look(&after);
