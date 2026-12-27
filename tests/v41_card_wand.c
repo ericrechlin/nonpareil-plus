@@ -243,9 +243,13 @@ static void wand_functions(np_app *a, const char *state) {
   puts("PASS WNDDTA number and ALPHA, WNDDTX R02, text append");
   np_wand_row bad = np_wand_number("12");
   bad.bytes[0] ^= 1;
-  scan(a, bad);
+  CHECK(sim_wand_scan(a->sim, bad.bytes, bad.count));
+  /* The error is transient. The wand then prompts to rescan. */
+  for (unsigned i = 0; i < 600 && !strstr(np_display_text(a), "CKSUM ERR"); i++)
+    sim_advance(a->sim, 100);
   CHECK(strstr(np_display_text(a), "CKSUM ERR"));
   printf("PASS ROM refused damaged scan: %s\n", np_display_text(a));
+  sim_advance(a->sim, 60000);
   key(a, 44);
   pending(a, state);
   key(a, 1);
@@ -253,7 +257,7 @@ static void wand_functions(np_app *a, const char *state) {
   CHECK(np_hp41_is_off(a->sim));
   scan(a, np_wand_digit(5));
   printf("after scan from OFF: [%s]\n", np_display_text(a));
-  CHECK(!np_hp41_is_off(a->sim));
+  CHECK(!np_hp41_is_off(a->sim) && atoi(np_display_text(a)) == 5);
   key(a, 44);
   /* A running program reaches WNDDTA after calculating 30 factorial.
      The wand can be scanned when the CPU is busy, before the prompt. */

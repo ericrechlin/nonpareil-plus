@@ -12,6 +12,7 @@
 #include <QMessageBox>
 #include <QVBoxLayout>
 #include <QShortcut>
+#include <QTreeWidgetItemIterator>
 #include <QTimer>
 
 namespace npq {

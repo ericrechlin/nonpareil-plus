@@ -373,6 +373,7 @@ void sim_remove_module_pages(sim_t *sim,plugin_module_t *module) {
   }
 }
 enum { WAND_ADDRESS = 0xfe };
+static void nut_latch_key(sim_t *sim, nut_reg_t *nut_reg, int keycode);
 
 static void wand_clear(nut_reg_t *n) {
   n->wand_pos = n->wand_count = 0;
@@ -408,6 +409,14 @@ bool sim_wand_present(sim_t *sim) {
 
 static void wand_wake(sim_t *sim, nut_reg_t *n) {
   if (!n->awake) {
+    /* In deep sleep a wake without the ON latch goes straight back to
+       POWOFF. Give the power-up ROM a momentary ON, without holding a
+       host key or consuming the scan. Light sleep needs only wake. */
+    if (!n->display_enable) {
+      n->min_clrkey = 3;
+      nut_latch_key(sim, n, 0x18);
+      return;
+    }
     n->awake = true;
     chip_event(sim, NULL, event_wake, 0, 0, NULL);
   }
