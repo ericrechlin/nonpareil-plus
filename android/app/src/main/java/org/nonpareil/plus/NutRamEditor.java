@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 package org.nonpareil.plus;
 
-import android.app.AlertDialog;
 import android.graphics.Typeface;
 import android.text.InputType;
 import android.view.KeyEvent;
@@ -163,7 +162,7 @@ final class NutRamEditor extends LinearLayout {
         text = "";
         refresh(handle);
         if (!why.isEmpty())
-            new AlertDialog.Builder(activity).setTitle("Nut RAM editor").setMessage(why)
+            activity.dialogs.builder().setTitle("Nut RAM editor").setMessage(why)
                 .setPositiveButton("OK", null).show();
     }
 }

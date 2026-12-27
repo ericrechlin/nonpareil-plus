@@ -101,7 +101,15 @@ public class ActivitySessionTest {
     }
 
     private static void driveChoice(MainActivity a, String label) {
-        ReflectionHelpers.callInstanceMethod(a, "hp75DriveDialog", ReflectionHelpers.ClassParameter.from(int.class, 0));
+        driveChoice(a, 0, label);
+    }
+
+    private static void driveChoice(MainActivity a, int drive, String label) {
+        ReflectionHelpers.callInstanceMethod(a, "hp75DriveDialog", ReflectionHelpers.ClassParameter.from(int.class, drive));
+        chooseItem(label);
+    }
+
+    private static void chooseItem(String label) {
         AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
         android.widget.ListView list = dialog.getListView();
         for (int i = 0; i < list.getCount(); i++) {
@@ -137,6 +145,33 @@ public class ActivitySessionTest {
         Path copy = disc.resolveSibling("export.dat");
         a.onActivityResult(MainActivity.REQUEST_HP75_EXPORT, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(copy.toFile())));
         org.junit.Assert.assertArrayEquals(image, Files.readAllBytes(copy));
+    }
+
+    @Test public void privateImageAfterEject() throws Exception {
+        ActivityController<MainActivity> controller = hp75(MainActivity.HP75_DISC);
+        MainActivity a = controller.get();
+        command75(a, "ASSIGN IO ':D1'");
+        command75(a, "INITIALIZE ':D1'");
+        command75(a, "10 DISP 42");
+        command75(a, "NAME 'PROGA'");
+        command75(a, "COPY 'PROGA' TO 'PROGA:D1'");
+        command75(a, "EDIT 'X'");
+        command75(a, "PURGE 'PROGA'");
+        Path source = a.getFilesDir().toPath().resolve("hp75/HDRIVE1.DAT");
+        a.onActivityResult(MainActivity.REQUEST_HP75_MOUNT, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(source.toFile())));
+        String saved = a.getPreferences(0).getString("hp75/disc1", "");
+        assertTrue(saved, saved.endsWith("/images/HDRIVE1.DAT"));
+        driveChoice(a, "Eject");
+        a = recreate(controller).get();
+        driveChoice(a, 1, "Mount saved image…");
+        chooseItem("HDRIVE1.DAT");
+        assertEquals(saved, a.getPreferences(0).getString("hp75/disc2", ""));
+        driveChoice(a, 1, "Eject");
+        driveChoice(a, "Mount saved image…");
+        chooseItem("HDRIVE1.DAT");
+        command75(a, "COPY 'PROGA:D1' TO 'PROGA'");
+        command75(a, "RUN 'PROGA'");
+        assertEquals("42", lcd75(a));
     }
 
     @Test public void doslinkInputKeepsPrintedLines() throws Exception {
@@ -325,6 +360,56 @@ public class ActivitySessionTest {
         controller.pause().stop().destroy();
     }
 
+    @Test public void newSessionQuestionExpiresOnRestoreWithTheSameHandle() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        MainActivity a = prepared("41cv").create().start().resume().visible().get();
+        long h = a.registerHandle();
+        MainActivity.pause(h, true);
+        MainActivity.memoryAction(h, 5, 0, 0, "NOTES");
+        java.io.File original = new java.io.File(a.getFilesDir(), "original.nst");
+        assertTrue(MainActivity.state(h, original.getPath(), true));
+        a.newSessionDialog();
+        AlertDialog old = ShadowAlertDialog.getLatestAlertDialog();
+        a.openState(original);
+        assertEquals(h, a.registerHandle());
+        assertFalse("question survived replacing the session", old.isShowing());
+        old.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertEquals("NOTES", MainActivity.memoryAction(h, 7, 0, 0, null));
+    }
+
+    @Test public void revokedCardAccessLeavesCalculatorIntact() throws Exception {
+        MainActivity a = prepared("41cv").create().start().resume().get();
+        MainActivity.pause(a.registerHandle(), true);
+        MainActivity.memoryAction(a.registerHandle(), 5, 0, 0, "KEEP");
+        Uri bad = Uri.parse("content://test/program.raw");
+        Shadows.shadowOf(a.getContentResolver()).registerInputStream(bad, new java.io.InputStream() {
+            @Override public int read() { throw new SecurityException("revoked"); }
+        });
+        a.onActivityResult(113, Activity.RESULT_OK, new Intent().setData(bad));
+        assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing());
+        assertEquals("KEEP", MainActivity.memoryAction(a.registerHandle(), 7, 0, 0, null));
+    }
+
+    @Test public void readCardWarnsBeforePickingEvenWithoutAReader() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        MainActivity a = prepared("41cv").create().start().resume().visible().get();
+        a.readCard41();
+        assertNull("picker opened without warning", Shadows.shadowOf(a).getNextStartedActivity());
+        AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
+        String warning = Shadows.shadowOf(question).getMessage().toString();
+        assertTrue(warning, warning.contains("no END") && warning.contains("GTO . ."));
+        question.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertNull(Shadows.shadowOf(a).getNextStartedActivity());
+        a.readCard41();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, Shadows.shadowOf(a).getNextStartedActivity().getAction());
+    }
+
     @Test public void documentResultRetainsItsModulePort() throws Exception {
         ActivityController<MainActivity> first = prepared("41cx").create().start().resume();
         HP41Modules modules = first.get().modules;
@@ -350,6 +435,78 @@ public class ActivitySessionTest {
         assertTrue("port 3 after document result: " + ports[8], ports[8].contains("82143A"));
     }
 
+    @Test public void failedQuietSaveRetriesWithNoMoreInput() throws Exception {
+        MainActivity a = prepared("41cv").create().start().resume().get();
+        Path files = a.getFilesDir().toPath(), session = Files.createDirectory(files.resolve("41cv.nst"));
+        MainActivity.pause(a.registerHandle(), true);
+        MainActivity.memoryAction(a.registerHandle(), 5, 0, 0, "QUIET");
+        QuietSave quiet = ReflectionHelpers.getField(a, "quiet");
+        String shown = new String(MainActivity.displayText(a.registerHandle()), java.nio.charset.StandardCharsets.UTF_8);
+        quiet.due(0, a.registerHandle(), shown);
+        quiet.input(0);
+        long second = 1000000000L;
+        ReflectionHelpers.callInstanceMethod(a, "saveQuietly", ReflectionHelpers.ClassParameter.from(long.class, second));
+        assertTrue((Boolean) ReflectionHelpers.getField(a, "quietFailed"));
+        Files.delete(session);
+        assertFalse("retry delayed", quiet.due(2 * second, a.registerHandle(), shown));
+        assertTrue("idle work retried", quiet.due(12 * second, a.registerHandle(), shown));
+        ReflectionHelpers.callInstanceMethod(a, "saveQuietly", ReflectionHelpers.ClassParameter.from(long.class, 12 * second));
+        assertEquals("QUIET", savedAlpha(files.resolve("faceplates/41cv-adaptive/41cv.kml"), session));
+    }
+
+    @Test public void failedBackSaveCanExportRetryOrLeave() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume().visible();
+        MainActivity a = controller.get();
+        Path files = a.getFilesDir().toPath(), session = files.resolve("41cv.nst");
+        Path kml = files.resolve("faceplates/41cv-adaptive/41cv.kml");
+        MainActivity.pause(a.registerHandle(), true);
+        MainActivity.memoryAction(a.registerHandle(), 5, 0, 0, "NOTES");
+        Files.createDirectory(session); // force the atomic rename to fail
+        a.onBackPressed();
+        assertFalse("Back finished despite save failure", a.isFinishing());
+        AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals("Leave without saving", question.getButton(AlertDialog.BUTTON_NEGATIVE).getText());
+        question.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertEquals(Intent.ACTION_CREATE_DOCUMENT, Shadows.shadowOf(a).getNextStartedActivity().getAction());
+        Path copy = files.resolve("copy.nst");
+        a.onActivityResult(140, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(copy.toFile())));
+        assertEquals("NOTES", savedAlpha(kml, copy));
+        a.onBackPressed();
+        assertFalse(a.isFinishing());
+        Files.delete(session);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertTrue(a.isFinishing());
+        assertEquals("NOTES", savedAlpha(kml, session));
+    }
+
+    @Test public void failedHomeSaveWarnsAtNextStart() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume().visible();
+        MainActivity a = controller.get();
+        Path session = Files.createDirectory(a.getFilesDir().toPath().resolve("41cv.nst"));
+        controller.pause().resume();
+        AlertDialog live = ShadowAlertDialog.getLatestAlertDialog();
+        assertNotNull("no warning on return", live);
+        assertTrue(Shadows.shadowOf(live).getMessage().toString().contains("save failed"));
+        live.dismiss();
+        controller.pause().stop().destroy();
+        Files.delete(session);
+        MainActivity next = Robolectric.buildActivity(MainActivity.class, a.getIntent()).create().start().resume().visible().get();
+        AlertDialog warning = ShadowAlertDialog.getLatestAlertDialog();
+        assertNotNull("no notice of failed Home save", warning);
+        assertTrue(Shadows.shadowOf(warning).getMessage().toString().contains("HP-41CV"));
+        Files.createDirectory(session);
+        next.onBackPressed();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertTrue(next.isFinishing());
+    }
+
     private String savedAlpha(Path kml, Path session) {
         long core = MainActivity.open(kml.toString());
         assertTrue(core != 0);
@@ -359,6 +516,48 @@ public class ActivitySessionTest {
         } finally {
             MainActivity.close(core);
         }
+    }
+
+    @Test public void autosaveKeepsUnexpectedBytesEvenWithIdenticalDateAndSize() throws Exception {
+        ActivityController<MainActivity> c = prepared("41cv").create().start().resume();
+        MainActivity a = c.get();
+        Path slot = a.getFilesDir().toPath().resolve("41cv.nst");
+        c.pause().resume();
+        java.nio.file.attribute.FileTime stamp = Files.getLastModifiedTime(slot);
+        byte[] other = Files.readAllBytes(slot);
+        other[0] = '!';
+        Files.write(slot, other);
+        Files.setLastModifiedTime(slot, stamp);
+        c.pause().resume();
+        java.io.File[] kept = StateBackups.list(a.getFilesDir(), "41cv");
+        assertEquals("unexpected autosave overwritten", 1, kept.length);
+        org.junit.Assert.assertArrayEquals(other, Files.readAllBytes(kept[0].toPath()));
+        c.pause();
+        assertEquals("own save backed up again", 1, StateBackups.list(a.getFilesDir(), "41cv").length);
+    }
+
+    @Test public void refusedManualStateSurvivesNextSave() throws Exception {
+        MainActivity a = prepared("41cx").create().start().resume().get();
+        Path files = a.getFilesDir().toPath(), module = Files.copy(PRINTER, files.resolve("user.mod"));
+        long h = a.registerHandle();
+        assertNull(MainActivity.moduleInstall(h, module.toString(), 1));
+        MainActivity.pause(h, true);
+        MainActivity.memoryAction(h, 5, 0, 0, "KEEP");
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(2));
+        Path manual = files.resolve("saved-states/41cx.nst");
+        byte[] original = Files.readAllBytes(manual);
+        assertNull(MainActivity.moduleRemoveChecked(h, 1));
+        Path offline = Files.move(module, files.resolve("offline.mod"));
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(3));
+        assertTrue(ShadowAlertDialog.getLatestAlertDialog().isShowing());
+        ShadowAlertDialog.getLatestAlertDialog().dismiss();
+        MainActivity.memoryAction(h, 5, 0, 0, "NEW");
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(2));
+        Files.move(offline, module);
+        java.io.File[] kept = StateBackups.list(a.getFilesDir(), "41cx");
+        assertEquals("missing refused manual save", 1, kept.length);
+        org.junit.Assert.assertArrayEquals(original, Files.readAllBytes(kept[0].toPath()));
+        assertEquals("KEEP", savedAlpha(files.resolve("faceplates/41cx-adaptive/41cx.kml"), kept[0].toPath()));
     }
 
     @Test public void recoverableSessionSurvivesFailedStartupAndPause() throws Exception {
@@ -444,12 +643,16 @@ public class ActivitySessionTest {
 
     /** A state file of the calculator in front: what it held is a backup, also when no key was pressed since it came back. */
     @Test public void openStateKeepsTheCalculatorInFront() throws Exception {
-        MainActivity activity = prepared("25", "34c").create().start().resume().get();
+        ActivityController<MainActivity> controller = prepared("25", "34c").create().start().resume();
+        MainActivity activity = controller.get();
         java.io.File files = activity.getFilesDir(), saved = new java.io.File(files, "carried.nst");
         for (int i = 0; i < 100; i++) MainActivity.tick(activity.registerHandle(), 0.02);
         assertTrue(MainActivity.state(activity.registerHandle(), saved.getPath(), true));
         activity.openState(saved);
         assertEquals("a new calculator makes no backup", 0, backups(activity, "25").length);
+        java.io.File second = new java.io.File(files, "second.nst");
+        store(activity, "22.5");
+        assertTrue(MainActivity.state(activity.registerHandle(), second.getPath(), true));
         store(activity, "12.5");
         assertTrue(MainActivity.state(activity.registerHandle(), saved.getPath(), true));
         store(activity, "77.25");
@@ -457,14 +660,15 @@ public class ActivitySessionTest {
         activity.openFromIntent(new Intent().putExtra(MODEL, "25"));   // it comes back, and no key is pressed
         assertTrue(holds(activity, "77.25"));
         for (int i = 0; i < 5; i++) {   // backups of a clock that was ahead
-            java.io.File ahead = new java.io.File(files, "25-replaced-" + i + ".nst");
-            Files.copy(saved.toPath(), ahead.toPath());
+            java.io.File ahead = StateBackups.ofOpenState(files, "25");
+            Files.copy(saved.toPath(), ahead.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             assertTrue(ahead.setLastModified(System.currentTimeMillis() + 1000L * 86400 * 365));
         }
         java.io.File aside = new java.io.File(files, "25-saved-1.nst");   // what Start fresh set aside
         Files.copy(saved.toPath(), aside.toPath());
         activity.openState(saved);
         assertTrue("the file's register", holds(activity, "12.5"));
+        controller.pause().resume();
         java.io.File[] kept = backups(activity, "25");
         assertEquals(5, kept.length);
         java.io.File made = null;
@@ -473,6 +677,12 @@ public class ActivitySessionTest {
         assertTrue("set aside before", aside.isFile());
         for (int i = 0; i < 7; i++) activity.openState(saved);
         assertTrue("the same file again pushes it out", made.isFile());
+        activity.openState(second);
+        assertTrue(holds(activity, "22.5"));
+        controller.pause().resume();
+        assertTrue("clock rollback lost the first replacement", made.isFile());
+        activity.openState(saved);
+        controller.pause().resume();
         // no state, or no room for the backup: nothing changes
         Files.write(saved.toPath(), "no state".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         activity.openState(saved);
@@ -488,6 +698,35 @@ public class ActivitySessionTest {
         activity.openState(outside);
         assertTrue("the backup", holds(activity, "77.25"));
         assertTrue(outside.delete());
+    }
+
+    @Test public void openOldestBackupWaitsForSuccessfulSaveAndKeepsSource() throws Exception {
+        ActivityController<MainActivity> controller = prepared("25").create().start().resume();
+        MainActivity a = controller.get();
+        java.io.File files = a.getFilesDir(), oldest = null;
+        for (int i = 0; i < 5; i++) {
+            store(a, (11 + i) + ".5");
+            java.io.File file = StateBackups.ofOpenState(files, "25");
+            assertTrue(MainActivity.state(a.registerHandle(), file.getPath(), true));
+            assertTrue(file.setLastModified(1600000000000L + i * 60000));
+            if (i == 0) oldest = file;
+        }
+        store(a, "77.25");
+        a.openState(oldest);
+        assertTrue(holds(a, "11.5"));
+        assertTrue("source removed while opening", oldest.isFile());
+        assertEquals(6, backups(a, "25").length);
+        Path blocked = Files.createDirectory(files.toPath().resolve("25.nst"));
+        controller.pause().resume();
+        assertEquals("no pruning on failed save", 6, backups(a, "25").length);
+        Files.delete(blocked);
+        controller.pause();
+        assertTrue(oldest.isFile());
+        assertEquals(5, backups(a, "25").length);
+        assertTrue(MainActivity.state(a.registerHandle(), blocked.toString(), false));
+        assertTrue("the new state was stored", holds(a, "11.5"));
+        assertTrue(MainActivity.state(a.registerHandle(), StateBackups.list(files, "25")[0].getPath(), false));
+        assertTrue("previous work", holds(a, "77.25"));
     }
 
     /** A DM41 dump or a V41 configuration takes the place of what the HP-41 holds: that is a backup too. */

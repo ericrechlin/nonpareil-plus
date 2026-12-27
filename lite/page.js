@@ -259,7 +259,7 @@ function saveNote(change) {
     request.onupgradeneeded = () => request.result.createObjectStore("saves");
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
-      const database = request.result, transaction = database.transaction("saves", "readwrite");
+      const database = request.result, transaction = database.transaction("saves", "readwrite", {durability: "strict"});
       const store = transaction.objectStore("saves"), read = store.get(stateKey);
       read.onsuccess = () => {
         const note = change(read.result);
@@ -289,6 +289,86 @@ function addAside(note, session) {
   return {...note, stored: true, aside: session, ...(note?.aside ? {earlier: [...(note.earlier || []), note.aside]} : {})};
 }
 
+/* The calculators that were set aside, as {session, id, at}; a text alone has no id yet. What is opened from here keeps
+   its id in the stored session, so that an old copy of the calculator in front is known, also after it was used. */
+let asideId, asideShown = [];
+const newId = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), word => word.toString(36)).join("-");
+const asides = note => [note?.aside, note?.swap, ...(note?.earlier || [])].filter(Boolean)
+  .map(entry => typeof entry === "string" ? {session: entry} : entry);
+function sessionPart(text, name) {
+  try { return JSON.parse(text)[name]; } catch { return undefined; }
+}
+function showAsides(note) {
+  asideShown = asides(note).filter(entry => !(entry.id && entry.id === asideId));
+  $("aside-row").hidden = !asideShown.length;
+  $("aside-list").replaceChildren(...asideShown.map((entry, index) => new Option((index + 1) + ". " + (entry.at ?
+    new Date(entry.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"}) : "Earlier"), index)));
+}
+
+/* What is stored: the session of version 1.0's name and the packed one. Without an answer from the browser it throws, and
+   nothing is written. */
+const storedNow = () => [localStorage.getItem(stateKey), hp75 ? localStorage.getItem(packedKey) : null];
+/* The one place that decides whether a stored calculator may be replaced: only when it is still what the caller knows. */
+function mayReplace(known) {
+  const [plain, packed] = storedNow();
+  return Array.isArray(known) ? plain === known[0] && packed === known[1] : (packed ?? plain) === known;
+}
+
+/* A calculator that was set aside and the one that is stored change places. First the note gets what is stored now, whoever
+   stored it; it is read while no other window can change the note. Only when that is on the disk, and the same is still
+   stored, the other one is written. The note loses an entry only together with getting a later save of the same. */
+async function openAside() {
+  const wanted = asideShown[$("aside-list").value];
+  if (!wanted || !await confirmChoice("Set-Aside Calculator", "Open the calculator that was set aside? The one you " +
+      "have now is set aside in its place.", "Open")) return;
+  if (programs && !programs.hidden && !await allowDiscard()) return;
+  dirty ||= sessionUsed;
+  save();
+  if (dirty || storageWarned) {
+    settingsMessage("The calculator you have now is not saved, so it stays. Use Save State As first, then New Calculator.");
+    return;
+  }
+  const failed = "The browser could not open the calculator that was set aside. Nothing was changed.";
+  let opened;
+  try { opened = JSON.parse(wanted.session); } catch { /* damaged */ }
+  if (!opened?.state && !opened?.packed) {
+    downloadStored("-set-aside", wanted.session);
+    settingsMessage("The calculator that was set aside is damaged. It is saved as a file and stays set aside.");
+    return;
+  }
+  const id = wanted.id || newId();
+  let known;
+  const before = await noteInTime(note => {
+    const all = asides(note), entry = all.find(entry => entry.id === wanted.id && entry.session === wanted.session);
+    if (!entry) throw new Error("Another window opened it.");
+    entry.id = id;
+    const now = storedNow(), [plain, packed] = now, front = packed ?? plain;
+    const old = front && sessionPart(front, "asideId");
+    if (old === id) throw new Error("It is the one that is stored.");
+    const kept = all.filter(entry => !old || entry.id !== old);
+    // Version 1.0 was used since the packed session was saved: nobody has seen that one here.
+    const unseen = packed !== null && plain !== null && hp75Mark(plain) !== sessionPart(packed, "older") ? plain : null;
+    for (const session of [front, unseen])
+      if (session && !kept.some(entry => entry.session === session))
+        kept.push({session, at: Date.now(), id: newId()});
+    known = now;
+    return {stored: true, earlier: kept};
+  });
+  try {
+    if (!before || !known) throw new Error("The note was not written.");
+    const session = {...opened, asideId: id};
+    const text = hp75 ? asciiJson({...session, older: hp75Mark(known[0])}) : JSON.stringify(session);
+    if (!mayReplace(known)) throw new Error("Another window saved this file.");
+    localStorage.setItem(hp75 ? packedKey : stateKey, text);
+  } catch {
+    showAsides(await noteInTime(note => note) || before);
+    settingsMessage(failed);
+    return;
+  }
+  heldBack = true;   // this page writes nothing more
+  location.reload();
+}
+
 /* Before the calculator is shown. False: the page loads again. It does so by itself once in ten minutes;
    after that the user decides. */
 async function findSession() {
@@ -298,6 +378,7 @@ async function findSession() {
     const note = await noteInTime(note => note?.stored ? {...note, reloaded: now, startNew: false} : note);
     if (!note?.stored || note.startNew) {
       if (note) await noteInTime(setAside);
+      showAsides(note);
       return true;
     }
     if (Math.abs(now - note.reloaded) < 600000 && await confirmChoice("Saved Calculator",
@@ -308,12 +389,16 @@ async function findSession() {
   }
   const note = await noteInTime(note => ({stored: true, ...setAside(note)}));
   noted = Boolean(note);
+  asideId = saved?.asideId;
+  showAsides(note);
   if (note?.startNew && (saved?.state || saved?.packed) && await confirmChoice("Saved Calculator",
       "Your saved calculator can be read again. Save it as a file and start a new one, or open it.",
       "Save It as a File", "Open It")) {
     downloadStored("-before");
-    await noteInTime(note => addAside(note, storageBase));
-    saved = null;
+    const before = await noteInTime(note => addAside(note, storageBase));
+    if (!before) return true;   // not set aside: it is opened
+    saved = asideId = undefined;
+    showAsides(addAside(before, storageBase));
   }
   return true;
 }
@@ -328,9 +413,8 @@ function save() {
     let paper;
     if (printer && engine._lite_paper(1) && engine.FS.analyzePath("/paper").exists)
       paper = base64(engine.FS.readFile("/paper"));
-    const session = {...preferences, modules, paper};
-    if (localStorage.getItem(storageKey) !== storageBase ||
-        (hp75 && storageKey === stateKey && localStorage.getItem(packedKey) !== null)) {
+    const session = {...preferences, modules, paper, asideId};
+    if (!mayReplace(storageBase)) {
       if (!storageWarned) {
         storageWarned = true;
         const text = "Another window saved this file. Use Settings → Save State As to keep this session.";
@@ -1020,7 +1104,7 @@ async function offerHeldBack(reason) {
 async function resetSession() {
   if (!await confirmChoice("New Calculator", "This clears this file’s state, programs, modules and settings.", "Start Fresh")) return;
   // First: a note without a session would ask about one. What was set aside stays.
-  await noteInTime(setAside);
+  const note = await noteInTime(setAside);
   noted = false;
   if (!openCore(false)) {
     settingsMessage(message() || "Could not start a new calculator.");
@@ -1039,6 +1123,8 @@ async function resetSession() {
     storageBase = openedSession = null;
     storageKey = stateKey;
     storageWarned = heldBack = false;
+    asideId = undefined;
+    if (note) showAsides(note);
     notice("");
     settingsMessage("New calculator started.");
   } catch {
@@ -1050,6 +1136,7 @@ async function resetSession() {
   fit();
 }
 $("reset").addEventListener("click", resetSession);
+$("aside-open").addEventListener("click", openAside);
 
 function fileName(path) {
   return path.split(/[\\/]/).pop();
@@ -1139,6 +1226,7 @@ $("state-open").addEventListener("click", async () => {
     if (programs && !programs.hidden && !await allowDiscard()) return;
     const opened = await restoreState(new Uint8Array(await file.arrayBuffer()), [], true);
     if (!opened) return;
+    asideId = undefined;   // a copy of the one before it is offered again
     if (programs && !programs.hidden) refreshProgramEditor();
     applyPreferences();
     if (is41) refreshPorts();

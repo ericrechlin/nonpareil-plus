@@ -928,8 +928,10 @@ function sessionBase(id) {
 function sessionNotKept(id) {
   if (checkpointWarning.has(id)) return;
   checkpointWarning.add(id);
+  if (id === '75c' && hp75Refused) return note(HP75_NO_SAVE);
   note((readPreference(SESSION_KEY + id) !== sessionBase(id) ? 'Another tab saved this calculator, so this tab does not. ' :
-    'The browser could not keep this session. ') + 'Use Save state as to keep a copy.');
+    'The browser could not keep this session. ') + 'Use Save state as to keep a copy.' +
+    (id === '75c' ? ' Download any changed discs too.' : ''));
 }
 
 /* A state as it is stored: with the files of the modules the user gave. */
@@ -1024,8 +1026,9 @@ function keepSession(id, state) {
   const previous = sessionBase(id);
   if (readPreference(key) !== previous) return sessionNotKept(id);
   try {
-    const value = sessionValue(state, id === '75c');
-    if (!writePreference(key, value)) return sessionNotKept(id);
+    let value = sessionValue(state, id === '75c');
+    if (id === '75c') value = keepHp75Pair(key, previous, value);
+    else if (!writePreference(key, value)) return sessionNotKept(id);
     storedSessions.set(id, value);
     unsavedSessions.delete(id);
     return true;
@@ -1091,9 +1094,12 @@ function sessionState(saved) {
 
 /* What a calculator held before a state file opened it, for Open state: the newest five of each
  * calculator, as the stored session was. In IndexedDB, because five of an HP-75 would leave no
- * room for the sessions. keptStates lists the times of the current calculator's, newest first. */
-const KEPT_STATES = 5;
-let keptStates = {model: '', times: []};
+ * room for the sessions. A copy's key is [calculator, number], and [calculator, number, time] when the number is not its
+ * time: each copy has a higher number than the one before it, also when the clock was set back. One that is opened gets the
+ * highest. The numbers alone decide what goes, so that every tab knows what another one has just kept or opened.
+ * keptStates lists the keys of the current calculator's, newest first. */
+const KEPT_STATES = 5, KEPT_AT_LEAST = 864e5;
+let keptStates = {model: '', keys: []};
 async function keptStateStore(mode, act) {
   const db = await new Promise((resolve, reject) => {
     const request = indexedDB.open('nonpareil-kept-states', 1);
@@ -1111,15 +1117,44 @@ async function keptStateStore(mode, act) {
   } finally { db.close(); }
 }
 const keptStateRange = id => IDBKeyRange.bound([id, 0], [id, Infinity]);
+/* Writes what act returns for the key it gets, the newest one: read and taken in this transaction. */
+function putNewest(store, id, time, act) {
+  const newest = store.openKeyCursor(keptStateRange(id), 'prev');
+  newest.onsuccess = () => {
+    const number = Math.max(Date.now(), (newest.result?.key[1] || 0) + 1), key = number === time ? [id, number] : [id, number, time];
+    try { store.put(act(key), key); } catch (error) { store.transaction.abort(); }
+  };
+  return newest;
+}
+/* The copy to open. When the new number cannot be written it is only read, and this page removes no copy of that
+ * calculator any more. */
+const keptUnmarked = new Set();
+async function openKeptState(key) {
+  try {
+    let held;
+    await keptStateStore('readwrite', store => {
+      const read = store.get(key);
+      read.onsuccess = () => {
+        held = read.result;
+        if (held) putNewest(store, key[0], key[2] ?? key[1], () => { store.delete(key); return held; });
+      };
+      return read;
+    });
+    return held;
+  } catch (error) {
+    keptUnmarked.add(key[0]);
+    return keptStateStore('readonly', store => store.get(key));
+  }
+}
 /* The key of the new copy, or null when the calculator held nothing. */
 async function keepReplacedState(id, held = readPreference(SESSION_KEY + id)) {
   if (!held) return null;
-  const key = [id, Date.now()];
+  let key;
   try {
     const value = JSON.parse(held);
     if (value.packed) held = JSON.stringify({state: sessionBase64(storedState(value)), modules: value.modules});
   } catch (error) { /* damaged: kept as it is */ }
-  await keptStateStore('readwrite', store => store.put(held, key));
+  await keptStateStore('readwrite', store => putNewest(store, id, Date.now(), newest => { key = newest; return held; }));
   return key;
 }
 function dropKeptState(key) {
@@ -1154,19 +1189,22 @@ async function importOverFront(generation, replaces, run) {
   if (ok) listKeptStates(currentModel, copy);
   return ok;
 }
-/* The copy just made is never one of those that go, also when the clock was set back. */
+/* Only a new copy (made) makes older ones go: those over the five that are also a day of numbers behind it. */
 async function listKeptStates(id, made = null) {
-  let times = [];
+  let keys = [];
   try {
-    const keys = await keptStateStore('readonly', store => store.getAllKeys(keptStateRange(id)));
-    times = keys.map(key => key[1]).reverse();
-    const old = times.filter(time => time !== made?.[1]).slice(KEPT_STATES - (made ? 1 : 0));
-    if (old.length) {
-      await keptStateStore('readwrite', store => old.map(time => store.delete([id, time])).pop());
-      times = times.filter(time => !old.includes(time));
-    }
+    await keptStateStore(made ? 'readwrite' : 'readonly', store => {
+      const all = store.getAllKeys(keptStateRange(id));
+      all.onsuccess = () => {
+        keys = all.result.reverse();
+        const old = made && !keptUnmarked.has(id) ? keys.slice(KEPT_STATES).filter(key => key[1] < keys[0][1] - KEPT_AT_LEAST) : [];
+        for (const key of old) store.delete(key);
+        keys = keys.filter(key => !old.includes(key));
+      };
+      return all;
+    });
   } catch (error) { /* no storage: nothing to offer */ }
-  if (currentModel === id) keptStates = {model: id, times};
+  if (currentModel === id) keptStates = {model: id, keys};
 }
 
 /* A stored session as a file: its state, and all of it when that is damaged or has modules with it. */
@@ -1213,6 +1251,13 @@ function dropSession(id) {
   if (readPreference(SESSION_KEY + id) === sessionBase(id)) {
     removePreference(SESSION_KEY + id);
     storedSessions.delete(id);
+    // An explicit Factory reset replaces the calculator only. The disc
+    // recovery file remains available even after the session key is gone.
+    if (id === '75c' && hp75RecoveryBlocked && !readPreference(SESSION_KEY + id)) {
+      hp75RecoveryBlocked = false;
+      hp75Changes = hp75Changes.then(() => applyHp75Hpil()).then(refreshHp75Hpil)
+        .catch(error => note('HP-75 HP-IL: ' + error.message));
+    }
   }
   blockedSessions.delete(id);
   unsavedSessions.delete(id);
@@ -1295,8 +1340,14 @@ function checkpointUsed() {
       !cCall('session_changed')) return keepOtherSessions();
   checkpointSession();
 }
-function leavingHp75() {
-  checkpointSession();
+function leavingHp75(event) {
+  checkpointUsed();
+  // A refused drive or a newer session in another tab can stop a save
+  // before it even reaches storage. The failed session still needs a warning.
+  if (unsavedSessions.has('75c')) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
   savedFrame = lastFrame;
 }
 window.addEventListener('pagehide', () => {
@@ -1353,7 +1404,7 @@ function keeperFollow(id) {
     if (lock) return keeper === state ? hold() : null;
     if (keeper !== state) return null;
     state.companion = true;
-    note(cCall('has_printer')
+    note(id === '75c' && hp75Refused ? HP75_NO_SAVE : cCall('has_printer')
       ? `${modelName(id)} is also open in another tab, which keeps its printed paper. This tab's paper stays in this tab.`
       : `${modelName(id)} is also open in another tab.`);
     state.abort = new AbortController();
@@ -1515,8 +1566,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) keepP
 /* The HP-75C's HP-IL devices (doc/native/hp75.md), in loop order: the drives HDRIVE1
  * and HDRIVE2, the printer (on the paper) and DOSLINK. The page keeps each drive's
  * image by name in IndexedDB ('nonpareil-hp75', store 'files', HDRIVE1.DAT the first
- * drive's from the start); the HP-75 uses copies in /hp75, read back before any
- * calculator opens and written as soon as the HP-75 pauses its writing and when the
+ * drive's from the start); the HP-75 uses copies in /hp75, read back before the
+ * first HP-75 opens and written as soon as the HP-75 pauses its writing and when the
  * page is hidden or closed. DOSLINK's input is kept too; its output lives in the session, to download.
  * The choices are kept in localStorage. */
 const HP75_DIR = '/hp75', HP75_DOS_IN = HP75_DIR + '/doslink/EMU_IN.DAT', HP75_DOS_OUT = HP75_DIR + '/doslink/EMU_OUT.DAT';
@@ -1524,17 +1575,18 @@ const HP75_HPIL_KEY = 'nonpareil-hp75-hpil', HP75_DOS_IN_KEY = '#doslink-in';
 const HP75_DISC = 1, HP75_PRINTER = 2, HP75_DOSLINK = 4, HP75_DISC2 = 8;
 let hp75Hpil = { devices: HP75_DISC | HP75_PRINTER, readOnly: [false, false], disc: ['HDRIVE1.DAT', ''], dosIn: '' };
 let hp75Refused = 0;        /* the drives another tab holds */
+const HP75_NO_SAVE = 'Another tab is using a drive. That drive is off here and this HP-75 is not saved. Use Save state as and download any changed discs.';
 /* One tab at a time writes a stored image, the one holding the Web Lock
  * 'nonpareil-hp75-file-<name>' while the image is in one of its drives. An HP-75
  * in another tab gets no drive for it, so it can never replace that tab's image. */
-let hp75DiscOwned = true;
 /* Keep the last saved stamp with the claim. A new claimant always reads
  * from storage, even if /hp75 still has a copy from an earlier mount. */
 const hp75Held = new Map();
 function claimHp75Disc(name = 'HDRIVE1.DAT') {
   const locks = globalThis.navigator?.locks;
   if (hp75Held.has(name)) return Promise.resolve(true);
-  const hold = release => hp75Held.set(name, { release, stamp: null, sent: '', seen: '', seenAt: 0, changedAt: 0, retryAt: 0 });
+  const hold = release => hp75Held.set(name, { release, stamp: null, sent: '', seen: '', seenAt: 0, changedAt: 0, retryAt: 0,
+    pending: new Set() });
   if (!locks) {
     hold(() => {});
     hp75Held.get(name).compare = true;
@@ -1558,26 +1610,181 @@ function releaseHp75Disc(name) {
   hp75Held.delete(name);
   if (held) held.release();
 }
+
+/* The browser can drop an IndexedDB commit at close. Keep the sectors needed to
+ * reach this exact checkpoint from the last confirmed image OR an outstanding
+ * write (including a sector subsequently put back the way it was). */
+const HP75_CLOSE = 'nonpareil.hp75.close.';
+let hp75OwnCopy = '', hp75Draft = '', hp75RecoveryBlocked = false;
+const hp75Unrecovered = new Map();
+function hp75Digest(data) {
+  if (data === undefined) return null; // no file, distinct from a zero-length file
+  if (!(data instanceof Uint8Array) || data.length > 65536 * 256) throw new Error('Invalid HP-75 image');
+  const ptr = M._malloc(data.length || 1);
+  if (!ptr) throw new Error('No memory for HP-75 image');
+  try {
+    M.HEAPU8.set(data, ptr);
+    return text('hp75_digest', ptr, data.length);
+  } finally { M._free(ptr); }
+}
+function hp75SectorDiffers(base, data, at, end) {
+  if (!base || end > base.length) return true;
+  for (let i = at; i < end; i++) if (base[i] !== data[i]) return true;
+  return false;
+}
+function hp75DiscChanges() {
+  const changes = [];
+  for (const [name, held] of hp75Held) {
+    if (held.stamp === null) continue;
+    const stamp = hp75Stamp(hp75ImagePath(name));
+    if (held.unread && held.stamp === stamp) continue;
+    if (held.conflict || held.unread) throw new Error('HP-75 image unavailable');
+    if (!stamp && !held.base) continue;
+    const data = M.FS.readFile(hp75ImagePath(name)), bases = [held.base, ...held.pending];
+    const sectors = [];
+    for (let at = 0; at < data.length; at += 256) {
+      const end = Math.min(at + 256, data.length);
+      if (!bases.some(base => hp75SectorDiffers(base, data, at, end))) continue;
+      // 16K encoded sectors alone exceed the browsers' 5 MiB localStorage limit.
+      if (sectors.length === 16384) throw new Error('Disc changes too large');
+      sectors.push([at, sessionBase64(data.subarray(at, end))]);
+    }
+    if (sectors.length || bases.some(base => base?.length !== data.length))
+      changes.push({name, size: data.length, bases: bases.map(hp75Digest), result: hp75Digest(data), sectors});
+  }
+  return changes;
+}
+
+/* Publish only after one synchronous write holds BOTH halves. An older page can
+ * replace its session key but cannot erase the private recovery file. Only the
+ * page that made a copy may supersede it with another checkpoint. */
+function keepHp75Pair(key, previous, session) {
+  // A retry after a model switch still needs the drives. The printer lock
+  // now belongs to a different calculator and says nothing about them.
+  if (hp75RecoveryBlocked || hp75Refused) throw new Error('Disc unavailable');
+  let copy = '';
+  const changes = hp75DiscChanges();
+  if (changes.length) {
+    // A failed publication must not fill the remaining space with a new file on every retry.
+    const discClose = hp75Draft ||= crypto.getRandomValues(new Uint32Array(4)).join('-');
+    copy = HP75_CLOSE + discClose;
+    session = asciiJson({...JSON.parse(session), discClose, discSum: textSum(JSON.stringify(changes))});
+    localStorage.setItem(copy, JSON.stringify({session, changes}));
+  }
+  if (localStorage.getItem(key) !== previous) throw new Error('Session changed');
+  localStorage.setItem(key, session);
+  if (hp75OwnCopy) removePreference(hp75OwnCopy);
+  if (hp75Draft && !copy) removePreference(HP75_CLOSE + hp75Draft);
+  hp75Draft = '';
+  hp75OwnCopy = copy;
+  return session;
+}
+
+function hp75Replay(change, image) {
+  const {size, bases, result, sectors} = change, current = hp75Digest(image);
+  if (current !== null && current === result) return image;
+  const invalid = () => { throw new Error('HP-75 disc or recovery copy changed'); };
+  if (!Array.isArray(bases) || !bases.includes(current) || !Number.isInteger(size) ||
+      size < 0 || size > 65536 * 256 || !Array.isArray(sectors)) invalid();
+  const data = new Uint8Array(size);
+  if (image) data.set(image.subarray(0, size));
+  let next = 0;
+  for (const [at, encoded] of sectors) {
+    if (!Number.isInteger(at) || at < next || at >= size || at % 256 || typeof encoded !== 'string' ||
+        encoded.length > 344) invalid();
+    const bytes = sessionBytes(encoded);
+    if (bytes.length !== Math.min(256, size - at)) invalid();
+    data.set(bytes, at);
+    next = at + 256;
+  }
+  if (hp75Digest(data) !== result) invalid();
+  return data;
+}
+
+/* Run before attaching either drive. Compare and patch both images in the same
+ * transaction. A close after commit but before cleanup replays as a no-op. */
+async function recoverHp75Discs() {
+  const key = SESSION_KEY + '75c', saved = sessionBase('75c');
+  let copy;
+  try {
+    for (const k of Object.keys(localStorage))
+      if (k.startsWith(HP75_CLOSE)) hp75Unrecovered.set(k, localStorage.getItem(k));
+    if (!hp75Unrecovered.size) return;
+    copy = HP75_CLOSE + JSON.parse(saved)?.discClose;
+  } catch (error) { return; } // loadSession handles an unreadable calculator
+  if (!hp75Unrecovered.has(copy)) return;
+  const claims = [];
+  try {
+    const {session, changes} = JSON.parse(hp75Unrecovered.get(copy));
+    if (session !== saved || !Array.isArray(changes) || !changes.length ||
+        JSON.parse(session).discSum !== textSum(JSON.stringify(changes)))
+      throw new Error('Invalid disc recovery copy');
+    for (const {name} of changes) {
+      if (typeof name !== 'string' || !/^[a-zA-Z0-9._-]{1,62}$/.test(name) || claims.includes(name) ||
+          !await claimHp75Disc(name)) throw new Error('Disc unavailable');
+      claims.push(name);
+    }
+    let reads;
+    await hp75Store('readwrite', store => {
+      reads = claims.map(name => hp75ReadImage(store, name));
+      return reads[reads.length - 1].queued;
+    }, store => {
+      if (localStorage.getItem(key) !== session) throw new Error('Session changed');
+      changes.forEach((change, i) => {
+        const image = reads[i].finish(), data = hp75Replay(change, image);
+        if (image !== data) store.put(data, change.name);
+      });
+    });
+    removePreference(copy);
+    hp75Unrecovered.delete(copy);
+  } catch (error) {
+    hp75RecoveryBlocked = true;
+    for (const name of claims) releaseHp75Disc(name);
+  }
+}
+
+function reportHp75Recovery() {
+  if (!hp75Unrecovered.size || $('confirm-dialog').open) return;
+  const message = hp75RecoveryBlocked ?
+    'A disc changed, is in use or could not be restored. Both drives are off and this calculator is not being saved. Close other tabs and reload to retry.' :
+    'The saved calculator changed. Its earlier disc changes were kept separately and were not applied.';
+  confirmAction('HP-75 disc changes kept separately', message,
+    [{id: 'hp75-save-recovery', label: 'Save recovery file', value: true}], 'Not now').then(save => {
+      if (!save) return;
+      const files = [...hp75Unrecovered.values()];
+      download('hp75-recovery.json', new TextEncoder().encode(files.length === 1 ? files[0] : JSON.stringify(files)), 'application/json');
+    });
+}
+
 const hp75Store = openDatabase('nonpareil-hp75', 'files');
 // A closing tab without Web Locks can submit a whole write, but cannot wait
 // for a read. Fold those copies into the image under the same transaction as
 // a normal save. Accept only the mounted bytes or this tab's preceding write.
-function hp75ImageStore(name, change = null) {
+function hp75ReadImage(store, name) {
   const range = IDBKeyRange.bound([name], [name, []]);
-  let current;
-  return hp75Store('readwrite', store => {
-    current = store.get(name);
-    return store.getAll(range);
-  }, (store, pending) => {
+  const current = store.get(name), queued = store.getAll(range);
+  function finish(pending = queued.result) {
     let bytes = current.result;
     for (const entry of pending) {
       if (sameHp75Image(bytes, entry.base) || entry.after && sameHp75Image(bytes, entry.after))
         bytes = entry.bytes;
     }
     if (pending.length) store.delete(range);
-    if (change && sameHp75Image(bytes, change.base)) bytes = change.bytes;
     if (bytes !== current.result) store.put(bytes, name);
     return bytes;
+  }
+  return {queued, finish};
+}
+function hp75ImageStore(name, change = null) {
+  let read;
+  return hp75Store('readwrite', store => {
+    read = hp75ReadImage(store, name);
+    return read.queued;
+  }, (store, pending) => {
+    const bytes = read.finish(pending);
+    if (!change || !sameHp75Image(bytes, change.base)) return bytes;
+    store.put(change.bytes, name);
+    return change.bytes;
   });
 }
 const hp75StoreGet = key => key === HP75_DOS_IN_KEY ? hp75Store('readonly', s => s.get(key)) : hp75ImageStore(key);
@@ -1615,7 +1822,7 @@ async function hp75Fetch(name) {
     return;
   }
   const held = hp75Held.get(name);
-  if (held?.compare) held.base = bytes;
+  if (held) held.base = bytes;
   if (bytes) M.FS.writeFile(path, bytes);
   else if (hp75Stamp(path)) M.FS.unlink(path);
 }
@@ -1626,13 +1833,14 @@ async function applyHp75Hpil(emptied) {
   try { M.FS.mkdir(HP75_DIR); } catch (e) { /* exists */ }
   try { M.FS.mkdir(HP75_DIR + '/doslink'); } catch (e) { /* exists */ }
   const bits = [HP75_DISC, HP75_DISC2];
-  let devices = h.devices;
+  let devices = hp75RecoveryBlocked ? h.devices & ~(HP75_DISC | HP75_DISC2) : h.devices;
   hp75Refused = 0;
   const wanted = new Set();
   for (let i = 0; i < 2; i++) {
     const name = h.disc[i];
     if (!(devices & bits[i]) || !name) continue;
-    const mounted = hp75Held.has(name);
+    // Keep the lock from replay through mounting. Its claim still needs the bytes.
+    const mounted = hp75Held.has(name) && hp75Held.get(name).stamp !== null;
     if (!h.readOnly[i]) {
       if (!await claimHp75Disc(name)) { hp75Refused |= bits[i]; devices &= ~bits[i]; continue; }
       wanted.add(name);
@@ -1642,7 +1850,7 @@ async function applyHp75Hpil(emptied) {
       if (!h.readOnly[i]) hp75Held.get(name).stamp = hp75Stamp(hp75ImagePath(name));
     }
   }
-  hp75DiscOwned = !(hp75Refused & HP75_DISC);
+  if (hp75Refused) note(HP75_NO_SAVE);
   const ro = (h.readOnly[0] ? 1 : 0) | (h.readOnly[1] ? 2 : 0);
   const disc = h.disc.map((name, i) => devices & bits[i] && name ? hp75ImagePath(name) : '');
   const set = (one, two) => withStr(one, d1 => withStr(two, d2 =>
@@ -1654,13 +1862,16 @@ async function applyHp75Hpil(emptied) {
   /* Disconnect the previous writer before taking its last snapshot. */
   for (const [name, held] of hp75Held) {
     held.leaving = !wanted.has(name);
-    if (held.leaving) await keepHp75Disc(name);
+    if (held.leaving && held.stamp === null) releaseHp75Disc(name);
+    else if (held.leaving) await keepHp75Disc(name);
   }
 }
 function saveHp75Hpil() {
   try { localStorage.setItem(HP75_HPIL_KEY, JSON.stringify(hp75Hpil)); } catch (e) { /* private mode */ }
 }
+let hp75Ready;
 async function restoreHp75Disc() {
+  await recoverHp75Discs();
   try {
     const saved = JSON.parse(localStorage.getItem(HP75_HPIL_KEY) || 'null');
     if (saved && Array.isArray(saved.disc) && saved.disc.length === 2) hp75Hpil = Object.assign(hp75Hpil, saved);
@@ -1681,8 +1892,10 @@ async function storeHp75Disc(name, held, stamp, closing) {
   if (held.unread || held.conflict) return false;
   held.sent = stamp;
   held.changedAt = 0;
+  let bytes;
   try {
-    const bytes = M.FS.readFile(hp75ImagePath(name));
+    bytes = M.FS.readFile(hp75ImagePath(name));
+    held.pending.add(bytes);
     if (held.compare) {
       const change = {base: held.base, bytes, after: held.writing};
       held.writing = bytes;
@@ -1692,6 +1905,7 @@ async function storeHp75Disc(name, held, stamp, closing) {
         await hp75Store('readwrite', store => store.add(change, [name, held.order]));
         saved = await hp75ImageStore(name);
       } else saved = await hp75ImageStore(name, change);
+      if (sameHp75Image(saved, bytes)) held.base = bytes;
       if (held.sent !== stamp) return false; // a later closing copy was already submitted
       held.writing = null;
       if (!sameHp75Image(saved, bytes)) {
@@ -1699,8 +1913,10 @@ async function storeHp75Disc(name, held, stamp, closing) {
         note('Another tab saved ' + name + '. Download this tab’s image to keep its changes.');
         return false;
       }
+    } else {
+      await hp75StorePut(name, bytes);
       held.base = bytes;
-    } else await hp75StorePut(name, bytes);
+    }
     held.stamp = stamp;
     return true;
   } catch (e) {
@@ -1715,7 +1931,7 @@ async function storeHp75Disc(name, held, stamp, closing) {
     held.retryAt = performance.now() + KEEP_BUSY_MS;
     note('The HP-75 disc ' + name + ' stays in this session; the browser would not store it.');
     return false; // keep the dirty stamp and claim for the next retry
-  }
+  } finally { held.pending.delete(bytes); }
 }
 /* Store later edits too and release only after IndexedDB commits the last one. */
 async function flushHp75Disc(name, held, closing) {
@@ -2149,6 +2365,13 @@ async function stageAndOpen(id, skin, options) {
     }
     if (generation !== modelGeneration) return false;
 
+    // A tab opened on another model may predate the HP-75's closing copy.
+    // Read its session and claim its drives together, once, at first use.
+    if (id === '75c') {
+      await (hp75Ready ||= restoreHp75Disc());
+      if (generation !== modelGeneration) return false;
+    }
+
     /* Abort on a failed save: destroying the old calculator without
      * persisting it would silently discard the session. */
     if (!saveCurrentModelState(id)) {
@@ -2209,7 +2432,7 @@ async function stageAndOpen(id, skin, options) {
     currentModel = id;
     if (given) unsavedSessions.set(id, given);
     savedFrame = -1;
-    if (id === '75c') window.addEventListener('beforeunload', leavingHp75);
+    if (id === '75c' || unsavedSessions.has('75c')) window.addEventListener('beforeunload', leavingHp75);
     else window.removeEventListener('beforeunload', leavingHp75);
     faceRecovered();
     orientationReady = '';
@@ -2217,8 +2440,7 @@ async function stageAndOpen(id, skin, options) {
     keeperFollow(id);
     paperKeptAs('', -1);
     resumePaper(id);
-    if (!hp75DiscOwned && /^75/.test(id))
-      note('The HP-IL drive\'s disc is in use in another tab, so this HP-75 has no drive HDRIVE1.');
+    if (id === '75c' && hp75Refused) note(HP75_NO_SAVE);
     restoreInsertedCard(null, hasState && cCall('card_flags') ? given || M.FS.readFile(statePath(id)) : null);
     faviconPending = true;   /* showActiveCard paints the first frame */
     applyCompact();
@@ -2254,7 +2476,9 @@ async function stageAndOpen(id, skin, options) {
     startLoop();
     replaceModelHash(id);
     if (hasState) showStateNotice('Saved state restored');
-    askBlockedSession(id);
+    askBlockedSession(id).then(() => {
+      if (id === '75c' && currentModel === id) reportHp75Recovery();
+    });
     listKeptStates(id, options.backup);
     return true;
   } catch (error) {
@@ -6156,7 +6380,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505712; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505713; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify
@@ -6270,7 +6494,6 @@ async function boot() {
   ensureStage();
   await loadManifest();
   await restoreCardLibraries();
-  await restoreHp75Disc();
   const fragment = location.hash;
   const saved = fragment ? null : readPreference('nonpareil.model');
   await restoreLoadedSkins();
@@ -7178,7 +7401,8 @@ async function refreshHp75Hpil() {
         Object.assign(new Option(m.replace(/^\*/, ''), String(k)), { selected: m.startsWith('*') })));
     const bit = n === 1 ? HP75_DISC : HP75_DISC2;
     let about = '';
-    if (hp75Refused & bit) about = 'In use by another tab: this HP-75 has no HDRIVE' + n + '.';
+    if (hp75RecoveryBlocked) about = 'Disc recovery is pending. Reload to retry.';
+    else if (hp75Refused & bit) about = 'In use by another tab: this HP-75 has no HDRIVE' + n + '.';
     else if (!(h.devices & bit)) about = 'Off the loop.';
     else if (!name) about = 'No image: the HP-75 finds no medium.';
     else {
@@ -7200,6 +7424,7 @@ async function refreshHp75Hpil() {
 /* Serialize changes while the previous drive is mounting or saving. */
 let hp75Changes = Promise.resolve();
 function changeHp75Hpil(change, done, emptied) {
+  if (hp75RecoveryBlocked) { reportHp75Recovery(); return; }
   hp75Changes = hp75Changes.then(async () => {
     if (await change(hp75Hpil) === false) return;
     saveHp75Hpil();
@@ -7237,7 +7462,7 @@ function replaceHp75Disc(i, name, medium, bytes, done, expected = undefined) {
       }
       if (h.disc[i] !== name && !hp75CanReplace(h.disc[i])) return false;
       if (mounted && !hp75CanReplace(name)) return false;
-      if (held.compare && !mounted) held.base = current;
+      if (!mounted) held.base = current;
       if (bytes) {
         M.FS.writeFile(path, bytes);
       } else {
@@ -8556,17 +8781,18 @@ let stateRestoreSerial = 0;
 $('state-restore').onclick = async () => {
   const generation = modelGeneration;
   let kept = null;
-  if (keptStates.model === currentModel && keptStates.times.length) {
+  if (keptStates.model === currentModel && keptStates.keys.length) {
+    await listKeptStates(currentModel);   // another tab can have opened or kept one
+    if (generation !== modelGeneration) return;
     kept = await confirmAction('Open state', '', [{id: 'open-state-file', label: 'Choose a file…', value: 0},
-      ...keptStates.times.map(time => ({id: 'open-state-' + time, value: time,
-        label: 'Backup, ' + new Date(time).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}))]);
+      ...keptStates.keys.map(key => ({id: 'open-state-' + key[1], value: key,
+        label: 'Backup, ' + new Date(key[2] ?? key[1]).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}))]);
     if (kept === null || generation !== modelGeneration) return;
   }
   let file = null;
   if (kept) {
-    const model = currentModel;
     try {
-      const saved = await keptStateStore('readonly', store => store.get([model, kept]));
+      const saved = await openKeptState(kept);
       if (generation !== modelGeneration) return;
       file = {name: 'the backup', data: sessionState(saved)};
     } catch (error) {
@@ -9165,7 +9391,7 @@ let selectedCard = null;
 let activeCard = null;
 const cardKeys = ['A', 'B', 'C', 'D', 'E'];
 /* Separate database: card persistence never changes calculator state stores. */
-let cardStoreQueue = Promise.resolve();
+let cardStoreQueue = Promise.resolve(true);
 function cardDatabase() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('nonpareil-card-libraries', 1);
@@ -9202,14 +9428,22 @@ function mergeManifestLabels(files, edits) {
 }
 function persistCardLibraries(libraries, editedCard = null) {
   let changes;
+  const failed = error => {
+    // Keep the staged files and selection, so even a failed snapshot can be exported.
+    const advice = libraries.some(lib => lib.storageKey?.startsWith('pac:')) ?
+      'The bundled cards are available in this tab.' : 'Use Export my library ZIP to keep a copy.';
+    cardMessage('Card library was not saved. ' + advice + (error?.message ? ' ' + error.message : ''));
+    return false;
+  };
   const edits = editedCard && {[cardLabelKey(editedCard.pac, editedCard.id)]: editedCard.labels.slice()};
   try { changes = libraries.map(lib => {
     if (!lib.storageKey) lib.storageKey = 'import:' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
     return {source: lib.source, key: lib.storageKey, files: exportLibrary(lib), count: lib.cards.length,
       overrides: {...lib.labelEdits}, packageVersion: lib.packageVersion};
   }); }
-  catch (error) { cardMessage('Cards remain in this session; storage failed: ' + error.message); return; }
-  cardStoreQueue = cardStoreQueue.catch(() => {}).then(async () => {
+  catch (error) { return failed(error); }
+  cardMessage('Saving card library…');
+  const save = cardStoreQueue.then(async () => {
     const db = await cardDatabase();
     try {
       await new Promise((resolve, reject) => {
@@ -9247,7 +9481,11 @@ function persistCardLibraries(libraries, editedCard = null) {
         tx.onerror = tx.onabort = () => reject(tx.error || new Error('Card storage failed.'));
       });
     } finally { db.close(); }
-  }).catch(() => cardMessage('Browser storage unavailable. Export the library ZIP to keep your cards.'));
+    // Do not announce success over the next pending save.
+    return cardStoreQueue === save;
+  }).catch(failed);
+  cardStoreQueue = save;
+  return save;
 }
 async function restoreCardLibraries() {
   const restored = [];
@@ -9757,7 +9995,7 @@ async function loadBundledLibraries() {
         failed.push(collection.id + ' (' + error.message + ')');
       }
     }
-    if (added.length) persistCardLibraries(added);
+    if (added.length && !await persistCardLibraries(added)) return;
     cardMessage(failed.length ? 'Library not added: ' + failed.join('; ') +
       (added.length ? '. The other bundled pacs were added.' : '') :
       added.length ? 'Bundled executable cards added. Manual-only programs are not included.' :
@@ -9776,8 +10014,7 @@ $('library-import').onclick = async () => {
     const files = await zipExtract(file.data, cardLimits().files, cardLimits().bytes, cardLimits().fileBytes);
     if (generation !== modelGeneration) throw new Error('Calculator changed; import not applied.');
     const lib = installLibrary(files, file.name);
-    persistCardLibraries([lib]);
-    cardMessage('Library imported.');
+    if (await persistCardLibraries([lib])) cardMessage('Library imported.');
   } catch (error) { cardMessage('Import rejected: ' + error.message); }
 };
 function exportLibrary(lib) {
@@ -9915,7 +10152,7 @@ $('library-eject').onclick = () => {
   cardMessage('Card ejected. Default legends restored; the loaded program remains in memory.');
 };
 
-$('card-author').onclick = () => {
+$('card-author').onclick = async () => {
   if (!currentModel) return;
   let dir = null, captured = null, rollbackView = null, published = false;
   try {
@@ -9943,9 +10180,9 @@ $('card-author').onclick = () => {
     $('library-pac').value = '';
     selectedCard = lib.cards[0];
     refreshLibrary();
-    persistCardLibraries([lib]);
-    cardMessage('Card snapshot added with the card\'s labels. Export my library ZIP keeps a copy.');
     captured = null;
+    if (await persistCardLibraries([lib]))
+      cardMessage('Card snapshot added with the card\'s labels. Export my library ZIP keeps a copy.');
   } catch (error) {
     if (captured) {
       if (published) cardLibraries.splice(cardLibraries.indexOf(captured), 1);

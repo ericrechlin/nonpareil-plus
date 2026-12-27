@@ -13,7 +13,7 @@ final class QuietSave {
  private String display="";
  private boolean used,input,changed,saved;
  private long inputAt,inputFrom,changedAt,savedAt,heldFrom;
- private boolean held;
+ private boolean held,retry;
 
  /** A key or a touch. */
  void input(long now){
@@ -28,13 +28,14 @@ final class QuietSave {
  /** Asked some times a second with what the display shows; true when it is time to save. */
  boolean due(long now,Object open,String shown){
   if(!open.equals(calculator)){
-   calculator=open;display=shown;used=input=changed=saved=false;   // it was just opened: as it was saved
+   calculator=open;display=shown;used=input=changed=saved=retry=false;   // it was just opened: as it was saved
    return false;
   }
   if(!shown.equals(display)){
    display=shown;
    if(used){changed=true;changedAt=now;}
   }
+  if(retry)return now-savedAt>=TYPING;
   return input&&(now-inputAt>=QUIET||now-inputFrom>=TYPING)||
    changed&&now-changedAt>=QUIET&&(!saved||now-savedAt>=SHOWN);
  }
@@ -46,6 +47,8 @@ final class QuietSave {
  }
  /** It was saved. The first result after a key is saved at once, the later ones not so often. */
  void saved(long now){
-  saved=!input;savedAt=now;input=changed=held=false;
+  saved=!input;savedAt=now;input=changed=held=retry=false;
  }
+ /** Keep work pending, without writing on every frame when the disk is full. */
+ void failed(long now){retry=true;savedAt=now;}
 }

@@ -135,6 +135,7 @@ with sync_playwright() as pw:
     click_switch(page, '65', 1)  # RUN
     page.locator('#card-title').fill('Recorded temperature conversion')
     page.locator('#card-author').click()
+    page.evaluate('cardStoreQueue')
     assert 'Card snapshot added' in page.locator('#card-out').inner_text(), page.locator('#card-out').inner_text()
     with page.expect_download() as recorded:
         page.locator('#library-export').click()
@@ -218,6 +219,7 @@ with sync_playwright() as pw:
     click_switch(page, '97', 2)
     page.locator('#card-title').fill('Recorded BD19A')
     page.locator('#card-author').click()
+    page.evaluate('cardStoreQueue')
     assert 'Card snapshot added' in page.locator('#card-out').inner_text()
     with page.expect_download() as recorded97:
         page.locator('#library-export').click()

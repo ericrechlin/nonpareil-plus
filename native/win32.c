@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <wincrypt.h>
 #include <shellapi.h>
 #include <commctrl.h>
 #include "win32_theme.h"
@@ -92,6 +93,13 @@ static np_known_calculators known_calculators;
 static bool autosave_not_own;
 static bool checkpoint_made;   /* the calculator in front was saved just now: load_state() does not do it once more */
 static bool autosave_path(char *path,size_t size);
+static void autosave_resumed(const char *state,const char *copy);
+static void autosave_own(void);
+/* The SHA-256 of what the calculator in front went on from; empty: a new one, or another state file. touched: something was
+   done with it since. */
+typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;long long time;int same;} own_file;   /* a file as this program wrote it: win32_settings_ui.h */
+static char autosave_from[65];
+static bool autosave_touched;
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool changes_may_go(HWND w,bool closing);
 static bool paper_keep(np_app *a);
@@ -1029,6 +1037,7 @@ static bool state_save_as(HWND w,char *path) {
     MessageBoxA(w,"Cannot save state. Check the path and free space. The previous state file has been preserved.","Save state",MB_ICONERROR);
     return false;
   }
+  autosave_touched|=np_changed(app);
   np_set_saved(app);
   state_remember(app->kml->model,path);
   return true;
@@ -1319,7 +1328,8 @@ static bool load_state(HWND w,const char *path,const char *state) {
   np_close(app);
   np_audio_silence();
   snprintf(current_skin,sizeof current_skin,"%s",path);
-  app = next;autosave_not_own=!state;   /* with a state file, replaced_keep has a copy */
+  app = next;autosave_from[0]=0;autosave_not_own=!state;   /* with a state file, replaced_keep has a copy */
+  if(state)autosave_own();
   calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();
   paper_resume(app);
   back_follow(w);
@@ -1384,7 +1394,8 @@ static bool known_open(HWND w,const np_known_calculator *item) {
       /* The calculator before it may have been saved to the same file since: that is not what was opened. */
       char own[4096];
       if(autosave_path(own,sizeof own)&&!_stricmp(own,state)&&GetFileAttributesExA(own,GetFileExInfoStandard,&data)&&
-         !CompareFileTime(&data.ftLastWriteTime,&when))autosave_not_own=false;
+         !CompareFileTime(&data.ftLastWriteTime,&when)){autosave_not_own=false;autosave_own();}
+      if(!*np_state_notice())autosave_resumed(state,copy);   /* with something left out, the file has more than the calculator */
       np_set_saved(app);
       np_cl_clear_active();np_win32_registers_changed();pd_calculator_changed();paused=!sim_running(app->sim);
       CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
@@ -1567,7 +1578,7 @@ static void load_lod(HWND w, const char *document) {
     np_close(app);
     np_audio_silence();
     np_set_changed(candidate,false);   /* as its file has it */
-    app = candidate;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
+    app = candidate;autosave_from[0]=0;autosave_not_own=true;calculator_number++;paper_app_seen=NULL;np_cl_clear_active();np_win32_registers_changed();back_follow(w);
     paper_resume(app);
     if(IsWindow(breakpoint_window)) {
       SendDlgItemMessage(breakpoint_window,5,LB_SETCURSEL,(WPARAM)-1,0);
@@ -4339,10 +4350,11 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
       }
       if(plugged && nprograms) {
         char copy[4400]="",message[256]="";
+        own_file made={0};
         bool loaded=false,ok=true;
         /* A resumed exit save may belong to an earlier session. Keep the
            calculator in front, as Open State does for unsaved work. */
-        if(keep && !front_keep(copy,sizeof copy)) {
+        if(keep && !front_keep(copy,sizeof copy,&made)) {
           MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Nothing was imported.",
                       "Command line",MB_ICONERROR);
         } else {
@@ -4352,9 +4364,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
             if(!ok)break;
             loaded|=changed;
           }
-          if(*copy && !loaded)DeleteFileA(copy);
+          if(*copy && !loaded)own_drop(app->kml->model,copy,&made);
           if(*copy && loaded) {
             char kept[4600];
+            replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,&made);
             snprintf(kept,sizeof kept,"The saved state was kept as:\n%s\n\nFile > Open State opens it.",copy);
             MessageBoxA(w,kept,"Command line",MB_OK);
           }

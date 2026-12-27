@@ -109,7 +109,7 @@ final class ProgramLibrary implements AutoCloseable {
   addCardLibraryNote(box,()->bookDialog.dismiss());
   fillBooks(list,all.isChecked());
   all.setOnCheckedChangeListener((b,checked)->fillBooks(list,checked));
-  bookDialog=new AlertDialog.Builder(activity).setTitle("Program library · HP-"+activity.toolModel().toUpperCase(Locale.ROOT)).setView(box)
+  bookDialog=activity.dialogs.builder().setTitle("Program library · HP-"+activity.toolModel().toUpperCase(Locale.ROOT)).setView(box)
    .setPositiveButton("Close",null).create();
   list.setOnItemClickListener((p,v,i,id)->{bookDialog.dismiss();showBook(shownBooks.get(i));});
   bookDialog.show();
@@ -142,7 +142,7 @@ final class ProgramLibrary implements AutoCloseable {
   LinearLayout box=new LinearLayout(activity);box.setOrientation(LinearLayout.VERTICAL);
   box.addView(list,new LinearLayout.LayoutParams(-1,0,1));
   addCardLibraryNote(box,()->programDialog.dismiss());
-  programDialog=new AlertDialog.Builder(activity).setTitle(book.title).setView(box)
+  programDialog=activity.dialogs.builder().setTitle(book.title).setView(box)
    .setPositiveButton("Close",null).setNegativeButton("Back to books",(d,w)->show()).create();
   list.setOnItemClickListener((p,v,i,id)->{programDialog.dismiss();confirm(book,book.programs.get(i));});
   programDialog.show();
@@ -237,7 +237,7 @@ private void fillPane(){
   long h=activity.registerHandle(),lib=handle();
   if(!isRaw(p)&&!isHp75(p)&&!isHp75Raw(p)&&h!=0&&(MainActivity.capabilities(h)&MainActivity.CAP_HP41)!=0){
    String preview=MainActivity.programLibraryPreview(h,lib,p.index);
-   AlertDialog.Builder dialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(preview.substring(1));
+   AlertDialog.Builder dialog=activity.dialogs.builder().setTitle(p.title).setMessage(preview.substring(1));
    if(preview.startsWith("1")){
     dialog.setPositiveButton("Load into HP-41",(d,w)->{
      if(h!=activity.registerHandle()||!preview.equals(MainActivity.programLibraryPreview(h,lib,p.index))){
@@ -254,7 +254,7 @@ private void fillPane(){
   long handle0=activity.registerHandle();
   boolean named=isRaw(p)&&handle0!=0&&!MainActivity.programLibraryDuplicates(handle0,handle(),p.index).isEmpty();
   if(p.lacking>0&&!named){   /* Refused with the core's reason, before any question; nothing changes */
-   confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(p.capacity).setPositiveButton("OK",null).show();
+   confirmDialog=activity.dialogs.builder().setTitle(p.title).setMessage(p.capacity).setPositiveButton("OK",null).show();
    return;
   }
   if(isHp75Raw(p)){   /* copied in as a file, as Load Program does; CLEAR PRGM does not apply */
@@ -265,7 +265,7 @@ private void fillPane(){
    if(!p.note.isEmpty())text.append("\n\n").append(p.note);
    text.append("\n\nThe file goes into the HP-75 as ").append(p.name)
     .append(". A file named ").append(p.name).append(" in the HP-75 is replaced.");
-   confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(text)
+   confirmDialog=activity.dialogs.builder().setTitle(p.title).setMessage(text)
     .setPositiveButton("Load it",(d,w)->load(p.index,false))
     .setNegativeButton("Cancel",null).show();
    return;
@@ -279,13 +279,13 @@ private void fillPane(){
    if(!p.note.isEmpty())text.append("\n\n").append(p.note);
    text.append("\n\nThe program is typed into the HP-75 as the file ").append(p.name)
     .append(". A file named ").append(p.name).append(" in the HP-75 is replaced.");
-   confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(text)
+   confirmDialog=activity.dialogs.builder().setTitle(p.title).setMessage(text)
     .setPositiveButton("Type it in",(d,w)->load(p.index,false))
     .setNegativeButton("Cancel",null).show();
    return;
   }
   if("65".equals(activity.toolModel())&&!isRaw(p)){
-   confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title)
+   confirmDialog=activity.dialogs.builder().setTitle(p.title)
     .setMessage("Set the HP-65 to RUN. Loading replaces its entire program memory.")
     .setPositiveButton("Replace program",(d,w)->load(p.index,true))
     .setNegativeButton("Cancel",null).show();
@@ -305,13 +305,13 @@ private void fillPane(){
    if(!same.isEmpty()){
     raw.append("\n\n").append(same).append(same.contains(",")?" are":" is").append(" already in program memory. ")
      .append("Replace it with this program, or keep both? The HP-41 runs only one of two programs with the same name.");
-    confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(raw)
+    confirmDialog=activity.dialogs.builder().setTitle(p.title).setMessage(raw)
      .setPositiveButton("Replace",(d,w)->loadDup(p.index,true))
      .setNeutralButton("Keep both",(d,w)->loadDup(p.index,false))
      .setNegativeButton("Cancel",null).show();
     return;
    }
-   confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(raw)
+   confirmDialog=activity.dialogs.builder().setTitle(p.title).setMessage(raw)
     .setPositiveButton("Import",(d,w)->load(p.index,false))
     .setNegativeButton("Cancel",null).show();
    return;
@@ -325,7 +325,7 @@ private void fillPane(){
   if(!book.credit.isEmpty())text.append("\n").append(book.credit);
   if(!p.note.isEmpty())text.append("\n\n").append(p.note);
   text.append("\n\nThe program is keyed in through the calculator's own keyboard and then read back step by step.\n\nClear program memory first?");
-  confirmDialog=new AlertDialog.Builder(activity).setTitle(p.title).setMessage(text)
+  confirmDialog=activity.dialogs.builder().setTitle(p.title).setMessage(text)
    .setPositiveButton("Clear first",(d,w)->load(p.index,true))
    .setNeutralButton("Add at the top",(d,w)->load(p.index,false))
    .setNegativeButton("Cancel",null).show();

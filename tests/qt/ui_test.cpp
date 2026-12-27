@@ -3174,6 +3174,37 @@ static void checkReplacedState(const QString &root) {
     for (const QString &name : copies()) QFile::remove(folder.filePath(name));
     for (int i = 0; i < 6; i++) round(i);
     CHECK(copies().size() == 5, "%d copies instead of 5 in a new list", int(copies().size()));
+    // A state that is cut off, and while its message is up the user saves another one over the copy just made: that stays.
+    CHECK(w.openDocument(p35), "no HP-35");
+    QFile cut(half);
+    CHECK(cut.open(QIODevice::WriteOnly) && cut.write(bytes(carried).left(QFileInfo(carried).size() / 2)) > 0, "no half state");
+    cut.close();
+    QString swapped;
+    QStringList earlier;
+    QTimer swap;
+    QObject::connect(&swap, &QTimer::timeout, [&] {
+      if (auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+        if (swapped.isEmpty()) {
+          for (const QString &name : copies()) if (!earlier.contains(name)) swapped = folder.filePath(name);   // made for this opening
+          QFile f(swapped);
+          const QByteArray users = bytes(carried) + "\n";
+          CHECK(!swapped.isEmpty() && f.open(QIODevice::WriteOnly) && f.write(users) == users.size(), "not saved over the copy");
+        }
+        box->close();
+      }
+    });
+    swap.start(20);
+    g_expectSettings = true;
+    CHECK(QFile::copy(carried, mine), "no file of the user");
+    earlier = copies();
+    CHECK(!w.openDocument(half) && !swapped.isEmpty(), "half a state opened, or without a message");
+    swap.stop();
+    g_expectSettings = false;
+    for (int i = 0; i < 7; i++) round(i);
+    CHECK(!swapped.isEmpty() && bytes(swapped) == bytes(carried) + "\n", "the state saved over the copy during the message was deleted: %s, %d of %d bytes",
+          qPrintable(QFileInfo(swapped).fileName()), int(bytes(swapped).size()), int(bytes(carried).size()) + 1);
+    for (const QString &name : copies()) QFile::remove(folder.filePath(name));
+    for (int i = 0; i < 5; i++) round(i);
   }
   // Its calculator cannot be told: nothing opens, the copies stay.
   QFile out(half);
