@@ -5,6 +5,7 @@ import android.graphics.Typeface;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -42,7 +43,8 @@ final class WandPanel extends LinearLayout {
         addView(display);
         entry = new EditText(owner);
         entry.setSingleLine();
-        entry.setHint("Search the paper keyboard or enter data");
+        entry.setMinHeight(owner.dp(48));
+        entry.setHint("Search or enter data");
         entry.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
         entry.setText(owner.wandInput);
         entry.addTextChangedListener(new TextWatcher() {
@@ -80,6 +82,8 @@ final class WandPanel extends LinearLayout {
 
     private void button(LinearLayout bar, String title, String action) {
         Button button = new Button(activity);
+        button.setMinHeight(activity.dp(48));
+        button.setPadding(activity.dp(4), 0, activity.dp(4), 0);
         button.setText(title);
         button.setAllCaps(false);
         button.setOnClickListener(v -> scan(action, title));
@@ -135,6 +139,9 @@ final class WandPanel extends LinearLayout {
             String[] row = getItem(pos);
             view.setTag(row);
             boolean group = row[3].equals("-");
+            view.setMinHeight(activity.dp(48));
+            view.setGravity(Gravity.CENTER_VERTICAL);
+            view.setTextSize(15);
             int y = activity.dp(10);
             view.setPadding(activity.dp(6 + 14 * Integer.parseInt(row[0])), y, y, y);
             view.setTextColor(activity.getColor(R.color.tool_text));

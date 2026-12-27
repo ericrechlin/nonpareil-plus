@@ -286,6 +286,23 @@ public class ActivitySessionTest {
         a.sidePane.open(wand.id());
         WandPanel panel = a.wandPanel;
         assertTrue(a.sidePane.showing(wand.id()));
+        panel.entry.setText("avogadro");
+        assertEquals(3, panel.list.getCount());
+        // Phone portrait, a short landscape pane and a tablet pane.
+        for (int[] size : new int[][]{{320, 480}, {360, 240}, {600, 800}}) {
+            int w = a.dp(size[0]), h = a.dp(size[1]);
+            panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            panel.layout(0, 0, w, h);
+            assertTrue(panel.entry.getHeight() >= a.dp(48));
+            assertTrue(panel.list.getHeight() >= a.dp(48));
+            assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
+            ViewGroup buttons = (ViewGroup) panel.getChildAt(2);
+            for (int i = 0; i < buttons.getChildCount(); i++) {
+                assertTrue(buttons.getChildAt(i).getHeight() >= a.dp(48));
+                assertTrue(buttons.getChildAt(i).getWidth() >= a.dp(48));
+            }
+        }
         panel.entry.setText("wndd");
         assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
         panel.entry.setText("7");
