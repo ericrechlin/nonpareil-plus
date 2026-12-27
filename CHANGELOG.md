@@ -43,6 +43,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **HP-75C disks.** Leave HP-IL Devices open while copying a file. The file count updates when the copy finishes.
 - **HP-75C saves in the browser.** Web and Lite save the calculator within about a minute and use less than a tenth of the previous space. If you go back to 1.0, the web app leaves the newer save in place but can’t open it. Lite shows the last calculator saved in 1.0.
 - **HP-75C disks on the web.** If the browser can’t save a disk, you can download it. The page asks you to check that you got the file before it lets you change disks.
+- **HP-75C in Firefox.** If you close the tab just as a file starts copying to disk, the copy resumes when you reopen the calculator.
 
 **Cards, programs and registers**
 

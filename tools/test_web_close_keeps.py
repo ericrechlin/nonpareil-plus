@@ -423,6 +423,37 @@ def lost_write(check, name, browser, base, output):
     context.close()
 
 
+def close_pair(check, name, browser, base):
+    """A frame between beforeunload and pagehide can write another sector."""
+    page = browser.new_page()
+    page.goto(base + '/#75c')
+    page.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
+    stored = page.evaluate("""async () => {
+      stopLoop();
+      const name = 'HDRIVE1.DAT', path = hp75ImagePath(name);
+      const write = n => M.FS.writeFile(path, new Uint8Array(n * 256));
+      const count = async () => (await hp75StoreGet(name))?.length / 256;
+      write(1);
+      dispatchEvent(new Event('beforeunload'));
+      write(2);
+      await hp75Held.get(name).saving;
+      const pending = await count();
+      write(3);
+      const save = stagedResult;
+      stagedResult = () => null; // Firefox interrupts pagehide during the second save.
+      lastFrame -= 1;
+      dispatchEvent(new Event('pagehide'));
+      stagedResult = save;
+      const interrupted = await count();
+      dispatchEvent(new Event('pageshow'));
+      dispatchEvent(new Event('beforeunload'));
+      await hp75Held.get(name).saving;
+      return [pending, interrupted, await count()];
+    }""")
+    check(f'{name}: a later sector waits for the matching calculator save', stored == [1, 1, 3], stored)
+    page.context.close()
+
+
 def listing(check, name, browser, base):
     page = new_page(browser, base)
     open_model(page, '15c')
@@ -456,6 +487,7 @@ def main():
                 listing(check, name, browser, base)
                 refused_drive(check, name, browser, base, args.output)
                 lost_write(check, name, browser, base, args.output)
+                close_pair(check, name, browser, base)
                 released(check, name, browser, base)
                 paper(check, name, browser, base, args.output)
                 dropped(check, name, browser, base)
