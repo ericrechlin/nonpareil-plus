@@ -97,6 +97,23 @@ static void modules_fill(HWND w, int p) {
     modules_add(choice, text, (LPARAM)i);
   }
   modules_fixed(choice);
+  /* Measure with the fitted font. Only the open list needs room for the
+     longest name, its margins and the scrollbar. */
+  HDC dc = GetDC(choice);
+  if (dc) {
+    HGDIOBJ old = SelectObject(dc, (HFONT)SendMessage(choice, WM_GETFONT, 0, 0));
+    int width = 0, items = SendMessageA(choice, CB_GETCOUNT, 0, 0);
+    for (int i = 0; i < items; i++) {
+      char text[96];
+      SIZE size;
+      if ((size_t)SendMessageA(choice, CB_GETLBTEXTLEN, i, 0) >= sizeof text) continue;
+      int n = SendMessageA(choice, CB_GETLBTEXT, i, (LPARAM)text);
+      if (n > 0 && GetTextExtentPoint32A(dc, text, n, &size) && size.cx > width) width = size.cx;
+    }
+    SelectObject(dc, old);
+    ReleaseDC(choice, dc);
+    SendMessage(choice, CB_SETDROPPEDWIDTH, width + GetSystemMetrics(SM_CXVSCROLL) + 8, 0);
+  }
 }
 static void modules_refresh(HWND w) {
   np_port_module ports[4];
