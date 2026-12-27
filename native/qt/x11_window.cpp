@@ -4,6 +4,7 @@
 #if defined(NPQ_XCB) && defined(QT_FEATURE_xcb) && QT_FEATURE_xcb == 1
 #include <QGuiApplication>
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <xcb/xcb.h>
@@ -86,6 +87,12 @@ bool setAspect(const QWidget *window, const QSize &shape, const QSize &beside, c
     // them the whole window's ratio at this width. Round only in the final hint.
     const double w = std::max(1, now.width());
     const double ratio = (w + beside.width()) / (w * shape.height() / shape.width() + beside.height());
+    // A manager that reads new hints places the window anew (Mutter, around its middle), which shows as a jump in a drag. So a
+    // ratio that is right to a pixel at this size stays.
+    if ((before[FLAGS] & kAspect) && before[MIN_ASPECT + 1] == uint32_t(kScale) && before[MAX_ASPECT + 1] == uint32_t(kScale)) {
+      const double set = (double(before[MIN_ASPECT]) + before[MAX_ASPECT]) / 2 / kScale;
+      if (std::abs(set / ratio - 1) * std::min(now.width() + beside.width(), now.height() + beside.height()) <= 1) return true;
+    }
     const double pixel = 0.5 / std::max(100, std::min(now.width(), now.height()));
     hints[MIN_ASPECT] = uint32_t(kScale * ratio * (1 - pixel));
     hints[MAX_ASPECT] = uint32_t(kScale * ratio * (1 + pixel));
