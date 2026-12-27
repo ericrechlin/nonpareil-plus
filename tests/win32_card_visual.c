@@ -52,6 +52,7 @@ static int visual_text(HDC dc,LPCWSTR text,int count,LPRECT rect,UINT flags) {
 #define StretchDIBits visual_stretch
 #define DrawTextW visual_text
 #define CreateFontW(...) (font_fail_once ? (font_fail_once=0,font_failures++,(HFONT)NULL) : CreateFontW(__VA_ARGS__))
+static unsigned calculator_number;   /* No calculator switches during a card dialog. */
 #include "win32_cards.h"
 #undef CreateFontW
 #undef DrawTextW
