@@ -17,6 +17,7 @@ np_wand_row np_wand_xrom(unsigned id, unsigned function);
 np_wand_row np_wand_direct(unsigned opcode, const uint8_t *arguments, size_t length);
 np_wand_row np_wand_number(const char *number);
 np_wand_row np_wand_text(const uint8_t *text, size_t length, bool append);
+np_wand_row np_wand_alpha(const char *utf8, bool append);
 
 /* Caller frees the filtered tree: depth, name, detail and action separated
    by tabs, one line per node. "-" means a branch. Leaf actions are opaque. */

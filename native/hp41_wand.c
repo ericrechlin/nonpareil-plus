@@ -239,22 +239,27 @@ char *np_wand_tree(np_app *a, const char *search) {
   return t.out ? t.out : calloc(1, 1);
 }
 
-static np_wand_row alpha(const char *text, bool append) {
+np_wand_row np_wand_alpha(const char *text, bool append) {
   uint8_t bytes[14];
   size_t n = 0;
+  if (!text) return (np_wand_row){0};
   while (*text && n < sizeof bytes) {
-    if ((unsigned char)*text < 128) bytes[n++] = *text++;
-    else {
-      unsigned c = 0;
-      while (c < 128) {
-        const char *glyph = np_hp41_alpha_glyph(c);
-        if (!strncmp(text, glyph, strlen(glyph))) break;
-        c++;
+    /* A complete glyph can start with an ordinary ASCII letter (x-bar).
+       The printer shows 000 and 010 alike. The individual keys retain
+       their distinct codes, while a typed diamond selects 000. */
+    unsigned code = (unsigned char)*text;
+    size_t len = code < 128 ? 1 : 0;
+    for (unsigned c = 0; c < 128; c++) {
+      const char *glyph = np_hp41_alpha_glyph(c);
+      size_t size = strlen(glyph);
+      if (size > len && !strncmp(text, glyph, size)) {
+        len = size;
+        code = c;
       }
-      if (c == 128) return (np_wand_row){0};
-      text += strlen(np_hp41_alpha_glyph(c));
-      bytes[n++] = c;
     }
+    if (!len) return (np_wand_row){0};
+    text += len;
+    bytes[n++] = code;
   }
   return *text ? (np_wand_row){0} : np_wand_text(bytes, n, append);
 }
@@ -267,7 +272,7 @@ const char *np_wand_send(np_app *a, const char *action, const char *data) {
     row = np_wand_number(data);
     if (!row.count) return "Enter a number of up to 29 characters.";
   } else if (!strcmp(action, "text") || !strcmp(action, "append")) {
-    row = alpha(data, *action == 'a');
+    row = np_wand_alpha(data, *action == 'a');
     if (!row.count) return "Enter 1 to 14 HP-41 characters.";
   } else {
     /* A program or module may have gone away since the window was drawn.

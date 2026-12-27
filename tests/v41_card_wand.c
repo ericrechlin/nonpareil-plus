@@ -10,6 +10,7 @@
 #include "hp41_wand.h"
 #include "memory_edit.h"
 #include "module_info.h"
+#include "paper_text.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -173,6 +174,13 @@ static void encoder(void) {
   row_is(np_wand_number("3"), "\x0e\x63\xaa", 3);
   row_is(np_wand_number("12"), "\x8b\x61\x2a", 3);
   row_is(np_wand_text((const uint8_t *)"ABC", 3, false), "\x3a\x73" "ABC", 5);
+  for (unsigned c = 0; c < 128; c++) {
+    np_wand_row typed = np_wand_alpha(np_hp41_alpha_glyph(c), false);
+    CHECK(typed.count == 3 && typed.bytes[2] == (c == 10 ? 0 : c));
+    np_wand_row key = np_wand_key(NP_WAND_CHAR, c);
+    CHECK(key.count == 2 && key.bytes[1] == (c & 15) + (c >> 4) * 32);
+  }
+  row_is(np_wand_alpha("xx̄", true), "\xfc\x82\x78\x02", 4);
   CHECK(np_wand_number("12345678901234567890123456789").count == SIM_WAND_MAX);
   CHECK(!np_wand_number("123456789012345678901234567890").count);
   CHECK(!np_wand_number("X").count && !np_wand_number("").count);
