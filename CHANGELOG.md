@@ -49,6 +49,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Program card updates.** Program Memory and the Wand’s **My programs** list update as soon as a card is read. Export uses the new program’s name. Unapplied listing edits stay in the editor.
 - **HP-41 program endings.** Importing a program no longer overwrites the last byte of a preceding GTO. A program without an END of its own now appears in the program list, Write Card and Export even when its last step is a GTO or text.
 - **HP-41 listings.** After a program runs, Program Memory and its text export still show GTO and XEQ with their labels. For example, you’ll see `GTO 01` instead of `BYTES B2 50`. The instructions in memory are unchanged.
+- **HP-41 Modules on Windows.** Each port’s list opens wide enough to read the full module names.
 - **Program Memory** counts program steps separately from trailing NOP, R/S or GTO 00 instructions. For example, the HP-65 no longer always reports 100 steps. You can still see every step in memory.
 - **Program Memory and Program Debugger** use the same layout for step numbers, key codes and mnemonics. On Windows the debugger’s title bar and list match Program Memory, and the window and buttons follow display scaling.
 - **Program Debugger** stops at the intended step for Into, Over, Out and To cursor. This fixes stops after calculations on the HP-38C, PSE on the HP-67, 95C and 97, SOLVE and INTEGRATE on the HP-34C, RAN# on the HP-11C and DSZ on the HP-16C.

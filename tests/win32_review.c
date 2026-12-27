@@ -1630,6 +1630,21 @@ static int modules_choose(HWND w) {
      require(count >= 3 && last[0], detail);}
     require_fixed_entries(combo);
     require(!not_blank(module_window, port), "opening the list picks nothing");
+    if (port == 4) {
+      HDC dc = GetDC(combo);
+      HGDIOBJ old = SelectObject(dc, (HFONT)SendMessage(combo, WM_GETFONT, 0, 0));
+      int width = SendMessage(combo, CB_GETDROPPEDWIDTH, 0, 0), longest = 0;
+      for (int k = 0; k < count; k++) {
+        SIZE size;
+        combo_text(combo, k, label, sizeof label);
+        require(GetTextExtentPoint32A(dc, label, strlen(label), &size), "module name width");
+        if (size.cx > longest) longest = size.cx;
+      }
+      SelectObject(dc, old);
+      ReleaseDC(combo, dc);
+      printf("Port 4 list width %d, longest name %d\n", width, longest);
+      require(width >= longest + GetSystemMetrics(SM_CXVSCROLL) + 4, "module names fit beside scrollbar");
+    }
   }
   /* Load with nothing picked: nothing changes, and the status line says why. */
   np_app *opened = app;
