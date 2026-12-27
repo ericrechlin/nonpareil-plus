@@ -12,6 +12,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Your own firmware.** On Windows, Linux and macOS, put a modified file such as `10c-my_rom.ncd` beside `10c.ncd`. Choose **File → Firmware → 10c-my_rom**. Nonpareil+ also checks the model’s installed faceplate folders. Changing the faceplate keeps your firmware. Keep the file under its original name so you can reopen your saved calculators. The Firmware menu is grayed out when there’s nothing to choose.
 - **HP-80.** The patent firmware from 1.0 remains the default. If CHS displays a negative exponent incorrectly, press **x↔y twice** to correct the display (see the *HP-80 Owner’s Handbook*, page 68). You can also select Teenix’s regular version under Firmware. Lite has a separate page for each version. **In Teenix’s regular version, CHS can overwrite the stored number.** For example, `7 STO 5 CHS RCL` gives `-5.00` instead of `7.00`.
 - **HP-01.** Stack and Registers shows the stopwatch, alarm and clock even when the watch display is dark. Use the watch keys to set them.
+- **Nonpareil-Lite.** In browsers that support it, choose **On top** to keep the calculator above other windows. Close the small window to return to the tab. Closing the tab closes both.
 
 **Keeping your work**
 

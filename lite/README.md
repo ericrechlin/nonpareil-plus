@@ -12,6 +12,12 @@ or your keyboard. Escape returns keyboard focus from the face to the header
 or its restore button. On the HP-75C, Escape is ATTN and Shift+Escape
 returns focus to the header.
 
+In browsers with Document Picture-in-Picture, choose **On top** to keep the
+calculator above other windows. Click the small window to type. Resize it
+by dragging an edge. Close it or choose **Return calculator to this tab**
+in the original tab to bring the same calculator back. Keep the tab open
+while you work. Closing it closes both windows.
+
 The header opens Stack, Programs, Cards, Modules and Back Label sidebars where
 available. Wide windows fit two sidebars. Opening another closes the oldest one.
 On phones, sidebars open over the calculator, and showing or loading a card

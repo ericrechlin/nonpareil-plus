@@ -3,6 +3,7 @@
 declare function faceFailed(message: string, retry?: (() => void) | null, running?: boolean): void;
 declare function faceRecovered(): void;
 interface Window {
+  documentPictureInPicture?: {requestWindow(size: {width: number, height: number}): Promise<Window>};
   NP_VERSION?: string;                       // version.js, generated from ./VERSION
   NP_PAC_VERSIONS?: Record<string, string>;  // version.js: each faceplate pac's version
   webkitAudioContext?: typeof AudioContext;  // Safari before 14.1

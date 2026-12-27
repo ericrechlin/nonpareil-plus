@@ -54,6 +54,9 @@
     .toolbar-button, #collapse-header { width: 1.75rem }
     header strong { margin: 0 }
   }
+  @media (max-width: 335px) {
+    header:has(#on-top:not([hidden])) strong { display: none }
+  }
   button, select, input, textarea { font: inherit }
   button { padding: .2rem .5rem }
   select, option, optgroup { color: var(--text); background: var(--control) }
@@ -162,6 +165,9 @@
     <button type="button" class="toolbar-button" id="keyboard" aria-pressed="false" aria-label="Keyboard labels" title="Keyboard labels">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/>
         <path d="M6.5 9.5h1m4 0h1m4 0h1m-11 4h1m3.5 0h6.5"/></svg>
+    </button>
+    <button type="button" class="toolbar-button" id="on-top" aria-label="On top" title="On top" hidden disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M10 14 21 3m-7 0h7v7"/></svg>
     </button>
     <button type="button" class="toolbar-button" id="settings-link" aria-label="Settings" title="Settings" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.6 2.5 1.7 1 2.5-.8 2 3.5-1.9 1.7v2.1l1.9 1.8-2 3.5-2.5-.8-1.7 1-.6 2.5h-4l-.6-2.5-1.7-1-2.5.8-2-3.5 1.9-1.8v-2.1L3.2 9.2l2-3.5 2.5.8 1.7-1z"/>
