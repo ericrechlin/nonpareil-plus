@@ -898,7 +898,7 @@ let panelModel = '';
 
 /* Per-model state continuity: switching away saves to MEMFS; switching
  * back applies the saved state inside the open transaction itself
- * (npw_open_state), before the previous calculator is replaced.  State
+ * (npw_open_skin), before the previous calculator is replaced.  State
  * files are shared between the stock skin and every variant (the KML
  * and NCD basenames match), so switching skins preserves the session. */
 function statePath(id) {
@@ -2326,7 +2326,7 @@ async function switchSkin(id, skin, retry) {
 /* Fetch one prepared model directory (KML, NCD and every referenced
  * skin image) into MEMFS, then open it through the bridge.  The active
  * calculator keeps running until the candidate is fully staged and
- * npw_open has succeeded (transactional swap in native/web.c); on any
+ * npw_open_skin has succeeded (transactional swap in native/web.c); on any
  * failure the previous calculator stays current and its tick loop is
  * revived.
  * options.fresh (the New): open a genuinely new core of the same
