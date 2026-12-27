@@ -9,7 +9,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 uses = {
     'native/win32_ux.h': [r'\{"&Card Library\.\.\.", "Card Library",'],
     # the panel is titled by its toolbar button
-    'web/index.html': [r'data-tab="cards"[^>]*aria-label="Card Library"'],
+    'web/index.html': [r'data-tab="cards"[^>]*aria-label="Card library"'],
     # Android's menu is one table shared by the drawer and the overflow popup.
     'android/app/src/main/java/org/nonpareil/plus/MainActivity.java': [r'\{G_CARDS,42,"Card library"\}'],
     'android/app/src/main/java/org/nonpareil/plus/CardLibrary.java': [r'setTitle\("Card library · "'],
@@ -25,4 +25,4 @@ for rel, patterns in uses.items():
         failures.append(f'{rel}:{line}: old name {m.group(0)!r}')
 for f in failures: print('FAIL', f)
 if failures: sys.exit(1)
-print('PASS "Card Library" on Windows and Web and "Card library" on Android')
+print('PASS "Card Library" on Windows and "Card library" on the web and Android')
