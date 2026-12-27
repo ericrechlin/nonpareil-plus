@@ -31,7 +31,7 @@ BOOT = ("(window.nonpareilTest && window.nonpareilTest.currentModel) || "
 MODEL = 'window.nonpareilTest.currentModel'
 REFUSED = ('Web runtime files do not match', 'Cannot verify web runtime')
 HOSTS = ['--host-resolver-rules=MAP np-plain.test 127.0.0.1', '--no-proxy-server']
-CASES = ['fresh-root', 'fresh-subdirectory', 'mismatched-glue', 'mismatched-wasm', 'mismatched-pair',
+CASES = ['fresh-root', 'fresh-subdirectory', 'generic-mime', 'mismatched-glue', 'mismatched-wasm', 'mismatched-pair',
          'stale-manifest', 'missing-manifest', 'duplicate-manifest', 'plain-http', 'plain-http-mixed',
          'unverified-sentinel', 'bad-imports', 'hung-factory', 'missing-factory',
          'selector-race', 'pointer-selection']
@@ -53,6 +53,12 @@ def run_case(browser, base, case, glue, wasm):
     context.add_init_script(
         "window.__wasmInstances=0;WebAssembly.Instance=new Proxy(WebAssembly.Instance,"
         "{construct(t,a){window.__wasmInstances++;return Reflect.construct(t,a);}});")
+    if case == 'fresh-subdirectory':
+        context.add_init_script('delete WebAssembly.compileStreaming')
+    elif case in ('fresh-root', 'generic-mime'):
+        context.add_init_script("""window.streams = 0;
+          const stream = WebAssembly.compileStreaming;
+          WebAssembly.compileStreaming = response => { streams++; return stream(response); };""")
     page = context.new_page()
     errors, requests = [], []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -63,6 +69,8 @@ def run_case(browser, base, case, glue, wasm):
     def serve(pattern, body, kind):
         page.route(pattern, lambda route: route.fulfill(body=body, content_type=kind))
 
+    if case == 'generic-mime':
+        serve('**/nonpareil_js*.wasm*', wasm, 'application/octet-stream')
     if case in ('mismatched-glue', 'mismatched-pair', 'plain-http-mixed'):
         serve('**/nonpareil_js*.js*', glue + b'\n//changed', 'application/javascript')
     if case in ('mismatched-wasm', 'mismatched-pair'):
@@ -110,8 +118,10 @@ def run_case(browser, base, case, glue, wasm):
         check(case + '-no-sentinel', not state['sentinel'])
         check(case + '-fast', time.monotonic() - started < 15, round(time.monotonic() - started, 1))
         check(case + '-no-calculator-fetched', not any('/calculators/' in u for u in requests), requests[-4:])
-    elif case in ('fresh-root', 'fresh-subdirectory', 'plain-http'):
+    elif case in ('fresh-root', 'fresh-subdirectory', 'generic-mime', 'plain-http'):
         check(case + '-loads', state['model'] == '15c', state)
+        if case in ('fresh-root', 'generic-mime'):
+            check(case + '-stream-only-wasm', page.evaluate('streams') == int(case == 'fresh-root'))
         # Each runtime file is asked for by its own hash (app.js assetRequest), so the browser
         # cache can keep it until a release changes it.
         expected = {named(name, data) if packed else name: '' if packed else 'v=' + sha(data)[:16]
