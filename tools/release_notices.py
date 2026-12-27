@@ -109,13 +109,11 @@ class LegalCode(HTMLParser):
                            if (paragraph := " ".join(line.split()))) + "\n"
 
 
-def license_index(files):
+def license_index(files, *, android):
     sections = []
     catalog = []
     previews = {}
     for name, source in sorted(files.items()):
-        if name.endswith(".gif"):
-            continue
         local = name.removeprefix("LICENSES/") if name.startswith("LICENSES/") else "../" + name
         label = name.removeprefix("LICENSES/").removesuffix(".txt").removesuffix(".html")
         text = file_bytes(source).decode("utf-8")
@@ -124,19 +122,22 @@ def license_index(files):
             text = LegalCode(text).plain_text()
             if "Creative Commons" not in text or "License Grant" not in text:
                 raise ValueError("The Creative Commons legal code could not be read")
-            view = "LICENSES/CC-BY-SA-2.5-display.txt"
-            previews[view] = text.encode()
+            if android:
+                view = "LICENSES/CC-BY-SA-2.5-display.txt"
+                previews[view] = text.encode()
         body = escape(text).replace("\r", "&#13;")
         sections.append(f'<details><summary>{escape(label)}</summary>'
                         f'<a href="{quote(local)}">Open original file</a>'
                         f'<pre><span>{body}</span></pre></details>')
-        catalog.append(f"{label}\t{view}\n")
+        if android:
+            catalog.append(f"{label}\t{view}\n")
     html = ('<!doctype html>\n<meta charset="utf-8">\n<title>Nonpareil+ licenses and credits</title>\n'
             '<style>body{font:1rem system-ui;margin:2rem auto;padding:0 1rem;max-width:52rem}'
             'details{margin:.7rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>\n'
             '<h1>Nonpareil+ licenses and credits</h1>\n')
-    return {"LICENSES/index.html": (html + "\n".join(sections) + "\n").encode(),
-            "LICENSES/catalog.tsv": "".join(catalog).encode(), **previews}
+    if android:
+        previews["LICENSES/catalog.tsv"] = "".join(catalog).encode()
+    return {"LICENSES/index.html": (html + "\n".join(sections) + "\n").encode(), **previews}
 
 
 def app_notices(platform, root=ROOT, web_build=None):
@@ -149,7 +150,7 @@ def app_notices(platform, root=ROOT, web_build=None):
     if b"ALTERNATIVE A - MIT License" not in comment or b"ALTERNATIVE B" not in comment:
         raise ValueError("Expected the complete stb_truetype dual-license block")
     files["LICENSES/stb-truetype.txt"] = comment
-    return files | license_index(files)
+    return files | license_index(files, android=platform == "android")
 
 
 def source_notices(root, xml):

@@ -84,6 +84,8 @@ class PackageTest(unittest.TestCase):
                 listing = archive.read(f'assets-{digest[:16]}.txt')
                 self.assertEqual(hashlib.sha256(listing).hexdigest(), digest)
                 hashes = {n: h for h, n in (line.split('  ', 1) for line in listing.decode().splitlines())}
+                self.assertNotIn('faceplates/variants.txt', list(hashes))
+                self.assertFalse(any(n.startswith('faceplates/variants') for n in archive.namelist()))
                 for name in ('style.css', 'favicon.ico', 'version.js', 'app.js', 'card-reader-worker.js',
                              'nonpareil_js.js', 'nonpareil_js.wasm', 'HPprinter.ttf', 'DejaVuSansMono.ttf',
                              'faceplates/x-landscape/face.png', 'calculators/x/x.ncd'):
@@ -181,6 +183,15 @@ class PackageTest(unittest.TestCase):
 
 
 class BundledPacTimesTest(unittest.TestCase):
+    def test_desktop_catalog_dates_follow_collection_inputs(self):
+        from package_times import PackageTimes
+        epochs = {'tools/runtime_layout.py': 1, 'tools/card_pac_assets.py': 2,
+                  'pacs/cards-example/manifest.xml': 3, 'tools/package_web.py': 4,
+                  'tools/prepare_models.py': 5, 'pacs/adaptive/faces/manifest.xml': 6}
+        times = PackageTimes(epochs=epochs)
+        for kind in ('win64', 'linux'):
+            self.assertEqual(times.files(['models.json'], kind), {'models.json': 3})
+
     def test_bundled_pac_keeps_its_own_times(self):
         # A pac in the web ZIP (package_web.py --pac) is dated as in its own ZIP.
         from package_times import PackageTimes

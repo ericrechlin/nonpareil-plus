@@ -290,6 +290,10 @@ class PackageTimes:
             'AppImage-notice.txt': 'tools/package_linux.py',
         }
         if name == 'models.json':
+            if kind in ('win64', 'linux'):
+                # The bundled IDs follow the collection manifest directories.
+                manifests = [p for p in self.epochs if re.fullmatch(r'pacs/[^/]+/manifest\.xml', p)]
+                return self.newest(['tools/runtime_layout.py', 'tools/card_pac_assets.py', *manifests])
             return self.newest(['tools/runtime_layout.py', 'tools/prepare_models.py', 'tools/package_web.py'])
         if name == 'nonpareil.exe':
             return self.program('win64')

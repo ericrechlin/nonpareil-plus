@@ -79,7 +79,7 @@ def payload(build, calculators, source=ROOT):
     for name in RUNTIME:
         add(build / name, name)
     document = json.loads((calculators / 'models.json').read_text())
-    files.update(runtime_files(calculators, required))
+    files.update(runtime_files(calculators, required, target='web'))
     inventory = document.get('card_pacs')
     if inventory is not None:
         cards = calculators.parent / 'cards'

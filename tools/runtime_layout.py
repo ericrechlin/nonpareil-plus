@@ -9,7 +9,7 @@ from adaptive_only import ship
 from verify_android_assets import flat_name, validate_assets
 
 
-def runtime_files(prepared, required, *, only=None):
+def runtime_files(prepared, required, *, only=None, target=None):
     if only is False:
         # Development builds retain the complete artwork (including stock switch sprites).
         required = set(required)
@@ -66,10 +66,17 @@ def runtime_files(prepared, required, *, only=None):
                 files[Path('calculators', model['id'], 'roms', name)] = roms / name
             model['roms'] = names
     document['layout_version'] = 1
-    # The variants' menu order for Windows (tools/prepare_models.py variant_lines).
-    from prepare_models import variant_lines
-    files[Path('faceplates/variants.txt')] = variant_lines(document['models']).encode()
-    files[Path('models.json')] = (json.dumps(document, indent=2) + '\n').encode()
+    if target != 'web':
+        from prepare_models import variant_lines
+        files[Path('faceplates/variants.txt')] = variant_lines(document['models']).encode()
+    if target in ('windows', 'linux'):
+        # After validation, desktop menus scan the folders. Only the card library
+        # reads this file, to give bundled collections priority over extra ones.
+        collections = [{'id': c['id']} for c in document['card_pacs']['collections']]
+        catalog = json.dumps({'card_pacs': {'collections': collections}}, separators=(',', ':'))
+    else:
+        catalog = json.dumps(document, indent=2) + '\n'
+    files[Path('models.json')] = catalog.encode()
     return {path.as_posix(): value for path, value in files.items()}
 
 
