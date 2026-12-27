@@ -219,6 +219,14 @@ bool np_magcard_read(const char *path, bool protect, crc_card_side_t *side) {
   return read_magcard(path,protect,side,NULL);
 }
 
+const char *np_card_erase_warning(np_app *a, const char *path) {
+  if (!a || !a->sim || !a->kml) return NULL;
+  if (!strcmp(a->kml->model, "65") && np_hp65_blank_erases(a, path))
+    return "In RUN, a blank card erases the program. To record the program on the card, "
+           "cancel and switch to W/PRGM first.\n\nErase the program?";
+  return NULL;
+}
+
 bool np_card_insert(np_app *a, const char *path, bool blank, bool protect) {
   if (!a || !a->kml) return false;
   np_card_slot slot = {.side = 1};

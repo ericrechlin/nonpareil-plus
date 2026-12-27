@@ -282,9 +282,13 @@ $("card-show").addEventListener("click", () => {
     else focusCalculator();
   }
 });
-$("card-load").addEventListener("click", () => {
+$("card-load").addEventListener("click", async () => {
   const entry = selectedCard();
-  if (entry && performCardAction(entry, false)) {
+  if (!entry) return;
+  stageCardCollection(entry.collection);
+  const warning = call("card_erase_warning", "string", entry.path);
+  if (warning && !await confirmChoice("Blank Card", warning, "Erase Program")) return;
+  if (performCardAction(entry, false)) {
     if (!programs.hidden && $("program-text").value === programBaseline) selectProgram(programIndex);
     if (overlaySidebar.matches) closeSidebar("cards");
     else focusCalculator();
@@ -317,6 +321,8 @@ $("card-open").addEventListener("click", async () => {
   }
   try {
     engine.FS.writeFile("/card-input", new Uint8Array(await file.arrayBuffer()));
+    const warning = call("card_erase_warning", "string", "/card-input");
+    if (warning && !await confirmChoice("Blank Card", warning, "Erase Program")) return;
     insertCard("/card-input", false);
   } catch (error) {
     cardText(error.message);

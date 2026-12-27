@@ -25,6 +25,7 @@
  * motor timing and card-head waveform behavior are not emulated.
  */
 bool np_hp65_card_lettering(const char *path, np_card_slot *slot);
+bool np_hp65_blank_erases(np_app *a, const char *path);
 bool np_hp65_snapshot_valid(const char *text);
 bool np_hp65_card_read(np_app *a, const char *path);
 bool np_hp65_card_write(np_app *a, const char *path);

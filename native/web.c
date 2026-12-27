@@ -67,7 +67,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505713; }
+int npw_bridge_abi(void) { return 0x4e505714; }
 
 static char open_bridge_error[640];
 
@@ -1926,6 +1926,12 @@ EMSCRIPTEN_KEEPALIVE
 int npw_lod_export(const char *path) { return np_hp41_export_lod(app, path); }
 
 /* ---- Magnetic cards -------------------------------------------------- */
+
+EMSCRIPTEN_KEEPALIVE
+const char *npw_card_erase_warning(const char *path) {
+  const char *warning = np_card_erase_warning(app, path);
+  return warning ? warning : "";
+}
 
 EMSCRIPTEN_KEEPALIVE
 int npw_card_insert(const char *path, int blank, int protect) {

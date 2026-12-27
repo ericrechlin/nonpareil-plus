@@ -1271,9 +1271,21 @@ void MainWindow::buildCardTools() {
   });
 }
 
+static bool confirmCard(MainWindow *window, const char *path) {
+  npq_app *a = window->face()->app();
+  const char *warning = npq_card_erase_warning(a, path);
+  if (!warning) return true;
+  const auto sim = npq_debug_sim_id(a);
+  QMessageBox box(QMessageBox::Warning, MainWindow::tr("Blank card"), QString::fromUtf8(warning),
+                  QMessageBox::Ok | QMessageBox::Cancel, window);
+  box.setObjectName("blankCardAsk");
+  box.setDefaultButton(QMessageBox::Cancel);
+  return box.exec() == QMessageBox::Ok && a == window->face()->app() && npq_debug_sim_id(a) == sim;
+}
+
 bool MainWindow::cardInsert(const QString &path) {
   npq_app *a = face_->app();
-  if (!a) return false;
+  if (!a || !confirmCard(this, path.toUtf8().constData())) return false;
   if (!npq_card_insert(a, path.toUtf8().constData(), false)) {
     error(tr("Card reader"), tr("Cannot insert card. Check format, reader availability, and whether a card is already in use."));
     return false;
@@ -1285,7 +1297,9 @@ bool MainWindow::cardInsert(const QString &path) {
 bool MainWindow::cardInsertBlank() {
   npq_app *a = face_->app();
   if (!a) return false;
-  const bool ok = npq_card_present(a) ? npq_card_remove(a) : npq_card_insert(a, nullptr, true);
+  const bool remove = npq_card_present(a);
+  if (!remove && !confirmCard(this, nullptr)) return false;
+  const bool ok = remove ? npq_card_remove(a) : npq_card_insert(a, nullptr, true);
   if (!ok) error(tr("Card reader"), tr("Card reader unavailable or busy."));
   face_->refresh();
   return ok;

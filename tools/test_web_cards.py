@@ -106,6 +106,23 @@ with sync_playwright() as pw:
     page.screenshot(path=str(a.output/'65-STD08A.png'))
     print('PASS STD08A real ROM 212 F = 373.15 K and visible A–E', flush=True)
 
+    # A blank file and Insert blank card both clear the HP-65 in RUN.
+    upload(page, '#card-insert', b'PROG 0\n', 'empty.prog')
+    page.wait_for_function("document.querySelector('#confirm-dialog').open || document.querySelector('#card-out').textContent.includes('empty.prog')")
+    assert page.locator('#confirm-dialog').is_visible(), 'blank file must ask before erasing the program'
+    warning = page.locator('#confirm-message').inner_text()
+    assert all(word in warning for word in ('RUN', 'erase', 'W/PRGM', 'record')), warning
+    assert page.evaluate('document.activeElement.id') == 'confirm-cancel'
+    page.keyboard.press('Enter')
+    assert page.locator('#card-label-strip span').count() == 5
+    page.locator('#card-blank').click()  # remove
+    page.locator('#card-blank').click()
+    assert page.locator('#confirm-dialog').is_visible()
+    page.screenshot(path=str(a.output/'65-blank-card.png'))
+    page.keyboard.press('Escape')
+    page.locator('#confirm-dialog').wait_for(state='hidden')
+    print('PASS Cancel retains program for recording', flush=True)
+
     labels = ['Kelvin & <K>', 'Celsius', '温度', 'Line 1\nLine 2', 'Fahrenheit']
     # Bundled pacs ship with the program; only your own libraries export.
     assert page.locator('#library-export').is_disabled()

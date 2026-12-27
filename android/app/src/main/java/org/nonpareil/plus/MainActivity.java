@@ -237,6 +237,20 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean module(long h,String path);
  static native String moduleLoadChecked(long h,String path);
  static native boolean card(long h,String path,int action);
+ static native String cardEraseWarning(long h,String path);
+ void confirmCard(String path,Runnable insert){
+  String warning=cardEraseWarning(handle,path);
+  if(warning==null){insert.run();return;}
+  AlertDialog dialog=dialogs.builder().setTitle("Blank card").setMessage(warning)
+   .setPositiveButton("Erase program",(d,w)->insert.run()).setNegativeButton("Cancel",null).show();
+  Button cancel=dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+  cancel.setFocusableInTouchMode(true);
+  cancel.requestFocus();
+ }
+ private void insertCard(String path,int action){
+  if(card(handle,path,action))cardLibrary.clearActive(model);
+  else message(action==0?"Cannot insert this card: invalid format or reader busy. The transaction may have changed calculator state.":"Card reader unavailable or busy.");
+ }
  static native String[][] registerSnapshot(long h);
  static native String registerApply(long h,String generation,int[] rows,String[] values);
  RegisterEditor registerEditor;
@@ -3795,7 +3809,10 @@ private static final Object[][] MENU={
   case 6:startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),100);break;
   case MENU_RECORD_CARD:if(!card(handle,null,4))message("Set W/PRGM and use a writable card with the reader idle.");break;
   case MENU_LABEL_CARD:labelInsertedCard();break;
-  case 7:if(!card(handle,null,cardRevision(handle)!=0?3:1))message("Card reader unavailable or busy.");else cardLibrary.clearActive(model);break;
+  case 7:
+   if(cardRevision(handle)!=0)insertCard(null,3);
+   else confirmCard(null,()->insertCard(null,1));
+   break;
   case 8:
    // Model 65 exports plain-text program cards (.prog); all others use the XML format.
    // The .prog card goes out as application/octet-stream: as text/plain, the documents provider
@@ -4923,7 +4940,7 @@ private void installBundle(android.net.Uri uri){
     if(request==107){importV41(target);}
     else if(request==105){importDump(target);}
     else if(request==103){message(programImport(handle,target.getPath()));}
-    else {cardLibrary.clearActive(model);if(!card(handle,target.getPath(),0))message("Cannot insert this card: invalid format or reader busy. The transaction may have changed calculator state.");}
+    else confirmCard(target.getPath(),()->insertCard(target.getPath(),0));
    }else if(request==115){   // Browse... for an overlay file
     ByteArrayOutputStream bytes=new ByteArrayOutputStream();
     try(InputStream in=pickedInput(data)){

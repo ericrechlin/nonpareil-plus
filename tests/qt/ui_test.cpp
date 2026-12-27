@@ -4089,6 +4089,44 @@ static void checkTypedTextKept(const QString &root) {
   g_expectSettings = false;
 }
 
+static void checkBlankCard(const QString &root) {
+  npq::MainWindow w(root);
+  w.show();
+  CHECK(w.openFresh(catalogPath("/65/65.kml")), "no HP-65");
+  run(w.face(), 1.0);
+  QTemporaryDir dir;
+  QFile program(dir.filePath("program.prog"));
+  CHECK(program.open(QIODevice::WriteOnly), "cannot create program card");
+  program.write("PROG 2\n84\n24\n");
+  program.close();
+  const QString blank = dir.filePath("blank.prog");
+  int asked = 0;
+  auto answer = QMessageBox::Cancel;
+  QTimer poll;
+  QObject::connect(&poll, &QTimer::timeout, [&] {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (!box) return;
+    ++asked;
+    CHECK(box->defaultButton() == box->button(QMessageBox::Cancel), "Cancel is not the default");
+    CHECK(box->text().contains("RUN") && box->text().contains("erase") && box->text().contains("W/PRGM") &&
+          box->text().contains("record"), "missing warning: %s", qPrintable(box->text()));
+    const QString shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+    if (asked == 1 && !shots.isEmpty()) box->QWidget::grab().save(shots + "/blank-card.png");
+    if (auto *button = box->button(answer)) button->click(); else box->reject();
+  });
+  g_expectAsk = true;
+  poll.start(30);
+  CHECK(w.cardInsertBlank() && w.cardSave(blank) && w.cardInsertBlank(), "read and remove on empty memory");
+  CHECK(w.cardInsert(program.fileName()) && !asked, "read a real program without asking");
+  CHECK(!w.cardInsert(blank) && asked == 1 && npq_card_present(w.face()->app()), "Cancel must keep the inserted program card");
+  CHECK(w.cardInsertBlank() && asked == 1, "Remove Card must not ask");
+  CHECK(!w.cardInsertBlank() && asked == 2 && !npq_card_present(w.face()->app()), "Insert Blank Card must ask before erasing the program");
+  answer = QMessageBox::Ok;
+  CHECK(w.cardInsertBlank() && asked == 3 && npq_card_present(w.face()->app()), "OK must insert the card");
+  CHECK(w.cardInsert(blank) && asked == 3, "no question once empty");
+  g_expectAsk = false;
+}
+
 static void checkWand(const QString &root) {
   npq::MainWindow m(root);
   m.show();
@@ -4745,7 +4783,7 @@ int main(int argc, char **argv) {
   QTimer modalGuard;
   QObject::connect(&modalGuard, &QTimer::timeout, [] {
     if (QWidget *m = QApplication::activeModalWidget()) {
-      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || m->objectName() == "toolEditsAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
+      if ((m->objectName() == "resumeAsk" || m->objectName() == "recentGone" || m->objectName() == "paperAsk" || m->objectName() == "blankCardAsk" || m->objectName() == "exitSaveAsk" || m->objectName() == "changesAsk" || m->objectName() == "toolEditsAsk" || qobject_cast<QFileDialog *>(m)) && g_expectAsk) return;   // a question its test answers
       if (g_expectSettings) return;   // File > Settings: its test closes it
       QString text;
       if (auto *box = qobject_cast<QMessageBox *>(m)) text = box->windowTitle() + ": " + box->text();
@@ -4788,6 +4826,11 @@ int main(int argc, char **argv) {
     if (argc > 2) return failures ? 1 : 0;
   }
   if (argc > 3 && QString(argv[2]) == "--signal-during-question") return signalDuringQuestion(root, argv[3]);
+  if (argc > 2 && QString(argv[2]) == "--only-blank-card") {
+    checkBlankCard(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
   if (argc > 2 && QString(argv[2]) == "--only-wand") {
     checkWand(root);
     std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
@@ -5625,6 +5668,7 @@ int main(int argc, char **argv) {
       checkResetStays(root);
       checkFirmwareSaves(root);
       checkTypedTextKept(root);
+      checkBlankCard(root);
       checkWand(root);
       checkProgramMemoryFollows(root);
       if (!adaptive.isEmpty()) checkWindowItems(root, fifteen, adaptive, thirty5Path(count));

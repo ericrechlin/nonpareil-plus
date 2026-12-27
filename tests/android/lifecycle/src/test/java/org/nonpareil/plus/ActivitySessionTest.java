@@ -418,6 +418,38 @@ public class ActivitySessionTest {
         assertEquals("NOTES", MainActivity.memoryAction(h, 7, 0, 0, null));
     }
 
+    @Test public void blankCardAsksBeforeErasingProgram() throws Exception {
+        ShadowChoreographer.setPaused(true);
+        MainActivity a = prepared("65").create().start().resume().visible().get();
+        long h = a.registerHandle();
+        for (int i = 0; i < 20; i++) MainActivity.tick(h, 0.05);
+        Path program = a.getCacheDir().toPath().resolve("seed.prog");
+        Files.write(program, "PROG 2\n84\n24\n".getBytes());
+        assertTrue(MainActivity.card(h, program.toString(), 0));
+        long revision = MainActivity.cardRevision(h);
+        Uri blank = Uri.parse("content://test/empty.prog");
+        Shadows.shadowOf(a.getContentResolver()).registerInputStream(blank, new java.io.ByteArrayInputStream("PROG 0\n".getBytes()));
+        a.onActivityResult(100, Activity.RESULT_OK, new Intent().setData(blank));
+        assertEquals("blank file replaced the card before confirmation", revision, MainActivity.cardRevision(h));
+        AlertDialog question = ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue(question.isShowing());
+        String warning = Shadows.shadowOf(question).getMessage().toString();
+        assertTrue(warning, warning.contains("RUN") && warning.contains("erase") && warning.contains("W/PRGM") && warning.contains("record"));
+        assertTrue(question.getButton(AlertDialog.BUTTON_NEGATIVE).hasFocus());
+        question.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(7)); // Remove card
+        assertEquals(0, MainActivity.cardRevision(h));
+        a.onOptionsItemSelected(new org.robolectric.fakes.RoboMenuItem(7)); // Insert blank
+        question = ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue(question.isShowing());
+        assertEquals(0, MainActivity.cardRevision(h));
+        question.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+        assertTrue(MainActivity.card(h, program.toString(), 2));
+        assertEquals("PROG 0\n", new String(Files.readAllBytes(program)));
+    }
+
     @Test public void revokedCardAccessLeavesCalculatorIntact() throws Exception {
         MainActivity a = prepared("41cv").create().start().resume().get();
         MainActivity.pause(a.registerHandle(), true);

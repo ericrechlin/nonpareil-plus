@@ -467,6 +467,24 @@ static bool read_program_codes(np_app *a, uint8_t code[NP_HP65_PROGRAM_STEPS]) {
          sub_markers == length - 102;
 }
 
+bool np_hp65_blank_erases(np_app *a, const char *path) {
+  uint8_t position, current[NP_HP65_PROGRAM_STEPS];
+  if (sim_get_switch(a->sim, 1, &position) && position == 1) return false;
+  if (path) {
+    int codes[NP_HP65_PROGRAM_STEPS];
+    unsigned count;
+    np_card_slot slot = {.side = 1};
+    if (!parse_card(path, codes, &count)) return false;
+    for (unsigned i = 0; i < count; i++)
+      if (codes[i]) return false;  /* code zero is NOP, not the digit 0 */
+    if (!np_hp65_card_lettering(path, &slot)) return false;
+  }
+  if (!read_program_codes(a, current)) return true;  /* cannot establish that memory is empty */
+  for (unsigned i = 0; i < NP_HP65_PROGRAM_STEPS; i++)
+    if (current[i]) return true;
+  return false;
+}
+
 int np_hp65_load_program(np_app *a, const np_program *p, np_prog_report *r) {
   memset(r, 0, sizeof *r);
   r->first_bad_step = -1;

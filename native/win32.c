@@ -3888,7 +3888,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       np_win32_program_memory_show(w,&app,ui_font,210,160);
       break;
     case CARD_OPEN:
-      if (app && choose(w, path, false, card_open_filter())) {
+      if (app && choose(w, path, false, card_open_filter()) && np_cl_confirm_card(w,&app,path)) {
         np_cl_clear_active();
         if(!np_card_insert(app, path, false, false))
         MessageBoxA(w,
@@ -3898,6 +3898,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       }
       break;
     case CARD_NEW:
+      if (app && !np_card_band(app) && !np_cl_confirm_card(w,&app,NULL)) break;
       np_cl_clear_active();
       if (app && !(np_card_band(app) ? np_card_remove(app) : np_card_insert(app, NULL, true, false)))
         MessageBoxA(w, "Card reader unavailable or busy.", "Card reader",

@@ -243,6 +243,7 @@ int main(int argc, char **argv) {
   /* W/PRGM mode (slide switch): insertion records the CURRENT program,
      blank included; protected cards refuse the write. */
   check(sim_set_switch(a->sim, 1, 1), "switch to W/PRGM");
+  check(!np_card_erase_warning(a, NULL), "W/PRGM records without a question");
   check(!np_hp65_card_insert(a, NULL, false, true),
         "protected W/PRGM insert refused");
   check(np_hp65_card_insert(a, NULL, false, false),
@@ -257,12 +258,24 @@ int main(int argc, char **argv) {
 
   /* Back to RUN: blank insert loads an empty program. */
   check(sim_set_switch(a->sim, 1, 0), "switch to RUN");
+  check(np_card_erase_warning(a, NULL) != NULL, "new media in RUN would erase the program");
+  check(!np_card_erase_warning(a, "hp65-card-test-in.txt"), "a program card is not blank");
+  check(write_file("hp65-card-test-blank.txt", "PROG 1\n00\n") &&
+        !np_card_erase_warning(a, "hp65-card-test-blank.txt"), "digit zero is a step");
+  check(write_file("hp65-card-test-blank.txt", "PROG 1\n") &&
+        !np_card_erase_warning(a, "hp65-card-test-blank.txt"), "an invalid file cannot erase");
+  check(write_file("hp65-card-test-blank.txt", "PROG 1\n001: 35 01\n") &&
+        np_card_erase_warning(a, "hp65-card-test-blank.txt"), "a card with only NOP is blank");
+  check(reg(a, cpu, "hp65_program", 2) == 34 && a->card_completed == 3,
+        "checking the card left the program and reader unchanged");
   check(np_hp65_card_insert(a, NULL, true, false), "RUN blank insert");
   check(reg(a, cpu, "hp65_program", 2) == 0, "RUN blank clears program");
   check(a->card && !strcmp(a->card, "PROG 0\n"), "blank snapshot");
   check(np_hp65_card_save(a, "hp65-card-test-blank.txt"), "blank save");
   check(file_contains("hp65-card-test-blank.txt", "PROG 0\n"),
         "blank card text");
+  check(!np_card_erase_warning(a, NULL) && !np_card_erase_warning(a, "hp65-card-test-blank.txt"),
+        "no question for empty memory");
 
   /* Protected read keeps a tagged snapshot that still exports cleanly. */
   check(np_hp65_card_insert(a, "hp65-card-test-in.txt", false, true),
@@ -312,6 +325,7 @@ int main(int argc, char **argv) {
     uint64_t digit = 2, pointer = 61;
     sim_write_register(a->sim, cpu, r, 1, &digit);
     sim_write_register(a->sim, cpu, r, 101, &pointer);
+    check(np_card_erase_warning(a, "hp65-card-test-blank.txt") != NULL, "saved empty card, pointer at end");
     check(np_hp65_card_write(a, "hp65-card-test-full.txt"),
           "export full card with final-slot pointer");
     check(file_contains("hp65-card-test-full.txt", "PROG 100\n"),

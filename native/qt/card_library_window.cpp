@@ -177,11 +177,15 @@ QString CardLibraryWindow::loadSelected(bool confirm) {
   if (!item || !a || !catalog_) return tr("No card is selected.");
   const int library = item->data(0, Qt::UserRole).toInt(), index = item->data(1, Qt::UserRole).toInt();
   char text[1024] = "", message[512] = "";
-  if (!npq_cards_offer(catalog_, a, library, index, text, sizeof text)) return QString::fromUtf8(*text ? text : "This card cannot be loaded.");
-  if (*text) {   // a translation, or the HP-41's reader, says what it will do and asks
+  bool erases;
+  if (!npq_cards_offer(catalog_, a, library, index, text, sizeof text, &erases)) return QString::fromUtf8(*text ? text : "This card cannot be loaded.");
+  if (*text) {   // translation, HP-41 reader or blank program card
     const QString title = load_->text();
-    if (!confirm || QMessageBox::question(this, title, QString::fromUtf8(text), QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok)
+    const auto sim = npq_debug_sim_id(a);
+    if (!confirm || QMessageBox::question(this, title, QString::fromUtf8(text), QMessageBox::Ok | QMessageBox::Cancel,
+                                           erases ? QMessageBox::Cancel : QMessageBox::NoButton) != QMessageBox::Ok)
       return confirm ? QString() : QString::fromUtf8(text);
+    if (face_->app() != a || npq_debug_sim_id(a) != sim || tree_->currentItem() != item) return {};
   }
   const bool loaded = npq_cards_load(catalog_, a, library, index, message, sizeof message);
   face_->refresh();
