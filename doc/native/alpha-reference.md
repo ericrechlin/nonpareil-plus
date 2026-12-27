@@ -6,7 +6,7 @@ with its shifted legends. Open it while the calculator is running.
 | Platform | Where to find the back label |
 |---|---|
 | Windows | **View → Back Label** opens the label in a separate resizable window. |
-| Web | Open the **Back Label** tab in the tool panel. |
+| Web | Choose **Back label** in the toolbar. |
 | Android | Swipe sideways from the calculator or choose **View → Back Label**. |
 
 The shared renderer in `native/back_diagram.c` draws the labels using Eric

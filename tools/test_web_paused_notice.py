@@ -52,7 +52,11 @@ def main():
         check('notice-takes-no-pointer-input',
               page.evaluate("getComputedStyle(document.getElementById('paused-notice')).pointerEvents") == 'none')
         check('pause-button-highlighted', page.evaluate("$('pause').classList.contains('attention')"))
-        page.locator('#calc-pane').screenshot(path=str(args.output / 'item1-paused-notice.png'))
+        box = page.locator('#paused-notice').bounding_box()
+        check('notice-clears-toolbar-and-calculator', all(
+            box['y'] + box['height'] <= page.locator(s).bounding_box()['y'] + 0.5
+            for s in ('#toolbar', '#calc-pane')))
+        page.screenshot(path=str(args.output / 'item1-paused-notice.png'))
         check('notice-goes-away', until(page, lambda: not notice_visible(page), 5))
 
         # Keyboard: a key the calculator maps (digit 7) while paused.

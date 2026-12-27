@@ -146,7 +146,7 @@ def firmware_draft(page, check):
     for answer in ('confirm-cancel', 'discard-memory'):
         page.select_option('#firmware-select', '80-regular')
         page.wait_for_selector('#discard-memory')
-        assert 'Stack and Registers' in page.text_content('#confirm-dialog')
+        assert 'Stack and registers' in page.text_content('#confirm-dialog')
         page.click('#' + answer)
         if answer == 'confirm-cancel':
             page.wait_for_function("$('firmware-select').value === '80'")
@@ -282,14 +282,14 @@ def all_tool_drafts(page, check):
         document.getElementById('pm-edit-text').click();
         selectRegisterPage(-1);
     }""")
-    fields = [('#pm-text', 'UNFINISHED', 'Program Memory'),
+    fields = [('#pm-text', 'UNFINISHED', 'Program memory'),
               ('#mem-alpha', 'BENCH NOTES', 'Memory Editor ALPHA'),
               ('#mem-index', '12', 'Memory Editor RAM'),
               ('#inspect-address', '002A', 'Inspect execution and memory'),
               ('#inspect-value', '123', 'Inspect execution and memory'),
               ('#mem-value', '456', 'Memory Editor RAM'),
               ('#register-rows tr[data-row="0"] input', '123', 'Full register editor'),
-              ('#stack-levels input', '987', 'Stack and Registers')]
+              ('#stack-levels input', '987', 'Stack and registers')]
     for selector, value, _ in fields:
         page.locator(selector).first.evaluate("""(field, value) => {
             field.value = value;

@@ -36,6 +36,7 @@ def classic_zoom(browser, base, photo):
             page.wait_for_function("window.nonpareilTest.currentSkin === 'pac-classic'")
             for zoom in (1, 2):
                 page.select_option('#zoom', str(zoom))
+                assert 'one device pixel' in page.get_attribute('#zoom', 'title')
                 rect = page.locator('#face').bounding_box()
                 assert round(rect['width'] * dpr) == photo.width * zoom
                 assert round(rect['height'] * dpr) == photo.height * zoom

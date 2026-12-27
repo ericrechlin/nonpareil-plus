@@ -191,8 +191,8 @@ def main():
         # reached and used from the keyboard (Tab, then Enter or Space).
         open_model(page, '15c')
         button = page.locator(TAB)
-        check('tab-named-back-label', button.get_attribute('aria-label') == 'Back Label' and
-              button.get_attribute('title') == 'Back Label', button.get_attribute('title'))
+        check('tab-named-back-label', button.get_attribute('aria-label') == 'Back label' and
+              button.get_attribute('title') == 'Back label', button.get_attribute('title'))
         page.evaluate("document.querySelectorAll('.panel:not([hidden]) .panel-close').forEach(b => b.click())")
         page.focus('#tabs button[data-tab="library"]')    # the button before it on a 15C
         page.keyboard.press('Tab')
@@ -225,7 +225,7 @@ def main():
         page.click(SCROLL)
         open_model(page, '15c')
         show_tab(page)
-        page.evaluate('window.scrollTo(0, 0)')   # the clicks above scrolled the page; click_key aims in the viewport
+        page.locator('#workspace').evaluate('el => el.scrollTo(0, 0)')  # click_key aims in the viewport
         if not display(page).strip():
             click_key(page, base, '15c', 41)
         check('calculator-still-running', until(page, lambda: display(page).strip(), 5), display(page))

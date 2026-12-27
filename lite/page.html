@@ -94,7 +94,7 @@
   h3 { font-size: 1rem; margin: 1rem 0 .5rem }
   fieldset { min-inline-size: 0; margin: 0 0 .85rem; border: 1px solid var(--border) }
   .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem }
-  .fields label { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+  .fields label:not(:has([type=checkbox])) { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
   .a11y-message { min-height: 1.4em; margin: .4em 0 }
   .title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem }
   .title h2 { margin: 0 }
@@ -136,9 +136,9 @@
   #stack .flags dt, #stack .flags dd { display: inline; font: clamp(9px, 2.7vw, 11px) ui-monospace, monospace }
   #stack .flags dt { color: var(--muted) }
   #stack .flags dd[data-set] { color: var(--focus); font-weight: bold }
-  .speed-control { display: flex; align-items: center; gap: .6rem }
-  .speed-control input { width: clamp(5rem, 30vw, 11rem); accent-color: var(--focus) }
-  .speed-control output { min-width: 4.4rem; text-align: right; font-variant-numeric: tabular-nums }
+  [for=speed] { flex-wrap: wrap }
+  #speed { width: clamp(5rem, 30vw, 11rem); accent-color: var(--focus) }
+  #speed-value { min-width: 6rem; text-align: right; font-variant-numeric: tabular-nums }
   #ports { list-style: none; padding: 0; margin: .35rem 0 .75rem }
   #ports li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem }
   #module-choice { max-width: 76%; min-width: 0 }
@@ -154,7 +154,7 @@
   <button type="button" id="collapse-header" aria-label="Collapse header" title="Collapse header"></button>
   <strong>@TITLE@</strong>
   <div class="toolbar">
-    <button type="button" class="toolbar-button" id="stack-link" aria-label="Stack and Registers" title="Stack and Registers" aria-controls="stack" aria-expanded="false"@STACKHIDDEN@>
+    <button type="button" class="toolbar-button" id="stack-link" aria-label="Stack and registers" title="Stack and registers" aria-controls="stack" aria-expanded="false"@STACKHIDDEN@>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="2" y="17" width="20" height="4" rx="1"/></svg>
     </button>
 @PROGRAMBUTTON@
@@ -199,17 +199,17 @@
   <div class="title"><h2 id="settings-title">Settings</h2><form method="dialog"><button>Close</button></form></div>
   <fieldset class="fields">
     <legend>Calculator</legend>
-    <label for="speed">Speed <span class="speed-control"><input type="range" id="speed" min="0" max="5" value="0"><output for="speed" id="speed-value">1×</output></span></label>
-    <label id="compact-row">Compact <input type="checkbox" id="compact"></label>
-    <label id="magnify-row">Magnify display <input type="checkbox" id="magnify"></label>
+    <label for="speed">Speed <input type="range" id="speed" min="0" max="5" value="0"><output for="speed" id="speed-value">1× real time</output></label>
+    <label id="compact-row"><input type="checkbox" id="compact"> Compact</label>
+    <label id="magnify-row"><input type="checkbox" id="magnify"> Magnify display</label>
     <label>Keyboard mapping <select id="mapping"><option value="1">Alphabetic</option><option value="0">Semantic</option></select></label>
-    <label id="beep-row" hidden>Allow Beep <input type="checkbox" id="allow-beep"></label>
+    <label id="beep-row" hidden><input type="checkbox" id="allow-beep"> Play calculator beeps</label>
     <label id="print-row" hidden>Print color <select id="print-color"><option value="blue">Blue</option><option value="black">Black</option></select></label>
   </fieldset>
   <p id="settings-status" class="a11y-message" role="status"></p>
   <div class="actions">
-    <button type="button" id="state-save">Save State As</button>
-    <button type="button" id="state-open">Open State</button>
+    <button type="button" id="state-save">Save state as</button>
+    <button type="button" id="state-open">Open state</button>
     <button type="button" id="reset">New Calculator</button>
   </div>
   <div class="actions" id="aside-row" hidden>
@@ -220,7 +220,7 @@
 </dialog>
 <div id="sidebars">
 <aside id="stack" aria-labelledby="stack-title" hidden>
-  <div class="title"><h2 id="stack-title">Stack and Registers</h2><button type="button" id="stack-close">Close</button></div>
+  <div class="title"><h2 id="stack-title">Stack and registers</h2><button type="button" id="stack-close">Close</button></div>
   <div id="stack-values" tabindex="-1"></div>
 </aside>
 @MODULEPANEL@
@@ -241,7 +241,7 @@
 </dialog>
 
 <dialog id="replace" aria-labelledby="replace-title">
-  <h2 id="replace-title">Open State</h2>
+  <h2 id="replace-title">Open state</h2>
   <p>The state file replaces what this calculator holds now. Do you want to save the current calculator first?</p>
   <form method="dialog" class="actions">
     <button value="save">Save as a File</button>

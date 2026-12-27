@@ -233,7 +233,7 @@ with sync_playwright() as pw:
 
     # HP-97 ROM writes blank media asynchronously; capture only after completion.
     page.locator('#speed').select_option('16')
-    page.locator('#settings-dialog .title button').click()   # the face is behind the dialog
+    page.locator('[data-panel=settings] .panel-close').click()
     before = page.evaluate('window.__np.M()._npw_card_completed()')
     click_switch(page, '97', 2)
     page.locator('#card-blank').click()

@@ -271,7 +271,7 @@ def restore_main_modules(page, state):
     choose_install(page, page.locator("#state-restore"),
                    {"name": "lite-modules.nst", "mimeType": "application/xml", "buffer": state})
     wait_for(page, f"before => {generation} > before", before, timeout=16)
-    page.evaluate("document.getElementById('settings-dialog').close()")
+    page.wait_for_selector('#tab-settings', state='hidden')
     desired = XML.fromstring(state).findall("module")
     restored = XML.fromstring(main_state(page)).findall("module")
     module_key = lambda module: (module.get("port"), module.get("sha256"))
@@ -639,10 +639,12 @@ def check_views(page, model, output, size, dimension):
     assert page.locator("#modules-link").is_visible() == bool(spec.get("modules"))
     assert not page.locator("#modules").is_visible()
     assert page.locator("#beep-row").is_visible() == (model == "41cx" or spec.get("watch", False))
+    assert page.locator('#settings input[type=checkbox]').evaluate_all(
+        'boxes => boxes.length && boxes.every(box => box.parentNode.firstChild === box)')
     assert page.locator("#print-row").is_visible() == spec.get("printer", False)
     assert page.locator("#cards-link").is_visible() == ("card" in spec)
     assert not page.locator("#cards").is_visible()
-    for index, value in ((1, "2×"), (3, "8×"), (5, "Maximum"), (0, "1×")):
+    for index, value in ((1, "2×"), (3, "8×"), (5, "Maximum"), (0, "1× real time")):
         set_speed(page, index)
         assert page.locator("#speed-value").inner_text() == value
     page.locator("#mapping").select_option("1")
@@ -1362,7 +1364,7 @@ def run_model(browser, playwright, base, file, reference, output, model):
         wait_for(page, "() => !localStorage.getItem(storageKey)")
         assert not page.locator("#compact").is_checked()
         assert not page.locator("#magnify").is_checked()
-        assert page.locator("#speed-value").inner_text() == "1×"
+        assert page.locator("#speed-value").inner_text() == "1× real time"
         assert page.locator("#mapping").input_value() == "0"
         if model == "41cx":
             assert page.locator("#ports").inner_text().count("Empty") == 4

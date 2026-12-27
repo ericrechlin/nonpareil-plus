@@ -161,7 +161,7 @@ Large Screen.
 
 On the desktop, choose **Help → Show Keyboard Mappings**. On Android,
 choose **Help → Show keyboard mappings** for a hardware keyboard. Both
-start with the labels off. On the web, open **Keyboard Labels**. The
+start with the labels off. On the web, open **Keyboard labels**. The
 **Show keyboard mappings on the keys** box starts checked, and the labels
 appear only while the panel is open. Each model remembers your choice.
 
@@ -268,9 +268,10 @@ On Linux and macOS it also does this when resuming one calculator would
 overwrite a different saved state. These copies are kept indefinitely.
 
 **Program Debugger** follows calculator program steps. **Internal Debugger**
-follows firmware instructions. Open either from Tools on Windows, from the
-tool panel on Web, or from Debug on Android. Open Stack and Registers alongside
-the listing to see the effect of each step.
+follows firmware instructions. Open either from Tools on Windows or from
+Debug on Android. On the web, choose **Program debugger** or **Internal
+debugger** in the toolbar. Open **Stack and registers** alongside the
+listing to see the effect of each step.
 
 The Program Debugger shows wall-clock milliseconds and emulated cycles from
 resume to the next breakpoint, manual pause or return to idle. Each single

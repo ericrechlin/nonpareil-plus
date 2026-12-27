@@ -31,6 +31,69 @@ def rows_text(page):
       .map(tr => [Number(tr.cells[0].textContent), tr.cells[2].textContent].join('\\t')).join('\\n')""")
 
 
+def hold_backup(page):
+    page.evaluate("""() => {
+      const keep = keepReplacedState;
+      keepReplacedState = async (...args) => {
+        keepReplacedState = keep;
+        const key = await keep(...args);
+        await new Promise(resolve => { window.finishBackup = resolve; });
+        return key;
+      };
+    }""")
+
+
+def open_over_input(browser, base):
+    """Typing after Open state took its backup must cancel the replacement."""
+    def one(name):
+        page = new_page(browser, base, width=1600)
+        open_model(page, '41cx')
+        page.wait_for_timeout(1500)
+        import_raws(page, program=bytes.fromhex('C0 00 F2 00') + name.encode() + bytes.fromhex('25 C0 00 0D'))
+        page.click('[data-tab=programs]')
+        assert rows_text(page).startswith(f'1\tLBL "{name}"'), rows_text(page)
+        return page
+
+    source = one('B')
+    with source.expect_download() as file:
+        source.click('#state-save')
+    state = file.value.path().read_bytes()
+    source.context.close()
+    for case in ('paste', 'key', 'unchanged'):
+        page = one('A')
+        page.click('#pm-edit-text')
+        page.click('#settings-button')
+        assert page.is_visible('#pm-text')
+        hold_backup(page)
+        with page.expect_file_chooser() as pick:
+            page.click('#state-restore')
+        pick.value.set_files({'name': 'B.nst', 'mimeType': 'application/octet-stream', 'buffer': state})
+        page.wait_for_function('!!window.finishBackup', timeout=10000)
+        if case == 'paste':
+            page.focus('#pm-text')
+            page.keyboard.insert_text('my new draft')
+            draft = page.input_value('#pm-text')
+            assert 'my new draft' in draft
+        if case == 'key':
+            page.focus('#face')
+            page.keyboard.press('7', delay=120)
+            page.wait_for_function("text('display_text').trim().startsWith('7')", timeout=5000)
+        page.evaluate('finishBackup()')
+        page.wait_for_function("""() => document.querySelector('#status').textContent.includes('cancelled') ||
+            document.querySelector('#status').textContent.includes('State restored')""", timeout=5000)
+        program = page.text_content('#hp41-programs')[:1]
+        backups = page.evaluate("keptStateStore('readonly', store => store.count())")
+        if case == 'unchanged':
+            check('Open state replaces A with B and keeps a backup', program == 'B' and backups == 1, program)
+        else:
+            held = (page.input_value('#pm-text') == draft and
+                    page.evaluate("!dispatchEvent(new Event('beforeunload', {cancelable: true}))")
+                    if case == 'paste' else page.evaluate("text('display_text').trim().startsWith('7')"))
+            check('Open state keeps late ' + case, held and program == 'A' and backups == 0,
+                  (program, backups, page.text_content('#status')))
+        page.context.close()
+
+
 def import_over_draft(browser, base):
     """A DM41 dump or V41 file replaces A with B. Cancel keeps the draft. Export must name the bytes it saves."""
     import zipfile
@@ -71,15 +134,7 @@ def import_over_draft(browser, base):
             page.wait_for_timeout(750)
 
         # Start an import with no edits, then paste a listing while the backup waits.
-        page.evaluate("""() => {
-          const keep = keepReplacedState;
-          keepReplacedState = async (...args) => {
-            keepReplacedState = keep;
-            const key = await keep(...args);
-            await new Promise(resolve => { window.finishBackup = resolve; });
-            return key;
-          };
-        }""")
+        hold_backup(page)
         bring()
         page.wait_for_function("!!window.finishBackup")
         page.fill('#pm-text', 'my draft')
@@ -112,6 +167,7 @@ def import_over_draft(browser, base):
 def main():
     args = arguments(__doc__)
     with served(args.url) as base, chromium() as browser:
+        open_over_input(browser, base)
         import_over_draft(browser, base)
         page = new_page(browser, base)
         open_model(page, '41cx')

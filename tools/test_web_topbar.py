@@ -27,7 +27,7 @@ for proxy in (Page, Locator):
 
 LEFT = ['model-control', 'overlay-wrap', 'appearance-button', 'rotate-button', 'firmware-button']
 RIGHT = ['zoom', 'stack', 'nut-ram', 'program-debugger', 'programs', 'library', 'cards', 'modules', 'printer',
-         'back', 'theme', 'keyboard', 'reset-button', 'debugger', 'settings-button', 'docs-wrap']
+         'back', 'theme', 'keyboard', 'reset-button', 'debugger', 'settings', 'docs-wrap']
 SHOWN = {
     '15c': {'left': LEFT, 'no_right': ['cards', 'modules', 'printer']},
     '41cx': {'left': ['model-control', 'overlay-wrap', 'appearance-button', 'rotate-button'],
@@ -62,7 +62,7 @@ OUTPUT = Path('/tmp/np-topbar')
 
 def on_top(browser, url):
     # Use a popup in headless browsers. The tab must keep the only core
-    # while a model change, a dialog and the face move between documents.
+    # while a model change, Settings, a dialog and the face move between documents.
     page = browser.new_page()
     page.add_init_script("""Object.defineProperty(window, 'documentPictureInPicture',
         {value: {requestWindow: async () => window.open()}})""")
@@ -74,9 +74,12 @@ def on_top(browser, url):
     small.select_option('#model-select', '97')
     page.wait_for_function("nonpareilTest.currentModel === '97'")
     small.click('#settings-button')
-    small.wait_for_selector('#settings-dialog:modal')
+    small.wait_for_selector('#tab-settings.active')
+    small.click('#appearance-button')
+    small.wait_for_selector('#appearance-dialog:modal')
     small.close()
-    page.wait_for_selector('#settings-dialog:modal')
+    page.wait_for_selector('#tab-settings.active')
+    page.wait_for_selector('#appearance-dialog:modal')
     assert page.evaluate('first[0] === nonpareilTest.module() && first[1] === document.body')
     page.close()
 
@@ -240,6 +243,10 @@ def folded_fit(check, page, url, name, output):
 
 def run(check, page, url, name, phone):
     open_model(page, url, '15c')
+    check(f'{name}: Zoom shows fractions and explains the size at 1×',
+          page.locator('#zoom option:not([data-custom])').all_text_contents()[:7] ==
+          ['Fit', '1/2×', '3/4×', '1×', '3/2×', '2×', '5/2×'] and
+          '1×' in page.get_attribute('#zoom', 'title'))
     for model, want in SHOWN.items():
         open_model(page, url, model)
         page.wait_for_timeout(150)
@@ -247,11 +254,19 @@ def run(check, page, url, name, phone):
         check(f'{name} {model}: left group', bar['left'] == want['left'], bar['left'])
         expect = [b for b in RIGHT if b not in want['no_right']]
         if page.evaluate("!!window.documentPictureInPicture?.requestWindow"):
-            expect.insert(expect.index('settings-button'), 'on-top')
+            expect.insert(expect.index('settings'), 'on-top')
             pin = page.get_by_role('button', name='On top', exact=True)
             check(f'{name} {model}: On top icon', pin.is_visible() and
                   pin.get_attribute('title') == 'On top' and pin.locator('svg').is_visible())
         check(f'{name} {model}: right group, in order', bar['right'] == expect, bar['right'])
+        check(f'{name} {model}: all tool buttons have matching titles, labels and icons', page.evaluate("""() =>
+            [...document.querySelectorAll('#toolbar .toolbar-button')].every(b => {
+                const label = b.getAttribute('aria-label');
+                if (!label || !b.querySelector('svg')) return false;
+                if (b.id === 'rotate-button')
+                    return label === 'Rotate' && (b.hidden && b.title === label || /^Rotate to (portrait|landscape)/.test(b.title));
+                return b.title === label;
+            })"""))
         check(f'{name} {model}: nothing off screen or scrolling', bar['outside'] == 0 and max(bar['scroll']) <= 0,
               (bar['outside'], bar['scroll']))
         check(f'{name} {model}: bar height (one row, two on a phone)', bar['height'] <= (80 if phone else 52),
@@ -333,6 +348,8 @@ def run(check, page, url, name, phone):
     # settings
     open_model(page, url, '41cx')
     page.click('#settings-button')
+    check(f'{name}: Settings keeps the keypad available',
+          page.is_visible('#side-pane #tab-settings.active') and not page.is_visible('dialog:modal'))
     for ident in ('#speed-range', '#beep-settings', '#host-clock', '#state-save', '#state-restore',
                   '#dump-import', '#dump-export', '#lod-import', '#lod-export'):
         check(f'{name}: Settings has {ident}', page.is_visible(ident))
@@ -341,10 +358,19 @@ def run(check, page, url, name, phone):
     check(f'{name}: the speed slider reaches Maximum',
           page.text_content('#speed-value') == 'Maximum' and page.input_value('#speed') == '0')
     page.fill('#speed-range', '2')
+    check(f'{name}: real time and beeps',
+          page.text_content('#speed-value') == '1× real time' and page.input_value('#speed') == '1' and
+          page.inner_text('#beep-settings') == 'Play calculator beeps')
     with page.expect_download() as download:
         page.click('#state-save')
     check(f'{name}: Save state as downloads', download.value.suggested_filename == '41cx.nst')
-    page.click('#settings-dialog .title button')
+    page.click('[data-panel=settings] .panel-close')
+    page.focus('#settings-button')
+    page.keyboard.press('Enter')
+    check(f'{name}: keyboard opens Settings on the slider', page.is_visible('#tab-settings') and
+          page.evaluate("document.activeElement.id === 'speed-range'"))
+    page.keyboard.press('Escape')
+    check(f'{name}: Escape closes Settings', page.is_hidden('#tab-settings'))
 
     # reset
     page.click('#reset-button')
@@ -564,7 +590,14 @@ def run(check, page, url, name, phone):
     page.click('#copy-display-text')
     page.wait_for_function("document.getElementById('status').textContent.length > 0")
     box = page.locator('#status').bounding_box()
-    check(f'{name}: a message drops in at the top', box['y'] < 8, box)
+    # Scrolled controls can have negative coordinates. They are clipped to the workspace.
+    visible_top = page.locator('#workspace').bounding_box()['y']
+    check(f'{name}: a message has its own row above the tools and keys',
+          box['y'] < 8 and box['y'] + box['height'] <= visible_top + 0.5 and
+          page.locator('#status').evaluate("""s => {
+              const r = s.getBoundingClientRect();
+              return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === s;
+          }"""), box)
     page.wait_for_function("document.getElementById('status').textContent === ''", timeout=12000)
     check(f'{name}: and leaves again', True)
 
@@ -572,10 +605,10 @@ def run(check, page, url, name, phone):
     page.click('#tabs button[data-tab="debugger"]')
     page.click('#pause')
     check(f'{name}: paused is marked on the debugger button',
-          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal Debugger (paused)')
+          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal debugger (paused)')
     page.click('#pause')
     check(f'{name}: and cleared on resume',
-          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal Debugger')
+          page.get_attribute('#tabs button[data-tab="debugger"]', 'title') == 'Internal debugger')
     page.click('.panel:not([hidden]) .panel-close')
 
     check(f'{name}: at a server\'s root there is no site name', not page.is_visible('#home-link'))
@@ -623,12 +656,12 @@ def run(check, page, url, name, phone):
     def expand(on):
         page.click('#settings-button')
         page.set_checked('#expand-keys', on)
-        page.click('#settings-dialog .title button')
+        page.click('[data-panel=settings] .panel-close')
 
     page.click('#settings-button')
     check(f'{name}: Expand key hit areas is on by default', page.is_checked('#expand-keys') and
-          'Expand key hit areas' in page.locator('#settings-dialog').inner_text())
-    page.click('#settings-dialog .title button')
+          'Expand key hit areas' in page.locator('#tab-settings').inner_text())
+    page.click('[data-panel=settings] .panel-close')
     point = gap()
     check(f'{name}: there is a gap between keys to try', point is not None)
     check(f'{name}: on, a press just outside a key holds it', owners_at(point) == 1)
@@ -663,7 +696,7 @@ def run(check, page, url, name, phone):
     check(f'{name}: Show keyboard mappings is checked, above the map list',
           page.is_checked('#keymap-labels') and box['y'] + box['height'] <= scheme['y'] + 1, (box, scheme))
     check(f'{name}: Keyboard Labels and Back Label', page.get_attribute('#tabs button[data-tab="keyboard"]',
-          'title') == 'Keyboard Labels' and page.get_attribute('#tabs button[data-tab="back"]', 'title') == 'Back Label')
+          'title') == 'Keyboard labels' and page.get_attribute('#tabs button[data-tab="back"]', 'title') == 'Back label')
     named = lambda: page.evaluate('!!window.nonpareilTest.module()._npw_keymap_labels()')
     check(f'{name}: the keys carry names while the panel is open', named())
     page.uncheck('#keymap-labels')
@@ -988,7 +1021,7 @@ def main():
                     if phone:
                         folded_fit(check, browser.new_page(), url, engine.name, OUTPUT)
                         on_top(browser, url)
-                        check(f'{name}: On top keeps the calculator and open dialog', True)
+                        check(f'{name}: On top keeps the calculator and open Settings panel', True)
                 except Exception as error:  # report it and go on to the next browser
                     import traceback; traceback.print_exc()
                     page.screenshot(path=str(args.output / (name.replace(' ', '-') + '.png')))

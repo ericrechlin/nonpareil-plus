@@ -1299,24 +1299,30 @@ async function keepFrontState(generation, act, replaces) {
   if (key) dropKeptState(key);
   return undefined;
 }
+/* Permission to replace the current calculator does not cover a new draft or
+ * key pressed while its backup is being written. The page body can receive
+ * calculator keys too. Leave the backup question's own buttons alone. */
+async function backupBeforeReplace(generation, act, replaces) {
+  const body = surface.document.body, area = faceCanvas.closest('main');
+  const events = ['input', 'pointerdown', 'keydown', 'paste', 'drop'];
+  let interrupted = false;
+  const stop = event => {
+    if (event.target === body || area.contains(event.target)) interrupted = true;
+  };
+  for (const event of events) body.addEventListener(event, stop, true);
+  const copy = await keepFrontState(generation, act, replaces).finally(() => {
+    for (const event of events) body.removeEventListener(event, stop, true);
+  });
+  if (!interrupted || copy === undefined) return copy;
+  if (copy) dropKeptState(copy);
+  note(act + ' cancelled because you used the calculator while it was saving.');
+  return undefined;
+}
 /* An import into the calculator in front; undefined when the user stopped it. */
 async function importOverFront(generation, replaces, run) {
   if (!await allowToolSwitch(generation, {action: 'importing calculator memory'})) return undefined;
-  // Permission to discard earlier edits does not cover input during a slow backup.
-  const area = faceCanvas.closest('main');
-  const events = ['input', 'pointerdown', 'keydown'];
-  let interrupted = false;
-  const stop = () => { interrupted = true; };
-  for (const event of events) area.addEventListener(event, stop, true);
-  const copy = await keepFrontState(generation, 'Import', replaces).finally(() => {
-    for (const event of events) area.removeEventListener(event, stop, true);
-  });
+  const copy = await backupBeforeReplace(generation, 'Import', replaces);
   if (copy === undefined) return undefined;
-  if (interrupted) {
-    if (copy) dropKeptState(copy);
-    note('Import cancelled because you used the calculator while it was saving.');
-    return undefined;
-  }
   let ok = false;
   try { ok = run(); } finally { if (!ok && copy) dropKeptState(copy); }
   if (ok) {
@@ -2305,7 +2311,7 @@ function syncRotateControl() {
   button.hidden = !two;
   if (!two) return;
   button.disabled = false;
-  button.title = 'Turn the calculator to ' + ROTATIONS[otherOrientation()].toLowerCase() +
+  button.title = 'Rotate to ' + ROTATIONS[otherOrientation()].toLowerCase() +
     (isAdaptive() && cCall('orientation_lock') !== 0 ? ' (the orientation lock follows)' : '');
 }
 async function rotateTo(orientation) {
@@ -3265,6 +3271,11 @@ function zoomSizes() {
 }
 function syncZoomSizes() {
   const select = $('zoom'), sizes = zoomSizes();
+  if (M && currentModel) {
+    select.title = isAdaptive()
+      ? 'Zoom. At 1× the face is ' + cCall('design_width') + ' × ' + cCall('design_height') + ' CSS pixels.'
+      : 'Zoom. At 1× each pixel in the picture occupies one ' + (bitmapPac() ? 'device' : 'CSS') + ' pixel.';
+  }
   const presets = [...select.options].filter(option => option.value !== 'fit' && !option.dataset.custom);
   if (presets.length === sizes.length && presets.every((option, i) => parseFloat(option.value) === sizes[i]))
     return;
@@ -3273,7 +3284,7 @@ function syncZoomSizes() {
   for (const zoom of sizes) {
     const option = document.createElement('option');
     option.value = String(zoom);
-    option.textContent = zoom + '×';
+    option.textContent = (Number.isInteger(zoom) ? zoom : zoom === 0.75 ? '3/4' : (2 * zoom) + '/2') + '×';
     select.appendChild(option);
   }
   select.value = chosen;
@@ -3318,8 +3329,11 @@ function isAdaptive() {
 }
 
 /* Bitmap pac zoom is measured in physical pixels per source pixel. */
+function bitmapPac() {
+  return currentSkin && currentSkin.startsWith('pac-');
+}
 function bitmapZoomUnit() {
-  return currentSkin && currentSkin.startsWith('pac-') ? 1 / (surface.devicePixelRatio || 1) : 1;
+  return bitmapPac() ? 1 / (surface.devicePixelRatio || 1) : 1;
 }
 
 /* At high DPI Chromium can round the CSS canvas bounds before painting.
@@ -4099,7 +4113,7 @@ function updateStatusLine() {
   $('pause').dataset.paused = paused ? '1' : '0';
   $('pause').textContent = paused ? 'Resume' : 'Pause';
   const debuggerButton = /** @type {HTMLElement} */ (surface.document.querySelector('#tabs button[data-tab="debugger"]'));
-  const debuggerName = 'Internal Debugger' + (paused ? ' (paused)' : '');
+  const debuggerName = 'Internal debugger' + (paused ? ' (paused)' : '');
   if (debuggerButton.title !== debuggerName) {
     debuggerButton.title = debuggerName;
     debuggerButton.setAttribute('aria-label', debuggerName);
@@ -4926,15 +4940,19 @@ function docsMenuOpen(open) {
   if (open) placeDocsMenu();
   $('docs-button').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
-/* Under the button, opening toward the side with more room (the toolbar
- * wraps on narrow windows, which can put the button at the left). */
+/* The toolbar can wrap, leaving the button in the middle of the last row. */
 function placeDocsMenu() {
-  const menu = $('docs-menu'), button = $('docs-button').getBoundingClientRect();
-  const leftward = button.right > surface.innerWidth / 2;
-  menu.style.right = leftward ? '0' : 'auto';
-  menu.style.left = leftward ? 'auto' : '0';
-  if (leftward) keepMenuOnScreen(menu);
+  const menu = $('docs-menu');
+  if (menu.hidden) return;
+  const button = $('docs-wrap').getBoundingClientRect(), bar = $('toolbar').getBoundingClientRect();
+  menu.style.maxWidth = 'min(34em, ' + (bar.width - 8) + 'px)';
+  menu.style.maxHeight = 'calc(100dvh - ' + (button.bottom + 8) + 'px - var(--safe-bottom, 0px))';
+  const width = menu.getBoundingClientRect().width;
+  const left = Math.max(bar.left + 4, Math.min(button.right - width, bar.right - 4 - width));
+  menu.style.left = (left - button.left) + 'px';
 }
+observeSize(placeDocsMenu, $('toolbar'), $('toasts'));
+onResize(placeDocsMenu);
 function buildDocsMenu() {
   const menu = $('docs-menu');
   menu.replaceChildren();
@@ -4992,7 +5010,10 @@ function buildDocsMenu() {
   };
   menu.append(document.createElement('hr'), about);
 }
-$('docs-button').onclick = () => docsMenuOpen($('docs-menu').hidden);
+$('docs-button').onclick = event => {
+  docsMenuOpen($('docs-menu').hidden);
+  if (!event.detail && !$('docs-menu').hidden) $('docs-menu').querySelector('button:enabled').focus();
+};
 document.body.addEventListener('click', (e) => {
   if (!$('docs-wrap').contains(e.target)) docsMenuOpen(false);
 });
@@ -5024,7 +5045,7 @@ $('overlay-file').onchange = async () => {
 /* ---- Paused notice ------------------------------- */
 
 /* A calculator key pressed while the emulator is paused does nothing
- * visible, so say why in a short notice over the faceplate. It is not
+ * visible, so say why in a short notice above the toolbar. It is not
  * modal and does not take focus. The rule, words and duration are the ones
  * Win32 and Android use (native/pause_notice.h): only presses on a
  * calculator key, or keyboard keys the skin maps, while paused. These
@@ -5035,7 +5056,7 @@ function showPausedNotice() {
   notice.textContent = text('pause_notice_text') + ': press ';
   const resume = document.createElement('b');
   resume.textContent = 'Resume';
-  notice.append(resume, ' in the Internal Debugger to run it');
+  notice.append(resume, ' in the Internal debugger to run it');
   notice.hidden = false;
   $('pause').classList.add('attention');
   clearTimeout(pausedNoticeTimer);
@@ -5132,7 +5153,7 @@ $('allow-beep').onchange = () => {
   configureBeepSetting();
 };
 /* A browser starts sound only from a click or a key: the first one does, on a
- * calculator that can sound, unless Allow beep is off. A finger going down is not
+ * calculator that can sound, unless Play calculator beeps is off. A finger going down is not
  * such a gesture (its lifting is), and a phone suspends the sound for a call or a
  * locked screen: sound that is on but not running is started again at the next one. */
 function startAudio(event) {
@@ -6084,8 +6105,8 @@ const toolFields = [
   ['Inspect execution and memory', 'inspect-value', 'inspect-address'],
   ['HP-41 Memory Editor RAM', 'mem-value', 'mem-index'],
   ['HP-41 Memory Editor ALPHA', 'mem-alpha'],
-  ['Card Library', 'card-title'],
-  ['Program Memory', 'progmem-codes'],
+  ['Card library', 'card-title'],
+  ['Program memory', 'progmem-codes'],
   ['', 'mem-flag', 'mem-xm', 'bp-add-text', 'dbg-count', 'trace-bank', 'trace-first', 'trace-last']
 ];
 const toolInputs = new Set();
@@ -6189,9 +6210,9 @@ function programHasEdits() {
 async function allowToolSwitch(generation, {clearing = false, action = 'changing calculators'} = {}) {
   const drafts = [];
   if (registerDirtyFields().length) drafts.push('Full register editor');
-  if (programHasEdits()) drafts.push('Program Memory');
-  if (stackHasEdits()) drafts.push('Stack and Registers');
-  if (nutRamEditing) drafts.push('Nut RAM Editor');
+  if (programHasEdits()) drafts.push('Program memory');
+  if (stackHasEdits()) drafts.push('Stack and registers');
+  if (nutRamEditing) drafts.push('Nut RAM editor');
   for (const [name, value] of toolFields)
     if (name && !drafts.includes(name) && toolInputs.has(value)) drafts.push(name);
   if (drafts.length) {
@@ -6794,8 +6815,10 @@ async function chooseFirmware(name) {
 
 /* ---- Boot ------------------------------------------------------------ */
 
-function note(message) {
-  $('status').textContent = message;
+function note(message, container = $('toasts')) {
+  const status = $('status');
+  if (container !== status.parentElement) container.append(status);
+  status.textContent = message;
 }
 
 /* The ring turns in the middle of the page from the start until the first complete picture
@@ -7192,7 +7215,7 @@ $('new').onclick = async () => {
   } catch (error) { /* already gone */ }
   dropSession(model);
   surface.document.body.dataset.newOutcome = 'cleared';
-  $('settings-dialog').close();
+  if (openPanels.includes('settings')) closePanel('settings');
   $('reset-dialog').close();
   note('Factory reset: the ' + name + '\u2019s continuous memory is cleared.');
 };
@@ -7237,7 +7260,7 @@ const PANELS_PREFERENCE = 'nonpareil.panels';
 const PANEL_WIDTH_PREFERENCE = 'nonpareil.panel.width.';
 /* default widths in rem */
 const PANEL_REM = { stack: 20, 'nut-ram': 30, 'program-debugger': 30, programs: 28, library: 26, cards: 28,
-  modules: 28, wand: 27, printer: 23, back: 40, keyboard: 18, debugger: 40 };
+  modules: 28, wand: 27, printer: 23, back: 40, keyboard: 18, debugger: 40, settings: 23 };
 const PANEL_MIN_REM = 16;
 /** @type {Map<string, HTMLElement>} */
 const panels = new Map();
@@ -7288,8 +7311,11 @@ function layoutPanels() {
   for (const [name, panel] of panels) {
     const on = shown.includes(name), button = panelButton(name);
     if (name === 'wand' && !on && !panel.hidden) refreshWand.close();
+    if (name === 'settings' && on && panel.hidden) syncKeepStorage();
     panel.hidden = !on;
-    panel.style.order = String(shown.indexOf(name));
+    /* A long open library must not separate Settings from the keypad.
+     * Keep the saved order for when the panels go side by side again. */
+    panel.style.order = stacked && name === 'settings' ? '-1' : String(shown.indexOf(name));
     panel.style.width = on && !stacked ? panelWidth(name) + 'px' : '';
     $('tab-' + name).classList.toggle('active', on);
     button.classList.toggle('active', on);
@@ -7340,6 +7366,11 @@ function showPanel(name) {
   syncPanels(name);
   savePanels();
   refreshPanel(name);
+  if (name === 'settings' && panelsStacked()) {
+    $('tab-settings').scrollTop = 0;
+    $('toolbar').scrollIntoView({block: 'start'});
+    return;
+  }
   /* after the panel has drawn: a back label or a paper gives it its height only then */
   if (panelsStacked()) surface.requestAnimationFrame(() => surface.requestAnimationFrame(() =>
     panels.get(name).scrollIntoView({ block: 'nearest' })));
@@ -7347,6 +7378,8 @@ function showPanel(name) {
 function closePanel(name) {
   openPanels = openPanels.filter(other => other !== name);
   syncPanels();
+  /* The next tap can precede the resize observer. */
+  if (name === 'settings' && currentModel && fitFace) applyZoom();
   savePanels();
   faceCanvas.focus({ preventScroll: true });
 }
@@ -7715,7 +7748,7 @@ function refreshStack() {
           const question = info ? (set ? info.set : info.clear) : '';
           if (question) {
             box.checked = !set; /* unchanged until the answer */
-            const yes = await confirmAction('Stack and Registers', question,
+            const yes = await confirmAction('Stack and registers', question,
               [{id: 'confirm-yes', label: 'Yes', value: true}], 'No');
             if (!yes) return;
           }
@@ -8227,8 +8260,10 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.qu
     else { setPanelWidth(name, panel.getBoundingClientRect().width + step); panelResized(name); }
   });
   panel.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || event.defaultPrevented || /** @type {Element} */ (event.target).closest('dialog, input, textarea, select')) return;
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (name !== 'settings' && /** @type {Element} */ (event.target).closest('dialog, input, textarea, select')) return;
     event.preventDefault();
+    if (name === 'settings') event.stopPropagation();
     closePanel(name);
   });
 
@@ -8243,6 +8278,7 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.qu
     /* a page script's click never opens the first panel */
     if (!event.isTrusted && !openPanels.length) return;
     showPanel(name);
+    if (name === 'settings' && !event.detail) $('speed-range').focus();
   });
 }
 onResize(() => syncPanels());
@@ -8945,7 +8981,7 @@ async function refreshProgramLibrary() {
   try {
     await ensureProgramLibrary();
   } catch (error) {
-    $('program-details').textContent = 'The Program Library is not available: ' + error.message;
+    $('program-details').textContent = 'The Program library is not available: ' + error.message;
     return;
   }
   if (generation !== modelGeneration || !currentModel) return;
@@ -9307,7 +9343,7 @@ $('state-restore').onclick = async () => {
         if (!copy) throw new Error('Backup unavailable');
         if (await confirmAction('Backup not opened',
             'The browser could not keep this backup safe. Your calculator has not changed. Save a copy and open the .nst file ' +
-            'with Open State. If you get a ZIP, extract it first and choose the .mod files when asked.',
+            'with Open state. If you get a ZIP, extract it first and choose the .mod files when asked.',
             [{id: 'download-backup', label: 'Save as a file', value: true}]))
           downloadStoredSession(kept[0], copy);
         return;
@@ -9331,7 +9367,7 @@ $('state-restore').onclick = async () => {
   let replaced = null;
   if (!other || other === currentModel) {
     if (!await allowToolSwitch(generation, {action: 'restoring calculator state'})) return;
-    replaced = await keepFrontState(generation, 'Open', 'Opening the state replaces it.');
+    replaced = await backupBeforeReplace(generation, 'Open', 'Opening the state replaces it.');
     if (replaced === undefined) return;
   }
   const ok = (!other || other === currentModel) && withStaged(file.name, file.data,
@@ -9381,7 +9417,7 @@ $('state-restore').onclick = async () => {
     cardPictureText = false;
     showActiveCard();
   }
-  $('settings-dialog').close();
+  if (openPanels.includes('settings')) closePanel('settings');
   note('State restored from ' + file.name + '.');
   if (!changed) showStateNotice('State restored');   // openModel has shown it
 };
@@ -9630,6 +9666,12 @@ $('module-browser').addEventListener('keydown', (/** @type {KeyboardEvent} */ ev
   moduleBrowserSelectRow(rows[next]);
   event.preventDefault();
 });
+/* Keep confirmation with the ports. Its expiry must not move an adjacent
+ * tool, such as the Wand opened just after plugging in its module. */
+function moduleInstalled(message) {
+  const field = $('module-load').closest('fieldset');
+  note(message, field.offsetWidth ? field : $('toasts'));
+}
 $('module-load').onclick = async () => {
   const name = $('module-select').value;
   if (!currentModel || !name) return;
@@ -9651,7 +9693,7 @@ $('module-load').onclick = async () => {
     moduleRecentUse(name);
     if (moduleBrowserPick && moduleBrowserPick.port === port) moduleBrowserPick = null;
     fillModuleSelect();
-    note(done);
+    moduleInstalled(done);
   }
 };
 
@@ -9709,7 +9751,7 @@ $('module-upload').onclick = async () => {
   const file = /\.rom$/i.test(picked.name) ? await convertRom(picked, generation) : picked;
   if (!file || generation !== modelGeneration) return;
   const done = await plugModule(file.name, file.data, generation);
-  if (done) note(done);
+  if (done) moduleInstalled(done);
 };
 
 $('module-remove').onclick = async () => {
@@ -11017,7 +11059,7 @@ function showToast() {
   toast.classList.toggle('error', error);
   toast.classList.toggle('in-face', message === failureShown && !$('face-failed').hidden);
   if (message && !/^Boot failed/.test(message))
-    toastTimer = setTimeout(() => { toast.textContent = ''; }, error ? TOAST_ERROR_MS : TOAST_MS);
+    toastTimer = setTimeout(() => note(''), error ? TOAST_ERROR_MS : TOAST_MS);
 }
 new MutationObserver(showToast).observe($('status'), {childList: true, characterData: true, subtree: true});
 
@@ -11036,7 +11078,6 @@ for (const dialog of surface.document.querySelectorAll('dialog')) {
 }
 $('appearance-button').onclick = () => { refreshHp75Screen(); syncAppearance(); syncMagnifyControl(); openDialog('appearance-dialog'); };
 $('firmware-button').onclick = () => openDialog('firmware-dialog');
-$('settings-button').onclick = () => { openDialog('settings-dialog'); syncKeepStorage(); };
 /* A browser may delete what a page stored when the disk is almost full, unless it was asked to keep it. Some decide by
  * themselves, Firefox asks the user: so only the button asks. */
 async function syncKeepStorage(refused = false) {
@@ -11154,8 +11195,6 @@ for (const [id, collapsed] of /** @type {[string, boolean][]} */ ([['collapse-he
     setHeaderCollapsed(collapsed);
     $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
   };
-observeSize(() => surface.document.body.style.setProperty('--header-height', $('toolbar').offsetHeight + 'px'),
-            $('toolbar'));
 
 /* Restore the saved layout. The first open checks which panels apply. */
 syncPanels();

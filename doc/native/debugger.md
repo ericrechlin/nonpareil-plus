@@ -93,7 +93,7 @@ different address or bank is reported at its actual destination.
 
 ## Program Debugger
 
-Open **Tools → Program Debugger** on Windows, the **Program Debugger** tab on Web, or **Debug → Program Debugger** on Android to see numbered calculator instructions.
+Open **Tools → Program Debugger** on Windows, **Program debugger** in the web toolbar, or **Debug → Program Debugger** on Android to see numbered calculator instructions.
 You can leave **Tools → Stack and Registers** open beside it. Both windows follow
 the same calculator. The listing is read-only. Use Program Memory to edit it.
 
@@ -160,8 +160,8 @@ The **Nut RAM Editor** shows every RAM register of the HP-41C, 41CV and 41CX
 and of the Voyagers (10C, 11C, 12C, 15C and 16C) as a tree, highest address
 first, grouped by what the calculator uses each register for. On Windows it is
 in the **Tools** menu: after **HP-41 Modules** on the 41 series, in its own
-section after **Program Library** on the Voyagers. On the Web it is the **Nut
-RAM Editor** tab, just before **Internal Debugger**. On Android it is **Debug →
+section after **Program Library** on the Voyagers. In the web toolbar choose
+**Nut RAM editor** beside **Stack and registers**. On Android it is **Debug →
 Nut RAM editor**, and in the swipe pages and the side panel it comes just before
 the Internal debugger.
 

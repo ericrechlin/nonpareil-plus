@@ -35,6 +35,7 @@ html, body {
 
 [hidden] { display: none !important; }
 body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+#workspace { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 
 /* Some standalone windows extend under system controls even with viewport-fit=contain. */
 @media (display-mode: standalone) {
@@ -44,7 +45,6 @@ body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; 
     padding: var(--safe-top) env(safe-area-inset-right, 0px) var(--safe-bottom) env(safe-area-inset-left, 0px);
   }
   body #expand-header { top: calc(4px + var(--safe-top)); left: calc(4px + env(safe-area-inset-left, 0px)); }
-  body #toasts { top: var(--safe-top); }
 }
 
 header {
@@ -165,7 +165,7 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 .tab label.line { display: block; margin: .3rem 0; }
 #tab-keyboard #keymap-labels-label { display: block; margin-bottom: .4rem; }
 #face-shadow { position: absolute; left: -10px; top: -10px; pointer-events: none; max-width: none; }
-#face, #face-card, #face-paper, #paused-notice { z-index: 1; }
+#face, #face-card, #face-paper { z-index: 1; }
 #face-resize { z-index: 2; }
 #face { position: relative; }
 :root[data-theme="dark"] #face-shadow { display: none; }
@@ -367,14 +367,20 @@ pre.small { font-size: 11px; color: var(--muted); }
 /* Narrow windows: the panel goes below the calculator, and only then does the
    page scroll. */
 @media (max-width: 719px) {
-  body { height: auto; min-height: 100dvh; overflow: auto; }
-  body:has(#side-pane.collapsed) { height: 100dvh; min-height: 0; overflow: hidden; }
-  main { flex-direction: column; flex: none; }
-  #calc-pane { flex: none; height: calc(100dvh - var(--header-height, 5rem) - var(--safe-top, 0px) - var(--safe-bottom, 0px)); }
+  #workspace { overflow: auto; }
+  #workspace:has(#side-pane.collapsed) { overflow: hidden; }
+  main { flex-direction: column; }
+  #calc-pane { flex: none; height: 100%; }
   #side-pane { flex-direction: column; }
   .panel { width: 100% !important; border-left: 0; border-top: 1px solid var(--line); }
   .panel-grip { display: none; }
   .tab { flex: none; overflow: visible; }
+  /* Keep the keypad in reach while adjusting Settings. Other panels may
+     still scroll below the calculator, as before. */
+  main:has(#tab-settings.active) #calc-pane { height: 45%; }
+  main:has(#tab-settings.active) #side-pane { height: 55%; }
+  [data-panel="settings"] { flex: none; max-height: 100%; }
+  #tab-settings { flex: auto; overflow: auto; }
 }
 
 #module-ports { margin: 0 0 8px; }
@@ -464,25 +470,6 @@ dialog::backdrop { background: #0008; }
 .keyboard-map kbd { font-family: inherit; border: 1px solid var(--muted); border-radius: 3px;
   padding: 0 4px; margin-right: 2px; }
 
-/* Paused notice: shown over the faceplate when a
-   calculator key is pressed while the emulator is paused. Not modal; it
-   never takes pointer input or focus. */
-#paused-notice {
-  position: absolute; left: 50%; top: 18%;
-  transform: translateX(-50%);
-  max-width: 90%;
-  padding: 8px 14px;
-  line-height: 1.35;
-  font-size: 14px;
-  text-align: center;
-  color: #111;
-  background: var(--accent);
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-  z-index: 3;
-}
-#paused-notice[hidden] { display: none; }
 #pause.attention { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 /* While paused the button reads Resume and is red. */
 #pause[data-paused="1"] { background: #b3261e; border-color: #e0574f; color: #fff; }
@@ -517,7 +504,7 @@ dialog::backdrop { background: #0008; }
 /* Help > HP Documentation: built like the Overlay menu. */
 #docs-wrap { position: relative; display: inline-block; }
 #docs-menu {
-  position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; width: max-content; min-width: 18em; max-width: min(34em, 92vw); max-height: 75vh; overflow: auto;
+  position: absolute; top: calc(100% + 4px); z-index: 30; width: max-content; overflow: auto; overflow-wrap: anywhere;
   background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
@@ -663,22 +650,25 @@ dialog::backdrop { background: #0009; }
 .title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem; }
 .title h2 { margin: 0; font-size: 1.2rem; }
 .panel-dialog select { max-width: 100%; min-width: 0; }
-.panel-dialog fieldset { border: 1px solid var(--line); margin: 0 0 .8rem; }
+.panel-dialog fieldset, #tab-settings fieldset { border: 1px solid var(--line); margin: 0 0 .8rem; }
 .radios, .checks, .fields { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 fieldset.fields { display: flex; }
-.speed-control { display: flex; align-items: center; gap: .6rem; }
-.speed-control output { min-width: 4.4rem; }
+#tab-settings label { color: var(--text); font-size: .95rem; }
+.speed-control { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; width: 100%; }
+.speed-control input { min-width: 4rem; flex: 1 1 5rem; }
+.speed-control output { min-width: 4.4rem; text-align: right; }
 #variant-select, #hp41-font-select, #skin-control, #speed { display: none !important; }
 #large-screen-group:has(#hp75-screen-row[hidden]) { display: none; }
 
-/* Messages, at the top */
-#toasts { position: fixed; z-index: 20; top: 0; left: 50%; transform: translateX(-50%); display: flex;
-  flex-direction: column; align-items: center; gap: 4px; width: max-content; max-width: calc(100vw - 2rem); pointer-events: none; }
+/* Leave the messages in view when scrolling to a panel below the calculator. */
+#toasts { display: flex; flex-direction: column; align-items: center; gap: 4px; max-height: 25dvh; overflow: auto; }
+body > #toasts { order: -1; flex: none; }
+body:has(#toolbar[hidden]) > #toasts { margin-inline: 2.5rem; }
+#toasts > div:empty { display: none; }
 #toasts > div:not(:empty) { padding: .5rem .8rem; border-radius: 0 0 .45rem .45rem; background: #25282d; color: #fff;
-  box-shadow: 0 2px 8px #0005; font-size: .875rem; overflow-wrap: anywhere; max-width: 100%; animation: toast-in 180ms ease-out; }
+  flex: none; font-size: .875rem; overflow-wrap: anywhere; max-width: 100%; }
+#toasts > #paused-notice:not(:empty) { background: var(--accent); color: #111; pointer-events: none; }
 #toasts > #status.in-face { display: none; }   /* said where the calculator is */
-@keyframes toast-in { from { transform: translateY(-100%); } }
-@media (prefers-reduced-motion: reduce) { #toasts > div { animation: none !important; } }
 .screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 #keymap-scheme { width: 100%; padding-inline: .25rem; font-size: .8rem; }

@@ -107,6 +107,16 @@ def main():
         page.keyboard.press('Escape')
         check('escape-closes-about', not about.is_visible() and
               help_button.evaluate('button => document.activeElement === button'))
+        page.set_viewport_size({'width': 390, 'height': 360})
+        help_button.press('Enter')
+        menu = page.locator('#docs-menu')
+        rect = menu.bounding_box()
+        check('help-fits-short-window', rect and rect['x'] >= 0 and rect['y'] >= 0 and
+              rect['x'] + rect['width'] <= 390 and rect['y'] + rect['height'] <= 360, rect)
+        check('help-opens-on-manual', menu.locator('button:focus').count() == 1)
+        page.keyboard.press('Escape')
+        check('escape-returns-to-help', not menu.is_visible() and
+              help_button.evaluate('button => document.activeElement === button'))
         page.set_viewport_size({'width': 360, 'height': 640})
         help_button.click()
         page.get_by_role('menuitem', name='About', exact=True).click()

@@ -231,7 +231,7 @@ function changed() {
 function storageFailure() {
   if (storageWarned) return;
   storageWarned = true;
-  const text = "The browser could not save this session. Use Settings → Save State As to keep a copy.";
+  const text = "The browser could not save this session. Use Settings → Save state as to keep a copy.";
   if (settings.open) settingsMessage(text);
   else notice(text, 0);
 }
@@ -334,7 +334,7 @@ async function openAside() {
   dirty ||= sessionUsed;
   save();
   if (dirty || storageWarned) {
-    settingsMessage("The calculator you have now is not saved, so it stays. Use Save State As first, then New Calculator.");
+    settingsMessage("The calculator you have now is not saved, so it stays. Use Save state as first, then New Calculator.");
     return;
   }
   const failed = "The browser could not open the calculator that was set aside. Your current calculator is still open.";
@@ -440,7 +440,7 @@ function save() {
     if (!mayReplace(storageBase)) {
       if (!storageWarned) {
         storageWarned = true;
-        const text = "Another window saved this file. Use Settings → Save State As to keep this session.";
+        const text = "Another window saved this file. Use Settings → Save state as to keep this session.";
         if (settings.open) settingsMessage(text);
         else notice(text, 0);
       }
@@ -807,7 +807,7 @@ function applyPreferences() {
   toolbar.hidden = preferences.collapsed;
   expandHeader.hidden = !preferences.collapsed;
   keyboard.setAttribute("aria-pressed", String(preferences.labels));
-  const label = preferences.speed === "0" ? "Maximum" : preferences.speed + "×";
+  const label = preferences.speed === "0" ? "Maximum" : preferences.speed === "1" ? "1× real time" : preferences.speed + "×";
   $("speed").value = String(speeds.indexOf(preferences.speed));
   $("speed").setAttribute("aria-valuetext", label);
   $("speed-value").value = label;
@@ -1191,7 +1191,7 @@ async function askReplace() {
   await new Promise(resolve => dialog.addEventListener("close", resolve, {once: true}));
   if (dialog.returnValue !== "save") return dialog.returnValue === "open";
   download(payload.model + ".nst", snapshot());
-  return confirmChoice("Open State", "Check that the file is in your downloads before replacing this calculator.",
+  return confirmChoice("Open state", "Check that the file is in your downloads before replacing this calculator.",
     "Open the Other File");
 }
 

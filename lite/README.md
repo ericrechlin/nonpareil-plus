@@ -18,7 +18,7 @@ by dragging an edge. Close it or choose **Return calculator to this tab**
 in the original tab to bring the same calculator back. Keep the tab open
 while you work. Closing it closes both windows.
 
-The header opens Stack, Programs, Cards, Modules and Back Label sidebars where
+The header opens Stack, Programs, Cards, Modules and Back label sidebars where
 available. Wide windows fit two sidebars. Opening another closes the oldest one.
 On phones, sidebars open over the calculator, and showing or loading a card
 closes the Cards sidebar. The theme
@@ -26,7 +26,7 @@ button cycles through Auto, Light and Dark. Auto follows your system theme.
 Programs accepts pasted listings for the current calculator and can save them
 as files for Nonpareil+. **Revert** reloads the calculator’s listing. On
 the HP-41 series, **Delete** removes the selected program after confirmation.
-On models with books, open **Program Library** in the Programs sidebar, choose
+On models with books, open **Program library** in the Programs sidebar, choose
 a book and a program, then select **Load**. The HP-41 adds the listing to the
 programs already in memory. Keyboard listings follow the calculator’s normal
 program entry rules. Book links appear next to the catalog credit.
@@ -36,8 +36,9 @@ on the HP-75C one line in EDIT mode (Cmd on a Mac). Selected text, text fields
 and open dialogs keep the browser’s own copy and paste.
 
 Settings includes Compact mode where the face supports it, Magnify display
-(not on the HP-75C), a speed slider,
-Save State As and Open State. On the HP-65, HP-67 and HP-97, open **Cards**
+(except on the HP-75C), **Speed**, **Save state as** and **Open state**.
+The normal speed reads **1× real time**. On models with sound you can turn
+**Play calculator beeps** on or off. On the HP-65, HP-67 and HP-97, open **Cards**
 to show, label and load cards. Import in RUN or choose New Card in W/PRGM,
 then Export to download the card. The HP-65 uses `.prog` and the HP-67 and
 HP-97 use XML. Click or tap printed paper to tear it off after confirmation.
@@ -48,7 +49,7 @@ The HP-41 series offers built-in application pacs and other ROMs through
 **Modules**, which also accepts .MOD files. Keep the corresponding .MOD file for any exported state that uses
 an uploaded module. If local storage is available, your browser keeps your
 session when you use the same file path and browser profile. To keep a copy, use
-**Settings → Save State As**; **Settings → Open State** reads it.
+**Settings → Save state as**. Use **Settings → Open state** to read it.
 Now and then Chrome shows a page opened from a file an empty Local Storage. The
 page then loads itself again once, and if that does not help, it asks. Try Reload
 first. If the calculator becomes readable after Start New, choose Open It to go on
@@ -59,7 +60,7 @@ with it, or Save It as a File to download it before you start a new one.
 **Files and Ports** imports numbered BASIC listings, raw HP-75 files such as
 programs, text and LEX, and files selected from LIF disc or cassette images.
 Choose a file in calculator memory and use **Export .75** to download it in
-the same raw format. **Program Library** has the eleven Users’ Library
+the same raw format. **Program library** has the eleven Users’ Library
 Solutions books and HP’s HPILCMDS, MCOPY and INSTALL LEX files.
 
 **HDRIVE** mounts or creates LIF images. The browser keeps the mounted copies.
