@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 /** All JNI access is confined to the UI thread, including lifecycle calls. */
 public final class MainActivity extends Activity {
  final CalculatorDialogs dialogs=new CalculatorDialogs(this);
- private void closeSessionDialogs(){dialogs.close();closeSettings();}
+ private void closeSessionDialogs(){confirmedCardTarget=0;dialogs.close();closeSettings();}
  private FaceplatePacs faceplatePacs = new FaceplatePacs();
  static { System.loadLibrary("nonpareil_android"); }
  static native long open(String path);
@@ -130,6 +130,7 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native String[] romConvert(String path,String name,String dir,int hint);
  static native String moduleMoveTo(long h,int from,int to);
  static native String[] cardRead41(long h,String path);
+ static native String cardWarning41(long h);
  /* 0.16 module memory (doc/native/hp41-module-memory.md). */
  static native String[] moduleChangePreview(long h,int op,int port,int to,String path);
  static native String moduleRemoveChecked(long h,int port);
@@ -239,10 +240,12 @@ static native int hostClocks(int change);   /* np_hp41/hp75_set_host_clock; bits
  static native boolean card(long h,String path,int action);
  static native String cardEraseWarning(long h,String path);
  void confirmCard(String path,Runnable insert){
-  String warning=cardEraseWarning(handle,path);
+  confirmCard("Blank card",cardEraseWarning(handle,path),"Erase program",insert);
+ }
+ private void confirmCard(String title,String warning,String action,Runnable insert){
   if(warning==null){insert.run();return;}
-  AlertDialog dialog=dialogs.builder().setTitle("Blank card").setMessage(warning)
-   .setPositiveButton("Erase program",(d,w)->insert.run()).setNegativeButton("Cancel",null).show();
+  AlertDialog dialog=dialogs.builder().setTitle(title).setMessage(warning)
+   .setPositiveButton(action,(d,w)->insert.run()).setNegativeButton("Cancel",null).show();
   Button cancel=dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
   cancel.setFocusableInTouchMode(true);
   cancel.requestFocus();
@@ -4057,12 +4060,21 @@ private static final Object[][] MENU={
     .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"data-track.xml"),117);
   else message(result.substring(1));
  }
+ private long confirmedCardTarget;
  void readCard41(){
   if(handle==0||(capabilities(handle)&1)==0)return;
-  dialogs.builder().setTitle("Read card").setMessage(HP41Modules.READ_WARNING)
-   .setPositiveButton("Choose file…",(d,w)->startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
-    .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),113))
-   .setNegativeButton("Cancel",null).show();
+  String warning=cardWarning41(handle);
+  confirmCard("Read card",warning,"Choose file…",()->{
+   confirmedCardTarget=warning==null?0:handle;
+   startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),113);
+  });
+ }
+ private void readPickedCard41(Intent data){
+  File raw=new File(getCacheDir(),"card-read.raw");
+  try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(raw)){
+   byte[] b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>1024*1024)throw new IOException("File too large for a program card dump");out.write(b,0,n);}
+  }catch(IOException|SecurityException ex){message("Cannot access the selected file. "+ex.getMessage());return;}
+  finishReadCard41(raw);
  }
  void finishReadCard41(File raw){
   String[] result=cardRead41(handle,raw.getPath());
@@ -4964,11 +4976,10 @@ private void installBundle(android.net.Uri uri){
      byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);
     }
    }else if(request==113){
-    File raw=new File(getCacheDir(),"card-read.raw");
-    try(InputStream in=pickedInput(data);OutputStream out=new FileOutputStream(raw)){
-     byte[] b=new byte[8192];int n,total=0;while((n=in.read(b))!=-1){total+=n;if(total>1024*1024)throw new IOException("File too large for a program card dump");out.write(b,0,n);}
-    }
-    finishReadCard41(raw);
+    // Recheck if a program stopped during file selection or the activity was recreated.
+    String warning=confirmedCardTarget==handle?null:cardWarning41(handle);
+    confirmedCardTarget=0;
+    confirmCard("Read card",warning,"Replace program",()->readPickedCard41(data));
    }else if(request==112){
     int port=modules.pendingPort;
     boolean valid=model.equals(modules.pendingModel)&&port>=1&&port<=4;

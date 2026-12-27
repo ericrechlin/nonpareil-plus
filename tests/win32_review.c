@@ -119,10 +119,18 @@ static int startup_notices;
 /* What happens while a message is up. */
 static void (*message_open)(void);
 static int blank_questions, blank_answer = IDCANCEL;
+static int replace_questions, replace_answer = IDCANCEL;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
   if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
   if (message_open) message_open();
+  if (!strcmp(scenario, "read-card-41") && !strcmp(title, "Read Card") && (flags & MB_TYPEMASK) == MB_OKCANCEL) {
+    require((flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel is the default for replacement");
+    require(strstr(text, "no END") && strstr(text, "replace") && strstr(text, "GTO . ."), text);
+    printf("Read Card: %s\n", text);
+    replace_questions++;
+    return replace_answer;
+  }
   if (!strcmp(scenario, "blank-card") && !strcmp(title, "Blank card")) {
     require((flags & MB_TYPEMASK) == MB_OKCANCEL && (flags & MB_DEFMASK) == MB_DEFBUTTON2, "Cancel by default");
     require(strstr(text, "RUN") && strstr(text, "erase") && strstr(text, "W/PRGM") && strstr(text, "record"), text);
@@ -3271,6 +3279,29 @@ static void card_through(HWND w, const char *path) {
   for (int i = 0; i < 300 && (app->card_busy || app->card_completed == completed); i++) pump(5);
   require(!app->card_busy && app->card_completed != completed, "the card went through the reader");
   pump(60);
+}
+static int read_card_41(HWND w) {
+  sim_advance(app->sim, 300000);
+  unsigned char card[] = {0xc0, 0, 0xf2, 0, 'P', 0x11, 0xc0, 0, 0x0d};
+  GetTempPathA(sizeof state_open_path, state_open_path);
+  strcat(state_open_path, "np-read-card.raw");
+  FILE *f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write first card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(!replace_questions && np_hp41_has_global_label(app, "P"), "no question with empty memory");
+  card[4] = 'Q';
+  f = fopen(state_open_path, "wb");
+  require(f && fwrite(card, 1, sizeof card, f) == sizeof card && !fclose(f), "write second card");
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  require(replace_questions == 1 && np_hp41_has_global_label(app, "P") && !np_hp41_has_global_label(app, "Q"),
+          "Read Card must ask before replacing an open program");
+  replace_answer = IDOK;
+  SendMessage(w, WM_COMMAND, CARD41_READ, 0);
+  DeleteFileA(state_open_path);
+  *state_open_path = 0;
+  require(replace_questions == 2 && !np_hp41_has_global_label(app, "P") && np_hp41_has_global_label(app, "Q"),
+          "OK replaces the open program");
+  return 0;
 }
 static int blank_card(HWND w) {
   sim_advance(app->sim, 300000);
@@ -6455,6 +6486,7 @@ static const struct review_case {
   {"modules-choose",L"build/all-calculators/41cv/41cv.kml",modules_choose},
   {"wand",L"build/all-calculators/41cx-adaptive/41cx.kml",wand_case},
   {"blank-card",L"build/all-calculators/65/65.kml",blank_card},
+  {"read-card-41",L"build/all-calculators/41cx/41cx.kml",read_card_41},
   {"modules-open",L"build/all-calculators/41cv-adaptive/41cv.kml",modules_open},
   {"paper-kept",L"build/all-calculators/41cv/41cv.kml",paper_kept},
   {"paper-question-97",L"build/all-calculators/97/97.kml",paper_question},

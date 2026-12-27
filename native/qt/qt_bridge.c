@@ -1213,6 +1213,7 @@ bool npq_programs_load_dup(npq_program_lib *p, npq_app *an, int index, bool repl
 }
 
 /* ---- HP-41 program cards ---- */
+const char *npq_card41_warning(npq_app *a) { return np_hp41_card_warning(APP(a)); }
 npq_card41_result npq_card41_read(npq_app *an, const char *path, char *message, size_t size) {
   np_app *a = APP(an);
   if (!a || !(np_capabilities(a) & NP_CAP_HP41)) { snprintf(message, size, "This is not an HP-41."); return NPQ_CARD41_FAILED; }

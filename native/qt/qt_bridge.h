@@ -437,6 +437,7 @@ bool npq_programs_load_dup(npq_program_lib *p, npq_app *a, int index, bool repla
 /* ---- HP-41 program cards (Tools > Read Card, Write Card): a card dump (.raw) moves a program in or out of program memory ---- */
 typedef enum { NPQ_CARD41_FAILED = 0, NPQ_CARD41_READ = 1, NPQ_CARD41_READ_FOREIGN = 2 } npq_card41_result;
 /* Read a program card dump into program memory; message says what happened or why not. */
+const char *npq_card41_warning(npq_app *a);
 npq_card41_result npq_card41_read(npq_app *a, const char *path, char *message, size_t size);
 size_t npq_card41_programs(npq_app *a);   /* the programs in memory (Write Card writes the only one) */
 bool npq_card41_write(npq_app *a, const char *path);

@@ -2248,6 +2248,10 @@ JNIEXPORT jstring JNICALL JNI(stateNotice)(JNIEnv *e, jclass c) {
   const char *text = np_state_notice();
   return (*e)->NewStringUTF(e, text ? text : "");
 }
+JNIEXPORT jstring JNICALL JNI(cardWarning41)(JNIEnv *e, jclass c, jlong h) {
+  const char *warning = np_hp41_card_warning((np_app *)(intptr_t)h);
+  return warning ? (*e)->NewStringUTF(e, warning) : NULL;
+}
 /* 82104A Read Card for a program card dump (.raw), worded as on Win32:
    {"ok"|"foreign"|"error", message}. */
 JNIEXPORT jobjectArray JNICALL JNI(cardRead41)(JNIEnv *e, jclass c, jlong h, jstring path) {
