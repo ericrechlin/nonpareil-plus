@@ -2734,6 +2734,17 @@ void np_hp75_hpil_apply(np_app *a) {
   capricorn_hpil_devices(a->sim, &c);
 }
 unsigned np_hp75_hpil_refused(const np_app *a) { return a ? a->hp75_refused : 0; }
+uint64_t np_hp75_disc_stamp(const np_app *a, unsigned drive) {
+  const capricorn_reg_t *r = np_is_hp75(a) ? capricorn_reg(a->sim) : NULL;
+  if (!r || drive >= 2 || !r->disc_on[drive]) return 1;
+  /* A partial record can sit between frames. The ROM returning to its
+     prompt clears may_have_written. Also let the last frames settle. */
+  uint64_t last = r->disc_used[drive];
+  if (r->disc[drive].used || r->disc[drive].may_have_written ||
+      (last && (sim_get_cycle_count(a->sim) + 1 - last) * r->cycle_seconds < .2))
+    return 0;
+  return last + 1;
+}
 static void hp75_claims_release(np_app *a) {
   np_claim_release(a->hp75_disc_claim[0]);
   np_claim_release(a->hp75_disc_claim[1]);

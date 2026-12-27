@@ -7532,6 +7532,8 @@ function refreshStack() {
 setInterval(() => {
   if ($('tab-stack').classList.contains('active') && !$('side-pane').classList.contains('collapsed'))
     refreshStack();
+  if ($('appearance-dialog').open && !$('hp75-hpil').hidden)
+    for (const n of [1, 2]) refreshHp75Count(n, false);
 }, 250);
 
 /* Choosing the Back Label tab draws the back label inside
@@ -7614,6 +7616,24 @@ $('hp75-pod').onchange = () => {
  * HP-75 and every one opened after. */
 const hp75Media = () => text('hp75_media').split('\n').filter(Boolean);
 let hp75FileUse = null;
+const hp75Seen = [0, 0];
+function refreshHp75Count(n, opening) {
+  const i = n - 1, stamp = cCall('hp75_disc_stamp', i);
+  if (!opening && (!stamp || hp75Seen[i] === stamp)) return;
+  hp75Seen[i] = stamp;
+  const name = hp75Hpil.disc[i], bit = n === 1 ? HP75_DISC : HP75_DISC2;
+  let about;
+  if (hp75RecoveryBlocked) about = 'Disc recovery is pending. Reload to retry.';
+  else if (hp75Refused & bit) about = 'In use by another tab: this HP-75 has no HDRIVE' + n + '.';
+  else if (!(hp75Hpil.devices & bit)) about = 'Off the loop.';
+  else if (!name) about = 'No image: the HP-75 finds no medium.';
+  else if (!stamp) about = 'Drive busy';
+  else {
+    const line = withStr(hp75ImagePath(name), p => text('hp75_check_image', p));
+    about = line.startsWith('!') ? line.slice(1) : line;
+  }
+  $('hp75-about-' + n).textContent = about;
+}
 async function refreshHp75Hpil() {
   const on = currentModel ? cCall('hp75_pod') !== -1 : false;
   $('hp75-hpil').hidden = !on;
@@ -7632,17 +7652,7 @@ async function refreshHp75Hpil() {
     if (!$('hp75-medium-' + n).options.length)
       $('hp75-medium-' + n).replaceChildren(...media.map((m, k) =>
         Object.assign(new Option(m.replace(/^\*/, ''), String(k)), { selected: m.startsWith('*') })));
-    const bit = n === 1 ? HP75_DISC : HP75_DISC2;
-    let about = '';
-    if (hp75RecoveryBlocked) about = 'Disc recovery is pending. Reload to retry.';
-    else if (hp75Refused & bit) about = 'In use by another tab: this HP-75 has no HDRIVE' + n + '.';
-    else if (!(h.devices & bit)) about = 'Off the loop.';
-    else if (!name) about = 'No image: the HP-75 finds no medium.';
-    else {
-      const line = withStr(hp75ImagePath(name), p => text('hp75_check_image', p));
-      about = line.startsWith('!') ? line.slice(1) : line;
-    }
-    $('hp75-about-' + n).textContent = about;
+    refreshHp75Count(n, true);
     $('hp75-download-' + n).disabled = !name;
   }
   $('hp75-on-1').checked = (h.devices & HP75_DISC) !== 0;

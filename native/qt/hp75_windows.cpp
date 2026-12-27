@@ -414,12 +414,31 @@ Hp75HpilWindow::Hp75HpilWindow(FaceWidget *face, QWidget *parent) : QDialog(pare
   bottom->addWidget(close);
   top->addLayout(bottom);
   refresh();
+  connect(&timer_, &QTimer::timeout, this, [this] {
+    if (!face_->app()) return;
+    for (int i = 0; i < 2; i++) refreshDrive(i, false);
+  });
 }
 
 bool Hp75HpilWindow::onLoop(unsigned device) const {
   npq_hpil_devices h;
   npq_hpil_devices_get(face_->app(), &h);
   return h.devices & device;
+}
+
+void Hp75HpilWindow::refreshDrive(int i, bool opening) {
+  const auto stamp = npq_hp75_disc_stamp(face_->app(), i);
+  if (!opening && (!stamp || stamp == seen_[i])) return;
+  seen_[i] = stamp;
+  npq_hpil_devices h;
+  npq_hpil_devices_get(face_->app(), &h);
+  char about[300] = "";
+  if (npq_hpil_devices_refused(face_->app()) & (i ? NPQ_HPIL_DISC2 : NPQ_HPIL_DISC))
+    about_[i]->setText(tr("In use by another window: this HP-75 has no HDRIVE%1.").arg(i + 1));
+  else if (!stamp) about_[i]->setText(tr("Drive busy"));
+  else if (h.disc[i][0] && !npq_hpil_check_image(h.disc[i], about, sizeof about))
+    about_[i]->setText(tr("Not a LIF disc image"));
+  else about_[i]->setText(QString::fromUtf8(about));
 }
 
 void Hp75HpilWindow::refresh() {
@@ -431,10 +450,7 @@ void Hp75HpilWindow::refresh() {
     const unsigned bit = i ? NPQ_HPIL_DISC2 : NPQ_HPIL_DISC;
     const bool on = h.devices & bit;
     path_[i]->setText(h.disc[i][0] ? QString::fromUtf8(h.disc[i]) : tr("No medium"));
-    char about[300] = "";
-    if (refused & bit) std::snprintf(about, sizeof about, "%s", qPrintable(tr("In use by another window: this HP-75 has no HDRIVE%1.").arg(i + 1)));
-    else if (h.disc[i][0] && !npq_hpil_check_image(h.disc[i], about, sizeof about)) std::snprintf(about, sizeof about, "%s", qPrintable(tr("Not a LIF disc image")));
-    about_[i]->setText(QString::fromUtf8(about));
+    refreshDrive(i, true);
     drive_[i]->setChecked(on);
     protect_[i]->setChecked(h.read_only[i]);
     choose_[i]->setEnabled(on);

@@ -2014,6 +2014,7 @@ void npq_hpil_devices_set(npq_app *a, const npq_hpil_devices *h) {
 }
 void npq_hpil_devices_defaults(const npq_hpil_devices *h) { np_hp75_hpil_defaults((const np_hp75_hpil *)h); }
 unsigned npq_hpil_devices_refused(const npq_app *a) { return np_hp75_hpil_refused(CAPP(a)); }
+uint64_t npq_hp75_disc_stamp(const npq_app *a, unsigned drive) { return np_hp75_disc_stamp(CAPP(a), drive); }
 bool npq_hpil_check_image(const char *path, char *about, size_t size) { return np_hp75_check_image(path, about, size); }
 bool npq_hpil_new_image(const char *path, unsigned medium, char *error, size_t size) { return np_hp75_new_image(path, medium, error, size); }
 size_t npq_hpil_media(char *names, size_t each, size_t capacity, unsigned *default_index) {
