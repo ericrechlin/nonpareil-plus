@@ -119,10 +119,10 @@ void FaceWidget::fitToWidget(bool followDesign) {
     const bool holdShown = win && win->proportionsHeld() && !allowOrientationTurn_ && npq_has_two_orientations(app_) && !heldLock;
     if (holdShown) npq_set_orientation_lock(app_, npq_shown_orientation(app_));
     // A face that stretches freely is asked for the widget's own size (what it drew last decides nothing here).
-    const QRect box = letterbox_ ? faceRect() : rect();
+    const QRect box = faceRect();
     const int w = int(std::lround(box.width() * ratio())), h = int(std::lround(box.height() * ratio()));
     if (w > 0 && h > 0 && (w != npq_width(app_) || h != npq_height(app_))) {
-      if (letterbox_) npq_fit(app_, w, h);          // kept in its proportions: the core fits the face inside the box
+      if (letterbox_ || box != rect()) npq_fit(app_, w, h);          // kept in its proportions: the core fits the face inside the box
       else npq_fit_stretched(app_, w, h);           // stretched: the faceplate is drawn at the widget's own size, not resampled
     }
     if (holdShown) npq_set_orientation_lock(app_, 0);
@@ -180,6 +180,16 @@ void FaceWidget::setLetterbox(bool on) {
   fitToWidget(true);
 }
 
+void FaceWidget::setSizing(bool on, bool right, bool bottom) {
+  if (sizing_ == on && (!on || (right_ == right && bottom_ == bottom))) return;
+  const QRect was = faceRect();
+  sizing_ = on;
+  right_ = right;
+  bottom_ = bottom;
+  if (faceRect() == was) return;
+  if (on) update(); else fitToWidget(true);
+}
+
 // Where the face is: the one rectangle the face is drawn in and the pointer is read in, so a key is always where it is drawn.
 // The face is as large as fits the widget with its own proportions, centered, never cropped; the rest of the widget is margin.
 // A face that fills the widget (an adaptive face drawn at the widget's own size) has no margin.
@@ -187,12 +197,14 @@ QRect FaceWidget::faceRect() const {
   if (!app_ || designWidth_ <= 0 || designHeight_ <= 0) return rect();
   // An adaptive face that does not keep its proportions (Keep Proportions off) fills the window, stretched if the core's layout
   // stopped short of its shape, as the Windows window paints the core's picture into the whole client area; no margin.
-  if (!letterbox_ && npq_adaptive(app_)) return rect();
+  if (!letterbox_ && !sizing_ && npq_adaptive(app_)) return rect();
   // The face that keeps its proportions (a bitmap face, or a boxed or kept adaptive one) is drawn as large as fits, centered.
   const double bw = designWidth_, bh = designHeight_;
   const double scale = std::min(double(width()) / bw, double(height()) / bh);
   const int w = std::max(1, int(std::lround(bw * scale))), h = std::max(1, int(std::lround(bh * scale)));
-  if (std::abs(w - width()) <= 1 && std::abs(h - height()) <= 1) return rect();
+  const int slack = sizing_ ? 3 : 1;   // the window manager that holds the proportions rounds its own way: no strip that comes and goes
+  if (std::abs(w - width()) <= slack && std::abs(h - height()) <= slack) return rect();
+  if (sizing_) return QRect(right_ ? width() - w : 0, bottom_ ? height() - h : 0, w, h);
   return QRect((width() - w) / 2, (height() - h) / 2, w, h);
 }
 

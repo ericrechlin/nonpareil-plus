@@ -177,8 +177,8 @@ static int lit(const QImage &image) {   // pixels that are not the background's 
   return n;
 }
 
-// The window takes the face's proportions: in the resize event, and (for Wayland, which takes a size only
-// once the drag is over) after the drag. NPQ_UI_ONLY=proportions runs just this, on any platform plugin.
+// The window takes the face's proportions once it stands still, and never while the user resizes it.
+// NPQ_UI_ONLY=proportions runs just this, on any platform plugin.
 // Program Memory and the Program Debugger list the program alike: the header row, the text of each step and the font.
 static void checkProgramWindows(npq::MainWindow &m, const QString &name, bool hp41) {
   m.showProgramMemory();
@@ -256,11 +256,10 @@ static QString thirty5Path(size_t count) {
 static void checkProportions(const QString &root, const QString &thirty5) {
   std::printf("proportions on the '%s' platform\n", qPrintable(QGuiApplication::platformName()));
   npq::settings().setValue("proportions", true);
-  for (int inEvent = 1; inEvent >= 0; inEvent--) {
+  {
     npq::MainWindow rw(root);
     rw.show();
     rw.openDocument(thirty5);
-    rw.setSnapInEvent(inEvent);
     QElapsedTimer t;
     t.start();
     while (t.elapsed() < 400) { QApplication::processEvents(); QThread::msleep(10); }
@@ -269,12 +268,12 @@ static void checkProportions(const QString &root, const QString &thirty5) {
     while (t.elapsed() < 800) { QApplication::processEvents(); QThread::msleep(10); }
     const QSize design = rw.face()->designSize();
     const double want = double(design.width()) / design.height(), got = double(rw.face()->width()) / rw.face()->height();
-    CHECK(std::abs(want - got) < 0.02, "%s: the face is %dx%d, not the design's proportions %.3f", inEvent ? "in the event" : "after the drag",
+    CHECK(std::abs(want - got) < 0.02, "the face is %dx%d, not the design's proportions %.3f",
           rw.face()->width(), rw.face()->height(), want);
     // A drag is a burst of sizes, and the compositor may hand back a size after ours (the Wayland drag: sizes arrive between the snap
     // and the end of the drag): whatever the last one is, the window ends in the face's proportions with the face filling it.
     const QList<QSize> burst = {QSize(530, 390), QSize(410, 700), QSize(700, 420)};
-    for (int gap : {0, 119, 130}) {   // the wait between sizes, around the 120 ms the debounce takes
+    for (int gap : {0, 249, 260}) {   // the wait between sizes, around the 250 ms after which a window counts as still
       for (const QSize &last : burst) {
         for (const QSize &first : burst) {
           rw.resize(first);
@@ -282,13 +281,27 @@ static void checkProportions(const QString &root, const QString &thirty5) {
           while (t.elapsed() < gap) { QApplication::processEvents(); QThread::msleep(1); }
           rw.resize(last);
           t.restart();
-          while (t.elapsed() < 400) { QApplication::processEvents(); QThread::msleep(5); }
+          while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
           const double now = double(rw.face()->width()) / rw.face()->height();
-          CHECK(std::abs(want - now) < 0.02, "%s: sizes %dx%d then %dx%d, %d ms apart: the face ends %dx%d, not the proportions %.3f", inEvent ? "in the event" : "after the drag",
+          CHECK(std::abs(want - now) < 0.02, "sizes %dx%d then %dx%d, %d ms apart: the face ends %dx%d, not the proportions %.3f",
                 first.width(), first.height(), last.width(), last.height(), gap, rw.face()->width(), rw.face()->height(), want);
         }
       }
     }
+    // A drag of one edge, 10 sizes a second as over a remote desktop: the window keeps each size, and the face its proportions inside it.
+    const QSize start(520, 700);
+    for (int i = 1; i <= 8; i++) {
+      const QSize size(start.width() + 25 * i, start.height());
+      rw.windowHandle()->resize(size);   // as the window system does it
+      t.restart();
+      while (t.elapsed() < 100) { QApplication::processEvents(); QThread::msleep(5); }
+      const QRect box = rw.face()->faceRect();
+      CHECK(rw.size() == size, "in a drag the window was changed from %dx%d to %dx%d", size.width(), size.height(), rw.width(), rw.height());
+      CHECK(box.topLeft() == QPoint(0, 0) && std::abs(want - double(box.width()) / box.height()) < 0.02, "in a drag the face is %dx%d at %d,%d", box.width(), box.height(), box.x(), box.y());
+    }
+    t.restart();
+    while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }
+    CHECK(rw.face()->faceRect() == rw.face()->rect() && std::abs(want - double(rw.face()->width()) / rw.face()->height()) < 0.02, "after the drag the face is %dx%d", rw.face()->width(), rw.face()->height());
   }
 }
 
@@ -5296,7 +5309,9 @@ int main(int argc, char **argv) {
       sized.resize(start.width(), start.height() + 150);   // taller than the face
       QApplication::processEvents();
       sized.resize(start.width() + 200, sized.height());   // then wider
-      QApplication::processEvents();
+      QElapsedTimer t;
+      t.start();
+      while (t.elapsed() < 600) { QApplication::processEvents(); QThread::msleep(5); }   // corrected once it stands still
       const double wanted = double(design.width()) / design.height();
       const double got = double(sized.face()->width()) / sized.face()->height();
       CHECK(qAbs(got - wanted) < 0.02 * wanted, "%s: the face is %dx%d, proportions %.3f, wanted %.3f", qPrintable(path),
@@ -5419,7 +5434,6 @@ int main(int argc, char **argv) {
       pm.openDocument(fifteen);
       pm.setBoxedFace(true);
       CHECK(pm.testAttribute(Qt::WA_TranslucentBackground), "the boxed window is not translucent");
-      pm.setSnapInEvent(false);   // as on Wayland, where the size set from here is not taken during a drag
       pm.resize(900, 400);        // far wider than the face
       QApplication::processEvents();
       npq::FaceWidget *f = pm.face();
@@ -5443,7 +5457,6 @@ int main(int argc, char **argv) {
       run(f, 0.3);
       tapOn(f);
       pm.setBoxedFace(false);
-      pm.setSnapInEvent(true);
       CHECK(!pm.testAttribute(Qt::WA_TranslucentBackground), "the window is still translucent after boxing is off");
     }
     // The face is drawn where it is read, whatever the window's shape and whether it is boxed (Wayland) or not: the whole face
@@ -5461,7 +5474,6 @@ int main(int argc, char **argv) {
             w.show();
             w.openDocument(path);
             w.setBoxedFace(boxed);
-            w.setSnapInEvent(false);
             w.resize(shape);
             QApplication::processEvents();
             npq::FaceWidget *f = w.face();
