@@ -20,7 +20,8 @@ np_wand_row np_wand_text(const uint8_t *text, size_t length, bool append);
 np_wand_row np_wand_alpha(const char *utf8, bool append);
 
 /* Caller frees the filtered tree: depth, name, detail and action separated
-   by tabs, one line per node. "-" means a branch. Leaf actions are opaque. */
+   by tabs, one line per node. "-" means a branch, "!" a disabled leaf.
+   Other leaf actions are opaque and must be rechecked on activation. */
 char *np_wand_tree(np_app *a, const char *search);
 /* A leaf action or "number", "text", "append" with the entry field as data.
    Success is an empty string. The ROM handles scan errors on the calculator. */

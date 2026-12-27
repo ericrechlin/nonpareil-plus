@@ -3358,6 +3358,12 @@ if(NOT WIN32)
 add_executable(np-v41-card-wand-test tests/v41_card_wand.c)
 target_link_libraries(np-v41-card-wand-test PRIVATE nonpareil_core)
 target_compile_options(np-v41-card-wand-test PRIVATE -UNDEBUG)
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/41cv/41cv.kml")
+ np_batch(hp41-checks wand-duplicate COMMAND np-v41-card-wand-test duplicate
+  "${CMAKE_SOURCE_DIR}/build/all-calculators/41cv/41cv.kml"
+  "${CMAKE_SOURCE_DIR}/roms/41-modules/COUNTRIES.MOD" "${CMAKE_SOURCE_DIR}/roms/41-modules/WAND.MOD"
+  "${CMAKE_SOURCE_DIR}/roms/41-modules/CARD-RDR.MOD")
+endif()
 foreach(model 41c 41cv 41cx)
  if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/${model}/${model}.kml")
   np_batch(hp41-checks card-wand-${model} COMMAND np-v41-card-wand-test

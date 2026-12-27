@@ -6,6 +6,7 @@
  */
 #include "app.h"
 #include "hp41_power.h"
+#include "hp41_ports.h"
 #include "hp41_program.h"
 #include "hp41_wand.h"
 #include "memory_edit.h"
@@ -295,6 +296,66 @@ static void wand_functions(np_app *a, const char *state) {
   puts("PASS XEQ runs FOO, data during BAR, GTO and XEQ stored as a program line");
 }
 
+static uint64_t r00(np_app *a) {
+  uint64_t partition, value;
+  CHECK(sim_read_ram(a->sim, 13, &partition));
+  CHECK(sim_read_ram(a->sim, (partition >> 12) & 0xfff, &value));
+  return value;
+}
+
+static void action(np_app *a, const char *name, char result[256]) {
+  char *tree = np_wand_tree(a, name);
+  CHECK(tree);
+  char *line = strstr(tree, name);
+  CHECK(line && strstr(line, "XROM 30,11"));
+  char *token = strchr(line, '\t');
+  CHECK(token && (token = strchr(token + 1, '\t')));
+  token++;
+  size_t n = strcspn(token, "\n");
+  CHECK(n && n < 256);
+  memcpy(result, token, n);
+  result[n] = 0;
+  if (!strcmp(result, "!")) CHECK(strstr(line, "comes first"));
+  free(tree);
+}
+
+/* The 41 can only see the two bytes 4F 8B. Installing a different XROM 30
+   can turn a countries lookup into a register clear, and vice versa. */
+static int duplicate(const char *kml, const char *countries, const char *wand, const char *reader) {
+  np_app *a = cur = np_open(kml);
+  char why[256], clear[256], lookup[256], hidden[256];
+  CHECK(a && np_module_install(a, wand, 2, why, sizeof why));
+  CHECK(np_module_install(a, reader, 4, why, sizeof why));
+  sim_advance(a->sim, 200000);
+  key(a, 44);
+  action(a, "7CLREG", clear);
+  CHECK(np_module_install(a, countries, 1, why, sizeof why));
+  sim_advance(a->sim, 200000);
+  key(a, 44);
+  text(a, "5"); key(a, 33); text(a, "00");
+  uint64_t five = 0x05000000000000ULL;
+  CHECK(r00(a) == five);
+  action(a, "AMERY", lookup);
+  action(a, "7CLREG", hidden);
+  CHECK(!strncmp(lookup, "4F8B", 4) && !strcmp(hidden, "!"));
+  CHECK(*np_wand_send(a, hidden, "") && *np_wand_send(a, clear, "") && !wand_flag(a));
+  CHECK(!*np_wand_send(a, lookup, ""));
+  sim_advance(a->sim, 100000);
+  printf("XROM 30,11 with both modules: [%s] R00=%014llX\n", np_display_text(a), (unsigned long long)r00(a));
+  CHECK(!wand_flag(a) && r00(a) == five);
+  CHECK(np_module_remove_checked(a, 1, why, sizeof why));
+  sim_advance(a->sim, 200000);
+  CHECK(*np_wand_send(a, lookup, "") && !wand_flag(a) && r00(a) == five);
+  action(a, "7CLREG", clear);
+  CHECK(!*np_wand_send(a, clear, ""));
+  sim_advance(a->sim, 100000);
+  CHECK(!wand_flag(a) && r00(a) == 0);
+  puts("PASS XROM 30,11 priority, disabled and stale scans, R00 kept until 7CLREG");
+  np_close(a);
+  cur = NULL;
+  return 0;
+}
+
 static int hepmem(int argc, char **argv) {
   if (argc != 6)
     return 2;
@@ -321,6 +382,8 @@ static int hepmem(int argc, char **argv) {
 }
 
 int main(int argc, char **argv) {
+  if (argc == 6 && !strcmp(argv[1], "duplicate"))
+    return duplicate(argv[2], argv[3], argv[4], argv[5]);
   if (argc > 1 && !strcmp(argv[1], "hepmem"))
     return hepmem(argc, argv);
   if (argc != 4)

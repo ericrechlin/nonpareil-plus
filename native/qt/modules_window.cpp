@@ -332,7 +332,7 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   layout->addWidget(status_);
   connect(entry_, &QLineEdit::textChanged, this, &WandWindow::refresh);
   auto activate = [this](QTreeWidgetItem *item) {
-    if (!item) return;
+    if (!item || item->isDisabled()) return;
     const QString action = item->data(0, Qt::UserRole).toString();
     if (action == "-") item->setExpanded(!item->isExpanded());
     else scan(action, item->text(0));
@@ -372,6 +372,10 @@ void WandWindow::refresh() {
                                      {fields[1], fields[2]});
     parents[level] = item;
     item->setToolTip(1, fields[2]);
+    if (fields[3] == "!") {
+      item->setDisabled(true);
+      item->setToolTip(0, fields[2]);
+    }
     item->setData(0, Qt::UserRole, fields[3]);
     if (fields[3] == "-") {
       QFont font = item->font(0);

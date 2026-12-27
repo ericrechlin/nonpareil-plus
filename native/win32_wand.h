@@ -95,6 +95,7 @@ static void wand_send(const char *action) {
 static void wand_activate(HTREEITEM item) {
   TVITEMW node = {.mask = TVIF_PARAM, .hItem = item};
   if (!item || !SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&node)) return;
+  if (node.lParam && *(const char *)node.lParam == '!') return;
   if (node.lParam) wand_send((const char *)node.lParam);
   else TreeView_Expand(wand.tree, item, TVE_TOGGLE);
 }
@@ -110,6 +111,14 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_NOTIFY: {
     NMHDR *h = (NMHDR *)lp;
     if (h->idFrom != WAND_TREE) break;
+    if (h->code == NM_CUSTOMDRAW) {
+      NMTVCUSTOMDRAW *cd = (NMTVCUSTOMDRAW *)lp;
+      if (cd->nmcd.dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW;
+      if (cd->nmcd.dwDrawStage == CDDS_ITEMPREPAINT && cd->nmcd.lItemlParam &&
+          *(const char *)cd->nmcd.lItemlParam == '!')
+        cd->clrText = GetSysColor(COLOR_GRAYTEXT);
+      return CDRF_DODEFAULT;
+    }
     if (h->code == NM_CLICK) {
       TVHITTESTINFO hit = {0};
       GetCursorPos(&hit.pt);

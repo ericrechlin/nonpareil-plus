@@ -100,6 +100,7 @@ typedef struct {
 typedef struct {
   branch parents[2];
   const char *search, *action;
+  char module[80];
   np_wand_row selected;
   char *out;
   size_t size, used;
@@ -139,16 +140,8 @@ static void line(tree *t, int depth, const char *name, const char *detail, const
   t->used += snprintf(t->out + t->used, t->size - t->used, "%d\t%s\t%s\t%s\n", depth, name, detail, token);
 }
 
-static void leaf(tree *t, int depth, const char *name, const char *detail, np_wand_row row) {
-  if (!row.count) return;
-  char key[2 * SIM_WAND_MAX + 1], token[192];
-  for (unsigned i = 0; i < row.count; i++)
-    snprintf(key + 2*i, 3, "%02X", row.bytes[i]);
-  snprintf(token, sizeof token, "%s:%s", key, name);
-  if (t->action) {
-    if (!strcmp(token, t->action)) t->selected = row;
-    return;
-  }
+static void result(tree *t, int depth, const char *name, const char *detail, const char *token) {
+  if (t->action) return;
   bool hit = !*t->search || matches(name, t->search) || matches(detail, t->search);
   for (int i = 0; !hit && i < depth; i++)
     hit = matches(t->parents[i].name, t->search) || matches(t->parents[i].detail, t->search);
@@ -161,6 +154,17 @@ static void leaf(tree *t, int depth, const char *name, const char *detail, np_wa
   line(t, depth, name, detail, token);
 }
 
+static void leaf(tree *t, int depth, const char *name, const char *detail, np_wand_row row) {
+  if (!row.count) return;
+  char key[2 * SIM_WAND_MAX + 1], token[256];
+  for (unsigned i = 0; i < row.count; i++)
+    snprintf(key + 2*i, 3, "%02X", row.bytes[i]);
+  snprintf(token, sizeof token, "%s%s:%s", key, t->module, name);
+  if (t->action) {
+    if (!strcmp(token, t->action)) t->selected = row;
+  } else result(t, depth, name, detail, token);
+}
+
 static void label(void *user, const char *name, const uint8_t *bytes, size_t length) {
   char text[80];
   snprintf(text, sizeof text, "XEQ \"%s\"", name);
@@ -169,10 +173,14 @@ static void label(void *user, const char *name, const uint8_t *bytes, size_t len
   leaf(user, 1, text, "Go to label", np_wand_direct(0x1d, bytes, length));
 }
 
-static void module(void *user, unsigned page, unsigned id, int fn, const char *name, const char *file) {
+static void module(void *user, const np_function_page *source, int fn, const char *name) {
+  tree *t = user;
   if (fn < 0) {
+    const char *file = source->file;
     char title[160], detail[256] = "";
-    snprintf(title, sizeof title, "%X  %s", page, name);
+    snprintf(title, sizeof title, "%X  %s", source->page, name);
+    /* The name and XROM alone cannot identify a module after a port change. */
+    snprintf(t->module, sizeof t->module, "@%X.%X.%s", source->page, source->bank, source->digest);
 #ifndef NP_LITE_CORE
     const np_module_info *info = np_module_info_by_file(file);
     if (info) np_module_description_short(info->description, 60, detail, sizeof detail);
@@ -180,11 +188,17 @@ static void module(void *user, unsigned page, unsigned id, int fn, const char *n
     /* Lite keeps its own small subset of the module catalog in the page. */
     if (*file) snprintf(detail, sizeof detail, "%s", file);
 #endif
-    heading(user, 1, title, detail);
+    heading(t, 1, title, detail);
   } else {
-    char detail[32];
-    snprintf(detail, sizeof detail, "XROM %02u,%02d", id, fn);
-    leaf(user, 2, name, detail, np_wand_xrom(id, fn));
+    char detail[96];
+    if (source->first_page != source->page) {
+      snprintf(detail, sizeof detail, "XROM %02u,%02d   Module on page %X comes first",
+               source->id, fn, source->first_page);
+      result(t, 2, name, detail, "!");
+    } else {
+      snprintf(detail, sizeof detail, "XROM %02u,%02d", source->id, fn);
+      leaf(t, 2, name, detail, np_wand_xrom(source->id, fn));
+    }
   }
 }
 
@@ -196,7 +210,7 @@ static int by_name(const void *a, const void *b) {
 static void catalog(np_app *a, tree *t) {
   static const char *const digits[] = {"0","1","2","3","4","5","6","7","8","9",".","EEX","CHS","Backspace"};
   static const char *const special[] = {"CAT", "GTO .", "DEL", "COPY", "CLP", "R/S", "SIZE", "BST",
-                                        "SST", "ON", "PACK", "DELETE", "ALPHA", "PRGM", "USER", "ASN"};
+                                        "SST", "STAYON", "PACK", "DELETE", "ALPHA", "PRGM", "USER", "ASN"};
   heading(t, 0, "Numbers and keys", "");
   for (unsigned i = 0; i < 14; i++)
     leaf(t, 1, digits[i], "", np_wand_digit(i));
@@ -213,6 +227,7 @@ static void catalog(np_app *a, tree *t) {
   heading(t, 0, "Functions", "CAT 3");
   function f[128] = {{"END", 0xc0}, {"LBL", 0xcf}, {"GTO", 0xd0}, {"XEQ", 0xe0}};
   size_t n = 4;
+  f[n++] = (function){"GTO/XEQ IND", 0xae};
   for (unsigned i = 0x40; i <= 0x8f; i++)
     f[n++] = (function){hp41_canonical[i], i};
   for (unsigned i = 0; i < sizeof operands / sizeof *operands; i++)

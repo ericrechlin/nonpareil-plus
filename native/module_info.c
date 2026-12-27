@@ -338,6 +338,7 @@ static file_page *file_pages(const char *path, size_t *count) {
 }
 
 void np_module_functions(np_app *a, np_module_function_fn visit, void *user) {
+  unsigned char first[32][64] = {{0}};
   for (unsigned page = 3; page < 16; page++) {
     unsigned bank = active_bank(a, page);
     plugin_module_t *owner = NULL;
@@ -348,12 +349,16 @@ void np_module_functions(np_app *a, np_module_function_fn visit, void *user) {
     const char *file = owner ? plugin_module_get_path(owner) : "";
     for (const char *p = file; *p; p++)
       if (*p == '/' || *p == '\\') file = p + 1;
+    np_function_page source = {page, bank, image.rom[0], 0, file,
+                               owner ? plugin_module_get_digest(owner) : ""};
     char title[128];
     latin1_utf8(owner ? plugin_module_get_name(owner) : "Built-in", title, sizeof title);
     bool heading = false;
     page_image other;
     bool read_other = false;
     for (unsigned i = 0; i < image.rom[1]; i++) {
+      if (!first[source.id][i]) first[source.id][i] = page;
+      source.first_page = first[source.id][i];
       unsigned hi = image.rom[2 + 2 * i], lo = image.rom[3 + 2 * i];
       unsigned at = (hi & 255) * 256 + (lo & 255);
       const unsigned *rom = image.rom;
@@ -387,9 +392,9 @@ void np_module_functions(np_app *a, np_module_function_fn visit, void *user) {
         snprintf(title, sizeof title, "%s", name);
         continue;
       }
-      if (!heading) visit(user, page, image.rom[0], -1, title, file);
+      if (!heading) visit(user, &source, -1, title);
       heading = true;
-      visit(user, page, image.rom[0], i, name, file);
+      visit(user, &source, i, name);
     }
   }
 }
