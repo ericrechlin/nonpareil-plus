@@ -246,10 +246,16 @@ def aside(browser, file, old, new):
     used = first.evaluate(NEW)
     first.close()
     second.bring_to_front()
+    second.wait_for_timeout(500)
     t.page = second
+    closed = second.evaluate(NEW)   # the first window saved once more when it closed
+    print('  the other window at its close, addresses changed since its key:', second.evaluate("""([one, other]) => {
+      const lines = text => new Map(Array.from(byteText(unpackState(JSON.parse(text).packed)).matchAll(/<loc addr="(\\w+)" data="(\\w+)"/g), m => [m[1], m[2]]));
+      const a = lines(one), b = lines(other);
+      return [...new Set([...a.keys(), ...b.keys()])].filter(at => a.get(at) !== b.get(at)); }""", [used, closed]))
     opens_aside(second)
     kept = [json.loads(text) for text in second.evaluate(texts)]
-    assert any(session.get('packed') == json.loads(used)['packed'] for session in kept), 'the calculator of the other window is lost'
+    assert any(session.get('packed') == json.loads(closed)['packed'] for session in kept), 'the calculator of the other window is lost'
     assert json.loads(second.evaluate(NEW))['state'] == json.loads(old)['state'], 'the one set aside is not stored'
     t.done()
     t = Page(browser, file)

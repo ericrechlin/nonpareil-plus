@@ -6,7 +6,9 @@ import argparse
 import base64
 import json
 from pathlib import Path
+import re
 import time
+from xml.etree import ElementTree
 import zipfile
 
 from playwright.sync_api import Error, sync_playwright
@@ -52,6 +54,30 @@ def wait_for(page, expression, timeout=60):
             pass
         assert time.monotonic() < stop, 'timed out waiting for ' + expression
         page.wait_for_timeout(50)
+
+
+def digits(session):
+    """Register A of an HP-15C: what was keyed in. None: no session."""
+    try:
+        state = base64.b64decode(json.loads(session)['state']).decode()
+    except (ValueError, KeyError):
+        return None
+    return re.search(r'<reg name="a" data="(\w+)"', state).group(1)
+
+
+def differences(one, other):
+    """The entries of two stored states that are not the same: what was only saved again, or another calculator."""
+    parts = []
+    for session in (one, other):
+        root, found = ElementTree.fromstring(base64.b64decode(json.loads(session)['state'])), {}
+        def walk(element, path):
+            name = path + '/' + element.tag + ''.join(f'[{element.get(key)}]' for key in ('name', 'index', 'addr', 'number') if element.get(key))
+            found[name] = (sorted(element.attrib.items()), (element.text or '').strip())
+            for child in element:
+                walk(child, name)
+        walk(root, '')
+        parts.append(found)
+    return sorted(name for name in {*parts[0], *parts[1]} if parts[0].get(name) != parts[1].get(name))
 
 
 class Calculator:
@@ -122,12 +148,12 @@ class Calculator:
         return self.shown()
 
     def held(self, text):
-        """Whether this calculator is anywhere: stored, or set aside."""
-        state = json.loads(text)['state']
+        """Whether this calculator is anywhere: stored, or set aside. The page saves it again before it leaves, so it is
+        known by the digits in its display, not by the whole text."""
         note = self.note() or {}
         texts = [self.stored(), note.get('aside'), note.get('swap'), *note.get('earlier', [])]
         texts = [entry['session'] if isinstance(entry, dict) else entry for entry in texts]
-        return any(entry and json.loads(entry).get('state') == state for entry in texts)
+        return digits(text) in [digits(entry) for entry in texts if entry]
 
     def open_aside(self, number=0, settles=True):
         """The button in Settings; several are listed."""
@@ -153,6 +179,8 @@ class Calculator:
 
 
 UNREAD, READABLE = 'could not be read. Reloading the page', 'can be read again'
+# All that may differ when a page saves the same calculator again: the counter that blinks its display.
+BLINK = '/state/chip[Voyager LCD]/registers/reg[count]'
 CASES = []
 
 
@@ -297,7 +325,7 @@ def another(c):
     first = c.stored()
     c.key()
     second = c.stored()
-    assert second != first and '7' in c.shown(), c.shown()
+    assert digits(second) != digits(first) and '7' in c.shown(), c.shown()
     c.page.evaluate('text => { dirty = false; heldBack = true; localStorage.setItem(stateKey, text); }', first)
     c.again()
     return first, second
@@ -309,6 +337,7 @@ def set_aside_and_back(browser, file, session, output):
     c = with_session(browser, file, session)
     c.page.click('#settings-link')
     assert not c.page.locator('#aside-open').is_visible(), 'offered with nothing set aside'
+    c.page.evaluate("document.querySelector('#settings').close()")
     front, other = another(c)
     c.note({'aside': other})
     c.again()
@@ -317,6 +346,12 @@ def set_aside_and_back(browser, file, session, output):
         c.open_aside()
         assert c.shown() != shown, 'the same one again'
         assert c.held(front) and c.held(other), f'lost at turn {turn}'
+        if not turn:
+            aside = [entry if isinstance(entry, str) else entry['session'] for entry in c.note().get('earlier') or [c.note()['aside']]]
+            again = next(text for text in aside if digits(text) == digits(front))
+            print('  the calculator in front, saved again before it was set aside, differs in:', differences(front, again))
+            assert set(differences(front, again)) <= {BLINK}, 'it is not the same calculator'
+            print('  the two calculators differ in:', differences(front, other), flush=True)
         c.page.click('#settings-link')
         assert c.page.locator('#aside-list option').count() == 1, 'the one in front is offered as well'
         if output and not turn:
@@ -385,10 +420,11 @@ def set_aside_cut_short(browser, file, session, output):
         c.page.evaluate('text => { dirty = false; heldBack = true; localStorage.setItem(stateKey, text); }', stored)
         c.note({'aside': other, 'swap': front, 'earlier': []})
         c.again()
-        assert c.page.locator('#aside-list option').count() == 2
+        assert c.page.locator('#aside-list option').count() == 2, 'not both are offered'
         assert c.note()['aside'] == other and c.note()['swap'] == front
         for number in (0, 1):
             c.open_aside(number)
+            c.page.wait_for_timeout(500)
             assert c.held(front) and c.held(other), 'one of the two is lost'
 
 
@@ -407,9 +443,14 @@ def set_aside_refused(browser, file, session, output):
         stored = c.stored()
         c.page.evaluate('code => { (0, eval)(code); }', fault)
         c.open_aside(settles=False)
-        c.page.wait_for_timeout(1500)
-        assert c.page.evaluate("document.querySelector('#settings-status').textContent"), 'nothing said: ' + fault
-        assert c.stored().strip() == stored, 'replaced: ' + fault
+        end = time.monotonic() + 15   # with a database that does not answer the page waits for it twice, two seconds each
+        while not c.page.evaluate("document.querySelector('#settings-status').textContent"):
+            assert time.monotonic() < end, 'nothing said: ' + fault
+            c.page.wait_for_timeout(100)
+        c.page.wait_for_timeout(500)
+        now = differences(stored, c.stored())
+        print('  after the refusal the stored one differs in:', now, flush=True)
+        assert set(now) <= {BLINK}, 'replaced: ' + fault
         c.page.evaluate('() => { heldBack = true; }')
         c.again()
         assert c.held(front) and c.held(other), 'lost: ' + fault
@@ -419,7 +460,8 @@ def set_aside_refused(browser, file, session, output):
     with c.page.expect_download() as saved:
         c.open_aside(settles=False)
     assert Path(saved.value.path()).read_text(encoding='utf-8') == 'not a session'
-    assert c.stored() == stored and c.note()['aside'] == 'not a session'
+    assert set(differences(stored, c.stored())) <= {BLINK}, 'a damaged one replaced the stored one'
+    assert c.note()['aside'] == 'not a session', 'the damaged one is dropped'
 
 
 @case
@@ -445,7 +487,8 @@ def set_aside_program_draft(browser, file, session, output):
         c.settle()
         if answer == 'Cancel':
             assert c.page.input_value('#program-text') == '001 1 1' and c.stored() == stored, 'not left alone'
-    assert c.shown() != '42' and c.held(front) and c.held(other)
+    assert c.shown() != '42', 'not opened'
+    assert c.held(front) and c.held(other), 'one of the two is lost'
 
 
 @case
@@ -460,7 +503,9 @@ def set_aside_then_version_1(browser, file, session, output):
     c.page.evaluate('text => { dirty = false; heldBack = true; localStorage.setItem(stateKey, text); }',
                     json.dumps({'state': opened['state'], 'modules': []}))
     c.again()
-    assert c.held(front) and c.held(other) and c.page.locator('#aside-list option').count() == 2
+    assert c.held(front) and c.held(other), 'one of the two is lost'
+    offered = c.page.locator('#aside-list option').count()
+    assert offered == 2, f'{offered} offered'
 
 
 @case
