@@ -37,7 +37,7 @@ SNAPSHOT_FILES = ['native/keymap_table.h', 'native/back_art.c', 'native/hp41_key
 def steps():
     t = 'tools/'
     s = [
-        ('app-icons', 'Windows, Linux and Android application icons', [t + 'app_icons.py']),
+        ('app-icons', 'Windows, Linux, web and Android application icons', [t + 'app_icons.py']),
         ('voyager-overlays', 'HP-15C keyboard overlays (nui/overlays/voyager/*.nov), from the 15C face',
          [t + 'make_voyager_overlays.py']),
         ('overlay-boards', 'the Laitram XQ2 overlay (nui/overlays/41/3rd-party/laitram-xq2.nov), a board of its own',

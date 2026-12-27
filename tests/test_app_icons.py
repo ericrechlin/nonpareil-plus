@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Check the application drawings, the ICO directory and the adaptive launcher layers."""
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -35,6 +36,19 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable, tools / 'regen_all.py', '--check', '--only', 'app-icons', 'keymap'],
                    cwd=tmp, check=True)
     assert added.read_text() == '<resources/>'
+
+web = ROOT / 'web'
+manifest = json.loads((web / 'app.webmanifest').read_bytes())
+assert {(i['sizes'], i.get('purpose', 'any')) for i in manifest['icons']} == {
+    ('192x192', 'any'), ('512x512', 'any'), ('512x512', 'maskable')}
+for name, size in [('apple-touch-icon.png', 180), ('icon-maskable.png', 512)]:
+    with Image.open(web / name) as icon:
+        assert icon.size == (size, size) and icon.mode == 'RGB'
+        if size == 512:
+            for y in range(size):
+                for x in range(size):
+                    if (x + .5 - 256)**2 + (y + .5 - 256)**2 > (size * .4)**2:
+                        assert icon.getpixel((x, y)) == icon.getpixel((0, 0))
 
 windows = Image.open(ROOT / 'native/app.ico')
 sizes = (16, 24, 32, 48, 64, 256)

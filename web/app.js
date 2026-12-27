@@ -11053,12 +11053,17 @@ $('expand-keys').onchange = () => {
 applyKeyHitAreas();
 
 /* The top-left name is the folder the page is served from; at a server's root there is none. */
+function homeTarget() {
+  // Going up leaves the app's scope. Keep the calculator open in its own window.
+  return surface !== window || matchMedia('(display-mode: standalone)').matches ? '_blank' : '';
+}
 {
   const folder = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).pop() || '';
   let name = folder;
   try { name = decodeURIComponent(folder); } catch { /* shown as written */ }
   $('home-link').textContent = name;
   $('home-link').hidden = !name;
+  $('home-link').target = homeTarget();
 }
 
 function floatingSize() {
@@ -11096,7 +11101,7 @@ function moveView(next) {
     };
     surface.document.head.append(link);
   }
-  $('home-link').target = surface === window ? '' : '_blank';
+  $('home-link').target = homeTarget();
   applyTheme(themeChoice);
   for (const binding of viewBindings) binding.stop = binding.start();
   layout();

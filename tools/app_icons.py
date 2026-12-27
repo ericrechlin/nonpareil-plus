@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Build the Windows, Linux and Android application icons. Design by Warren Young.
+"""Build the Windows, Linux, web and Android application icons. Design by Warren Young.
 
 Run python3 tools/app_icons.py from a checkout with Pillow and NumPy.
 The transparent masters live in tools/artwork. The small drawings put
@@ -145,6 +145,11 @@ def assets():
     yield 'native/app.ico', ico(images)
     for size, image in images.items():
         yield f'native/icons/{size}.png', png(image)
+    # Keep the design inside the launchers' safe circle, on an opaque tile.
+    for name, size, width in (("icon-maskable", 512, 400), ("apple-touch-icon", 180, 148)):
+        tile = Image.new("RGBA", (size, size), BACKGROUND)
+        tile.alpha_composite(scaled(master, width), ((size-width)//2,)*2)
+        yield f"web/{name}.png", png(tile.convert("RGB"))
     for density, size in DENSITIES.items():
         # The central 66 dp of a 108 dp layer survives any launcher mask.
         width = 64 * size // 108

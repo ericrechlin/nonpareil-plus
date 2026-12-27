@@ -49,8 +49,8 @@ class PackageTest(unittest.TestCase):
                 put(build / name)
             for name in RUNTIME:
                 put(build / name)
-            put(build / 'index.html', b'<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico">'
-                                      b'<script src="version.js"></script><script src="app.js"></script>')
+            for name in ('index.html', 'app.webmanifest'):
+                put(build / name, (NOTICE_ROOT / 'web' / name).read_bytes())
             put(build / 'style.css', b'src: url("DejaVuSansMono.ttf")')
             put(source / 'doc/native/back-labels-sources.txt')
             put(source / 'doc/native/alpha-reference.md')
@@ -84,6 +84,16 @@ class PackageTest(unittest.TestCase):
                 listing = archive.read(f'assets-{digest[:16]}.txt')
                 self.assertEqual(hashlib.sha256(listing).hexdigest(), digest)
                 hashes = {n: h for h, n in (line.split('  ', 1) for line in listing.decode().splitlines())}
+                manifest = f'app-{hashes["app.webmanifest"][:16]}.webmanifest'
+                self.assertIn(f'rel="manifest" href="{manifest}"', page)
+                app = json.loads(archive.read(manifest))
+                # An empty id takes the resolved start URL. A nonempty id such
+                # as "./" resolves at the origin and collides with sibling apps.
+                self.assertEqual([app[key] for key in ('id', 'start_url', 'scope')], ['', './', './'])
+                self.assertEqual(app['display'], 'standalone')
+                for icon in app['icons']:
+                    self.assertIn(icon['src'], archive.namelist())
+                self.assertIn(f'apple-touch-icon-{hashes["apple-touch-icon.png"][:16]}.png', page)
                 self.assertNotIn('faceplates/variants.txt', list(hashes))
                 self.assertFalse(any(n.startswith('faceplates/variants') for n in archive.namelist()))
                 for name in ('style.css', 'favicon.ico', 'version.js', 'app.js', 'card-reader-worker.js',

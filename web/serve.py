@@ -183,6 +183,8 @@ def with_faceplates(directory, catalog, nearby_files=None):
 
 
 class NonpareilHandler(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.webmanifest': 'application/manifest+json'}
+
     def translate_path(self, path):
         candidate = self.server.nearby_files.get(unquote(urlsplit(path).path))
         if candidate is not None and candidate.is_file() and candidate.resolve() == candidate:

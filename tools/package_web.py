@@ -23,6 +23,7 @@ from web_assets import named
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ('index.html', 'favicon.ico', 'app.js', 'style.css', 'version.js', 'nonpareil_js.js', 'nonpareil_js.wasm',
+           'app.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
            'card-reader-worker.js',
            'HPprinter.ttf', 'DejaVuSansMono.ttf', 'serve.py')   # the HP printer font paper style (175); third_party/hpprinter for provenance
 # Required in every package; the rest of calculators/modules (every HP-41
@@ -48,6 +49,13 @@ On models with sound, Settings > Allow beep is on by default.
 Click, tap or press a key to let the browser start audio.
 Save downloads calculator state. Keep downloaded files to preserve your work
 across browser sessions.
+
+To install Nonpareil+ in its own window, open the site over HTTPS or on
+localhost and use Install in Chrome or Add to Home Screen in Safari.
+Serve .webmanifest files as application/manifest+json. Keep the server available.
+In the same Chrome profile the app shares the site's saves. Close the other
+window before editing. An iPhone Home Screen app starts with separate storage.
+Use Save state as in Safari and Open state in the app to bring your work across.
 
 SHA256SUMS lists every packaged file except itself. Verify with:
 
@@ -128,7 +136,7 @@ def bundle_pacs(files, pacs, source=ROOT):
         files['models.json'] = (json.dumps(catalog, indent=2) + '\n').encode()
 
 
-PAGE_FILES = ('style.css', 'favicon.ico', 'version.js', 'app.js')
+PAGE_FILES = ('style.css', 'favicon.ico', 'version.js', 'app.js', 'app.webmanifest', 'apple-touch-icon.png')
 
 
 def checksums(files):
@@ -141,6 +149,8 @@ def stamp_page(files):
     files or report a missing file, even on a host that ignores URL queries."""
     font = 'DejaVuSansMono.ttf'
     files['style.css'] = files['style.css'].replace(font.encode(), named(font, files[font]).encode())
+    for icon in ('icon-192.png', 'icon-512.png', 'icon-maskable.png'):
+        files['app.webmanifest'] = files['app.webmanifest'].replace(icon.encode(), named(icon, files[icon]).encode())
     # Keep the logical paths used by KML and by the virtual filesystem in the list.
     # The card, program and module libraries have public filenames of their own.
     assets = {name: data for name, data in files.items()

@@ -29,7 +29,7 @@ It reports any uncommitted edits to those files that differ from the generator o
 
 ## Application icon
 
-Run `python3 tools/app_icons.py` to rebuild the Windows, Linux and Android
+Run `python3 tools/app_icons.py` to rebuild the Windows, Linux, web and Android
 icons, or add `--check` to compare their bytes. This is also the
 `app-icons` step of `regen_all.py`. The large master is the transparent
 cutout of Warren Young's design in `tools/artwork/equals-key.png`.
@@ -39,6 +39,8 @@ own pixel grids. The launcher uses a 64 dp foreground on a 108 dp layer,
 with a separate monochrome drawing for themed icons. The committed files
 were generated with Pillow 12.1.1 and NumPy 2.3.5 on Python 3.12.
 
+The installed web app uses the 192 and 512 pixel Linux drawings. The maskable
+icon and the iPhone icon have a solid background and room around the design.
 The web favicon in `native/nonpareil.ico` is the HP-35 and stays separate.
 
 ## Order, and why
