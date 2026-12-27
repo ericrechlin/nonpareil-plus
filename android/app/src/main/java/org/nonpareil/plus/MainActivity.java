@@ -76,6 +76,12 @@ public final class MainActivity extends Activity {
  static native void tick(long h,double seconds);
  static native boolean setSpeed(long h,double ratio);
  static native int capabilities(long h);
+ static native String wandTree(long h,String query);
+ static native String wandSend(long h,String action,String data);
+ static final int CAP_WAND=256, PANE_WAND=12, MENU_WAND=122;
+ String wandInput="";
+ WandPanel wandPanel;
+ long wandRefreshLast;
  static final int CAP_HP41=1, CAP_HP41_READER=128;
  boolean hasHp41Reader(){return (capabilities(handle)&CAP_HP41_READER)!=0;}
  private boolean cardLibraryAvailable(){return (capabilities(handle)&(2|CAP_HP41_READER))!=0;}
@@ -731,6 +737,9 @@ static native int[] faceRect(long h,int width,int height);
     nutRamRefreshLast=now;refreshNutRam();
    }
    if(view.active&&now-quietChecked>=200000000L){quietChecked=now;saveQuietly(now);}
+   if(wandPanel!=null&&(page==PANE_WAND||sidePaneShowing(PANE_WAND))&&now-wandRefreshLast>=500000000L){
+    wandRefreshLast=now;wandPanel.refresh();
+   }
    PrinterPane printer=page==PANE_PRINTER?pagerPrinter:sidePaneShowing(PANE_PRINTER)?printerPane:null;
    if(printer!=null&&now-printerRefreshLast>250000000L){
     printerRefreshLast=now;printer.refresh();
@@ -753,6 +762,7 @@ static native int[] faceRect(long h,int width,int height);
   if(saved!=null){
    asked=saved.getString("active-model",asked);
    modules.pendingModel=saved.getString("pending-module-model");
+   wandInput=saved.getString("wand-input","");
    modules.pendingPort=saved.getInt("pending-module-port");
    hp75Drive=saved.getInt("hp75-drive")==1?1:0;   /* the drive a Mount or Export picker was opened for */
   }
@@ -1727,6 +1737,12 @@ View splitter(){
    public String label(){return "HP-41 modules";}
    public boolean available(){return (capabilities(handle)&1)!=0;}
    public View content(boolean pane){return modules.content(pane);}
+  });
+  tools.add(new SidePane.Tool(){
+   public int id(){return PANE_WAND;}
+   public String label(){return "HP-41 Wand";}
+   public boolean available(){return (capabilities(handle)&CAP_WAND)!=0;}
+   public View content(boolean pane){return wandPanel=new WandPanel(MainActivity.this);}
   });
   tools.add(new SidePane.Tool(){
    public int id(){return PANE_PROGRAMS;}
@@ -3391,7 +3407,7 @@ private static final Object[][] MENU={
     step, breakpoint, refresh, step multiple, instruction trace),
     Disassembly and RAM, so the duplicate menu entries are gone. */
   {G_DEBUG,4,"Pause"},{G_DEBUG,26,"Internal debugger"},{G_DEBUG,90,"Program debugger"},{G_DEBUG,MENU_PROGRAM_MEMORY,"Program memory"},{G_DEBUG,MENU_STACK,"Stack and registers"},{G_DEBUG,MENU_NUT_RAM,"Nut RAM editor"},
-  {G_HP41,46,"New HP-41 session"},{G_HP41,20,"HP-41 modules"},
+  {G_HP41,46,"New HP-41 session"},{G_HP41,20,"HP-41 modules"},{G_HP41,MENU_WAND,"HP-41 Wand"},
   {G_HP41,48,"Read card…"},{G_HP41,49,"Write card…"},   /* No module named, none is needed */
   {G_HP41,32,"HP-41 ROM page view"},{G_HP41,33,"HP-41 module information"},{G_HP41,34,"HP-41 memory tools"},
   /* Program memory imports and exports .raw programs, and exports them all. */
@@ -3454,6 +3470,7 @@ private static final Object[][] MENU={
   for(int id:new int[]{48,49})m.findItem(id).setVisible(hp41).setEnabled(hp41);
   m.findItem(MENU_PROGRAM_MEMORY).setVisible(progmemSupported(handle));
   m.findItem(MENU_NUT_RAM).setVisible((caps&CAP_NUT_RAM)!=0);
+  m.findItem(MENU_WAND).setVisible((caps&CAP_WAND)!=0);
   /* 148: Firmware and Variant are disabled, not hidden, when there is nothing to choose. */
   m.findItem(56).setEnabled(firmwareCount(handle)>1);
   /* Shown only while a Panamatik firmware runs; one setting for all of them. */
@@ -3626,6 +3643,7 @@ private static final Object[][] MENU={
     .setNeutralButton("Copy as Text",(dialog,which)->copyPaperText()).setNegativeButton("Save as Text…",(dialog,which)->savePaperText()).show();break;
   }
   case 20:if(!paneRoute(PANE_MODULES)&&page!=PANE_MODULES)modules.show();break;
+  case MENU_WAND:if(!paneRoute(PANE_WAND))showPage(PANE_WAND);break;
   case 48:readCard41();break;
   case 51:if(!paneRoute(PANE_LIBRARY))programLibrary.show();break;
   case MENU_STACK:if(!paneRoute(PANE_STACK))showPage(PANE_STACK);break;
@@ -3918,6 +3936,10 @@ void modulesChanged(){
   programLibrary.modulesChanged();
   invalidateOptionsMenu();
   modules.refresh();   /* The view may be showing in the pane or a page */
+  if((capabilities(handle)&CAP_WAND)==0){
+   wandPanel=null;
+   if(getPreferences(0).getInt(SIDE_PANE_TOOL,0)==PANE_WAND)sidePaneSelected(0);
+  }else if(wandPanel!=null)wandPanel.refresh();
   if(sidePane!=null)sidePane.refreshTabs();
   if(sidePaneShowing(PANE_PRINTER)){printerPane.revision=null;printerPane.refresh();}
   else printerPane=null;
@@ -4838,6 +4860,7 @@ private final Configuration screenConfig=new Configuration();
 int configurationChanges;
 @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("active-model",model);state.putString("pending-module-model",modules.pendingModel);state.putInt("pending-module-port",modules.pendingPort);state.putInt("hp75-drive",hp75Drive);state.putInt("page",page);state.putBoolean("paused",paused);state.putBoolean("card-text",cardText);state.putBoolean("settings-open",settingsScreen!=null&&settingsScreen.isShowing());if(registerEditor!=null)state.putString("register-drafts",registerEditor.save());
  state.putBundle("program-draft",programMemory.saveDraft());
+ state.putString("wand-input",wandInput);
 }
 @Override protected void onRestoreInstanceState(Bundle state){
  super.onRestoreInstanceState(state);

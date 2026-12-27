@@ -270,6 +270,44 @@ public class ActivitySessionTest {
         assertEquals("calculator restored from the task", "15c", restored.currentModel());
     }
 
+    @Test public void wandFollowsTheModule() throws Exception {
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume();
+        MainActivity a = controller.get();
+        long handle = a.registerHandle();
+        String path = PAYLOAD.resolve("modules/WAND.MOD").toString();
+        SidePane.Tool wand = null;
+        for (SidePane.Tool t : a.sidePane.tools) if (t.id() == MainActivity.PANE_WAND) wand = t;
+        assertNotNull(wand);
+        assertFalse(wand.available());
+        assertNull(MainActivity.moduleInstall(handle, path, 1));
+        a.modulesChanged();
+        assertTrue(wand.available());
+        for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
+        a.sidePane.open(wand.id());
+        WandPanel panel = a.wandPanel;
+        assertTrue(a.sidePane.showing(wand.id()));
+        panel.entry.setText("wndd");
+        assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
+        panel.entry.setText("7");
+        View digit = panel.list.getAdapter().getView(1, null, panel.list);
+        assertEquals("7", ((android.widget.TextView) digit).getText().toString());
+        panel.list.performItemClick(digit, 1, 1);
+        for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
+        String lcd = new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8).trim();
+        assertTrue(lcd, lcd.startsWith("7"));
+        panel.entry.setText("6.02214076E+23");
+        assertNull(MainActivity.moduleRemoveChecked(handle, 1));
+        a.modulesChanged();
+        assertFalse(wand.available());
+        assertFalse(a.sidePane.showing(wand.id()));
+        assertNull(MainActivity.moduleInstall(handle, path, 2));
+        a.modulesChanged();
+        assertFalse(a.sidePane.showing(wand.id()));
+        a.sidePane.open(wand.id());
+        assertEquals("6.02214076E+23", a.wandPanel.entry.getText().toString());
+        controller.pause().stop().destroy();
+    }
+
     @Test public void documentResultRetainsItsModulePort() throws Exception {
         ActivityController<MainActivity> first = prepared("41cx").create().start().resume();
         HP41Modules modules = first.get().modules;

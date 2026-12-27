@@ -1,0 +1,148 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+package org.nonpareil.plus;
+
+import android.graphics.Typeface;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.TextWatcher;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/** A page or side pane for the same paper keyboard as the desktop. */
+final class WandPanel extends LinearLayout {
+    private final MainActivity activity;
+    private final HashMap<String, Boolean> expanded = new HashMap<>();
+    private final ArrayList<String[]> visible = new ArrayList<>();
+    private final Rows rows = new Rows();
+    private final TextView status, display;
+    final EditText entry;
+    final ListView list;
+    private String catalog = "";
+
+    WandPanel(MainActivity owner) {
+        super(owner);
+        activity = owner;
+        setOrientation(VERTICAL);
+        setBackgroundColor(owner.getColor(R.color.tool_surface));
+        int pad = owner.dp(8);
+        setPadding(pad, 0, pad, pad);
+        display = new TextView(owner);
+        display.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        display.setTextColor(owner.getColor(R.color.tool_text));
+        display.setTextSize(18);
+        addView(display);
+        entry = new EditText(owner);
+        entry.setSingleLine();
+        entry.setHint("Search the paper keyboard or enter data");
+        entry.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
+        entry.setText(owner.wandInput);
+        entry.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            public void afterTextChanged(Editable value) {
+                owner.wandInput = value.toString();
+                expanded.clear();
+                refresh();
+            }
+        });
+        addView(entry);
+        LinearLayout buttons = new LinearLayout(owner);
+        button(buttons, "Scan number", "number");
+        button(buttons, "Scan text", "text");
+        button(buttons, "Append text", "append");
+        addView(buttons);
+        status = new TextView(owner);
+        status.setTextColor(owner.getColor(R.color.tool_secondary));
+        status.setText("Tap a key or function to scan it.");
+        status.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+        addView(status);
+        list = new ListView(owner);
+        list.setAdapter(rows);
+        list.setOnItemClickListener((parent, view, index, id) -> {
+            String[] row = (String[]) view.getTag();
+            if (row[3].equals("-")) {
+                expanded.put(row[0] + row[1], !open(row));
+                rebuild();
+            } else if (!row[3].equals("!")) scan(row[3], row[1]);
+        });
+        addView(list, new LayoutParams(-1, 0, 1));
+        refresh();
+    }
+
+    private void button(LinearLayout bar, String title, String action) {
+        Button button = new Button(activity);
+        button.setText(title);
+        button.setAllCaps(false);
+        button.setOnClickListener(v -> scan(action, title));
+        bar.addView(button, new LayoutParams(0, -2, 1));
+    }
+
+    private void scan(String action, String title) {
+        if (activity.wandPanel != this || activity.registerHandle() == 0) return;
+        String error = MainActivity.wandSend(activity.registerHandle(), action, entry.getText().toString());
+        status.setText(error.isEmpty() ? "Scanned " + title : error);
+    }
+
+    void refresh() {
+        long h = activity.registerHandle();
+        if (h == 0 || (MainActivity.capabilities(h) & MainActivity.CAP_WAND) == 0) return;
+        String lcd = new String(MainActivity.displayText(h), StandardCharsets.UTF_8);
+        if (!lcd.contentEquals(display.getText())) display.setText(lcd);
+        String data = MainActivity.wandTree(h, entry.getText().toString());
+        if (data.equals(catalog)) return;
+        catalog = data;
+        rebuild();
+    }
+
+    private boolean open(String[] row) {
+        Boolean choice = expanded.get(row[0] + row[1]);
+        return choice != null ? choice : entry.length() > 0 || row[2].equals("CAT 1")
+                || row[2].equals("CAT 2") || row[1].contains("WAND");
+    }
+
+    private void rebuild() {
+        visible.clear();
+        int limit = 0;
+        for (String line : catalog.split("\n")) {
+            if (line.isEmpty()) continue;
+            String[] row = line.split("\t", -1);
+            int depth = Integer.parseInt(row[0]);
+            if (depth > limit) continue;
+            visible.add(row);
+            if (row[3].equals("-")) limit = depth + (open(row) ? 1 : 0);
+        }
+        rows.notifyDataSetChanged();
+    }
+
+    private final class Rows extends BaseAdapter {
+        public int getCount() { return visible.size(); }
+        public String[] getItem(int pos) { return visible.get(pos); }
+        public long getItemId(int pos) { return pos; }
+        public boolean areAllItemsEnabled() { return false; }
+        public boolean isEnabled(int pos) { return !getItem(pos)[3].equals("!"); }
+
+        public View getView(int pos, View old, ViewGroup parent) {
+            TextView view = old == null ? new TextView(activity) : (TextView) old;
+            String[] row = getItem(pos);
+            view.setTag(row);
+            boolean group = row[3].equals("-");
+            int y = activity.dp(10);
+            view.setPadding(activity.dp(6 + 14 * Integer.parseInt(row[0])), y, y, y);
+            view.setTextColor(activity.getColor(R.color.tool_text));
+            view.setAlpha(isEnabled(pos) ? 1f : .55f);
+            view.setTypeface(group ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            String prefix = group ? (open(row) ? "▾  " : "▸  ") : "";
+            view.setText(prefix + row[1] + (row[2].isEmpty() ? "" : "    " + row[2]));
+            return view;
+        }
+    }
+}

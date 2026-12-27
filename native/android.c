@@ -10,6 +10,7 @@
 #include "hp75_ports.h"
 #include "hp75_screen_fonts.h"
 #include "hp41_font.h"
+#include "hp41_wand.h"
 #include "proc_capricorn.h"
 #include "display_value.h"
 #include "program_loader.h"
@@ -1052,6 +1053,24 @@ JNIEXPORT jstring JNICALL JNI(flagTable)(JNIEnv *e, jclass c, jlong h) {
   jstring result = (*e)->NewStringUTF(e, table ? table : "");
   free(table);
   return result;
+}
+JNIEXPORT jstring JNICALL JNI(wandTree)(JNIEnv *e, jclass c, jlong h, jstring query) {
+  const char *q = (*e)->GetStringUTFChars(e, query, NULL);
+  if (!q) return NULL;
+  char *rows = np_wand_tree((np_app *)(intptr_t)h, q);
+  (*e)->ReleaseStringUTFChars(e, query, q);
+  jstring result = utf8_string(e, rows ? rows : "");
+  free(rows);
+  return result;
+}
+JNIEXPORT jstring JNICALL JNI(wandSend)(JNIEnv *e, jclass c, jlong h, jstring action, jstring data) {
+  const char *token = (*e)->GetStringUTFChars(e, action, NULL);
+  if (!token) return NULL;
+  const char *text = (*e)->GetStringUTFChars(e, data, NULL);
+  const char *error = text ? np_wand_send((np_app *)(intptr_t)h, token, text) : NULL;
+  if (text) (*e)->ReleaseStringUTFChars(e, data, text);
+  (*e)->ReleaseStringUTFChars(e, action, token);
+  return error ? utf8_string(e, error) : NULL;
 }
 /* The Nut RAM Editor page (NutRamEditor.java). */
 JNIEXPORT jstring JNICALL JNI(nutRamText)(JNIEnv *e, jclass c, jlong h) {
