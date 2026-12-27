@@ -1660,6 +1660,19 @@ static UINT diagnostic_suggestion(HWND w) {
 }
 static int modules_open(HWND w) {
   require(np_capabilities(app) & NP_CAP_HP41, "an HP-41 is open");
+  const int commands[] = {MODULE_REMOVE, HP75_MODULES, HP75_HPIL};
+  HWND *windows[] = {&module_window, &hp75_module_window, &hp75_hpil_window};
+  for (int i=0;i<3;++i) {
+    if (i==1) require(load(w,"build/all-calculators/75c-adaptive/75c.kml"), "open HP-75");
+    SendMessage(w,WM_COMMAND,commands[i],0);
+    HWND tool = *windows[i], first = GetFocus();
+    require(IsChild(tool,first) && (GetWindowLong(first,GWL_STYLE)&WS_TABSTOP), "focus starts on a control");
+    MSG key = {.hwnd=first,.message=WM_KEYDOWN,.wParam=VK_TAB,.lParam=1};
+    require(module_dialog_message(&key) && GetFocus()!=first && IsChild(tool,GetFocus()), "Tab moves to another control");
+    key.hwnd=GetFocus(); key.wParam=VK_ESCAPE;
+    require(module_dialog_message(&key) && !IsWindow(tool), "Esc closes the tool");
+  }
+  require(load(w,"build/all-calculators/41cv-adaptive/41cv.kml"), "back to HP-41");
   LARGE_INTEGER frequency, started, ended;
   QueryPerformanceFrequency(&frequency);
   double first = 0, again = 0;

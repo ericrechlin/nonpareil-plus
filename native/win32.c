@@ -2773,6 +2773,11 @@ static void card_tools_changed(void) {
 }
 #include "win32_hp75_modules.h"
 #include "win32_hp75_hpil.h"
+static bool module_dialog_message(MSG *msg) {
+  return (module_window && IsDialogMessage(module_window,msg)) ||
+         (hp75_module_window && IsDialogMessage(hp75_module_window,msg)) ||
+         (hp75_hpil_window && IsDialogMessage(hp75_hpil_window,msg));
+}
 #include "win32_hp75_load.h"
 #include "win32_paper_window.h"
 static void hp75_screen_menu(void) {
@@ -4666,6 +4671,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
       if (db_shortcut(pd.window,&msg) || IsDialogMessage(pd.window,&msg)) continue;
     }
     if(wand_window && IsDialogMessageW(wand_window, &msg)) continue;
+    if(module_dialog_message(&msg)) continue;
     if((IsWindow(settings_window)&&IsDialogMessage(settings_window,&msg))||(user_stack_window && IsDialogMessage(user_stack_window,&msg))||np_cl_message(&msg) || module_browser_message(&msg) || np_pl_message(&msg) || np_win32_registers_message(&msg) || np_win32_program_memory_message(&msg))continue;
     /* The key left of 1 is the second shift; keep it out of dead-key composition. */
     if(!((msg.message==WM_KEYDOWN||msg.message==WM_KEYUP)&&((msg.lParam>>16)&0x1ff)==0x29))

@@ -196,7 +196,7 @@ static LRESULT CALLBACK hp75_moduleproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) 
   if (msg == WM_SHOWWINDOW && wp) hp75_modules_refresh(w);
   if (msg == WM_COMMAND && app) {
     int id = LOWORD(wp);
-    if (id == H75_CLOSE) { DestroyWindow(w); return 0; }
+    if (id == H75_CLOSE || id == IDCANCEL) { DestroyWindow(w); return 0; }
     if (id == H75_MEMORY) { hp75_modules_memory(w); return 0; }
     if (id == H75_POD && HIWORD(wp) == BN_CLICKED) { hp75_modules_pod(w); return 0; }
     if (id > H75_LOAD && id <= H75_LOAD + NP_HP75_PORTS) { hp75_modules_load(w, id - H75_LOAD); return 0; }
@@ -214,4 +214,5 @@ static void hp75_modules_show(HWND owner) {
   }
   ShowWindow(hp75_module_window, SW_SHOW);
   SetForegroundWindow(hp75_module_window);
+  SetFocus(GetNextDlgTabItem(hp75_module_window, NULL, FALSE));
 }
