@@ -144,6 +144,40 @@ def check_wand(page, url, output):
     page.click('.panel[data-panel="modules"] .panel-close')
 
 
+def folded_fit(check, page, url, name, output):
+    """The button fits beside or above the face. Folding the bar must not make Fit smaller."""
+    def size():
+        page.wait_for_timeout(250)
+        b = page.locator('#face').bounding_box()
+        return round(b['width'], 2), round(b['height'], 2)
+
+    for model, width, height in [('25c', 495, 885), ('15c', 740, 410), ('97', 540, 500), ('75c', 495, 885)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        open_model(page, url, model)
+        before = size()
+        if model == '25c':
+            page.screenshot(path=output / (name + '-open.png'))
+        page.click('#collapse-header')
+        folded = size()
+        button = page.locator('#expand-header').bounding_box()
+        x, y, right, bottom = page.evaluate(BAR)['face']
+        print(name, model, before, folded, flush=True)
+        check(f'{name} {model} fills the extra space', folded[1] >= before[1] - 1 and
+              (model != '25c' or folded[1] > before[1] + 45), (before, folded))
+        check(f'{name} {model} clears the button', right <= width and bottom <= height and
+              (x >= button['x'] + button['width'] or y >= button['y'] + button['height']), (x, y, button))
+        if model == '25c':
+            page.screenshot(path=output / (name + '-folded.png'))
+        page.click('#expand-header')
+        check(f'{name} {model} returns to the same size', size() == before)
+    page.select_option('#zoom', '1')
+    fixed = size()
+    for button in ('collapse', 'expand'):
+        page.click('#' + button + '-header')
+        check(f'{name} {button} keeps fixed zoom', size() == fixed)
+    page.select_option('#zoom', 'fit')
+
+
 def run(check, page, url, name, phone):
     open_model(page, url, '15c')
     for model, want in SHOWN.items():
@@ -886,6 +920,8 @@ def main():
                     run(check, page, url, name, phone)
                     finish_items(check, page, url, name)
                     lists_and_labels(check, page, url, name)
+                    if phone:
+                        folded_fit(check, browser.new_page(), url, engine.name, OUTPUT)
                 except Exception as error:  # report it and go on to the next browser
                     import traceback; traceback.print_exc()
                     page.screenshot(path=str(args.output / (name.replace(' ', '-') + '.png')))
