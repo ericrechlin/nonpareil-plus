@@ -638,6 +638,10 @@ def compact(lines, model=None):
         crop = card_window(lines, crop)
     if model == '55' and size[0] > size[1]:
         crop = inside_edges(lines, crop)
+    if model in ('10c', '11c', '12c', '15c', '16c') and size[0] < size[1]:
+        # The LCD bezel extends farther left than the keys. Mirror the left
+        # rail across the case to keep the outer key rims and bracket hooks.
+        crop[2] = size[0] - crop[0]
     x0, y0 = math.ceil(crop[0] - 0.01), math.ceil(crop[1] - 0.01)
     x1, y1 = min(int(size[0]), math.floor(crop[2] + 0.01)), min(int(size[1]), math.floor(crop[3] + 0.01))
     return [f'compact {x0} {y0} {x1 - x0} {y1 - y0}']

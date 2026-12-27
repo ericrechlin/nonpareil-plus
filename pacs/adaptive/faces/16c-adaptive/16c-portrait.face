@@ -1357,4 +1357,4 @@ annunciator 8 336.548 92.057 35.346 12.211 13.829 book "D.MY"
 annunciator 9 388.705 92.057 10.178 12.211 13.829 book "C"
 annunciator 10 414.635 92.057 42.261 12.211 13.829 book "PRGM"
 # Compact mode (tools/face_compact.py)
-compact 22 21 533 1053
+compact 22 21 544 1053
