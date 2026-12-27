@@ -4019,10 +4019,13 @@ static void checkWand(const QString &root) {
   why = modules->move(1, 2);
   CHECK(why.isEmpty() && window->isVisible() && window->geometry() == geometry && entry->text() == "7",
         "wand did not follow module: %s", qPrintable(why));
+  entry->setText("6.02214076E+23");
   why = modules->remove(2);
   CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));
   modules->load(1, path);
   CHECK(wand->isVisible() && !window->isVisible(), "reinstall reopened the window");
+  wand->trigger();
+  CHECK(entry->text() == "6.02214076E+23", "unscanned number lost");
   modules->remove(1);
 }
 

@@ -8,6 +8,8 @@ static struct {
   int dpi;
   char *snapshot, *items; /* Tree item tokens point into items. */
 } wand;
+/* Reopening after a calculator or peripheral change keeps unscanned text. */
+static wchar_t wand_draft[129];
 
 static int wand_px(int n) { return MulDiv(n, wand.dpi, 96); }
 
@@ -132,6 +134,7 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
   case WM_DESTROY:
     KillTimer(w, 1);
+    GetWindowTextW(wand.entry, wand_draft, 129);
     free(wand.snapshot);
     free(wand.items);
     memset(&wand, 0, sizeof wand);
@@ -163,7 +166,7 @@ static void show_wand(HWND owner) {
                               wand_px(465), wand_px(515), 0, NULL);
     if (!wand_window) return;
     wand_child(10, L"STATIC", L"Search the paper keyboard or enter data", SS_NOPREFIX);
-    wand.entry = wand_child(WAND_ENTRY, L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP);
+    wand.entry = wand_child(WAND_ENTRY, L"EDIT", wand_draft, ES_AUTOHSCROLL | WS_TABSTOP);
     SendMessageW(wand.entry, EM_SETLIMITTEXT, 128, 0);
     wand_child(WAND_NUMBER, L"BUTTON", L"Scan number", WS_TABSTOP);
     wand_child(WAND_TEXT, L"BUTTON", L"Scan text", WS_TABSTOP);

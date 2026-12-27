@@ -5415,12 +5415,17 @@ static int wand_case(HWND w) {
   SendMessageW(window, WM_TIMER, 1, 0);
   GetWindowRect(window, &after);
   require(window == wand_window && EqualRect(&before, &after) && IsWindowVisible(window), "move keeps the window");
+  SetWindowTextW(wand.entry, L"6.02214076E+23");
   require(np_module_remove_checked(app, 2, why, sizeof why), why);
   capabilities_menu(w);
   require(!wand_window && GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) == (UINT)-1, "unplug closes Wand");
   require(np_module_install(app, path, 1, why, sizeof why), why);
   capabilities_menu(w);
   require(!wand_window, "plugging back in does not open a tool");
+  SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
+  wchar_t saved[64];
+  GetWindowTextW(wand.entry, saved, 64);
+  require(!wcscmp(saved, L"6.02214076E+23"), "unscanned number survives reopening");
   return 0;
 }
 static int module_rom_case(HWND w) {
