@@ -81,6 +81,19 @@ function allowDiscard() {
     confirmChoice("Discard Program Changes?", "Program Memory has unapplied edits.", "Discard Changes");
 }
 
+// Closing the editor alone can apply a program. Opening a state or
+// starting fresh would immediately erase it, so keep allowDiscard separate.
+async function closeProgram() {
+  if (!programHasDraft()) return true;
+  const apply = document.createElement("button");
+  apply.value = "apply";
+  apply.textContent = "Apply";
+  $("confirm-action").before(apply);
+  const discard = await confirmChoice("Program Memory", "Apply your edits before closing?", "Discard edits");
+  apply.remove();
+  return discard || ($("confirm").returnValue === "apply" && applyProgram());
+}
+
 function refreshProgramEditor(replaced = false) {
   if (!replaced && programHasDraft()) return;
   $("library-status").textContent = "";
@@ -102,7 +115,8 @@ $("program-select").addEventListener("change", async event => {
   if (await allowDiscard()) selectProgram(next);
 });
 
-$("program-apply").addEventListener("click", () => {
+$("program-apply").addEventListener("click", applyProgram);
+function applyProgram() {
   const out = $("program-status");
   const showError = text => { out.textContent = text.startsWith("Error: ") ? text : `Error: ${text}`; };
   let text;
@@ -122,7 +136,8 @@ $("program-apply").addEventListener("click", () => {
   selectProgram(applied - 1);
   out.textContent = "Program applied.";
   changed();
-});
+  return true;
+}
 
 $("program-open").addEventListener("click", async () => {
   try {

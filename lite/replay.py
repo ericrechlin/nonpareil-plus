@@ -459,9 +459,17 @@ def check_programs(page, source, model, output):
     capture(page, output, model, "desktop", "discard-program")
     page.locator("#confirm").get_by_role("button", name="Cancel").click()
     assert "bad instruction" in area.input_value()
-    area.fill(source)
-    page.locator("#program-apply").click()
-    assert "Program applied." in page.locator("#program-status").inner_text()
+    for valid in (False, True):
+        if valid:
+            area.fill(source)
+        page.locator("#program-close").click()
+        assert page.locator("#confirm button").all_text_contents() == ["Cancel", "Apply", "Discard edits"]
+        assert page.locator("#confirm [value=cancel]").evaluate("b => b === document.activeElement")
+        page.locator("#confirm [value=apply]").click()
+        if not valid:
+            assert area.is_visible() and "bad instruction" in area.input_value()
+    assert page.locator("#programs").is_hidden()
+    page.locator("#programs-link").click()
     accepted = area.input_value()
     assert accepted.strip() and "bad instruction" not in accepted
     if model == "41cx":

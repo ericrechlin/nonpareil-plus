@@ -279,6 +279,9 @@ def all_tool_drafts(page, check):
             field.value = value;
             field.dispatchEvent(new Event('input', {bubbles:true}));
         }""", value)
+    # X hides a panel. Reopen it once, then switch with the panel hidden.
+    for name in ('programs', 'stack', 'debugger'):
+        page.evaluate("n => { closePanel(n); showPanel(n); closePanel(n); }", name)
     page.evaluate('refreshCapabilities()')
     page.evaluate("() => { window.switching = nonpareilTest.openModel('35', 'adaptive'); }")
     page.wait_for_selector('#confirm-dialog[open]')
