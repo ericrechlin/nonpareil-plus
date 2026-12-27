@@ -246,11 +246,6 @@ void npw_set_paper_font(int on) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-int npw_open_state(const char *kml_path, const char *state_path) {
-  return npw_open_skin(kml_path, state_path, NULL);
-}
-
-EMSCRIPTEN_KEEPALIVE
 int npw_open_skin(const char *kml_path, const char *state_path,
                   const char *skin_path) {
   np_app *candidate = np_open(kml_path);
