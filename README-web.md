@@ -186,6 +186,7 @@ JavaScript frontend.
   and a free port, then click **Plug in**. Click the **Wand...** pen button.
   All sections start closed. **My programs** (CAT 1) follows the global labels
   in memory. **Module functions** (CAT 2) and **Functions** (CAT 3) come next.
+  **Characters** marks printer symbols that look different on the display.
   Click a key, program, function or constant once to scan it. A confirmation
   appears briefly above the search box. Errors stay until your next action.
   Search matches each line. Type at least three characters to include group

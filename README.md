@@ -202,6 +202,9 @@ All sections start closed. Open **My programs** (CAT 1) for the XEQ and GTO
 entries for your global labels. The list updates as you enter, load, read or
 delete programs. **Module functions** (CAT 2) and **Functions** (CAT 3) follow.
 
+**Characters** lists the symbols the HP-41 can show first. The other
+rows explain what the display shows for those printer symbols.
+
 Click or tap a key, function, program or constant once to scan it. The
 confirmation clears after a few seconds. Errors stay until your next action.
 Type in **Search, or type your own data** to filter the list. One or two

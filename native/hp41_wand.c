@@ -305,6 +305,13 @@ static void constants(tree *t) {
   }
 }
 
+/* The paper keys use the 82143A printer alphabet. See the 82180A
+   Extended Functions manual, p. 14, for the smaller LCD alphabet.
+   The Wand ROM also treats 000 and 127 specially during ALPHA entry. */
+static bool character_as_printed(unsigned c) {
+  return c == 12 || c == 13 || c == 29 || (c >= 32 && c <= 101) || c == 126;
+}
+
 static void catalog(np_app *a, tree *t) {
   static const char *const digits[] = {"0","1","2","3","4","5","6","7","8","9",".","EEX","CHS","Backspace"};
   static const char *const special[] = {"CAT", "GTO .", "DEL", "COPY", "CLP", "R/S", "SIZE", "BST",
@@ -336,11 +343,21 @@ static void catalog(np_app *a, tree *t) {
   leaf(t, 1, "R/S", "Run or stop", np_wand_key(NP_WAND_NONPROG, 5));
   leaf(t, 1, "IND", "Indirect", np_wand_key(NP_WAND_IND, 0));
   heading(t, 0, "Characters", "ALPHA");
-  for (unsigned k = 0; k < 128; k++) {
-    unsigned c = (k + 'A') % 128;
-    char detail[24];
-    snprintf(detail, sizeof detail, "Character %03u", c);
-    leaf(t, 1, c == ' ' ? "Space" : np_hp41_alpha_glyph(c), detail, np_wand_key(NP_WAND_CHAR, c));
+  /* Keep A first. List keys with a display or editing note last, in code order. */
+  for (int pass = 0; pass < 2; pass++) {
+    bool plain = pass == 0;
+    for (unsigned k = 0; k < 128; k++) {
+      unsigned c = plain ? (k + 'A') % 128 : k;
+      if (character_as_printed(c) != plain) continue;
+      const char *name = c == ' ' ? "Space" : np_hp41_alpha_glyph(c);
+      const char *note = "";
+      if (c == 0) name = "Backspace";
+      else if (c == 127) name = "Append";
+      else if (!plain) note = (c == 1 || (c >= 4 && c <= 6)) ? "  LCD figure" : "  LCD star";
+      char detail[40];
+      snprintf(detail, sizeof detail, "Character %03u%s", c, note);
+      leaf(t, 1, name, detail, np_wand_key(NP_WAND_CHAR, c));
+    }
   }
   heading(t, 0, "Non-programmable", "");
   for (unsigned i = 0; i < 16; i++)

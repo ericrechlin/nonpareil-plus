@@ -503,6 +503,8 @@ public class ActivitySessionTest {
         panel.entry.setText("Y");
         for (int i = 0; i < catalog.getCount(); i++)
             assertNotEquals("Numbers and keys", ((String[]) catalog.getItem(i))[1]);
+        panel.entry.setText("Character 002");
+        assertEquals("Character 002  LCD star", ((String[]) catalog.getItem(1))[2]);
         panel.entry.setText("");
         layout.run();
         assertEquals("XEQ \"P\"", ((String[]) catalog.getItem(1))[1]);

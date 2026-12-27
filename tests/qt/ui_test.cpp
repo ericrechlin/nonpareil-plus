@@ -4580,6 +4580,10 @@ static void checkWand(const QString &root) {
   CHECK(tree->findItems("Numbers and keys", Qt::MatchExactly).isEmpty() &&
         !tree->findItems("Y", Qt::MatchExactly | Qt::MatchRecursive).isEmpty(), "Y matches visible rows");
   picture("qt-wand-y");
+  entry->setText("Character 00");
+  CHECK(tree->findItems("Character 002  LCD star", Qt::MatchExactly | Qt::MatchRecursive, 1).size() == 1,
+        "character LCD note");
+  picture("qt-wand-characters");
   entry->setText("wndd");
   CHECK(tree->findItems("WNDDTA", Qt::MatchExactly | Qt::MatchRecursive).size() == 1, "missing live WNDDTA");
   entry->setText("7");

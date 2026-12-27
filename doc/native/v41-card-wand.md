@@ -34,6 +34,16 @@ A scan checks the page, bank, module identity and function against the live
 catalog again. **Functions** (CAT 3) lists built-in functions. Numbers,
 characters, non-programmable keys and constants follow.
 
+**Characters** uses the HP 82143A printer symbols. Characters the HP-41
+can show come first. At the end, **LCD star** means all 14 segments
+light up, and **LCD figure** means a small stick figure or part of one.
+For example, 001 prints as × and displays as a figure. 002 prints as
+x̄ and displays as a star. ALPHA holds the original byte for both.
+
+Two character keys edit ALPHA. **Backspace** (000) removes the last
+character. **Append** (127) keeps the text so you can add to it. Neither
+key enters a literal character.
+
 Click or tap a key once to scan it. The confirmation disappears after
 a few seconds. An error stays until your next action. Neither moves the list.
 With the calculator in degrees mode,
@@ -145,6 +155,10 @@ pp. 8–12, 43–44 and 50–54, the
 | Numeric data | Type 6 with up to 29 packed digits, signs, decimal point and exponent marker |
 | ALPHA data | Types 7 and 8 with up to 14 calculator character bytes |
 
+For the two character sets, see the printer table in *Creating Your Own
+HP-41 Bar Code*, p. 54, and the display table in the [HP 82180A
+Extended Functions manual](https://literature.hpcalc.org/items/461), p. 14.
+
 The longer rows start with an eight-bit end-around carry checksum.
 `src/proc_nut.c` asserts the wand data flag, wakes the Nut and returns one
 byte per read at peripheral address 0xFE. The last read drops the flag.
@@ -164,7 +178,8 @@ card tools.
 
 The `hp41-checks` cases in `tests/v41_card_wand.c` use the original module
 files. They exercise key and data scans, a bad checksum, program labels,
-the module catalog, power and state transitions. The duplicate XROM case
+the module catalog, power and state transitions. The character test scans
+all 128 keys and checks the ALPHA register and the display notes. The duplicate XROM case
 uses COUNTRIES and the card reader. The card checks also run 7CLREG and
 7DSP2, exercise the ROM waits with no input, and reopen both modules from
 a native state and a V41 LOD export. For HEP-MEM and HEP-2MEM see

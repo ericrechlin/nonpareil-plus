@@ -47,6 +47,7 @@ Files** is on. Your settings from 1.0 still apply.
 - **Wand.** Plug the **HP 82153A Barcode Wand** into a free HP-41 port, then open **Tools → 82153A Barcode Wand...**.
   All sections start closed. **My programs** (CAT 1) tracks the global labels in memory,
   followed by **Module functions** (CAT 2) and **Functions** (CAT 3).
+  **Characters** marks printer symbols that look different on the display.
   Click a key, program, function or constant once to scan it. Confirmations disappear after a
   few seconds. Errors stay until your next action. One or two characters match the text on
   each line. Type at least three to include group names, module names and alternate spellings.

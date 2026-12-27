@@ -6014,6 +6014,10 @@ static int wand_case(HWND w) {
   require(!wand_heading(L"Numbers and keys") && strstr(wand.snapshot, "\tY\tCharacter"), "Y matches visible rows");
   pump(6);
   save_screen("win32-wand-y", w, 0);
+  SetWindowTextW(wand.entry, L"Character 00");
+  require(strstr(wand.snapshot, "Character 002  LCD star"), "character LCD note");
+  pump(6);
+  save_screen("win32-wand-characters", w, 0);
   SetWindowTextW(wand.entry, L"wndd");
   require(strstr(wand.snapshot, "WNDDTA") && !strstr(wand.snapshot, "WNDSUB"), "filtered module");
   SetWindowTextW(wand.entry, L"7");
