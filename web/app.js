@@ -1266,24 +1266,30 @@ async function keepFrontState(generation, act, replaces) {
   if (key) dropKeptState(key);
   return undefined;
 }
+/* Permission to replace the current calculator does not cover a new draft or
+ * key pressed while its backup is being written. The page body can receive
+ * calculator keys too. Leave the backup question's own buttons alone. */
+async function backupBeforeReplace(generation, act, replaces) {
+  const body = surface.document.body, area = faceCanvas.closest('main');
+  const events = ['input', 'pointerdown', 'keydown', 'paste', 'drop'];
+  let interrupted = false;
+  const stop = event => {
+    if (event.target === body || area.contains(event.target)) interrupted = true;
+  };
+  for (const event of events) body.addEventListener(event, stop, true);
+  const copy = await keepFrontState(generation, act, replaces).finally(() => {
+    for (const event of events) body.removeEventListener(event, stop, true);
+  });
+  if (!interrupted || copy === undefined) return copy;
+  if (copy) dropKeptState(copy);
+  note(act + ' cancelled because you used the calculator while it was saving.');
+  return undefined;
+}
 /* An import into the calculator in front; undefined when the user stopped it. */
 async function importOverFront(generation, replaces, run) {
   if (!await allowToolSwitch(generation, {action: 'importing calculator memory'})) return undefined;
-  // Permission to discard earlier edits does not cover input during a slow backup.
-  const area = faceCanvas.closest('main');
-  const events = ['input', 'pointerdown', 'keydown'];
-  let interrupted = false;
-  const stop = () => { interrupted = true; };
-  for (const event of events) area.addEventListener(event, stop, true);
-  const copy = await keepFrontState(generation, 'Import', replaces).finally(() => {
-    for (const event of events) area.removeEventListener(event, stop, true);
-  });
+  const copy = await backupBeforeReplace(generation, 'Import', replaces);
   if (copy === undefined) return undefined;
-  if (interrupted) {
-    if (copy) dropKeptState(copy);
-    note('Import cancelled because you used the calculator while it was saving.');
-    return undefined;
-  }
   let ok = false;
   try { ok = run(); } finally { if (!ok && copy) dropKeptState(copy); }
   if (ok) {
@@ -9251,7 +9257,7 @@ $('state-restore').onclick = async () => {
   let replaced = null;
   if (!other || other === currentModel) {
     if (!await allowToolSwitch(generation, {action: 'restoring calculator state'})) return;
-    replaced = await keepFrontState(generation, 'Open', 'Opening the state replaces it.');
+    replaced = await backupBeforeReplace(generation, 'Open', 'Opening the state replaces it.');
     if (replaced === undefined) return;
   }
   const ok = (!other || other === currentModel) && withStaged(file.name, file.data,
