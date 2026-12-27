@@ -67,10 +67,18 @@ def check_wand(page, url, output):
     page.click('[data-tab=modules]')
 
     def install():
-        page.select_option('#module-select', 'WAND.MOD')
         page.select_option('#module-port', '1')
+        page.select_option('#module-select', 'WAND.MOD')
         page.click('#module-load')
         button.wait_for()
+
+    def remove():
+        # Narrow windows close the oldest panel when a new one opens.
+        if page.is_hidden('#tab-modules'):
+            page.click('[data-tab=modules]')
+        page.click('.port-row[data-port="1"] .port-unplug')
+        page.click('#confirm-module')
+        button.wait_for(state='hidden')
 
     install()
     button.click()
@@ -82,18 +90,20 @@ def check_wand(page, url, output):
     page.locator('#tab-wand .wand-tree').get_by_text('7', exact=True).first.click()
     page.wait_for_function("""() => { const m = nonpareilTest.module();
         return m.UTF8ToString(m._npw_display_text()).trim().startsWith('7'); }""")
+    entry.fill('golden ratio')
+    constant = page.locator('#tab-wand .wand-tree button')
+    assert '1.618033989 unitless' in constant.inner_text()
+    constant.click()
+    page.wait_for_function("""() => { const m = nonpareilTest.module();
+        return m.UTF8ToString(m._npw_display_text()).trim().startsWith('1.618'); }""")
     entry.fill('6.02214076E+23')
-    page.click('.port-row[data-port="1"] .port-unplug')
-    page.click('#confirm-module')
-    button.wait_for(state='hidden')
+    remove()
     assert page.is_hidden('#tab-wand')
     install()
     assert page.is_hidden('#tab-wand')
     button.click()
     assert entry.input_value() == '6.02214076E+23'
-    page.click('.port-row[data-port="1"] .port-unplug')
-    page.click('#confirm-module')
-    button.wait_for(state='hidden')
+    remove()
     page.click('.panel[data-panel="modules"] .panel-close')
 
 
