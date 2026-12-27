@@ -61,13 +61,13 @@
 #include <QPixmap>
 #include <QImage>
 #include <QResizeEvent>
+#include <QWindow>
 #include <algorithm>
 #include <cmath>
 #include <utility>
 
 #ifdef Q_OS_LINUX
 #include <QResource>
-#include <QWindow>
 static QIcon applicationIcon() {
   Q_INIT_RESOURCE(app_icons);
   QIcon icon;
