@@ -2791,6 +2791,10 @@ void np_hp75_set_key_hints(np_app *a, bool on) {
   if (np_hp75_large_screen(a))
     hp75_screen_apply(a, false);
 }
+/* Windows and Qt reserve F12 for turbo, even with Shift. */
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__) && !defined(NP_LITE_CORE)
+#define HP75_F12_TURBO
+#endif
 /* The Large Screen (a face with "terminal COLS ROWS", keymap.md): the HP-IL
    video interface's rows in the display rectangle, the key hints when shown,
    then the HP-75's own line with its lit annunciators by name, in the LCD's
@@ -2820,10 +2824,13 @@ static void hp75_paint_screen(np_app *a, const hp75_display_t *d, uint32_t bg, u
       memcpy(text + at, names[i], (size_t)len);
       at += len + 1;
     }
-  /* Emu75/DOS's keys (doc/native/hp75.md), as its screen lists F1-F12 */
   static const char *const wide[2] = {
     "F1 ATTN  F2 TIME  F3 APPT  F4 EDIT  F5 FETCH  F6 CLR  F7 SHIFT I/R  F8 RUN",
+#ifdef HP75_F12_TURBO
+    "Shift+F1 OFF  Shift+F5 CMDS  Shift+F8 SST  F9-F11 CTL A-C  Ctrl+Bksp -LINE"};
+#else
     "Shift+F1 OFF  Shift+F5 CMDS  Shift+F8 SST  F9-F12 CTL A-D  Ctrl+Bksp -LINE"};
+#endif
   static const char *const narrow[2] = {
     "F1 ATTN F2 TIME F4 EDIT F5 FETCH F8 RUN",
     "Shift+F8 SST  Ins I/R  Ctrl+Bksp -LINE"};
@@ -3226,8 +3233,15 @@ static const int hp75_hosts[] = {
   NP_HOST_SHIFT_F1 + 3, NP_HOST_PAGE_UP, NP_HOST_PAGE_DOWN, NP_HOST_HOME, NP_HOST_END,
   NP_HOST_F1 + 6, NP_HOST_CTRL_BACKSPACE, NP_HOST_CTRL_DELETE, NP_HOST_SHIFT_F1 + 7, 20,
   NP_HOST_BACKTAB, NP_HOST_SHIFT_F1 + 6, NP_HOST_SHIFT_F1 + 4, 10, NP_HOST_SHIFT_F1 + 5,
-  NP_HOST_F1 + 8, NP_HOST_F1 + 9, NP_HOST_F1 + 10, NP_HOST_F1 + 11,
-  NP_HOST_SHIFT_F1 + 8, NP_HOST_SHIFT_F1 + 9, NP_HOST_SHIFT_F1 + 10, NP_HOST_SHIFT_F1 + 11};
+  NP_HOST_F1 + 8, NP_HOST_F1 + 9, NP_HOST_F1 + 10,
+#ifndef HP75_F12_TURBO
+  NP_HOST_F12,
+#endif
+  NP_HOST_SHIFT_F1 + 8, NP_HOST_SHIFT_F1 + 9, NP_HOST_SHIFT_F1 + 10,
+#ifndef HP75_F12_TURBO
+  NP_HOST_SHIFT_F12,
+#endif
+};
 enum { HP75_HOSTS = sizeof hp75_hosts / sizeof hp75_hosts[0] };
 static size_t hp75_keyboard_help(char *text, size_t size) {
   const int *hosts = hp75_hosts;
@@ -3270,8 +3284,11 @@ size_t np_keyboard_intro(np_app *a, int scheme, char *text, size_t size) {
       "key that types each one shows pressed on the face. Its other keys are these PC "
       "keys, Emu75's DOS keyboard. Shift and Ctrl held down are SHIFT and CTL for a "
       "key clicked on the face, and Caps Lock locks the face's letters in capitals "
-      "(SHIFT LOCK) or unlocks them (LOCK), as the PC's own Caps Lock turns. "
-      "On Windows F12 stays the turbo key, so press CTL D on the face.\n");
+      "(SHIFT LOCK) or unlocks them (LOCK), as the PC's own Caps Lock turns."
+#ifdef HP75_F12_TURBO
+      " F12 controls speed, even with Shift. Press CTL D and CTL Q on the face."
+#endif
+      "\n");
     return w > 0 ? (size_t)w : 0;
   }
   return np_keymap_intro(np_active_model(a), scheme, text, size);
