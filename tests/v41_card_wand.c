@@ -63,14 +63,15 @@ static uint64_t x_reg(np_app *a) {
   CHECK(sim_read_ram(a->sim, 3, &x));
   return x;
 }
-static uint64_t awake(np_app *a) {
+static uint64_t cpu_value(np_app *a, const char *name) {
   chip_t *cpu = sim_get_next_chip(a->sim, NULL);
-  int r = sim_find_register(a->sim, cpu, "awake");
+  int r = sim_find_register(a->sim, cpu, (char *)name);
   uint64_t v;
   CHECK(r >= 0);
   CHECK(sim_read_register(a->sim, cpu, r, 0, &v));
   return v;
 }
+static uint64_t awake(np_app *a) { return cpu_value(a, "awake"); }
 static char *report(np_app *a) {
   size_t n = np_module_report(a, NULL, 0);
   char *b = malloc(n + 1);
@@ -146,11 +147,7 @@ static void card_functions(np_app *a) {
 }
 
 static uint64_t wand_flag(np_app *a) {
-  chip_t *cpu = sim_get_next_chip(a->sim, NULL);
-  int reg = sim_find_register(a->sim, cpu, "ext_flag");
-  uint64_t flags;
-  CHECK(reg >= 0 && sim_read_register(a->sim, cpu, reg, 0, &flags));
-  return (flags >> 2) & 1;
+  return (cpu_value(a, "ext_flag") >> 2) & 1;
 }
 
 static void scan(np_app *a, np_wand_row row) {
@@ -194,16 +191,20 @@ static void encoder(void) {
 static void pending(np_app *a, const char *state) {
   scan(a, np_wand_number("123"));
   uint64_t x = x_reg(a);
-  np_wand_row row = np_wand_number("45");
+  np_wand_row row = np_wand_number("45678");
   CHECK(sim_wand_scan(a->sim, row.bytes, row.count));
+  /* WAND 1F at page 8 has just read the first byte with C=DATA at 8A2D. */
+  for (int i = 0; i < 10000 && cpu_value(a, "pc") != 0x8a2e; i++) sim_advance(a->sim, 1);
+  CHECK(cpu_value(a, "pc") == 0x8a2e && wand_flag(a));
   CHECK(!sim_wand_scan(a->sim, row.bytes, row.count));
   CHECK(np_state_save(a, state) && wand_flag(a));
   sim_advance(a->sim, 60000);
-  CHECK(!wand_flag(a) && atoi(np_display_text(a)) == 45);
+  CHECK(!wand_flag(a) && x_reg(a) == 0x04567800000004ULL);
   CHECK(np_state_restore(a, state) && !wand_flag(a) && sim_wand_present(a->sim));
+  CHECK(cpu_value(a, "pc") == 0x8a2e);
   sim_advance(a->sim, 60000);
   CHECK(!wand_flag(a) && x_reg(a) == x);
-  puts("PASS pending scan is transient, saving leaves the live row intact");
+  puts("PASS save after byte one of four, live X=45678, restored X=123, no pending data");
 }
 
 static void wand_functions(np_app *a, const char *state) {
@@ -259,6 +260,15 @@ static void wand_functions(np_app *a, const char *state) {
   printf("after scan from OFF: [%s]\n", np_display_text(a));
   CHECK(!np_hp41_is_off(a->sim) && atoi(np_display_text(a)) == 5);
   key(a, 44);
+  scan(a, np_wand_number("30"));
+  np_wand_row factorial = np_wand_key(NP_WAND_FUNCTION, 0x62);
+  CHECK(sim_wand_scan(a->sim, factorial.bytes, factorial.count));
+  for (int i = 0; i < 10000 && wand_flag(a); i++) sim_advance(a->sim, 1);
+  sim_advance(a->sim, 1500);
+  CHECK(awake(a) && !wand_flag(a) && x_reg(a) == 0x03000000000001ULL);
+  scan(a, np_wand_number("83"));
+  CHECK(atoi(np_display_text(a)) == 83 && !awake(a));
+  puts("PASS input from OFF and while busy calculating factorial");
   /* A running program reaches WNDDTA after calculating 30 factorial.
      The wand can be scanned when the CPU is busy, before the prompt. */
   const uint8_t prog[] = {0xc0,0,0xf4,0,'F','O','O',0x14,0x12,0,0x85,
@@ -283,7 +293,7 @@ static void wand_functions(np_app *a, const char *state) {
   np_wand_row bar = np_wand_direct(0x1e, (const uint8_t *)"BAR", 3);
   CHECK(sim_wand_scan(a->sim, bar.bytes, bar.count));
   for (int i = 0; i < 10000 && wand_flag(a); i++) sim_advance(a->sim, 1);
-  sim_advance(a->sim, 3500);
+  sim_advance(a->sim, 3000);
   CHECK(!wand_flag(a) && awake(a) && !strstr(np_display_text(a), "SCAN DATA"));
   scan(a, np_wand_number("83"));
   CHECK(atoi(np_display_text(a)) == 83 && !awake(a));
