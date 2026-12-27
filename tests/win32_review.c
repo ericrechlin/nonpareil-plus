@@ -172,7 +172,8 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     rotate_dialogs++;
     return IDOK;
   }
-  if (!strncmp(scenario, "state-", 6) && (!strcmp(title, "Restore state") || !strcmp(title, "DM41 import"))) {
+  if ((!strncmp(scenario, "state-", 6) || !strcmp(scenario, "change-question-25")) &&
+      (!strcmp(title, "Restore state") || !strcmp(title, "DM41 import"))) {
     printf("%s: %s\n", title, text);
     state_messages++;
     return IDOK;
@@ -2256,6 +2257,13 @@ static int change_question(HWND w) {
   np_app *mine = app;
   close_answer = IDCANCEL;
   close_asked = 0;
+  char bad[MAX_PATH + 40];
+  snprintf(bad, sizeof bad, "%.200s\\bad.nst", folder);
+  require(np_write_file_atomic(bad, "bad save\n", 9), "write plain text");
+  require(!settings_restore_state(w, bad) && app == mine && np_changed(app) && shows("74"), "bad file keeps 74");
+  printf("Plain text: %d save questions, %d restore errors\n", close_asked, state_messages);
+  int failures = close_asked != 0 || state_messages != 1;
+  close_asked = 0;
   require(!load(w, p35) && app == mine && close_asked == 1, "Cancel keeps the calculator");
   require(!settings_restore_state(w, seven) && app == mine && shows("74") && close_asked == 2, "Cancel: its own state is not opened");
   require(!settings_restore_state(w, other) && app == mine && shows("74") && close_asked == 3, "Cancel: a state of the HP-35 is not opened");
@@ -2279,7 +2287,7 @@ static int change_question(HWND w) {
   companion = true;
   require(!load(w, p35) && close_asked == 1 && shows("741"), "Cancel keeps the second window's changes");
   printf("Second window: %s\n", close_text);
-  int failures = !strstr(close_text, "another window") || !strstr(close_text, "name") || strstr(close_text, "Auto Save Files");
+  failures += !strstr(close_text, "another window") || !strstr(close_text, "name") || strstr(close_text, "Auto Save Files");
   companion = false;
   close_asked = 0;
   require(load(w, p35) && !close_asked && GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES, "Auto Save Files saves without a question");
@@ -6333,13 +6341,23 @@ static int menu_letters(HWND w) {
   require(np_state_save(app, state), "save with DM Style");
   require(file_firmware_enabled(w), "File still offers Firmware");
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
-  int kept = GetMenuItemCount(firmware_menu) == 2 && np_state_restore(app, state);
+  int kept = GetMenuItemCount(firmware_menu) == 2 && settings_restore_state(w, state);
   require(DeleteFileA(state) && DeleteFileA(copy), "remove test files");
   require(kept, "DM Style lost the running firmware");
   require(file_firmware_enabled(w), "can return to stock after removing running firmware");
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
   require(GetMenuItemCount(firmware_menu) == 1 && !strcmp(np_firmware_name(app, 0), "10c"), "only stock remains");
   require(np_firmware_select(app, "10c") && !file_firmware_enabled(w), "gray after returning to stock");
+  /* A standalone skin literally named .kml uses .ncd. It saves and restores
+     even though there is no firmware name to look up in the catalog. */
+  const char *dot = "build/all-calculators/10c-adaptive/.kml", *ncd = "build/all-calculators/10c-adaptive/.ncd";
+  require(CopyFileA("build/all-calculators/10c-adaptive/10c.kml", dot, TRUE) && CopyFileA(app->ncd, ncd, TRUE), "standalone skin");
+  require(load(w, dot) && !*np_firmware_current(app) && np_state_save(app, state), "save with .ncd");
+  np_set_changed(app, true);
+  bool restored = settings_restore_state(w, state);
+  require(DeleteFileA(state) && DeleteFileA(dot) && DeleteFileA(ncd), "remove standalone files");
+  printf("Open State with .ncd: %s\n", restored ? "restored" : "rejected");
+  require(restored, "a state with an empty firmware stem opens");
   static const char *const faces[] = {"41cx-adaptive/41cx", "15c-adaptive/15c", "97-adaptive/97", "75c-adaptive/75c", "35/35"};
   int failures = 0;
   for (unsigned f = 0; f < sizeof faces / sizeof *faces; f++) {

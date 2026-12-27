@@ -720,12 +720,30 @@ static bool front_keep(char *copy,size_t size,own_file *made) {
   }
   *copy=0;return false;
 }
+/* Reject only empty files and obvious plain text. Leave markup, leading
+   whitespace, encoded XML and compressed files to the normal state reader. */
+static bool state_plain_text(HANDLE file) {
+  unsigned char prefix[64];DWORD n;
+  if(!ReadFile(file,prefix,sizeof prefix,&n,NULL))return false;
+  bool text=false;
+  for(DWORD i=0;i<n;i++) {
+    if(isspace(prefix[i]))continue;
+    if(prefix[i]=='<'||prefix[i]<32||prefix[i]>=127)return false;
+    text=true;
+  }
+  return !n||text;
+}
 /* A state of another calculator opens that one. */
 static bool settings_restore_state(HWND w,const char *selected_path) {
-  clipboard_cancel(w,false);
-  if(!tools_may_go(w))return false;
   HANDLE selected=CreateFileA(selected_path,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
   if(selected==INVALID_HANDLE_VALUE){MessageBoxA(w,"Cannot read and protect the selected state. Restore was cancelled.","Restore state",MB_OK|MB_ICONERROR);return false;}
+  if(state_plain_text(selected)) {
+    CloseHandle(selected);
+    MessageBoxA(w,"Cannot read a Nonpareil state from this file.","Restore state",MB_OK|MB_ICONERROR);
+    return false;
+  }
+  clipboard_cancel(w,false);
+  if(!tools_may_go(w)){CloseHandle(selected);return false;}
   bool checkpoint=true,aside=false;
   if(app&&(window_settings.flags&NP_WS_AUTOSAVE)) {
     char normal[4096];
