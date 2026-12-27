@@ -7,6 +7,7 @@
 #include <QCommandLineParser>
 #include <QDir>
 #include <QFileInfo>
+#include <QIcon>
 #include <QSettings>
 #include <QSocketNotifier>
 #include <QTimer>
@@ -60,6 +61,16 @@ int main(int argc, char **argv) {
     qputenv("QT_QPA_PLATFORM", "wayland;xcb");
 #endif
   QApplication app(argc, argv);
+#ifdef Q_OS_MACOS
+  // The Dock and Finder use the branded icon. Calculator faces stay on the window itself.
+  QIcon icon;
+  for (const char *name : {
+         "icon_16x16.png", "icon_16x16@2x.png", "icon_32x32.png", "icon_32x32@2x.png",
+         "icon_128x128.png", "icon_128x128@2x.png", "icon_256x256.png", "icon_256x256@2x.png",
+         "icon_512x512.png", "icon_512x512@2x.png"})
+    icon.addFile(QString(":/macos-icon/") + name);
+  if (!icon.isNull()) QApplication::setWindowIcon(icon);
+#endif
   return start(&app);
 }
 
