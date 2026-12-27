@@ -94,12 +94,12 @@ with tempfile.TemporaryDirectory() as tmp:
 # The README and guides of the Windows and Linux packages, and every link in them leads to a file of the package.
 guides = user_documents(ROOT)
 check({name: files.get(name) for name in guides} == guides, 'the package has the user README and its guides')
-for name, source in files.items():
-    if name in guides and source == guides[name]:
+for path, source in files.items():
+    if path in guides and source == guides[path]:
         for link in re.findall(r'\]\(([^)#]+)[^)]*\)', source.read_text(encoding='utf-8')):
             if '://' not in link:
-                target = os.path.normpath(os.path.join(os.path.dirname(name), link))
-                check(target in files, f'{name}: {link} is not in the package')
+                target = os.path.normpath(os.path.join(os.path.dirname(path), link))
+                check(target in files, f'{path}: {link} is not in the package')
 check(b'nonpareil-plus.dmg' in guides['README.md'].read_bytes(), 'the user README says how to install the DMG')
 
 # Each file in the app has the time of its own last change, a Qt file that of the kit, and the disk image's copy keeps them.
