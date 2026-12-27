@@ -4,7 +4,7 @@
 
 Everything saved with 1.0 opens. Programs built from this source still call themselves 1.0.
 
-- **New: Nonpareil+ also builds and runs on macOS**, contributed by Warren Young. You build it yourself: there is no signed download. On a Mac, fast typing, Keep Proportions while dragging, Maximize and Rotate were tried and work, though dragging is slow. The Finder should open saved calculators with it. That, the sound and the extra key of an ISO keyboard have not been tried on a Mac yet.
+- **New: Nonpareil+ also builds and runs on macOS**, contributed by Warren Young. You build it yourself: there is no signed download. The app has an icon. On a Mac, fast typing, Keep Proportions while dragging, Maximize and Rotate were tried and work, though dragging is slow. The Finder should open saved calculators with it. That, the sound and the extra key of an ISO keyboard have not been tried on a Mac yet.
 - **Command line.** Thanks to Warren Young, you can load programs and HP-41 modules, press keys and read or check the display without opening a window.
 - **Windows, Linux, and Android have a new app icon.** When you open a calculator on Windows or Linux, the window still shows that calculator’s icon.
 - **Windows and Linux: Auto Save On Exit is on by default.** A calculator you have used is saved when the window closes; a new one that nobody used is not. If you have ever pressed OK in the Settings window of 1.0, the switch stays as it was there, also when it was off: look at Settings if you want it.

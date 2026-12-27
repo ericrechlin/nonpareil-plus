@@ -47,6 +47,12 @@ check(plist['LSMinimumSystemVersion'] == '14.4', 'minimum macOS is 14.4')
 check(plist['CFBundleExecutable'] == 'nonpareil-plus', 'bundle executable name')
 check({t['CFBundleTypeExtensions'][0]: t['LSHandlerRank'] for t in plist['CFBundleDocumentTypes']} ==
       {'nst': 'Owner', 'kml': 'Alternate', 'lod': 'Alternate'}, 'the Finder offers the app for its files')
+check(plist['CFBundleIconFile'] == 'Nonpareil+', 'bundle icon is Nonpareil+')
+check((ROOT / 'native' / 'macos' / 'icon.png').is_file(), 'macOS icon master is present')
+check(not (ROOT / 'native' / 'macos' / 'Nonpareil+.iconset').exists(),
+      'generated iconset is a build product, not a source')
+check(not (ROOT / 'native' / 'macos' / 'Nonpareil+.icns').exists(),
+      'generated icns is a build product, not a source')
 
 notices = pm.qt_notices()
 check(notices['LICENSES/Qt-LGPL-3.0.txt'] == pm.LGPL.read_bytes(), 'LGPL text is the vendored file')
@@ -126,6 +132,9 @@ if sys.platform == 'darwin':
         check((app / 'Contents' / 'MacOS' / 'nonpareil-plus').is_file(), 'program is in Contents/MacOS')
         check((app / 'Contents' / 'Resources' / 'faceplates' / '15c-adaptive' / '15c.kml').is_file(),
               'faceplates are in Contents/Resources')
+        bundled = app / 'Contents' / 'Resources' / 'Nonpareil+.icns'
+        check(bundled.is_file() and bundled.read_bytes()[:4] == b'icns',
+              'bundle carries Nonpareil+.icns')
         written = plistlib.loads((app / 'Contents' / 'Info.plist').read_bytes())
         check(written['CFBundleShortVersionString'] == name, 'written plist carries VERSION')
         pm.sign_app(app)
@@ -145,6 +154,8 @@ if sys.platform == 'darwin':
         try:
             check(mount and (Path(mount) / 'Nonpareil+.app').is_dir(), 'DMG holds Nonpareil+.app')
             check(mount and (Path(mount) / 'Applications').is_symlink(), 'DMG holds the Applications link')
+            check(mount and (Path(mount) / 'Nonpareil+.app' / 'Contents' / 'Resources' / 'Nonpareil+.icns').is_file(),
+                  'DMG app carries Nonpareil+.icns')
         finally:
             if mount:
                 subprocess.run(['hdiutil', 'detach', mount], capture_output=True)
