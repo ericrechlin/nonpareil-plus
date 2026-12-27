@@ -5684,16 +5684,26 @@ function wandPanel(host, catalog, scan) {
   const entry = document.createElement('input');
   entry.id = 'wand-entry';
   entry.type = 'search';
-  entry.placeholder = 'Search the paper keyboard or enter data';
-  entry.setAttribute('aria-label', entry.placeholder);
+  const label = document.createElement('label');
+  label.htmlFor = entry.id;
+  label.textContent = 'Search, or type your own data';
   entry.maxLength = 128;
+  const actions = document.createElement('div');
+  actions.className = 'wand-actions';
+  const hint = document.createElement('div');
+  hint.textContent = 'Choose a key or function below to scan it.';
   const bar = document.createElement('div');
+  bar.setAttribute('role', 'group');
+  const prompt = document.createElement('span');
+  prompt.id = 'wand-prompt';
+  prompt.textContent = 'Scan what you typed as:';
+  bar.setAttribute('aria-labelledby', prompt.id);
+  actions.append(hint, bar);
   const status = document.createElement('div');
   status.setAttribute('role', 'status');
-  status.textContent = 'Choose a key or function to scan it.';
   const tree = document.createElement('div');
   tree.className = 'wand-tree';
-  host.append(entry, bar, status, tree);
+  host.append(label, entry, actions, status, tree);
   function action(name, token) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -5702,7 +5712,8 @@ function wandPanel(host, catalog, scan) {
     button.onclick = () => { status.textContent = scan(token, entry.value) || 'Scanned ' + name; };
     return button;
   }
-  bar.append(action('Scan number', 'number'), action('Scan text', 'text'), action('Append text', 'append'));
+  const number = action('Number', 'number');
+  bar.append(prompt, number, action('ALPHA text', 'text'), action('Add to ALPHA', 'append'));
   let previous = null, query = '';
   function refresh() {
     const rows = catalog(entry.value);
@@ -5712,6 +5723,8 @@ function wandPanel(host, catalog, scan) {
       for (const group of tree.querySelectorAll('details')) expanded.set(group.dataset.key, group.open);
     previous = rows;
     query = entry.value;
+    actions.classList.toggle('has-input', !!query);
+    number.disabled = !query || !withStr(query, q => cCall('wand_number_valid', q));
     tree.replaceChildren();
     if (!rows) { tree.textContent = 'No matches'; return; }
     /** @type {HTMLElement[]} */
@@ -6529,7 +6542,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505713; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505715; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify

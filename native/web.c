@@ -67,7 +67,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505713; }
+int npw_bridge_abi(void) { return 0x4e505715; }
 
 static char open_bridge_error[640];
 
@@ -329,6 +329,9 @@ const char *npw_wand_tree(const char *query) {
   rows = np_wand_tree(app, query);
   return rows ? rows : "";
 }
+
+EMSCRIPTEN_KEEPALIVE
+int npw_wand_number_valid(const char *data) { return np_wand_number(data).count != 0; }
 
 EMSCRIPTEN_KEEPALIVE
 const char *npw_wand_send(const char *action, const char *data) {

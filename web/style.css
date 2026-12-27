@@ -236,9 +236,14 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 .tab { display: none; padding: 12px 14px; flex: 1; min-height: 0; overflow: auto; }
 .tab.active { display: block; }
 
+.wand label { display: block; margin-bottom: .35rem; }
 .wand input { box-sizing: border-box; width: 100%; padding: .4rem; font: inherit; }
-.wand input + div { display: flex; gap: .35rem; margin: .5rem 0; flex-wrap: wrap; }
-.wand input + div button { flex: 1; padding: .4rem .2rem; }
+.wand-actions { display: grid; align-items: center; margin: .5rem 0; }
+.wand-actions > div { grid-area: 1 / 1; }
+.wand-actions.has-input > :first-child, .wand-actions:not(.has-input) [role="group"] { visibility: hidden; }
+.wand-actions [role="group"] { display: flex; gap: .35rem; flex-wrap: wrap; }
+.wand-actions span { flex-basis: 100%; }
+.wand-actions button { flex: 1; padding: .4rem .2rem; }
 .wand [role="status"] { color: var(--muted); min-height: 1.5rem; }
 .wand-tree { margin-top: .5rem; }
 .wand-tree details { margin: 0; }

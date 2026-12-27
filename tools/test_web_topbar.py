@@ -84,8 +84,29 @@ def check_wand(page, url, output):
     button.click()
     page.locator('#tab-wand').screenshot(path=str(output / 'web-wand.png'))
     entry = page.locator('#wand-entry')
+    tree = page.locator('#tab-wand .wand-tree')
+    top = tree.bounding_box()['y']
+    assert page.get_by_role('searchbox', name='Search, or type your own data').count() == 1
+    assert page.locator('#tab-wand button:visible:not(.wand-tree button)').count() == 0
+    group = page.get_by_role('group', name='Scan what you typed as:')
+    number = group.get_by_role('button', name='Number', exact=True)
     entry.fill('wndd')
+    assert tree.bounding_box()['y'] == top and number.is_disabled()
+    entry.press('Tab')
+    assert group.get_by_role('button', name='ALPHA text').evaluate('b => b === document.activeElement')
+    page.keyboard.press('Tab')
+    assert group.get_by_role('button', name='Add to ALPHA').evaluate('b => b === document.activeElement')
     assert page.locator('#tab-wand .wand-tree button').count() == 2
+    entry.fill('2E-')
+    assert number.is_disabled()
+    entry.fill('7')
+    assert number.is_enabled()
+    entry.press('Enter')
+    assert page.locator('#tab-wand [role=status]').inner_text() == ''
+    entry.press('Tab')
+    assert number.evaluate('b => b === document.activeElement')
+    entry.fill('')
+    assert group.count() == 0 and tree.bounding_box()['y'] == top
     entry.fill('7')
     page.locator('#tab-wand .wand-tree').get_by_text('7', exact=True).first.click()
     page.wait_for_function("""() => { const m = nonpareilTest.module();
@@ -103,6 +124,10 @@ def check_wand(page, url, output):
     assert page.is_hidden('#tab-wand')
     button.click()
     assert entry.input_value() == '6.02214076E+23'
+    assert number.is_enabled()
+    number.click()
+    page.wait_for_function("""() => { const m = nonpareilTest.module();
+        return m.UTF8ToString(m._npw_display_text()).trim().startsWith('6.022'); }""")
     remove()
     page.click('.panel[data-panel="modules"] .panel-close')
 

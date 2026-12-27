@@ -26,7 +26,9 @@ final class WandPanel extends LinearLayout {
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final boolean superscripts;
-    private final TextView status, display;
+    private final TextView status, display, prompt;
+    private final Button number;
+    private boolean menu;
     private final LinearLayout search;
     final LinearLayout buttons;
     final Button compact;
@@ -51,9 +53,14 @@ final class WandPanel extends LinearLayout {
         display.setSingleLine();
         addView(display);
         entry = new EditText(owner);
+        entry.setId(View.generateViewId());
+        TextView label = new TextView(owner);
+        label.setText("Search, or type your own data");
+        label.setTextColor(owner.getColor(R.color.tool_text));
+        label.setLabelFor(entry.getId());
+        addView(label);
         entry.setSingleLine();
         entry.setMinHeight(owner.dp(48));
-        entry.setHint("Search or enter data");
         entry.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
         entry.setText(owner.wandInput);
         entry.addTextChangedListener(new TextWatcher() {
@@ -61,6 +68,7 @@ final class WandPanel extends LinearLayout {
             public void onTextChanged(CharSequence s, int start, int before, int count) {}
             public void afterTextChanged(Editable value) {
                 owner.wandInput = value.toString();
+                updateActions();
                 expanded.clear();
                 refresh();
             }
@@ -68,10 +76,14 @@ final class WandPanel extends LinearLayout {
         search = new LinearLayout(owner);
         search.addView(entry, new LayoutParams(-1, owner.dp(48)));
         addView(search);
+        prompt = new TextView(owner);
+        prompt.setText("Scan what you typed as:");
+        prompt.setTextColor(owner.getColor(R.color.tool_text));
+        addView(prompt);
         buttons = new LinearLayout(owner);
-        button(buttons, "Scan number", "number");
-        button(buttons, "Scan text", "text");
-        button(buttons, "Append text", "append");
+        number = button(buttons, "Number", "number");
+        button(buttons, "ALPHA text", "text");
+        button(buttons, "Add to ALPHA", "append");
         addView(buttons, new LayoutParams(-1, owner.dp(52)));
         // A portrait phone's side pane can be less than 180 dp wide.
         compact = new Button(owner);
@@ -82,11 +94,13 @@ final class WandPanel extends LinearLayout {
             PopupMenu popup = new PopupMenu(owner, v);
             for (int i = 0; i < buttons.getChildCount(); i++) {
                 Button target = (Button) buttons.getChildAt(i);
-                popup.getMenu().add(target.getText()).setOnMenuItemClickListener(item -> target.performClick());
+                popup.getMenu().add(target.getText()).setEnabled(target.isEnabled())
+                        .setOnMenuItemClickListener(item -> target.isEnabled() && target.performClick());
             }
             popup.show();
         });
         search.addView(compact, new LayoutParams(-1, owner.dp(48)));
+        updateActions();
         status = new TextView(owner);
         status.setMaxLines(2);
         status.setTextColor(owner.getColor(R.color.tool_secondary));
@@ -106,12 +120,23 @@ final class WandPanel extends LinearLayout {
         refresh();
     }
 
+    private void updateActions() {
+        // Only a change of pane size should move the list, never a keystroke.
+        int visibility = entry.length() == 0 ? INVISIBLE : VISIBLE;
+        prompt.setVisibility(menu ? GONE : visibility);
+        buttons.setVisibility(menu ? GONE : visibility);
+        compact.setVisibility(menu ? visibility : GONE);
+        number.setEnabled(MainActivity.wandNumberValid(entry.getText().toString()));
+    }
+
     @Override protected void onMeasure(int width, int height) {
         int w = MeasureSpec.getSize(width);
         boolean shortPane = MeasureSpec.getSize(height) < activity.dp(280);
-        boolean menu = w < activity.dp(280) || shortPane;
-        buttons.setVisibility(menu ? GONE : VISIBLE);
-        compact.setVisibility(menu ? VISIBLE : GONE);
+        boolean narrow = w < activity.dp(280) || shortPane;
+        if (menu != narrow) {
+            menu = narrow;
+            updateActions();
+        }
         // Leave room for the list above the keyboard and in landscape.
         boolean inline = shortPane && w >= activity.dp(220);
         search.setOrientation(inline ? HORIZONTAL : VERTICAL);
@@ -122,7 +147,7 @@ final class WandPanel extends LinearLayout {
         super.onMeasure(width, height);
     }
 
-    private void button(LinearLayout bar, String title, String action) {
+    private Button button(LinearLayout bar, String title, String action) {
         Button button = new Button(activity);
         button.setMinHeight(activity.dp(48));
         button.setPadding(activity.dp(4), 0, activity.dp(4), 0);
@@ -130,6 +155,7 @@ final class WandPanel extends LinearLayout {
         button.setAllCaps(false);
         button.setOnClickListener(v -> scan(action, title));
         bar.addView(button, new LayoutParams(0, -2, 1));
+        return button;
     }
 
     private void scan(String action, String title) {

@@ -182,6 +182,12 @@ static void encoder(void) {
   CHECK(np_wand_number("12345678901234567890123456789").count == SIM_WAND_MAX);
   CHECK(!np_wand_number("123456789012345678901234567890").count);
   CHECK(!np_wand_number("X").count && !np_wand_number("").count);
+  const char *invalid[] = {"+", "-", ".", "E", "1e", "1e+", "1.2.3", "--1", "1+2", "1E2E3",
+                           "1e100", "10E99", ".1e-99", "3 4", "1,234", " 2"};
+  for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; i++)
+    CHECK(!np_wand_number(invalid[i]).count);
+  CHECK(np_wand_number("0").count && np_wand_number("+.5").count && np_wand_number("3.").count);
+  CHECK(np_wand_number("-2.25e-3").count && np_wand_number("10E98").count);
   CHECK(!np_wand_text((const uint8_t *)"123456789012345", 15, true).count);
   CHECK(!np_wand_digit(14).count && !np_wand_xrom(32, 0).count && !np_wand_xrom(1, 64).count);
 }
@@ -267,6 +273,10 @@ static void constants(np_app *a) {
   CHECK(x_reg(a) == 0x91234567891901ULL);
   scan(a, np_wand_number("9.876543219E99"));
   CHECK(x_reg(a) == 0x09876543219099ULL);
+  scan(a, np_wand_number("+.5"));
+  CHECK(x_reg(a) == 0x05000000000999ULL);
+  scan(a, np_wand_number("-2.25e-3"));
+  CHECK(x_reg(a) == 0x92250000000997ULL);
   printf("PASS %u constants in X and full exponent range\n", count);
 }
 

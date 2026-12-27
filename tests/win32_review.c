@@ -5598,7 +5598,22 @@ static int wand_case(HWND w) {
   RedrawWindow(window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
   pump(8);
   save_screen("win32-wand", w, 0);
+  RECT treeBefore, treeAfter;
+  GetWindowRect(wand.tree, &treeBefore);
+  for (int i = WAND_NUMBER; i <= WAND_APPEND; i++)
+    require(!IsWindowVisible(GetDlgItem(window, i)), "empty Wand field hides scan buttons");
+  require(GetNextDlgTabItem(window, wand.entry, FALSE) == wand.tree, "Tab to paper keyboard");
+  HWND numeric = GetDlgItem(window, WAND_NUMBER);
+  SetWindowTextW(wand.entry, L"1E-");
+  require(!IsWindowEnabled(numeric), "incomplete exponent");
+  SetWindowTextW(wand.entry, L"1E-2");
+  require(IsWindowVisible(numeric) && IsWindowEnabled(numeric) &&
+          GetNextDlgTabItem(window, wand.entry, FALSE) == numeric, "Tab to Number");
+  GetWindowRect(wand.tree, &treeAfter);
+  require(EqualRect(&treeBefore, &treeAfter), "typing keeps the tree in place");
   SetWindowTextW(wand.entry, L"answer");
+  require(!IsWindowEnabled(numeric) && GetNextDlgTabItem(window, wand.entry, FALSE) ==
+          GetDlgItem(window, WAND_TEXT), "Tab skips disabled Number");
   pump(6);
   save_screen("win32-wand-search", w, 0);
   printf("XEQ ANSWER: [%s]\n", np_display_text(app));
@@ -5628,6 +5643,8 @@ static int wand_case(HWND w) {
   rom_run(1);
   printf("wand 7: [%s]\n", np_display_text(app));
   require(atoi(np_display_text(app)) == 7, "scan from Wand tree");
+  pump(6);
+  save_screen("win32-wand-filled", w, 0);
   RECT before, after;
   GetWindowRect(window, &before);
   require(np_module_move_to(app, 1, 2, why, sizeof why), why);
@@ -5646,6 +5663,8 @@ static int wand_case(HWND w) {
   wchar_t saved[64];
   GetWindowTextW(wand.entry, saved, 64);
   require(!wcscmp(saved, L"6.02214076E+23"), "unscanned number survives reopening");
+  require(IsWindowVisible(GetDlgItem(wand_window, WAND_NUMBER)) &&
+          IsWindowEnabled(GetDlgItem(wand_window, WAND_NUMBER)), "number action restored");
   return 0;
 }
 static int module_rom_case(HWND w) {
