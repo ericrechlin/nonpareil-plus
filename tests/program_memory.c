@@ -1215,6 +1215,10 @@ static void actual_steps(const char *dir, const char *model, const char *filler)
       step = &e.choices.row[i];
   char codes[64] = "";
   if (step) snprintf(codes, sizeof codes, "%s", step->codes);
+  if (!strcmp(model, "65")) {
+    CHECK(!np_editor_edit(&e, "insert", 0, "03") && strstr(e.message, "NOP") && !np_editor_has_edits(&e),
+          "HP-65: explain how to make room for a step: %s", e.message);
+  }
   if (rows > 2)
     ok = np_editor_edit(&e, "replace", first, codes) && np_editor_edit(&e, "replace", first + 2, codes);
   else

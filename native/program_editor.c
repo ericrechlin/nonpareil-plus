@@ -998,6 +998,8 @@ bool np_editor_edit(np_program_editor *e, const char *action, int row, const cha
   int limit = e->kind == NP_PROGMEM_HP41_CATALOG  ? NP_HP41_MAX_STEPS
               : e->kind == NP_PROGMEM_HP65_MEMORY ? NP_HP65_PROGRAM_STEPS
                                                   : NP_PROG_MAX_STEPS;
+  if (count > limit && e->kind == NP_PROGMEM_HP65_MEMORY && np_editor_steps(e) < old->count)
+    return fail(e, "All 100 steps are filled. Remove the NOP at step 100 to make room.");
   if (count > limit)
     return fail(e, "Program memory is full. Remove a step first.");
   np_editor_draft *d = calloc(1, sizeof *d);
