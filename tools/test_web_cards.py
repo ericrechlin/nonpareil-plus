@@ -282,6 +282,25 @@ with sync_playwright() as pw:
     assert page.locator('#card-label-strip span').all_inner_texts() == [k + '—' for k in 'ABCDE']
     print('PASS existing raw-card file chooser and stale-label clearing', flush=True)
 
+    blank = io.BytesIO()
+    with zipfile.ZipFile(blank, 'w') as z:
+        z.writestr('manifest.xml', '<library version="1"><pac id="empty"/><card><pac>empty</pac>'
+                   '<id>NOPONLY</id><title>No steps</title><file>empty.prog</file>'
+                   '<provenance>Test fixture</provenance></card></library>')
+        z.writestr('empty.prog', 'PROG 1\n35 01\n')
+    upload(page, '#library-import', blank.getvalue())
+    page.wait_for_function('document.querySelector("#card-out").textContent==="Library imported."')
+    select(page, 'NOPONLY')
+    page.locator('#library-load').click()
+    assert page.locator('#confirm-dialog').is_visible()
+    page.locator('#confirm-cancel').click()
+    page.locator('#library-load').click()
+    page.locator('#confirm-blank-card').click()
+    assert 'Loaded' in page.locator('#card-out').inner_text()
+    page.locator('#library-load').click()
+    assert not page.locator('#confirm-dialog').is_visible()
+    print('PASS empty library card, Cancel, erase and read again with empty memory', flush=True)
+
     # 120 selectable metadata entries with archived bytes; no fabricated pac data.
     cards = ''.join(f'<card><pac>scroll-{i // 60}</pac><id>SCROLL{i:03}</id><title>Scroll fixture {i}</title><file>STD-08A.prog</file><provenance>Test fixture; unchanged archived STD08A</provenance></card>' for i in range(120))
     manifest = '<library version="1"><pac id="scroll-0"/><pac id="scroll-1"/>' + cards + '</library>'
