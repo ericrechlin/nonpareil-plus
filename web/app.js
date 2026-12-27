@@ -5671,6 +5671,75 @@ let moduleBrowserRow = -1, moduleBrowserPort = 1;
 /** The module picked in the browser, for its port, until it is loaded. @type {{port: number, file: string, generation: number} | null} */
 let moduleBrowserPick = null;
 
+function wandPanel(host, catalog, scan) {
+  host.classList.add('wand');
+  const entry = document.createElement('input');
+  entry.id = 'wand-entry';
+  entry.type = 'search';
+  entry.placeholder = 'Search the paper keyboard or enter data';
+  entry.setAttribute('aria-label', entry.placeholder);
+  entry.maxLength = 128;
+  const bar = document.createElement('div');
+  const status = document.createElement('div');
+  status.setAttribute('role', 'status');
+  status.textContent = 'Choose a key or function to scan it.';
+  const tree = document.createElement('div');
+  tree.className = 'wand-tree';
+  host.append(entry, bar, status, tree);
+  function action(name, token) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    button.disabled = token === '!';
+    button.onclick = () => { status.textContent = scan(token, entry.value) || 'Scanned ' + name; };
+    return button;
+  }
+  bar.append(action('Scan number', 'number'), action('Scan text', 'text'), action('Append text', 'append'));
+  let previous = null, query = '';
+  function refresh() {
+    const rows = catalog(entry.value);
+    if (previous === rows && query === entry.value) return;
+    const expanded = new Map();
+    if (query === entry.value)
+      for (const group of tree.querySelectorAll('details')) expanded.set(group.dataset.key, group.open);
+    previous = rows;
+    query = entry.value;
+    tree.replaceChildren();
+    if (!rows) { tree.textContent = 'No matches'; return; }
+    /** @type {HTMLElement[]} */
+    const parents = [tree];
+    for (const line of rows.trimEnd().split('\n')) {
+      const [level, name, detail, token] = line.split('\t');
+      const depth = Number(level);
+      let item;
+      if (token === '-') {
+        const group = document.createElement('details');
+        group.dataset.key = level + name;
+        group.open = expanded.get(group.dataset.key) ?? (!!query || detail === 'CAT 1' || detail === 'CAT 2' || name.includes('WAND'));
+        item = document.createElement('summary');
+        item.textContent = name;
+        group.append(item);
+        parents[depth].append(group);
+        parents[depth + 1] = group;
+      } else {
+        item = action(name, token);
+        parents[depth].append(item);
+      }
+      if (detail) {
+        const info = document.createElement('small');
+        info.textContent = detail;
+        item.append(info);
+      }
+    }
+  }
+  entry.addEventListener('input', refresh);
+  return refresh;
+}
+
+const refreshWand = wandPanel($('tab-wand'),
+  query => withStr(query, q => text('wand_tree', q)),
+  (action, data) => withStr(action, a => withStr(data, s => text('wand_send', a, s))));
+
 /* Module configuration, restore and removal all change which panels
  * apply, so every such path re-runs this. */
 function refreshCapabilities() {
@@ -5692,6 +5761,7 @@ function modulePagesVisible() {
 /* The report follows the active banks, which the ROM can change while running. */
 setInterval(() => {
   if (modulePagesVisible()) refreshModulePages();
+  if (currentModel && $('tab-wand').classList.contains('active')) refreshWand();
 }, 1000);
 
 function configureModelPanels() {
@@ -5704,6 +5774,12 @@ function configureModelPanels() {
   const hasHp41Card = !!cCall('has_hp41_card');
   const hasPrinter = !!cCall('has_printer');
   const isHp41 = !!cCall('has_module_ports');
+  const hasWand = isHp41 && !!cCall('has_wand');
+  panelButton('wand').hidden = !hasWand;
+  if (!hasWand && openPanels.includes('wand')) {
+    openPanels = openPanels.filter(name => name !== 'wand');
+    savePanels();
+  }
   const hasCard = hasActCard || hasHp41Card;
   /* The Back Label tab is offered only while the model has a
    * rear plate to show; a switch to one without leaves the tab it was
@@ -6304,7 +6380,7 @@ function loadFailed(status, message, retry) {
   faceFailed(message, retry, !!currentModel);
 }
 
-const WEB_BRIDGE_ABI = 0x4e505712; // native/web.c npw_bridge_abi
+const WEB_BRIDGE_ABI = 0x4e505713; // native/web.c npw_bridge_abi
 const RUNTIME_MISMATCH = 'Web runtime files do not match this frontend. Reload the page and deploy nonpareil_js.js and nonpareil_js.wasm from the same complete web archive.';
 async function loadWebRuntime() {
   // The package's checksum file binds the generated wrapper and WASM. Verify
@@ -6699,7 +6775,7 @@ const PANELS_PREFERENCE = 'nonpareil.panels';
 const PANEL_WIDTH_PREFERENCE = 'nonpareil.panel.width.';
 /* default widths in rem */
 const PANEL_REM = { stack: 20, 'nut-ram': 30, 'program-debugger': 30, programs: 28, library: 26, cards: 28,
-  modules: 28, printer: 23, back: 40, keyboard: 18, debugger: 40 };
+  modules: 28, wand: 27, printer: 23, back: 40, keyboard: 18, debugger: 40 };
 const PANEL_MIN_REM = 16;
 /** @type {Map<string, HTMLElement>} */
 const panels = new Map();
@@ -6786,6 +6862,7 @@ function refreshPanel(name) {
   if (name === 'back') requestAnimationFrame(renderBackTab);
   if (name === 'printer') drawPaper();
   if (name === 'modules' && modulePagesVisible()) refreshModulePages();
+  if (name === 'wand') refreshWand();
   if (name === 'programs' && !progmemState.edited) progmemReload();
   /* An HP-41 sets its memory layout within a second of
    * opening (a 41CV or CX: SIZE 273, 322 bytes for programs), and every SIZE

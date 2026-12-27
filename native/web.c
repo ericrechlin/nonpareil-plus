@@ -20,6 +20,7 @@
 #include "hp41_ports.h"
 #include "hp41_module_browser.h"
 #include "hp41_card.h"
+#include "hp41_wand.h"
 #include "hp41_rom.h"
 #include "keymap.h"
 #include "program_loader.h"
@@ -66,7 +67,7 @@
 /* Checked before any frontend simulator/FS call. Old or mispaired generated
  * wrappers must not silently dispatch through a different minified ABI. */
 EMSCRIPTEN_KEEPALIVE
-int npw_bridge_abi(void) { return 0x4e505712; }
+int npw_bridge_abi(void) { return 0x4e505713; }
 
 static char open_bridge_error[640];
 
@@ -317,6 +318,23 @@ EMSCRIPTEN_KEEPALIVE
 int npw_has_card(void) { return (np_capabilities(app) & NP_CAP_CARD) != 0; }
 EMSCRIPTEN_KEEPALIVE
 int npw_has_hp41_card(void) { return (np_capabilities(app) & NP_CAP_HP41_CARD_READER) != 0; }
+
+EMSCRIPTEN_KEEPALIVE
+int npw_has_wand(void) { return app && sim_wand_present(app->sim); }
+
+EMSCRIPTEN_KEEPALIVE
+const char *npw_wand_tree(const char *query) {
+  static char *rows;
+  free(rows);
+  rows = np_wand_tree(app, query);
+  return rows ? rows : "";
+}
+
+EMSCRIPTEN_KEEPALIVE
+const char *npw_wand_send(const char *action, const char *data) {
+  return np_wand_send(app, action, data);
+}
+
 EMSCRIPTEN_KEEPALIVE
 const char *npw_hp41_data_track(const char *path, int write) {
   static char result[257];

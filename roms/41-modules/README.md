@@ -74,7 +74,7 @@ HPIL-DEV.MOD are offered in the Modules window.
   `24dc77383994f2e1cced78f699c3f46ebc33fb4a71772bae2abbcbcb7b20daff`, and
   **WAND.MOD** (82153A barcode wand ROM), SHA-256
   `142b56d5d3426a004bfc21c3512c3f0495668818de08d78798a34f9ab79d6aaa`. They are
-  used for the ROM-only admission regression test
+  used for the card and wand ROM tests
   (`tests/v41_card_wand.c`, `doc/native/v41-card-wand.md`).
 - **HPIL-DEV.MOD** (HP-IL Development Module), SHA-256
   `524db5cfd308247099bf1bfafb94006e9fffb59c4f4ad9563b492ea19d3cdff6`. It is used

@@ -192,3 +192,11 @@ Source: https://hp.giesselink.com/hpil.htm
 Bernhard Emese (panamatik.de) designed the Panamatik LP boards (Woodstock and
 Spice) and wrote their firmware (third_party/panamatik). He allows free use of all his software.
 Nonpareil+ runs that firmware, unmodified, on an emulated PIC16F1519.
+
+HP-41 Wand constants use NIST's 2022 CODATA adjustment, NIST SP 811,
+NIST DLMF, 27 CFR §19.1 and the UK Weights and Measures Act 1985.
+Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024
+© CIAAW 2024 (https://ciaaw.org/atomic-weights.htm and
+https://ciaaw.org/abridged-atomic-weights.htm).
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/

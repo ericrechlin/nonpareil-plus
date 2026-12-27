@@ -1123,6 +1123,7 @@ void MainWindow::updateTools() {
     }
   }
   toolsMenu_->menuAction()->setVisible(anyInTools);
+  if (wand_ && wand_->isVisible()) wand_->refresh();
 }
 
 // ---- the printer's paper ----
@@ -1509,6 +1510,15 @@ void MainWindow::showProgramLibrary() {
   programLibrary_->activateWindow();
 }
 
+void MainWindow::showWand() {
+  if (!npq_has_capability(face_->app(), NPQ_CAP_HP41_WAND)) return;
+  if (!wand_) wand_ = new WandWindow(face_, this);
+  wand_->refresh();
+  wand_->show();
+  wand_->raise();
+  wand_->activateWindow();
+}
+
 void MainWindow::showModules() {
   if (!face_->app()) return;
   if (!modules_) {
@@ -1730,6 +1740,8 @@ void MainWindow::buildToolsMenu() {
             [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_PROGRAM_MEMORY); }, [this] { showProgramMemory(); });
   addToolIn(0, QString::fromUtf8(npq_tool_label(NPQ_TOOL_STACK)),
             [](npq_app *a) { return !npq_is_hp75_calculator(a); }, [this] { showStack(); });
+  addToolIn(2, QString::fromUtf8(npq_tool_label(NPQ_TOOL_WAND)),
+            [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41_WAND); }, [this] { showWand(); });
   addToolIn(2, tr("HP-41 Modules..."), [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41); }, [this] { showModules(); });
   {
     const auto hp41 = [](npq_app *a) { return npq_has_capability(a, NPQ_CAP_HP41); };

@@ -152,7 +152,7 @@ static HMENU np_main_menu(HWND w) {return main_menu?main_menu:GetMenu(w);}
 
 
 static HWND user_stack_window, debug_window, paper_window,
-    breakpoint_window, hpil_window, module_window,
+    breakpoint_window, hpil_window, module_window, wand_window,
     infrared_window, thermal_window, serial_window, thermal_serial_window, trace_window, stepn_window, module_info_window, memory_edit_window;
  static bool memory_view;
  static ULONGLONG last_tick;
@@ -256,7 +256,7 @@ enum {
   /* Help > HP Documentation's links, rebuilt as the menu opens. */
   DOCS_BASE = 28000,
   /* File > New Window: a second Nonpareil+ process. */
-  NEW_WINDOW = 225,
+  NEW_WINDOW = 225, WAND_WINDOW = 226,
   /* View > Variant entries are catalog indexes (VARIANT_BASE..),
      the default appearance last; bounded by NP_KNOWN_MAX. */
   VARIANT_BASE = 1000, VARIANT_DEFAULT = VARIANT_BASE + NP_KNOWN_MAX,
@@ -891,6 +891,7 @@ static bool menu_capable(UINT id,HMENU sub,unsigned cap) {
   case PROGRAM_DEBUGGER:
   case PROGRAM_MEMORY:return cap&NP_CAP_PROGRAM_MEMORY;
   case PROGRAM_LIBRARY:return cap&NP_CAP_PROGRAM_LIBRARY;
+  case WAND_WINDOW:return cap&NP_CAP_HP41_WAND;
   case NUT_RAM:return cap&NP_CAP_NUT_RAM;
   case HP75_MODULES:case HP75_HPIL:case HP75_LOAD:return cap&NP_CAP_HP75;
   /* The HP-75C has no RPN stack. */
@@ -939,6 +940,7 @@ static void calculator_menus(HWND w) {
 }
 static void capabilities_menu(HWND w) {
   unsigned cap=np_capabilities(app);
+  if (wand_window && !(cap & NP_CAP_HP41_WAND)) DestroyWindow(wand_window);
   np_pl_sync(cap);
   if (np_pm.window && app && strcmp(np_pm.model, np_pm_model()))
     np_pm_refresh();
@@ -2716,6 +2718,7 @@ static LRESULT CALLBACK memoryeditproc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
  return DefWindowProc(w,msg,wp,lp);
 }
 #include "win32_modules.h"
+#include "win32_wand.h"
 #include "win32_hp75_modules.h"
 #include "win32_hp75_hpil.h"
 #include "win32_hp75_load.h"
@@ -3812,6 +3815,9 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         }
       }
       break;
+    case WAND_WINDOW:
+      show_wand(w);
+      break;
     case MODULE_REMOVE:
       if (app) modules_show(w);
       break;
@@ -4210,6 +4216,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
      separator of a group left empty. The HP-75's items go in the slots
      marked "HP-75". */
                                                       /* 1: modules, after Program Library's separator */
+  AppendMenuA(tools, MF_STRING, WAND_WINDOW, np_ux_tools[NP_UX_WAND].menu);
   AppendMenuA(tools, MF_STRING, MODULE_REMOVE, np_ux_tools[NP_UX_MODULES].menu);
   AppendMenuA(tools, MF_STRING, HP75_MODULES, np_ux_tools[NP_UX_HP75_MODULES].menu);   /* HP-75: HP-75 Modules */
   AppendMenuA(tools, MF_SEPARATOR, 0, NULL);          /* 2: the HP-41's memory and ROMs */
@@ -4388,6 +4395,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
     if (pd.window && (msg.hwnd==pd.window || IsChild(pd.window,msg.hwnd))) {
       if (db_shortcut(pd.window,&msg) || IsDialogMessage(pd.window,&msg)) continue;
     }
+    if(wand_window && IsDialogMessageW(wand_window, &msg)) continue;
     if((IsWindow(settings_window)&&IsDialogMessage(settings_window,&msg))||(user_stack_window && IsDialogMessage(user_stack_window,&msg))||np_cl_message(&msg) || module_browser_message(&msg) || np_pl_message(&msg) || np_win32_registers_message(&msg) || np_win32_program_memory_message(&msg))continue;
     /* The key left of 1 is the second shift; keep it out of dead-key composition. */
     if(!((msg.message==WM_KEYDOWN||msg.message==WM_KEYUP)&&((msg.lParam>>16)&0x1ff)==0x29))

@@ -35,7 +35,7 @@ enum { NPQ_TOOL_REGISTERS, NPQ_TOOL_TRACE, NPQ_TOOL_BREAKPOINTS, NPQ_TOOL_DISASS
        NPQ_TOOL_HPIL, NPQ_TOOL_INFRARED, NPQ_TOOL_MODULES, NPQ_TOOL_ROM_PAGES, NPQ_TOOL_MODULE_INFO,
        NPQ_TOOL_MEMORY_EDITOR, NPQ_TOOL_THERMAL_UDP, NPQ_TOOL_PILBOX_SERIAL, NPQ_TOOL_THERMAL_SERIAL,
        NPQ_TOOL_CARD_LIBRARY, NPQ_TOOL_PAPER, NPQ_TOOL_PROGRAM_LIBRARY, NPQ_TOOL_PROGRAM_MEMORY,
-       NPQ_TOOL_STACK, NPQ_TOOL_NUT_RAM, NPQ_TOOL_HP75_MODULES, NPQ_TOOL_HP75_HPIL, NPQ_TOOL_COUNT };
+       NPQ_TOOL_STACK, NPQ_TOOL_NUT_RAM, NPQ_TOOL_HP75_MODULES, NPQ_TOOL_HP75_HPIL, NPQ_TOOL_WAND, NPQ_TOOL_COUNT };
 const char *npq_tool_label(int tool);
 
 /* ---- settings the Windows Settings dialog has and this front end keeps (win32_settings.h's bits and labels) ---- */
@@ -283,7 +283,7 @@ void npq_paste_free(npq_paste *p);
 size_t npq_model_title(const npq_app *a, char *out, size_t size);
 /* ---- what the open calculator offers (np_capabilities) ---- */
 enum { NPQ_CAP_HP41 = 1, NPQ_CAP_CARD = 2, NPQ_CAP_PRINTER = 4, NPQ_CAP_HPIL = 8, NPQ_CAP_INFRARED = 16,
-       NPQ_CAP_PRINTER82143 = 32, NPQ_CAP_MEMORY = 64, NPQ_CAP_HP41_CARD_READER = 128, NPQ_CAP_PROGRAM_LIBRARY = 512,
+       NPQ_CAP_PRINTER82143 = 32, NPQ_CAP_MEMORY = 64, NPQ_CAP_HP41_CARD_READER = 128, NPQ_CAP_HP41_WAND = 256, NPQ_CAP_PROGRAM_LIBRARY = 512,
        NPQ_CAP_PAPER_TEXT = 2048, NPQ_CAP_NUT_RAM = 16384, NPQ_CAP_HP75 = 32768, NPQ_CAP_HP75_LARGE_SCREEN = 65536 };
 
 /* ---- HP-41: new session, V41 configurations (.lod) and DM41 dumps (.d41) ---- */
@@ -356,6 +356,8 @@ bool npq_is_hp65(npq_app *a);                             /* the HP-65's card fo
 
 
 /* ---- the HP-41's memory tools: ROM pages, module report, nut RAM tree, memory editor ---- */
+char *npq_wand_tree(npq_app *a, const char *search, int powers);  /* free with npq_free */
+const char *npq_wand_send(npq_app *a, const char *action, const char *data);
 char *npq_module_text(npq_app *a, bool full);           /* ROM pages (false) or the module report (true), UTF-8; free with npq_free */
 bool npq_nut_ram_supported(npq_app *a);
 char *npq_nut_ram_text(npq_app *a);                      /* "depth<TAB>kind<TAB>address<TAB>bytes<TAB>label" lines; free with npq_free */

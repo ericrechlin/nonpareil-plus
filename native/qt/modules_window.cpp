@@ -11,6 +11,9 @@
 #include <QHBoxLayout>
 #include <QMessageBox>
 #include <QVBoxLayout>
+#include <QShortcut>
+#include <QTreeWidgetItemIterator>
+#include <QTimer>
 
 namespace npq {
 namespace {
@@ -293,5 +296,102 @@ void ModulesWindow::loadFromFile(int p) {
   if (path.isEmpty() || !confirmed(NPQ_MODULE_INSTALL, p, 0, path)) return;
   const QString why = load(p, path);
   if (!why.isEmpty()) QMessageBox::warning(this, tr("Modules"), why);
+}
+}  // namespace npq
+
+namespace npq {
+WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), face_(face) {
+  setWindowTitle(tr("HP-41 Wand"));
+  resize(450, 510);
+  auto *layout = new QVBoxLayout(this);
+  entry_ = new QLineEdit(this);
+  entry_->setPlaceholderText(tr("Search the paper keyboard or enter data"));
+  entry_->setClearButtonEnabled(true);
+  layout->addWidget(entry_);
+  auto *buttons = new QHBoxLayout;
+  layout->addLayout(buttons);
+  auto add = [this, buttons](const QString &title, const QString &action) {
+    auto *button = new QPushButton(title, this);
+    button->setAutoDefault(false);
+    connect(button, &QPushButton::clicked, this, [this, action, title] { scan(action, title); });
+    buttons->addWidget(button);
+  };
+  add(tr("Scan number"), "number");
+  add(tr("Scan text"), "text");
+  add(tr("Append text"), "append");
+  tree_ = new QTreeWidget(this);
+  tree_->setHeaderLabels({tr("Paper keyboard"), tr("Details")});
+  tree_->setColumnWidth(0, 230);
+  tree_->setAlternatingRowColors(true);
+  tree_->setUniformRowHeights(true);
+  tree_->setIndentation(16);
+  tree_->setExpandsOnDoubleClick(false);
+  layout->addWidget(tree_, 1);
+  status_ = new QLabel(tr("Click a key or function to scan it."), this);
+  status_->setTextFormat(Qt::PlainText);
+  status_->setWordWrap(true);
+  layout->addWidget(status_);
+  connect(entry_, &QLineEdit::textChanged, this, &WandWindow::refresh);
+  auto activate = [this](QTreeWidgetItem *item) {
+    if (!item || item->isDisabled()) return;
+    const QString action = item->data(0, Qt::UserRole).toString();
+    if (action == "-") item->setExpanded(!item->isExpanded());
+    else scan(action, item->text(0));
+  };
+  connect(tree_, &QTreeWidget::itemClicked, this, activate);
+  auto *enter = new QShortcut(QKeySequence(Qt::Key_Return), tree_);
+  enter->setContext(Qt::WidgetShortcut);
+  connect(enter, &QShortcut::activated, this, [this, activate] { activate(tree_->currentItem()); });
+  timer_ = new QTimer(this);
+  connect(timer_, &QTimer::timeout, this, [this] { if (isVisible()) refresh(); });
+  connect(this, &QDialog::finished, timer_, &QTimer::stop);
+  timer_->setInterval(1000);
+}
+
+void WandWindow::scan(const QString &action, const QString &name) {
+  QString error = QString::fromUtf8(npq_wand_send(face_->app(), action.toUtf8(), entry_->text().toUtf8()));
+  status_->setText(error.isEmpty() ? tr("Scanned %1").arg(name) : error);
+}
+
+void WandWindow::refresh() {
+  if (!npq_has_capability(face_->app(), NPQ_CAP_HP41_WAND)) {
+    close();
+    return;
+  }
+  if (!timer_->isActive()) timer_->start();
+  bool powers = true;
+  const auto metrics = tree_->fontMetrics();
+  for (QChar c : QStringLiteral("⁻¹²³⁴")) powers &= metrics.inFont(c);
+  char *text = npq_wand_tree(face_->app(), entry_->text().toUtf8(), powers);
+  const QString rows = QString::fromUtf8(text);
+  npq_free(text);
+  if (rows == rows_) return;
+  rows_ = rows;
+  tree_->clear();
+  QTreeWidgetItem *parents[3] = {};
+  for (const auto &line : rows.split('\n', Qt::SkipEmptyParts)) {
+    const auto fields = line.split('\t');
+    int level = fields[0].toInt();
+    auto *item = new QTreeWidgetItem(level ? parents[level - 1] : tree_->invisibleRootItem(),
+                                     {fields[1], fields[2]});
+    parents[level] = item;
+    item->setToolTip(0, fields[1]);
+    item->setToolTip(1, fields[2]);
+    if (fields[3] == "!") {
+      item->setDisabled(true);
+      item->setToolTip(0, fields[2]);
+    }
+    item->setData(0, Qt::UserRole, fields[3]);
+    if (fields[3] == "-") {
+      QFont font = item->font(0);
+      font.setBold(true);
+      item->setFont(0, font);
+    }
+  }
+  for (QTreeWidgetItemIterator it(tree_); *it; ++it) {
+    auto *item = *it;
+    if (!entry_->text().isEmpty() || item->text(1) == "CAT 1" || item->text(1) == "CAT 2" ||
+        item->text(0).contains("WAND")) item->setExpanded(true);
+  }
 }
 }  // namespace npq

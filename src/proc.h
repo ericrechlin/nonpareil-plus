@@ -588,6 +588,10 @@ unsigned sim_hp41_ram_blocks_by_count(unsigned mem, unsigned xmem, unsigned pres
 unsigned plugin_module_get_rambox_bank(plugin_module_t *);
 bool plugin_module_set_rambox_bank(plugin_module_t *, unsigned);
 void sim_rambox_reconfigure(sim_t *);
+enum { SIM_WAND_MAX = 16 };
+void sim_wand_reconfigure(sim_t *);
+bool sim_wand_present(sim_t *);
+bool sim_wand_scan(sim_t *, const uint8_t *bytes, size_t count);
 void sim_remove_module_pages(sim_t *, plugin_module_t *);
 bool sim_page_is_rambox(sim_t *, unsigned, unsigned);
 void sim_set_page_bank_group(sim_t *, unsigned, unsigned, int);

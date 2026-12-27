@@ -305,6 +305,100 @@ public class ActivitySessionTest {
         assertEquals("calculator restored from the task", "15c", restored.currentModel());
     }
 
+    @Test public void sidePaneFollowsSelection() throws Exception {
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume();
+        MainActivity a = controller.get();
+        assertNull(MainActivity.moduleInstall(a.registerHandle(), PAYLOAD.resolve("modules/WAND.MOD").toString(), 1));
+        a.modulesChanged();
+        SidePane pane = a.sidePane;
+        ViewGroup strip = (ViewGroup) pane.getChildAt(0);
+        ViewGroup row = (ViewGroup) strip.getChildAt(0);
+        for (int id : new int[]{MainActivity.PANE_STACK, MainActivity.PANE_MODULES, MainActivity.PANE_WAND}) {
+            pane.open(id);
+            int w = a.dp(160), h = a.dp(640);
+            pane.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            pane.layout(0, 0, w, h);
+            assertTrue(pane.showing(id));
+            int index = 0;
+            for (SidePane.Tool tool : pane.tools) {
+                if (tool.id() == id) break;
+                if (tool.available()) index++;
+            }
+            View tab = row.getChildAt(index);
+            int left = tab.getLeft() - strip.getScrollX();
+            assertTrue(tab.getContentDescription() + " at " + left + " in " + strip.getWidth(),
+                    tab.getWidth() > 0 && left >= 0 && left + tab.getWidth() <= strip.getWidth());
+        }
+        controller.pause().stop().destroy();
+    }
+
+    @Test public void wandFollowsTheModule() throws Exception {
+        ActivityController<MainActivity> controller = prepared("41cv").create().start().resume();
+        MainActivity a = controller.get();
+        long handle = a.registerHandle();
+        String path = PAYLOAD.resolve("modules/WAND.MOD").toString();
+        SidePane.Tool wand = null;
+        for (SidePane.Tool t : a.sidePane.tools) if (t.id() == MainActivity.PANE_WAND) wand = t;
+        assertNotNull(wand);
+        assertFalse(wand.available());
+        assertNull(MainActivity.moduleInstall(handle, path, 1));
+        a.modulesChanged();
+        assertTrue(wand.available());
+        for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
+        a.sidePane.open(wand.id());
+        WandPanel panel = a.wandPanel;
+        assertTrue(a.sidePane.showing(wand.id()));
+        panel.entry.setText("avogadro");
+        assertEquals(3, panel.list.getCount());
+        // Phone portrait, a short landscape pane and a tablet pane.
+        for (int[] size : new int[][]{{180, 640}, {320, 480}, {360, 240}, {600, 800}}) {
+            int w = a.dp(size[0]), h = a.dp(size[1]);
+            panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+            panel.layout(0, 0, w, h);
+            assertEquals(a.dp(8), panel.getChildAt(0).getTop());
+            assertTrue(panel.entry.getHeight() >= a.dp(48));
+            assertTrue("Pane " + w + " x " + h + ", list " + panel.list.getHeight(),
+                    panel.list.getHeight() >= a.dp(48));
+            assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
+            ViewGroup buttons = panel.buttons;
+            View compact = panel.compact;
+            if (size[0] == 180 || size[1] == 240) {
+                assertEquals(View.GONE, buttons.getVisibility());
+                assertEquals(View.VISIBLE, compact.getVisibility());
+                assertTrue(compact.getHeight() >= a.dp(48));
+                continue;
+            }
+            assertEquals(View.GONE, compact.getVisibility());
+            assertEquals(View.VISIBLE, buttons.getVisibility());
+            for (int i = 0; i < buttons.getChildCount(); i++) {
+                assertTrue(buttons.getChildAt(i).getHeight() >= a.dp(48));
+                assertTrue(buttons.getChildAt(i).getWidth() >= a.dp(48));
+            }
+        }
+        panel.entry.setText("wndd");
+        assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
+        panel.entry.setText("7");
+        View digit = panel.list.getAdapter().getView(1, null, panel.list);
+        assertEquals("7", ((android.widget.TextView) digit).getText().toString());
+        panel.list.performItemClick(digit, 1, 1);
+        for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
+        String lcd = new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8).trim();
+        assertTrue(lcd, lcd.startsWith("7"));
+        panel.entry.setText("6.02214076E+23");
+        assertNull(MainActivity.moduleRemoveChecked(handle, 1));
+        a.modulesChanged();
+        assertFalse(wand.available());
+        assertFalse(a.sidePane.showing(wand.id()));
+        assertNull(MainActivity.moduleInstall(handle, path, 2));
+        a.modulesChanged();
+        assertFalse(a.sidePane.showing(wand.id()));
+        a.sidePane.open(wand.id());
+        assertEquals("6.02214076E+23", a.wandPanel.entry.getText().toString());
+        controller.pause().stop().destroy();
+    }
+
     @Test public void newSessionQuestionExpiresOnRestoreWithTheSameHandle() throws Exception {
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));

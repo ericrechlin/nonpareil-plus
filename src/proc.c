@@ -626,8 +626,7 @@ static bool sim_read_mod1_file (sim_t              *sim,
 
 #ifdef NP_NATIVE
   if (!mod1_image_digest(f, module->digest)) return false;
-  /* Preflight capabilities before changing ROM or RAM. The wand
-     still contributes its ROM and uses no 0xFE peripheral. */
+  /* Preflight capabilities before changing ROM or RAM. */
   if (header->Hardware != HARDWARE_NONE && header->Hardware != HARDWARE_TIMER &&
       header->Hardware != HARDWARE_INFRARED && header->Hardware != HARDWARE_PRINTER && header->Hardware != HARDWARE_HPIL && header->Hardware != HARDWARE_HEPAX && header->Hardware != HARDWARE_WWRAMBOX &&
       header->Hardware != HARDWARE_CARDREADER && header->Hardware != HARDWARE_WAND)
@@ -690,7 +689,7 @@ static bool sim_read_mod1_file (sim_t              *sim,
     case HARDWARE_NONE:
 #ifdef NP_NATIVE
     case HARDWARE_WWRAMBOX: /* page-local Nut bank latch; no separate chip */
-    case HARDWARE_WAND:       /* ROM only: no 0xFE peripheral, as in V41 R9O */
+    case HARDWARE_WAND:     /* Nut callback installed once the module is linked */
 #endif
       break;
 
@@ -1042,6 +1041,9 @@ plugin_module_t *sim_install_module (sim_t *sim,
 #ifdef NP_NATIVE
   read_private_labels(module);
   sim_rambox_reconfigure(sim);
+#ifndef NP_LITE_CORE
+  if (module->header.Hardware == HARDWARE_WAND) sim_wand_reconfigure(sim);
+#endif
   sim->changed = true;
 #endif
 
@@ -1072,6 +1074,9 @@ bool sim_remove_module (sim_t *sim,
     sim->changed = true;
     if(module->prev)module->prev->next=module->next;else sim->first_module=module->next;
     if(module->next)module->next->prev=module->prev;else sim->last_module=module->prev;
+#ifndef NP_LITE_CORE
+    if (module->header.Hardware == HARDWARE_WAND) sim_wand_reconfigure(sim);
+#endif
     free(module->labels);free(module->name);free(module->path);free(module);
     return true;
   }

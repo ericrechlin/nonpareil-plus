@@ -1,72 +1,131 @@
-# HP-41 card reader and wand ROMs
+# HP-41 card reader and wand
 
-The 82104A card
-reader (`CARD-RDR.MOD`, MOD hardware code 2) and the 82153A barcode wand
-(`WAND.MOD`, code 4) now load on the HP-41C, CV and CX as **ROM-only modules**.
-This matches V41 R9O: `HP41File.cpp` sets `fCardReader`/`fWand`, but
-`HP41Kernel.cpp` handles peripheral addresses `0xFC` (card reader) and `0xFE`
-(wand) with empty cases. V41 has no magnetic-card or barcode input, and
-neither does this port. Their XROM functions are present and run through the
-real ROMs.
+The HP-41C, CV and CX run the 82104A card reader and 82153A wand ROMs in
+`CARD-RDR.MOD` and `WAND.MOD`. The card reader has a fixed page E in port 4.
+The wand can occupy any free port. They work together.
 
-## Change
+## Scanning
 
-`src/proc.c` adds codes 2 and 4 to the native capability preflight. Like the
-W&W RAMBOX bank latch, they need no chip. No peripheral chip is registered,
-so an unequipped `0xFC`/`0xFE` select behaves like any absent peripheral.
+Plug in **HP 82153A Barcode Wand** under Modules and open **HP-41 Wand**.
+On the web, use the pen beside Modules. On Android, use the side panel
+or the Wand page. The offline Lite pages have no wand.
+Choose a key once to scan it. Try **3**, **0**, **STO**, **0**, **0**,
+then **SIN** in degrees mode. The display shows 0.5 and R00 still holds 30.
+Use the search field to narrow the tree. The same field accepts data for
+**Scan number**, **Scan text** (replace ALPHA) and **Append text**.
+Scan data when the wand ROM asks for it with WNDDTA or WNDDTX, or send
+a row directly. The calculator displays the ROM's own prompts and errors.
 
-Previously these two modules were refused before anything changed. Native state,
-V41 LOD export/import and the module report needed no change: they already handle
-fixed-page read-only modules.
+The paper keyboard has numbers, characters, CAT 3 functions and
+non-programmable keys. CAT 1 lists XEQ and GTO for the global labels in
+program memory. In PRGM mode the ROM enters XEQ as a program instruction.
+CAT 2 reads the active pages of installed modules. If two modules share
+an XROM number and function, the unavailable entry is dimmed and names
+the page that takes precedence. A scan checks the page, bank, module
+identity and function against the live catalog again.
 
-## Acceptance
+Removing the wand closes its window. Reinstalling it makes the command
+available again. An unsubmitted entry remains available when the window
+is reopened in the same session.
 
-Module corpus over V41 R9O's 138 bundled MODs at the change
-(`tools/test_module_corpus.py`, headless):
+## Constants
 
-| Model | Before (`df5ecc2`) | After |
-| --- | --- | --- |
-| 41CV | 128 / 138 | **130 / 138** |
-| 41CX | 126 / 138 | **128 / 138** |
+Open **Constants** or search for a name, unit, value or group. In normal
+Run mode one click sends a numeric data row to X. For a conversion, enter
+the original amount, choose the factor, then multiply. For example,
+**Foot** shows 0.3048 m/ft. Multiply 5 by this factor to get 1.524 m.
+Values use at most ten significant digits and exponents from −99 to 99.
+The table uses 1 for dimensionless quantities. The tree leaves their units
+blank. Search for “unitless” to find them. A search for “mol^-1” or “mol⁻¹”
+finds the same values even when the display font lacks superscripts.
 
-The remaining refusals are unchanged and expected: other operating systems
-(`NUT-*`), memory beyond the model's capacity (`MEM`, `QUADMEM`), the duplicate
-Time clock on the CX, and `HEP-MEM`/`HEP-2MEM` (below).
+Each row of `native/hp41_constants.inc` gives the source, name, unit,
+reference value and number scanned. Decimal rounding is to nearest,
+with ties away from zero. The unit conversions use exact definitions,
+even when the last digit cannot fit in X. The psi conversion is a
+nonterminating decimal.
+The HP-41 precision says nothing about measurement uncertainty.
 
-`np-v41-card-wand-test` (CTest `v41-card-wand-41c`/`-41cv`/`-41cx`) uses the
-unchanged V41 MOD files committed under `roms/41-modules/`:
+Standard gravity g, the gravitational constant G, the molar gas constant R
+and standard atmosphere (atm) are listed by name. The labels use nmi for
+nautical mile (no agreed international symbol), mph for mi/h, cal_th for
+the thermochemical calorie, kW h for kilowatt hour and deg for degrees (°).
+Multiply by 1.09728 to convert ft/s to km/h. The Pa/psi factor
+(UK1985_CODATA22_SP811) is 0.45359237 × 9.80665 / 0.0254², using
+the avoirdupois pound, standard gravity and the international inch.
 
-- **Placement and FAT.** The card reader is page E, XROM 30, 37 functions; the
-  wand is page 8, XROM 27, 7 functions. Both come from the module report.
-- **Real ROM computation.** `5 STO 00`, `XEQ "7CLREG"`, then `RCL 00` gives 0.
-  `XEQ "7DSP2"` then `1.23456 ENTER` displays ` 1.23`.
-- **Bounded hardware waits.** `RDTA` shows `CARD` and `WNDDTA` shows
-  `W: SCAN DATA`. As in V41, the ROM then polls for a card or scan that can
-  never arrive. The Nut stays busy until the ROM's own inactivity timeout
-  powers the calculator off. In this test that was cycle 4.5 M (`RDTA`) and
-  4.0 M (`WNDDTA`), measured in 0.5 M-cycle steps on 41CV and 41CX. After ON
-  and backarrow, `2 ENTER 3 +` gives 5. These cycle counts characterise this
-  test's sequence; they are not a claim about real card-reader timing.
-- **Persistence.** Native XML state save and restore into a fresh simulator
-  keeps both modules, and arithmetic still works.
-- **V41 LOD round trip.** Export (with module sidecars), then import into a
-  fresh simulator: both modules sit at the same pages, and `7CLREG`/`7DSP2`
-  pass again.
+| Source | Primary table and local filename |
+| --- | --- |
+| CODATA22 | [NIST, 2022 CODATA adjustment](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) · `codata.txt` |
+| SP811 | [NIST SP 811, Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) · `units.html` |
+| UK1985 | [Weights and Measures Act 1985, Schedule 1](https://www.legislation.gov.uk/ukpga/1985/72/schedule/1/data.xml) · `weights.xml` |
+| CFR27 | [27 CFR §19.1, gallon](https://www.govinfo.gov/content/pkg/CFR-2024-title27-vol1/xml/CFR-2024-title27-vol1-sec19-1.xml) · `gallon.xml` |
+| DLMF | [NIST Digital Library of Mathematical Functions §3.12](https://dlmf.nist.gov/3.12) · `math.html` |
+| CIAAW24 | [IUPAC CIAAW, Standard Atomic Weights 2024](https://ciaaw.org/atomic-weights.htm) · `atomic-weights.html` |
+| ABRIDGED24 | [IUPAC CIAAW, Abridged Standard Atomic Weights 2024](https://ciaaw.org/abridged-atomic-weights.htm) · `abridged.html` |
 
-## Recorded differences and limits
+Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024
+© CIAAW 2024. Contains public sector information licensed under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
-- **Peripheral read value.** V41's `0xFC`/`0xFE` read branches leave C
-  unchanged. This port's `C=REG` clears C before checking for a responder, so
-  an unequipped peripheral reads 0. That corresponds to the HP-41's data lines
-  being pulled low, V41's own nonexistent-RAM `rdata` path and V41 R9M's note
-  ("peripheral read for not equipped devices, return 0"). It was not changed.
-  No test above depends on it, because the ROMs only poll card/wand status
-  through flags.
-- **HEP-MEM / HEP-2MEM (HEPAX 8K/16K memory expansion)** were refused here
-  (hardware-code-7 modules with only QRAM pages). They now load, alone and
-  after `HEPAX.MOD`, on the 41CV and 41CX (`np-v41-card-wand-test hepmem` reports
-  LOADED in all four cases); see [HEPAX memory](v41-hepax-memory.md).
-- No card or barcode data path exists. Magnetic card I/O for the HP-41 and wand
-  scanning would go beyond V41 parity and are not planned here.
-- `interval_init() called more than once` warnings come from opening several
-  simulators in one test process. They are pre-existing and harmless.
+The atomic weights cover all 84 elements with standard values in this
+edition. For each of the 14 published intervals the entry marked
+“conventional” uses the representative value from the abridged table.
+It can differ from the interval midpoint and from actual samples.
+Other entries use the full table's single value.
+
+For CODATA entries ending in an ellipsis the comparison script evaluates
+the defining equations using exact SI constants, checking the published
+prefix as well. The US liquid gallon is 231 cubic inches. The ounce is
+one sixteenth of an avoirdupois pound. DLMF provides pi, e and Euler's
+constant. SQRT and LOG use the defining square roots and logarithms,
+including (1 + √5)/2 for the golden ratio. Nonterminating derived values
+keep 15 significant digits before calculator rounding.
+
+Run `python3 tests/test_wand_constants.py` for format, range and rounding.
+Save the seven linked tables under the filenames above in one directory,
+then run `python3 -I tools/check_wand_sources.py DIRECTORY` to compare the
+reference values. Neither check downloads data. The HP-41CV test also
+scans each entry with the original ROM and compares the packed X register.
+
+## Data path
+
+`native/hp41_wand.c` builds one row of up to 16 bytes, excluding the
+physical start and stop bars. It follows HP's
+[Creating Your Own HP-41 Bar Code](https://literature.hpcalc.org/items/354),
+pp. 8–12, 43–44 and 50–54, the
+[Paper Keyboard](https://literature.hpcalc.org/items/2229) and the
+[Wand Owner's Manual](https://literature.hpcalc.org/items/412).
+
+| Row | Encoding |
+| --- | --- |
+| Numeric keypad | One byte with the digit or key and its mirror image |
+| Other paper keys and XROM | Two bytes including a four-bit end-around carry checksum |
+| Direct execution | Type 4 with opcode and optional argument bytes, including XEQ and GTO names |
+| Numeric data | Type 6 with up to 29 packed digits, signs, decimal point and exponent marker |
+| ALPHA data | Types 7 and 8 with up to 14 calculator character bytes |
+
+The longer rows start with an eight-bit end-around carry checksum.
+`src/proc_nut.c` asserts the wand data flag, wakes the Nut and returns one
+byte per read at peripheral address 0xFE. The last read drops the flag.
+The ROM handles decoding and execution. A second scan while bytes are
+pending leaves the first row intact. The scanner holds no queue of future
+actions. Physical optics and multi-row program sheet input are outside
+this paper keyboard.
+
+The scan buffer lives in the running simulator. The state file has the
+same chips and register layout as before. Saving clears the transient
+data-ready bit only in the saved copy. Restoring resumes the CPU and ROM
+with any unread bytes discarded. An empty 0xFE and the unequipped card
+reader peripheral 0xFC return zero. Card transfers use the separate
+card tools.
+
+## Checks
+
+The `hp41-checks` cases in `tests/v41_card_wand.c` use the original module
+files. They exercise key and data scans, a bad checksum, program labels,
+the module catalog, power and state transitions. The duplicate XROM case
+uses COUNTRIES and the card reader. The card checks also run 7CLREG and
+7DSP2, exercise the ROM waits with no input, and reopen both modules from
+a native state and a V41 LOD export. For HEP-MEM and HEP-2MEM see
+[HEPAX memory](v41-hepax-memory.md).

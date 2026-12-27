@@ -221,10 +221,7 @@ static void fat_name(const unsigned *rom, unsigned jmp_addr, writer *w) {
  * range maps identity (V41's wc82143A table), control codes become spaces
  * and unprintable bytes render as '~'. */
 static void user_entry(const unsigned *rom, unsigned jmp_addr, writer *w) {
-  if (jmp_addr >= PAGE_WORDS - 2) {
-    put(w, " USER CODE (truncated)");
-    return;
-  }
+  if (jmp_addr >= PAGE_WORDS - 2) return;
   unsigned global = rom[jmp_addr] & 0xff, text = rom[jmp_addr + 2] & 0xff;
   unsigned count = text & 0xf;
   if (jmp_addr + count + 3 < PAGE_WORDS && global >= 0xc0 && global <= 0xcd &&
@@ -240,7 +237,6 @@ static void user_entry(const unsigned *rom, unsigned jmp_addr, writer *w) {
         put(w, "~"); /* V41 indexes past its 128-entry table here */
     }
   }
-  put(w, " USER CODE");
 }
 
 /* Interrupt vector words 0xFF4..0xFFA: the address itself when nonzero. */
@@ -339,6 +335,68 @@ static file_page *file_pages(const char *path, size_t *count) {
   fclose(f);
   *count = header.NumPages;
   return pages;
+}
+
+void np_module_functions(np_app *a, np_module_function_fn visit, void *user) {
+  unsigned char first[32][64] = {{0}};
+  for (unsigned page = 3; page < 16; page++) {
+    unsigned bank = active_bank(a, page);
+    plugin_module_t *owner = NULL;
+    if (!sim_get_page_info(a->sim, bank, page, &owner, NULL, NULL)) continue;
+    page_image image;
+    read_page(a, bank, page, &image);
+    if (!image.valid || !has_fat(image.rom)) continue;
+    const char *file = owner ? plugin_module_get_path(owner) : "";
+    for (const char *p = file; *p; p++)
+      if (*p == '/' || *p == '\\') file = p + 1;
+    np_function_page source = {page, bank, image.rom[0], 0, file,
+                               owner ? plugin_module_get_digest(owner) : ""};
+    char title[128];
+    latin1_utf8(owner ? plugin_module_get_name(owner) : "Built-in", title, sizeof title);
+    bool heading = false;
+    page_image other;
+    bool read_other = false;
+    for (unsigned i = 0; i < image.rom[1]; i++) {
+      if (!first[source.id][i]) first[source.id][i] = page;
+      source.first_page = first[source.id][i];
+      unsigned hi = image.rom[2 + 2 * i], lo = image.rom[3 + 2 * i];
+      unsigned at = (hi & 255) * 256 + (lo & 255);
+      const unsigned *rom = image.rom;
+      if (!at) continue;
+      if (at >= PAGE_WORDS) {
+        if (at >= 2 * PAGE_WORDS && !(at & 0x8000)) continue;
+        if (!read_other) {
+          unsigned adjacent = page ^ 1;
+          unsigned b = active_bank(a, adjacent);
+          plugin_module_t *same = NULL;
+          other.valid = false;
+          if (sim_get_page_info(a->sim, b, adjacent, &same, NULL, NULL) && owner == same)
+            read_page(a, b, adjacent, &other);
+          read_other = true;
+        }
+        if (!other.valid) continue;
+        rom = other.rom;
+        at &= PAGE_WORDS - 1;
+      }
+      char name[96] = "";
+      writer w = {name, sizeof name, 0, false};
+      if (hi & 0x200) {
+        if (at + 2 >= PAGE_WORDS) continue;
+        user_entry(rom, at, &w);
+      } else {
+        fat_name(rom, at, &w);
+      }
+      if (!*name) continue;
+      /* The long first name is the CAT 2 page title, not a command. */
+      if (!i && !(hi & 0x200) && utf8_width(name) >= 8) {
+        snprintf(title, sizeof title, "%s", name);
+        continue;
+      }
+      if (!heading) visit(user, &source, -1, title);
+      heading = true;
+      visit(user, &source, i, name);
+    }
+  }
 }
 
 bool np_module_xrom_named(np_app *a, unsigned id, unsigned function, const char *name) {
@@ -619,9 +677,13 @@ size_t np_module_report(np_app *a, char *out, size_t size) {
                   (image.rom[addr] & 0x200) ? "USER CODE" : "8K MCODE");
               continue;
             }
-            if (image.rom[addr] & 0x200)
-              user_entry(decode, local, &w);
-            else {
+            if (image.rom[addr] & 0x200) {
+              if (local >= PAGE_WORDS - 2) put(&w, " USER CODE (truncated)");
+              else {
+                user_entry(decode, local, &w);
+                put(&w, " USER CODE");
+              }
+            } else {
               fat_name(decode, local, &w);
               put(&w, " %dK MCODE", have2 ? 8 : 4);
               if ((decode[local] & 0x3ff) == 0) {

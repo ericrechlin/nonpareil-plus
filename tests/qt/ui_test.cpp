@@ -25,6 +25,8 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <functional>
 #include <QHeaderView>
 #include <QTreeWidget>
+#include <QScreen>
+#include "../wand_programs.h"
 #include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
@@ -4086,6 +4088,105 @@ static void checkTypedTextKept(const QString &root) {
   g_expectSettings = false;
 }
 
+static void checkWand(const QString &root) {
+  npq::MainWindow m(root);
+  m.show();
+  m.openDocument(root + "/41cx-adaptive/41cx.kml");
+  run(m.face(), 3);
+  ui_startup_key(m.face()->app(), 44);
+  QAction *wand = item(m, "HP-41 Wand...");
+  if (!wand) return;
+  CHECK(!wand->isVisible(), "wand without module");
+  m.showModules();
+  auto *modules = m.modulesWindow();
+  if (!modules) { CHECK(false, "no module window"); return; }
+  const QString path = root + "/modules/WAND.MOD";
+  QString why = modules->load(1, path);
+  CHECK(why.isEmpty() && wand->isVisible(), "wand install: %s", qPrintable(why));
+  if (!wand->isVisible()) return;
+  CHECK(modules->load(3, root + "/modules/MATH.MOD").isEmpty(), "load Math");
+  CHECK(modules->load(4, root + "/modules/CARD-RDR.MOD").isEmpty(), "load card reader");
+  modules->hide();
+  run(m.face(), 3);
+  ui_startup_key(m.face()->app(), 44);
+  char whyRaw[512] = "";
+  CHECK(npq_hp41_import_raw(m.face()->app(), wand_programs, sizeof wand_programs, whyRaw, sizeof whyRaw),
+        "wand program import: %s", whyRaw);
+  wand->trigger();
+  QApplication::processEvents();
+  auto *window = m.findChild<npq::WandWindow *>();
+  CHECK(window && window->isVisible(), "no HP-41 Wand");
+  if (!window) return;
+  auto *entry = window->findChild<QLineEdit *>();
+  auto *tree = window->findChild<QTreeWidget *>();
+  const char *shots = std::getenv("NPQ_UI_SHOTS");
+  if (shots) {
+    m.resize(440, 760);
+    m.move(40, 50);
+    QApplication::processEvents();
+    window->resize(650, m.height());
+    window->move(m.frameGeometry().right() + 15, 50);
+    QApplication::processEvents();
+  }
+  auto picture = [&](const QString &name) {
+    if (!shots) return;
+    m.face()->refresh();
+    m.repaint();
+    window->repaint();
+    QApplication::processEvents();
+    QGuiApplication::sync();
+    QRect r = m.frameGeometry().united(window->frameGeometry());
+    m.screen()->grabWindow(0, r.x(), r.y(), r.width(), r.height()).save(QString("%1/%2.png").arg(shots, name));
+    window->grab().save(QString("%1/%2-window.png").arg(shots, name));
+    m.grab().save(QString("%1/%2-face.png").arg(shots, name));
+  };
+  const auto programs = tree->findItems("XEQ \"ANSWER\"", Qt::MatchExactly | Qt::MatchRecursive);
+  CHECK(!programs.isEmpty(), "missing XEQ program");
+  if (!programs.isEmpty()) {
+    tree->setCurrentItem(programs.first());
+    emit tree->itemClicked(programs.first(), 0);
+    run(m.face(), 2);
+  }
+  picture("qt-wand");
+  CHECK(display(m.face()).trimmed().startsWith("42"), "XEQ gave [%s]", qPrintable(display(m.face())));
+  entry->setText("answer");
+  picture("qt-wand-search");
+  entry->setText("physical constants");
+  const auto constants = tree->findItems("Avogadro constant", Qt::MatchExactly | Qt::MatchRecursive);
+  CHECK(constants.size() == 1, "missing Avogadro constant");
+  if (!constants.isEmpty()) {
+    auto *row = constants.first();
+    CHECK(row->text(1) == "6.02214076E23 mol⁻¹" || row->text(1) == "6.02214076E23 mol^-1",
+          "wrong Avogadro value");
+    tree->setCurrentItem(row);
+    emit tree->itemClicked(row, 0);
+    run(m.face(), 1);
+    CHECK(display(m.face()).trimmed().startsWith("6.022"), "constant gave [%s]", qPrintable(display(m.face())));
+    picture("qt-wand-constants");
+  }
+  entry->setText("wndd");
+  CHECK(tree->findItems("WNDDTA", Qt::MatchExactly | Qt::MatchRecursive).size() == 1, "missing live WNDDTA");
+  entry->setText("7");
+  ui_startup_key(m.face()->app(), 44);
+  const auto rows = tree->findItems("7", Qt::MatchExactly | Qt::MatchRecursive);
+  CHECK(!rows.isEmpty(), "missing 7");
+  if (!rows.isEmpty()) emit tree->itemClicked(rows.first(), 0);
+  run(m.face(), 1);
+  CHECK(display(m.face()).trimmed().startsWith('7'), "scan 7 gave [%s]", qPrintable(display(m.face())));
+  const auto geometry = window->geometry();
+  why = modules->move(1, 2);
+  CHECK(why.isEmpty() && window->isVisible() && window->geometry() == geometry && entry->text() == "7",
+        "wand did not follow module: %s", qPrintable(why));
+  entry->setText("6.02214076E+23");
+  why = modules->remove(2);
+  CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));
+  modules->load(1, path);
+  CHECK(wand->isVisible() && !window->isVisible(), "reinstall reopened the window");
+  wand->trigger();
+  CHECK(entry->text() == "6.02214076E+23", "unscanned number lost");
+  modules->remove(1);
+}
+
 // An open Program Memory window follows the program that replaces its own: from the Program Library, a restored state or a card.
 static void checkProgramMemoryFollows(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml"), p67 = catalogPath("/67/67.kml");
@@ -4480,6 +4581,11 @@ int main(int argc, char **argv) {
   const size_t count = npq_catalog_scan(root.toUtf8().constData());
   CHECK(count > 0, "no calculators under %s", qPrintable(root));
   if (argc > 3 && QString(argv[2]) == "--signal-during-question") return signalDuringQuestion(root, argv[3]);
+  if (argc > 2 && QString(argv[2]) == "--only-wand") {
+    checkWand(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
   if (argc > 2 && QString(argv[2]) == "--only-paper") {
     checkPaperFolder(root);
     checkPaperQuestion(root);
@@ -5312,6 +5418,7 @@ int main(int argc, char **argv) {
       checkResetStays(root);
       checkFirmwareSaves(root);
       checkTypedTextKept(root);
+      checkWand(root);
       checkProgramMemoryFollows(root);
       if (!adaptive.isEmpty()) checkWindowItems(root, fifteen, adaptive, thirty5Path(count));
       if (!adaptive.isEmpty()) checkShape(root, fifteen, adaptive, thirty5Path(count));
