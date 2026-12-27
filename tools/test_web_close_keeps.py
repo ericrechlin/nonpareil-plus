@@ -256,8 +256,8 @@ DROP_DISC = """() => {
 SESSION = "localStorage.getItem('nonpareil.session.75c')"
 
 
-def refused_drive(check, name, browser, base):
-    """Retrying a save after switching away must still respect a refused drive."""
+def refused_drive(check, name, browser, base, output):
+    """Warn before losing work in a tab that cannot keep the drive owner's session."""
     context = browser.new_context()
     owner, companion = context.new_page(), context.new_page()
     for tab in (owner, companion):
@@ -265,7 +265,18 @@ def refused_drive(check, name, browser, base):
         tab.wait_for_function("window.nonpareilTest?.currentModel === '75c'", timeout=90000)
     companion.wait_for_function('hp75Refused && keeper.companion')
     before = owner.evaluate(SESSION)
+    warning = companion.locator('#status')
+    check(f'{name}: a refused drive warns at open that this HP-75 is not saved',
+          warning.is_visible() and 'not saved' in warning.inner_text() and 'Save state as' in warning.inner_text(),
+          warning.inner_text())
+    companion.screenshot(path=str(output / f'companion-{name}.png'))
+    companion.focus('#face')
+    companion.keyboard.type('PRINT 84', delay=65)
+    leave = "!dispatchEvent(new Event('beforeunload', {cancelable: true}))"
+    check(f'{name}: closing before the quiet second asks before losing the line',
+          companion.evaluate(leave) and owner.evaluate(SESSION) == before)
     open_model(companion, '35')
+    check(f'{name}: the unsaved HP-75 still asks after switching models', companion.evaluate(leave))
     companion.evaluate("dispatchEvent(new Event('pagehide'))")
     check(f'{name}: a companion switching models leaves the drive owner’s session alone',
           owner.evaluate(SESSION) == before)
@@ -418,7 +429,7 @@ def main():
     with served(args.url) as base:
         for name, launch in (('chromium', chromium), ('firefox', firefox)):
             with launch() as browser:
-                refused_drive(check, name, browser, base)
+                refused_drive(check, name, browser, base, args.output)
                 lost_write(check, name, browser, base, args.output)
                 released(check, name, browser, base)
                 paper(check, name, browser, base, args.output)

@@ -928,8 +928,7 @@ function sessionBase(id) {
 function sessionNotKept(id) {
   if (checkpointWarning.has(id)) return;
   checkpointWarning.add(id);
-  if (id === '75c' && hp75Refused)
-    return note('A drive is in use in another tab. This HP-75 is not being saved. Use Save state as and download any changed discs.');
+  if (id === '75c' && hp75Refused) return note(HP75_NO_SAVE);
   note((readPreference(SESSION_KEY + id) !== sessionBase(id) ? 'Another tab saved this calculator, so this tab does not. ' :
     'The browser could not keep this session. ') + 'Use Save state as to keep a copy.' +
     (id === '75c' ? ' Download any changed discs too.' : ''));
@@ -1307,8 +1306,10 @@ function checkpointUsed() {
   checkpointSession();
 }
 function leavingHp75(event) {
-  checkpointSession();
-  if (hp75SaveFailed) {
+  checkpointUsed();
+  // A refused drive or a newer session in another tab can stop a save
+  // before it even reaches storage. The failed session still needs a warning.
+  if (unsavedSessions.has('75c')) {
     event.preventDefault();
     event.returnValue = true;
   }
@@ -1368,7 +1369,7 @@ function keeperFollow(id) {
     if (lock) return keeper === state ? hold() : null;
     if (keeper !== state) return null;
     state.companion = true;
-    note(cCall('has_printer')
+    note(id === '75c' && hp75Refused ? HP75_NO_SAVE : cCall('has_printer')
       ? `${modelName(id)} is also open in another tab, which keeps its printed paper. This tab's paper stays in this tab.`
       : `${modelName(id)} is also open in another tab.`);
     state.abort = new AbortController();
@@ -1539,10 +1540,10 @@ const HP75_HPIL_KEY = 'nonpareil-hp75-hpil', HP75_DOS_IN_KEY = '#doslink-in';
 const HP75_DISC = 1, HP75_PRINTER = 2, HP75_DOSLINK = 4, HP75_DISC2 = 8;
 let hp75Hpil = { devices: HP75_DISC | HP75_PRINTER, readOnly: [false, false], disc: ['HDRIVE1.DAT', ''], dosIn: '' };
 let hp75Refused = 0;        /* the drives another tab holds */
+const HP75_NO_SAVE = 'Another tab is using a drive. That drive is off here and this HP-75 is not saved. Use Save state as and download any changed discs.';
 /* One tab at a time writes a stored image, the one holding the Web Lock
  * 'nonpareil-hp75-file-<name>' while the image is in one of its drives. An HP-75
  * in another tab gets no drive for it, so it can never replace that tab's image. */
-let hp75DiscOwned = true;
 /* Keep the last saved stamp with the claim. A new claimant always reads
  * from storage, even if /hp75 still has a copy from an earlier mount. */
 const hp75Held = new Map();
@@ -1579,7 +1580,7 @@ function releaseHp75Disc(name) {
  * reach this exact checkpoint from the last confirmed image OR an outstanding
  * write (including a sector subsequently put back the way it was). */
 const HP75_CLOSE = 'nonpareil.hp75.close.';
-let hp75OwnCopy = '', hp75Draft = '', hp75SaveFailed = false, hp75RecoveryBlocked = false;
+let hp75OwnCopy = '', hp75Draft = '', hp75RecoveryBlocked = false;
 const hp75Unrecovered = new Map();
 function hp75Digest(data) {
   if (data === undefined) return null; // no file, distinct from a zero-length file
@@ -1626,7 +1627,6 @@ function keepHp75Pair(key, previous, session) {
   // A retry after a model switch still needs the drives. The printer lock
   // now belongs to a different calculator and says nothing about them.
   if (hp75RecoveryBlocked || hp75Refused) throw new Error('Disc unavailable');
-  hp75SaveFailed = true;
   let copy = '';
   const changes = hp75DiscChanges();
   if (changes.length) {
@@ -1642,7 +1642,6 @@ function keepHp75Pair(key, previous, session) {
   if (hp75Draft && !copy) removePreference(HP75_CLOSE + hp75Draft);
   hp75Draft = '';
   hp75OwnCopy = copy;
-  hp75SaveFailed = false;
   return session;
 }
 
@@ -1816,7 +1815,7 @@ async function applyHp75Hpil(emptied) {
       if (!h.readOnly[i]) hp75Held.get(name).stamp = hp75Stamp(hp75ImagePath(name));
     }
   }
-  hp75DiscOwned = !(hp75Refused & HP75_DISC);
+  if (hp75Refused) note(HP75_NO_SAVE);
   const ro = (h.readOnly[0] ? 1 : 0) | (h.readOnly[1] ? 2 : 0);
   const disc = h.disc.map((name, i) => devices & bits[i] && name ? hp75ImagePath(name) : '');
   const set = (one, two) => withStr(one, d1 => withStr(two, d2 =>
@@ -2398,7 +2397,7 @@ async function stageAndOpen(id, skin, options) {
     currentModel = id;
     if (given) unsavedSessions.set(id, given);
     savedFrame = -1;
-    if (id === '75c') window.addEventListener('beforeunload', leavingHp75);
+    if (id === '75c' || unsavedSessions.has('75c')) window.addEventListener('beforeunload', leavingHp75);
     else window.removeEventListener('beforeunload', leavingHp75);
     faceRecovered();
     orientationReady = '';
@@ -2406,8 +2405,7 @@ async function stageAndOpen(id, skin, options) {
     keeperFollow(id);
     paperKeptAs('', -1);
     resumePaper(id);
-    if (!hp75DiscOwned && /^75/.test(id))
-      note('The HP-IL drive\'s disc is in use in another tab, so this HP-75 has no drive HDRIVE1.');
+    if (id === '75c' && hp75Refused) note(HP75_NO_SAVE);
     restoreInsertedCard(null, hasState && cCall('card_flags') ? given || M.FS.readFile(statePath(id)) : null);
     faviconPending = true;   /* showActiveCard paints the first frame */
     applyCompact();
