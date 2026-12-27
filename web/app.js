@@ -1389,13 +1389,16 @@ function checkpointFront() {
   const now = performance.now();
   cCall('tick', Math.max(0, now - lastFrame) / 1000);
   lastFrame = now;
-  // That tick may have written another sector. Submit it before serializing
-  // the matching calculator state, while the browser still accepts writes.
-  keepHp75Disc();
+  if (currentModel !== '75c') keepHp75Disc();
   const state = stagedResult('checkpoint.nst', path => cStr(path, p => cCall('state_save', p)));
   unkept.storedAt = now;
+  // A frame after beforeunload can write another sector. Publish the state
+  // and its recovery sectors before IndexedDB can get ahead of them. If
+  // there was no earlier close, still try the disc alone on a failed save.
+  const kept = state && keepSession(currentModel, stateWithCardLibrary(state));
+  if (currentModel === '75c' && (kept || savedFrame < 0)) keepHp75Disc();
   if (!state) return sessionNotKept(currentModel);
-  if (keepSession(currentModel, stateWithCardLibrary(state))) cCall('session_kept');
+  if (kept) cCall('session_kept');
 }
 
 /* A crash sends neither event below, so the session is also kept after each quiet
@@ -2047,13 +2050,14 @@ async function storeHp75Disc(name, held, stamp, closing) {
     return false; // keep the dirty stamp and claim for the next retry
   } finally { held.pending.delete(bytes); }
 }
-/* Store later edits too and release only after IndexedDB commits the last one. */
+/* Only a disconnected drive must drain later edits before releasing its claim.
+ * On a live drive the next timer or checkpoint owns any later sector. */
 async function flushHp75Disc(name, held, closing) {
-  for (;;) {
+  do {
     const stamp = hp75Stamp(hp75ImagePath(name));
     if (!stamp || stamp === held.stamp) break;
     if (!await storeHp75Disc(name, held, stamp, closing)) return;
-  }
+  } while (held.leaving);
   if (held.leaving) releaseHp75Disc(name);
 }
 function keepHp75Disc(only) {
