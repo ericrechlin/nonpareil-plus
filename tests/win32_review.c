@@ -448,7 +448,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 
 /* The cases that take the host-prepared tree for the release's "calculators" folder. */
 static int prepared_tree_case(void) {
-  static const char *const names[] = {"named-variant", "modules-choose", "calculator-question-41", "modules-open",
+  static const char *const names[] = {"named-variant", "modules-choose", "wand", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
     "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
@@ -5382,6 +5382,47 @@ static void rom_run(double seconds) {
 }
 static void rom_key(int key) { sim_key(app->sim, key, true); rom_run(0.1); sim_key(app->sim, key, false); rom_run(0.4); }
 static void rom_char(char c) { np_key(app, c, true); rom_run(0.1); np_key(app, c, false); rom_run(0.2); }
+static int wand_case(HWND w) {
+  char why[600] = "";
+  const char *path = "build/all-calculators/modules/WAND.MOD";
+  HMENU menu = capability_menus[1];
+  rom_run(1); rom_key(44);
+  require(GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) == (UINT)-1, "no Wand without its module");
+  require(np_module_install(app, path, 1, why, sizeof why), why);
+  capabilities_menu(w);
+  require(GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) != (UINT)-1, "Tools offers the Wand");
+  SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
+  HWND window = wand_window;
+  require(IsWindowVisible(window), "Wand window");
+  RedrawWindow(window, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
+  pump(4);
+  save_screen("win32-wand", window, 0);
+  SetWindowTextW(wand.entry, L"wndd");
+  require(strstr(wand.snapshot, "WNDDTA") && !strstr(wand.snapshot, "WNDSUB"), "filtered module");
+  SetWindowTextW(wand.entry, L"7");
+  HTREEITEM number = TreeView_GetChild(wand.tree, TreeView_GetRoot(wand.tree));
+  require(number != NULL, "digit row");
+  TreeView_SelectItem(wand.tree, number);
+  NMTVKEYDOWN key = {.hdr = {wand.tree, WAND_TREE, TVN_KEYDOWN}, .wVKey = VK_RETURN};
+  SendMessageW(window, WM_NOTIFY, WAND_TREE, (LPARAM)&key);
+  rom_run(1);
+  printf("wand 7: [%s]\n", np_display_text(app));
+  require(atoi(np_display_text(app)) == 7, "scan from Wand tree");
+  RECT before, after;
+  GetWindowRect(window, &before);
+  require(np_module_move_to(app, 1, 2, why, sizeof why), why);
+  capabilities_menu(w);
+  SendMessageW(window, WM_TIMER, 1, 0);
+  GetWindowRect(window, &after);
+  require(window == wand_window && EqualRect(&before, &after) && IsWindowVisible(window), "move keeps the window");
+  require(np_module_remove_checked(app, 2, why, sizeof why), why);
+  capabilities_menu(w);
+  require(!wand_window && GetMenuState(menu, WAND_WINDOW, MF_BYCOMMAND) == (UINT)-1, "unplug closes Wand");
+  require(np_module_install(app, path, 1, why, sizeof why), why);
+  capabilities_menu(w);
+  require(!wand_window, "plugging back in does not open a tool");
+  return 0;
+}
 static int module_rom_case(HWND w) {
   require(np_capabilities(app) & NP_CAP_HP41, "an HP-41 is open");
   char scratch[MAX_PATH], sandbox[MAX_PATH], irprint[MAX_PATH], bad[MAX_PATH], label[96], status[600];
@@ -5945,6 +5986,7 @@ static const struct review_case {
   {"back-window",L"build/all-calculators/15c-adaptive/15c.kml",back_window_case},
   {"back-collector",L"build/all-calculators/15c-adaptive/15c.kml",back_collector_case},
   {"modules-choose",L"build/all-calculators/41cv/41cv.kml",modules_choose},
+  {"wand",L"build/all-calculators/41cv-adaptive/41cv.kml",wand_case},
   {"modules-open",L"build/all-calculators/41cv-adaptive/41cv.kml",modules_open},
   {"paper-kept",L"build/all-calculators/41cv/41cv.kml",paper_kept},
   {"paper-question-97",L"build/all-calculators/97/97.kml",paper_question},

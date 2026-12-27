@@ -121,7 +121,7 @@ enum {
   NP_UX_HPIL, NP_UX_INFRARED, NP_UX_MODULES, NP_UX_ROM_PAGES, NP_UX_MODULE_INFO,
   NP_UX_MEMORY_EDITOR, NP_UX_THERMAL_UDP, NP_UX_PILBOX_SERIAL, NP_UX_THERMAL_SERIAL,
   NP_UX_CARD_LIBRARY, NP_UX_PAPER, NP_UX_PROGRAM_LIBRARY,
-  NP_UX_PROGRAM_MEMORY, NP_UX_STACK, NP_UX_NUT_RAM, NP_UX_HP75_MODULES, NP_UX_HP75_HPIL, NP_UX_TOOL_COUNT
+  NP_UX_PROGRAM_MEMORY, NP_UX_STACK, NP_UX_NUT_RAM, NP_UX_HP75_MODULES, NP_UX_HP75_HPIL, NP_UX_WAND, NP_UX_TOOL_COUNT
 };
 static const np_ux_tool np_ux_tools[NP_UX_TOOL_COUNT] = {
   [NP_UX_REGISTERS] = {"Internal &Registers...", "Internal Registers", NP_UX_TOOL_SIZABLE},
@@ -131,6 +131,7 @@ static const np_ux_tool np_ux_tools[NP_UX_TOOL_COUNT] = {
   [NP_UX_EDIT_REGISTER] = {"&Edit Register...", "Edit Register", NP_UX_TOOL_FIXED},
   [NP_UX_HPIL] = {"Virtual HP-IL...", "Virtual HP-IL", NP_UX_TOOL_FIXED},
   [NP_UX_INFRARED] = {"Infrared Printer UDP...", "Infrared Printer UDP", NP_UX_TOOL_FIXED},
+  [NP_UX_WAND] = {"HP-41 Wand...", "HP-41 Wand", NP_UX_TOOL_SIZABLE},
   [NP_UX_MODULES] = {"HP-41 Modules...", "HP-41 Modules", NP_UX_TOOL_FIXED},
   [NP_UX_ROM_PAGES] = {"HP-41 ROM Page View...", "HP-41 ROM Page View", NP_UX_TOOL_SIZABLE},
   [NP_UX_MODULE_INFO] = {"HP-41 Module Information...", "HP-41 Module Information", NP_UX_TOOL_SIZABLE},

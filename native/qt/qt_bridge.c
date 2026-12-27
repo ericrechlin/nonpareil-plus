@@ -10,6 +10,7 @@
 #include "../paper_render.h"
 #include "../back_diagram.h"
 #include "../hp41_module_browser.h"
+#include "../hp41_wand.h"
 #include "../app.h"
 #include "../face.h"
 #include "../about_text.h"
@@ -589,7 +590,7 @@ size_t npq_model_title(const npq_app *a, char *out, size_t size) {
 _Static_assert(NPQ_CAP_HP41 == NP_CAP_HP41 && NPQ_CAP_CARD == NP_CAP_CARD && NPQ_CAP_PRINTER == NP_CAP_PRINTER &&
                NPQ_CAP_HPIL == NP_CAP_HPIL && NPQ_CAP_INFRARED == NP_CAP_INFRARED &&
                NPQ_CAP_PRINTER82143 == NP_CAP_PRINTER82143 && NPQ_CAP_MEMORY == NP_CAP_MEMORY &&
-               NPQ_CAP_HP41_CARD_READER == NP_CAP_HP41_CARD_READER && NPQ_CAP_PROGRAM_LIBRARY == NP_CAP_PROGRAM_LIBRARY &&
+               NPQ_CAP_HP41_WAND == NP_CAP_HP41_WAND && NPQ_CAP_HP41_CARD_READER == NP_CAP_HP41_CARD_READER && NPQ_CAP_PROGRAM_LIBRARY == NP_CAP_PROGRAM_LIBRARY &&
                NPQ_CAP_PAPER_TEXT == NP_CAP_PAPER_TEXT && NPQ_CAP_NUT_RAM == NP_CAP_NUT_RAM && NPQ_CAP_HP75 == NP_CAP_HP75 && NPQ_CAP_HP75_LARGE_SCREEN == NP_CAP_HP75_LARGE_SCREEN,
                "the bridge's capability numbers are the core's");
 bool npq_hp41_new(npq_app *a, bool remove_modules) { return np_hp41_new(APP(a), remove_modules); }
@@ -773,6 +774,10 @@ const char *npq_card_field(npq_app *a, unsigned field) { return np_card_slot_fie
 bool npq_is_hp65(npq_app *a) { return APP(a)->kml && !strcmp(APP(a)->kml->model, "65"); }
 
 /* ---- the HP-41's memory tools ---- */
+char *npq_wand_tree(npq_app *a, const char *search) { return np_wand_tree(APP(a), search); }
+const char *npq_wand_send(npq_app *a, const char *action, const char *data) {
+  return np_wand_send(APP(a), action, data);
+}
 char *npq_module_text(npq_app *a, bool full) {
   const size_t need = full ? np_module_report(APP(a), NULL, 0) : np_module_pages(APP(a), NULL, 0);
   if (need > 4u * 1024u * 1024u) return NULL;

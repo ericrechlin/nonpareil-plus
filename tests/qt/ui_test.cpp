@@ -3981,6 +3981,51 @@ static void checkTypedTextKept(const QString &root) {
   g_expectSettings = false;
 }
 
+static void checkWand(const QString &root) {
+  npq::MainWindow m(root);
+  m.show();
+  m.openDocument(catalogPath("/41cv/41cv.kml"));
+  run(m.face(), 1);
+  QAction *wand = item(m, "HP-41 Wand...");
+  if (!wand) return;
+  CHECK(!wand->isVisible(), "wand without module");
+  m.showModules();
+  auto *modules = m.modulesWindow();
+  if (!modules) { CHECK(false, "no module window"); return; }
+  const QString path = root + "/modules/WAND.MOD";
+  QString why = modules->load(1, path);
+  CHECK(why.isEmpty() && wand->isVisible(), "wand install: %s", qPrintable(why));
+  if (!wand->isVisible()) return;
+  modules->hide();
+  run(m.face(), 1);
+  ui_startup_key(m.face()->app(), 44);
+  wand->trigger();
+  QApplication::processEvents();
+  auto *window = m.findChild<npq::WandWindow *>();
+  CHECK(window && window->isVisible(), "no HP-41 Wand");
+  if (!window) return;
+  if (const char *shots = std::getenv("NPQ_UI_SHOTS")) window->grab().save(QString("%1/qt-wand.png").arg(shots));
+  auto *entry = window->findChild<QLineEdit *>();
+  auto *tree = window->findChild<QTreeWidget *>();
+  entry->setText("wndd");
+  CHECK(tree->findItems("WNDDTA", Qt::MatchExactly | Qt::MatchRecursive).size() == 1, "missing live WNDDTA");
+  entry->setText("7");
+  const auto rows = tree->findItems("7", Qt::MatchExactly | Qt::MatchRecursive);
+  CHECK(!rows.isEmpty(), "missing 7");
+  if (!rows.isEmpty()) emit tree->itemClicked(rows.first(), 0);
+  run(m.face(), 1);
+  CHECK(display(m.face()).trimmed().startsWith('7'), "scan 7 gave [%s]", qPrintable(display(m.face())));
+  const auto geometry = window->geometry();
+  why = modules->move(1, 2);
+  CHECK(why.isEmpty() && window->isVisible() && window->geometry() == geometry && entry->text() == "7",
+        "wand did not follow module: %s", qPrintable(why));
+  why = modules->remove(2);
+  CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));
+  modules->load(1, path);
+  CHECK(wand->isVisible() && !window->isVisible(), "reinstall reopened the window");
+  modules->remove(1);
+}
+
 // An open Program Memory window follows the program that replaces its own: from the Program Library, a restored state or a card.
 static void checkProgramMemoryFollows(const QString &root) {
   const QString p25 = catalogPath("/25/25.kml"), p35 = catalogPath("/35/35.kml"), p67 = catalogPath("/67/67.kml");
@@ -4375,6 +4420,11 @@ int main(int argc, char **argv) {
   const size_t count = npq_catalog_scan(root.toUtf8().constData());
   CHECK(count > 0, "no calculators under %s", qPrintable(root));
   if (argc > 3 && QString(argv[2]) == "--signal-during-question") return signalDuringQuestion(root, argv[3]);
+  if (argc > 2 && QString(argv[2]) == "--only-wand") {
+    checkWand(root);
+    std::printf(failures ? "FAILED: %d failure(s)\n" : "ok: %d failure(s)\n", failures);
+    return failures ? 1 : 0;
+  }
   if (argc > 2 && QString(argv[2]) == "--only-paper") {
     checkPaperFolder(root);
     checkPaperQuestion(root);
@@ -5193,6 +5243,7 @@ int main(int argc, char **argv) {
       checkResetStays(root);
       checkFirmwareSaves(root);
       checkTypedTextKept(root);
+      checkWand(root);
       checkProgramMemoryFollows(root);
       if (!adaptive.isEmpty()) checkWindowItems(root, fifteen, adaptive, thirty5Path(count));
       if (!adaptive.isEmpty()) checkShape(root, fifteen, adaptive, thirty5Path(count));

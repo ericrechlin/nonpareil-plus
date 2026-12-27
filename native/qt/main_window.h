@@ -94,6 +94,7 @@ public:
   ProgramLibraryWindow *programLibrary() const { return programLibrary_; }
   CardLibraryWindow *cardLibrary() const { return cardLibrary_; }
   void showModules();
+  void showWand();
   ModulesWindow *modulesWindow() const { return modules_; }
   // The printer's paper.
   void showPaper();
@@ -352,6 +353,7 @@ private:
   void rebuildOverlayMenu();
   void openOverlayFile();
   ModulesWindow *modules_ = nullptr;
+  WandWindow *wand_ = nullptr;
   CardLibraryWindow *cardLibrary_ = nullptr;
   CardCatalog *cardCatalog_ = nullptr;
   QAction *rotate_ = nullptr;

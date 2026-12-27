@@ -10,6 +10,7 @@
 #include <QPlainTextEdit>
 #include <QStringList>
 #include <QTreeWidget>
+#include <QTimer>
 #include <QPushButton>
 #include "qt_bridge.h"
 
@@ -40,6 +41,21 @@ private:
 };
 
 class FaceWidget;
+
+class WandWindow : public QDialog {
+  Q_OBJECT
+public:
+  explicit WandWindow(FaceWidget *face, QWidget *parent);
+  void refresh();
+private:
+  void scan(const QString &action, const QString &name);
+  FaceWidget *face_;
+  QLineEdit *entry_;
+  QTreeWidget *tree_;
+  QLabel *status_;
+  QString rows_;
+  QTimer *timer_;
+};
 
 class ModulesWindow : public QDialog {
   Q_OBJECT
