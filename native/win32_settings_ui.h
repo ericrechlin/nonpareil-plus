@@ -403,7 +403,6 @@ static bool files_equal(const char *one,const char *other) {
    content it went on from ("-": none) and whether nothing was done in it. The newest ten stay of those that a save came from:
    by content, not by name, because another window can have saved into the file meanwhile. All others stay. */
 enum { SAVED_FILES = 5, AUTOSAVE_FILES = 10, OWN_FILES = 64 };
-typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;long long time;int same;} own_file;
 static bool own_time(HANDLE file,own_file *e) {
   BY_HANDLE_FILE_INFORMATION d;
   if(!GetFileInformationByHandle(file,&d)||(d.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)))return false;
@@ -445,14 +444,22 @@ static bool own_is_users(const char *model,const char *path) {
   else same=result!=ERROR_FILE_NOT_FOUND;   /* not known: the file stays */
   RegCloseKey(key);return same;
 }
+static bool own_same(const own_file *a,const own_file *b) { return a->size==b->size&&a->time==b->time&&!strcmp(a->hash,b->hash); }
 static void own_delete(const char *folder,const char *model,const own_file *e) {
   char path[4400];own_file now;
   if(snprintf(path,sizeof path,"%s\\%s",folder,e->name)>=(int)sizeof path||own_is_users(model,path))return;
   HANDLE file=own_open(path,&now,true);
   if(file==INVALID_HANDLE_VALUE)return;
   FILE_DISPOSITION_INFO gone={TRUE};
-  if(now.size==e->size&&now.time==e->time&&!strcmp(now.hash,e->hash))SetFileInformationByHandle(file,FileDispositionInfo,&gone,sizeof gone);
+  if(own_same(&now,e))SetFileInformationByHandle(file,FileDispositionInfo,&gone,sizeof gone);
   CloseHandle(file);
+}
+/* A copy made in this action, which then failed: gone only when it is still as it was looked at right after it was made. */
+static void own_drop(const char *model,const char *path,const own_file *made) {
+  char folder[4400];const char *slash=strrchr(path,'\\');
+  if(!slash||!*made->name||strcmp(slash+1,made->name)||
+     snprintf(folder,sizeof folder,"%.*s",(int)(slash-path),path)>=(int)sizeof folder)return;
+  own_delete(folder,model,made);
 }
 /* MODEL-saved-DIGITS-DIGITS.nst */
 static bool own_saved_name(const char *model,const char *name) {
@@ -547,7 +554,7 @@ static void autosave_resumed(const char *state,const char *copy) {
 }
 /* The copies of what state files replaced. The file just opened may be one of them: it is not counted, and stays. */
 static bool settings_same_file(HANDLE selected,const char *path);
-static void replaced_prune(const char *model,HANDLE opened,const char *made) {
+static void replaced_prune(const char *model,HANDLE opened,const own_file *made) {
   static own_file rows[OWN_FILES],gone[OWN_FILES];
   own_file now={0};int count,drop=0,held=0;
   char directory[4096],folder[4200],file[4300],path[4400];
@@ -555,10 +562,10 @@ static void replaced_prune(const char *model,HANDLE opened,const char *made) {
      snprintf(folder,sizeof folder,"%s\\Autosave",directory)>=(int)sizeof folder||
      snprintf(file,sizeof file,"%s\\%s-saved.list",folder,model)>=(int)sizeof file||
      (count=own_read(file,model,false,rows))<0)return;
-  if(*made&&own_look(made,&now)&&own_saved_name(model,now.name))count=own_add(rows,count,&now);
+  if(own_saved_name(model,made->name))count=own_add(rows,count,made);
   for(int i=count;i-->0;) {
     snprintf(path,sizeof path,"%s\\%s",folder,rows[i].name);
-    if(!own_look(path,&now)||now.size!=rows[i].size||now.time!=rows[i].time||strcmp(now.hash,rows[i].hash)) {
+    if(!own_look(path,&now)||!own_same(&now,&rows[i])) {
       if(!settings_same_file(opened,path))count=own_take(rows,count,i);   /* gone, or the user's now */
       continue;
     }
@@ -570,11 +577,20 @@ static void replaced_prune(const char *model,HANDLE opened,const char *made) {
 }
 /* Every write of the session's autosave. When the earlier file cannot be renamed nothing is written, and when the save
    fails it gets its name back. Nothing is written either as long as nothing was done with the new calculator. */
+static own_file session_file;   /* the session's file as it was written, or as its content was taken over */
+static void autosave_own(void) {
+  char path[4096];
+  memset(&session_file,0,sizeof session_file);
+  if(autosave_path(path,sizeof path))own_look(path,&session_file);
+}
 static bool autosave_write(const char *path,bool automatic) {
   char kept[4200]="";bool noted=true;
   autosave_touched|=np_changed(app);
+  /* Another window, or the user, can have saved into the session's file since it was written here. */
+  own_file there={0};
+  bool other=autosave_not_own||!own_look(path,&there)||strcmp(there.name,session_file.name)||!own_same(&there,&session_file);
   if(GetFileAttributesA(path)==INVALID_FILE_ATTRIBUTES&&np_blank(app))return true;
-  if(autosave_not_own&&GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES) {
+  if(other&&GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES) {
     if(!np_used(app))return true;
     autosave_newest(kept,sizeof kept,"kept");
     if(*kept&&files_equal(path,kept))*kept=0;
@@ -592,6 +608,7 @@ static bool autosave_write(const char *path,bool automatic) {
     return false;
   }
   autosave_not_own=false;
+  memset(&session_file,0,sizeof session_file);own_look(path,&session_file);
   if(!companion)autosave_listed(path);
   return true;
 }
@@ -614,7 +631,7 @@ static void autosave_tell_kept(HWND w) {
   }
   RegCloseKey(key);
   if(!*models)return;
-  snprintf(text,sizeof text,"A new %s was started. What was saved before was not replaced, it is kept in:\n%s\n\n"
+  snprintf(text,sizeof text,"%s: what was saved before, or by something else, was not replaced. It is kept in:\n%s\n\n"
            "File > Open State opens it: the files with \"-kept-\" and the time in their names.",models,folder);
   MessageBoxA(w,text,"Saved Calculator Kept",MB_OK|MB_ICONINFORMATION);
 }
@@ -682,7 +699,7 @@ static bool replaced_name(const char *model,char *copy,size_t size) {
    the newest five of each calculator. An earlier session's autosave has a name of its own and stays anyway. The name does not
    begin as an autosave's (np_autosave_for_model), so it is never resumed by itself. copy is empty when there is nothing
    to keep, or when the file being opened is that autosave. */
-static bool replaced_keep(const char *model,HANDLE opening,char *copy,size_t size) {
+static bool replaced_keep(const char *model,HANDLE opening,char *copy,size_t size,own_file *made) {
   char directory[4096],own[2][4200],held[4200]="";FILETIME when={0};
   *copy=0;
   if(!autosave_identity[0]||!settings_directory("LOCALAPPDATA",directory,sizeof directory))return true;
@@ -696,13 +713,13 @@ static bool replaced_keep(const char *model,HANDLE opening,char *copy,size_t siz
     autosave_newest(last,sizeof last,"saved");
     if(*last&&files_equal(held,last))return true;
   }
-  if(replaced_name(model,copy,size)&&CopyFileA(held,copy,TRUE))return true;
+  if(replaced_name(model,copy,size)&&CopyFileA(held,copy,TRUE)){own_look(copy,made);return true;}
   *copy=0;return false;
 }
 /* The same of the calculator in front as it is now, for what is in no file yet. */
-static bool front_keep(char *copy,size_t size) {
+static bool front_keep(char *copy,size_t size,own_file *made) {
   if(app->pressed==NP_NO_KEY&&!app->card_busy&&replaced_name(app->kml->model,copy,size)) {
-    if(GetFileAttributesA(copy)==INVALID_FILE_ATTRIBUTES&&np_state_save(app,copy))return true;
+    if(GetFileAttributesA(copy)==INVALID_FILE_ATTRIBUTES&&np_state_save(app,copy)){own_look(copy,made);return true;}
   }
   *copy=0;return false;
 }
@@ -724,9 +741,10 @@ static bool state_restore_from(HWND w,const char *selected_path) {
       }
       checkpoint=reserve!=INVALID_HANDLE_VALUE;
       if(checkpoint) {
-        CloseHandle(reserve);
+        own_file empty={0};
+        CloseHandle(reserve);own_look(alternate,&empty);
         checkpoint=app&&app->pressed==NP_NO_KEY&&!app->card_busy&&np_state_save(app,alternate);
-        if(!checkpoint)DeleteFileA(alternate); /* Only our newly reserved file. */
+        if(!checkpoint&&app)own_drop(app->kml->model,alternate,&empty); /* Only our newly reserved file. */
         aside=checkpoint;
       }
       if(!checkpoint)MessageBoxA(w,"Cannot save the outgoing calculator to a separate recovery snapshot. Restore was cancelled; the selected recovery file is unchanged.","Restore state",MB_OK|MB_ICONERROR);
@@ -735,11 +753,11 @@ static bool state_restore_from(HWND w,const char *selected_path) {
   if(!checkpoint||(!aside&&!changes_may_go(w,false))){CloseHandle(selected);return false;}
   changes_settled=true;
   bool ok=false;
-  char replaced[4400]="";
+  char replaced[4400]="";own_file made={0};
   const np_known_calculator *of=state_calculator(selected_path);
   /* A new calculator no one has used holds nothing, and an earlier one's autosave is put aside by the next save. */
   if(app&&np_used(app)&&!aside&&(!of||!strcmp(of->id,app->kml->model))&&
-     !(np_changed(app)?front_keep(replaced,sizeof replaced):replaced_keep(app->kml->model,selected,replaced,sizeof replaced))) {
+     !(np_changed(app)?front_keep(replaced,sizeof replaced,&made):replaced_keep(app->kml->model,selected,replaced,sizeof replaced,&made))) {
     CloseHandle(selected);
     MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Restore was cancelled.",
                 "Restore state",MB_OK|MB_ICONERROR);
@@ -747,25 +765,26 @@ static bool state_restore_from(HWND w,const char *selected_path) {
   }
   if(app){np_release(app);ok=np_state_restore(app,selected_path);if(ok){autosave_from[0]=0;np_set_saved(app);}}
   char own[4096];
-  if(ok&&autosave_path(own,sizeof own)&&settings_same_file(selected,own))autosave_not_own=false;
-  if(ok)replaced_prune(app->kml->model,selected,replaced);
-  else if(*replaced)DeleteFileA(replaced);   /* made a moment ago, above */
+  if(ok&&autosave_path(own,sizeof own)&&settings_same_file(selected,own)){autosave_not_own=false;autosave_own();}
+  if(ok)replaced_prune(app->kml->model,selected,&made);
+  else if(*replaced)own_drop(app->kml->model,replaced,&made);
   if(!ok) {
     char why[1024]="";
     if(app)snprintf(why,sizeof why,"%s",np_state_notice());
     const np_known_calculator *item=state_calculator(selected_path);
     if(item&&(!app||strcmp(item->id,app->kml->model))) {
       char model[64],copy[4400];
+      memset(&made,0,sizeof made);
       snprintf(model,sizeof model,"%s",item->id);
-      if(!replaced_keep(model,selected,copy,sizeof copy)) {
+      if(!replaced_keep(model,selected,copy,sizeof copy,&made)) {
         CloseHandle(selected);
         MessageBoxA(w,"Cannot keep the state this calculator held before. Check the autosave folder and free space. Restore was cancelled.",
                     "Restore state",MB_OK|MB_ICONERROR);
         return false;
       }
       ok=load_state(w,item->path,selected_path);
-      if(ok)replaced_prune(model,selected,copy);
-      else if(*copy)DeleteFileA(copy);
+      if(ok)replaced_prune(model,selected,&made);
+      else if(*copy)own_drop(model,copy,&made);
       CloseHandle(selected);
       return ok;
     }
@@ -783,19 +802,19 @@ static bool settings_restore_state(HWND w,const char *selected_path) {
 }
 /* A DM41 dump replaces the memory of the HP-41 in front, which is kept first. One that cannot be read changes nothing. */
 static bool dump_import(HWND w,const char *path) {
-  char kept[4400]="";
-  if(np_used(app)&&!front_keep(kept,sizeof kept)) {
+  char kept[4400]="";own_file made={0};
+  if(np_used(app)&&!front_keep(kept,sizeof kept,&made)) {
     MessageBoxA(w,"Cannot keep what this calculator holds now. Release any held key, and check the autosave folder and free space. Nothing was imported.",
                 "DM41 import",MB_OK|MB_ICONERROR);
     return false;
   }
   if(!np_hp41_import_dump(app,path)) {
-    if(*kept)DeleteFileA(kept);
+    if(*kept)own_drop(app->kml->model,kept,&made);
     MessageBoxA(w,"Cannot import dump. Select the matching HP-41 memory configuration and a valid DM41 file.","DM41 import",MB_ICONERROR);
     return false;
   }
   autosave_from[0]=0;
-  if(*kept)replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,kept);
+  if(*kept)replaced_prune(app->kml->model,INVALID_HANDLE_VALUE,&made);
   return true;
 }
 /* Choose Calculator resumes a model's latest saved state.

@@ -113,7 +113,10 @@ static char kept_message[5000];
 static void closing_timer(HWND w);
 static int closing_note_seen;
 static int startup_notices;
+/* What happens while a message is up. */
+static void (*message_open)(void);
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
+  if (message_open) message_open();
   if ((!strcmp(scenario, "startup-error") || !strcmp(scenario, "startup-off")) && !strcmp(title, "Command line")) {
     printf("%s: %s\n", title, text);
     startup_notices++;
@@ -992,6 +995,13 @@ static int state_copies(char *newest) {
   FindClose(find);
   return count;
 }
+/* While the message is up, the user saves another state over the newest copy. */
+static char swapped_copy[4400], swapped_from[4096];
+static void swap_copy(void) {
+  if (*swapped_copy) return;
+  state_copies(swapped_copy);
+  require(*swapped_copy && CopyFileA(swapped_from, swapped_copy, FALSE), "another state over the copy");
+}
 static int state_replaced(HWND w) {
   char folder[MAX_PATH], path[4096], bad[4096], newest[4400], why[256], latest[4096];
   FILETIME when = {0};
@@ -1076,6 +1086,28 @@ static int state_replaced(HWND w) {
   printf("a copy the user saved over: %s\n", same ? "stays" : "GONE: WRONG");
   printf("a damaged list: %d copies, before it %d%s\n", count, most, count == most + 1 ? "" : ": WRONG");
   failures += !same + (count != most + 1);
+  /* An opening that fails with a message: the copy made for it goes, but not what the user puts there meanwhile. */
+  strcpy(swapped_from,path);
+  strcpy(before,newest);
+  message_open = swap_copy;
+  opened = settings_restore_state(w,bad);
+  message_open = NULL;
+  same = !opened && strcmp(before,swapped_copy) && files_equal(swapped_copy,path);
+  printf("a file put in the copy's place while a message is up: %s\n", same ? "stays" : "GONE: WRONG");
+  failures += !same;
+  /* The same with the session's own file between two automatic saves. */
+  char session[4096], aside[4400];
+  window_settings.flags = (window_settings.flags & ~NP_WS_KNOWN_FRESH) | NP_WS_KNOWN_RESUME;
+  recent_pick(w,"25-adaptive");
+  np_register_set(app,'R',"R0","41.5",why,sizeof why) || np_register_set(app,'R',"0","41.5",why,sizeof why);
+  np_set_changed(app,true);
+  require(autosave_save(w,true) && autosave_path(session,sizeof session) && CopyFileA(path,session,FALSE), "the user's state over the session's file");
+  np_set_changed(app,true);
+  require(autosave_save(w,true), "the next save");
+  autosave_newest(aside,sizeof aside,"kept");
+  same = *aside && files_equal(aside,path) && !files_equal(session,path);
+  printf("a state put in the place of the session's file: %s\n", same ? "kept beside it" : "WRITTEN OVER: WRONG");
+  failures += !same;
   same = files_equal(mine,path);
   printf("the user's file: %s\n", same ? "as it was" : "GONE or changed: WRONG");
   return failures + !same;
@@ -2520,6 +2552,7 @@ static int autosave_files(HWND w) {
   require(autosave_path(other, sizeof other) && autosave_save(w, true), "the first window's file");
   np_set_saved(app);
   char first_name[96], first_from[65], second_from[65];
+  own_file first_last = session_file;
   strcpy(first_name, autosave_identity);
   strcpy(first_from, autosave_from);
   require(load(w, "build/all-calculators/35-adaptive/35.kml"), "the HP-35");
@@ -2534,6 +2567,7 @@ static int autosave_files(HWND w) {
   app = first;
   strcpy(autosave_identity, first_name);
   strcpy(autosave_from, first_from);
+  session_file = first_last;
   set_25(72);
   Sleep(20);
   require(autosave_write(other, false), "the first window saves and closes");
