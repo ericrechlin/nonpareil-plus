@@ -858,7 +858,7 @@ function manifestEntry(id) {
 const FIRMWARE_NCDS = {'21': ['21-lp'], '22': ['22-lp'], '25': ['25-lp'], '25c': ['25c-lp'],
   '27': ['27-lp'], '29c': ['29c-lp'], '31e': ['31e-lp'], '32e': ['32e-lp'], '33e': ['33e-lp'], '33c': ['33c-lp'],
   '34c': ['34c-lp'], '37e': ['37e-lp'], '38e': ['38e-lp'], '38c': ['38c-lp'], '01': ['01-patent'], '12c': ['12c-improved'], '15c': ['15c-ce', '15c-192'], '16c': ['16c-extended', '16c-plus'],
-  '35': ['35-early'], '45': ['45-early']};
+  '35': ['35-early'], '45': ['45-early'], '80': ['80-regular']};
 const DEFAULT_MODEL = '15c';
 
 // Keep bookmark normalization in sync with Emu Web.

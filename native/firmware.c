@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 /* Each model's firmware, the model's own first, with the label the user
    sees. Labels from the Q2 (0.16) as root worded them; the 01's follow
@@ -40,6 +41,8 @@ static const struct {
    {"35-early", "35 (early microcode)"}},
   {{"45", "45 (later microcode)"},
    {"45-early", "45 (early microcode)"}},
+  {{"80", "80 (patent version)"},
+   {"80-regular", "80 (Teenix's regular version)"}},
 };
 enum { FAMILIES = sizeof firmware / sizeof firmware[0], PER = 4 };
 
@@ -56,10 +59,167 @@ static void stem(const char *path, char *name, size_t size) {
   if (dot && !strcmp(dot, ".ncd"))
     *dot = 0;
 }
-/* path = the open NCD's folder + name + ".ncd". */
+static bool beside(const char *source, const char *name, char *path, size_t size) {
+  size_t dir = (size_t)(base_of(source) - source);
+  int n = snprintf(path, size, "%.*s%s.ncd", (int)dir, source, name);
+  return n > 0 && (size_t)n < size;
+}
+
+/* The built-ins have permanent names and labels. Keep a snapshot of extra
+   names per open calculator so a menu click always identifies the same file,
+   even when someone adds or removes a file while the menu is open. */
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__) && !defined(NP_LITE_CORE)
+#define DESKTOP_FIRMWARE 1
+#include "proc_capricorn.h"
+#include <dirent.h>
+#include <sys/stat.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+typedef char extra_name[64];
+struct np_firmware_files {
+  char *original, *skin;
+  extra_name *names;
+  int count, capacity;
+};
+
+void np_firmware_skin(np_app *a, const char *kml) {
+  struct np_firmware_files *files = a->firmware_files;
+  if (!files) {
+    files = calloc(1, sizeof *files);
+    if (!files) return;
+    files->original = strdup(a->ncd);
+    if (!files->original) { free(files); return; }
+    a->firmware_files = files;
+  }
+  /* Search both the calculator and the selected face, once each. */
+  free(files->skin);
+  files->skin = NULL;
+  size_t prefix = (size_t)(base_of(kml) - kml);
+  if (prefix != (size_t)(base_of(files->original) - files->original) ||
+      strncmp(kml, files->original, prefix))
+    files->skin = strdup(kml);
+}
+void np_firmware_free(np_app *a) {
+  struct np_firmware_files *files = a->firmware_files;
+  if (!files) return;
+  free(files->names);
+  free(files->original);
+  free(files->skin);
+  free(files);
+}
+
+static bool own_name(const char *model, const char *name) {
+  const char *allowed = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  size_t n = strlen(model);
+  if (!n || n > 22 || strspn(model, allowed) != n ||
+      strncmp(name, model, n) || name[n] != '-') return false;
+  const char *suffix = name + n + 1;
+  size_t length = strspn(suffix, allowed);
+  if (!length || length > 40 || suffix[length]) return false;
+  for (int f = 0; f < FAMILIES; f++)
+    for (int i = 0; i < PER && firmware[f][i].name; i++)
+      if (!strcasecmp(name, firmware[f][i].name)) return false;
+  return true;
+}
+static bool regular_file(const char *path) {
+#ifdef _WIN32
+  DWORD attributes = GetFileAttributesA(path);
+  return attributes != INVALID_FILE_ATTRIBUTES &&
+         !(attributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DEVICE));
+#else
+  struct stat info;
+  return !lstat(path, &info) && S_ISREG(info.st_mode);
+#endif
+}
+static bool own_path(np_app *a, const char *name, char *path, size_t size) {
+  struct np_firmware_files *files = a->firmware_files;
+  if (!files || !own_name(a->kml->model, name)) return false;
+  if (beside(files->original, name, path, size) && regular_file(path)) return true;
+  return files->skin && beside(files->skin, name, path, size) && regular_file(path);
+}
+static int by_name(const void *a, const void *b) {
+  return strcmp(a, b);
+}
+static void scan_folder(np_app *a, const char *source) {
+  char path[sizeof a->ncd];
+  size_t dirlen = (size_t)(base_of(source) - source);
+  snprintf(path, sizeof path, "%.*s", (int)dirlen, source);
+  DIR *dir = opendir(dirlen ? path : ".");
+  if (!dir) return;
+  struct np_firmware_files *files = a->firmware_files;
+  struct dirent *entry;
+  while ((entry = readdir(dir))) {
+    size_t len = strlen(entry->d_name);
+    if (len <= 4 || len - 4 >= sizeof(extra_name) || strcmp(entry->d_name + len - 4, ".ncd")) continue;
+    extra_name name;
+    memcpy(name, entry->d_name, len - 4);
+    name[len - 4] = 0;
+    if (!own_name(a->kml->model, name) || !beside(source, name, path, sizeof path) || !regular_file(path)) continue;
+    if (files->count == files->capacity) {
+      if (files->capacity > INT_MAX / 2) break;
+      int capacity = files->capacity ? files->capacity * 2 : 8;
+      if ((size_t)capacity > SIZE_MAX / sizeof(extra_name)) break;
+      extra_name *more = realloc(files->names, (size_t)capacity * sizeof(extra_name));
+      if (!more) break;
+      files->capacity = capacity;
+      files->names = more;
+    }
+    strcpy(files->names[files->count++], name);
+  }
+  closedir(dir);
+}
+static int scan(np_app *a) {
+  struct np_firmware_files *files = a ? a->firmware_files : NULL;
+  if (!files) return 0;
+  files->count = 0;
+  scan_folder(a, files->original);
+  if (files->skin) scan_folder(a, files->skin);
+  if (files->count > 1) {
+    qsort(files->names, files->count, sizeof(extra_name), by_name);
+    int n = 1;
+    for (int i = 1; i < files->count; i++)
+      if (strcmp(files->names[i], files->names[n-1])) {
+        if (i != n) strcpy(files->names[n], files->names[i]);
+        n++;
+      }
+    files->count = n;
+  }
+  return files->count;
+}
+
+/* Validate the very simulator that would replace the old one. The NCD
+   reader has already checked the file size, XML, chips and ROM bounds. */
+bool np_firmware_compatible(np_app *a, sim_t *next) {
+  if (!a->firmware_files || !own_name(a->kml->model, np_firmware_current(a))) return true;
+  calcdef_t *live = sim_get_calcdef(a->sim), *candidate = sim_get_calcdef(next);
+  if (calcdef_get_arch(candidate) != calcdef_get_arch(live) ||
+      calcdef_get_platform(candidate) != calcdef_get_platform(live)) return false;
+  const char *model = calcdef_get_model_name(candidate);
+  if (!strcasecmp(model, a->kml->model))
+    return !np_is_hp75(a) || capricorn_ensure_roms(next, a->firmware_files->original);
+  /* A copy of 35-early, for example, still says 35-early in its XML. */
+  for (int f = 0; f < FAMILIES; f++)
+    if (!strcmp(a->kml->model, firmware[f][0].name))
+      for (int i = 1; i < PER && firmware[f][i].name; i++)
+        if (!strcasecmp(model, firmware[f][i].name)) return true;
+  return false;
+}
+#else
+void np_firmware_skin(np_app *a, const char *kml) { (void)a; (void)kml; }
+void np_firmware_free(np_app *a) { (void)a; }
+bool np_firmware_compatible(np_app *a, sim_t *next) { (void)a; (void)next; return true; }
+#endif
+
+static const char *original(np_app *a) {
+#ifdef DESKTOP_FIRMWARE
+  if (a->firmware_files) return a->firmware_files->original;
+#endif
+  return a->ncd;
+}
 static bool sibling(np_app *a, const char *name, char *path, size_t size) {
-  size_t dir = (size_t)(base_of(a->ncd) - a->ncd);
-  return snprintf(path, size, "%.*s%s.ncd", (int)dir, a->ncd, name) < (int)size;
+  return beside(original(a), name, path, size);
 }
 static bool present(const char *path) {
   FILE *f = fopen(path, "rb");
@@ -69,7 +229,7 @@ static bool present(const char *path) {
 }
 static int family(np_app *a) {
   char name[256];
-  stem(a->ncd, name, sizeof name);
+  stem(original(a), name, sizeof name);
   for (int f = 0; f < FAMILIES; f++)
     for (int i = 0; i < PER && firmware[f][i].name; i++)
       if (!strcmp(firmware[f][i].name, name))
@@ -78,8 +238,9 @@ static int family(np_app *a) {
 }
 void np_firmware_default_for_skin(np_app *a) {
   const char *rom = a->kml->rom_fn;
-  if (!rom) return;
   const char *model = a->kml->model;
+  if (!rom && !strcmp(model, "80")) rom = NP_HP80_DEFAULT ".ncd";
+  if (!rom) return;
   for (int f = 0; f < FAMILIES; f++) {
     if (strcmp(firmware[f][0].name, model)) continue;
     for (int i = 0; i < PER && firmware[f][i].name; i++) {
@@ -108,16 +269,29 @@ static int offered(np_app *a, int out[PER]) {
   return n;
 }
 int np_firmware_count(np_app *a) {
-  int list[PER];
-  return offered(a, list);
+  int list[PER], n = offered(a, list);
+#ifdef DESKTOP_FIRMWARE
+  int extra = scan(a);
+  if (extra) return (n ? n : 1) + extra;
+#endif
+  return n;
 }
 const char *np_firmware_name(np_app *a, int i) {
   int list[PER], n = offered(a, list);
-  return i >= 0 && i < n ? firmware[family(a)][list[i]].name : NULL;
+  if (i < 0) return NULL;
+  if (i < n) return firmware[family(a)][list[i]].name;
+#ifdef DESKTOP_FIRMWARE
+  struct np_firmware_files *files = a ? a->firmware_files : NULL;
+  if (files && files->count) {
+    if (!n && !i) return a->kml->model;
+    i -= n ? n : 1;
+    if (i < files->count) return files->names[i];
+  }
+#endif
+  return NULL;
 }
 const char *np_firmware_label(np_app *a, int i) {
-  int list[PER], n = offered(a, list);
-  return i >= 0 && i < n ? firmware[family(a)][list[i]].label : NULL;
+  return np_firmware_label_of(np_firmware_name(a, i));
 }
 const char *np_firmware_label_of(const char *name) {
   for (int f = 0; name && f < FAMILIES; f++)
@@ -141,14 +315,22 @@ static bool cold_start(sim_t *sim, void *ref) {
       sim_set_switch(sim, i, a->kml->kswitch[i]->default_position);
   return true;
 }
-bool np_firmware_select(np_app *a, const char *name) {
-  int list[PER], n = offered(a, list), f = a ? family(a) : -1;
-  bool known = false;
+static bool resolve(np_app *a, const char *name, char *path, size_t size) {
+  int list[PER], n = offered(a, list), f = family(a);
   for (int i = 0; i < n; i++)
-    known |= name && !strcmp(firmware[f][list[i]].name, name);
+    if (!strcmp(firmware[f][list[i]].name, name))
+      return sibling(a, name, path, size);
+#ifdef DESKTOP_FIRMWARE
+  if (f < 0 && !strcmp(name, a->kml->model))
+    return snprintf(path, size, "%s", original(a)) < (int)size && present(path);
+  return own_path(a, name, path, size);
+#else
+  return false;
+#endif
+}
+bool np_firmware_select(np_app *a, const char *name) {
   char path[4096], old[sizeof a->ncd];
-  if (!known || !sibling(a, name, path, sizeof path) || strlen(path) >= sizeof a->ncd)
-    return false;
+  if (!a || !name || !resolve(a, name, path, sizeof path)) return false;
   strcpy(old, a->ncd);
   strcpy(a->ncd, path);
   if (np_reconfigure(a, cold_start, a))
@@ -187,25 +369,31 @@ bool np_firmware_named_by_state(const char *state_path, char *named, size_t size
   return *named != 0;
 }
 
-bool np_firmware_of_state(np_app *a, const char *state_path, char *path, size_t size) {
-  int f_ = a ? family(a) : -1;
+int np_firmware_of_state(np_app *a, const char *state_path, char *path, size_t size) {
   char named[256];
-  if (f_ < 0 || !np_firmware_named_by_state(state_path, named, sizeof named))
-    return false;
-  if (!strcmp(named, np_firmware_current(a))) return false;
-  int list[PER], count = offered(a, list);
-  for (int i = 0; i < count; i++)
-    if (!strcmp(firmware[f_][list[i]].name, named))
-      return sibling(a, named, path, size);
-  return false;
+  if (!a || !np_firmware_named_by_state(state_path, named, sizeof named)) return 0;
+#ifdef DESKTOP_FIRMWARE
+  if (own_name(a->kml->model, named)) {
+    if (own_path(a, named, path, size)) return strcmp(path, a->ncd) != 0;
+    char message[384];
+    snprintf(message, sizeof message, "This state needs %s.ncd. Put the file back in the calculator folder and try again.", named);
+    np_state_notice_set(message);
+    return -1;
+  }
+#endif
+  if (!strcmp(named, np_firmware_current(a))) return 0;
+  return resolve(a, named, path, size);
 }
 
 const char *np_firmware_listing_model(np_app *a) {
   if (!a || !a->kml)
     return "";
-  const char *running = np_firmware_current(a), *face = np_active_model(a);
-  if ((!strcmp(running, "15c-192") && !strcmp(face, "15c")) ||
-      (!strcmp(running, "16c-extended") && !strcmp(face, "16c")))
-    return running;
+  const char *face = np_active_model(a);
+  if (!a->sim) return face;
+  /* A file name identifies a saved calculator. Only the loaded definition
+     tells us which program listings and memory limits apply to a copy. */
+  const char *model = calcdef_get_model_name(sim_get_calcdef(a->sim));
+  if (!strcmp(face, "15c") && !strcasecmp(model, "15c-192")) return "15c-192";
+  if (!strcmp(face, "16c") && !strcasecmp(model, "16c-extended")) return "16c-extended";
   return face;
 }

@@ -7,6 +7,7 @@
 #include "flag_info.h"
 #include "dm_font.h"
 #include "keymap.h"
+#include "lite_features.h"
 #include "lp_board.h"
 #include "memory_edit.h"
 #include "mode_switch.h"
@@ -1207,6 +1208,27 @@ static void hp01_memory(uint64_t m, char out[40]) {
   snprintf(p, 24, "%.23s", body);
 }
 
+/* Cricket stores packed decimal HHMMSS in the low six digits of CL and AL.
+   SW has two more digits for hundredths. These registers keep ticking even
+   when the display is off. As with M, only the watch keys can change them. */
+static void hp01_registers(listing *l) {
+  char text[40];
+  section(l, 'R', "Registers");
+  hp01_memory(cpu(l, "m"), text);
+  row(l, "M", text);
+  unsigned sw = (unsigned)cpu(l, "sw");
+  snprintf(text, sizeof text, "%02x:%02x:%02x.%02x",
+           sw >> 24, sw >> 16 & 255, sw >> 8 & 255, sw & 255);
+  row(l, "Stopwatch", text);
+  unsigned al = (unsigned)cpu(l, "al");
+  snprintf(text, sizeof text, "%02x:%02x:%02x (%s)",
+           al >> 16 & 255, al >> 8 & 255, al & 255, cpu(l, "alarm_active") ? "on" : "off");
+  row(l, "Alarm", text);
+  unsigned cl = (unsigned)cpu(l, "cl");
+  snprintf(text, sizeof text, "%02x:%02x:%02x", cl >> 16 & 255, cl >> 8 & 255, cl & 255);
+  row(l, "Clock", text);
+}
+
 /* What the Panamatik board adds to the calculator in use (Woodstock and Spice LP
  * manuals). With the "Data interchange" ("Keep registers") flag on, RAM words 0
  * to 7 stay when the board switches calculators: name what this one keeps there.
@@ -1294,26 +1316,16 @@ static char *report(np_app *app, bool fields, listing *capture) {
     row(&l, "Auto decimal", ((ram(&l, 2) >> 52) & 15) ? "ON" : "OFF");
     return finish(&l, capture);
   }
-  if (l.platform == PLATFORM_CRICKET || l.platform == PLATFORM_KISS) {
+  if (NP_ONLY_HP01 || l.platform == PLATFORM_CRICKET || l.platform == PLATFORM_KISS) {
     row(&l, "Display", screen);
-    if (model(&l, "01")) {
-      /* The HP-01's memory (the shifted M key stores, M recalls): the CPU's M
-         register holds a sign nibble, eight mantissa digits and a three digit
-         exponent, nines for a negative one. Shown only; Set writes the
-         other calculators' 14-digit format. */
-      char text[40];
-      hp01_memory(cpu(&l, "m"), text);
-      l.kind = 'R';
-      if (!fields)
-        row(&l, "Memory", NULL);
-      row(&l, "M", text);
-      l.kind = 'S';
-    }
     if (fields) {
       l.kind = 'N';
       row(&l, "", "This calculator has no RPN stack.");
     } else
       row(&l, "This calculator has no RPN stack.", NULL);
+    /* Android reads everything after the first R as a register. */
+    if (NP_HAS_HP01 && model(&l, "01"))
+      hp01_registers(&l);
     return finish(&l, capture);
   }
   l.at_step = sim_program_at_step(app->sim);

@@ -511,6 +511,7 @@ static np_app *open_app(const char *path, const char *rom, bool bitmap_graphics)
     np_close(a);
     return NULL;
   }
+  np_firmware_skin(a, path);
   if (np_is_hp75(a))
     a->hp75_hpil = hp75_default_hpil;
   np_peripherals_bind(a);
@@ -640,7 +641,7 @@ bool np_reconfigure(np_app *a, bool (*load)(sim_t *, void *), void *ref) {
   memcpy(display, a->display, sizeof display);
   sim_t *next = sim_init(a->ncd, update, a);
   crc_card_side_t *restored_card = NULL;
-  if (!next || !hp25c_definition_matches(a, next) || !load(next, ref) ||
+  if (!next || !np_firmware_compatible(a, next) || !hp25c_definition_matches(a, next) || !load(next, ref) ||
       !crc_claim_restored_card(next, &restored_card)) {
     if (next)
       sim_quit(next);
@@ -779,8 +780,9 @@ bool np_state_restore_copy(np_app *a, const char *path, const char *original) {
   state_source source = {.path = path, .original = original, .model = a->kml->model};
   np_state_notice_set(NULL);
   char other[sizeof a->ncd], old[sizeof a->ncd];
-  bool change_firmware = a && np_firmware_of_state(a, path, other, sizeof other) &&
-                         strlen(other) < sizeof a->ncd;
+  int requested = np_firmware_of_state(a, path, other, sizeof other);
+  if (requested < 0) return false;
+  bool change_firmware = requested > 0;
   if (change_firmware) {
     strcpy(old, a->ncd);
     strcpy(a->ncd, other);
@@ -815,8 +817,15 @@ bool np_state_restore_copy(np_app *a, const char *path, const char *original) {
     xmlFreeNode(a->listing_notes);
     a->listing_notes = source.notes;
     source.notes = NULL;
-  } else if (change_firmware)
+  } else if (change_firmware) {
+    if (!*np_state_notice()) {
+      char message[384];
+      snprintf(message, sizeof message, "Could not restore the state with %s.ncd. Check the firmware and state files.",
+               np_firmware_current(a));
+      np_state_notice_set(message);
+    }
     strcpy(a->ncd, old);
+  }
   free(source.media);
   free(source.overlay_id);
   free(source.overlay_text);
@@ -1495,6 +1504,7 @@ void np_close(np_app *a) {
   if (!a)
     return;
   np_card_band_cache_free(a);
+  np_firmware_free(a);
   free(a->saved_registers);
   xmlFreeNode(a->listing_notes);
   np_trace_dispose(a);

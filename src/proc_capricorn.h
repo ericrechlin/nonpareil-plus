@@ -163,6 +163,7 @@ bool capricorn_port_set(struct sim_t *sim, int port, const char *file,
                         char *why, size_t size);
 /* The folder the ROMs came from (the bundled plug-in ROMs are there too). */
 const char *capricorn_rom_dir(struct sim_t *sim);
+bool capricorn_ensure_roms(struct sim_t *sim, const char *original_ncd);
 /* The 8 KB memory module (HP 82700A), and putting it in or taking it out
    while the HP-75 is off (hp75_set_ram_module). */
 bool capricorn_ram_module(struct sim_t *sim);
