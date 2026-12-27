@@ -985,6 +985,24 @@ function sessionValue(state, packs = false) {
 }
 
 /* BEGIN FLOATING: shared with Lite pages */
+// A browser may also report :focus-visible on returning to a tab or window.
+function showTabFocus(face) {
+  const body = document.body;
+  let tab = false;
+  const clear = () => { tab = false; face.classList.remove("tab-focus"); };
+  body.addEventListener("keydown", e => {
+    clear();
+    tab = e.isTrusted && e.key === "Tab" && !e.altKey && !e.ctrlKey && !e.metaKey && e.target !== face;
+  }, true);
+  body.addEventListener("keyup", () => { tab = false; }, true);
+  body.addEventListener("pointerdown", clear, true);
+  body.addEventListener("focusin", e => {
+    if (e.target === face) face.classList.toggle("tab-focus", tab);
+    tab = false;
+  }, true);
+  face.addEventListener("blur", clear);
+}
+
 // Move the live page, never load a second copy. The opener owns the scripts,
 // downloads and saved state. The adapter binds the view to its current window.
 function offerFloating(button, size, move, report) {
@@ -2680,6 +2698,7 @@ function updateFavicon() {
 
 const faceCanvas = $('face');
 faceCanvas.tabIndex = 0; // Calculator input needs a focus target outside toolbar controls.
+showTabFocus(faceCanvas);
 let imageData = null;
 
 // Only measurement and painting live here. The portable native fitter owns
