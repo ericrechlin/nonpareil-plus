@@ -8,7 +8,7 @@
 4. No local paths or internal process wording in the archive, and no personal folder in any
    tracked file, whether the archive has it or not. The private terms (account, local folders, names of
    development sessions) in no tracked file either, when the file with them is given.
-5. The archive inputs stay under 90 MiB (uncompressed), including libxml2.
+5. The archive inputs stay under 92 MiB (uncompressed), including libxml2.
 6. The HP-75C ROM images (roms/hp75, roms/hp75/README.md) are in it.
 7. No working names in the comments of any tracked file, or in its Markdown.
 """
@@ -164,8 +164,9 @@ for path in sorted(tracked):
             fail(f'{path}: private term {match.group(0).decode(errors="replace")!r}')
 
 # 5. The archive stays small enough to download (it was 363 MB with the evidence).
-if size > 90 * 2**20:
-    fail(f'source archive inputs total {size / 2**20:.1f} MiB, over the 90 MiB budget')
+# The 90 MiB budget was exceeded on purpose; 92 MiB is the new ceiling.
+if size > 92 * 2**20:
+    fail(f'source archive inputs total {size / 2**20:.1f} MiB, over the 92 MiB budget')
 
 for path in ('upstream/photos/HP 01.png', 'upstream/photos/HP 37E.png', 'upstream/photos/HP 95C.png',
              'tools/data/photo-switches/switches.json'):

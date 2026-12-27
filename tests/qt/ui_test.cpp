@@ -908,7 +908,7 @@ static void checkPaperQuestion(const QString &root) {
     if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + (full.isEmpty() ? "/lin-paper-question.png" : "/lin-paper-question-full.png"));
     CHECK(box->defaultButton() == box->button(QMessageBox::Cancel), "Cancel is not the default");
     const QString answer = answers.isEmpty() ? QString("Cancel") : answers.takeFirst();
-    if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
+    if (answer == "Escape") { press(box, Qt::Key_Escape, QString(), 0); return; }
     if (answer == "Try Again") unblock();
     for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
     CHECK(false, "the question has no button '%s'", qPrintable(answer));
@@ -967,7 +967,7 @@ static void checkPaperQuestion(const QString &root) {
 static bool dropFiles(npq::MainWindow &w, const QList<QUrl> &urls) {
   QMimeData data;
   data.setUrls(urls);
-  QDragEnterEvent enter(QPoint(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+  QDragEnterEvent enter(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
   QApplication::sendEvent(&w, &enter);
   if (!enter.isAccepted()) return false;
   QDropEvent drop(QPointF(40, 40), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
@@ -1003,7 +1003,7 @@ static void checkCloseQuestion(const QString &root) {
     if (!asked++ && !shots.isEmpty()) box->QWidget::grab().save(shots + shot);
     CHECK(box->defaultButton() && box->defaultButton()->text().remove('&') == "Save...", "Save is not the default");
     w->autosaveDue();   // a timer tick while the user is deciding must leave the previous snapshot alone
-    if (answer == "Escape") { QKeyEvent key(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier); QApplication::sendEvent(box, &key); return; }
+    if (answer == "Escape") { press(box, Qt::Key_Escape, QString(), 0); return; }
     for (QAbstractButton *b : box->buttons()) if (b->text().remove('&') == answer) { b->click(); return; }
     CHECK(false, "the question has no button '%s'", qPrintable(answer));
     box->reject();
@@ -1669,7 +1669,7 @@ static void checkKept(const QString &root) {
     const QString roll = files.path() + "/roll.paper";
     {
       QFile f(roll);
-      f.open(QIODevice::WriteOnly);
+      CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the roll");
       for (int line = 0; line < 6; line++) {
         QByteArray columns(168, 0);
         for (int x = 0; x < 168; x++) columns[x] = char((x + line) % 3 == 0 ? 0x7e : 0x00);
@@ -2990,7 +2990,7 @@ static void checkHpilDevices(const QString &root) {
   CHECK(core.read_only[0] && QString::fromUtf8(core.disc[0]) == image, "the open HP-75 did not get the write protected image");
   // DOSLINK: a file it reads cannot also be the output, a drive's image cannot be written by it.
   const QString in = dir.filePath("in.txt"), out = dir.filePath("out.txt");
-  QFile(in).open(QIODevice::WriteOnly);
+  CHECK(QFile(in).open(QIODevice::WriteOnly), "cannot prepare DOSLINK input");
   CHECK(h->chooseDosIn(in).isEmpty() && h->dosIn() == in, "DOSLINK input: %s", qPrintable(h->status()));
   CHECK(!h->chooseDosOut(in).isEmpty() && !h->chooseDosOut(image).isEmpty(), "DOSLINK was allowed to write a file it reads or a drive's image");
   CHECK(h->chooseDosOut(out).isEmpty() && h->dosOut() == out, "DOSLINK output: %s", qPrintable(h->status()));
@@ -4891,7 +4891,7 @@ int main(int argc, char **argv) {
               for (int c = 0; c < 6; c++)
                 for (int k = 0; k < 5; k++) columns[line * 168 + c * 7 + 2 + k] = char(eight[k] << shift);
             QFile f(dir97.path() + "/t.paper");
-            f.open(QIODevice::WriteOnly);
+            CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the paper tape");
             f.write(columns);
             f.close();
             npq_paper_file(a97, (dir97.path() + "/t.paper").toUtf8().constData(), false);
@@ -4937,7 +4937,7 @@ int main(int argc, char **argv) {
         const QString roll = files.path() + "/roll.paper";
         {
           QFile f(roll);
-          f.open(QIODevice::WriteOnly);
+          CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the roll");
           for (int line = 0; line < 6; line++) {
             QByteArray columns(168, 0);
             for (int x = 0; x < 168; x++) columns[x] = char((x + line) % 3 == 0 ? 0x7e : 0x00);
@@ -4966,7 +4966,7 @@ int main(int argc, char **argv) {
               for (int c = 0; c < 3; c++)   // three cells of the digit on each line
                 for (int k = 0; k < 5; k++) columns[line * 168 + c * 7 + 2 + k] = char(eight[k] << shift);
             QFile f(files.path() + "/text.paper");
-            f.open(QIODevice::WriteOnly);
+            CHECK(f.open(QIODevice::WriteOnly), "cannot prepare the paper tape");
             f.write(columns);
             f.close();
             npq_paper_file(a, (files.path() + "/text.paper").toUtf8().constData(), false);

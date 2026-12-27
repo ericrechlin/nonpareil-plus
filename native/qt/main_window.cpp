@@ -470,6 +470,19 @@ bool MainWindow::changesMayGo(bool closing, bool autosave, bool *discarded) {
   QPushButton *stay = box.addButton(QMessageBox::Cancel);
   box.setDefaultButton(save);
   box.setEscapeButton(stay);
+  // Qt on macOS does not close a QMessageBox for Escape delivered with sendEvent.
+  struct EscapeCloses : QObject {
+    QPushButton *stay;
+    bool eventFilter(QObject *, QEvent *e) override {
+      if (e->type() == QEvent::KeyPress && static_cast<QKeyEvent *>(e)->key() == Qt::Key_Escape) {
+        stay->click();
+        return true;
+      }
+      return false;
+    }
+  } escape;
+  escape.stay = stay;
+  box.installEventFilter(&escape);
   changesAsking_ = true;
   box.exec();
   const bool saved = box.clickedButton() == save && face_->app() == a && !ended_ && saveStateAs(model + ".nst");
@@ -2121,10 +2134,12 @@ QStringList MainWindow::contextMenuTitles() const {
 }
 
 void MainWindow::showMenusAt(const QPoint &global) {
-  QMenu popup(this);
+  QMenu *popup = new QMenu(this);
+  popup->setAttribute(Qt::WA_DeleteOnClose);
+  connect(popup, &QMenu::aboutToHide, popup, &QObject::deleteLater);
   for (QAction *top : menuBar()->actions())
-    if (top->menu() && top->isVisible()) popup.addMenu(top->menu());
-  popup.exec(global);
+    if (top->menu() && top->isVisible()) popup->addMenu(top->menu());
+  popup->popup(global);
 }
 
 // ---- skins and orientation ----

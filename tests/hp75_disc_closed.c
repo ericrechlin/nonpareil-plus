@@ -368,7 +368,7 @@ int main(int argc, char **argv) {
   const bool is_long = argc == 3 && !strcmp(argv[2], "long");
   for (int i = 0; i < (is_long ? 130 : 9); i++) {
     char line[80];
-    snprintf(line, sizeof line, "%d PRINT '%.*s'\n", 10 * (i + 1), 52, "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHI" + i % 9);
+    snprintf(line, sizeof line, "%d PRINT '%.*s'\n", 10 * (i + 1), 52, &"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHI"[i % 9]);
     command(a, line);
   }
   command(a, "ASSIGN IO ':D1,:D2'\n");

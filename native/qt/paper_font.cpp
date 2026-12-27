@@ -123,7 +123,8 @@ bool paperFontCover(const npq_app *a, const PaperGeometry &g, bool withDots, QVe
         p.translate(x0, baseline);
         p.scale(sx / sy, 1.0);
         p.setPen(Qt::black);
-        p.drawText(QPointF(0, 0), QString::fromUcs4(&cell.glyph, 1));
+        const char32_t glyph = cell.glyph;
+        p.drawText(QPointF(0, 0), QString::fromUcs4(&glyph, 1));
         p.restore();
       }
       p.restore();
