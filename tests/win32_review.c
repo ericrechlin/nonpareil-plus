@@ -7120,6 +7120,10 @@ static void reopen_text(char *out, size_t size) {
   hp75_display_t d;
   snprintf(out, size, "%s", np_is_hp75(app) && capricorn_display(app->sim, &d) ? d.lcd : np_display_text(app));
 }
+static void reopen_key(HWND w, int key) {
+  SendMessage(w, WM_CHAR, key, 1); program_ticks(4);
+  SendMessage(w, WM_KEYUP, key, 1); program_ticks(10);
+}
 static int reopen_case(HWND w) {
   const char *model = strchr(program_step, ':') + 1;
   char path[MAX_PATH + 32], shown[128], saved[128] = "";
@@ -7137,10 +7141,10 @@ static int reopen_case(HWND w) {
     return !same;
   }
   program_ticks(60);
-  for (const char *c = "789"; *c; c++) {
-    SendMessage(w, WM_CHAR, *c, 1); program_ticks(4);
-    SendMessage(w, WM_KEYUP, *c, 1); program_ticks(4);
-  }
+  reopen_text(shown, sizeof shown);
+  if (!shown[strspn(shown, " ")]) { reopen_key(w, 27); reopen_text(shown, sizeof shown); }   /* off: ON */
+  if (strstr(shown, "rror")) reopen_key(w, 8);   /* a new one's Pr Error takes the first key */
+  for (const char *c = "789"; *c; c++) reopen_key(w, *c);
   program_ticks(20);
   reopen_text(shown, sizeof shown);
   char digits[8] = ""; size_t n = 0;
