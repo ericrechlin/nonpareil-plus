@@ -69,6 +69,7 @@ typedef struct np_app {
                             int samples, uint32_t *pixels);
   kml_t *kml;
   char ncd[4096];
+  struct np_firmware_files *firmware_files;
   uint32_t *base, *pixels, *segments, *ann, *segment_masks;
   struct np_segment_coverage *segment_coverage;
   np_face_box dm_matrix;

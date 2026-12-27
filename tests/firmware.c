@@ -137,6 +137,343 @@ static void choices(const char *dir) {
   printf("firmware lists: %s\n", np_firmware_label_of("15c-192"));
 }
 
+#ifndef _WIN32
+/* A private KML folder. Keep the prepared calculators untouched, including
+   while the other tests use them. Change just the last instruction. */
+#include "debug_record.h"
+#include "proc_capricorn.h"
+#include "program_editor.h"
+#include <dirent.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <libxml/parser.h>
+static bool modified(const char *source, const char *copy, unsigned *address, rom_word_t *word) {
+  xmlDoc *doc = xmlReadFile(source, NULL, XML_PARSE_NONET);
+  if (!doc) return false;
+  xmlNode *last = NULL;
+  for (xmlNode *chip = xmlDocGetRootElement(doc)->children; chip; chip = chip->next)
+    for (xmlNode *mem = chip->children; mem; mem = mem->next)
+      for (xmlNode *loc = mem->children; loc; loc = loc->next)
+        if (xmlStrEqual(loc->name, BAD_CAST "loc")) last = loc;
+  xmlChar *addr = last ? xmlGetProp(last, BAD_CAST "addr") : NULL;
+  xmlChar *data = last ? xmlGetProp(last, BAD_CAST "data") : NULL;
+  bool ok = addr && data;
+  if (ok && address) {
+    *address = strtoul((char *)addr, NULL, 0);
+    *word = strtoul((char *)data, NULL, 0) ^ 1;
+    char text[16];
+    snprintf(text, sizeof text, "0x%x", *word);
+    xmlSetProp(last, BAD_CAST "data", BAD_CAST text);
+  }
+  if (ok) ok = xmlSaveFile(copy, doc) > 0;
+  xmlFree(addr);
+  xmlFree(data);
+  xmlFreeDoc(doc);
+  return ok;
+}
+
+static void link_model(const char *root, const char *model, const char *folder, const char *tmpdir) {
+  char from[4096], to[4096];
+  snprintf(from, sizeof from, "%s/%s-adaptive", root, model);
+  DIR *source = opendir(from);
+  struct dirent *file;
+  CHECK(source, "read %s", from);
+  while (source && (file = readdir(source))) {
+    if (file->d_name[0] == '.') continue;
+    snprintf(from, sizeof from, "%s/%s-adaptive/%s", root, model, file->d_name);
+    snprintf(to, sizeof to, "%s/%s", folder, file->d_name);
+    if (tmpdir && !strcmp(file->d_name, "10c.ncd"))
+      snprintf(to, sizeof to, "%s/calculators/10c/10c.ncd", tmpdir);
+    CHECK(!symlink(from, to), "link %s", file->d_name);
+  }
+  if (source) closedir(source);
+}
+
+static void remove_model(const char *folder) {
+  char to[4096];
+  struct dirent *file;
+  DIR *tmp = opendir(folder);
+  while (tmp && (file = readdir(tmp))) {
+    if (file->d_name[0] == '.') continue;
+    snprintf(to, sizeof to, "%s/%s", folder, file->d_name);
+    unlink(to);
+  }
+  if (tmp) closedir(tmp);
+  rmdir(folder);
+}
+
+/* A copy's file name is its state identity. It must have no effect on
+   program listings, memory size or the running model. */
+static bool copy_file(const char *source, const char *target) {
+  FILE *in = fopen(source, "rb"), *out = fopen(target, "wbx");
+  bool ok = in && out;
+  char bytes[8192];
+  size_t n;
+  while (ok && (n = fread(bytes, 1, sizeof bytes, in)))
+    ok = fwrite(bytes, 1, n, out) == n;
+  if (in) { if (ferror(in)) ok = false; fclose(in); }
+  if (out && fclose(out)) ok = false;
+  return ok;
+}
+
+static char *program_example(np_app *a, const char *model, bool restored) {
+  char error[256] = "", text[128];
+  const char *example = NULL;
+  switch (np_progmem_catalog_for(a)) {
+  case NP_PROGMEM_HP41_CATALOG: example = "LBL \"TEST\"\n3\nEND"; break;
+  case NP_PROGMEM_HP65_MEMORY: example = "PROG\n2\n23\n11\nEND\n"; break;
+  case NP_PROGMEM_HP95C_SLOTS: example = "model: 95c\nA-001  1\n"; break;
+  default: {
+    if (!np_program_model_supported(model)) return strdup("");
+    static np_progmem_program draft;
+    snprintf(text, sizeof text, "model: %s\n01  1  1\n", model);
+    if (!strcmp(model, "15c-192") || !strcmp(model, "16c-extended")) {
+      if (!restored) {
+        static np_program program;
+        tick(a, 1);
+        if (!*trimmed(a)) key(a, 41);
+        tick(a, 0.5);
+        key(a, 35);
+        CHECK(np_program_parse(text, &program, error, sizeof error) && load(a, &program, model),
+              "%s load extended listing: %s", model, error);
+      }
+      CHECK(np_progmem_read(a, &draft, NULL) == 1 && !strcmp(draft.step[0].code[0], "1"),
+            "%s read back extended program%s", model, restored ? " after restore" : "");
+      np_program_editor editor = {0};
+      char replacement[128];
+      snprintf(replacement, sizeof replacement, "model: %s\n01  2  2\n", model);
+      bool opened = np_editor_open(&editor, a, 0) && np_editor_import(&editor, replacement);
+      char *file = opened ? np_editor_export_file(&editor) : NULL;
+      char *plain = opened ? np_editor_export(&editor) : NULL;
+      CHECK(file && strstr(file, model) && plain && strstr(plain, model),
+            "%s editor import/export: %s", model, editor.message);
+      free(file);
+      free(plain);
+      np_editor_close(&editor);
+    }
+    bool ok = np_progmem_import_listing(model, text, &draft, error, sizeof error);
+    CHECK(ok && draft.count == 1 && !strcmp(model, draft.model), "%s import: %s", model, error);
+    return ok ? np_progmem_export_text(a, 0, &draft) : NULL;
+  }
+  }
+  if (!restored) {
+    sim_advance(a->sim, 300000);
+    CHECK(np_progmem_import_catalog(a, 0, example, error, sizeof error), "%s catalog import: %s", model, error);
+  }
+  return np_progmem_export_text(a, 0, NULL);
+}
+
+/* Voyager RAM is sparse. Count the installed registers, including those
+   below the ordinary 15C's program area on the CE and Max. */
+static unsigned readable_ram(np_app *a) {
+  unsigned count = 0, end = sim_get_max_ram_addr(a->sim);
+  uint64_t word;
+  for (unsigned i = 0; i < end; ++i)
+    if (sim_read_ram(a->sim, i, &word)) count++;
+  return count;
+}
+
+static void compare_copy(np_app *a, const char *name, const char *copy, const char *state) {
+  if (!np_firmware_select(a, name)) { CHECK(false, "select original %s", name); return; }
+  calcdef_t *def = sim_get_calcdef(a->sim);
+  char model[64], active[64], listing[64];
+  snprintf(model, sizeof model, "%s", calcdef_get_model_name(def));
+  snprintf(active, sizeof active, "%s", np_active_model(a));
+  snprintf(listing, sizeof listing, "%s", np_firmware_listing_model(a));
+  unsigned ram = readable_ram(a);
+  int variant = calcdef_get_arch_variant(def);
+  unsigned limit = calcdef_data_limit(def), steps = sim_debug_user_step_limit(a->sim);
+  if (!strcmp(name, "15c-192") || !strcmp(name, "16c-extended"))
+    CHECK(!strcmp(listing, name) && steps == (!strcmp(name, "15c-192") ? 1344 : 999),
+          "%s original listing %s, %u steps", name, listing, steps);
+  char *expected = program_example(a, listing, false);
+  CHECK(expected, "%s original export", name);
+  for (int restored = 0; restored <= 1; ++restored) {
+    bool ok = restored ? np_state_save(a, state) && np_firmware_select(a, name) && np_state_restore(a, state)
+                       : np_firmware_select(a, copy);
+    CHECK(ok && !strcmp(np_firmware_current(a), copy), "%s: %s copy %s", name,
+          restored ? "reopen" : "select", copy);
+    if (!ok) break;
+    def = sim_get_calcdef(a->sim);
+    CHECK(!strcmp(model, calcdef_get_model_name(def)) && !strcmp(active, np_active_model(a)) &&
+          variant == calcdef_get_arch_variant(def), "%s copy changed model", name);
+    CHECK(ram == readable_ram(a) && limit == calcdef_data_limit(def) &&
+          steps == sim_debug_user_step_limit(a->sim), "%s copy changed memory or step limit", name);
+    if (np_is_hp75(a))
+      CHECK(*capricorn_rom_dir(a->sim), "%s copy lost the calculator ROM folder", name);
+    const char *running = np_firmware_listing_model(a);
+    CHECK(!strcmp(listing, running), "%s copy uses %s listings, expected %s", name, running, listing);
+    char *actual = program_example(a, running, restored);
+    CHECK(actual && expected && !strcmp(actual, expected), "%s copy import/export differs", name);
+    free(actual);
+  }
+  printf("%s -> %s: model %s, listings %s, RAM %u, steps %u\n", name, copy, model, listing, ram, steps);
+  free(expected);
+}
+
+static void all_copies(const char *dir, const char *listing) {
+  char *root = realpath(dir, NULL);
+  DIR *models = root ? opendir(root) : NULL;
+  struct dirent *folder, *entry;
+  int count = 0;
+  while (models && (folder = readdir(models))) {
+    const char *suffix = strstr(folder->d_name, "-adaptive");
+    if (!suffix || strcmp(suffix, "-adaptive")) continue;
+    char model[32], copy[64], tmp[] = "/tmp/np-rename-XXXXXX", from[4096], to[256], state[256];
+    snprintf(model, sizeof model, "%.*s", (int)(suffix - folder->d_name), folder->d_name);
+    if (!mkdtemp(tmp)) { CHECK(false, "private folder for %s", model); continue; }
+    /* As installed, the 75C has its separate ROMs in calculators/75c/roms.
+       Put only the renamed NCD beside the KML, in a different directory. */
+    char skin[96], shared[96], faces[96];
+    bool split = !strcmp(model, "75c");
+    if (split) {
+      snprintf(shared, sizeof shared, "%s/calculators", tmp);
+      snprintf(faces, sizeof faces, "%s/faceplates", tmp);
+      snprintf(skin, sizeof skin, "%s/faceplates/75c-adaptive", tmp);
+      CHECK(!symlink(root, shared) && !mkdir(faces, 0700) && !mkdir(skin, 0700), "75C package layout");
+    } else strcpy(skin, tmp);
+    link_model(root, model, skin, NULL);
+    snprintf(to, sizeof to, "%s/%s.kml", skin, model);
+    np_app *a = np_open_for_keyboard(to);
+    CHECK(a, "open %s: %s", model, np_open_error());
+    snprintf(copy, sizeof copy, "%s-copy", model);
+    snprintf(to, sizeof to, "%s/%s.ncd", skin, copy);
+    snprintf(state, sizeof state, "%s/copy.nst", skin);
+    snprintf(from, sizeof from, "%s/%s", root, folder->d_name);
+    DIR *source = opendir(from);
+    CHECK(source, "read firmware for %s", model);
+    while (a && source && (entry = readdir(source))) {
+      const char *dot = strrchr(entry->d_name, '.');
+      if (!dot || strcmp(dot, ".ncd")) continue;
+      char name[64];
+      snprintf(name, sizeof name, "%.*s", (int)(dot - entry->d_name), entry->d_name);
+      snprintf(from, sizeof from, "%s/%s/%s", root, folder->d_name, entry->d_name);
+      if (!copy_file(from, to)) { CHECK(false, "copy %s", name); continue; }
+      int n = np_firmware_count(a);
+      CHECK(n >= 2 && !strcmp(np_firmware_name(a, n-1), copy), "menu for %s", name);
+      compare_copy(a, name, copy, state);
+      if (!strcmp(name, "15c-192")) {
+        static np_program program;
+        char error[256] = "";
+        CHECK(!strcmp(np_firmware_current(a), copy) &&
+              np_program_parse_file(listing, &program, error, sizeof error) &&
+              load(a, &program, "Partial Fractions on renamed Max"),
+              "renamed Max must accept the 15c-192 listing: %s", error);
+      }
+      unlink(to);
+      count++;
+    }
+    if (source) closedir(source);
+    if (a) np_close(a);
+    remove_model(skin);
+    if (split) { unlink(shared); rmdir(faces); rmdir(tmp); }
+  }
+  if (models) closedir(models);
+  free(root);
+  CHECK(count > 0, "no packaged firmware tested");
+  printf("Compared %d packaged definitions with renamed copies and reopened states\n", count);
+}
+
+static void own_files(const char *dir, const char *model) {
+  char tmpdir[] = "/tmp/np-firmware-XXXXXX", folder[96], from[4096], to[4096], copy[256], state[256];
+  char *root = realpath(dir, NULL);
+  if (!root || !mkdtemp(tmpdir)) { CHECK(false, "private calculator folder"); free(root); return; }
+  /* A packaged 10C, and a standalone KML for the 35. */
+  bool split = !strcmp(model, "10c");
+  strcpy(folder, tmpdir);
+  if (split) {
+    snprintf(to, sizeof to, "%s/faceplates", tmpdir);
+    CHECK(!mkdir(to, 0700), "faceplates directory");
+    snprintf(folder, sizeof folder, "%s/faceplates/10c-adaptive", tmpdir);
+    CHECK(!mkdir(folder, 0700), "KML directory");
+    snprintf(to, sizeof to, "%s/calculators", tmpdir);
+    CHECK(!mkdir(to, 0700), "calculators directory");
+    snprintf(to, sizeof to, "%s/calculators/10c", tmpdir);
+    CHECK(!mkdir(to, 0700), "NCD directory");
+  }
+  link_model(root, model, folder, split ? tmpdir : NULL);
+  snprintf(from, sizeof from, "%s/%s-adaptive/%s%s.ncd", root, model, model, split ? "" : "-early");
+  snprintf(copy, sizeof copy, "%s/%s-my_ROM.ncd", folder, model);
+  snprintf(state, sizeof state, "%s/saved.nst", folder);
+  unsigned address = 0;
+  rom_word_t expected = 0, word = 0;
+  CHECK(modified(from, copy, split ? &address : NULL, &expected), "copy %s", from);
+  snprintf(to, sizeof to, "%s/%s.kml", folder, model);
+  np_app *a = np_open(to);
+  CHECK(a, "open %s", to);
+  if (a && !strcmp(model, "35")) {
+    CHECK(np_firmware_count(a) == 3 && !strcmp(np_firmware_label(a, 1), "35 (early microcode)") &&
+          !strcmp(np_firmware_label(a, 2), "35-my_ROM"), "built-in order and labels before own file");
+    CHECK(np_firmware_select(a, "35-my_ROM"), "select renamed 35-early");
+    tick(a, 1);
+    CHECK(np_state_save(a, state) && np_firmware_select(a, "35") && np_state_restore(a, state) &&
+          !strcmp(np_firmware_current(a), "35-my_ROM"), "reopen state on renamed 35-early");
+    printf("Renamed 35-early restored as %s\n", np_firmware_current(a));
+  } else if (a) {
+    CHECK(np_firmware_count(a) == 2 && !strcmp(np_firmware_name(a, 1), "10c-my_ROM"),
+          "NCD only beside the packaged 10C KML");
+    for (int i = 69; i >= 0; --i) {
+      snprintf(to, sizeof to, "%s/10c-v%02d.ncd", folder, i);
+      CHECK(!link(copy, to), "extra file %d", i);
+    }
+    snprintf(to, sizeof to, "%s/calculators/10c/10c-v05.ncd", tmpdir);
+    CHECK(!link(copy, to), "same name in both folders");
+    const char *ignored[] = {"10c-", "10c-a.b", "11c-v", "10c-12345678901234567890123456789012345678901"};
+    for (unsigned i = 0; i < sizeof ignored / sizeof *ignored; i++) {
+      snprintf(to, sizeof to, "%s/%s.ncd", folder, ignored[i]);
+      CHECK(!link(copy, to), "ignored file %s", to);
+    }
+    snprintf(to, sizeof to, "%s/10c-alias.ncd", folder);
+    CHECK(!symlink(copy, to), "link alias");
+    int n = np_firmware_count(a);
+    CHECK(n == 72 && !strcmp(np_firmware_name(a, 0), "10c") &&
+          !strcmp(np_firmware_label(a, 1), "10c-my_ROM") && !strcmp(np_firmware_name(a, 71), "10c-v69"),
+          "10C sorted choices beyond four and 64: %d", n);
+    CHECK(!np_firmware_select(a, "10c-../10c-my_ROM") && !np_firmware_select(a, "10c-alias"), "unsafe name");
+    CHECK(np_firmware_select(a, "10c-my_ROM") && sim_read_rom(a->sim, 0, address, &word) &&
+          word == expected, "modified 10C instruction at %x", address);
+    tick(a, 0.5);
+    CHECK(np_state_save(a, state), "save own firmware");
+    CHECK(np_firmware_select(a, "10c"), "back to original");
+    CHECK(np_state_restore(a, state) && !strcmp(np_firmware_current(a), "10c-my_ROM") &&
+          sim_read_rom(a->sim, 0, address, &word) && word == expected, "restore own firmware");
+    CHECK(np_firmware_select(a, "10c") && !unlink(copy), "remove own file");
+    sim_t *running = a->sim;
+    CHECK(!np_state_restore(a, state) && strstr(np_state_notice(), "10c-my_ROM.ncd") && a->sim == running,
+          "missing file refused and identified: %s", np_state_notice());
+    snprintf(from, sizeof from, "%s/35-adaptive/35.ncd", root);
+    CHECK(modified(from, copy, &address, &expected), "wrong processor fixture");
+    CHECK(!np_firmware_select(a, "10c-my_ROM") && !np_state_restore(a, state) && a->sim == running,
+          "wrong processor leaves original running");
+    snprintf(from, sizeof from, "%s/11c-adaptive/11c.ncd", root);
+    CHECK(modified(from, copy, NULL, NULL), "same processor, unrelated model");
+    CHECK(!np_firmware_select(a, "10c-my_ROM") && a->sim == running, "11C refused on 10C");
+    FILE *bad = fopen(copy, "wb");
+    if (bad) { fputs("<calcdef>", bad); fclose(bad); }
+    CHECK(bad && !np_firmware_select(a, "10c-my_ROM") && !np_state_restore(a, state) &&
+          a->sim == running && !strcmp(np_firmware_current(a), "10c"), "damaged NCD");
+    CHECK(!truncate(copy, 8 * 1024 * 1024 + 1) && !np_firmware_select(a, "10c-my_ROM") &&
+          a->sim == running, "oversized NCD");
+    CHECK(!unlink(copy), "remove damaged copy");
+    snprintf(from, sizeof from, "%s/10c-v69.ncd", folder);
+    CHECK(!link(from, copy) && np_state_restore(a, state) && !strcmp(np_firmware_current(a), "10c-my_ROM"),
+          "same state reopens after file comes back");
+    printf("10C: %d firmware choices, saved state reopened on %s\n", n, np_firmware_current(a));
+  }
+  if (a) np_close(a);
+  free(root);
+  remove_model(folder);
+  if (split) {
+    snprintf(to, sizeof to, "%s/calculators/10c/10c-v05.ncd", tmpdir); unlink(to);
+    snprintf(to, sizeof to, "%s/calculators/10c/10c.ncd", tmpdir); unlink(to);
+    snprintf(to, sizeof to, "%s/calculators/10c", tmpdir); rmdir(to);
+    snprintf(to, sizeof to, "%s/calculators", tmpdir); rmdir(to);
+    snprintf(to, sizeof to, "%s/faceplates", tmpdir); rmdir(to);
+    rmdir(tmpdir);
+  }
+}
+#endif
+
 static void collector_faces(const char *dir) {
   static const char *models[] = {"15c", "16c"};
   static const char *defaults[] = {"15c-192", "16c-extended"};
@@ -397,6 +734,11 @@ static void states(const char *dir) {
 int main(int argc, char **argv) {
   if (argc != 3) { fputs("usage: np-firmware-test CALCULATORS PARTIAL_FRACTIONS_LISTING\n", stderr); return 2; }
   choices(argv[1]);
+#ifndef _WIN32
+  own_files(argv[1], "10c");
+  own_files(argv[1], "35");
+  all_copies(argv[1], argv[2]);
+#endif
   collector_faces(argv[1]);
   memory(argv[1]);
   lines(argv[1]);

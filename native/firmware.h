@@ -43,10 +43,16 @@
    A state always runs its own firmware. Each Lite page offers just one. */
 #define NP_HP80_DEFAULT "80"
 
+/* Desktop firmware beside the original calculator or an external KML. */
+void np_firmware_skin(np_app *a, const char *kml);
+void np_firmware_free(np_app *a);
+bool np_firmware_compatible(np_app *a, sim_t *next);
+
 /* Number of firmware the open calculator can switch between (0 or 1: none to
    choose), and the i-th one's name and the label the user sees. */
 /* Select a skin's preferred NCD when that firmware is available. */
 void np_firmware_default_for_skin(np_app *a);
+/* Refresh the menu. Extra names stay valid until the next refresh. */
 int np_firmware_count(np_app *a);
 const char *np_firmware_name(np_app *a, int i);
 const char *np_firmware_label(np_app *a, int i);
@@ -60,11 +66,9 @@ const char *np_firmware_label_of(const char *name);
 bool np_firmware_select(np_app *a, const char *name);
 /* The firmware a state file names (its "ncd" without folder and ".ncd"), whatever calculator is open. */
 bool np_firmware_named_by_state(const char *state_path, char *named, size_t size);
-/* State restore follows the firmware a state names (state file's "ncd"):
-   when it is another firmware of this model present in the folder, its NCD's
-   path is written to path and true is returned. False when the state names
-   the running firmware, another model's, or one the folder lacks. */
-bool np_firmware_of_state(np_app *a, const char *state_path, char *path, size_t size);
+/* Return 1 and fill path to switch, 0 for normal restore, -1 if a
+   required firmware is unavailable (see np_state_notice). */
+int np_firmware_of_state(np_app *a, const char *state_path, char *path, size_t size);
 /* The active model, including the extended-memory variants whose listings
    are distinguished from the stock 15C and 16C. */
 const char *np_firmware_listing_model(np_app *a);

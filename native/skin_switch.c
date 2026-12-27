@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "skin_switch.h"
+#include "firmware.h"
 #include "dm41.h"
 #include "face.h"
 #include "overlay.h"
@@ -53,6 +54,7 @@ bool np_select_skin(np_app *current, const char *kml, char *error, size_t size) 
   SWAP(guise_root);SWAP(guise_face);SWAP(guise_label);SWAP(guise_shown);
   SWAP(guise_shift);SWAP(guise_letters);SWAP(guise_missing);
 #undef SWAP
+  np_firmware_skin(current, kml);
   current->dm41_key = false;
   if (current->dm41)
     np_dm41_set_views(current->dm41, current->dm41_views);

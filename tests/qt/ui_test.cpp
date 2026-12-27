@@ -6370,6 +6370,7 @@ int main(int argc, char **argv) {
       QAction *firmware = fw.action("Firmware");
       CHECK(firmware && firmware->menu(), "File > Firmware is missing");
       if (firmware && firmware->menu()) {
+        CHECK(firmware->menu()->isEmpty(), "Firmware was filled before the submenu opened");
         emit firmware->menu()->aboutToShow();
         QStringList names;
         for (QAction *a : firmware->menu()->actions()) names << a->text();

@@ -957,14 +957,11 @@ int np_program_load(np_app *a, const np_program *p, const np_prog_options *o,
     }
     return status;
   }
-  const np_prog_profile *pf = profile_for(model);
-  if (!pf) { report(r, NP_PROG_UNSUPPORTED, "Program listings are not supported on this model (%s).", model); return r->status; }
-  /* A 15C or 16C face running Max or Extended takes that firmware's listing
-     (15c-192, 16c-extended): the firmware, not the face, sets the memory. */
   const char *running = np_firmware_listing_model(a);
-  if (!np_program_model_accepts(model, p->model) &&
-      !np_program_model_accepts(running, p->model)) {
-    report(r, NP_PROG_MODEL_MISMATCH, "The listing is for model %s, but the calculator is %s.", p->model, model);
+  const np_prog_profile *pf = profile_for(running);
+  if (!pf) { report(r, NP_PROG_UNSUPPORTED, "Program listings are not supported on this model (%s).", running); return r->status; }
+  if (!np_program_model_accepts(running, p->model)) {
+    report(r, NP_PROG_MODEL_MISMATCH, "The listing is for model %s, but the calculator is %s.", p->model, running);
     return r->status;
   }
   if (pf->max_steps && p->count > pf->max_steps) {
@@ -1381,7 +1378,7 @@ int np_program_snapshot_readback(np_app *a, unsigned limit, char *out, size_t si
     }
     sim_event(view.sim, NULL, event_restore_completed, 0, 0, NULL);
   }
-  bool max15 = limit > 999 && !strcmp(calcdef_get_model_name(sim_get_calcdef(view.sim)), "15C-192");
+  bool max15 = limit > 999 && !strcmp(np_firmware_listing_model(&view), "15c-192");
   int count = !copied ? -1 : max15 ? readback_max15(&view, limit, out, size) :
     readback(&view, 'A', limit, 0, out, size);
   sim_quit(view.sim);

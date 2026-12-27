@@ -248,6 +248,19 @@ on Windows and web, a bitmap pac uses one screen pixel per image pixel.
 Pac authors can find the manifest and build instructions in the source tree’s
 `FACEPLATE-PACS.md`.
 
+## Use your own firmware on Windows or Qt
+
+1. Save your calculator. Switching firmware clears its memory.
+2. Put your modified NCD beside the original in `calculators/<model>/`, or
+   beside the KML you open. Keep the original file. For example, put
+   `10c-my_rom.ncd` beside `10c.ncd`. After the model and hyphen, use
+   1 to 40 letters (A–Z or a–z), digits, hyphens or underscores.
+3. Open the calculator and choose **File > Firmware > 10c-my_rom**.
+   Your files appear in name order after the built-in choices.
+
+Keep the file with its original name. A saved calculator needs that firmware
+to reopen. If the file is missing, put it back and open the state again.
+
 ## System appearance
 
 On Windows, Nonpareil+ follows the **app mode** in Settings → Personalization →

@@ -376,7 +376,7 @@ int np_progmem_read(np_app *a, np_progmem_program *out, np_progmem_report *r) {
     report_fill(r, NP_PROG_UNSUPPORTED, "This HP-55E firmware has no program memory.");
     return -1;
   }
-  if (!np_progmem_caps_for(np_active_model(a), &caps) || !caps.supported) {
+  if (!np_progmem_caps_for(np_firmware_listing_model(a), &caps) || !caps.supported) {
     report_fill(r, NP_PROG_UNSUPPORTED,
                 "This model keeps its programs in cards or modules; the "
                 "Program Memory window does not apply to it.");
@@ -448,7 +448,7 @@ int np_progmem_apply(np_app *a, const np_progmem_program *p,
     report_fill(r, NP_PROG_UNSUPPORTED, "This HP-55E firmware has no program memory.");
     return r->status;
   }
-  if (!np_progmem_caps_for(np_active_model(a), &caps) || !caps.supported) {
+  if (!np_progmem_caps_for(np_firmware_listing_model(a), &caps) || !caps.supported) {
     report_fill(r, NP_PROG_UNSUPPORTED,
                 "This model keeps its programs in cards or modules.");
     return r->status;
@@ -811,7 +811,9 @@ char *np_progmem_export_text(np_app *a, int index, const np_progmem_program *dra
     return text;
   }
   default: {
-    if (!draft || !a || !a->kml || strcmp(draft->model, np_active_model(a)))
+    /* Resident drafts use the face model, imported ones the listing model. */
+    if (!draft || !a || !a->kml || (strcmp(draft->model, np_active_model(a)) &&
+                                   strcmp(draft->model, np_firmware_listing_model(a))))
       return NULL;
     size_t cap = 64 + (size_t)draft->count * 160;
     char *text = malloc(cap);
