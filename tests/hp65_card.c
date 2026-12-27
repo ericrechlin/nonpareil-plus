@@ -366,7 +366,7 @@ int main(int argc, char **argv) {
       "PROG 1\n01\n\n002: 34 01\nCARD\n", /* the same, numbered, before a section */
       "PROG 1\n01\n99\n", /* a damaged count and a damaged step */
       "PROG 2\n01\nMy notes\n", /* text before the last step */
-      "PROG 1\n\xef\xbb\xbf" "01\n", /* a byte order mark elsewhere */
+      ("PROG 1\n\xef\xbb\xbf" "01\n"), /* a byte order mark elsewhere */
       "PROG 999999999999999999999999999\n",
       "PROG 7x\n01\n",    /* garbage after the header count */
   };
