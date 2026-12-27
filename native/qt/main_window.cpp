@@ -2052,13 +2052,11 @@ void MainWindow::refreshEnabled() {
   }
 }
 
-// The title bar's icon is the model's own, drawn from its default face as the Windows title bar does; with no
-// calculator (or a model without a default face) it is the HP-35's, the program's icon. On macOS the Dock keeps
-// the branded application icon.
+// An open calculator uses its default face, with the HP-35 as a fallback.
+// An empty Linux window uses the launcher icon. On macOS the Dock keeps the app icon.
 void MainWindow::applyIcon() {
   QString model = face_->app() ? QString::fromUtf8(npq_model(face_->app())) : QString();
 #ifdef Q_OS_LINUX
-  // Linux uses the launcher icon instead of the HP-35 on an empty window.
   if (model.isEmpty()) {
     static const QIcon program = applicationIcon();
     setWindowIcon(program);
