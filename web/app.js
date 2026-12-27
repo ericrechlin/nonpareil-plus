@@ -1393,10 +1393,9 @@ function checkpointFront() {
   const state = stagedResult('checkpoint.nst', path => cStr(path, p => cCall('state_save', p)));
   unkept.storedAt = now;
   // A frame after beforeunload can write another sector. Publish the state
-  // and its recovery sectors before IndexedDB can get ahead of them. If
-  // there was no earlier close, still try the disc alone on a failed save.
+  // and its recovery sectors before IndexedDB can get ahead of them.
   const kept = state && keepSession(currentModel, stateWithCardLibrary(state));
-  if (currentModel === '75c' && (kept || savedFrame < 0)) keepHp75Disc();
+  if (currentModel === '75c' && kept) keepHp75Disc();
   if (!state) return sessionNotKept(currentModel);
   if (kept) cCall('session_kept');
 }
@@ -2013,6 +2012,13 @@ async function storeHp75Disc(name, held, stamp, closing) {
   try {
     bytes = M.FS.readFile(hp75ImagePath(name));
     held.pending.add(bytes);
+    if (closing && hp75OwnCopy) {
+      // Give the browser the end of this task to publish localStorage.
+      // If the tab ends here the matching session and sectors are enough.
+      // Keep these exact bytes pending across the yield, even if COPY goes on.
+      await new Promise(done => setTimeout(done, 0));
+      if (held.sent !== stamp || readPreference(SESSION_KEY + '75c') !== sessionBase('75c')) return false;
+    }
     if (held.compare) {
       const change = {base: held.base, bytes, after: held.writing};
       held.writing = bytes;
@@ -2094,7 +2100,23 @@ function hp75DiscTimer() {
       kept.seenAt = now;
       kept.changedAt ||= now;
     }
-    if (now - kept.seenAt >= KEEP_QUIET_MS || now - kept.changedAt >= KEEP_BUSY_MS) keepHp75Disc(name);
+    if (now - kept.changedAt < KEEP_BUSY_MS) {
+      if (now - kept.seenAt < KEEP_QUIET_MS) continue;
+      // A pause between sectors is not the end of a COPY.
+      const drive = hp75Hpil.disc.indexOf(name);
+      if (currentModel === '75c' && drive >= 0 && !cCall('hp75_disc_stamp', drive)) continue;
+    }
+    if (currentModel !== '75c') { keepHp75Disc(name); continue; }
+    // A frame or the status timer can still run after beforeunload. Take
+    // the same paired checkpoint here, without advancing time or releasing keys.
+    const state = stagedResult('checkpoint.nst', path => cStr(path, p => cCall('state_save_auto', p)));
+    if (!state || !keepSession('75c', stateWithCardLibrary(state))) {
+      kept.retryAt = now + KEEP_BUSY_MS;
+      if (!state) sessionNotKept('75c');
+      continue;
+    }
+    keepHp75Disc();
+    return;
   }
 }
 
