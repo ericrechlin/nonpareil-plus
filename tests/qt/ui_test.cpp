@@ -4074,6 +4074,7 @@ static void checkStorageDraft(const QString &root) {
   stack->applyReport("S\tX\t0\nR\tR0\t1\nR\tR1\t4\n", "111");
   CHECK(stack->registerValue("R1") == "4" && tree->currentItem() == tree->topLevelItem(0) &&
         value->text() == "123", "storage refresh changed the draft or its target");
+  stack->setEditMode(false);
 }
 
 static void checkToolDrafts(const QString &root) {
