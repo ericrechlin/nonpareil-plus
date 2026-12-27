@@ -45,6 +45,89 @@ def conflicted_backup(check, browser, base):
     second.context.close()
 
 
+# The page's clock, as many days ahead as this storage says, also after a reload and in every tab.
+CLOCK = """(() => { const now = Date.now; Date.now = () => now() + 864e5 * (localStorage.getItem('test-days') || 0); })()"""
+THERE = "keptStateStore('readonly', store => store.getAllKeys(keptStateRange('25')))"
+
+
+def days(page, more):
+    page.evaluate("more => localStorage.setItem('test-days', Number(localStorage.getItem('test-days') || 0) + more)", more)
+
+
+def offered(page):
+    page.evaluate("document.getElementById('state-restore').click()")
+    page.wait_for_timeout(700)
+    return page.locator('#confirm-buttons button').all_inner_texts()
+
+
+def backups_stay(check, browser, base):
+    """What a backup alone holds is not removed: in one tab, with the clock set back, and when another tab opened it."""
+    page = new_page(browser, base)
+    page.context.add_init_script(CLOCK)
+    page.reload()
+    page.wait_for_function('window.nonpareilTest?.currentModel', timeout=90000)
+    open_model(page, '25')
+    page.wait_for_timeout(1500)
+    keys(page, '11')
+    with page.expect_download() as download:
+        page.evaluate("document.getElementById('state-save').click()")
+    state = download.value.path().read_bytes()
+    def five():
+        for number in range(6):
+            days(page, 2)
+            keys(page, f'2{number}')
+            open_state(page, state)
+        there = page.evaluate(THERE)
+        check('Five backups, each two days after the other', len(there) == 5, there)
+    five()
+    days(page, -3)
+    keys(page, '77')
+    held = display(page)
+    for _ in range(6):
+        open_state(page, state)
+    shown = offered(page)
+    page.locator('#confirm-buttons button').nth(6).click()
+    page.wait_for_timeout(1500)
+    check('The clock set back, six states opened: what was keyed in before them is still a backup', '77' in held and display(page) == held,
+          (display(page), held, shown, page.evaluate(THERE)))
+    days(page, 9)
+    five()
+    # The oldest one is opened, here and in another tab, and nothing is saved after it, as if the browser ended.
+    for where in ('this tab', 'another tab', 'this tab when its new number cannot be written'):
+        five()
+        tab = page
+        if where == 'another tab':
+            tab = page.context.new_page()
+            tab.goto(base + '/#25')
+            tab.wait_for_function("window.nonpareilTest?.currentModel === '25'")
+            tab.wait_for_timeout(1500)
+        oldest = page.evaluate("async () => { const keys = await %s; return keptStateStore('readonly', store => store.get(keys[0])); }" % THERE)
+        days(tab, 2)
+        count = len(offered(tab))
+        tab.evaluate("window.realKeep = keepSession; keepSession = () => undefined")
+        if 'cannot' in where:   # one write is refused
+            tab.evaluate('''() => { const put = IDBObjectStore.prototype.put; window.refused = 0;
+              IDBObjectStore.prototype.put = function (...given) {
+                if (this.transaction.db.name !== 'nonpareil-kept-states') return put.apply(this, given);
+                IDBObjectStore.prototype.put = put; window.refused++;
+                throw new DOMException('', 'QuotaExceededError'); }; }''')
+        tab.locator('#confirm-buttons button').nth(count - 2).click()
+        tab.wait_for_timeout(1500)
+        if 'cannot' in where:
+            check('One write was refused', tab.evaluate('window.refused') == 1)
+        if tab is not page:   # and this one keeps something
+            page.bring_to_front()
+            keys(page, '3')
+            open_state(page, state)
+        there = page.evaluate("async () => { const keys = await %s; return Promise.all(keys.map(key => keptStateStore('readonly', store => store.get(key)))); }" % THERE)
+        check(f'The oldest backup, opened in {where}, is still there', oldest in there, (count, len(there)))
+        tab.evaluate("keepSession = realKeep")
+        if tab is not page:
+            tab.close()
+    check('No error on the page of the backups', not page.errors, page.errors)
+    page.context.close()
+
+
 def opened_and_closed(check, browser, base):
     """The state that was opened is what comes back, also when no key was pressed after it."""
     page = new_page(browser, base)
@@ -107,8 +190,12 @@ def main():
     model = 'nonpareilTest.currentModel'
     with served(args.url) as base, chromium() as browser:
         conflicted_backup(check, browser, base)
+        backups_stay(check, browser, base)
         opened_and_closed(check, browser, base)
         page = new_page(browser, base)
+        page.context.add_init_script(CLOCK)
+        page.reload()
+        page.wait_for_function('window.nonpareilTest?.currentModel', timeout=90000)
         open_model(page, '25')
         page.wait_for_timeout(1500)
         keys(page, '125')
@@ -139,6 +226,7 @@ def main():
             keys(page, '%d7' % number)
             open_model(page, '34c')
             page.wait_for_timeout(1000)
+            days(page, 2)
             open_state(page, state)
         shown = labels()
         check('Five backups and the file are offered', len(shown) == 7 and shown[0] == 'Choose a file…'
@@ -158,6 +246,7 @@ def main():
         # An older file of the calculator in front replaces newer work: that is kept as well.
         keys(page, '9')
         newer = display(page)
+        days(page, 2)
         open_state(page, state)
         check('An older file of the same calculator opens', '125' in display(page) and display(page) != newer, repr(display(page)))
         labels()
@@ -168,19 +257,21 @@ def main():
         page.wait_for_timeout(4000)
         check('The backups are there after a reload', len(labels()) == 7, page.evaluate(model))
         page.keyboard.press('Escape')
-        # The clock was set back: the backup just made is older than the others, and stays.
+        # The clock was set back: the backup just made is the newest all the same.
         open_model(page, '25')
         page.wait_for_timeout(1000)
         keys(page, '6')
         newer = display(page)
         open_model(page, '34c')
-        page.evaluate("() => { const now = Date.now; Date.now = () => now() - 1e11; }")
+        before = len(labels())
+        page.keyboard.press('Escape')
+        days(page, -1000)
         open_state(page, state)
-        page.evaluate("() => { const now = Date.now; Date.now = () => now() + 1e11; }")
+        days(page, 1000)
         count = len(labels())
-        page.locator('#confirm-buttons button').nth(5).click()
+        page.locator('#confirm-buttons button').nth(1).click()
         page.wait_for_timeout(1500)
-        check('A backup made with the clock set back stays', count == 7 and display(page) == newer, (count, display(page), newer))
+        check('A backup made with the clock set back is the newest', count == 7 and display(page) == newer, (count, display(page), newer))
         # A DM41 dump or a V41 configuration replaces what the HP-41 in front holds.
         def bring(kind, name, data):
             with page.expect_file_chooser() as chosen:

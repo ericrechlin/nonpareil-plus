@@ -1094,9 +1094,12 @@ function sessionState(saved) {
 
 /* What a calculator held before a state file opened it, for Open state: the newest five of each
  * calculator, as the stored session was. In IndexedDB, because five of an HP-75 would leave no
- * room for the sessions. keptStates lists the times of the current calculator's, newest first. */
-const KEPT_STATES = 5;
-let keptStates = {model: '', times: []};
+ * room for the sessions. A copy's key is [calculator, number], and [calculator, number, time] when the number is not its
+ * time: each copy has a higher number than the one before it, also when the clock was set back. One that is opened gets the
+ * highest. The numbers alone decide what goes, so that every tab knows what another one has just kept or opened.
+ * keptStates lists the keys of the current calculator's, newest first. */
+const KEPT_STATES = 5, KEPT_AT_LEAST = 864e5;
+let keptStates = {model: '', keys: []};
 async function keptStateStore(mode, act) {
   const db = await new Promise((resolve, reject) => {
     const request = indexedDB.open('nonpareil-kept-states', 1);
@@ -1114,15 +1117,44 @@ async function keptStateStore(mode, act) {
   } finally { db.close(); }
 }
 const keptStateRange = id => IDBKeyRange.bound([id, 0], [id, Infinity]);
+/* Writes what act returns for the key it gets, the newest one: read and taken in this transaction. */
+function putNewest(store, id, time, act) {
+  const newest = store.openKeyCursor(keptStateRange(id), 'prev');
+  newest.onsuccess = () => {
+    const number = Math.max(Date.now(), (newest.result?.key[1] || 0) + 1), key = number === time ? [id, number] : [id, number, time];
+    try { store.put(act(key), key); } catch (error) { store.transaction.abort(); }
+  };
+  return newest;
+}
+/* The copy to open. When the new number cannot be written it is only read, and this page removes no copy of that
+ * calculator any more. */
+const keptUnmarked = new Set();
+async function openKeptState(key) {
+  try {
+    let held;
+    await keptStateStore('readwrite', store => {
+      const read = store.get(key);
+      read.onsuccess = () => {
+        held = read.result;
+        if (held) putNewest(store, key[0], key[2] ?? key[1], () => { store.delete(key); return held; });
+      };
+      return read;
+    });
+    return held;
+  } catch (error) {
+    keptUnmarked.add(key[0]);
+    return keptStateStore('readonly', store => store.get(key));
+  }
+}
 /* The key of the new copy, or null when the calculator held nothing. */
 async function keepReplacedState(id, held = readPreference(SESSION_KEY + id)) {
   if (!held) return null;
-  const key = [id, Date.now()];
+  let key;
   try {
     const value = JSON.parse(held);
     if (value.packed) held = JSON.stringify({state: sessionBase64(storedState(value)), modules: value.modules});
   } catch (error) { /* damaged: kept as it is */ }
-  await keptStateStore('readwrite', store => store.put(held, key));
+  await keptStateStore('readwrite', store => putNewest(store, id, Date.now(), newest => { key = newest; return held; }));
   return key;
 }
 function dropKeptState(key) {
@@ -1157,19 +1189,22 @@ async function importOverFront(generation, replaces, run) {
   if (ok) listKeptStates(currentModel, copy);
   return ok;
 }
-/* The copy just made is never one of those that go, also when the clock was set back. */
+/* Only a new copy (made) makes older ones go: those over the five that are also a day of numbers behind it. */
 async function listKeptStates(id, made = null) {
-  let times = [];
+  let keys = [];
   try {
-    const keys = await keptStateStore('readonly', store => store.getAllKeys(keptStateRange(id)));
-    times = keys.map(key => key[1]).reverse();
-    const old = times.filter(time => time !== made?.[1]).slice(KEPT_STATES - (made ? 1 : 0));
-    if (old.length) {
-      await keptStateStore('readwrite', store => old.map(time => store.delete([id, time])).pop());
-      times = times.filter(time => !old.includes(time));
-    }
+    await keptStateStore(made ? 'readwrite' : 'readonly', store => {
+      const all = store.getAllKeys(keptStateRange(id));
+      all.onsuccess = () => {
+        keys = all.result.reverse();
+        const old = made && !keptUnmarked.has(id) ? keys.slice(KEPT_STATES).filter(key => key[1] < keys[0][1] - KEPT_AT_LEAST) : [];
+        for (const key of old) store.delete(key);
+        keys = keys.filter(key => !old.includes(key));
+      };
+      return all;
+    });
   } catch (error) { /* no storage: nothing to offer */ }
-  if (currentModel === id) keptStates = {model: id, times};
+  if (currentModel === id) keptStates = {model: id, keys};
 }
 
 /* A stored session as a file: its state, and all of it when that is damaged or has modules with it. */
@@ -8669,17 +8704,18 @@ let stateRestoreSerial = 0;
 $('state-restore').onclick = async () => {
   const generation = modelGeneration;
   let kept = null;
-  if (keptStates.model === currentModel && keptStates.times.length) {
+  if (keptStates.model === currentModel && keptStates.keys.length) {
+    await listKeptStates(currentModel);   // another tab can have opened or kept one
+    if (generation !== modelGeneration) return;
     kept = await confirmAction('Open state', '', [{id: 'open-state-file', label: 'Choose a file…', value: 0},
-      ...keptStates.times.map(time => ({id: 'open-state-' + time, value: time,
-        label: 'Backup, ' + new Date(time).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}))]);
+      ...keptStates.keys.map(key => ({id: 'open-state-' + key[1], value: key,
+        label: 'Backup, ' + new Date(key[2] ?? key[1]).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}))]);
     if (kept === null || generation !== modelGeneration) return;
   }
   let file = null;
   if (kept) {
-    const model = currentModel;
     try {
-      const saved = await keptStateStore('readonly', store => store.get([model, kept]));
+      const saved = await openKeptState(kept);
       if (generation !== modelGeneration) return;
       file = {name: 'the backup', data: sessionState(saved)};
     } catch (error) {

@@ -154,7 +154,7 @@ LinearLayout column;private String columnModel;
 void show(){
  if(dialog!=null&&dialog.isShowing())return;
  adoptColumn();
- dialog=new AlertDialog.Builder(activity).setView(column).setPositiveButton("Close (keep drafts)",null).create();
+ dialog=activity.dialogs.builder().setView(column).setPositiveButton("Close (keep drafts)",null).create();
  dialog.show();dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT);
  dialog.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
  refresh();filterRows();
@@ -240,10 +240,13 @@ private LinearLayout buildColumn(){
  }
  void resolve(String action,Runnable proceed){
   refresh();if(!dirty()){proceed.run();return;}if(guardOpen)return;guardOpen=true;
-  AlertDialog guard=new AlertDialog.Builder(activity).setTitle("Pending register edits").setMessage("Apply or discard edits before "+action+".")
+  AlertDialog guard=activity.dialogs.builder().setTitle("Pending register edits").setMessage("Apply or discard edits before "+action+".")
    .setPositiveButton("Apply",null).setNegativeButton("Discard",(d,w)->{discard();proceed.run();}).setNeutralButton("Cancel",null).create();
   guardDialog=guard;guard.setOnDismissListener(d->{guardOpen=false;guardDialog=null;});guard.show();guard.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(!stale);
-  guard.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{if(applyPending()){guard.dismiss();proceed.run();}else guard.setMessage(lastMessage);});
+  guard.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   if(!activity.dialogs.current(guard))return;
+   if(applyPending()){guard.dismiss();proceed.run();}else guard.setMessage(lastMessage);
+  });
  }
  void close(){if(guardDialog!=null)guardDialog.dismiss();if(dialog!=null)dialog.dismiss();dialog=null;list=null;adapter=null;status=null;column=null;}
  abstract static class Watcher implements TextWatcher {public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void afterTextChanged(Editable text){}}

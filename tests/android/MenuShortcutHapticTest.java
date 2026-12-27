@@ -149,6 +149,46 @@ public final class MenuShortcutHapticTest extends Android014Test {
  }
  ShortcutManager shortcutManager(){return getTargetContext().getSystemService(ShortcutManager.class);}
  String model()throws Exception{String[] m={null};ui(()->m[0]=(String)field(activity,"model"));return m[0];}
+ void launchShortcut(String target)throws Exception{
+  getTargetContext().startActivity(activity.calculatorIntent(target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+  for(int i=0;i<100&&!target.equals(model());i++)Thread.sleep(100);
+  check(target.equals(model()),"shortcut switched the running activity to "+target);
+  settle();
+ }
+ void shortcutWithQuestion()throws Exception{
+  startPage0("41cv");
+  ui(()->{MainActivity.pause(h(),true);MainActivity.memoryAction(h(),5,0,0,"CV NOTES");});
+  startPage0("41cx");
+  menu(46,"New HP-41 session");
+  android.widget.Button[] keep={null};
+  if(Build.VERSION.SDK_INT>=29)ui(()->{
+   for(View root:android.view.inspector.WindowInspector.getGlobalWindowViews()){
+    android.widget.Button b=root.findViewById(android.R.id.button3);
+    if(b!=null&&"Keep modules".contentEquals(b.getText()))keep[0]=b;
+   }
+   check(keep[0]!=null,"Keep modules offered on the CX");
+  });else check(!getUiAutomation().getRootInActiveWindow().findAccessibilityNodeInfosByText("Keep modules").isEmpty(),"CX question");
+  sendKeyDownUpSync(KeyEvent.KEYCODE_HOME);settle();
+  launchShortcut("41cv");
+  boolean[] attached={false};
+  ui(()->{
+   MainActivity.pause(h(),true);
+   check("CV NOTES".equals(MainActivity.memoryAction(h(),7,0,0,null)),"CV work restored");
+   if(keep[0]!=null){
+    attached[0]=keep[0].isAttachedToWindow();
+    keep[0].performClick(); // Even a late button message must not clear the CV.
+   }
+  });
+  if(keep[0]==null)attached[0]=clickSystem("Keep modules");
+  settle();
+  sendKeyDownUpSync(KeyEvent.KEYCODE_HOME);settle();
+  launchShortcut("41cx");launchShortcut("41cv");
+  ui(()->{MainActivity.pause(h(),true);
+   check("CV NOTES".equals(MainActivity.memoryAction(h(),7,0,0,null)),"CX question erased CV work after Home and reopen");
+   check(!attached[0],"CX question stayed open on the CV");
+  });
+  log("PASS: shortcut closes the old question and a late Keep modules leaves HP-41CV work intact");
+ }
  void shortcuts()throws Exception{
   ShortcutManager sm=shortcutManager();check(sm!=null,"ShortcutManager");
   for(String m:new String[]{"15c","41cv","65"}){startPage0(m);Thread.sleep(1200);}
@@ -191,7 +231,8 @@ public final class MenuShortcutHapticTest extends Android014Test {
   activity=(MainActivity)startActivitySync(new Intent(getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));ready();
   output=new File(activity.getCacheDir(),"final-artifact");check(output.mkdir()||output.isDirectory(),"output");
   getUiAutomation().executeShellCommand("settings put system accelerometer_rotation 0").close();
-  menuButton();haptic();shortcuts();
+  if(!phase.equals("question")){menuButton();haptic();shortcuts();}
+  shortcutWithQuestion();
   result.putString("stream",log+"ALL MENU SHORTCUT HAPTIC CHECKS PASS\n");finish(Activity.RESULT_OK,result);
  }catch(Throwable t){StringWriter trace=new StringWriter();t.printStackTrace(new PrintWriter(trace));try{shot("FAIL-menu-shortcut-haptic");}catch(Throwable ignored){}result.putString("stream",log.toString()+trace);finish(Activity.RESULT_CANCELED,result);}}
 }

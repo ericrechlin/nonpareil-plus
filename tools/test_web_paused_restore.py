@@ -10,6 +10,7 @@ from web_acceptance import Acceptance
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import web_ui  # noqa: E402,F401  (opens the dialog or panel that holds a control)
+from web_test_support import past_backups  # noqa: E402
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--url',default='http://127.0.0.1:8773')
@@ -27,7 +28,7 @@ def restore(page,data):
     generation=page.evaluate('JSON.parse(window.__np.text("register_snapshot")).generation')
     with page.expect_file_chooser() as picker:
         page.locator('#state-restore').click()
-        if page.locator('#open-state-file').is_visible():page.locator('#open-state-file').click()
+        past_backups(page,picker)
     picker.value.set_files({'name':'paused.nst','mimeType':'application/xml','buffer':data})
     page.wait_for_function('(g)=>JSON.parse(window.__np.text("register_snapshot")).generation!==g',arg=generation)
     page.wait_for_timeout(250)

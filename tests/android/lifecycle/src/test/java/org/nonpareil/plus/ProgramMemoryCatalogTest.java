@@ -99,6 +99,28 @@ public class ProgramMemoryCatalogTest {
         org.robolectric.shadows.ShadowLooper.idleMainLooper(200, java.util.concurrent.TimeUnit.MILLISECONDS);
     }
 
+    @Test public void shortcutAsksBeforeClosingProgramDraft() throws Exception {
+        useFrameClock();
+        MainActivity a = ActivitySessionTest.prepared("25c", "25").create().start().resume().visible().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        View pane = a.programMemory.paneContent();
+        menu(pane, EDIT);
+        accept("model: 25c\n01  07\n02  13 00\n");
+        assertNotNull(a.programMemory.saveDraft());
+        a.onNewIntent(a.calculatorIntent("25"));
+        assertEquals("shortcut silently dropped program edits", "25c", a.currentModel());
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        assertNotNull("Cancel keeps draft", a.programMemory.saveDraft());
+        a.onNewIntent(a.calculatorIntent("25"));
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        settle();
+        assertEquals("25", a.currentModel());
+        a.onNewIntent(a.calculatorIntent("25c"));
+        ListView rows = control(a.programMemory.paneContent(), ListView.class, null);
+        assertTrue("Apply before switch", rows.getItemAtPosition(0).toString().matches("^01  0?7\\s.*"));
+    }
+
     @Test public void draftSurvivesActivityRecreation() throws Exception {
         useFrameClock();
         org.robolectric.android.controller.ActivityController<MainActivity> controller =
@@ -130,6 +152,57 @@ public class ProgramMemoryCatalogTest {
         assertEquals("applied first step", draft, rows.getItemAtPosition(0));
     }
 
+    @Test public void unconvertedListingSurvivesShortcutAndRecreation() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("25c", "25").create().start().resume().visible();
+        MainActivity a = controller.get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        menu(a.programMemory.paneContent(), EDIT);
+        String raw = "01  incomplete line\n";
+        AlertDialog editor = getLatestAlertDialog();
+        control(editor.getWindow().getDecorView(), EditText.class, null).setText(raw);
+        assertNotNull("text alone is a draft", a.programMemory.saveDraft());
+        a.onNewIntent(a.calculatorIntent("25"));
+        assertEquals("25c", a.currentModel());
+        getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        settle();
+        for (int i = 0; i < 2; i++) {
+            controller = ActivitySessionTest.recreate(controller);
+            editor = getLatestAlertDialog();
+            assertEquals(raw, control(editor.getWindow().getDecorView(), EditText.class, null).getText().toString());
+            editor.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            assertTrue("invalid text still editable", editor.isShowing());
+        }
+    }
+
+    @Test public void oversizedPasteKeepsTheLastAcceptedDraftSmallEnoughForHome() throws Exception {
+        useFrameClock();
+        org.robolectric.android.controller.ActivityController<MainActivity> controller =
+                ActivitySessionTest.prepared("25c").create().start().resume().visible();
+        MainActivity a = controller.get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        menu(a.programMemory.paneContent(), EDIT);
+        EditText input = control(getLatestAlertDialog().getWindow().getDecorView(), EditText.class, null);
+        String part = new String(new char[120000]).replace('\0', '7');
+        input.setText(part);
+        for (int i = 1; i < 10; i++) input.append(part);
+        android.os.Parcel parcel = android.os.Parcel.obtain();
+        try {
+            parcel.writeBundle(a.programMemory.saveDraft());
+            assertTrue("draft sent through Binder: " + parcel.dataSize(), parcel.dataSize() < 300000);
+        } finally { parcel.recycle(); }
+        settle();
+        assertNotNull("oversized paste reported", input.getError());
+        assertEquals(part + part, input.getText().toString());
+        // Count UTF-8 bytes and leave selected text untouched when replacement is refused.
+        input.getText().replace(0, 500, new String(new char[10000]).replace('\0', '中'));
+        assertEquals(part + part, input.getText().toString());
+        ActivitySessionTest.recreate(controller);
+        EditText restored = control(getLatestAlertDialog().getWindow().getDecorView(), EditText.class, null);
+        assertEquals(part + part, restored.getText().toString());
+    }
+
     @Test public void newNamedDraftSurvivesRecreation() throws Exception {
         useFrameClock();
         org.robolectric.android.controller.ActivityController<MainActivity> controller =
@@ -148,6 +221,27 @@ public class ProgramMemoryCatalogTest {
         assertEquals("ALPHA", catalog.getSelectedItem().toString());
         control(pane, Button.class, "Apply").performClick();
         assertTrue(java.util.Arrays.toString(MainActivity.progmemCatalog(a.registerHandle())).contains("ALPHA"));
+    }
+
+    @Test public void failedListingSnapshotDoesNotOpenPicker() throws Exception {
+        MainActivity a = ActivitySessionTest.prepared("25c").create().start().resume().get();
+        for (int i = 0; i < 80; i++) MainActivity.tick(a.registerHandle(), 0.05);
+        assertEquals(MainActivity.programLoad(a.registerHandle(), "model: 25c\n01  01\n02  13 00\n", true),
+                0, MainActivity.programStatus());
+        Files.createDirectory(a.getCacheDir().toPath().resolve("progmem-export.txt"));
+        a.programMemory.paneContent();
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(a.programMemory,
+                "document", org.robolectric.util.ReflectionHelpers.ClassParameter.from(boolean.class, true));
+        assertNull("picker after incomplete export", org.robolectric.Shadows.shadowOf(a).getNextStartedActivity());
+        assertTrue(a.programMemory.lastMessage.contains("listing"));
+    }
+
+    @Test public void missingRawSnapshotLeavesDestinationAlone() throws Exception {
+        MainActivity a = ActivitySessionTest.prepared("41cv").create().start().resume().get();
+        Path destination = Files.write(a.getFilesDir().toPath().resolve("old.raw"), new byte[]{1,2,3});
+        a.onActivityResult(ProgramMemory.SAVE_RAW, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(destination.toFile())));
+        assertArrayEquals(new byte[]{1,2,3}, Files.readAllBytes(destination));
+        assertNotNull("failure visible without editor", getLatestAlertDialog());
     }
 
     @Test public void changedProgramOffersDraftForCopy() throws Exception {
