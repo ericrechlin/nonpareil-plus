@@ -7044,7 +7044,7 @@ int main(int argc, char **argv) {
       if (!forty.isEmpty()) {
         npq::MainWindow mm(root);
         mm.show();
-        mm.openDocument(forty);
+        mm.openFresh(forty);   // not the session an earlier test left, which can hold a module
         QApplication::processEvents();
         CHECK(mm.action("HP-41 Modules...") && mm.action("HP-41 Modules...")->isVisible(), "HP-41 Modules is not offered for an HP-41");
         mm.showModules();
