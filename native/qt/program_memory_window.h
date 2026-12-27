@@ -23,10 +23,12 @@ class ProgramMemoryWindow : public QDialog {
 public:
   explicit ProgramMemoryWindow(FaceWidget *face, QWidget *parent = nullptr);
   ~ProgramMemoryWindow() override;
-  // Read the open calculator's program again (a different calculator, or Reload); keeps no draft.
-  void refresh();
-  // The program was replaced behind the window (a Program Library load, a restored state, a card): the steps shown are the old
-  // program's, and Apply would put it back. Reads it again and says so when that drops unapplied edits.
+  bool hasEdits() const;
+  // A confirmed replacement or explicit Reload can discard a draft.
+  void calculatorChanged();
+  void refresh(bool discard = false);
+  // A library or card can replace the program in the background. Keep pending
+  // edits for copying and block Apply until Reload reads the new program.
   void memoryChanged();
   bool cardRead() const;   // a card has brought a program since the window read the calculator's
   // For tests: the steps shown, the status line, and the buttons' actions.
@@ -88,6 +90,7 @@ private:
   npq_pm *pm_;
   QString model_;
   unsigned programsRead_ = 0;
+  bool changedUnderDraft_ = false;
   bool ready_ = false, editingCell_ = false, draftItem_ = false;
   QComboBox *catalog_, *picker_;
   QLabel *programLabel_, *status_;

@@ -48,7 +48,7 @@ static struct {
   HWND window;
   sim_t *sim;
   bool browsing, all_regs, history, transfers;
-  int chip, chips;
+  int chip, chips, edit_chip;
   uint64_t topology, rom_version;
   sim_debug_record *record;
   HWND profile_window, preview;
@@ -57,7 +57,8 @@ static struct {
   int paint_width, paint_height;
   sim_history_entry snapshot[SIM_HISTORY_SIZE];
   addr_t origin, memory;
-  int count, edit_list, format, drag;
+  int count, edit_list, edit_target, format, drag;
+  bool stale_target;
   unsigned limit;
   double horizontal, vertical;
   RECT column_bar, row_bar;
@@ -155,7 +156,7 @@ static void db_status_controls(bool running) {
     EnableWindow(db_control(id), enabled);
     EnableMenuItem(GetMenu(debugger.window), id, MF_BYCOMMAND | (enabled ? MF_ENABLED : MF_GRAYED));
   }
-  bool writable = !running && debugger.edit_list != 0;
+  bool writable = !running && debugger.edit_list != 0 && !debugger.stale_target;
   if (!!IsWindowEnabled(db_control(DB_WRITE)) != writable) EnableWindow(db_control(DB_WRITE), writable);
 }
 static int db_add(int id, const char *s, int data) {
@@ -414,19 +415,31 @@ static void db_memory(bool live) {
 }
 static void db_cancel_edit(void) {
   debugger.edit_list = 0;
+  debugger.stale_target = false;
   SetWindowTextA(db_control(DB_EDIT_LABEL), "Select a register or RAM word to edit");
   SetWindowTextA(db_control(DB_VALUE), "");
   EnableWindow(db_control(DB_VALUE), FALSE);
   EnableWindow(db_control(DB_WRITE), FALSE);
 }
 static void db_refresh(void) {
-  if (!debugger.window || !app)
+  if (!debugger.window || !app || held_draft(debugger.window))
     return;
   addr_t pc;
   if (!np_debug_pc(app, &pc))
     return;
+  // Repaint the live listing, register values and memory even when a
+  // write is pending. The list boxes lose their selection on rebuild.
+  bool editing = debugger.sim && debugger.edit_list && SendMessage(db_control(DB_VALUE), EM_GETMODIFY, 0, 0);
+  if (editing && (debugger.sim != app->sim || debugger.topology != np_rr_topology(app) ||
+                  (debugger.edit_list == DB_REGS && debugger.chip != debugger.edit_chip)))
+    debugger.stale_target = true;
   if (debugger.sim != app->sim) {
-    if (debugger.profile_window) DestroyWindow(debugger.profile_window);
+    if (!editing) db_cancel_edit();
+    if (debugger.profile_window) {
+      char *profile = np_debug_report_text(app, false, NP_DB_PROFILE, 0, -1, false);
+      SetDlgItemTextA(debugger.profile_window, 1, profile ? profile : "");
+      free(profile);
+    }
     debugger.sim = app->sim;
     bool changed = debugger.record != NULL;
     debugger.record = sim_record_open(app->sim);
@@ -479,11 +492,22 @@ static void db_refresh(void) {
   arch_t arch = calcdef_get_arch(sim_get_calcdef(app->sim));
   debugger.limit = np_debug_ram_limit(app);
   if (debugger.memory >= debugger.limit) debugger.memory = 0;
-  db_cancel_edit();
+  if (!editing) db_cancel_edit();
   for (int id = DB_CODE; id <= DB_STACK; id++) SendMessage(db_control(id), WM_SETREDRAW, FALSE, 0);
   db_code(pc);
   db_registers();
   db_memory(false);
+  if (editing) {
+    HWND list = db_control(debugger.edit_list);
+    int rows = (int)SendMessage(list, LB_GETCOUNT, 0, 0), selected = -1;
+    for (int i = 0; !debugger.stale_target && i < rows; ++i)
+      if ((int)SendMessage(list, LB_GETITEMDATA, i, 0) == debugger.edit_target) { selected = i; break; }
+    SendMessage(list, LB_SETCURSEL, selected, 0);
+    if (selected < 0) {
+      debugger.stale_target = true;
+      db_message("Register changed. Copy the pending value before selecting a new destination.");
+    }
+  }
   db_stack(arch);
   for (int id = DB_CODE; id <= DB_STACK; id++) {
     SendMessage(db_control(id), WM_SETREDRAW, TRUE, 0);
@@ -537,6 +561,7 @@ static void db_select_value(int id) {
       n += (size_t)snprintf(text + n, sizeof text - n, i ? " %02X" : "%02X", hp75_peek(capricorn_machine(app->sim), (uint16_t)(at + i)));
     snprintf(label, sizeof label, "Bytes from %04X (hex)", at);
     debugger.edit_list = id;
+    debugger.edit_target = at;
     SetWindowTextA(db_control(DB_EDIT_LABEL), label);
     SetWindowTextA(db_control(DB_VALUE), text);
     EnableWindow(db_control(DB_VALUE), TRUE);
@@ -546,6 +571,8 @@ static void db_select_value(int id) {
   if (!db_edit_row(id, &row) || !np_rr_read(app, &row, &v))
     return;
   debugger.edit_list = id;
+  debugger.edit_target = db_selection(id);
+  debugger.edit_chip = debugger.chip;
   char text[24];
   snprintf(text, sizeof text, "%0*llX", (row.bits + 3) / 4, (unsigned long long)v);
   SetWindowTextA(db_control(DB_EDIT_LABEL), row.label);
@@ -1108,6 +1135,7 @@ static LRESULT CALLBACK db_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
   }
   case WM_TIMER:
+    if (held_draft(w)) return 0;
     if (app && app->sim != debugger.sim)
       db_refresh();
     else {
@@ -1155,6 +1183,7 @@ static LRESULT CALLBACK db_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     }
     return 0;
   case WM_COMMAND: {
+    if (held_draft(w)) return 0;
     int id = LOWORD(wp), event = HIWORD(wp);
     if (!app)
       return 0;
@@ -1301,11 +1330,15 @@ static LRESULT CALLBACK db_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       db_memory(false);
       return 0;
     }
+    if (id == DB_WRITE && debugger.edit_list &&
+        (debugger.stale_target || db_selection(debugger.edit_list) != debugger.edit_target ||
+         debugger.topology != np_rr_topology(app))) return 0;
     if (id == DB_WRITE && debugger.edit_list && np_capricorn(app)) {
       char value[80];
       GetWindowTextA(db_control(DB_VALUE), value, sizeof value);
       int at = db_selection(DB_RAM);
       if (at >= 0 && np_debug_write_ram(app, at, value)) {
+        SendMessage(db_control(DB_VALUE),EM_SETMODIFY,FALSE,0);
         db_message("Bytes written");
         debug_refresh();
         InvalidateRect(owner, NULL, FALSE);
@@ -1318,6 +1351,7 @@ static LRESULT CALLBACK db_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       np_register_row row;
       GetWindowTextA(db_control(DB_VALUE), value, sizeof value);
       if (db_edit_row(debugger.edit_list, &row) && np_rr_write(app, &row, value)) {
+        SendMessage(db_control(DB_VALUE),EM_SETMODIFY,FALSE,0);
         db_message("Value written");
         debug_refresh();
         InvalidateRect(owner, NULL, FALSE);

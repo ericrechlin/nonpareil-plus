@@ -27,6 +27,7 @@ LinkWindow::LinkWindow(FaceWidget *face, npq_link kind, QWidget *parent) : QDial
   }
   for (int i = 0; i < labels.size(); i++) {
     fields_[i] = new QLineEdit(values[i], this);
+    fields_[i]->setProperty("saved", values[i]);
     form->addRow(labels[i], fields_[i]);
   }
   layout->addLayout(form);
@@ -54,6 +55,15 @@ LinkWindow::LinkWindow(FaceWidget *face, npq_link kind, QWidget *parent) : QDial
   timer_.setInterval(250);
   connect(&timer_, &QTimer::timeout, this, [this] { refresh(); });
   resize(460, 260);
+}
+
+bool LinkWindow::hasEdits() const {
+  for (auto *field : fields_) if (field && field->isModified()) return true;
+  return false;
+}
+
+void LinkWindow::discardEdits() {
+  for (auto *field : fields_) if (field) field->setText(field->property("saved").toString());
 }
 
 void LinkWindow::refresh() {
@@ -91,6 +101,10 @@ QString LinkWindow::connectNow() {
                                                                                     : tr("Enter a valid UDP port (1-65535).");
   } else if (!npq_link_connect(a, kind_, fields_[0]->text().trimmed().toUtf8().constData(), first, second, message, sizeof message)) {
     problem = QString::fromUtf8(message);
+  }
+  if (problem.isEmpty()) for (auto *field : fields_) if (field) {
+    field->setProperty("saved", field->text());
+    field->setModified(false);
   }
   refresh();
   return problem;

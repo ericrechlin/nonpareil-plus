@@ -51,9 +51,16 @@ final class NutRamEditor extends LinearLayout {
         hint.setOnClickListener(v -> tapAway());
     }
 
+    boolean hasEdits() { return editing; }
+    void discard() {
+        pendingSave = null;
+        editing = false;
+        handle = 0;
+    }
+
     void refresh(long h) {
-        handle = h;
         if (editing || h == 0) return;
+        handle = h;
         String data = MainActivity.nutRamText(h);
         if (data.equals(text)) return;
         text = data;
@@ -151,6 +158,7 @@ final class NutRamEditor extends LinearLayout {
     }
 
     private void finish(String value, String address) {
+        if (!editing || handle == 0 || handle != activity.registerHandle()) return;
         pendingSave = null;
         String why = "";
         int colon = address.indexOf(':');

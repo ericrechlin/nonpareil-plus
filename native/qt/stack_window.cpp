@@ -42,7 +42,19 @@ npq_app *StackWindow::app() const { return face_->app(); }
 void StackWindow::showEvent(QShowEvent *e) { QDialog::showEvent(e); refresh(); timer_.start(); }
 void StackWindow::hideEvent(QHideEvent *e) { timer_.stop(); QDialog::hideEvent(e); }
 
+bool StackWindow::hasEdits() const {
+  for (const auto &row : stack_) if (row.dirty) return true;
+  return registerDirty_ || cellDirty_;
+}
+
+void StackWindow::calculatorChanged() {
+  report_.clear();
+  signature_.clear();
+  if (isVisible()) refresh();
+}
+
 void StackWindow::refresh() {
+  if (property("earlierTitle").isValid()) return;   // read-only draft of a previous LP calculator
   if (!app() || npq_is_hp75_calculator(app())) {   // no calculator (or none with a stack): nothing to show
     if (isVisible()) hide();
     return;
@@ -89,6 +101,9 @@ void StackWindow::applyReport(const QByteArray &fields, const QByteArray &mask) 
   }
   signature += QString("s%1f%2").arg(stack).arg(flags);
   if (signature != signature_ || !body_) {
+    // Rebuilding deletes the fields. Defer a layout change until edits
+    // are settled. An approved replacement clears signature_ first.
+    if (!signature_.isEmpty() && hasEdits()) return;
     signature_ = signature;
     rebuild(records);
   }
@@ -231,7 +246,7 @@ void StackWindow::rebuild(const QVector<Record> &records) {
     right->addWidget(title);
     right->addWidget(registers_, 1);
     right->addLayout(editRow);
-    connect(registers_, &QTreeWidget::itemSelectionChanged, this, [this] { registerDirty_ = false; registerSelected(); });
+    connect(registers_, &QTreeWidget::itemSelectionChanged, this, [this] { if (!updating_) { registerDirty_ = false; registerSelected(); } });
     connect(registerEdit_, &QLineEdit::textEdited, this, [this] { if (!updating_) registerDirty_ = true; });
     auto setRegisterRow = [this] {
       const auto picked = registers_->selectedItems();

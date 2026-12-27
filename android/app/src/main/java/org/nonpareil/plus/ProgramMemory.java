@@ -57,6 +57,9 @@ final class ProgramMemory {
  private int displayedProgram=-1;
  private boolean edited;
  private Bundle pendingDraft;
+ // Capture edited LP steps while their model is still active. A board key
+ // can change models before Java next runs, invalidating the native editor.
+ private String lpListing;
  private String original;
  private long session;
  private boolean ready;
@@ -68,7 +71,12 @@ final class ProgramMemory {
 
  ProgramMemory(MainActivity owner){activity=owner;}
 
+ private boolean unapplied(){return ready&&"yes".equals(command("unapplied",0,""));}
  private String unconverted(){
+  if(codePopup!=null&&codePopup.isShowing()){
+   EditText input=(EditText)codePopup.getContentView();
+   if(!input.getText().toString().equals(input.getTag()))return input.getText().toString();
+  }
   if(textDialog==null||!textDialog.isShowing()||initialListing.contentEquals(listingInput.getText()))return null;
   return listingInput.getText().toString();
  }
@@ -76,10 +84,12 @@ final class ProgramMemory {
  Bundle saveDraft(){
   if(pendingDraft!=null)return pendingDraft;
   String raw=unconverted();
-  boolean stepsChanged=edited&&undoButton.isEnabled();
+  boolean stepsChanged=unapplied();
   if(!stepsChanged&&raw==null)return null;
   String text=command("edit-text",0,"");
-  if(text==null)return null;
+  if(text==null)text=lpListing!=null?lpListing:original;
+  if(text==null&&raw==null)return null;
+  if(text==null)text="";
   Bundle draft=new Bundle();
   if(raw!=null)draft.putByteArray("raw",raw.getBytes(StandardCharsets.UTF_8));
   draft.putBoolean("steps",stepsChanged);
@@ -94,7 +104,27 @@ final class ProgramMemory {
  }
 
  void restoreDraft(Bundle draft){pendingDraft=draft;}
+ void holdDraft(Bundle draft,String owner){
+  if(draft==null)return;
+  if(!draft.getBoolean("earlier"))draft.putString("model",owner);
+  draft.putBoolean("earlier",true);
+  pendingDraft=draft;
+  offerDraft();
+ }
  void offerDraft(){
+  if(pendingDraft!=null&&pendingDraft.getBoolean("earlier")){
+   if(guard!=null&&guard.isShowing())return;
+   byte[] raw=pendingDraft.getByteArray("raw");
+   String text=new String(pendingDraft.getByteArray("text"),StandardCharsets.UTF_8);
+   if(raw!=null)text=new String(raw,StandardCharsets.UTF_8)+(pendingDraft.getBoolean("steps")?"\n\n"+text:"");
+   EditText listing=new EditText(activity);
+   listing.setText(text);listing.setKeyListener(null);listing.setTextIsSelectable(true);
+   guard=activity.dialogs.builder().setTitle("Program Memory - HP-"+pendingDraft.getString("model"))
+    .setMessage("These edits belong to the earlier calculator. Copy them before discarding.")
+    .setView(listing).setCancelable(false)
+    .setPositiveButton("Discard edits",(d,w)->pendingDraft=null).show();
+   return;
+  }
   if(pendingDraft!=null&&content==null&&MainActivity.progmemSupported(activity.registerHandle()))show();
   if(restoredListing!=null){editText();restoredListing=null;}
  }
@@ -199,11 +229,14 @@ final class ProgramMemory {
   if(at>=0)list.setItemChecked(at,true);else if(!steps.isEmpty())list.setItemChecked(steps.size()-1,true);
   updateInstructionLabels(selected());
   String undo=command("undo-label",0,""), redo=command("redo-label",0,"");
-  undoButton.setEnabled(ready && undo!=null && !undo.isEmpty());
-  redoButton.setEnabled(ready && redo!=null && !redo.isEmpty());
-  undoButton.setTooltipText(undoButton.isEnabled()?"Undo "+undo:"Undo");
-  redoButton.setTooltipText(redoButton.isEnabled()?"Redo "+redo:"Redo");
-  edited=undoButton.isEnabled() || redoButton.isEnabled();
+  boolean canUndo=ready&&undo!=null&&!undo.isEmpty(),canRedo=ready&&redo!=null&&!redo.isEmpty();
+  undoButton.setEnabled(canUndo);
+  redoButton.setEnabled(canRedo);
+  undoButton.setTooltipText(canUndo?"Undo "+undo:"Undo");
+  redoButton.setTooltipText(canRedo?"Redo "+redo:"Redo");
+  edited=canUndo||canRedo;
+  boolean pendingSteps=unapplied();
+  lpListing=pendingSteps&&MainActivity.lpPresent(activity.registerHandle())?command("edit-text",0,""):null;
   if(programs!=null){
    String draft=command("new-name",0,"");
    if(draft==null)draft="";
@@ -218,9 +251,9 @@ final class ProgramMemory {
      programs.setAdapter(pending);
     }
    }
-   programs.setEnabled(!undoButton.isEnabled() && programs.getCount()>0);
+   programs.setEnabled(!pendingSteps && programs.getCount()>0);
   }
-  if(newButton!=null)newButton.setEnabled(ready&&!undoButton.isEnabled());
+  if(newButton!=null)newButton.setEnabled(ready&&!pendingSteps);
   insertButton.setEnabled(ready);
   applyButton.setEnabled(ready);
   boolean any=selected()>=0;
@@ -311,19 +344,13 @@ final class ProgramMemory {
  }
 
  private AlertDialog guard;
+ boolean hasEdits(){return pendingDraft!=null||unapplied()||unconverted()!=null;}
+ boolean owns(AlertDialog d){return d==dialog||d==textDialog||d==guard;}
+ boolean canApply(){return pendingDraft==null&&unconverted()==null&&unapplied();}
  void resolve(String action,Runnable proceed){
   if(guard!=null&&guard.isShowing())return;
-  if(pendingDraft!=null){offerDraft();return;}
-  if(unconverted()!=null){
-   guard=activity.dialogs.builder().setTitle("Pending program edits")
-    .setMessage("Discard the text you have not converted before "+action+"?")
-    .setNegativeButton("Discard text",(d,w)->{textDialog.dismiss();guard=null;resolve(action,proceed);})
-    .setNeutralButton("Cancel",null).show();
-   return;
-  }
-  if(!edited||!undoButton.isEnabled()){proceed.run();return;}
   guard=activity.dialogs.builder().setTitle("Pending program edits")
-   .setMessage("Apply or discard program edits before "+action+".")
+   .setMessage("Apply or discard edits in Program Memory before "+action+".")
    .setPositiveButton("Apply",(d,w)->{if(apply())proceed.run();else activity.cardMessage(lastMessage);})
    .setNegativeButton("Discard",(d,w)->proceed.run())
    .setNeutralButton("Cancel",null).show();
@@ -377,18 +404,26 @@ final class ProgramMemory {
    session=MainActivity.newProgramEditor();
    content=buildEditor();
   }
-  if(pendingDraft!=null)recoverDraft(pendingDraft);
-  else if(!edited){if(programs!=null)reloadCatalog();else reload();}
+  if(pendingDraft!=null)offerOrRecover();
+  else if(!edited&&!hasEdits()){if(programs!=null)reloadCatalog();else reload();}
   return content;
+ }
+
+ private void offerOrRecover(){
+  if(pendingDraft.getBoolean("earlier"))offerDraft();
+  else recoverDraft(pendingDraft);
  }
 
  boolean modelChanged(){
   boolean open=dialog!=null&&dialog.isShowing();
+  pendingDraft=null;
   close();
   return open;
  }
 
+ private int revision;
  void close(){
+  revision++;
   if(dialog!=null)dialog.dismiss();
   if(textDialog!=null)textDialog.dismiss();
   if(codePopup!=null)codePopup.dismiss();
@@ -407,7 +442,7 @@ final class ProgramMemory {
   lastTap=-1;
   programs=null;
   catalogChoices=null;
-  shownDraft="";
+  shownDraft="";lpListing=null;
   mnemonicPicker=null;
   instructionLabels=null;
   pickerShift="";
@@ -540,6 +575,7 @@ final class ProgramMemory {
   field.setSingleLine();
   field.setContentDescription(activity.toolModel().startsWith("41")?"Opcode (hex)":"Key code");
   field.setText(steps.get(position).inputText());
+  field.setTag(field.getText().toString());
   field.selectAll();
   android.widget.PopupWindow popup=new android.widget.PopupWindow(field,row.getWidth(),-2,true);
   codePopup=popup;
@@ -549,6 +585,7 @@ final class ProgramMemory {
   field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
   field.setOnEditorActionListener((v,action,event)->{
    if(event!=null && event.getAction()!=android.view.KeyEvent.ACTION_DOWN)return true;
+   if(popup!=codePopup||!popup.isShowing())return true;
    if(perform("replace",position,field.getText().toString().trim()))popup.dismiss();
    else field.setError(lastMessage);
    return true;
@@ -584,8 +621,7 @@ final class ProgramMemory {
  private boolean hp41(){return activity.toolModel().startsWith("41");}
  /** A .raw file holds programs as calculator memory has them, so a draft is applied first. */
  private boolean rawBlocked(){
-  String undo=command("undo-label",0,"");
-  if(undo==null||undo.isEmpty())return false;
+  if(!unapplied())return false;
   setStatus("Apply or Reload first: a .raw file holds the programs as they are in calculator memory.");
   return true;
  }
@@ -658,8 +694,7 @@ final class ProgramMemory {
      if(hp41()&&name!=null&&name.toLowerCase(Locale.ROOT).endsWith(".raw")){
       if(bytes.size()>8192)throw new java.io.IOException("The file is too large for HP-41 program memory.");
       byte[] raw=bytes.toByteArray();
-      String undo=command("undo-label",0,"");
-      if(undo!=null&&!undo.isEmpty())
+      if(unapplied())
        activity.dialogs.builder().setMessage("Importing a .raw file adds its programs to calculator memory and discards the unapplied edits here. Continue?")
         .setPositiveButton("Import",(d,w)->{try{importRaw(raw);}catch(java.io.IOException ex){setStatus(ex.getMessage());}})
         .setNegativeButton("Cancel",null).show();
@@ -849,7 +884,8 @@ final class ProgramMemory {
   Button button=new Button(activity);
   button.setText(label);
   row.addView(button,new LinearLayout.LayoutParams(0,LinearLayout.LayoutParams.WRAP_CONTENT,1f));
-  button.setOnClickListener(v->action.run());
+  int owner=revision;
+  button.setOnClickListener(v->{if(owner==revision)action.run();});
   return button;
  }
 }

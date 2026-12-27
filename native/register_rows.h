@@ -34,7 +34,7 @@ static uint64_t np_rr_hash(uint64_t h,uint64_t value) {
 static uint64_t np_rr_topology(np_app *a) {
   if(!a || !a->sim)return 0;
   uint64_t h=np_rr_hash(UINT64_C(14695981039346656037),(uintptr_t)a->sim);
-  for(const unsigned char *p=(const unsigned char*)a->kml->model;*p;p++)h=np_rr_hash(h,*p);
+  for(const unsigned char *p=(const unsigned char*)np_active_model(a);*p;p++)h=np_rr_hash(h,*p);
   for(chip_t *c=sim_get_next_chip(a->sim,NULL);c;c=sim_get_next_chip(a->sim,c)) {
     h=np_rr_hash(h,(uintptr_t)c);h=np_rr_hash(h,sim_get_chip_info(a->sim,c)->type);
     int count=sim_get_reg_count(a->sim,c);h=np_rr_hash(h,(unsigned)count);

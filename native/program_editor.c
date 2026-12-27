@@ -444,8 +444,7 @@ int np_editor_draft_index(const np_program_editor *e) {
   return e->draft && e->draft->slot ? e->draft->slot - 'A' : e->index;
 }
 
-static bool record_edit(np_program_editor *e, np_editor_draft *d, const char *action, int row) {
-  const np_editor_draft *old = e->draft;
+static bool same_draft(const np_editor_draft *old, const np_editor_draft *d) {
   bool same =
       old->count == d->count && old->display_only == d->display_only &&
       old->new_program == d->new_program && old->import_by_name == d->import_by_name &&
@@ -455,7 +454,21 @@ static bool record_edit(np_program_editor *e, np_editor_draft *d, const char *ac
   for (int i = 0; same && i < d->count; i++)
     same = !strcmp(old->row[i].codes, d->row[i].codes) &&
            !strcmp(old->row[i].mnemonic, d->row[i].mnemonic);
-  if (same) {
+  return same;
+}
+
+/* Open and successful Apply both start history with a fresh read of the
+   calculator. Compare with that read, including notes and other slots.
+   Two edits can cancel each other even when both can still be undone. */
+bool np_editor_has_edits(const np_program_editor *e) {
+  const np_editor_draft *resident = e->draft;
+  if (!resident || !resident->prev) return false;
+  while (resident->prev) resident = resident->prev;
+  return !same_draft(resident, e->draft);
+}
+
+static bool record_edit(np_program_editor *e, np_editor_draft *d, const char *action, int row) {
+  if (same_draft(e->draft, d)) {
     free_revisions(d);
     snprintf(e->message, sizeof e->message, "The draft already contains this %s.",
              row < 0 ? "listing" : "step");
@@ -483,7 +496,7 @@ const char *np_editor_new_name(const np_program_editor *e) {
 bool np_editor_new_program(np_program_editor *e, const char *name) {
   if (e->kind != NP_PROGMEM_HP41_CATALOG || !e->draft)
     return fail(e, "New programs are available on the HP-41 series.");
-  if (e->draft->prev)
+  if (np_editor_has_edits(e))
     return fail(e, "Apply, Undo, or Reload the current edits before starting a new program.");
   if (!name || strlen(name) > 28 || strpbrk(name, "\r\n\t"))
     return fail(e, "Enter an HP-41 program name of 1 to 7 characters.");
@@ -1272,6 +1285,10 @@ bool np_editor_convert(np_program_editor *e, const char *text) {
 
 char *np_editor_command(np_program_editor *e, np_app *app, const char *cmd, int at,
                         const char *value) {
+  /* A board key can change the running model before the UI gets to ask.
+     This query uses only the captured draft and never accesses the app. */
+  if (!strcmp(cmd, "unapplied"))
+    return strdup(np_editor_has_edits(e) ? "yes" : "no");
   if (!strcmp(cmd, "message"))
     return strdup(e->message);
   if (!strcmp(cmd, "errors"))

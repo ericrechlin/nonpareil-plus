@@ -26,6 +26,8 @@ class StackWindow : public QDialog {
   Q_OBJECT
 public:
   explicit StackWindow(FaceWidget *face, QWidget *parent = nullptr);
+  bool hasEdits() const;
+  void calculatorChanged();
   void refresh();                       // read the calculator and update what changed
   void showEvent(QShowEvent *) override;
   void hideEvent(QHideEvent *) override;

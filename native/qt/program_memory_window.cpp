@@ -147,7 +147,7 @@ ProgramMemoryWindow::ProgramMemoryWindow(FaceWidget *face, QWidget *parent)
   connect(exportAllButton_, &QPushButton::clicked, this, &ProgramMemoryWindow::exportAll);
   connect(copyButton_, &QPushButton::clicked, this, &ProgramMemoryWindow::copyListing);
   connect(pasteButton_, &QPushButton::clicked, this, &ProgramMemoryWindow::pasteListing);
-  connect(reload_, &QPushButton::clicked, this, [this] { refresh(); });
+  connect(reload_, &QPushButton::clicked, this, [this] { refresh(true); });
   connect(insert_, &QPushButton::clicked, this, &ProgramMemoryWindow::insertStep);
   connect(change_, &QPushButton::clicked, this, &ProgramMemoryWindow::changeStep);
   connect(remove_, &QPushButton::clicked, this, &ProgramMemoryWindow::removeStep);
@@ -174,7 +174,23 @@ QString ProgramMemoryWindow::status() const { return status_->text(); }
 int ProgramMemoryWindow::choiceCount() const { return npq_pm_choices(pm_); }
 void ProgramMemoryWindow::setStatus(const QString &text) { status_->setText(text); }
 
-void ProgramMemoryWindow::refresh() {
+bool ProgramMemoryWindow::hasEdits() const {
+  return editingCell_ || picker_->lineEdit()->isModified() || (textMode() && text_->document()->isModified()) || npq_pm_has_edits(pm_);
+}
+
+void ProgramMemoryWindow::calculatorChanged() {
+  const bool discarded = hasEdits();
+  editingCell_ = draftItem_ = false;
+  text_->clear();
+  { const QSignalBlocker block(catalog_); catalog_->clear(); }
+  refresh(true);
+  if (discarded && ready_) setStatus(tr("Program memory changed; the unapplied edits were discarded."));
+}
+
+void ProgramMemoryWindow::refresh(bool discard) {
+  if (property("earlierTitle").isValid()) return;   // read-only draft of a previous LP calculator
+  if (!discard && hasEdits()) return;
+  changedUnderDraft_ = false;
   if (!app()) { hide(); return; }
   if (textMode()) leaveText();
   model_ = utf8(npq_model(app()));
@@ -185,10 +201,14 @@ void ProgramMemoryWindow::refresh() {
 }
 
 void ProgramMemoryWindow::memoryChanged() {
-  const bool edits = editingCell_ || textMode() || *npq_pm_history_label(pm_, false);
-  editingCell_ = false;
+  if (hasEdits()) {
+    programsRead_ = npq_programs_read(app());
+    changedUnderDraft_ = true;
+    apply_->setEnabled(false);
+    setStatus(tr("Program memory changed. Copy your edits before choosing Reload."));
+    return;
+  }
   refresh();
-  if (edits && ready_) setStatus(tr("Program memory changed; the unapplied edits were discarded."));
 }
 
 bool ProgramMemoryWindow::cardRead() const { return app() && npq_programs_read(app()) != programsRead_; }
@@ -262,13 +282,13 @@ void ProgramMemoryWindow::updateButtons() {
   redo_->setToolTip(redoable ? tr("Redo %1").arg(utf8(npq_pm_history_label(pm_, true))) : tr("Redo"));
   change_->setEnabled(!editing && ready_ && selected);
   remove_->setEnabled(!editing && ready_ && selected);
-  apply_->setEnabled(!editing && ready_);
+  apply_->setEnabled(!editing && ready_ && !changedUnderDraft_);
   insert_->setEnabled(!editing && ready_);
   picker_->setEnabled(!editing && ready_);
   reload_->setEnabled(!editing);
   textButton_->setEnabled(!editing);
   exportAllButton_->setEnabled(hp41());
-  newButton_->setEnabled(!editing && ready_ && !undoable);
+  newButton_->setEnabled(!editing && ready_ && !npq_pm_has_edits(pm_));
   if (app() && !catalog_->isHidden()) {
     const QString draft = utf8(npq_pm_new_name(pm_));
     QSignalBlocker block(catalog_);
@@ -281,7 +301,7 @@ void ProgramMemoryWindow::updateButtons() {
       catalog_->setCurrentIndex(npq_pm_index(pm_));
       draftItem_ = false;
     }
-    catalog_->setEnabled(!editing && !undoable && catalog_->count() > 0);
+    catalog_->setEnabled(!editing && !npq_pm_has_edits(pm_) && catalog_->count() > 0);
   }
 }
 
@@ -310,6 +330,7 @@ void ProgramMemoryWindow::insertStep() {
   if (choice < 0 || choice >= npq_pm_choices(pm_)) { setStatus(tr("Choose an instruction.")); return; }
   int row = selectedRow();
   if (row < 0) row = npq_pm_rows(pm_);
+  picker_->lineEdit()->setModified(false);
   updated(npq_pm_edit(pm_, "insert", row, npq_pm_choice_codes(pm_, choice)), row);
 }
 
@@ -318,6 +339,7 @@ void ProgramMemoryWindow::changeStep() {
   const int choice = pickedChoice(), row = selectedRow();
   if (choice < 0 || choice >= npq_pm_choices(pm_)) { setStatus(tr("Choose an instruction.")); return; }
   if (row < 0) return;
+  picker_->lineEdit()->setModified(false);
   updated(npq_pm_edit(pm_, "replace", row, npq_pm_choice_codes(pm_, choice)), row);
 }
 
@@ -329,7 +351,8 @@ void ProgramMemoryWindow::removeStep() {
 // F2 edits the selected step's codes, Ctrl+Z and Ctrl+Y undo and redo, as on Windows (not while a cell or the listing is being edited: those
 // have their own undo).
 void ProgramMemoryWindow::keyPressEvent(QKeyEvent *e) {
-  if (e->key() == Qt::Key_Escape && (textMode() || *npq_pm_history_label(pm_, false))) {   // Esc would close the window and lose them
+  if (property("earlierTitle").isValid()) return;
+  if (e->key() == Qt::Key_Escape && (textMode() || npq_pm_has_edits(pm_))) {   // Esc would close the window and lose them
     setStatus(textMode() ? tr("Choose Convert Text to Steps, or Cancel to leave the text.")
                          : tr("The edits are not applied yet: choose Apply, or Reload to discard them."));
     return;
@@ -350,6 +373,7 @@ void ProgramMemoryWindow::undoStep() { updated(npq_pm_history(pm_, false), selec
 void ProgramMemoryWindow::redoStep() { updated(npq_pm_history(pm_, true), selectedRow()); }
 
 void ProgramMemoryWindow::applySteps() {
+  if (changedUnderDraft_ || property("earlierTitle").isValid()) return;
   if (!app() || !ready_) return;
   QString path;
   std::unique_ptr<QTemporaryFile> snapshot;
@@ -465,7 +489,7 @@ bool ProgramMemoryWindow::writeFile(const QString &path, const QByteArray &data)
 }
 
 bool ProgramMemoryWindow::rawBlocked() {
-  if (!textMode() && !*npq_pm_history_label(pm_, false)) return false;
+  if (!textMode() && !npq_pm_has_edits(pm_)) return false;
   setStatus(tr("Apply or Reload first: a .raw file holds the programs as they are in calculator memory."));
   return true;
 }
@@ -485,7 +509,7 @@ void ProgramMemoryWindow::importFile() {
   if (!file.isOpen() || file.error() != QFileDevice::NoError) { setStatus(tr("Cannot read the UTF-8 listing.")); return; }
   if (hp41() && isRaw(path)) {
     if (bytes.size() > 8192) { setStatus(tr("The file is too large for HP-41 program memory.")); return; }
-    if ((*npq_pm_history_label(pm_, false) || textMode()) &&
+    if ((npq_pm_has_edits(pm_) || textMode()) &&
         QMessageBox::question(this, tr("Program Memory"),
                               tr("Importing a .raw file adds its programs to calculator memory and discards the "
                                  "unapplied edits here. Continue?")) != QMessageBox::Yes)

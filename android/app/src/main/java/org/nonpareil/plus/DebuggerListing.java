@@ -156,7 +156,6 @@ final class DebuggerListing extends LinearLayout {
         return MainActivity.debugResolve(handle, field.getText().toString().trim());
     }
     private void inspect() {
-        android.app.AlertDialog dialog = activity.dialogs.builder().create();
         ScrollView scroll = new ScrollView(activity);
         LinearLayout content = new LinearLayout(activity);
         content.setPadding(activity.dp(12), 0, activity.dp(12), 0);
@@ -168,6 +167,7 @@ final class DebuggerListing extends LinearLayout {
         final boolean bytes = pageSize > 16;
         EditText address = hexField(content, bytes ? "Address (hex or name)" : "Address (hex)",
             String.format(java.util.Locale.ROOT, "%04X", cursor >= 0 ? cursor : pc));
+        address.setTag(CalculatorDialogs.DESTINATION);
         Spinner format = new Spinner(activity);
         format.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_spinner_dropdown_item,
             activity.registerEditor.supportedFormats()));
@@ -181,6 +181,8 @@ final class DebuggerListing extends LinearLayout {
         if (!bytes)
             content.addView(format);
         EditText value = hexField(content, bytes ? "RAM bytes (hex)" : "RAM word (hex)", "");
+        android.app.AlertDialog dialog = activity.dialogs.builder()
+            .setTitle("Inspect execution and memory").setView(scroll).create();
         TextView output = new TextView(activity);
         output.setTypeface(Typeface.MONOSPACE);
         output.setTextIsSelectable(true);
@@ -235,6 +237,7 @@ final class DebuggerListing extends LinearLayout {
                                              : "Write rejected. Check the address and hexadecimal word.");
                         return;
                     }
+                    if (action == 5) value.setText("");
                     output.setText(MainActivity.debugViewText(
                         handle, false, 8, at, format.getSelectedItemPosition(), true));
                 } else if (action == 8) {
@@ -302,6 +305,7 @@ final class DebuggerListing extends LinearLayout {
                     if (command.equals("Previous")) index--;
                     if (command.equals("Next")) index++;
                     if (index < 1 || index > pages) { page.setError("Page outside data memory"); return; }
+                    if (value.length() != 0) { value.setError("Finish the RAM edit before changing pages."); return; }
                     int start = (index - 1) * pageSize;
                     page.setText(String.valueOf(index));
                     address.setText(Integer.toHexString(start));
@@ -345,8 +349,6 @@ final class DebuggerListing extends LinearLayout {
                 scroll.post(() -> scroll.smoothScrollTo(0, output.getTop()));
             }
         });
-        dialog.setTitle("Inspect execution and memory");
-        dialog.setView(scroll);
         dialog.setButton(android.app.AlertDialog.BUTTON_NEGATIVE, "Close", (d, w) -> d.dismiss());
         dialog.show();
     }
@@ -374,6 +376,8 @@ final class DebuggerListing extends LinearLayout {
         catalog.setAdapter(choices);
         catalog.setVisibility(names.isEmpty() ? GONE : VISIBLE);
     }
+    boolean hasEdits() { return stack.hasEdits(); }
+
     void refresh(long nextHandle) {
         if (nextHandle == 0)
             return;

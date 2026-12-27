@@ -60,6 +60,7 @@ static struct {
   np_app **app;
 
   char model[16];                  /* the model the rows were built for */
+  bool changed_under_draft;
   bool ready;                      /* the editor has read the live program */
   unsigned programs_read;          /* np_app's count when it did */
 } np_pm;
@@ -220,7 +221,7 @@ static void np_pm_buttons(void) {
   bool selected = ListView_GetNextItem(np_pm.list, -1, LVNI_SELECTED) >= 0;
   EnableWindow(np_pm.change, !editing && np_pm.ready && selected);
   EnableWindow(np_pm.remove, !editing && np_pm.ready && selected);
-  EnableWindow(np_pm.apply, !editing && np_pm.ready);
+  EnableWindow(np_pm.apply, !editing && np_pm.ready && !np_pm.changed_under_draft);
   EnableWindow(np_pm.insert, !editing && np_pm.ready);
   EnableWindow(np_pm.mnemonic_picker, !editing && np_pm.ready);
   EnableWindow(np_pm.reload, !editing);
@@ -228,7 +229,7 @@ static void np_pm_buttons(void) {
   EnableWindow(GetDlgItem(np_pm.window, NP_PM_EXPORT_ALL),
                np_pm.editor.kind == NP_PROGMEM_HP41_CATALOG);
   EnableWindow(GetDlgItem(np_pm.window, NP_PM_NEW),
-               !editing && np_pm.ready && !*np_editor_action(&np_pm.editor, false));
+               !editing && np_pm.ready && !np_editor_has_edits(&np_pm.editor));
   if (np_pm.catalog) {
     const char *draft_name = np_editor_new_name(&np_pm.editor);
     LRESULT count = SendMessageW(np_pm.catalog, CB_GETCOUNT, 0, 0);
@@ -246,7 +247,7 @@ static void np_pm_buttons(void) {
       SendMessageW(np_pm.catalog, CB_SETCURSEL, np_pm.editor.index, 0);
       np_pm.draft_catalog_item = false;
     }
-    EnableWindow(np_pm.catalog, !editing && !*np_editor_action(&np_pm.editor, false) && count > 0);
+    EnableWindow(np_pm.catalog, !editing && !np_editor_has_edits(&np_pm.editor) && count > 0);
   }
 }
 static void np_pm_rows(void) {
@@ -319,7 +320,10 @@ static void np_pm_refresh_catalog(np_app *a, int index) {
 
 static void np_pm_finish_inline(bool accept);
 static void np_pm_text_mode(bool editing);
-static void np_pm_refresh(void) {
+static bool np_pm_has_edits(void);
+static void np_pm_refresh(bool discard) {
+  if (held_draft(np_pm.window) || (!discard && np_pm_has_edits())) return;
+  np_pm.changed_under_draft = false;
   np_pm_finish_inline(false);
   if (IsWindowVisible(np_pm.listing)) np_pm_text_mode(false);
   snprintf(np_pm.model, sizeof np_pm.model, "%s", np_pm_model());
@@ -332,10 +336,16 @@ static void np_pm_refresh(void) {
 /* The program was replaced behind the window: by a Program Library load, a restored state or a card. The steps read before are
    the old program's, and on a model without a program catalog Apply would key them in again. */
 static void np_pm_memory_changed(void) {
+  if (held_draft(np_pm.window)) return;
   if (!IsWindow(np_pm.window)) return;
-  bool edits = np_pm.inline_edit || IsWindowVisible(np_pm.listing) || *np_editor_action(&np_pm.editor, false);
-  np_pm_refresh();
-  if (edits && np_pm.ready) np_pm_status("Program memory changed; the unapplied edits were discarded.");
+  if (np_pm_has_edits()) {
+    np_pm.programs_read = np_pm_app()->programs_read;
+    np_pm.changed_under_draft = true;
+    EnableWindow(np_pm.apply, FALSE);
+    np_pm_status("Program memory changed. Copy your edits before choosing Reload.");
+    return;
+  }
+  np_pm_refresh(false);
 }
 static int np_pm_selected(void) {
   int row = ListView_GetNextItem(np_pm.list, -1, LVNI_SELECTED);
@@ -498,7 +508,9 @@ static bool np_pm_choose(bool save, bool all, WCHAR path[MAX_PATH], const WCHAR 
   /* With a default extension set, the dialog adds the chosen filter's. */
   of.lpstrDefExt = all ? L"raw" : L"txt";
   of.Flags = OFN_EXPLORER | OFN_NOCHANGEDIR | (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
+  unsigned owner = calculator_number;
   bool ok = save ? GetSaveFileNameW(&of) : GetOpenFileNameW(&of);
+  if (owner != calculator_number || !IsWindow(np_pm.window)) return false;
   if (ok && chosen)
     *chosen = (int)of.nFilterIndex - 1;
   return ok;
@@ -530,7 +542,7 @@ static void np_pm_saved(const WCHAR *path) {
 }
 /* A .raw file holds programs as calculator memory has them, so a draft must be applied first. */
 static bool np_pm_raw_blocked(void) {
-  if (!IsWindowVisible(np_pm.listing) && !*np_editor_action(&np_pm.editor, false))
+  if (!IsWindowVisible(np_pm.listing) && !np_editor_has_edits(&np_pm.editor))
     return false;
   np_pm_status("Apply or Reload first: a .raw file holds the programs as they are in calculator "
                "memory.");
@@ -540,19 +552,20 @@ static bool np_pm_raw_blocked(void) {
 static bool np_pm_replace_text(void) {
   if (!IsWindowVisible(np_pm.listing) || !SendMessageW(np_pm.listing, EM_GETMODIFY, 0, 0)) return true;
   np_app *a = np_pm_app();
+  unsigned owner = calculator_number;
   return MessageBoxW(np_pm.window, L"This discards the unapplied edits here. Continue?", L"Program Memory",
-                     MB_OKCANCEL | MB_ICONQUESTION | MB_DEFBUTTON2) == IDOK && np_pm_app() == a && IsWindow(np_pm.window);
+                     MB_OKCANCEL | MB_ICONQUESTION | MB_DEFBUTTON2) == IDOK && owner == calculator_number && np_pm_app() == a && IsWindow(np_pm.window);
 }
 static void np_pm_import_raw(const uint8_t *code, size_t length) {
   np_app *a = np_pm_app();
-  if ((*np_editor_action(&np_pm.editor, false) || IsWindowVisible(np_pm.listing)) &&
+  unsigned owner = calculator_number;
+  if ((np_editor_has_edits(&np_pm.editor) || IsWindowVisible(np_pm.listing)) &&
       MessageBoxW(np_pm.window,
                   L"Importing a .raw file adds its programs to calculator memory and discards "
                   L"the unapplied edits here. Continue?",
                   L"Program Memory", MB_OKCANCEL | MB_ICONQUESTION) != IDOK)
     return;
-  /* The main window may have opened another calculator meanwhile, which closes this window. */
-  if (!a || np_pm_app() != a || !IsWindow(np_pm.window)) return;
+  if (owner != calculator_number || !a || np_pm_app() != a || !IsWindow(np_pm.window)) return;
   /* Imported programs go to the bottom of memory: the first is listed after the old ones. */
   int count = (int)SendMessageW(np_pm.catalog, CB_GETCOUNT, 0, 0);
   char message[256];
@@ -761,6 +774,7 @@ static INT_PTR CALLBACK np_pm_new_dialog(HWND w, UINT msg, WPARAM wp, LPARAM lp)
   (void)lp;
   enum { NAME = 10, ERROR_TEXT };
   if (msg == WM_INITDIALOG) {
+    SetWindowLongPtr(w, DWLP_USER, calculator_number);
     SetWindowTextW(w, L"New Program");
     RECT frame = {0, 0, 314, 150};
     AdjustWindowRectEx(&frame, GetWindowLong(w, GWL_STYLE), FALSE, GetWindowLong(w, GWL_EXSTYLE));
@@ -787,6 +801,10 @@ static INT_PTR CALLBACK np_pm_new_dialog(HWND w, UINT msg, WPARAM wp, LPARAM lp)
     return TRUE;
   }
   if (msg == WM_COMMAND && LOWORD(wp) == IDOK) {
+    if ((unsigned)GetWindowLongPtr(w, DWLP_USER) != calculator_number) {
+      EndDialog(w, IDCANCEL);
+      return TRUE;
+    }
     WCHAR wide[64];
     char name[256];
     const char *input = NULL;
@@ -824,10 +842,11 @@ static void np_pm_new(void) {
 }
 
 static void np_pm_command(WORD id) {
+  if (held_draft(np_pm.window) || (np_pm.changed_under_draft && id == NP_PM_APPLY)) return;
   np_app *a = np_pm_app();
   if (!a) return;
   if (strcmp(np_pm.model, np_pm_model()) && id != NP_PM_RELOAD) {
-    np_pm_refresh();     /* another calculator was opened */
+    np_pm_refresh(false);     /* another calculator was opened */
     return;
   }
   np_pm_finish_inline(false);
@@ -839,7 +858,7 @@ static void np_pm_command(WORD id) {
   } else if ((id >= NP_PM_TEXT && id <= NP_PM_ACCEPT) || id == NP_PM_EXPORT_ALL || id == NP_PM_CANCEL)
     np_pm_transfer(id);
   else if (id == NP_PM_RELOAD)
-    np_pm_refresh();
+    np_pm_refresh(true);
   else if (np_pm.ready) {
     if (id == NP_PM_APPLY)
       np_pm_apply();
@@ -992,6 +1011,8 @@ static LRESULT CALLBACK np_pm_cell_proc(HWND field, UINT msg, WPARAM wp, LPARAM 
                                         DWORD_PTR data) {
   if (msg == WM_GETDLGCODE)
     return DLGC_WANTALLKEYS;
+  if (held_draft(np_pm.window) && (msg == WM_KEYDOWN || msg == WM_KILLFOCUS))
+    return DefSubclassProc(field, msg, wp, lp);
   if (msg == WM_KEYDOWN && (wp == VK_RETURN || wp == VK_ESCAPE || wp == VK_TAB)) {
     np_pm_finish_inline(wp != VK_ESCAPE);
     SetFocus(np_pm.list);
@@ -1085,6 +1106,7 @@ static void np_pm_start_inline(int row) {
 }
 
 static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
+  if (held_draft(w) && (msg == WM_COMMAND || msg == WM_NOTIFY)) return 0;
   switch (msg) {
   case WM_DRAWITEM: {
     DRAWITEMSTRUCT *item = (DRAWITEMSTRUCT *)lp;
@@ -1142,7 +1164,7 @@ static LRESULT CALLBACK np_pm_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_ACTIVATE:
     /* The calculator can have been switched while the window was open. */
     if (LOWORD(wp) != WA_INACTIVE && np_pm.list && strcmp(np_pm.model, np_pm_model()))
-      np_pm_refresh();
+      np_pm_refresh(false);
     return 0;
   case WM_COMMAND:
     if (LOWORD(wp) == NP_PM_ROW_PICKER && (HWND)lp == np_pm.inline_edit && !np_pm.filtering) {
@@ -1262,22 +1284,17 @@ static HFONT np_pm_mono_font(HFONT base) {
   return mono ? mono : base;
 }
 
-static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
-                                         int x, int y) {
-  if (IsWindow(np_pm.window)) {
-    ShowWindow(np_pm.window, SW_SHOW);
-    if (strcmp(np_pm.model, np_pm_model())) np_pm_refresh();
-    return;
+/* A catalog and New button belong to the calculator, not to the frame. */
+static void np_pm_controls(np_progmem_catalog_kind kind) {
+  HFONT font = np_pm.font;
+  if (np_pm.catalog) {
+    DestroyWindow(np_pm.catalog);
+    DestroyWindow(np_pm.program_label);
+    np_pm.catalog = np_pm.program_label = NULL;
   }
-  np_pm.app = app;
-  np_pm.font = font;
-  np_pm.owner = owner;
-  np_progmem_catalog_kind kind = np_progmem_catalog_for(np_pm_app());
-  int width = 640, height = 460;
-  np_pm_place(&x, &y, &width, &height);
-  np_pm.window =
-      tool_create(owner, NP_UX_PROGRAM_MEMORY, "NonpareilProgramMemory", NULL, x, y, width, height, 0, NULL);
-  if (!np_pm.window) return;
+  HWND create = GetDlgItem(np_pm.window, NP_PM_NEW);
+  if (create) DestroyWindow(create);
+  np_pm.draft_catalog_item = false;
   if (kind == NP_PROGMEM_HP41_CATALOG || kind == NP_PROGMEM_HP95C_SLOTS) {
     np_pm.program_label = CreateWindowExW(0, L"STATIC", L"Program",
                                          WS_CHILD | WS_VISIBLE | SS_CENTERIMAGE,
@@ -1295,6 +1312,49 @@ static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
                                        GetModuleHandle(NULL), NULL);
     SendMessage(new_button, WM_SETFONT, (WPARAM)font, FALSE);
   }
+  if (np_pm.catalog) {
+    SendMessage(np_pm.catalog, WM_SETFONT, (WPARAM)font, FALSE);
+    SendMessage(np_pm.program_label, WM_SETFONT, (WPARAM)font, FALSE);
+  }
+}
+
+static bool np_pm_has_edits(void) {
+  return np_pm.window && (np_pm.inline_edit || np_editor_has_edits(&np_pm.editor) ||
+         (IsWindowVisible(np_pm.listing) && SendMessageW(np_pm.listing, EM_GETMODIFY, 0, 0)));
+}
+
+static void np_pm_follow(void) {
+  bool discarded = np_pm_has_edits();
+  np_pm_finish_inline(false);
+  if (IsWindowVisible(np_pm.listing)) np_pm_text_mode(false);
+  SetWindowTextW(np_pm.listing, L"");
+  np_editor_close(&np_pm.editor);
+  np_pm.ready = false;
+  np_progmem_catalog_kind kind = np_progmem_catalog_for(np_pm_app());
+  np_pm_controls(kind);
+  np_step_list_heading(np_pm.list, false, kind == NP_PROGMEM_HP41_CATALOG);
+  np_pm_layout();
+  np_pm_refresh(true);
+  if (discarded && np_pm.ready) np_pm_status("Program memory changed; the unapplied edits were discarded.");
+}
+
+static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
+                                         int x, int y) {
+  if (IsWindow(np_pm.window)) {
+    ShowWindow(np_pm.window, SW_SHOW);
+    if (strcmp(np_pm.model, np_pm_model())) np_pm_refresh(false);
+    return;
+  }
+  np_pm.app = app;
+  np_pm.font = font;
+  np_pm.owner = owner;
+  np_progmem_catalog_kind kind = np_progmem_catalog_for(np_pm_app());
+  int width = 640, height = 460;
+  np_pm_place(&x, &y, &width, &height);
+  np_pm.window =
+      tool_create(owner, NP_UX_PROGRAM_MEMORY, "NonpareilProgramMemory", NULL, x, y, width, height, 0, NULL);
+  if (!np_pm.window) return;
+  np_pm_controls(kind);
   /* Created in tab order, top to bottom. */
   HINSTANCE instance = GetModuleHandle(NULL);
   const struct { const char *label; int id; } transfer[] = {
@@ -1368,7 +1428,7 @@ static void np_win32_program_memory_show(HWND owner, np_app **app, HFONT font,
   np_pm_tip(NP_PM_RELOAD, L"Discard all unapplied changes and reread from the calculator",
             TTM_ADDTOOLW);
   np_pm_layout();
-  np_pm_refresh();
+  np_pm_refresh(false);
   ShowWindow(np_pm.window, SW_SHOW);
 }
 #endif /* NP_WIN32_PROGRAM_MEMORY_H */

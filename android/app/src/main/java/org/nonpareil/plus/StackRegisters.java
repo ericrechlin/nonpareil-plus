@@ -67,6 +67,24 @@ final class StackRegisters extends LinearLayout {
         setBackgroundColor(activity.getColor(R.color.tool_surface));
     }
 
+    boolean hasEdits() {
+        return registerDirty || elementDirty || dirty.contains(true);
+    }
+
+    // A changed layout would delete the field being edited. Wait for Set
+    // or Undo, then rebuild from the current report.
+    private boolean layoutChanged(String next) {
+        StringBuilder layout = new StringBuilder();
+        boolean storage = false;
+        for (String line : next.split("\n")) {
+            String[] row = line.split("\t", 3);
+            if (row.length != 3) continue;
+            if ("R".equals(row[0])) storage = true;
+            else layout.append(row[0]).append(row[1]).append('\n');
+        }
+        return !layout.append(!storage).toString().equals(shape);
+    }
+
     void refresh(long h) {
         handle = h;
         refresh(MainActivity.userRegisters(h));
@@ -98,7 +116,7 @@ final class StackRegisters extends LinearLayout {
     }
 
     void refresh(String next) {
-        if (next.equals(report)) return;
+        if (next.equals(report) || (hasEdits() && layoutChanged(next))) return;
         writable = MainActivity.registerWritable(handle);
         // R rows form a suffix. Keystrokes usually change just the stack.
         int start = next.indexOf("\nR\t");

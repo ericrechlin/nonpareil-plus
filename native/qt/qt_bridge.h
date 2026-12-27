@@ -165,6 +165,7 @@ const char *npq_pm_choice_label(const npq_pm *p, int i);
 /* action: "insert", "replace" or "delete" at a 0-based row (insert at the row count appends). */
 bool npq_pm_edit(npq_pm *p, const char *action, int row, const char *value);
 bool npq_pm_history(npq_pm *p, bool redo);
+bool npq_pm_has_edits(const npq_pm *p);
 const char *npq_pm_history_label(const npq_pm *p, bool redo);   /* "" when there is nothing to undo or redo */
 bool npq_pm_apply(npq_pm *p, const char *snapshot_path);   /* snapshot_path is "" for a catalog */
 bool npq_pm_snapshot_retained(const npq_pm *p);

@@ -203,6 +203,7 @@ static void np_pl_books(void) {
 
 static void np_pm_memory_changed(void);   /* win32_program_memory.h */
 static void np_pl_load(HWND w) {
+  const unsigned owner = calculator_number;
   int row = ListView_GetNextItem(np_pl.list, -1, LVNI_SELECTED);
   np_app *a = np_pl_app();
   if (row < 0 || row >= np_pl.rows || !a) return;
@@ -242,6 +243,7 @@ static void np_pl_load(HWND w) {
       return;
     }
     if (MessageBoxW(w, proposal, L"Load into HP-41", MB_OKCANCEL | MB_ICONQUESTION) != IDOK) return;
+    if (owner != calculator_number) return;
     char current[1500];
     if (np_pl_app() != a || !np_program_library_hp41_preview(a, np_pl.library, index, current, sizeof current) ||
         strcmp(preview, current)) {
@@ -284,7 +286,7 @@ static void np_pl_load(HWND w) {
     choice = MessageBoxW(w, wq, L"Program Library", MB_OKCANCEL | MB_ICONQUESTION) == IDOK ? IDYES : IDCANCEL;
   } else
     choice = MessageBoxW(w, wq, L"Program Library", MB_YESNOCANCEL | MB_ICONQUESTION);
-  if (choice == IDCANCEL) return;
+  if (choice == IDCANCEL || owner != calculator_number) return;
   /* The question leaves the main window usable: it may have closed this calculator, or the library with it. */
   if (np_pl_app() != a || strcmp(model, np_pl_model())) {
     np_pl_status("Calculator memory or modules changed. Review the listing again.");

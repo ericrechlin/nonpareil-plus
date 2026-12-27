@@ -19,6 +19,7 @@ class Hp75ModulesWindow : public QDialog {
 public:
   Hp75ModulesWindow(FaceWidget *face, QWidget *parent = nullptr);
   void refresh();
+  void calculatorChanged() { status_->clear(); refresh(); }
   QString portLabel(int port) const { return labels_[port - 1]->text(); }
   QString memoryLabel() const { return memory_->text(); }
   QString podLabel() const { return pod_->text(); }
@@ -46,6 +47,7 @@ class Hp75HpilWindow : public QDialog {
 public:
   Hp75HpilWindow(FaceWidget *face, QWidget *parent = nullptr);
   void refresh();
+  void calculatorChanged() { status_->clear(); refresh(); }
   static void loadSettings(npq_hpil_devices *h);   // the folder's files, then what the user chose
   static void startup();                           // sets the defaults every HP-75 gets (Windows does this at start)
   QString status() const { return status_->text(); }

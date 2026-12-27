@@ -317,6 +317,7 @@ bool npq_pm_edit(npq_pm *p, const char *action, int row, const char *value) {
   return np_editor_edit(ED(p), action, row, value);
 }
 bool npq_pm_history(npq_pm *p, bool redo) { return np_editor_history(ED(p), redo); }
+bool npq_pm_has_edits(const npq_pm *p) { return np_editor_has_edits(CED(p)); }
 const char *npq_pm_history_label(const npq_pm *p, bool redo) { return np_editor_action(CED(p), redo); }
 bool npq_pm_apply(npq_pm *p, const char *snapshot_path) { return np_editor_apply(ED(p), snapshot_path); }
 bool npq_pm_snapshot_retained(const npq_pm *p) { return CED(p)->snapshot_retained; }

@@ -8,8 +8,12 @@
 #include "stack_window.h"
 #include "back_label_window.h"
 #include "paper_font.h"
+#include "../tool_edits.h"
 #include "../aspect_sizing.h"
 #include <QCryptographicHash>
+#include <QAbstractButton>
+#include <QAbstractItemView>
+#include <QAbstractSpinBox>
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>
@@ -151,17 +155,8 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
     updateBoxing();   // the face's own proportions decide whether it is boxed
     applyTitle(); applyIcon(); refreshEnabled(); updateTools(); updateViewExtras();
     // Another skin of the same calculator leaves the program, and the edits not applied yet, as they are.
-    if (std::exchange(calculatorClosing_, false) && programMemory_ && programMemory_->isVisible()) programMemory_->refresh();
-    if (stack_ && stack_->isVisible()) stack_->refresh();
-    if (modules_ && modules_->isVisible()) modules_->refresh();
-    if (cardLibrary_ && cardLibrary_->isVisible()) cardLibrary_->refresh();
-    if (programLibrary_ && programLibrary_->isVisible()) programLibrary_->refresh();
-    for (DebuggerWindow *d : {programDebugger_, internalDebugger_}) if (d && d->isVisible()) d->refresh();
-    for (int i = 0; i < 3; i++)
-      if (memoryTools_[i] && memoryTools_[i]->isVisible()) {
-        if (i < 2) static_cast<ReportWindow *>(memoryTools_[i])->refresh(); else static_cast<NutRamWindow *>(memoryTools_[i])->refresh();
-      }
-    if (paper_ && paper_->isVisible()) paper_->refresh();
+    const bool replaced = std::exchange(calculatorClosing_, false);
+    if (!restoringTools_) followTools(replaced);
   });
   {   // the display fonts chosen earlier apply to every calculator
     const int f41 = npq_hp41_font_find(settings().value("display/hp41Font").toString().toUtf8().constData());
@@ -197,6 +192,10 @@ void MainWindow::tick() {
   keeperRetry(now);
   if (programMemory_ && programMemory_->isVisible() && programMemory_->cardRead()) programReplaced();
   // The Panamatik board's calculator can change at any time (its own model menu): the keys and the name under them follow, as on Windows.
+  if (face_->app() && npq_lp_present(face_->app()) && toolModel_ != QString::fromUtf8(npq_model(face_->app()))) {
+    followTools(true, true);
+    updateTools();
+  }
   if (face_->app() && npq_lp_guise_update(face_->app())) face_->refresh();
   if (face_->app() && npq_paper_revision(face_->app()) != paperKept_) {   // printed, advanced or torn off: kept once it has rested
     if (paperChangedAt_ < 0) paperChangedAt_ = now;
@@ -567,9 +566,39 @@ bool MainWindow::paperMayGo() {
 
 // Closing the window without Auto Save On Exit, or changing the calculator without Auto Save Files, after a change that is in no
 // file. A save that is cancelled or fails keeps the calculator too.
+bool MainWindow::toolsMayGo() {
+  if (changesAsking_ || QApplication::activeModalWidget()) return false;
+  auto pending = [](void *context, np_tool_edit edit) {
+    auto *w = static_cast<MainWindow *>(context);
+    auto *memory = static_cast<MemoryEditWindow *>(w->memoryTools_[3]);
+    switch (edit) {
+      case NP_EDIT_PROGRAM: return w->programMemory_ && w->programMemory_->isVisible() && w->programMemory_->hasEdits();
+      case NP_EDIT_STACK: return w->stack_ && w->stack_->isVisible() && w->stack_->hasEdits();
+      case NP_EDIT_DEBUGGER: return w->internalDebugger_ && w->internalDebugger_->isVisible() && w->internalDebugger_->hasEdits();
+      case NP_EDIT_HPIL: case NP_EDIT_PILBOX: case NP_EDIT_INFRARED: case NP_EDIT_THERMAL: case NP_EDIT_SERIAL: {
+        auto *link = w->links_[edit - NP_EDIT_HPIL];
+        return link && link->isVisible() && link->hasEdits();
+      }
+      case NP_EDIT_RAM: return memory && memory->isVisible() && memory->registerEdited();
+      case NP_EDIT_ALPHA: return memory && memory->isVisible() && memory->alphaEdited();
+      case NP_EDIT_FLAG: return memory && memory->isVisible() && memory->flagEdited();
+      default: return false;  // no separate editor or a modal dialog
+    }
+  };
+  char message[512];
+  if (!np_tool_question(message, sizeof message, this, pending)) return true;
+  const QScopedValueRollback<bool> asking(changesAsking_, true);
+  QMessageBox box(QMessageBox::Question, tr("Discard edits?"), QString::fromUtf8(message),
+                  QMessageBox::Yes | QMessageBox::No, this);
+  box.setObjectName("toolEditsAsk");
+  box.setDefaultButton(QMessageBox::No);
+  return box.exec() == QMessageBox::Yes;
+}
+
 bool MainWindow::changesMayGo(bool closing, bool autosave, bool *discarded) {
   if (changesAsking_ || paperAsking_) return false;
   if (changesSettled_ && !closing) return true;
+  if (!toolsMayGo()) return false;
   npq_app *const a = face_->app();
   if (!a || (closing && option(NPQ_OPT_EXIT_SAVE)) || !npq_changed(a)) return true;
   // A program that is running stays a change, but the file is of this moment. A second window's file is not offered again.
@@ -1486,7 +1515,7 @@ void MainWindow::showModules() {
   if (!face_->app()) return;
   if (!modules_) {
     modules_ = new ModulesWindow(face_, facesRoot_, this);
-    connect(modules_, &ModulesWindow::changed, this, [this] { calculatorReplaced(); });
+    connect(modules_, &ModulesWindow::changed, this, [this] { calculatorReplaced(false); });
   }
   modules_->refresh();
   modules_->show();
@@ -2516,10 +2545,101 @@ void MainWindow::programReplaced() {
   if (programMemory_ && programMemory_->isVisible()) programMemory_->memoryChanged();
 }
 
-// What the tool windows show is no longer true after the memory was cleared.
-void MainWindow::calculatorReplaced() {
-  if (programMemory_) programMemory_->close();
-  if (stack_ && stack_->isVisible()) stack_->refresh();
+// A skin change keeps the live calculator. Opening a state can replace it
+// without changing its model or even its application pointer.
+void MainWindow::followTools(bool replaced, bool board) {
+  npq_app *a = face_->app();
+  if (!a) return;
+  const auto hold = [this, replaced, board](QDialog *window, bool dirty) {
+    if (!window) return false;
+    const QVariant title = window->property("earlierTitle");
+    if (title.isValid()) {
+      if (!replaced || board) return true;
+      window->setWindowTitle(title.toString());
+      window->setProperty("earlierTitle", QVariant());
+      for (auto *field : window->findChildren<QWidget *>()) {
+        if (field->property("earlierEnabled").isValid()) {
+          field->setEnabled(true);
+          field->setProperty("earlierEnabled", QVariant());
+        }
+        if (field->property("earlierWritable").isValid()) {
+          field->setProperty("readOnly", false);
+          field->blockSignals(field->property("earlierWritable").toBool());
+          field->setProperty("earlierWritable", QVariant());
+        }
+      }
+    } else if (board && window->isVisible() && dirty) {
+      window->setProperty("earlierTitle", window->windowTitle());
+      window->setWindowTitle(tr("%1 - Unapplied edits for HP-%2 (read only)").arg(window->windowTitle(), toolModel_));
+      // Leave text selectable for copying. Block Return in a read-only
+      // field too, since that shortcut normally writes a register.
+      for (auto *field : window->findChildren<QWidget *>()) {
+        if (qobject_cast<QLineEdit *>(field) || qobject_cast<QPlainTextEdit *>(field)) {
+          if (!field->property("readOnly").toBool()) {
+            field->setProperty("earlierWritable", field->blockSignals(true));
+            field->setProperty("readOnly", true);
+          }
+        } else if (field->isEnabled() && (qobject_cast<QAbstractButton *>(field) ||
+                   qobject_cast<QAbstractSpinBox *>(field) || qobject_cast<QAbstractItemView *>(field) ||
+                   qobject_cast<QComboBox *>(field) || qobject_cast<QMenuBar *>(field))) {
+          field->setProperty("earlierEnabled", true);
+          field->setEnabled(false);
+        }
+      }
+      return true;
+    }
+    return false;
+  };
+  const bool keepProgram = hold(programMemory_, programMemory_ && programMemory_->hasEdits());
+  const bool keepStack = hold(stack_, stack_ && stack_->hasEdits());
+  const bool keepDebug = hold(internalDebugger_, internalDebugger_ && internalDebugger_->hasEdits());
+  toolModel_ = QString::fromUtf8(npq_model(a));
+  const auto has = [a](unsigned bit) { return npq_has_capability(a, bit); };
+  const auto keep = [](QWidget *window, bool available) {
+    if (!window || !window->isVisible()) return false;
+    if (!available) window->hide();
+    return available;
+  };
+  if (!keepProgram && keep(programMemory_, has(NPQ_CAP_PROGRAM_MEMORY)) && replaced) programMemory_->calculatorChanged();
+  if (!keepStack) {
+    if (stack_ && replaced) stack_->calculatorChanged();
+    else if (keep(stack_, !npq_is_hp75_calculator(a))) stack_->refresh();
+  }
+  if (modules_ && replaced) modules_->calculatorChanged(has(NPQ_CAP_HP41));
+  else if (keep(modules_, has(NPQ_CAP_HP41))) modules_->refresh();
+  if (keep(cardLibrary_, has(NPQ_CAP_CARD | NPQ_CAP_HP41))) cardLibrary_->refresh();
+  if (keep(programLibrary_, has(NPQ_CAP_PROGRAM_LIBRARY))) programLibrary_->refresh();
+  for (DebuggerWindow *d : {programDebugger_, internalDebugger_}) {
+    if (keepDebug && d == internalDebugger_) continue;
+    const bool visible = keep(d, npq_debug_supported(a, d == programDebugger_));
+    if (d && replaced) d->calculatorChanged();
+    else if (visible) d->refresh();
+  }
+  for (int i = 0; i < 4; i++) {
+    const bool visible = keep(memoryTools_[i], has(i == 2 ? NPQ_CAP_NUT_RAM : NPQ_CAP_HP41));
+    if (!visible && !(memoryTools_[i] && i == 3 && replaced)) continue;
+    if (i < 2) static_cast<ReportWindow *>(memoryTools_[i])->refresh();
+    else if (i == 2) static_cast<NutRamWindow *>(memoryTools_[i])->refresh();
+    else static_cast<MemoryEditWindow *>(memoryTools_[i])->refresh(replaced);
+  }
+  if (keep(hp75Modules_, has(NPQ_CAP_HP75))) {
+    if (replaced) hp75Modules_->calculatorChanged(); else hp75Modules_->refresh();
+  }
+  if (keep(hp75Hpil_, has(NPQ_CAP_HP75))) {
+    if (replaced) hp75Hpil_->calculatorChanged(); else hp75Hpil_->refresh();
+  }
+  for (auto *link : links_) if (link) {
+    const auto k = link->kind();
+    const auto bit = k == NPQ_LINK_HPIL || k == NPQ_LINK_PILBOX_SERIAL ? NPQ_CAP_HPIL :
+                     k == NPQ_LINK_INFRARED ? NPQ_CAP_INFRARED : NPQ_CAP_PRINTER82143;
+    if (replaced) link->discardEdits();
+    if (keep(link, has(bit))) link->refresh();
+  }
+  if (keep(paper_, has(NPQ_CAP_PRINTER))) paper_->refresh();
+}
+
+void MainWindow::calculatorReplaced(bool replaced) {
+  followTools(replaced);
   refreshModelMenus();
   updateTools();
   face_->refresh();
@@ -2532,6 +2652,7 @@ void MainWindow::chooseFirmware(const QString &name, bool ask) {
         tr("Switch to %1?\n\nThis clears the calculator's memory (as a battery change) and starts it afresh.")
           .arg(QString::fromUtf8(npq_firmware_label_of(name.toUtf8().constData())))) != QMessageBox::Yes) return;
   cancelPaste(false);
+  if (!toolsMayGo()) return;
   if (option(NPQ_OPT_AUTOSAVE) && !autosaveNow()) {   // the switch clears the memory
     error(tr("Autosave"), tr("Recovery state could not be saved. The operation was cancelled and your calculator remains open. "
                              "Release any held key, finish any card transaction, and check the autosave folder/free space."));
@@ -2556,6 +2677,7 @@ void MainWindow::factoryReset(bool ask) {
   if (ask && QMessageBox::warning(this, tr("Factory Reset"),
         tr("Clear programs, registers and plug-in modules on the HP-%1?\n\nThe current firmware, appearance and explicit state files are kept.")
           .arg(model.toUpper()), QMessageBox::Ok | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Ok) return;
+  if (!toolsMayGo()) return;
   QDir().mkpath(factoryResetFolder());
   cancelPaste(false);
   if (!npq_factory_reset(a, (factoryResetFolder() + "/" + model + ".nst").toUtf8().constData())) {
@@ -2635,7 +2757,7 @@ void MainWindow::newHp41Session() {
 
 bool MainWindow::startHp41Session(bool removeModules) {
   npq_app *a = face_->app();
-  if (!a) return false;
+  if (!a || !toolsMayGo()) return false;
   cancelPaste(false);
   if (!npq_hp41_new(a, removeModules)) {
     error(tr("New HP-41 session"), tr("Cannot start a new session: a module file is unavailable. Nothing changed."));
@@ -2711,6 +2833,7 @@ void MainWindow::importDump() {
 }
 
 bool MainWindow::importDumpFile(const QString &path) {
+  if (!toolsMayGo()) return false;
   // What is in the calculator is kept first, as for a state file; here also what is in no file yet, since nothing asks.
   const QString model = face_->app() ? QString::fromUtf8(npq_loaded_model(face_->app())) : QString();
   QString kept;
@@ -2798,8 +2921,8 @@ bool MainWindow::openDocument(const QString &path) {
     const QByteArray content = own.isEmpty() ? QByteArray() : bytes(own);
     if (face_->app() && npq_state_restore(face_->app(), path.toUtf8().constData())) {
       if (!kept.isEmpty()) pruneReplaced(front, path, kept);
+      calculatorReplaced();
       tellLeftOut(tr("Open State"));
-      programReplaced();
       if (const QString copy = lastCopy(front); !copy.isEmpty()) stateStored(bytes(copy));
       if (own.isEmpty()) lineEnds();
       else savesOpened(own, content);
@@ -2832,17 +2955,20 @@ bool MainWindow::openDocument(const QString &path) {
     const QString folder = settings().value(QString("variant/") + model).toString();
     const QString face = !folder.isEmpty() && npq_variant_path(model, folder.toUtf8().constData(), variant, sizeof variant) ? QString::fromUtf8(variant)
                                                                                                                         : QString::fromUtf8(kml);
+    restoringTools_ = true;
     const bool shown = openFresh(face);
+    restoringTools_ = false;
     if (shown && !replaced.isEmpty()) stateStored(bytes(replaced));
     bool restored = shown;
     if (restored && !(restored = npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), path.toUtf8().constData()))) {
+      calculatorReplaced();
       const QString reason = QString::fromUtf8(npq_state_notice()), own = ownStateFile(path);
       if (!own.isEmpty()) setStateAside(tr("Open State"), own, reason);
       else error(tr("Open State"), tr("Cannot open that state file: %1").arg(reason));
     } else if (restored) {
       savesOpened(path, bytes(copy.fileName() + ".nst"));
+      calculatorReplaced();
       tellLeftOut(tr("Open State"));
-      programReplaced();
     }
     QFile::remove(copy.fileName() + ".nst");
     if (restored) remember(path);
@@ -2851,7 +2977,11 @@ bool MainWindow::openDocument(const QString &path) {
     else if (!replaced.isEmpty()) QFile::remove(replaced);
     return restored;
   }
-  if (!face_->open(path, &problem)) {
+  // Closing decisions depend on the modules in the saved state.
+  restoringTools_ = option(NPQ_OPT_EXIT_SAVE);
+  const bool opened = face_->open(path, &problem);
+  restoringTools_ = false;
+  if (!opened) {
     if (!problem.isEmpty()) error(tr("Open Calculator"), tr("Cannot open %1.\n\n%2").arg(path, problem));
     return false;
   }
@@ -2960,6 +3090,7 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
   stored_.clear();
   resumed_ = false;
   resumePaper();
+  if (paper_ && paper_->isVisible()) paper_->refresh();
   settings().setValue("last", skin);
   const double speed = settings().value(QString("speed/%1").arg(QString::fromUtf8(npq_model(face_->app()))),
                                         npq_speed_value(npq_speed_default())).toDouble();
@@ -2973,11 +3104,14 @@ bool MainWindow::afterOpen(const QString &skin, const QString &remembered, bool 
       const QByteArray content = bytes(saved);
       if (npq_state_restore(face_->app(), saved.toUtf8().constData())) {
         savesOpened(saved, content);
+        calculatorReplaced();
         tellLeftOut(tr("Restore state"));
-        programReplaced();
       }
-      else setStateAside(tr("Restore state"), saved, QString::fromUtf8(npq_state_notice()));
-    }
+      else {
+        followTools(true);
+        setStateAside(tr("Restore state"), saved, QString::fromUtf8(npq_state_notice()));
+      }
+    } else followTools(true);
   }
   applySavedZoom();
   npq_set_paper_blue(face_->app(), bluePrint());
@@ -3055,12 +3189,16 @@ void MainWindow::openOrResume(const QString &target, const QString &model) {
   QTemporaryFile copy;
   const bool unread = resume && !(copy.open() && QFile::copy(state, copy.fileName() + ".nst"));
   if (unread) resume = false;
-  if (!openFresh(target)) { if (resume) QFile::remove(copy.fileName() + ".nst"); return; }
+  restoringTools_ = resume;
+  const bool opened = openFresh(target);
+  restoringTools_ = false;
+  if (!opened) { if (resume) QFile::remove(copy.fileName() + ".nst"); return; }
   if (unread) setStateAside(tr("Choose Calculator"), state, tr("It cannot be read."));
   if (resume) {
-    if (!npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), state.toUtf8().constData()))
-      setStateAside(tr("Choose Calculator"), state, QString::fromUtf8(npq_state_notice()));
-    else { savesOpened(state, bytes(copy.fileName() + ".nst")); tellLeftOut(tr("Choose Calculator")); programReplaced(); }
+    const bool restored = npq_state_restore_copy(face_->app(), (copy.fileName() + ".nst").toUtf8().constData(), state.toUtf8().constData());
+    calculatorReplaced();
+    if (!restored) setStateAside(tr("Choose Calculator"), state, QString::fromUtf8(npq_state_notice()));
+    else { savesOpened(state, bytes(copy.fileName() + ".nst")); tellLeftOut(tr("Choose Calculator")); }
     QFile::remove(copy.fileName() + ".nst");
   }
 }

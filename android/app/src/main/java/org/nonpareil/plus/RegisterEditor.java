@@ -17,7 +17,8 @@ final class RegisterEditor {
  String generation="",model="",filter="",lastMessage="";
  boolean stale,restoreWindow,guardOpen;
  AlertDialog dialog,guardDialog;
- TextView status;
+ TextView status,subtitle;
+ Button applyAll;
  ListView list;
  Adapter adapter;
  long refreshed;
@@ -72,9 +73,9 @@ final class RegisterEditor {
  void refresh(){
   if(activity.registerHandle()==0)return;
   String[][] snapshot=MainActivity.registerSnapshot(activity.registerHandle());
-  if(snapshot==null||snapshot.length==0){stale=true;message("Register configuration unavailable. Pending input retained.");updateVisible();return;}
+  if(snapshot==null||snapshot.length==0){stale=true;message(dirty()?"Unapplied edits for HP-"+model+". Discard them to show current registers.":"Register configuration unavailable. Pending input retained.");updateVisible();return;}
   if((stale||!generation.equals(snapshot[0][0]))&&dirty()){
-   stale=true;message("Configuration changed. Drafts are retained but cannot be applied; discard to show current registers.");updateVisible();return;
+   stale=true;message("Unapplied edits for HP-"+model+". Discard them to show current registers.");updateVisible();return;
   }
   if(!generation.equals(snapshot[0][0])||stale||rows.isEmpty()){
    generation=snapshot[0][0];model=snapshot[0][1];stale=false;rows.clear();
@@ -132,14 +133,18 @@ final class RegisterEditor {
  }
  String label(Row row){return chip<0||row.pageLabel==null?row.data[1]:row.pageLabel;}
  boolean writable(Row row){
-  return row.editable() && (chip<0 || (!MainActivity.running(activity.registerHandle())&&!"FI".equals(row.pageLabel)));
+  return !stale && row.editable() && (chip<0 || (!MainActivity.running(activity.registerHandle())&&!"FI".equals(row.pageLabel)));
  }
  void filterRows(){
   ArrayList<Row> next=new ArrayList<>();String query=filter.toLowerCase(Locale.ROOT);
   for(Row row:pageRows)if(label(row).toLowerCase(Locale.ROOT).contains(query))next.add(row);
   if(!next.equals(visible)){visible.clear();visible.addAll(next);if(adapter!=null)adapter.notifyDataSetChanged();}
  }
- void updateVisible(){if(list==null)return;for(int i=0;i<list.getChildCount();i++){Object tag=list.getChildAt(i).getTag();if(tag instanceof Holder)((Holder)tag).update();}}
+ void updateVisible(){
+  if(applyAll!=null)applyAll.setEnabled(!stale);
+  if(subtitle!=null)subtitle.setText("HP-"+(stale?model:activity.toolModel()).toUpperCase(Locale.ROOT)+
+    (stale?" · earlier calculator · read only":" · live values · edit in hexadecimal"));
+  if(list==null)return;for(int i=0;i<list.getChildCount();i++){Object tag=list.getChildAt(i).getTag();if(tag instanceof Holder)((Holder)tag).update();}}
  int dp(float v){return Math.round(v*activity.getResources().getDisplayMetrics().density);}
  static final int SLATE=0xff263238;
 /** One compact row per register like the Win32 Registers window
@@ -179,7 +184,7 @@ private LinearLayout buildColumn(){
  LinearLayout column=new LinearLayout(activity);column.setOrientation(LinearLayout.VERTICAL);column.setBackgroundColor(activity.getColor(R.color.tool_surface));
  LinearLayout bar=new LinearLayout(activity);bar.setOrientation(LinearLayout.VERTICAL);bar.setBackgroundColor(SLATE);bar.setPadding(dp(16),dp(12),dp(16),dp(8));
  TextView title=new TextView(activity);title.setText("Internal registers");title.setTextSize(20);title.setTextColor(0xffffffff);title.setTypeface(Typeface.DEFAULT_BOLD);bar.addView(title);
- TextView subtitle=new TextView(activity);subtitle.setTextColor(0xffc8d2d6);subtitle.setTextSize(13);
+ subtitle=new TextView(activity);subtitle.setTextColor(0xffc8d2d6);subtitle.setTextSize(13);
  subtitle.setText("HP-"+activity.currentModel().toUpperCase(Locale.ROOT)+" · live values · edit in hexadecimal");bar.addView(subtitle);
  LinearLayout tools=new LinearLayout(activity);tools.setGravity(Gravity.CENTER_VERTICAL);tools.setPadding(0,dp(6),0,0);
  EditText search=new EditText(activity);search.setSingleLine();search.setHint("Filter");search.setText(filter);search.setTextColor(0xffffffff);search.setHintTextColor(0xff90a4ae);search.setTextSize(15);
@@ -187,6 +192,7 @@ private LinearLayout buildColumn(){
  search.addTextChangedListener(new Watcher(){public void onTextChanged(CharSequence s,int start,int before,int count){filter=s.toString();filterRows();}});
  tools.addView(search,new LinearLayout.LayoutParams(0,LinearLayout.LayoutParams.WRAP_CONTENT,1));
  Button copy=toolButton("Copy all",v->copy()),apply=toolButton("Apply all",v->applyPending()),discard=toolButton("Discard",v->discard());
+ applyAll=apply;
  tools.addView(copy);tools.addView(apply);tools.addView(discard);bar.addView(tools);
  HorizontalScrollView chipScroll=new HorizontalScrollView(activity);
  chipTabs=new LinearLayout(activity);chipScroll.addView(chipTabs);bar.addView(chipScroll);
@@ -238,17 +244,18 @@ private LinearLayout buildColumn(){
   for(int i=1;i<snapshot.length;i++){String[] row=snapshot[i];if(row[6].equals("1"))text.append('\n');text.append(row[1]).append(" = ").append(row[2]);if(!row[3].isEmpty())text.append("  ").append(row[3]);text.append('\n');}
   android.content.ClipboardManager clipboard=(android.content.ClipboardManager)activity.getSystemService(Context.CLIPBOARD_SERVICE);clipboard.setPrimaryClip(ClipData.newPlainText("All registers",text));message("All live register rows copied, including filtered rows.");
  }
- void resolve(String action,Runnable proceed){
+ void resolve(String action,Runnable proceed){resolve(action,proceed,false);}
+ void resolve(String action,Runnable proceed,boolean replacing){
   refresh();if(!dirty()){proceed.run();return;}if(guardOpen)return;guardOpen=true;
   AlertDialog guard=activity.dialogs.builder().setTitle("Pending register edits").setMessage("Apply or discard edits before "+action+".")
-   .setPositiveButton("Apply",null).setNegativeButton("Discard",(d,w)->{discard();proceed.run();}).setNeutralButton("Cancel",null).create();
+   .setPositiveButton("Apply",null).setNegativeButton("Discard",(d,w)->{if(!replacing)discard();proceed.run();}).setNeutralButton("Cancel",null).create();
   guardDialog=guard;guard.setOnDismissListener(d->{guardOpen=false;guardDialog=null;});guard.show();guard.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(!stale);
   guard.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
    if(!activity.dialogs.current(guard))return;
    if(applyPending()){guard.dismiss();proceed.run();}else guard.setMessage(lastMessage);
   });
  }
- void close(){if(guardDialog!=null)guardDialog.dismiss();if(dialog!=null)dialog.dismiss();dialog=null;list=null;adapter=null;status=null;column=null;}
+ void close(){if(guardDialog!=null)guardDialog.dismiss();if(dialog!=null)dialog.dismiss();dialog=null;list=null;adapter=null;status=subtitle=null;applyAll=null;column=null;}
  abstract static class Watcher implements TextWatcher {public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void afterTextChanged(Editable text){}}
  final class Holder {
   final LinearLayout root,line;final View rule;final TextView label,current;final EditText input;final Button apply;Row row;boolean binding;int position;

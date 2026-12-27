@@ -319,13 +319,13 @@ def run(check, page, url, name, phone):
         check(f'{name}: no narrower than 16rem', abs(width('keyboard') - 16 * rem) <= 2, width('keyboard'))
         grip.dblclick()
 
-        # a panel the model lacks steps aside and comes back with one that has it
+        # a panel the model lacks closes and stays closed
         open_model(page, url, '41cx')
         toggle('modules')
         open_model(page, url, '15c')
         check(f'{name}: the 15C has no Modules panel', shown() == ['keyboard'], shown())
         open_model(page, url, '41cx')
-        check(f'{name}: and it is back on the 41', shown() == ['keyboard', 'modules'], shown())
+        check(f'{name}: it stays closed on the 41', shown() == ['keyboard'], shown())
         page.keyboard.press('Escape')
         for tab in shown():
             page.click(f'.panel[data-panel="{tab}"] .panel-close')

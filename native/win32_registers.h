@@ -104,6 +104,12 @@ static void np_rw_layout(void) {
 }
 static void np_win32_registers_changed(void) {
   if(!np_rw.window)return;
+  if(np_rw_dirty()){
+    hold_tool(np_rw.window,true);
+    EnableWindow(np_rw.discard,TRUE);
+    np_rw_status("Configuration changed. Copy or discard the pending edits.");
+    return;
+  }
   if(IsChild(np_rw.window,GetFocus()))SetFocus(np_rw.window);
   np_rw.updating=true;
   np_rw_discard();
@@ -112,7 +118,12 @@ static void np_win32_registers_changed(void) {
   np_rw_status(ok?"Live values. Edit hexadecimal, then Apply. Run/Pause is unchanged.":"Unable to allocate register rows.");
   np_rw_layout();np_rw.updating=false;np_rw_refresh();
 }
+static bool np_rw_wait_for_board(void) {
+  np_app *a=np_rw_app();
+  return a && np_lp_present(a->sim) && strcmp(tool_model,np_active_model(a)) && np_rw_dirty();
+}
 static void np_rw_refresh(void) {
+  if(held_draft(np_rw.window)||np_rw_wait_for_board())return;
   np_app *a=np_rw_app();
   if((a?a->sim:NULL)!=np_rw.sim || np_rr_topology(a)!=np_rw.topology) {np_win32_registers_changed();return;}
   np_rw.updating=true;
@@ -199,12 +210,17 @@ static LRESULT CALLBACK np_rw_proc(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     ((MINMAXINFO*)lp)->ptMinTrackSize.x=800;((MINMAXINFO*)lp)->ptMinTrackSize.y=300;return 0;
   case WM_COMMAND: {
     int id=LOWORD(wp),event=HIWORD(wp);
+    if(held_draft(w)) {
+      if(id==NP_RW_DISCARD_ID && event==BN_CLICKED){hold_tool(w,false);np_rw_discard();np_win32_registers_changed();}
+      return 0;
+    }
     if(id>=NP_RW_EDIT_ID && id<NP_RW_EDIT_ID+np_rw.capacity && event==EN_CHANGE && !np_rw.updating) {
       np_rw.slots[id-NP_RW_EDIT_ID].dirty=true;return 0;
     }
     if(event!=BN_CLICKED)break;
+    if(np_rw_wait_for_board())return 0;
     if(np_rr_topology(np_rw_app())!=np_rw.topology) {
-      np_win32_registers_changed();np_rw_status("Configuration changed; pending edits discarded.");return 0;
+      np_win32_registers_changed();return 0;
     }
     if(id==NP_RW_COPY_ID){np_rw_copy();return 0;}
     if(id==NP_RW_DISCARD_ID){np_rw_discard();np_rw_refresh();np_rw_status("Edits discarded; Run/Pause unchanged.");return 0;}
