@@ -6030,6 +6030,23 @@ static int wand_case(HWND w) {
           "a scan keeps the selected key in place");
   pump(6);
   save_screen("win32-wand-filled", w, 0);
+  RECT client;
+  GetClientRect(window, &client);
+  MapWindowPoints(window, NULL, (POINT *)&client, 2);
+  printf("Wand bottom margin %ld px\n", client.bottom - cleared.bottom);
+  require(client.bottom - cleared.bottom == wand_px(8), "no Wand footer below the list");
+  GetWindowTextW(wand.status, title, ARRAYSIZE(title));
+  require(!wcscmp(title, L"Scanned 7") && IsWindowVisible(wand.status), "Wand announces a scan");
+  HTREEITEM top = TreeView_GetFirstVisible(wand.tree);
+  for (int i = 0; i < 100 && GetWindowTextLengthW(wand.status); i++) pump(5);
+  GetWindowRect(wand.tree, &cleared);
+  require(!GetWindowTextLengthW(wand.status) && EqualRect(&treeAfter, &cleared) &&
+          TreeView_GetFirstVisible(wand.tree) == top, "feedback clears in place");
+  SetWindowTextW(wand.entry, L"123456789012345");
+  SendMessageW(window, WM_COMMAND, WAND_TEXT, 0);
+  require(GetWindowTextLengthW(wand.status) > 0, "Wand error visible");
+  SetWindowTextW(wand.entry, L"7");
+  require(!GetWindowTextLengthW(wand.status), "editing clears an error");
   SendMessageW(window, WM_CLOSE, 0, 0);
   SendMessage(w, WM_COMMAND, WAND_WINDOW, 0);
   window = wand_window;

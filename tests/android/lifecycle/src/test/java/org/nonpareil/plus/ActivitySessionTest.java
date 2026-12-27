@@ -439,24 +439,24 @@ public class ActivitySessionTest {
             assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
             ViewGroup buttons = panel.buttons;
             View compact = panel.compact;
-            int top = panel.list.getTop();
+            int top = panel.listArea.getTop();
             int entryWidth = panel.entry.getWidth();
             panel.entry.setText("");
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
             if (size[1] == 240) {
-                assertEquals("short pane keeps a row visible", top, panel.list.getTop());
+                assertEquals("short pane keeps a row visible", top, panel.listArea.getTop());
                 assertTrue("empty field recovers the menu width", panel.entry.getWidth() > entryWidth);
             } else {
-                assertTrue("empty field gives the tree more space", panel.list.getTop() < top);
+                assertTrue("empty field gives the tree more space", panel.listArea.getTop() < top);
             }
             assertFalse(buttons.getVisibility() == View.VISIBLE || compact.getVisibility() == View.VISIBLE);
             panel.entry.setText("avogadro");
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
-            assertEquals(top, panel.list.getTop());
+            assertEquals(top, panel.listArea.getTop());
             if (size[0] < 280 || size[1] == 240 || (size[0] <= 320 && compact.getVisibility() == View.VISIBLE)) {
                 assertEquals(View.GONE, buttons.getVisibility());
                 assertEquals(View.VISIBLE, compact.getVisibility());
@@ -529,7 +529,18 @@ public class ActivitySessionTest {
         View search = (View) panel.entry.getParent();
         assertTrue("landscape keyboard cuts off Scan as", search.getTop() + panel.compact.getBottom() <= height);
         assertEquals(View.VISIBLE, panel.compact.getVisibility());
+        panel.entry.setText("123456789012345");
+        int shortHeight = panel.list.getHeight();
+        panel.buttons.getChildAt(1).performClick();
+        panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        panel.layout(0, 0, width, height);
+        android.widget.TextView overlay = ReflectionHelpers.getField(panel, "shortStatus");
+        assertEquals(View.VISIBLE, overlay.getVisibility());
+        assertEquals("Enter 1 to 14 HP-41 characters.", overlay.getText().toString());
+        assertEquals(shortHeight, panel.list.getHeight());
         panel.entry.setText("wndd");
+        assertEquals(View.GONE, overlay.getVisibility());
         assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
         panel.entry.setText("7");
         assertTrue(panel.buttons.getChildAt(0).isEnabled());
@@ -537,7 +548,23 @@ public class ActivitySessionTest {
         while (!"7".equals(((String[]) catalog.getItem(seven))[1])) seven++;
         View digit = catalog.getView(seven, null, panel.list);
         assertEquals("7", ((android.widget.TextView) digit).getText().toString());
+        layout.run();
+        android.widget.TextView feedback = ReflectionHelpers.getField(panel, "status");
+        int top = panel.listArea.getTop();
+        assertEquals(panel.getHeight() - panel.getPaddingBottom(), panel.listArea.getBottom());
         panel.list.performItemClick(digit, seven, seven);
+        assertEquals("Scanned 7", feedback.getText().toString());
+        assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE, feedback.getAccessibilityLiveRegion());
+        ShadowLooper.idleMainLooper(4, TimeUnit.SECONDS);
+        layout.run();
+        assertEquals("Tap a key or function to scan it.", feedback.getText().toString());
+        assertEquals(top, panel.listArea.getTop());
+        panel.entry.setText("123456789012345");
+        panel.buttons.getChildAt(1).performClick();
+        ShadowLooper.idleMainLooper(4, TimeUnit.SECONDS);
+        assertEquals("Enter 1 to 14 HP-41 characters.", feedback.getText().toString());
+        panel.entry.setText("7");
+        assertEquals("Tap a key or function to scan it.", feedback.getText().toString());
         for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
         String lcd = new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8).trim();
         assertTrue(lcd, lcd.startsWith("7"));

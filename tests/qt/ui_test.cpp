@@ -28,6 +28,7 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <QHeaderView>
 #include <QTreeWidget>
 #include <QTreeWidgetItemIterator>
+#include <QLayout>
 #include <QScreen>
 #include "../wand_programs.h"
 #include <QAction>
@@ -4588,6 +4589,25 @@ static void checkWand(const QString &root) {
   if (!rows.isEmpty()) emit tree->itemClicked(rows.first(), 0);
   run(m.face(), 1);
   CHECK(display(m.face()).trimmed().startsWith('7'), "scan 7 gave [%s]", qPrintable(display(m.face())));
+  auto feedback = [window](const QString &text) {
+    for (auto *label : window->findChildren<QLabel *>())
+      if (label->isVisible() && label->text() == text) return true;
+    return false;
+  };
+  QApplication::processEvents();
+  const QRect scanned = tree->geometry();
+  const int bottom = window->rect().bottom() - scanned.bottom();
+  CHECK(bottom == window->layout()->contentsMargins().bottom(), "Wand footer leaves %d pixels", bottom);
+  CHECK(feedback("Scanned 7"), "scan not announced");
+  const int top = tree->verticalScrollBar()->value();
+  for (int i = 0; i < 90 && feedback("Scanned 7"); ++i) wait(50);
+  CHECK(!feedback("Scanned 7") && tree->geometry() == scanned && tree->verticalScrollBar()->value() == top,
+        "feedback must clear in place");
+  entry->setText("123456789012345");
+  buttons[1]->click();
+  CHECK(feedback("Enter 1 to 14 HP-41 characters."), "missing Wand error");
+  entry->setText("7");
+  CHECK(!feedback("Enter 1 to 14 HP-41 characters."), "editing clears an error");
   const auto geometry = window->geometry();
   why = modules->move(1, 2);
   CHECK(why.isEmpty() && window->isVisible() && window->geometry() == geometry && entry->text() == "7",

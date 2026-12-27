@@ -5749,13 +5749,26 @@ function wandPanel(host, catalog, scan) {
   status.setAttribute('role', 'status');
   const tree = document.createElement('div');
   tree.className = 'wand-tree';
-  host.append(label, entry, actions, tree, status);
+  const heading = document.createElement('div');
+  heading.className = 'wand-heading';
+  heading.append(status, label);
+  host.append(heading, entry, actions, tree);
+  let clearTimer = 0;
+  function clearStatus() {
+    clearTimeout(clearTimer);
+    status.textContent = '';
+  }
   function action(name, token) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
     button.disabled = token === '!';
-    button.onclick = () => { status.textContent = scan(token, entry.value) || 'Scanned ' + name; };
+    button.onclick = () => {
+      clearStatus();
+      const error = scan(token, entry.value);
+      status.textContent = error || 'Scanned ' + name;
+      if (!error) clearTimer = window.setTimeout(clearStatus, 3000);
+    };
     return button;
   }
   const number = action('Number', 'number');
@@ -5792,6 +5805,7 @@ function wandPanel(host, catalog, scan) {
         group.open = expanded.get(group.dataset.key) ?? (!!query && expandMatches);
         item = document.createElement('summary');
         item.textContent = name;
+        item.onclick = clearStatus;
         group.append(item);
         parents[depth].append(group);
         parents[depth + 1] = group;
@@ -5808,11 +5822,13 @@ function wandPanel(host, catalog, scan) {
     tree.scrollTop = top;
   }
   entry.addEventListener('input', () => {
+    clearStatus();
     expandMatches = !!entry.value;
     refresh();
   });
   // The page keeps the draft between visits, but each opening starts collapsed.
   refresh.close = () => {
+    clearStatus();
     previous = null;
     query = '';
     expandMatches = false;

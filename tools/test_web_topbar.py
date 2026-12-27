@@ -143,9 +143,22 @@ def check_wand(page, url, output):
     top = tree.bounding_box()['y']
     page.locator('#tab-wand .wand-tree').get_by_text('7', exact=True).first.click()
     assert tree.bounding_box()['y'] == top
+    feedback = page.locator('#tab-wand [role=status]')
+    assert feedback.inner_text() == 'Scanned 7'
+    assert tree.evaluate("""t => t.parentElement.clientHeight - t.offsetHeight -
+        (t.getBoundingClientRect().top - t.parentElement.getBoundingClientRect().top) -
+        parseFloat(getComputedStyle(t.parentElement).paddingBottom) < 2"""), 'empty Wand footer'
+    before = tree.bounding_box(), tree.evaluate('t => t.scrollTop')
+    page.locator('#tab-wand').screenshot(path=str(output / 'web-wand-scan.png'))
     page.wait_for_function("""() => { const m = nonpareilTest.module();
         return m.UTF8ToString(m._npw_display_text()).trim().startsWith('7'); }""")
+    page.wait_for_function("!document.querySelector('#tab-wand [role=status]').textContent", timeout=5500)
+    assert before == (tree.bounding_box(), tree.evaluate('t => t.scrollTop'))
+    entry.fill('123456789012345')
+    group.get_by_role('button', name='ALPHA text', exact=True).click()
+    assert feedback.inner_text() == 'Enter 1 to 14 HP-41 characters.'
     entry.fill('golden ratio')
+    assert not feedback.inner_text()
     constant = page.locator('#tab-wand .wand-tree button')
     assert '1.618033989' in constant.inner_text() and 'unitless' not in constant.inner_text()
     constant.click()

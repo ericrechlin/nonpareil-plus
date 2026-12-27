@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
@@ -29,7 +30,9 @@ final class WandPanel extends LinearLayout {
     private final ArrayList<String[]> visible = new ArrayList<>();
     private final Rows rows = new Rows();
     private final boolean superscripts;
-    private final TextView status, display, prompt, label;
+    private static final String HINT = "Tap a key or function to scan it.";
+    private final TextView status, shortStatus, display, prompt, label;
+    private final Runnable clearFeedback = this::clearStatus;
     private final Button number;
     private boolean menu;
     private int buttonWidth;
@@ -37,6 +40,7 @@ final class WandPanel extends LinearLayout {
     final LinearLayout buttons;
     final Button compact;
     final EditText entry;
+    final FrameLayout listArea;
     final ListView list;
     private String catalog = "";
 
@@ -78,6 +82,7 @@ final class WandPanel extends LinearLayout {
             public void afterTextChanged(Editable value) {
                 owner.wandInput = value.toString();
                 updateActions();
+                clearStatus();
                 matches.clear();
                 expandMatches = value.length() > 0;
                 refresh(true);
@@ -114,7 +119,7 @@ final class WandPanel extends LinearLayout {
         status = new TextView(owner);
         status.setEllipsize(android.text.TextUtils.TruncateAt.END);
         status.setTextColor(owner.getColor(R.color.tool_secondary));
-        status.setText("Tap a key or function to scan it.");
+        status.setText(HINT);
         status.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
         addView(status);
         list = new ListView(owner);
@@ -122,11 +127,21 @@ final class WandPanel extends LinearLayout {
         list.setOnItemClickListener((parent, view, index, id) -> {
             String[] row = (String[]) view.getTag();
             if (row[3].equals("-")) {
+                clearStatus();
                 (filtered ? matches : expanded).put(row[0] + row[1], !open(row));
                 rebuild(false);
             } else if (!row[3].equals("!")) scan(row[3], row[1]);
         });
-        addView(list, new LayoutParams(-1, 0, 1));
+        listArea = new FrameLayout(owner);
+        listArea.addView(list);
+        // When the keyboard leaves no room for the hint, overlay the list instead.
+        shortStatus = new TextView(owner);
+        shortStatus.setBackgroundColor(owner.getColor(R.color.tool_surface));
+        shortStatus.setTextColor(owner.getColor(R.color.tool_text));
+        shortStatus.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+        shortStatus.setVisibility(GONE);
+        listArea.addView(shortStatus, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        addView(listArea, new LayoutParams(-1, 0, 1));
         refresh();
     }
 
@@ -154,6 +169,7 @@ final class WandPanel extends LinearLayout {
         boolean inline = shortPane && (w >= activity.dp(220) || typing);
         if (display != null) display.setVisibility(typing ? GONE : VISIBLE);
         status.setVisibility(h < activity.dp(200) ? GONE : VISIBLE);
+        shortStatus.setVisibility(status.getVisibility() == GONE && shortStatus.length() > 0 ? VISIBLE : GONE);
         // A scan replaces the hint in place, even when the result is longer.
         int lines = w < activity.dp(150) ? 3 : w < activity.dp(260) ? 2 : 1;
         if (status.getMaxLines() != lines) status.setLines(lines);
@@ -185,10 +201,22 @@ final class WandPanel extends LinearLayout {
         return button;
     }
 
+    private void clearStatus() {
+        removeCallbacks(clearFeedback);
+        status.setText(HINT);
+        shortStatus.setText("");
+        shortStatus.setVisibility(GONE);
+    }
+
     private void scan(String action, String title) {
         if (activity.wandPanel != this || activity.registerHandle() == 0) return;
         String error = MainActivity.wandSend(activity.registerHandle(), action, entry.getText().toString());
-        status.setText(error.isEmpty() ? "Scanned " + title : error);
+        removeCallbacks(clearFeedback);
+        String message = error.isEmpty() ? "Scanned " + title : error;
+        status.setText(message);
+        if (status.getVisibility() == GONE) shortStatus.setVisibility(VISIBLE);
+        shortStatus.setText(message);
+        if (error.isEmpty()) postDelayed(clearFeedback, 3000);
     }
 
     void refresh() {

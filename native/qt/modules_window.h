@@ -50,6 +50,7 @@ public:
   void refresh(bool edited = false);
 private:
   void scan(const QString &action, const QString &name);
+  void clearStatus();
   FaceWidget *face_;
   QLineEdit *entry_;
   QTreeWidget *tree_;
@@ -59,7 +60,7 @@ private:
   QString selected_;
   int scroll_ = 0;
   bool filtered_ = false, expandMatches_ = false;
-  QTimer *timer_;
+  QTimer *timer_, *statusTimer_;
 };
 
 class ModulesWindow : public QDialog {
