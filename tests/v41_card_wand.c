@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <unistd.h>
 
 static np_app *cur;
@@ -386,6 +387,84 @@ static void wand_functions(np_app *a, const char *state) {
   puts("PASS XEQ runs FOO, data during BAR, GTO and XEQ stored as a program line");
 }
 
+static char *next_leaf(char **cursor) {
+  while (**cursor) {
+    char *line = *cursor;
+    *cursor = strchr(line, '\n');
+    *(*cursor)++ = 0;
+    if (strcmp(strrchr(line, '\t') + 1, "-")) return line;
+  }
+  return NULL;
+}
+
+/* Match both visible fields in order, with no missing or extra leaves. */
+static void short_search(np_app *a, bool powers, const char *query) {
+  char *all = np_wand_tree_for_font(a, "", powers);
+  char *filtered = np_wand_tree_for_font(a, query, powers);
+  CHECK(all && filtered);
+  char *source = all, *results = filtered, *line;
+  while ((line = next_leaf(&source))) {
+    char *token = strrchr(line, '\t');
+    char *p = line + 2;
+    while (p < token && strncasecmp(p, query, strlen(query))) p++;
+    if (p == token) continue;
+    char *next = next_leaf(&results);
+    if (!next || strcmp(line, next)) {
+      fprintf(stderr, "Query [%s] expected [%s], got [%s]\n", query, line, next ? next : "");
+      CHECK(false);
+    }
+  }
+  CHECK(!next_leaf(&results));
+  free(filtered);
+  free(all);
+}
+
+static void wand_catalog(np_app *a) {
+  const char *empty = "0\tMy programs\tCAT 1\t-\n1\tNo programs in memory\t\t!\n"
+                      "0\tModule functions\tCAT 2\t-\n";
+  char *rows = np_wand_tree(a, "");
+  CHECK(rows && !strncmp(rows, empty, strlen(empty)));
+  char *functions = strstr(rows, "0\tFunctions\tCAT 3\t-\n");
+  char *numbers = strstr(rows, "0\tNumbers and keys\t\t-\n");
+  CHECK(functions && numbers && functions < numbers && strstr(numbers, "\t7\t\tE7:7\n"));
+  free(rows);
+
+  /* PRGM, LBL "AB", 1, PRGM. There is no explicit END yet. */
+  key(a, 3); key(a, 31); key(a, 33); key(a, 4); text(a, "ab"); key(a, 4);
+  text(a, "1"); key(a, 3);
+  rows = np_wand_tree(a, "");
+  CHECK(rows && strstr(rows, "XEQ \"AB\"") && strstr(rows, "GTO \"AB\"") && !strstr(rows, "No programs"));
+  free(rows);
+  rows = np_wand_tree(a, "No programs");
+  CHECK(rows && !*rows);
+  free(rows);
+  for (int powers = 0; powers <= 1; powers++) {
+    for (const char *q = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; *q; q++)
+      short_search(a, powers, (char[]){*q, 0});
+    short_search(a, powers, "nu");
+    short_search(a, powers, "un");
+    short_search(a, powers, "⁻¹");
+  }
+  rows = np_wand_tree(a, "num");
+  CHECK(rows && strstr(rows, "\t7\t\tE7:7\n"));
+  free(rows);
+  rows = np_wand_tree(a, "wan");
+  CHECK(rows && strstr(rows, "\tWNDDTA\t"));
+  free(rows);
+  char error[256];
+  CHECK(np_hp41_delete_program(a, 0, error, sizeof error));
+  rows = np_wand_tree(a, "");
+  CHECK(rows && !strncmp(rows, empty, strlen(empty)) && !strstr(rows, "XEQ \"AB\""));
+  free(rows);
+  const uint8_t unnamed[] = {0x11, 0x85, 0xc0, 0, 0x0d};
+  CHECK(np_hp41_import_raw_bytes(a, unnamed, sizeof unnamed));
+  rows = np_wand_tree(a, "CAT 1");
+  CHECK(rows && strstr(rows, "\tNo global labels in memory\t\t!\n"));
+  free(rows);
+  CHECK(np_hp41_delete_program(a, 0, error, sizeof error));
+  puts("PASS CAT 1 empty, keyed label, deletion and unnamed program, A-Z and 0-9 with both unit spellings");
+}
+
 static void label_names(np_app *a) {
   const uint8_t code[] = {0xc0,0,0xf3,0,'A',2,0x11,0,0x85,
                           0xc0,0,0xf3,0,'A','?',0x12,0,0x85,
@@ -397,17 +476,60 @@ static void label_names(np_app *a) {
   CHECK(strstr(tree, "A0401D4102:GTO \"Ax̄\"") && strstr(tree, "DD401D413F:GTO \"A?\""));
   CHECK(strstr(tree, "XEQ \"B◆\" [4200]") && strstr(tree, "XEQ \"B◆\" [420A]"));
   free(tree);
-  tree = np_wand_tree(a, "Characters");
+  puts("PASS distinct CAT 1 labels and tokens");
+}
+
+/* Read M directly. The text accessor omits nulls, and a starburst on the
+   display cannot tell us which of the 48 printer characters was scanned. */
+static void character_keys(np_app *a) {
+  char *tree = np_wand_tree(a, "Characters");
   CHECK(tree);
-  for (unsigned i = 0; i < 128; i++) {
-    np_wand_row row = np_wand_key(NP_WAND_CHAR, i);
-    char name[80];
-    snprintf(name, sizeof name, "Character %03u\t%02X%02X:%s\n", i, row.bytes[0], row.bytes[1],
-             i == ' ' ? "Space" : np_hp41_alpha_glyph(i));
-    CHECK(strstr(tree, name));
+  char *cursor = tree;
+  bool seen[128] = {false};
+  unsigned plain = 0, figures = 0, stars = 0;
+  key(a, 4); /* ALPHA */
+  for (int i = 0; i < 128; i++) {
+    char *line = next_leaf(&cursor);
+    CHECK(line);
+    char *detail = strstr(line, "\tCharacter ");
+    unsigned c;
+    CHECK(detail && sscanf(detail, "\tCharacter %u", &c) == 1 && c < 128 && !seen[c]);
+    seen[c] = true;
+    np_wand_row row = np_wand_key(NP_WAND_CHAR, c);
+    char token[80];
+    const char *name = c == 0 ? "Backspace" : c == 127 ? "Append" :
+                       c == ' ' ? "Space" : np_hp41_alpha_glyph(c);
+    CHECK(!strncmp(line + 2, name, strlen(name)) && line[2 + strlen(name)] == '\t');
+    snprintf(token, sizeof token, "%02X%02X:%s", row.bytes[0], row.bytes[1], name);
+    char *action = strrchr(line, '\t');
+    CHECK(action && !strcmp(action + 1, token));
+    *action++ = 0;
+
+    key(a, 31); key(a, 44); /* CLA */
+    key(a, 11); /* A */
+    CHECK(!*np_wand_send(a, action, ""));
+    sim_advance(a->sim, 60000);
+    uint64_t m;
+    CHECK(!wand_flag(a) && sim_read_ram(a->sim, 5, &m));
+    CHECK(m == (c == 0 ? 0 : c == 127 ? 'A' : 0x4100u + c));
+    const char *note = "";
+    if ((a->display[1] & 0x3fff) == 0x3fff) {
+      note = "  LCD star";
+      stars++;
+    } else if (c == 1 || (c >= 4 && c <= 6)) {
+      note = "  LCD figure";
+      figures++;
+    } else if (c != 0 && c != 127) {
+      CHECK(i == (int)plain);
+      plain++;
+    }
+    char expected[48];
+    snprintf(expected, sizeof expected, "\tCharacter %03u%s", c, note);
+    CHECK(!strcmp(expected, detail));
   }
+  CHECK(!next_leaf(&cursor) && plain == 74 && stars == 48 && figures == 4);
   free(tree);
-  puts("PASS distinct CAT 1 labels and tokens, all 128 character keys");
+  puts("PASS 128 Wand keys in ALPHA, plain characters first, 48 LCD stars and 4 figures");
 }
 
 static uint64_t r00(np_app *a) {
@@ -465,7 +587,9 @@ static int duplicate(const char *kml, const char *countries, const char *wand, c
   sim_advance(a->sim, 100000);
   CHECK(!wand_flag(a) && r00(a) == 0);
   puts("PASS XROM 30,11 priority, disabled and stale scans, R00 kept until 7CLREG");
+  wand_catalog(a);
   label_names(a);
+  character_keys(a);
   np_close(a);
   cur = NULL;
   return 0;

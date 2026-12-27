@@ -12,9 +12,10 @@ typedef struct wand_group {
 static struct {
   HWND entry, tree, status;
   int dpi;
-  bool superscripts, filtered;
+  ULONGLONG clear_at;
+  bool superscripts, filtered, expand_matches;
   WCHAR selected[512], first[512];
-  wand_group *groups;
+  wand_group *groups, *matches;
   char *snapshot, *items; /* Tree item tokens point into items. */
 } wand;
 /* Reopening after a calculator or peripheral change keeps unscanned text. */
@@ -31,13 +32,13 @@ static void wand_layout(void) {
   MoveWindow(GetDlgItem(wand_window, 10), m, m, width, wand_px(20), TRUE);
   MoveWindow(wand.entry, m, m + wand_px(20), width, h, TRUE);
   int prompt = 2*m+h+wand_px(20);
+  MoveWindow(wand.status, m, prompt, width, wand_px(20), TRUE);
   MoveWindow(GetDlgItem(wand_window, WAND_HINT), m, prompt, width, wand_px(20), TRUE);
   MoveWindow(GetDlgItem(wand_window, WAND_PROMPT), m, prompt, width, wand_px(20), TRUE);
   for (int i = 0; i < 3; i++)
     MoveWindow(GetDlgItem(wand_window, WAND_NUMBER + i), m+i*(button+m), prompt+wand_px(20), button, h, TRUE);
-  int top = prompt+wand_px(20)+(GetWindowTextLengthW(wand.entry) ? h+m : 0), y = r.bottom - m - wand_px(36);
-  MoveWindow(wand.tree, m, top, width, y-m-top, TRUE);
-  MoveWindow(wand.status, m, y, width, wand_px(36), TRUE);
+  int top = prompt+wand_px(20)+(GetWindowTextLengthW(wand.entry) ? h+m : 0);
+  MoveWindow(wand.tree, m, top, width, r.bottom-m-top, TRUE);
 }
 
 static void wand_entry(char *data, int size) {
@@ -46,57 +47,78 @@ static void wand_entry(char *data, int size) {
   if (!WideCharToMultiByte(CP_UTF8, 0, input, -1, data, size, NULL, NULL)) *data = 0;
 }
 
+/* The hint and scan prompt share one line with feedback. Keep the field's
+   accessible label in place and never resize the tree for a message. */
+static void wand_clear_status(void) {
+  wand.clear_at = 0;
+  SetWindowTextW(wand.status, L"");
+  ShowWindow(wand.status, SW_HIDE);
+  bool typing = GetWindowTextLengthW(wand.entry) != 0;
+  ShowWindow(GetDlgItem(wand_window, WAND_HINT), typing ? SW_HIDE : SW_SHOWNA);
+  ShowWindow(GetDlgItem(wand_window, WAND_PROMPT), typing ? SW_SHOWNA : SW_HIDE);
+}
+
 static void wand_actions(void) {
   char input[520];
   wand_entry(input, sizeof input);
   int show = *input ? SW_SHOWNA : SW_HIDE;
-  ShowWindow(GetDlgItem(wand_window, WAND_HINT), *input ? SW_HIDE : SW_SHOWNA);
-  ShowWindow(GetDlgItem(wand_window, WAND_PROMPT), show);
+  wand_clear_status();
   EnableWindow(GetDlgItem(wand_window, WAND_NUMBER), np_wand_number(input).count != 0);
   for (int i = WAND_NUMBER; i <= WAND_APPEND; i++)
     ShowWindow(GetDlgItem(wand_window, i), show);
 }
 
-static void wand_forget_groups(void) {
-  while (wand.groups) {
-    wand_group *group = wand.groups;
-    wand.groups = group->next;
+static void wand_forget_groups(wand_group **groups) {
+  while (*groups) {
+    wand_group *group = *groups;
+    *groups = group->next;
     free(group);
   }
 }
 
-/* Remember the unfiltered tree by label, never by a handle into a rebuilt tree. */
+/* Include subgroups even when their parent is collapsed during a refresh. */
+static HTREEITEM wand_next(HTREEITEM row) {
+  HTREEITEM next = TreeView_GetChild(wand.tree, row);
+  while (!next && row) {
+    next = TreeView_GetNextSibling(wand.tree, row);
+    row = TreeView_GetParent(wand.tree, row);
+  }
+  return next;
+}
+
 static void wand_remember(void) {
-  wand_forget_groups();
+  wand_group **groups = wand.filtered ? &wand.matches : &wand.groups;
+  wand_forget_groups(groups);
   HTREEITEM first = TreeView_GetFirstVisible(wand.tree), selected = TreeView_GetSelection(wand.tree);
-  wand.first[0] = wand.selected[0] = 0;
-  for (HTREEITEM row = TreeView_GetRoot(wand.tree); row; row = TreeView_GetNextVisible(wand.tree, row)) {
+  if (!wand.filtered) wand.first[0] = wand.selected[0] = 0;
+  for (HTREEITEM row = TreeView_GetRoot(wand.tree); row; row = wand_next(row)) {
     if (row != first && row != selected && !TreeView_GetChild(wand.tree, row)) continue;
     WCHAR text[512];
     TVITEMW item = {.mask = TVIF_TEXT | TVIF_STATE, .hItem = row, .stateMask = TVIS_EXPANDED,
                     .pszText = text, .cchTextMax = ARRAYSIZE(text)};
     if (!SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&item)) continue;
-    if (row == first) wcscpy(wand.first, text);
-    if (row == selected) wcscpy(wand.selected, text);
+    if (!wand.filtered && row == first) wcscpy(wand.first, text);
+    if (!wand.filtered && row == selected) wcscpy(wand.selected, text);
     if (!TreeView_GetChild(wand.tree, row)) continue;
     wand_group *group = malloc(sizeof *group);
     if (!group) break;
     lstrcpynW(group->text, text, ARRAYSIZE(group->text));
     group->open = (item.state & TVIS_EXPANDED) != 0;
-    group->next = wand.groups;
-    wand.groups = group;
+    group->next = *groups;
+    *groups = group;
   }
 }
 
-static void wand_fill(void) {
+static void wand_rebuild(bool edited) {
   if (!wand.tree || !app) return;
   char query[520];
   wand_entry(query, sizeof query);
   char *rows = np_wand_tree_for_font(app, query, wand.superscripts);
-  if (!rows || (wand.snapshot && wand.filtered == (*query != 0) && !strcmp(wand.snapshot, rows))) { free(rows); return; }
+  if (!rows || (!edited && wand.snapshot && wand.filtered == (*query != 0) && !strcmp(wand.snapshot, rows))) { free(rows); return; }
   char *items = strdup(rows);
   if (!items) { free(rows); return; }
-  if (!wand.filtered) wand_remember();
+  if (!wand.filtered || !edited) wand_remember();
+  if (edited) wand_forget_groups(&wand.matches);
   if (wand.filtered != (*query != 0)) wand_layout();
   wand.filtered = *query != 0;
   SendMessageW(wand.tree, WM_SETREDRAW, FALSE, 0);
@@ -128,12 +150,12 @@ static void wand_fill(void) {
     ins.item.stateMask = TVIS_BOLD;
     ins.item.state = group ? TVIS_BOLD : 0;
     parents[level] = (HTREEITEM)SendMessageW(wand.tree, TVM_INSERTITEMW, 0, (LPARAM)&ins);
-    expand[level] = *query || !strcmp(detail, "CAT 1") || !strcmp(detail, "CAT 2") || strstr(name, "WAND");
+    expand[level] = wand.filtered && wand.expand_matches;
+    if (group) for (wand_group *g = wand.filtered ? wand.matches : wand.groups; g; g = g->next)
+      if (!wcscmp(label, g->text)) { expand[level] = g->open; break; }
     if (!*query) {
       if (!wcscmp(label, wand.selected)) selected = parents[level];
       if (!wcscmp(label, wand.first)) first = parents[level];
-      if (group) for (wand_group *g = wand.groups; g; g = g->next)
-        if (!wcscmp(label, g->text)) { expand[level] = g->open; break; }
     }
     if (level && expand[level-1]) {
       TreeView_Expand(wand.tree, parents[level-1], TVE_EXPAND);
@@ -147,6 +169,8 @@ static void wand_fill(void) {
   InvalidateRect(wand.tree, NULL, TRUE);
 }
 
+static void wand_fill(void) { wand_rebuild(false); }
+
 static void wand_send(const char *action) {
   char data[520];
   wand_entry(data, sizeof data);
@@ -156,7 +180,12 @@ static void wand_send(const char *action) {
   char note[256];
   snprintf(note, sizeof note, "Scanned %s", name ? name + 1 : action);
   MultiByteToWideChar(CP_UTF8, 0, *error ? error : note, -1, text, 256);
+  ShowWindow(GetDlgItem(wand_window, WAND_HINT), SW_HIDE);
+  ShowWindow(GetDlgItem(wand_window, WAND_PROMPT), SW_HIDE);
   SetWindowTextW(wand.status, text);
+  ShowWindow(wand.status, SW_SHOWNA);
+  NotifyWinEvent(EVENT_SYSTEM_ALERT, wand.status, OBJID_CLIENT, CHILDID_SELF);
+  wand.clear_at = *error ? 0 : GetTickCount64() + 3000;
 }
 
 static void wand_activate(HTREEITEM item) {
@@ -164,7 +193,10 @@ static void wand_activate(HTREEITEM item) {
   if (!item || !SendMessageW(wand.tree, TVM_GETITEMW, 0, (LPARAM)&node)) return;
   if (node.lParam && *(const char *)node.lParam == '!') return;
   if (node.lParam) wand_send((const char *)node.lParam);
-  else TreeView_Expand(wand.tree, item, TVE_TOGGLE);
+  else {
+    wand_clear_status();
+    TreeView_Expand(wand.tree, item, TVE_TOGGLE);
+  }
 }
 
 static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
@@ -191,20 +223,27 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       GetCursorPos(&hit.pt);
       ScreenToClient(wand.tree, &hit.pt);
       HTREEITEM item = TreeView_HitTest(wand.tree, &hit);
+      if (item && (hit.flags & TVHT_ONITEMBUTTON)) wand_clear_status();
       if (item && (hit.flags & TVHT_ONITEM)) wand_activate(item);
     }
-    if (h->code == TVN_KEYDOWN && ((NMTVKEYDOWN *)h)->wVKey == VK_RETURN)
-      wand_activate(TreeView_GetSelection(wand.tree));
+    if (h->code == TVN_KEYDOWN) {
+      if (((NMTVKEYDOWN *)h)->wVKey == VK_RETURN) wand_activate(TreeView_GetSelection(wand.tree));
+      else wand_clear_status();
+    }
     break;
   }
   case WM_TIMER:
     if (!app || !sim_wand_present(app->sim)) DestroyWindow(w);
-    else wand_fill();
+    else {
+      if (wand.clear_at && GetTickCount64() >= wand.clear_at) wand_clear_status();
+      wand_fill();
+    }
     return 0;
   case WM_COMMAND:
     if (LOWORD(wp) == WAND_ENTRY && HIWORD(wp) == EN_CHANGE) {
       wand_actions();
-      wand_fill();
+      wand.expand_matches = wand.tree != NULL;
+      wand_rebuild(true);
       HTREEITEM root = TreeView_GetRoot(wand.tree);
       if (wand.filtered && root) TreeView_SelectSetFirstVisible(wand.tree, root);
     }
@@ -216,7 +255,8 @@ static LRESULT CALLBACK wand_proc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_DESTROY:
     KillTimer(w, 1);
     GetWindowTextW(wand.entry, wand_draft, 129);
-    wand_forget_groups();
+    wand_forget_groups(&wand.groups);
+    wand_forget_groups(&wand.matches);
     free(wand.snapshot);
     free(wand.items);
     memset(&wand, 0, sizeof wand);
@@ -250,6 +290,7 @@ static void show_wand(HWND owner) {
     wand_child(10, L"STATIC", L"Search, or type your own data", SS_NOPREFIX);
     wand.entry = wand_child(WAND_ENTRY, L"EDIT", wand_draft, ES_AUTOHSCROLL | WS_TABSTOP);
     SendMessageW(wand.entry, EM_SETLIMITTEXT, 128, 0);
+    wand.status = wand_child(WAND_STATUS, L"STATIC", L"", SS_NOPREFIX | SS_ENDELLIPSIS);
     wand_child(WAND_HINT, L"STATIC", L"Click a key or function below to scan it.", SS_NOPREFIX);
     wand_child(WAND_PROMPT, L"STATIC", L"Scan what you typed as:", SS_NOPREFIX);
     wand_child(WAND_NUMBER, L"BUTTON", L"Number", WS_TABSTOP);
@@ -267,7 +308,6 @@ static void show_wand(HWND owner) {
     SelectObject(dc, previous);
     ReleaseDC(wand.tree, dc);
     SendMessageW(wand.tree, TVM_SETITEMHEIGHT, wand_px(22), 0);
-    wand.status = wand_child(WAND_STATUS, L"STATIC", L"", SS_NOPREFIX);
     wand_layout();
     SetTimer(wand_window, 1, 1000, NULL);
   }

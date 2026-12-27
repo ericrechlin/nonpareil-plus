@@ -3,6 +3,7 @@ package org.nonpareil.plus;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -382,6 +383,12 @@ public class ActivitySessionTest {
         controller.pause().stop().destroy();
     }
 
+    private static void advanceWandClock() {
+        // Let the paused choreographer process frames and delayed callbacks.
+        // One four-second jump can leave the scan timer waiting behind a layout.
+        for (int tick = 0; tick < 40; tick++) ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS);
+    }
+
     @Test public void wandFollowsTheModule() throws Exception {
         ShadowChoreographer.setPaused(true);
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(15));
@@ -408,7 +415,7 @@ public class ActivitySessionTest {
         assertTrue(a.wandPanel.isShown());
         assertEquals("full page starts with search", "Search, or type your own data",
                 ((android.widget.TextView) a.wandPanel.getChildAt(0)).getText().toString());
-        assertEquals("Wand", item.getTitle().toString());
+        assertEquals("Wand...", item.getTitle().toString());
         a.onOptionsItemSelected(menu.findItem(27)); // Show calculator
         a.sidePane.open(wand.id());
         WandPanel panel = a.wandPanel;
@@ -438,24 +445,24 @@ public class ActivitySessionTest {
             assertTrue(panel.list.getChildAt(0).getHeight() >= a.dp(48));
             ViewGroup buttons = panel.buttons;
             View compact = panel.compact;
-            int top = panel.list.getTop();
+            int top = panel.listArea.getTop();
             int entryWidth = panel.entry.getWidth();
             panel.entry.setText("");
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
             if (size[1] == 240) {
-                assertEquals("short pane keeps a row visible", top, panel.list.getTop());
+                assertEquals("short pane keeps a row visible", top, panel.listArea.getTop());
                 assertTrue("empty field recovers the menu width", panel.entry.getWidth() > entryWidth);
             } else {
-                assertTrue("empty field gives the tree more space", panel.list.getTop() < top);
+                assertTrue("empty field gives the tree more space", panel.listArea.getTop() < top);
             }
             assertFalse(buttons.getVisibility() == View.VISIBLE || compact.getVisibility() == View.VISIBLE);
             panel.entry.setText("avogadro");
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
-            assertEquals(top, panel.list.getTop());
+            assertEquals(top, panel.listArea.getTop());
             if (size[0] < 280 || size[1] == 240 || (size[0] <= 320 && compact.getVisibility() == View.VISIBLE)) {
                 assertEquals(View.GONE, buttons.getVisibility());
                 assertEquals(View.VISIBLE, compact.getVisibility());
@@ -480,7 +487,30 @@ public class ActivitySessionTest {
         };
         panel.entry.setText("");
         layout.run();
-        panel.list.performItemClick(panel.list.getChildAt(1), 1, 1); // Characters
+        android.widget.ListAdapter catalog = panel.list.getAdapter();
+        for (int i = 0; i < catalog.getCount(); i++)
+            assertEquals("start collapsed", "0", ((String[]) catalog.getItem(i))[0]);
+        assertEquals("My programs", ((String[]) catalog.getItem(0))[1]);
+        panel.list.performItemClick(catalog.getView(0, null, panel.list), 0, 0);
+        assertEquals("No programs in memory", ((String[]) catalog.getItem(1))[1]);
+        assertFalse(catalog.isEnabled(1));
+        Path card = a.getCacheDir().toPath().resolve("wand.raw");
+        Files.write(card, new byte[]{(byte)0xc0, 0, (byte)0xf2, 0, 'P', 0x11, (byte)0xc0, 0, 0x0d});
+        assertFalse("error".equals(MainActivity.cardRead41(handle, card.toString())[0]));
+        a.cardChanged();
+        assertEquals("XEQ \"P\"", ((String[]) catalog.getItem(1))[1]);
+        assertEquals("GTO \"P\"", ((String[]) catalog.getItem(2))[1]);
+        panel.entry.setText("Y");
+        for (int i = 0; i < catalog.getCount(); i++)
+            assertNotEquals("Numbers and keys", ((String[]) catalog.getItem(i))[1]);
+        panel.entry.setText("Character 002");
+        assertEquals("Character 002  LCD star", ((String[]) catalog.getItem(1))[2]);
+        panel.entry.setText("");
+        layout.run();
+        assertEquals("XEQ \"P\"", ((String[]) catalog.getItem(1))[1]);
+        int chars = 0;
+        while (!"Characters".equals(((String[]) catalog.getItem(chars))[1])) chars++;
+        panel.list.performItemClick(catalog.getView(chars, null, panel.list), chars, chars);
         layout.run();
         panel.list.setSelectionFromTop(42, 0);
         layout.run();
@@ -507,13 +537,42 @@ public class ActivitySessionTest {
         View search = (View) panel.entry.getParent();
         assertTrue("landscape keyboard cuts off Scan as", search.getTop() + panel.compact.getBottom() <= height);
         assertEquals(View.VISIBLE, panel.compact.getVisibility());
+        panel.entry.setText("123456789012345");
+        int shortHeight = panel.list.getHeight();
+        panel.buttons.getChildAt(1).performClick();
+        panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+        panel.layout(0, 0, width, height);
+        android.widget.TextView overlay = ReflectionHelpers.getField(panel, "shortStatus");
+        assertEquals(View.VISIBLE, overlay.getVisibility());
+        assertEquals("Enter 1 to 14 HP-41 characters.", overlay.getText().toString());
+        assertEquals(shortHeight, panel.list.getHeight());
         panel.entry.setText("wndd");
+        assertEquals(View.GONE, overlay.getVisibility());
         assertEquals(4, panel.list.getCount()); // CAT 2, its module and two results
         panel.entry.setText("7");
         assertTrue(panel.buttons.getChildAt(0).isEnabled());
-        View digit = panel.list.getAdapter().getView(1, null, panel.list);
+        int seven = 0;
+        while (!"7".equals(((String[]) catalog.getItem(seven))[1])) seven++;
+        View digit = catalog.getView(seven, null, panel.list);
         assertEquals("7", ((android.widget.TextView) digit).getText().toString());
-        panel.list.performItemClick(digit, 1, 1);
+        layout.run();
+        android.widget.TextView feedback = ReflectionHelpers.getField(panel, "status");
+        int top = panel.listArea.getTop();
+        assertEquals(panel.getHeight() - panel.getPaddingBottom(), panel.listArea.getBottom());
+        panel.list.performItemClick(digit, seven, seven);
+        assertEquals("Scanned 7", feedback.getText().toString());
+        assertEquals(View.ACCESSIBILITY_LIVE_REGION_POLITE, feedback.getAccessibilityLiveRegion());
+        advanceWandClock();
+        layout.run();
+        assertEquals("Tap a key or function to scan it.", feedback.getText().toString());
+        assertEquals(top, panel.listArea.getTop());
+        panel.entry.setText("123456789012345");
+        panel.buttons.getChildAt(1).performClick();
+        advanceWandClock();
+        assertEquals("Enter 1 to 14 HP-41 characters.", feedback.getText().toString());
+        panel.entry.setText("7");
+        assertEquals("Tap a key or function to scan it.", feedback.getText().toString());
         for (int i = 0; i < 60; i++) MainActivity.tick(handle, .05);
         String lcd = new String(MainActivity.displayText(handle), java.nio.charset.StandardCharsets.UTF_8).trim();
         assertTrue(lcd, lcd.startsWith("7"));

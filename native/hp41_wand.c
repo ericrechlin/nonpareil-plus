@@ -133,7 +133,7 @@ typedef struct {
   branch parents[2];
   const char *search, *action;
   const char *alias;
-  bool superscripts;
+  bool superscripts, has_labels, search_context;
   char module[80];
   np_wand_row selected;
   char *out;
@@ -176,10 +176,12 @@ static void line(tree *t, int depth, const char *name, const char *detail, const
 
 static void result(tree *t, int depth, const char *name, const char *detail, const char *token) {
   if (t->action) return;
-  bool hit = !*t->search || matches(name, t->search) || matches(detail, t->search)
-             || (t->alias && matches(t->alias, t->search));
-  for (int i = 0; !hit && i < depth; i++)
-    hit = matches(t->parents[i].name, t->search) || matches(t->parents[i].detail, t->search);
+  bool hit = !*t->search || matches(name, t->search) || matches(detail, t->search);
+  if (!hit && t->search_context) {
+    hit = t->alias && matches(t->alias, t->search);
+    for (int i = 0; !hit && i < depth; i++)
+      hit = matches(t->parents[i].name, t->search) || matches(t->parents[i].detail, t->search);
+  }
   if (!hit) return;
   for (int i = 0; i < depth; i++) {
     branch *b = &t->parents[i];
@@ -204,6 +206,8 @@ static void label(void *user, const uint8_t *bytes, size_t length) {
   /* The listing's ASCII approximation can turn distinct labels into the
      same command. Keep the original glyphs. Add the bytes for the two
      diamonds and for characters outside the HP-41 printer repertoire. */
+  tree *t = user;
+  t->has_labels = true;
   char name[32] = "", hex[18] = " [", text[80];
   bool ambiguous = false;
   for (size_t i = 0; i < length; i++) {
@@ -301,23 +305,25 @@ static void constants(tree *t) {
   }
 }
 
+/* The paper keys use the 82143A printer alphabet. See the 82180A
+   Extended Functions manual, p. 14, for the smaller LCD alphabet.
+   The Wand ROM also treats 000 and 127 specially during ALPHA entry. */
+static bool character_as_printed(unsigned c) {
+  return c == 12 || c == 13 || c == 29 || (c >= 32 && c <= 101) || c == 126;
+}
+
 static void catalog(np_app *a, tree *t) {
   static const char *const digits[] = {"0","1","2","3","4","5","6","7","8","9",".","EEX","CHS","Backspace"};
   static const char *const special[] = {"CAT", "GTO .", "DEL", "COPY", "CLP", "R/S", "SIZE", "BST",
                                         "SST", "STAYON", "PACK", "DELETE", "ALPHA", "PRGM", "USER", "ASN"};
-  heading(t, 0, "Numbers and keys", "");
-  for (unsigned i = 0; i < 14; i++)
-    leaf(t, 1, digits[i], "", np_wand_digit(i));
-  leaf(t, 1, "ENTER", "", np_wand_key(NP_WAND_FUNCTION, 0x83));
-  leaf(t, 1, "R/S", "Run or stop", np_wand_key(NP_WAND_NONPROG, 5));
-  leaf(t, 1, "IND", "Indirect", np_wand_key(NP_WAND_IND, 0));
-  heading(t, 0, "Characters", "ALPHA");
-  for (unsigned k = 0; k < 128; k++) {
-    unsigned c = (k + 'A') % 128;
-    char detail[24];
-    snprintf(detail, sizeof detail, "Character %03u", c);
-    leaf(t, 1, c == ' ' ? "Space" : np_hp41_alpha_glyph(c), detail, np_wand_key(NP_WAND_CHAR, c));
-  }
+  heading(t, 0, "My programs", "CAT 1");
+  np_hp41_labels(a, label, t);
+  /* A search with no matching labels does not mean memory is empty. */
+  if (!t->action && !t->has_labels)
+    result(t, 1, np_hp41_programs(a, NULL, 0) ? "No global labels in memory" : "No programs in memory", "", "!");
+  heading(t, 0, "Module functions", "CAT 2");
+  np_module_functions(a, module, t);
+  t->module[0] = 0; /* Only CAT 2 actions carry the module identity. */
   heading(t, 0, "Functions", "CAT 3");
   function f[128] = {{"END", 0xc0}, {"LBL", 0xcf}, {"GTO", 0xd0}, {"XEQ", 0xe0}};
   size_t n = 4;
@@ -330,15 +336,34 @@ static void catalog(np_app *a, tree *t) {
   for (size_t i = 0; i < n; i++)
     leaf(t, 1, f[i].name, f[i].code >= 0x90 && f[i].code != 0xc0 ? "Takes an argument" : "",
          np_wand_key(NP_WAND_FUNCTION, f[i].code));
+  heading(t, 0, "Numbers and keys", "");
+  for (unsigned i = 0; i < 14; i++)
+    leaf(t, 1, digits[i], "", np_wand_digit(i));
+  leaf(t, 1, "ENTER", "", np_wand_key(NP_WAND_FUNCTION, 0x83));
+  leaf(t, 1, "R/S", "Run or stop", np_wand_key(NP_WAND_NONPROG, 5));
+  leaf(t, 1, "IND", "Indirect", np_wand_key(NP_WAND_IND, 0));
+  heading(t, 0, "Characters", "ALPHA");
+  /* Keep A first. List keys with a display or editing note last, in code order. */
+  for (int pass = 0; pass < 2; pass++) {
+    bool plain = pass == 0;
+    for (unsigned k = 0; k < 128; k++) {
+      unsigned c = plain ? (k + 'A') % 128 : k;
+      if (character_as_printed(c) != plain) continue;
+      const char *name = c == ' ' ? "Space" : np_hp41_alpha_glyph(c);
+      const char *note = "";
+      if (c == 0) name = "Backspace";
+      else if (c == 127) name = "Append";
+      else if (!plain) note = (c == 1 || (c >= 4 && c <= 6)) ? "  LCD figure" : "  LCD star";
+      char detail[40];
+      snprintf(detail, sizeof detail, "Character %03u%s", c, note);
+      leaf(t, 1, name, detail, np_wand_key(NP_WAND_CHAR, c));
+    }
+  }
   heading(t, 0, "Non-programmable", "");
   for (unsigned i = 0; i < 16; i++)
     leaf(t, 1, special[i], "", np_wand_key(NP_WAND_NONPROG, i));
   leaf(t, 1, "GTO ..", "End of memory", np_wand_direct(1, (const uint8_t[]){15,255}, 2));
   constants(t);
-  heading(t, 0, "My programs", "CAT 1");
-  np_hp41_labels(a, label, t);
-  heading(t, 0, "Module functions", "CAT 2");
-  np_module_functions(a, module, t);
 }
 
 char *np_wand_tree(np_app *a, const char *search) {
@@ -348,6 +373,12 @@ char *np_wand_tree(np_app *a, const char *search) {
 char *np_wand_tree_for_font(np_app *a, const char *search, bool superscripts) {
   if (!a || !sim_wand_present(a->sim)) return NULL;
   tree t = {.search = search ? search : "", .superscripts = superscripts};
+  /* Short searches match only the visible row. Count UTF-8 characters,
+     not bytes: a single superscript minus takes three bytes. */
+  int length = 0;
+  for (const char *p = t.search; *p && length < 3; p++)
+    if ((*p & 0xc0) != 0x80) length++;
+  t.search_context = length >= 3;
   catalog(a, &t);
   if (t.failed) { free(t.out); return NULL; }
   return t.out ? t.out : calloc(1, 1);

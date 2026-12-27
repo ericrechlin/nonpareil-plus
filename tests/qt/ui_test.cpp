@@ -27,6 +27,8 @@ bool ui_running_41_goes_on(double before, double saved, double back, double late
 #include <functional>
 #include <QHeaderView>
 #include <QTreeWidget>
+#include <QTreeWidgetItemIterator>
+#include <QLayout>
 #include <QScreen>
 #include "../wand_programs.h"
 #include <QAction>
@@ -4449,7 +4451,7 @@ static void checkWand(const QString &root) {
   m.openDocument(root + "/41cx-adaptive/41cx.kml");
   run(m.face(), 3);
   ui_startup_key(m.face()->app(), 44);
-  QAction *wand = item(m, "Wand");
+  QAction *wand = item(m, "82153A Barcode Wand...");
   if (!wand) return;
   CHECK(!wand->isVisible(), "wand without module");
   m.showModules();
@@ -4465,12 +4467,10 @@ static void checkWand(const QString &root) {
   run(m.face(), 3);
   ui_startup_key(m.face()->app(), 44);
   char whyRaw[512] = "";
-  CHECK(npq_hp41_import_raw(m.face()->app(), wand_programs, sizeof wand_programs, whyRaw, sizeof whyRaw),
-        "wand program import: %s", whyRaw);
   wand->trigger();
   QApplication::processEvents();
   auto *window = m.findChild<npq::WandWindow *>();
-  CHECK(window && window->isVisible() && window->windowTitle() == "Wand", "no Wand");
+  CHECK(window && window->isVisible() && window->windowTitle() == "82153A Barcode Wand", "no Wand");
   if (!window) return;
   auto *entry = window->findChild<QLineEdit *>();
   auto *tree = window->findChild<QTreeWidget *>();
@@ -4495,6 +4495,18 @@ static void checkWand(const QString &root) {
     window->grab().save(QString("%1/%2-window.png").arg(shots, name));
     m.grab().save(QString("%1/%2-face.png").arg(shots, name));
   };
+  auto *cat = tree->topLevelItem(0);
+  CHECK(cat && cat->text(0) == "My programs" && cat->text(1) == "CAT 1" && cat->childCount() == 1 &&
+        cat->child(0)->isDisabled() && cat->child(0)->text(0) == "No programs in memory", "missing empty CAT 1");
+  for (QTreeWidgetItemIterator it(tree); *it; ++it)
+    CHECK(!(*it)->isExpanded(), "start collapsed");
+  picture("qt-wand-closed");
+  cat->setExpanded(true);
+  picture("qt-wand-empty");
+  CHECK(npq_hp41_import_raw(m.face()->app(), wand_programs, sizeof wand_programs, whyRaw, sizeof whyRaw),
+        "wand program import: %s", whyRaw);
+  window->refresh();
+  CHECK(tree->topLevelItem(0)->isExpanded() && tree->topLevelItem(0)->childCount() == 4, "live CAT 1");
   const auto programs = tree->findItems("XEQ \"ANSWER\"", Qt::MatchExactly | Qt::MatchRecursive);
   CHECK(!programs.isEmpty(), "missing XEQ program");
   if (!programs.isEmpty()) {
@@ -4528,7 +4540,9 @@ static void checkWand(const QString &root) {
   QApplication::processEvents();
   CHECK(!buttons[1]->isVisible() && tree->geometry() == treeBefore, "clearing must restore the full height");
   CHECK(tree->currentItem() && tree->currentItem()->text(0) == "XEQ \"ANSWER\"", "lost the selected program");
-  auto *chars = tree->topLevelItem(1);
+  auto characters = [tree] { return tree->findItems("Characters", Qt::MatchExactly).value(0); };
+  auto *chars = characters();
+  if (!chars) { CHECK(false, "missing Characters"); return; }
   chars->setExpanded(true);
   tree->setCurrentItem(chars->child(40));
   tree->scrollToItem(tree->currentItem(), QAbstractItemView::PositionAtCenter);
@@ -4545,7 +4559,7 @@ static void checkWand(const QString &root) {
   entry->clear();
   QApplication::processEvents();
   CHECK(scroll > 0 && tree->verticalScrollBar()->value() == scroll &&
-        tree->currentItem() == tree->topLevelItem(1)->child(40), "clearing must restore scroll and selected character");
+        characters() && tree->currentItem() == characters()->child(40), "clearing must restore scroll and selected character");
   entry->setText("physical constants");
   const auto constants = tree->findItems("Avogadro constant", Qt::MatchExactly | Qt::MatchRecursive);
   CHECK(constants.size() == 1, "missing Avogadro constant");
@@ -4562,6 +4576,14 @@ static void checkWand(const QString &root) {
     CHECK(display(m.face()).trimmed().startsWith("6.022"), "constant gave [%s]", qPrintable(display(m.face())));
     picture("qt-wand-constants");
   }
+  entry->setText("Y");
+  CHECK(tree->findItems("Numbers and keys", Qt::MatchExactly).isEmpty() &&
+        !tree->findItems("Y", Qt::MatchExactly | Qt::MatchRecursive).isEmpty(), "Y matches visible rows");
+  picture("qt-wand-y");
+  entry->setText("Character 00");
+  CHECK(tree->findItems("Character 002  LCD star", Qt::MatchExactly | Qt::MatchRecursive, 1).size() == 1,
+        "character LCD note");
+  picture("qt-wand-characters");
   entry->setText("wndd");
   CHECK(tree->findItems("WNDDTA", Qt::MatchExactly | Qt::MatchRecursive).size() == 1, "missing live WNDDTA");
   entry->setText("7");
@@ -4571,10 +4593,33 @@ static void checkWand(const QString &root) {
   if (!rows.isEmpty()) emit tree->itemClicked(rows.first(), 0);
   run(m.face(), 1);
   CHECK(display(m.face()).trimmed().startsWith('7'), "scan 7 gave [%s]", qPrintable(display(m.face())));
+  auto feedback = [window](const QString &text) {
+    for (auto *label : window->findChildren<QLabel *>())
+      if (label->isVisible() && label->text() == text) return true;
+    return false;
+  };
+  QApplication::processEvents();
+  const QRect scanned = tree->geometry();
+  const int bottom = window->rect().bottom() - scanned.bottom();
+  CHECK(bottom == window->layout()->contentsMargins().bottom(), "Wand footer leaves %d pixels", bottom);
+  CHECK(feedback("Scanned 7"), "scan not announced");
+  const int top = tree->verticalScrollBar()->value();
+  for (int i = 0; i < 90 && feedback("Scanned 7"); ++i) wait(50);
+  CHECK(!feedback("Scanned 7") && tree->geometry() == scanned && tree->verticalScrollBar()->value() == top,
+        "feedback must clear in place");
+  entry->setText("123456789012345");
+  buttons[1]->click();
+  CHECK(feedback("Enter 1 to 14 HP-41 characters."), "missing Wand error");
+  entry->setText("7");
+  CHECK(!feedback("Enter 1 to 14 HP-41 characters."), "editing clears an error");
   const auto geometry = window->geometry();
   why = modules->move(1, 2);
   CHECK(why.isEmpty() && window->isVisible() && window->geometry() == geometry && entry->text() == "7",
         "wand did not follow module: %s", qPrintable(why));
+  window->close();
+  wand->trigger();
+  CHECK(entry->text() == "7" && tree->topLevelItemCount() && !tree->topLevelItem(0)->isExpanded(),
+        "reopen with draft and collapsed results");
   entry->setText("6.02214076E+23");
   why = modules->remove(2);
   CHECK(why.isEmpty() && !window->isVisible() && !wand->isVisible(), "unplug: %s", qPrintable(why));

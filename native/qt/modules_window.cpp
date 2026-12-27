@@ -2,6 +2,8 @@
 #include "settings.h"
 #include "modules_window.h"
 #include "face_widget.h"
+#include <QAccessible>
+#include <QSignalBlocker>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QHeaderView>
@@ -311,14 +313,19 @@ void ModulesWindow::loadFromFile(int p) {
 
 namespace npq {
 WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), face_(face) {
-  setWindowTitle(tr("Wand"));
+  setWindowTitle(tr("82153A Barcode Wand"));
   resize(450, 510);
   auto *layout = new QVBoxLayout(this);
   entry_ = new QLineEdit(this);
-  auto *label = new QLabel(tr("Search, or type your own data"), this);
-  label->setBuddy(entry_);
-  entry_->setAccessibleName(label->text());
-  layout->addWidget(label);
+  entry_->setAccessibleName(tr("Search, or type your own data"));
+  status_ = new QLabel(entry_->accessibleName(), this);
+  status_->setBuddy(entry_);
+  status_->setTextFormat(Qt::PlainText);
+  status_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+  layout->addWidget(status_);
+  statusTimer_ = new QTimer(this);
+  statusTimer_->setSingleShot(true);
+  connect(statusTimer_, &QTimer::timeout, this, &WandWindow::clearStatus);
   entry_->setClearButtonEnabled(true);
   layout->addWidget(entry_);
   auto *hint = new QLabel(tr("Click a key or function below to scan it."), this);
@@ -356,12 +363,12 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   tree_->setIndentation(16);
   tree_->setExpandsOnDoubleClick(false);
   layout->addWidget(tree_, 1);
-  status_ = new QLabel(this);
-  status_->setTextFormat(Qt::PlainText);
-  status_->setWordWrap(true);
-  layout->addWidget(status_);
+  connect(tree_, &QTreeWidget::itemExpanded, this, &WandWindow::clearStatus);
+  connect(tree_, &QTreeWidget::itemCollapsed, this, &WandWindow::clearStatus);
   connect(entry_, &QLineEdit::textChanged, this, [this](const QString &text) {
-    refresh();
+    clearStatus();
+    expandMatches_ = !text.isEmpty();
+    refresh(true);
     if (!text.isEmpty()) tree_->scrollToTop();
   });
   auto activate = [this](QTreeWidgetItem *item) {
@@ -376,16 +383,34 @@ WandWindow::WandWindow(FaceWidget *face, QWidget *parent) : QDialog(parent), fac
   connect(enter, &QShortcut::activated, this, [this, activate] { activate(tree_->currentItem()); });
   timer_ = new QTimer(this);
   connect(timer_, &QTimer::timeout, this, [this] { if (isVisible()) refresh(); });
-  connect(this, &QDialog::finished, timer_, &QTimer::stop);
+  connect(this, &QDialog::finished, this, [this] {
+    timer_->stop();
+    clearStatus();
+    tree_->clear();
+    rows_.clear();
+    expanded_.clear();
+    filtered_ = expandMatches_ = false;
+  });
   timer_->setInterval(1000);
+}
+
+void WandWindow::clearStatus() {
+  statusTimer_->stop();
+  status_->setText(entry_->accessibleName());
+  status_->setToolTip({});
 }
 
 void WandWindow::scan(const QString &action, const QString &name) {
   QString error = QString::fromUtf8(npq_wand_send(face_->app(), action.toUtf8(), entry_->text().toUtf8()));
+  statusTimer_->stop();
   status_->setText(error.isEmpty() ? tr("Scanned %1").arg(name) : error);
+  status_->setToolTip(status_->text());
+  QAccessibleEvent event(status_, QAccessible::Alert);
+  QAccessible::updateAccessibility(&event);
+  if (error.isEmpty()) statusTimer_->start(3000);
 }
 
-void WandWindow::refresh() {
+void WandWindow::refresh(bool edited) {
   if (!npq_has_capability(face_->app(), NPQ_CAP_HP41_WAND)) {
     close();
     return;
@@ -397,19 +422,25 @@ void WandWindow::refresh() {
   char *text = npq_wand_tree(face_->app(), entry_->text().toUtf8(), powers);
   const QString rows = QString::fromUtf8(text);
   npq_free(text);
-  if (rows == rows_ && filtered_ == !entry_->text().isEmpty()) return;
+  if (!edited && rows == rows_ && filtered_ == !entry_->text().isEmpty()) return;
   const auto key = [](QTreeWidgetItem *item) {
     return item->data(0, Qt::UserRole).toString() + '\t' + item->text(0) + '\t' + item->text(1);
   };
-  if (!filtered_) {
-    expanded_.clear();
+  QHash<QString, bool> matches;
+  if (!filtered_ || !edited) {
+    auto &saved = filtered_ ? matches : expanded_;
+    saved.clear();
     for (QTreeWidgetItemIterator it(tree_); *it; ++it)
-      if ((*it)->childCount()) expanded_[(*it)->text(0)] = (*it)->isExpanded();
+      if ((*it)->childCount()) saved[(*it)->text(0)] = (*it)->isExpanded();
+  }
+  if (!filtered_) {
     selected_ = tree_->currentItem() ? key(tree_->currentItem()) : QString();
     scroll_ = tree_->verticalScrollBar()->value();
   }
   filtered_ = !entry_->text().isEmpty();
   rows_ = rows;
+  // Restoring a branch during a live refresh is not a user action.
+  const QSignalBlocker blocker(tree_);
   tree_->clear();
   QTreeWidgetItem *parents[3] = {};
   for (const auto &line : rows.split('\n', Qt::SkipEmptyParts)) {
@@ -433,8 +464,8 @@ void WandWindow::refresh() {
   }
   for (QTreeWidgetItemIterator it(tree_); *it; ++it) {
     auto *item = *it;
-    const bool open = item->text(1) == "CAT 1" || item->text(1) == "CAT 2" || item->text(0).contains("WAND");
-    if (filtered_ || expanded_.value(item->text(0), open)) item->setExpanded(true);
+    const bool open = filtered_ ? matches.value(item->text(0), expandMatches_) : expanded_.value(item->text(0));
+    if (item->childCount() && open) item->setExpanded(true);
     if (!filtered_ && key(item) == selected_) tree_->setCurrentItem(item);
   }
   if (!filtered_) tree_->verticalScrollBar()->setValue(scroll_);

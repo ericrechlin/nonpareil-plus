@@ -44,8 +44,14 @@ Files** is on. Your settings from 1.0 still apply.
 - **HP-41.** Use **Tools → HP-41 Modules** to plug in a module. **Browse Modules** describes each one.
   **Tools → Read Card** needs no module. If the last program has no END, you’ll be warned before it’s replaced.
   To keep it, cancel and press **GTO . .** first, or use **Import** in Program Memory to add a program.
-- **Wand.** Plug the **HP 82153A Barcode Wand** into a free HP-41 port, then open **Tools → Wand**.
-  Click a key, program, function or constant once to scan it. Type to search or scan your entry
+- **Wand.** Plug the **HP 82153A Barcode Wand** into a free HP-41 port, then open **Tools → 82153A Barcode Wand...**.
+  All sections start closed. **My programs** (CAT 1) tracks the global labels in memory,
+  followed by **Module functions** (CAT 2) and **Functions** (CAT 3).
+  **Characters** marks printer symbols that look different on the display.
+  Click a key, program, function or constant once to scan it. Confirmations disappear after a
+  few seconds. Errors stay until your next action. One or two characters match the text on
+  each line. Type at least three to include group names, module names and alternate spellings.
+  You can also scan your entry
   as **Number**, **ALPHA text** or **Append to ALPHA**. Clear the field to return to your place in the list.
 - **Keyboard overlays**: **View > Overlay**, for calculators that have them. They are text files in the `overlays`
   folder, and `overlays/README.md` describes how to make your own.
