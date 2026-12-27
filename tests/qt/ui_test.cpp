@@ -1045,6 +1045,8 @@ static void checkPaperFolder(const QString &root) {
   const auto pass = [](int ms) { QElapsedTimer t; t.start(); while (t.elapsed() < ms) QApplication::processEvents(QEventLoop::AllEvents, 20); };
   const auto said = [&] { return w.findChildren<QMessageBox *>(); };
   const QString shots = qEnvironmentVariable("NPQ_UI_SHOTS");
+  print(2);
+  CHECK(w.autosaveNow() && QFileInfo(path).size() == 2 * 168, "the recovery save left the last print on the timer");
   QDir(folder).removeRecursively();
   QFile block(folder);   // a file where the folder belongs: nothing can be written there
   CHECK(block.open(QIODevice::WriteOnly), "cannot block the paper's folder");
