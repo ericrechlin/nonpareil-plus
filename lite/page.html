@@ -89,7 +89,7 @@
   h3 { font-size: 1rem; margin: 1rem 0 .5rem }
   fieldset { min-inline-size: 0; margin: 0 0 .85rem; border: 1px solid var(--border) }
   .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem }
-  .fields label { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+  .fields label:not(:has([type=checkbox])) { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
   .a11y-message { min-height: 1.4em; margin: .4em 0 }
   .title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem }
   .title h2 { margin: 0 }
@@ -195,10 +195,10 @@
   <fieldset class="fields">
     <legend>Calculator</legend>
     <label for="speed">Speed <span class="speed-control"><input type="range" id="speed" min="0" max="5" value="0"><output for="speed" id="speed-value">1×</output></span></label>
-    <label id="compact-row">Compact <input type="checkbox" id="compact"></label>
-    <label id="magnify-row">Magnify display <input type="checkbox" id="magnify"></label>
+    <label id="compact-row"><input type="checkbox" id="compact"> Compact</label>
+    <label id="magnify-row"><input type="checkbox" id="magnify"> Magnify display</label>
     <label>Keyboard mapping <select id="mapping"><option value="1">Alphabetic</option><option value="0">Semantic</option></select></label>
-    <label id="beep-row" hidden>Allow Beep <input type="checkbox" id="allow-beep"></label>
+    <label id="beep-row" hidden><input type="checkbox" id="allow-beep"> Allow Beep</label>
     <label id="print-row" hidden>Print color <select id="print-color"><option value="blue">Blue</option><option value="black">Black</option></select></label>
   </fieldset>
   <p id="settings-status" class="a11y-message" role="status"></p>

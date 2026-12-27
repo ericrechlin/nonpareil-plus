@@ -22,6 +22,34 @@ def box(page, selector):
     return page.locator(selector).bounding_box()
 
 
+def settings_with_cards(check, page, url):
+    """A long open library must not push the keypad away from Settings."""
+    open_model(page, url, '41cx')
+    page.tap('[data-tab=modules]')
+    page.select_option('#module-select', 'CARD-RDR.MOD')
+    page.select_option('#module-port', '4')
+    page.tap('#module-load')
+    page.wait_for_selector('[data-tab=cards]')
+    page.tap('[data-panel=modules] .panel-close')
+    page.tap('[data-tab=cards]')
+    page.wait_for_timeout(700)
+    page.locator('#toolbar').evaluate("bar => bar.scrollIntoView({block: 'start'})")
+    page.tap('#settings-button')
+    page.wait_for_timeout(700)
+    on_screen = """e => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.left >= 0 && r.right <= innerWidth &&
+          r.top >= 0 && r.bottom <= innerHeight &&
+          document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e;
+    }"""
+    for selector in ('#face', '#speed-range'):
+        check(f'640x360: {selector} in reach after opening Cards then Settings',
+              page.locator(selector).evaluate(on_screen), box(page, selector))
+    check('640x360: Card library stays open', page.is_visible('#tab-cards.active'))
+    page.tap('[data-panel=settings] .panel-close')
+    check('640x360: Card library still available', page.is_visible('#tab-cards.active'))
+
+
 def run(check, page, url, width, height):
     name = f'{width}x{height}'
     phone = width < 720
@@ -44,17 +72,18 @@ def run(check, page, url, width, height):
         check(f'{name}: closing {panel} leaves the calculator in place',
               page.evaluate('scrollY === 0 && document.documentElement.scrollHeight <= innerHeight'))
 
-    # dialogs fit the screen
+    # dialogs and Settings fit the screen
     open_model(page, url, '15c')
-    for button, dialog in (('#appearance-button', '#appearance-dialog'), ('#settings-button', '#settings-dialog'),
+    for button, dialog in (('#appearance-button', '#appearance-dialog'), ('#settings-button', '[data-panel=settings]'),
                            ('#reset-button', '#reset-dialog'), ('#firmware-button', '#firmware-dialog')):
         page.tap(button)
+        page.wait_for_selector(dialog)
         outside = page.evaluate("""s => { const d = document.querySelector(s), b = d.getBoundingClientRect();
             return [b.left < 0 || b.right > innerWidth || b.top < 0 || b.bottom > innerHeight,
               ...[...d.querySelectorAll('button, select, input')].filter(e => e.offsetParent &&
                 e.getBoundingClientRect().right > b.right).map(e => e.id)]; }""", dialog)
         check(f'{name}: {dialog[1:]} fits', outside == [False], outside)
-        page.tap(dialog + ' .title button')
+        page.tap(dialog + (' .panel-close' if button == '#settings-button' else ' .title button'))
 
     # a tap presses a key: ON, then 7
     face = box(page, '#face')
@@ -165,6 +194,9 @@ def main():
     check = Checks()
     with served(args.url) as url, sync_playwright() as p:
         browser = p.chromium.launch()
+        cards = browser.new_page(viewport={'width': 640, 'height': 360}, has_touch=True, is_mobile=True)
+        settings_with_cards(check, cards, url)
+        cards.close()
         for width, height in SIZES:
             context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=True,
                                           is_mobile=True, device_scale_factor=2)

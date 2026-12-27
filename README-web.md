@@ -46,7 +46,8 @@ available, opens a smaller window with the browser's own title bar.
   **Rotate**, the overlay, **Firmware** and **Zoom**. Right: the panel buttons,
   the theme (system, light or dark), **Keyboard Labels**, **Reset**, the
   **Internal Debugger**, **Settings** and **Help**. A button that does not
-  apply to the calculator is hidden. Panels open beside the calculator, several
+  apply to the calculator is hidden. You can use the calculator while
+  **Settings** is open. Panels open beside the calculator, several
   at once while it keeps room (the oldest close first), or below it in a narrow
   window. Drag a panel's left edge to set its width (arrow keys step it,
   double-click restores it); open panels and widths are remembered. **Reset** offers the power-on reset and

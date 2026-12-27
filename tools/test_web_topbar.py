@@ -27,7 +27,7 @@ for proxy in (Page, Locator):
 
 LEFT = ['model-control', 'overlay-wrap', 'appearance-button', 'rotate-button', 'firmware-button']
 RIGHT = ['zoom', 'stack', 'nut-ram', 'program-debugger', 'programs', 'library', 'cards', 'modules', 'printer',
-         'back', 'theme', 'keyboard', 'reset-button', 'debugger', 'settings-button', 'docs-wrap']
+         'back', 'theme', 'keyboard', 'reset-button', 'debugger', 'settings', 'docs-wrap']
 SHOWN = {
     '15c': {'left': LEFT, 'no_right': ['cards', 'modules', 'printer']},
     '41cx': {'left': ['model-control', 'overlay-wrap', 'appearance-button', 'rotate-button'],
@@ -62,7 +62,7 @@ OUTPUT = Path('/tmp/np-topbar')
 
 def on_top(browser, url):
     # Use a popup in headless browsers. The tab must keep the only core
-    # while a model change, a dialog and the face move between documents.
+    # while a model change, Settings, a dialog and the face move between documents.
     page = browser.new_page()
     page.add_init_script("""Object.defineProperty(window, 'documentPictureInPicture',
         {value: {requestWindow: async () => window.open()}})""")
@@ -74,9 +74,12 @@ def on_top(browser, url):
     small.select_option('#model-select', '97')
     page.wait_for_function("nonpareilTest.currentModel === '97'")
     small.click('#settings-button')
-    small.wait_for_selector('#settings-dialog:modal')
+    small.wait_for_selector('#tab-settings.active')
+    small.click('#appearance-button')
+    small.wait_for_selector('#appearance-dialog:modal')
     small.close()
-    page.wait_for_selector('#settings-dialog:modal')
+    page.wait_for_selector('#tab-settings.active')
+    page.wait_for_selector('#appearance-dialog:modal')
     assert page.evaluate('first[0] === nonpareilTest.module() && first[1] === document.body')
     page.close()
 
@@ -247,7 +250,7 @@ def run(check, page, url, name, phone):
         check(f'{name} {model}: left group', bar['left'] == want['left'], bar['left'])
         expect = [b for b in RIGHT if b not in want['no_right']]
         if page.evaluate("!!window.documentPictureInPicture?.requestWindow"):
-            expect.insert(expect.index('settings-button'), 'on-top')
+            expect.insert(expect.index('settings'), 'on-top')
             pin = page.get_by_role('button', name='On top', exact=True)
             check(f'{name} {model}: On top icon', pin.is_visible() and
                   pin.get_attribute('title') == 'On top' and pin.locator('svg').is_visible())
@@ -333,6 +336,8 @@ def run(check, page, url, name, phone):
     # settings
     open_model(page, url, '41cx')
     page.click('#settings-button')
+    check(f'{name}: Settings keeps the keypad available',
+          page.is_visible('#side-pane #tab-settings.active') and not page.is_visible('dialog:modal'))
     for ident in ('#speed-range', '#beep-settings', '#host-clock', '#state-save', '#state-restore',
                   '#dump-import', '#dump-export', '#lod-import', '#lod-export'):
         check(f'{name}: Settings has {ident}', page.is_visible(ident))
@@ -344,7 +349,13 @@ def run(check, page, url, name, phone):
     with page.expect_download() as download:
         page.click('#state-save')
     check(f'{name}: Save state as downloads', download.value.suggested_filename == '41cx.nst')
-    page.click('#settings-dialog .title button')
+    page.click('[data-panel=settings] .panel-close')
+    page.focus('#settings-button')
+    page.keyboard.press('Enter')
+    check(f'{name}: keyboard opens Settings on the slider', page.is_visible('#tab-settings') and
+          page.evaluate("document.activeElement.id === 'speed-range'"))
+    page.keyboard.press('Escape')
+    check(f'{name}: Escape closes Settings', page.is_hidden('#tab-settings'))
 
     # reset
     page.click('#reset-button')
@@ -623,12 +634,12 @@ def run(check, page, url, name, phone):
     def expand(on):
         page.click('#settings-button')
         page.set_checked('#expand-keys', on)
-        page.click('#settings-dialog .title button')
+        page.click('[data-panel=settings] .panel-close')
 
     page.click('#settings-button')
     check(f'{name}: Expand key hit areas is on by default', page.is_checked('#expand-keys') and
-          'Expand key hit areas' in page.locator('#settings-dialog').inner_text())
-    page.click('#settings-dialog .title button')
+          'Expand key hit areas' in page.locator('#tab-settings').inner_text())
+    page.click('[data-panel=settings] .panel-close')
     point = gap()
     check(f'{name}: there is a gap between keys to try', point is not None)
     check(f'{name}: on, a press just outside a key holds it', owners_at(point) == 1)
@@ -988,7 +999,7 @@ def main():
                     if phone:
                         folded_fit(check, browser.new_page(), url, engine.name, OUTPUT)
                         on_top(browser, url)
-                        check(f'{name}: On top keeps the calculator and open dialog', True)
+                        check(f'{name}: On top keeps the calculator and open Settings panel', True)
                 except Exception as error:  # report it and go on to the next browser
                     import traceback; traceback.print_exc()
                     page.screenshot(path=str(args.output / (name.replace(' ', '-') + '.png')))

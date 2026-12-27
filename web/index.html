@@ -175,7 +175,7 @@
     <button type="button" class="toolbar-button" id="on-top" aria-label="On top" title="On top" hidden disabled>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M10 14 21 3m-7 0h7v7"/></svg>
     </button>
-    <button type="button" id="settings-button" class="toolbar-button" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.6 2.5 1.7 1 2.5-.8 2 3.5-1.9 1.7v2.1l1.9 1.8-2 3.5-2.5-.8-1.7 1-.6 2.5h-4l-.6-2.5-1.7-1-2.5.8-2-3.5 1.9-1.8v-2.1L3.2 9.2l2-3.5 2.5.8 1.7-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button type="button" id="settings-button" class="toolbar-button" aria-label="Settings" title="Settings" data-tab="settings" aria-expanded="false" aria-controls="side-pane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.6 2.5 1.7 1 2.5-.8 2 3.5-1.9 1.7v2.1l1.9 1.8-2 3.5-2.5-.8-1.7 1-.6 2.5h-4l-.6-2.5-1.7-1-2.5.8-2-3.5 1.9-1.8v-2.1L3.2 9.2l2-3.5 2.5.8 1.7-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <span id="docs-wrap">
     <button id="docs-button" type="button" aria-haspopup="menu" aria-expanded="false"
       class="toolbar-button" aria-label="Help" title="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7m0 3v.1"/></svg></button>
@@ -802,8 +802,7 @@
     <label class="check" id="lp-guise-toggle" hidden title="Panamatik firmware: the face shows the keys of the calculator picked on the firmware's menu, and its name under the keys"><input type="checkbox" id="lp-guise">Show Panamatik calculator’s keys</label>
   </div>
 </dialog>
-<dialog id="settings-dialog" class="panel-dialog" aria-labelledby="settings-dialog-title">
-  <div class="title"><h2 id="settings-dialog-title">Settings</h2><form method="dialog"><button>Close</button></form></div>
+<div id="tab-settings" class="tab">
   <fieldset class="fields"><legend>Calculator</legend>
     <label class="speed-control">Speed <input type="range" id="speed-range" min="0" max="7" step="1" value="2" title="Hold Ctrl+Shift+Period for 16× while the calculator has focus"><output id="speed-value">1×</output></label>
     <select id="speed" aria-hidden="true" tabindex="-1" hidden title="Hold Ctrl+Shift+Period for 16× while the calculator has focus">
@@ -836,7 +835,7 @@
           <button id="lod-export">Export V41 LOD</button>
         </div>
   </div>
-</dialog>
+</div>
 <dialog id="reset-dialog" class="panel-dialog" aria-labelledby="reset-dialog-title">
   <div class="title"><h2 id="reset-dialog-title">Reset</h2><form method="dialog"><button>Close</button></form></div>
   <div class="row">

@@ -11,7 +11,7 @@ pressed for real; a control that no button leads to stays unreachable.
 from playwright.sync_api import Locator, Page
 
 _OPENERS = {'appearance-dialog': '#appearance-button', 'firmware-dialog': '#firmware-button',
-            'settings-dialog': '#settings-button', 'reset-dialog': '#reset-button'}
+            'reset-dialog': '#reset-button'}
 # the lists Appearance shows as radio buttons
 _RADIOS = {'skin-select': 'faceplate', 'variant-select': 'variant', 'hp41-font-select': 'hp41-font'}
 

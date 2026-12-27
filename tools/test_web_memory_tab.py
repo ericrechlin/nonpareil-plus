@@ -61,7 +61,8 @@ def main():
                   'memory' not in strip and page.locator('#tab-memory').count() == 0 and
                   page.locator('[data-tab="memory"]').count() == 0, strip)
             check(model + '-debugger-follows-keyboard',
-                  strip.index('keyboard') < strip.index('debugger') == len(strip) - 1, strip)
+                  strip.index('keyboard') < strip.index('debugger') == len(strip) - 2 and
+                  strip[-1] == 'settings', strip)
         check('back-label-tab-stays-in-the-sidebar', 'back' in page.evaluate(STRIP), page.evaluate(STRIP))
         check('header-back-button-gone',
               page.locator('#back-toggle').count() == 0 and page.locator('#back-view').count() == 0)

@@ -374,6 +374,13 @@ pre.small { font-size: 11px; color: var(--muted); }
   .panel { width: 100% !important; border-left: 0; border-top: 1px solid var(--line); }
   .panel-grip { display: none; }
   .tab { flex: none; overflow: visible; }
+  /* Keep the keypad in reach while adjusting Settings. Other panels may
+     still scroll below the calculator, as before. */
+  main:has(#tab-settings.active) #calc-pane {
+    height: calc((100dvh - var(--header-height, 5rem) - var(--safe-top, 0px) - var(--safe-bottom, 0px)) * .45);
+  }
+  [data-panel="settings"] { max-height: calc((100dvh - var(--header-height, 5rem) - var(--safe-top, 0px) - var(--safe-bottom, 0px)) * .55); }
+  #tab-settings { flex: auto; overflow: auto; }
 }
 
 #module-ports { margin: 0 0 8px; }
@@ -662,11 +669,13 @@ dialog::backdrop { background: #0009; }
 .title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem; }
 .title h2 { margin: 0; font-size: 1.2rem; }
 .panel-dialog select { max-width: 100%; min-width: 0; }
-.panel-dialog fieldset { border: 1px solid var(--line); margin: 0 0 .8rem; }
+.panel-dialog fieldset, #tab-settings fieldset { border: 1px solid var(--line); margin: 0 0 .8rem; }
 .radios, .checks, .fields { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 fieldset.fields { display: flex; }
-.speed-control { display: flex; align-items: center; gap: .6rem; }
-.speed-control output { min-width: 4.4rem; }
+#tab-settings label { color: var(--text); font-size: .95rem; }
+.speed-control { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; width: 100%; }
+.speed-control input { min-width: 4rem; flex: 1 1 5rem; }
+.speed-control output { min-width: 4.4rem; text-align: right; }
 #variant-select, #hp41-font-select, #skin-control, #speed { display: none !important; }
 #large-screen-group:has(#hp75-screen-row[hidden]) { display: none; }
 

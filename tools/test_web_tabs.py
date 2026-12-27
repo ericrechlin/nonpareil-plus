@@ -19,11 +19,11 @@ WITH_BACK = ['41cx', '15c', '67']
 WITHOUT_BACK = ['97', '21']
 EXPECTED = {
     '41cx': ['stack', 'nut-ram', 'program-debugger', 'programs', 'library', 'modules', 'back',
-             'keyboard', 'debugger'],
-    '15c': ['stack', 'nut-ram', 'program-debugger', 'programs', 'library', 'back', 'keyboard', 'debugger'],
-    '67': ['stack', 'program-debugger', 'programs', 'library', 'cards', 'back', 'keyboard', 'debugger'],
-    '97': ['stack', 'program-debugger', 'programs', 'library', 'cards', 'printer', 'keyboard', 'debugger'],
-    '21': ['stack', 'keyboard', 'debugger'],
+             'keyboard', 'debugger', 'settings'],
+    '15c': ['stack', 'nut-ram', 'program-debugger', 'programs', 'library', 'back', 'keyboard', 'debugger', 'settings'],
+    '67': ['stack', 'program-debugger', 'programs', 'library', 'cards', 'back', 'keyboard', 'debugger', 'settings'],
+    '97': ['stack', 'program-debugger', 'programs', 'library', 'cards', 'printer', 'keyboard', 'debugger', 'settings'],
+    '21': ['stack', 'keyboard', 'debugger', 'settings'],
 }
 
 

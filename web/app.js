@@ -7082,7 +7082,7 @@ $('new').onclick = async () => {
   } catch (error) { /* already gone */ }
   dropSession(model);
   surface.document.body.dataset.newOutcome = 'cleared';
-  $('settings-dialog').close();
+  if (openPanels.includes('settings')) closePanel('settings');
   $('reset-dialog').close();
   note('Factory reset: the ' + name + '\u2019s continuous memory is cleared.');
 };
@@ -7127,7 +7127,7 @@ const PANELS_PREFERENCE = 'nonpareil.panels';
 const PANEL_WIDTH_PREFERENCE = 'nonpareil.panel.width.';
 /* default widths in rem */
 const PANEL_REM = { stack: 20, 'nut-ram': 30, 'program-debugger': 30, programs: 28, library: 26, cards: 28,
-  modules: 28, wand: 27, printer: 23, back: 40, keyboard: 18, debugger: 40 };
+  modules: 28, wand: 27, printer: 23, back: 40, keyboard: 18, debugger: 40, settings: 23 };
 const PANEL_MIN_REM = 16;
 /** @type {Map<string, HTMLElement>} */
 const panels = new Map();
@@ -7178,8 +7178,11 @@ function layoutPanels() {
   for (const [name, panel] of panels) {
     const on = shown.includes(name), button = panelButton(name);
     if (name === 'wand' && !on && !panel.hidden) refreshWand.close();
+    if (name === 'settings' && on && panel.hidden) syncKeepStorage();
     panel.hidden = !on;
-    panel.style.order = String(shown.indexOf(name));
+    /* A long open library must not separate Settings from the keypad.
+     * Keep the saved order for when the panels go side by side again. */
+    panel.style.order = stacked && name === 'settings' ? '-1' : String(shown.indexOf(name));
     panel.style.width = on && !stacked ? panelWidth(name) + 'px' : '';
     $('tab-' + name).classList.toggle('active', on);
     button.classList.toggle('active', on);
@@ -7230,6 +7233,11 @@ function showPanel(name) {
   syncPanels(name);
   savePanels();
   refreshPanel(name);
+  if (name === 'settings' && panelsStacked()) {
+    $('tab-settings').scrollTop = 0;
+    $('toolbar').scrollIntoView({block: 'start'});
+    return;
+  }
   /* after the panel has drawn: a back label or a paper gives it its height only then */
   if (panelsStacked()) surface.requestAnimationFrame(() => surface.requestAnimationFrame(() =>
     panels.get(name).scrollIntoView({ block: 'nearest' })));
@@ -7237,6 +7245,8 @@ function showPanel(name) {
 function closePanel(name) {
   openPanels = openPanels.filter(other => other !== name);
   syncPanels();
+  /* The next tap can precede the resize observer. */
+  if (name === 'settings' && currentModel && fitFace) applyZoom();
   savePanels();
   faceCanvas.focus({ preventScroll: true });
 }
@@ -8117,8 +8127,10 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.qu
     else { setPanelWidth(name, panel.getBoundingClientRect().width + step); panelResized(name); }
   });
   panel.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || event.defaultPrevented || /** @type {Element} */ (event.target).closest('dialog, input, textarea, select')) return;
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (name !== 'settings' && /** @type {Element} */ (event.target).closest('dialog, input, textarea, select')) return;
     event.preventDefault();
+    if (name === 'settings') event.stopPropagation();
     closePanel(name);
   });
 
@@ -8133,6 +8145,7 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.qu
     /* a page script's click never opens the first panel */
     if (!event.isTrusted && !openPanels.length) return;
     showPanel(name);
+    if (name === 'settings' && !event.detail) $('speed-range').focus();
   });
 }
 onResize(() => syncPanels());
@@ -9271,7 +9284,7 @@ $('state-restore').onclick = async () => {
     cardPictureText = false;
     showActiveCard();
   }
-  $('settings-dialog').close();
+  if (openPanels.includes('settings')) closePanel('settings');
   note('State restored from ' + file.name + '.');
   if (!changed) showStateNotice('State restored');   // openModel has shown it
 };
@@ -10926,7 +10939,6 @@ for (const dialog of surface.document.querySelectorAll('dialog')) {
 }
 $('appearance-button').onclick = () => { refreshHp75Screen(); syncAppearance(); syncMagnifyControl(); openDialog('appearance-dialog'); };
 $('firmware-button').onclick = () => openDialog('firmware-dialog');
-$('settings-button').onclick = () => { openDialog('settings-dialog'); syncKeepStorage(); };
 /* A browser may delete what a page stored when the disk is almost full, unless it was asked to keep it. Some decide by
  * themselves, Firefox asks the user: so only the button asks. */
 async function syncKeepStorage(refused = false) {
