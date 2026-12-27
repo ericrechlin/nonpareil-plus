@@ -1306,6 +1306,7 @@ if(Python3_Interpreter_FOUND)
 endif()
 if(UNIX AND Python3_Interpreter_FOUND AND NOT CMAKE_CROSSCOMPILING)
  np_batch(hp41-checks timer-driver COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_v41_timer_driver.py")
+ np_batch(hp41-checks wand-constants COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_wand_constants.py")
 endif()
 
 add_executable(np-hp65-card-test tests/hp65_card.c)

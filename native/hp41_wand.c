@@ -213,6 +213,31 @@ static int by_name(const void *a, const void *b) {
   return strcmp(((const function *)a)->name, ((const function *)b)->name);
 }
 
+static void constants(tree *t) {
+  static const struct {
+    const char *name, *unit, *number, *source;
+  } entries[] = {
+#define GROUP(title, edition) {title, edition, NULL, NULL},
+#define VALUE(source, name, unit, reference, number) {name, unit, #number, #source},
+#include "hp41_constants.inc"
+#undef VALUE
+#undef GROUP
+  };
+  heading(t, 0, "Constants", "");
+  for (size_t i = 0; i < sizeof entries / sizeof *entries; i++) {
+    if (!entries[i].number) {
+      heading(t, 1, entries[i].name, entries[i].unit);
+      continue;
+    }
+    char detail[96];
+    const char *unit = entries[i].unit;
+    snprintf(detail, sizeof detail, "%s %s%s", entries[i].number,
+             !strcmp(unit, "1") ? "unitless" : unit,
+             !strcmp(entries[i].source, "ABRIDGED24") ? " (conventional)" : "");
+    leaf(t, 2, entries[i].name, detail, np_wand_number(entries[i].number));
+  }
+}
+
 static void catalog(np_app *a, tree *t) {
   static const char *const digits[] = {"0","1","2","3","4","5","6","7","8","9",".","EEX","CHS","Backspace"};
   static const char *const special[] = {"CAT", "GTO .", "DEL", "COPY", "CLP", "R/S", "SIZE", "BST",
@@ -246,6 +271,7 @@ static void catalog(np_app *a, tree *t) {
   for (unsigned i = 0; i < 16; i++)
     leaf(t, 1, special[i], "", np_wand_key(NP_WAND_NONPROG, i));
   leaf(t, 1, "GTO ..", "End of memory", np_wand_direct(1, (const uint8_t[]){15,255}, 2));
+  constants(t);
   heading(t, 0, "My programs", "CAT 1");
   np_hp41_labels(a, label, t);
   heading(t, 0, "Module functions", "CAT 2");

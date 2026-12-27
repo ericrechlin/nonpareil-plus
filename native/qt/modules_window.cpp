@@ -372,6 +372,7 @@ void WandWindow::refresh() {
     auto *item = new QTreeWidgetItem(level ? parents[level - 1] : tree_->invisibleRootItem(),
                                      {fields[1], fields[2]});
     parents[level] = item;
+    item->setToolTip(0, fields[1]);
     item->setToolTip(1, fields[2]);
     if (fields[3] == "!") {
       item->setDisabled(true);

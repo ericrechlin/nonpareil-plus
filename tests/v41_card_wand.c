@@ -207,6 +207,60 @@ static void pending(np_app *a, const char *state) {
   puts("PASS save after byte one of four, live X=45678, restored X=123, no pending data");
 }
 
+/* Convert the decimal text shown to the user to a packed X register,
+   independently of the encoder, the ROM and the display settings. */
+static uint64_t expected_x(const char *s) {
+  bool negative = *s == '-';
+  s += negative;
+  int point = strspn(s, "0123456789"), n = 0;
+  char digits[32] = {0};
+  while ((*s >= '0' && *s <= '9') || *s == '.') {
+    CHECK(n < 30);
+    if (*s != '.') digits[n++] = *s;
+    s++;
+  }
+  int first = strspn(digits, "0");
+  int exp = point - first - 1 + (*s == 'E' ? atoi(s + 1) : 0);
+  CHECK(first < n && n - first <= 10 && exp >= -99 && exp <= 99);
+  uint64_t x = negative ? 9 : 0;
+  for (int i = first; i < first + 10; i++)
+    x = (x << 4) | (i < n ? digits[i] - '0' : 0);
+  if (exp < 0) exp += 1000;
+  return (x << 12) | (exp / 100 << 8) | ((exp / 10 % 10) << 4) | (exp % 10);
+}
+
+static void constants(np_app *a) {
+  char *rows = np_wand_tree(a, "constants");
+  CHECK(rows && strstr(rows, "CODATA 2022") && strstr(rows, "IUPAC 2024"));
+  unsigned count = 0;
+  for (char *line = rows; *line;) {
+    char *end = strchr(line, '\n');
+    CHECK(end);
+    *end = 0;
+    if (*line == '2') {
+      char *detail = strchr(line + 2, '\t') + 1;
+      char *action = strchr(detail, '\t') + 1;
+      CHECK(!*np_wand_send(a, action, ""));
+      sim_advance(a->sim, 60000);
+      if (x_reg(a) != expected_x(detail))
+        fprintf(stderr, "%s, X=%014llx\n", line, (unsigned long long)x_reg(a));
+      CHECK(!wand_flag(a) && x_reg(a) == expected_x(detail));
+      count++;
+    }
+    line = end + 1;
+  }
+  CHECK(count == 148);
+  free(rows);
+  rows = np_wand_tree(a, "hydrogen");
+  CHECK(rows && strstr(rows, "Hydrogen (H)\t1.0080 unitless (conventional)") && !strstr(rows, "Helium"));
+  free(rows);
+  scan(a, np_wand_number("-1.234567891E-99"));
+  CHECK(x_reg(a) == 0x91234567891901ULL);
+  scan(a, np_wand_number("9.876543219E99"));
+  CHECK(x_reg(a) == 0x09876543219099ULL);
+  printf("PASS %u constants in X and full exponent range\n", count);
+}
+
 static void wand_functions(np_app *a, const char *state) {
   encoder();
   CHECK((np_capabilities(a) & NP_CAP_HP41_WAND) && !wand_flag(a));
@@ -444,6 +498,7 @@ int main(int argc, char **argv) {
   sim_advance(a->sim, 200000);
   key(a, 44);
   wand_functions(a, state);
+  if (strstr(argv[1], "41cv")) constants(a);
   card_functions(a);
   bounded(a, "RDTA");
   bounded(a, "WNDDTA");
