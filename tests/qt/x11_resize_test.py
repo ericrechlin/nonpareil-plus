@@ -145,7 +145,7 @@ class Desktop:
         found = re.findall(r"widget (\d+)x(\d+).*the core drew (\d+)x(\d+)", open(self.log).read())
         return [tuple(map(int, f)) for f in found]
 
-    def drag(self, x, y, dx, dy, key=None, hold=.5, steps=40):
+    def drag(self, x, y, dx, dy, key=None, hold=.5, steps=40, together=False):
         left, top, width, height = self.place()
         x, y = int(left + width * x), int(top + height * y)
         self.send(f"move {x} {y}", f"down {KEY}", f"press {BUTTON}")   # the nearest corner or edge
@@ -158,9 +158,9 @@ class Desktop:
             self.seen.append(tuple(self.place()[2:]))
         time.sleep(hold)
         held = self.place()
-        self.send(f"release {BUTTON}", f"up {KEY}")
+        self.send(f"release {BUTTON}", *(["up " + key] if key and together else []), f"up {KEY}")
         time.sleep(2)
-        if key: self.send("up " + key); time.sleep(1)   # let go, it changes nothing any more
+        if key and not together: self.send("up " + key); time.sleep(1)   # let go, it changes nothing any more
         return held
 
     def stop(self):
@@ -246,10 +246,10 @@ def border(model, case):
         if case == "as it is":
             with open(d.log) as f: opened = tuple(map(int, re.search(r"resize -1x-1 -> (\d+)x(\d+)", f.read()).groups()))
             if (width, height) != opened: wrong.append("opened with %dx%d, the window became %dx%d" % (*opened, width, height))
-        end = d.drag(.9, .9, 150, 60, key="Control_L" if case == "Ctrl in the middle" else None)
+        end = d.drag(.9, .9, 150, 60, key="Control_L" if case.startswith("Ctrl") else None, together=case == "Ctrl, let go with the mouse")
         d.seen.append(tuple(end[2:]))   # the last step may have come after the look at it
-        free = {"Keep Proportions off": d.seen, "Ctrl in the middle": d.seen[-8:]}.get(case, [])
-        held = d.seen[5:18] if case == "Ctrl in the middle" else [] if free else d.seen[2:]
+        free = {"Keep Proportions off": d.seen, "Ctrl in the middle": d.seen[-8:], "Ctrl, let go with the mouse": d.seen[-8:]}.get(case, [])
+        held = d.seen[5:18] if case.startswith("Ctrl") else [] if free else d.seen[2:]
         # Openbox can start resizing on the second move. The third sample may
         # still show that first size while the program sets the aspect hint.
         if not free and d.seen[0] == (width, height) and d.seen[1] != d.seen[0] and d.seen[2] == d.seen[1]:
@@ -302,9 +302,31 @@ def large(model, case):
         d.stop()
 
 
+def quick(model):
+    """Maximized before a zoom has settled, the window goes back to the zoomed size."""
+    d = Desktop(model)
+    def zoom(key): d.send("down Control_L", "down " + key, "up " + key, "up Control_L")
+    try:
+        start = d.place()[2:]
+        zoom("minus"); time.sleep(2)
+        small = d.place()[2:]
+        zoom("equal"); time.sleep(2)
+        back, wrong = d.place()[2:], []
+        if small == start: wrong.append("Zoom Out did nothing")
+        zoom("minus")
+        d.sh("wmctrl -ir %s -b add,maximized_vert,maximized_horz" % d.id); time.sleep(2)
+        if d.place()[2:] in (start, small): wrong.append("it was not maximized")
+        d.sh("wmctrl -ir %s -b remove,maximized_vert,maximized_horz" % d.id); time.sleep(2)
+        if d.place()[2:] != small: wrong.append("restored with %dx%d, not %dx%d" % (*d.place()[2:], *small))
+        return "%dx%d, zoomed to %dx%d, back %dx%d" % (*start, *small, *back), wrong
+    finally:
+        d.stop()
+
+
 MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
 TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
-         for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Keep Proportions off")]
+         for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Ctrl, let go with the mouse", "Keep Proportions off")]
+TESTS += [("maximized right after a zoom, %s" % model, quick, (model,)) for model in ("15c", "41cx")]
 TESTS += [("large: %s, %s" % (model, case), large, (model, case)) for model in ("15c", "41cx")
           for case in ("maximized", "full screen", "turned there", "closed and started again", "closed after resizing")]
 TESTS += [("%s, %s" % (model, name), drag_keeps_proportions, (model, name)) for model in ("15c", "41cx") for name in DRAGS
