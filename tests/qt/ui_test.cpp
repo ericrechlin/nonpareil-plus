@@ -4157,7 +4157,7 @@ static void checkBlankCard(const QString &root) {
   });
   g_expectAsk = true;
   poll.start(30);
-  CHECK(w.cardInsertBlank() && w.cardSave(blank) && w.cardInsertBlank(), "read and remove on empty memory");
+  CHECK(w.cardInsertBlank() && w.cardSave(blank) && w.cardInsertBlank(), "read and remove on the power-on program");
   CHECK(w.cardInsert(program.fileName()) && !asked, "read a real program without asking");
   CHECK(!w.cardInsert(blank) && asked == 1 && npq_card_present(w.face()->app()), "Cancel must keep the inserted program card");
   CHECK(w.cardInsertBlank() && asked == 1, "Remove Card must not ask");

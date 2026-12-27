@@ -173,6 +173,21 @@ int main(int argc, char **argv) {
   }
 
   sim_advance(a->sim, 100000);
+  /* Power-on is not an empty program. The ROM installs the five
+     functions on A through E before returning to RUN. */
+  check(!np_card_erase_warning(a, NULL), "no question for the power-on functions");
+  {
+    int r = sim_find_register(a->sim, cpu, "hp65_program");
+    uint64_t step = 36, unused = 0;  /* digit 0 and NOP */
+    check(reg(a, cpu, "hp65_program", 2) == 43 && reg(a, cpu, "hp65_program", 101) == 0,
+          "power-on LBL and last NOP");
+    check(sim_write_register(a->sim, cpu, r, 101, &step) && np_card_erase_warning(a, NULL),
+          "one changed step at the end needs confirmation");
+    check(sim_write_register(a->sim, cpu, r, 101, &unused) && !np_card_erase_warning(a, NULL),
+          "restoring the last step restores the power-on program");
+    check(sim_write_register(a->sim, cpu, r, 2, &step) && np_card_erase_warning(a, NULL),
+          "one changed instruction in the power-on functions needs confirmation");
+  }
   check(write_file("hp65-card-test-in.txt", card_text), "create input card");
 
   /* Direct read through the validated parser. */

@@ -3306,7 +3306,7 @@ static int read_card_41(HWND w) {
 static int blank_card(HWND w) {
   sim_advance(app->sim, 300000);
   SendMessage(w, WM_COMMAND, CARD_NEW, 0);
-  require(np_card_band(app) && !blank_questions, "empty HP-65 takes a blank card");
+  require(np_card_band(app) && !blank_questions, "unmodified power-on program takes a blank card");
   GetTempPathA(sizeof state_open_path, state_open_path);
   strcat(state_open_path, "np-empty.prog");
   require(np_card_save(app, state_open_path), "save the empty card");

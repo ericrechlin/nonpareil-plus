@@ -479,10 +479,13 @@ bool np_hp65_blank_erases(np_app *a, const char *path) {
       if (codes[i]) return false;  /* code zero is NOP, not the digit 0 */
     if (!np_hp65_card_lettering(path, &slot)) return false;
   }
-  if (!read_program_codes(a, current)) return true;  /* cannot establish that memory is empty */
-  for (unsigned i = 0; i < NP_HP65_PROGRAM_STEPS; i++)
-    if (current[i]) return true;
-  return false;
+  /* The ROM installs A through E at power-on (ncd/65/65.asm, lbl_a
+     through resetp). Include the unused steps in both comparisons. */
+  static const uint8_t startup[NP_HP65_PROGRAM_STEPS] = {
+      43,30,8,20,42, 43,28,14,50,42, 43,27,8,19,42, 43,26,13,42, 43,24,17,42};
+  static const uint8_t empty[NP_HP65_PROGRAM_STEPS] = {0};
+  return !read_program_codes(a, current) ||
+         (memcmp(current, empty, sizeof current) && memcmp(current, startup, sizeof current));
 }
 
 int np_hp65_load_program(np_app *a, const np_program *p, np_prog_report *r) {
