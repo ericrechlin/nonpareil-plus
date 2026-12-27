@@ -26,6 +26,7 @@ static char dir[] = "/tmp/np-hp75-closed-XXXXXX";
 static np_hp75_hpil loop = {.devices = NP_HP75_DISC | NP_HP75_DISC2};
 static char state_file[64];
 static const char interrupted[] = "A copy to the disc was interrupted. Copy the file again.";
+static const char possible[] = "If you were copying a file to the disc, copy it again.";
 
 static void read_discs(discs *d) {
   memset(d, 0, sizeof *d);
@@ -257,7 +258,7 @@ static void other_discs(const char *what, const discs *other, const discs *files
     put_state(&moments[i]);
     write_discs(with);
     np_app *a = opened(state_file);
-    const bool warned = !strcmp(np_state_notice(), interrupted);
+    const bool warned = !strcmp(np_state_notice(), other ? interrupted : possible);
     const bool busy = hp75_busy(capricorn_machine(a->sim));
     bool error = false;
     hang += !finish(a, &error);
@@ -327,7 +328,7 @@ static int left_pair(const char *state, const char *disc) {
       if (!f || fwrite(older, 1, DISC, f) != DISC || fclose(f)) stop("cannot write the disc", disc);
       loop.devices = NP_HP75_DISC | NP_HP75_PRINTER;
       np_app *a = opened(state);
-      CHECK(!strcmp(np_state_notice(), interrupted), "missing interrupted copy notice: %s", np_state_notice());
+      CHECK(!strcmp(np_state_notice(), possible), "missing version 1.0 copy notice: %s", np_state_notice());
       printf("opened [%s]\n", lcd(a));
       bool error = false;
       CHECK(finish(a, &error), "the HP-75 does not come back");
@@ -426,9 +427,18 @@ int main(int argc, char **argv) {
     write_discs(&foreign);
     a = opened(state_file);
     const hp75_ilper *d = &capricorn_reg(a->sim)->disc[0];
-    if (d->lost && d->devl == 3 && d->devt == 3) positions++;
+    const bool reporting = d->lost && d->devl == 3 && d->devt == 3;
     CHECK(!*np_state_notice(), "copy into memory: spurious warning at moment %d", i);
     np_close(a);
+    if (reporting && ++positions == 1) {
+      /* The exact same read saved by 1.0 is indistinguishable from a write. */
+      forget_disc(&moments[i]);
+      put_state(&moments[i]);
+      write_discs(&moments[i].disc);
+      a = opened(state_file);
+      CHECK(!strcmp(np_state_notice(), possible), "version 1.0 read: %s", np_state_notice());
+      np_close(a);
+    }
   }
   CHECK(positions, "never changed the disc while reading its position");
   printf("COPY into memory: %d closings, %d while reporting the position\n", count, positions);

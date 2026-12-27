@@ -794,8 +794,13 @@ bool np_state_restore_copy(np_app *a, const char *path, const char *original) {
        A busy calculator alone need not be writing to either drive. */
     const capricorn_reg_t *r = capricorn_reg(a->sim);
     if (r && (hp75_ilper_write_interrupted(&r->disc[0], &r->disc[1]) ||
-              hp75_ilper_write_interrupted(&r->disc[1], &r->disc[0])))
-      np_state_notice_set("A copy to the disc was interrupted. Copy the file again.");
+              hp75_ilper_write_interrupted(&r->disc[1], &r->disc[0]))) {
+      /* Version 1.0 saved neither the medium nor the idle and read flags.
+         Even a directory listing can leave the drive reporting its position. */
+      const bool unknown = (r->disc[0].lost && !r->disc[0].medium) || (r->disc[1].lost && !r->disc[1].medium);
+      np_state_notice_set(unknown ? "If you were copying a file to the disc, copy it again." :
+                                    "A copy to the disc was interrupted. Copy the file again.");
+    }
     np_clocks_activated(a);   /* The clock from the computer, when that is on */
     a->slot = source.slot;
     a->shown = source.shown;
