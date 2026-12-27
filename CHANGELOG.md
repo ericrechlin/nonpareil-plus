@@ -24,6 +24,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Linux.** If Auto Save On Exit fails, the window stays open and tells you why. Running out of disk space no longer empties your settings.
 - **Android and the web.** Opening a state file for the current calculator or importing a DM41 dump or V41 configuration keeps a backup of what it replaces. Look for it under **Open state**.
 - **Nonpareil-Lite.** Before replacing a calculator you’ve used, **Open State** lets you download it. If you choose to save first, check your downloads before selecting **Open the Other File**. In Settings, **Open Set-Aside Calculator** swaps a previous calculator with the current one.
+- **Slow storage in Lite.** Open Set-Aside Calculator waits up to ten seconds for the browser to save the current calculator.
 - **Unreadable saves.** Lite, the web app and Android let you save a copy of a calculator they can’t open. Lite protects the original and retries if Chrome reports empty storage for a local file. If the retry fails, Lite asks what to do.
 - **Web storage.** If another tab saved the same calculator first, the second tab explains why it can’t save. Closing a tab skips calculators you only viewed. Opening a state file counts as using the calculator, failed saves are retried and calculators with clocks are always saved. In Settings you can ask the browser to keep your calculators when disk space runs low.
 - **HP-41 modules on the web.** Open a state in a different browser and the page asks for any missing module file by name.
