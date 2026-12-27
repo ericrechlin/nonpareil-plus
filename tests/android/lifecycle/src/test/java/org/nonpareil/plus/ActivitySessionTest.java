@@ -390,11 +390,17 @@ public class ActivitySessionTest {
             ViewGroup buttons = panel.buttons;
             View compact = panel.compact;
             int top = panel.list.getTop();
+            int entryWidth = panel.entry.getWidth();
             panel.entry.setText("");
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             panel.layout(0, 0, w, h);
-            assertTrue("empty field gives the tree more space", panel.list.getTop() < top);
+            if (size[1] == 240) {
+                assertEquals("short pane keeps a row visible", top, panel.list.getTop());
+                assertTrue("empty field recovers the menu width", panel.entry.getWidth() > entryWidth);
+            } else {
+                assertTrue("empty field gives the tree more space", panel.list.getTop() < top);
+            }
             assertFalse(buttons.getVisibility() == View.VISIBLE || compact.getVisibility() == View.VISIBLE);
             panel.entry.setText("avogadro");
             panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),

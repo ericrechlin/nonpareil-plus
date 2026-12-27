@@ -150,7 +150,7 @@ final class WandPanel extends LinearLayout {
         // Leave room for the list above the keyboard and in landscape.
         // A landscape phone with the keyboard up can have just 89 dp left.
         boolean typing = h < activity.dp(140);
-        boolean inline = h < activity.dp(200) && (w >= activity.dp(220) || typing);
+        boolean inline = shortPane && (w >= activity.dp(220) || typing);
         if (display != null) display.setVisibility(typing ? GONE : VISIBLE);
         status.setVisibility(h < activity.dp(200) ? GONE : VISIBLE);
         // A scan replaces the hint in place, even when the result is longer.
