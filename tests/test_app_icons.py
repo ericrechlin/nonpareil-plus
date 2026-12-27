@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Check the application drawings, the ICO directory and the adaptive launcher layers."""
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+import tempfile
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +20,22 @@ except ImportError as exc:
 for name, data in app_icons.assets():
     assert (ROOT / name).read_bytes() == data, f'run tools/app_icons.py to update {name}'
 
+# A concurrent edit in res/ must survive even when other generators need a snapshot.
+with tempfile.TemporaryDirectory() as tmp:
+    tools = Path(tmp) / 'tools'
+    tools.mkdir()
+    shutil.copyfile(ROOT / 'tools/regen_all.py', tools / 'regen_all.py')
+    added = Path(tmp) / app_icons.RES / 'values/other.xml'
+    added.parent.mkdir(parents=True)
+    (tools / 'app_icons.py').write_text(
+        'from pathlib import Path\nimport sys\n'
+        f'Path("{app_icons.RES}/values/other.xml").write_text("<resources/>")\n'
+        'assert sys.argv[1:] == ["--check"]\n')
+    (tools / 'keymap.py').write_text('')
+    subprocess.run([sys.executable, tools / 'regen_all.py', '--check', '--only', 'app-icons', 'keymap'],
+                   cwd=tmp, check=True)
+    assert added.read_text() == '<resources/>'
+
 windows = Image.open(ROOT / 'native/app.ico')
 sizes = (16, 24, 32, 48, 64, 256)
 assert windows.ico.sizes() == {(s, s) for s in sizes}
@@ -25,7 +44,9 @@ for s in sizes:
     with Image.open(ROOT / f'native/icons/{s}.png') as png:
         assert frame.size == png.size == (s, s) and frame.tobytes() == png.tobytes(), s
     assert frame.getpixel((0, 0))[3] == 0 and frame.getpixel((s//2, s//2))[3] == 255, s
-    if s in app_icons.SMALL:
+    if s in (16, 24, 32):
+        with Image.open(ROOT / f'tools/artwork/equals-key-{s}.png') as drawing:
+            assert frame.tobytes() == drawing.convert('RGBA').tobytes(), s
         # The dark slash crosses in front of the white bars, even at 16 pixels.
         y = {16: 5, 24: 9, 32: 12}[s]
         red = frame.getpixel((s-1-y, y))[0]

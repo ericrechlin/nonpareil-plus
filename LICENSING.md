@@ -107,6 +107,11 @@ Eric Smith's own text in Nonpareil's files, the comments and labels of the
 listings and the `ncd/` model definitions, is under GPL version 3. The HP-75C's
 definition is under GPL version 2 or later.
 
+Warren Young contributed the application icon design in
+[pull request 11](https://github.com/ericrechlin/nonpareil-plus/pull/11).
+The Windows, Linux and Android drawings are adaptations of his design.
+Like the project's own code, the application icon is under `GPL-2.0-or-later`.
+
 Other assets carry their own
 notices beside them and in `LICENSES/`: TeX Gyre Heros and Termes subsets (GUST
 Font License), a Jost subset for the HP-01's a (SIL Open Font License 1.1), DejaVu

@@ -3,8 +3,8 @@
 """Build the Windows, Linux and Android application icons. Design by Warren Young.
 
 Run python3 tools/app_icons.py from a checkout with Pillow and NumPy.
-The transparent master is tools/artwork/equals-key.png. Small sizes are
-drawn in target pixels below, with the slash in front of the equals sign.
+The transparent masters live in tools/artwork. The small drawings put
+the slash in front of the equals sign and align the bars to whole pixels.
 """
 import argparse
 from io import BytesIO
@@ -21,19 +21,17 @@ WINDOWS = (16, 24, 32, 48, 64, 256)
 DENSITIES = dict(mdpi=108, hdpi=162, xhdpi=216, xxhdpi=324, xxxhdpi=432)
 BACKGROUND = '#EDF2F8'
 
+# The two small hicolor sizes between the masters need their own pixel grids.
 # Ring width, slash width, key half-width, bar ends and vertical bounds.
-SMALL = {
-    16: (1.4, 1.5, 6.5, (4, 12, (5, 7), (9, 11))),
+INTERMEDIATE = {
     22: (1.8, 1.9, 8.2, (6, 16, (7, 10), (12, 15))),
-    24: (2.0, 2.1, 8.8, (7, 17, (8, 11), (13, 16))),
-    32: (2.6, 2.7, 11.2, (10, 22, (11, 14), (18, 21))),
     36: (3.0, 3.0, 12.6, (11, 25, (12, 16), (20, 24))),
 }
 
 
 def small_icon(size):
     """Keep the bars on whole pixels. Supersample the bevels and curves."""
-    ring, slash, half, bars = SMALL[size]
+    ring, slash, half, bars = INTERMEDIATE[size]
     k = 16
     n = size * k
     center = n / 2
@@ -134,8 +132,16 @@ def monochrome(size):
 
 
 def assets():
-    master = Image.open(ROOT / 'tools/artwork/equals-key.png').convert('RGBA')
-    images = {s: small_icon(s) if s in SMALL else scaled(master, s) for s in HICOLOR}
+    artwork = ROOT / 'tools/artwork'
+    master = Image.open(artwork / 'equals-key.png').convert('RGBA')
+    images = {}
+    for s in HICOLOR:
+        if s in (16, 24, 32):
+            images[s] = Image.open(artwork / f'equals-key-{s}.png').convert('RGBA')
+        elif s in INTERMEDIATE:
+            images[s] = small_icon(s)
+        else:
+            images[s] = scaled(master, s)
     yield 'native/app.ico', ico(images)
     for size, image in images.items():
         yield f'native/icons/{size}.png', png(image)

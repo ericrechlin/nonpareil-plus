@@ -22,9 +22,9 @@ uv pip install --python build/regen-python315/bin/python \
 build/regen-python315/bin/python tools/regen_all.py --check
 ```
 
-`--check` runs every selected generator. It snapshots `nui/`, `ncd/95c/`,
-`native/back_labels/`, three generated C files, the application icons in
-`native/app.ico` and `native/icons/`, and the Android resources, then restores their original bytes.
+`--check` runs the icon generator with its own read-only `--check` option.
+For the other generators it snapshots `nui/`, `ncd/95c/`,
+`native/back_labels/` and three generated C files, then restores their original bytes.
 It reports any uncommitted edits to those files that differ from the generator output.
 
 ## Application icon
@@ -33,8 +33,9 @@ Run `python3 tools/app_icons.py` to rebuild the Windows, Linux and Android
 icons, or add `--check` to compare their bytes. This is also the
 `app-icons` step of `regen_all.py`. The large master is the transparent
 cutout of Warren Young's design in `tools/artwork/equals-key.png`.
-The generator draws small sizes on a pixel grid with the slash in front
-of the equals sign. The launcher uses a 64 dp foreground on a 108 dp layer,
+The 16, 24 and 32 pixel drawings beside it put the slash in front of the
+equals sign. The generator draws the 22 and 36 pixel versions on their
+own pixel grids. The launcher uses a 64 dp foreground on a 108 dp layer,
 with a separate monochrome drawing for themed icons. The committed files
 were generated with Pillow 12.1.1 and NumPy 2.3.5 on Python 3.12.
 

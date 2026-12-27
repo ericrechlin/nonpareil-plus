@@ -15,7 +15,8 @@ this script. See doc/native/regen-all.md for the regeneration environment.
 The Default faces (pacs/adaptive/faces) and the HP-41 overlays (nui/overlays/41) are not generated:
 they are edited there. The Voyager overlays and the embedded HP-41 font read them.
 
---check snapshots every file under the output roots, runs the generators, compares,
+--check uses the icon generator's read-only check. For the other steps it
+snapshots every file under the output roots, runs the generators, compares,
 and puts the originals back, so it never leaves the tree changed (not even
 files that were already modified; those are compared to what the generators write,
 so a dirty tree reports its own edits as "would change").
@@ -29,8 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Every file under these is a generated output (or sits beside one) and is snapshotted by --check.
-SNAPSHOT_DIRS = ['nui', 'ncd/95c', 'native/back_labels', 'native/icons', 'android/app/src/main/res']
-SNAPSHOT_FILES = ['native/keymap_table.h', 'native/back_art.c', 'native/hp41_keyboard_fonts.c', 'native/app.ico']
+SNAPSHOT_DIRS = ['nui', 'ncd/95c', 'native/back_labels']
+SNAPSHOT_FILES = ['native/keymap_table.h', 'native/back_art.c', 'native/hp41_keyboard_fonts.c']
 
 
 def steps():
@@ -108,9 +109,11 @@ def main():
         if bad:
             ap.error('unknown step(s) ' + ', '.join(bad) + '; see --list')
         plan = [p for p in plan if p[0] in a.only]
-    before = snapshot() if a.check else None
+    before = snapshot() if a.check and any(name != 'app-icons' for name, _, _ in plan) else None
     failed = []
     for name, why, cmd in plan:
+        if a.check and name == 'app-icons':
+            cmd = [*cmd, '--check']
         r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
         print(f'{"ok  " if r.returncode == 0 else "FAIL"} {name}', flush=True)
         if r.returncode:
@@ -119,15 +122,15 @@ def main():
     if failed:
         print('failed steps: ' + ', '.join(failed), file=sys.stderr)
     changed = []
-    if a.check:
+    if before is not None:
         after = snapshot()
         changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
         restore(before)
         if changed:
             print(f'{len(changed)} file(s) would change:')
             print('\n'.join('  ' + c for c in changed))
-        else:
-            print('regenerated outputs are up to date')
+    if a.check and not changed and not failed:
+        print('regenerated outputs are up to date')
     return 1 if failed or changed else 0
 
 
