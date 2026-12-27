@@ -2107,6 +2107,8 @@ static int paper_folder(HWND w) {
   require(app->paper && paper_keep_path(app, path, sizeof path), "the HP-97 has paper and a folder for it");
   snprintf(folder, sizeof folder, "%s", path);
   *strrchr(folder, '\\') = 0;
+  paper_print(2);
+  require(autosave_save(w, false) && paper_size(path) == 2 * NP_PAPER_WIDTH, "the recovery save keeps the last print without waiting for the timer");
   for (int round = 0; round < 2; round++) {
     DeleteFileA(path);
     require(RemoveDirectoryA(folder), "remove the paper's folder");
