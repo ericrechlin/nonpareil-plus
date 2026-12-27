@@ -46,6 +46,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 
 **Display, keys and sound**
 
+- **Window size on Linux and macOS.** Tiling the calculator or moving it to a smaller screen keeps the window within the available space, including the title bar.
 - **Tool windows** stay in place and show the new calculator’s data when you switch calculators or open a saved state. Unsupported tools close.
 - **Back Label on the web.** Switching calculators with the panel open no longer forces a fixed layout to use the previous calculator’s label size.
 - **Keep Proportions** is on by default on Windows, Linux and macOS. Your choice in the View menu in 1.0 still applies. On a Default face, hold Ctrl while resizing to reverse the setting for that drag.

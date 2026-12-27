@@ -2238,6 +2238,29 @@ void MainWindow::paintEvent(QPaintEvent *e) {
 
 constexpr int kStill = 250;   // ms without a new size: the drag is over, or rests. A remote desktop sends 10 to 15 sizes a second.
 
+void MainWindow::showEvent(QShowEvent *e) {
+  QMainWindow::showEvent(e);
+  if (windowHandle()) connect(windowHandle(), &QWindow::screenChanged, this, &MainWindow::fitOnScreen, Qt::UniqueConnection);
+  fitOnScreen();   // moving to another X screen can recreate the window there
+}
+
+// Moving between screens at different scales need not send a resize. Give
+// Qt time to update the frame margins before comparing logical sizes.
+void MainWindow::fitOnScreen() {
+  QTimer::singleShot(kStill, this, [this] {
+    if (!isVisible() || isMinimized() || isMaximized() || isFullScreen() || !face_->app() || !screen()) return;
+    const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - face_->size());
+    if (room.isEmpty() || face_->size().boundedTo(room) == face_->size()) return;
+    if (lastResize_.isValid() && lastResize_.elapsed() < kStill) return fitOnScreen();
+    x11::Window real;
+    if (x11::read(this, &real)) {
+      if (real.large) return;
+      if (real.pointerDown) return fitOnScreen();
+    }
+    resize(size() - face_->size() + face_->size().scaled(room, Qt::KeepAspectRatio));
+  });
+}
+
 // Resizing keeps the face's proportions, as the Windows window does, so the face never has a black margin:
 // a bitmap face always, an adaptive one when View > Keep Proportions is on (Ctrl held switches), and the
 // window takes the size that has them (the same rule as the Windows drag: the dragged side leads, a corner
@@ -2343,7 +2366,17 @@ QSize MainWindow::proportionalSize(const QSize &now, const QSize &from) const {
   }
   long w = now.width(), h = now.height();
   const long frameW = std::max(0, width() - face_->width()), frameH = std::max(0, height() - face_->height());
-  if (!npq_aspect_fit(edge, &w, &h, frameW, frameH, design.width(), design.height(), 60, 60)) return now;
+  const auto fit = [&](int side) {
+    return npq_aspect_fit(side, &w, &h, frameW, frameH, design.width(), design.height(), 60, 60);
+  };
+  if (!fit(edge)) return now;
+  // A tiled window can arrive without any drag. The longer side of the
+  // corrected window must still fit, including the title and borders.
+  if (screen()) {
+    const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - size());
+    if (w > room.width()) { w = room.width(); fit(NPQ_EDGE_RIGHT); }
+    if (h > room.height()) { h = room.height(); fit(NPQ_EDGE_BOTTOM); }
+  }
   return QSize(int(w), int(h));
 }
 
@@ -2404,11 +2437,6 @@ void MainWindow::checkRealSize() {
   const double scale = devicePixelRatioF();
   const QSize now(int(std::lround(real.size.width() / scale)), int(std::lround(real.size.height() / scale)));
   QSize want = proportionalSize(now, resizedFrom_);
-  if (dragged_ && proportionsHeld() && !face_->designSize().isEmpty() && screen()) {   // a corner follows the larger scale, which may be more than the screen holds
-    const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - size());
-    if (want.width() > room.width()) want = proportionalSize(QSize(room.width(), want.height()), QSize(0, want.height()));
-    if (want.height() > room.height()) want = proportionalSize(QSize(want.width(), room.height()), QSize(want.width(), 0));
-  }
   const auto near = [](const QSize &a, const QSize &b, int by) { return std::abs(a.width() - b.width()) <= by && std::abs(a.height() - b.height()) <= by; };
   if (near(now, want, 1)) want = now;   // whole pixels: the window manager may round the other way
   if (debugResize())
@@ -3461,8 +3489,8 @@ MainWindow::ZoomGeometry MainWindow::zoomGeometry() const {
   g.oneW = one.width();
   g.oneH = one.height();
   QSize frame;
-  if (isVisible() && face_->width() > 0) frame = size() - face_->size();   // the menu bar and what the window manager adds are in it
-  else frame = QSize(0, (menuBar()->isVisible() ? menuBar()->sizeHint().height() : 0) + 32);
+  if (isVisible() && face_->width() > 0) frame = frameGeometry().size() - face_->size();   // the menu bar and what the window manager adds are in it
+  else frame = QSize(0, (!menuBar()->isHidden() ? menuBar()->sizeHint().height() : 0) + 32);
   g.frameW = frame.width();
   g.frameH = frame.height();
   const QScreen *screen = this->screen() ? this->screen() : QGuiApplication::primaryScreen();

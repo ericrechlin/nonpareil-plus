@@ -191,6 +191,7 @@ protected:
   void dropEvent(QDropEvent *) override;
   void changeEvent(QEvent *) override;
   void paintEvent(QPaintEvent *) override;
+  void showEvent(QShowEvent *) override;
   void resizeEvent(QResizeEvent *) override;
   void moveEvent(QMoveEvent *) override;
   bool nativeEvent(const QByteArray &type, void *message, qintptr *result) override;
@@ -224,6 +225,7 @@ private:
   void refreshEnabled();
   void snapToProportions();   // the window takes the face's proportions once it stands still
   QSize proportionalSize(const QSize &now, const QSize &from) const;   // the size that has them, for a window resized from there; now: they are not kept
+  void fitOnScreen();
   void checkRealSize();       // X11: the window ends a drag with the size that was asked for
   void showMenusAt(const QPoint &global);
   void openCalculatorDialog();
