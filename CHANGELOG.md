@@ -97,6 +97,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **HP-75C.** Letters and numbers on the single-line display keep even strokes and spacing as you resize the window.
 - **Faces and overlays.** Portrait Compact mode on the HP-10C through 16C no longer clips the rightmost keys or gold brackets. HP-41 overlay labels line up in landscape, FIRE is larger on the PINBALL overlay, and overlays saved with Face Editor 1.0 open correctly. On the HP-35 Version 4, SIN, LN, R and the x in CLx are easier to read.
 - **Display digits.** Skins whose digits are drawn from lines and rectangles, as in Nonpareil 0.78, show them at the size and spacing the skin gives. Digits no longer touch each other.
+- **HP-67.** The decimal point blinks while **-x-** shows a number in a running program and during **STK**. On the HP-97, Error no longer shows a stray decimal point.
 - **Linux sound.** Tones start sooner and return after the sound service restarts. If the service first starts after you open Nonpareil+, reopen the app to hear tones.
 
 **Installation and licenses**

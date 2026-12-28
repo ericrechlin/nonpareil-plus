@@ -26,8 +26,8 @@ expect 4.00
 input 22
 key B
 expect 5.00
-# PDF page 29: C prints the five percentages and displays "Error" (no expect: the
-# HP-97 shows "Error." and the HP-67 "Error"; checked in CL03.outputs).
+# PDF page 29: C prints the five percentages and displays "Error" (checked
+# in CL03.outputs).
 key C
 # PDF page 29: "CLX (clears "Error") -> 0.00". On both ROMs the first key only
 # clears Error and shows X = 6.53; this expect therefore FAILS (observed 6.53).

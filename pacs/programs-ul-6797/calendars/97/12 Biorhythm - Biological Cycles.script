@@ -14,7 +14,6 @@ keys: C                        => 22.74
 keys: R/S                      => 0.99
 keys: R/S                      => -0.07
 keys: R/S                      => 1.00
-# The book (an HP-67 listing) writes "Error"; the emulated HP-97 display shows "Error ." (decimal point lit); the book's value is kept, so this check FAILS on the 97 (reported in the book README).
 keys: R/S                      => Error
 keys: CLx                      => 0.00
 keys: D                        => 21.74

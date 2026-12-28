@@ -389,8 +389,9 @@ static void display_stack_row(char *out, size_t size, size_t *pos, np_app *a) {
     unsigned seg = a->display[i] & 127;
     char ch = seg == 0 ? ' ' : seg == 0x40 ? '-' : '?';
     for (unsigned d = 0; d < 10; d++) if (seg == glyphs[d]) ch = '0' + d;
-    if (seg || !(a->display[i] & 128)) text[n++] = ch;
-    if (a->display[i] & 128) text[n++] = '.';
+    bool point = a->display[i] & (128 | SEGMENT_DARK_POINT);
+    if (seg || !point) text[n++] = ch;
+    if (point) text[n++] = '.';
   }
   while (n && text[n - 1] == ' ') n--;
   text[n] = 0;
