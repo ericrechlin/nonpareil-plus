@@ -54,6 +54,21 @@ void np_firmware_default_for_skin(np_app *a);
 /* Refresh the list when File opens. On desktop, names stay in that order
    until the next refresh. A single entry can be the way back to stock. */
 int np_firmware_count(np_app *a);
+/* The same search away from the window: new copies what it needs of the open
+   calculator, run reads the folders on any thread, use gives the calculator
+   the list. It changes nothing when the calculator, its skin or its firmware
+   is another by then (OTHER). Desktop versions only. */
+typedef struct np_firmware_search np_firmware_search;
+np_firmware_search *np_firmware_search_new(np_app *a);
+void np_firmware_search_run(np_firmware_search *s);
+typedef enum { NP_FIRMWARE_OTHER, NP_FIRMWARE_SAME, NP_FIRMWARE_NEW } np_firmware_found;
+np_firmware_found np_firmware_search_use(np_app *a, np_firmware_search *s);
+void np_firmware_search_free(np_firmware_search *s);
+/* The length of the present list, without reading a file; -1 before the first
+   one. current: it was made for the firmware that runs now. */
+int np_firmware_listed(np_app *a, bool *current);
+/* The model has built-in choices of its own. No file is read. */
+bool np_firmware_has_family(np_app *a);
 const char *np_firmware_name(np_app *a, int i);
 const char *np_firmware_label(np_app *a, int i);
 /* The running firmware's name (its NCD's file name without ".ncd"). */

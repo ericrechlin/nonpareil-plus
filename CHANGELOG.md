@@ -72,6 +72,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 **Display, keys and sound**
 
 - **Window size on Linux and macOS.** Tiling the calculator or moving it to a smaller screen keeps the window within the available space, including the title bar.
+- **Menus on Windows** open at once, even right after the first start, when Nonpareil+ is still reading the list of calculators.
 - **Tool windows** stay in place and show the new calculator’s data when you switch calculators or open a saved state. Unsupported tools close.
 - **Fit on the web.** Hiding the toolbar gives the calculator as much room as possible while keeping the button to bring it back clear of the face.
 - **Windows keyboard controls.** Tab moves between controls and Esc closes HP-41 Modules, HP-75 Modules and HP-75 HP-IL Devices.
