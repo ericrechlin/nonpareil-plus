@@ -19,7 +19,9 @@ np_segment_coverage *np_segment_coverage_create_alpha(
 /* Coverage of drawn bars (Nonpareil 0.78/0.79 "segment 'a' line|rect"):
    rect[4*i..] is x,y,w,h of segment bits[i] on a design_w x design_h grid,
    area-filtered onto a width x height cell. Each segment is its own plane,
-   so bars that overlap at a corner keep every pixel. */
+   so bars that overlap at a corner keep every pixel. Bars that reach past the
+   cell, such as a comma's tail, are drawn there; the mask and bounds keep to
+   the cell. */
 np_segment_coverage *np_segment_coverage_create_rects(
     const int *rect,const uint32_t *bits,size_t count,
     int design_width,int design_height,int width,int height);

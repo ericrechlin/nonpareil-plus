@@ -5,7 +5,8 @@
 #include <limits.h>
 #define NP_COVERAGE_GROUPS 17
 struct np_segment_coverage {
-  int width,height;
+  int width,height;             /* the cell */
+  int plane_width,plane_height; /* the planes: the cell, or more when bars reach past it */
   size_t groups;
   uint32_t bits[NP_COVERAGE_GROUPS];
   uint8_t *planes;
@@ -22,7 +23,7 @@ np_segment_coverage *np_segment_coverage_create(
      crop_width<=0 || crop_height<=0 || crop_width>4096 || crop_height>4096 ||
      width<=0 || height<=0 || width>512 || height>512)return NULL;
   np_segment_coverage *c=calloc(1,sizeof *c);if(!c)return NULL;
-  c->width=width;c->height=height;
+  c->width=c->plane_width=width;c->height=c->plane_height=height;
   uint32_t palette[NP_COVERAGE_GROUPS];
   for(size_t i=0;i<count;i++) {
     if(!bits[i])continue;
@@ -71,8 +72,8 @@ np_segment_coverage *np_segment_coverage_create_alpha(
 
   np_segment_coverage *cache = calloc(1, sizeof *cache);
   if (!cache) return NULL;
-  cache->width = width;
-  cache->height = height;
+  cache->width = cache->plane_width = width;
+  cache->height = cache->plane_height = height;
   cache->groups = count;
   memcpy(cache->bits, bits, count * sizeof *bits);
   size_t area = (size_t)width * height;
@@ -117,8 +118,13 @@ np_segment_coverage *np_segment_coverage_create_rects(
      design_width<=0 || design_height<=0 || design_width>4096 || design_height>4096 ||
      width<=0 || height<=0 || width>512 || height>512)return NULL;
   np_segment_coverage *c=calloc(1,sizeof *c);if(!c)return NULL;
-  c->width=width;c->height=height;c->groups=count;
-  size_t pixels=(size_t)width*height;
+  c->width=c->plane_width=width;c->height=c->plane_height=height;c->groups=count;
+  for(size_t i=0;i<count;i++) {
+    int64_t right=((int64_t)rect[4*i]+rect[4*i+2])*width,bottom=((int64_t)rect[4*i+1]+rect[4*i+3])*height;
+    c->plane_width=(int)high(c->plane_width,low((right+design_width-1)/design_width,512));
+    c->plane_height=(int)high(c->plane_height,low((bottom+design_height-1)/design_height,512));
+  }
+  size_t pixels=(size_t)c->plane_width*c->plane_height;
   c->planes=calloc(pixels,count);
   if(!c->planes){free(c);return NULL;}
   /* Exact overlap area in units of 1/(width*height) of a design pixel. */
@@ -126,29 +132,31 @@ np_segment_coverage *np_segment_coverage_create_rects(
   for(size_t g=0;g<count;g++) {
     c->bits[g]=bits[g];
     int64_t rx=rect[4*g],ry=rect[4*g+1],rw=rect[4*g+2],rh=rect[4*g+3];
-    for(int y=0;y<height;y++)for(int x=0;x<width;x++) {
+    for(int y=0;y<c->plane_height;y++)for(int x=0;x<c->plane_width;x++) {
       int64_t left=(int64_t)x*design_width,right=(int64_t)(x+1)*design_width;
       int64_t top=(int64_t)y*design_height,bottom=(int64_t)(y+1)*design_height;
       int64_t ox=low(right,(rx+rw)*width)-high(left,rx*width);
       int64_t oy=low(bottom,(ry+rh)*height)-high(top,ry*height);
       if(ox<=0 || oy<=0)continue;
       uint64_t v=((uint64_t)ox*oy*255+area/2)/area;
-      c->planes[g*pixels+(size_t)y*width+x]=(uint8_t)(v>255?255:v);
+      c->planes[g*pixels+(size_t)y*c->plane_width+x]=(uint8_t)(v>255?255:v);
     }
   }
   return c;
 }
 void np_segment_coverage_free(np_segment_coverage *c){if(c){free(c->planes);free(c);}}
 size_t np_segment_coverage_bytes(const np_segment_coverage *c) {
-  return c?sizeof *c+(size_t)c->width*c->height*c->groups:0;
+  return c?sizeof *c+(size_t)c->plane_width*c->plane_height*c->groups:0;
 }
 void np_segment_coverage_mask(const np_segment_coverage *c,uint32_t active,uint8_t *out) {
   if(!c || !out)return;
   size_t pixels=(size_t)c->width*c->height;
   memset(out,0,pixels);
   for(size_t g=0;g<c->groups;g++)if(c->bits[g]&active) {
-    const uint8_t *plane=c->planes+g*pixels;
-    for(size_t p=0;p<pixels;p++) {unsigned value=out[p]+plane[p];out[p]=value>255?255:(uint8_t)value;}
+    const uint8_t *plane=c->planes+g*c->plane_width*c->plane_height;
+    for(size_t p=0;p<pixels;p++) {
+      unsigned value=out[p]+plane[p/c->width*c->plane_width+p%c->width];out[p]=value>255?255:(uint8_t)value;
+    }
   }
 }
 uint32_t np_segment_coverage_blend(uint32_t bg,uint32_t fg,uint8_t coverage) {
@@ -168,14 +176,15 @@ void np_segment_coverage_size(const np_segment_coverage *c, int *width, int *hei
 bool np_segment_coverage_bounds(const np_segment_coverage *c, uint32_t active, int box[4]) {
   if (!c)
     return false;
-  size_t count = (size_t)c->width * c->height;
+  size_t count = (size_t)c->plane_width * c->plane_height;
   box[0] = c->width, box[1] = c->height, box[2] = box[3] = 0;
   for (size_t g = 0; g < c->groups; g++) {
     if (!(c->bits[g] & active))
       continue;
     for (size_t p = 0; p < count; p++)
       if (c->planes[g * count + p] >= 128) {
-        int x = (int)(p % c->width), y = (int)(p / c->width);
+        int x = (int)(p % c->plane_width), y = (int)(p / c->plane_width);
+        if (x >= c->width || y >= c->height) continue;
         if (x < box[0]) box[0] = x;
         if (y < box[1]) box[1] = y;
         if (x >= box[2]) box[2] = x + 1;
@@ -189,16 +198,16 @@ void np_segment_coverage_draw(const np_segment_coverage *c,uint32_t active,
                              uint32_t *pixels,int width,int height,int64_t x,int64_t y,
                              uint32_t foreground) {
   if(!c || !pixels || width<=0 || height<=0)return;
-  if(x>=width || y>=height || x<=-(int64_t)c->width || y<=-(int64_t)c->height)return;
+  if(x>=width || y>=height || x<=-(int64_t)c->plane_width || y<=-(int64_t)c->plane_height)return;
   const uint8_t *planes[NP_COVERAGE_GROUPS];size_t n=0;
-  size_t count=(size_t)c->width*c->height;
+  size_t count=(size_t)c->plane_width*c->plane_height;
   for(size_t g=0;g<c->groups;g++)if(c->bits[g]&active)planes[n++]=c->planes+g*count;
   if(!n)return;
-  for(int cy=0;cy<c->height;cy++) {
+  for(int cy=0;cy<c->plane_height;cy++) {
     int64_t dy=(int64_t)y+cy;if(dy<0 || dy>=height)continue;
-    for(int cx=0;cx<c->width;cx++) {
+    for(int cx=0;cx<c->plane_width;cx++) {
       int64_t dx=(int64_t)x+cx;if(dx<0 || dx>=width)continue;
-      size_t p=(size_t)cy*c->width+cx;unsigned coverage=0;
+      size_t p=(size_t)cy*c->plane_width+cx;unsigned coverage=0;
       for(size_t i=0;i<n;i++)coverage+=planes[i][p];
       if(coverage) {
         uint32_t *dst=&pixels[(size_t)dy*width+(size_t)dx];

@@ -59,6 +59,16 @@ int main(void) {
   np_segment_coverage_mask(c,2,mask);assert(mask[0]==64 && mask[1]==64);
   np_segment_coverage_free(c);
   assert(!np_segment_coverage_create_alpha(atlas,2,2,2,2,2,1,bits,2));
+  /* A bar past the cell is drawn there, at its own size. The mask and the bounds keep to the cell. */
+  const int bars[]={0,0,1,1, 1,1,2,2};
+  int box[4];
+  uint32_t area[9]={0};
+  c=np_segment_coverage_create_rects(bars,bits,2,2,2,2,2);assert(c);
+  np_segment_coverage_mask(c,3,mask);assert(mask[0]==255 && mask[1]==0 && mask[2]==0 && mask[3]==255);
+  assert(np_segment_coverage_bounds(c,2,box) && box[0]==1 && box[1]==1 && box[2]==2 && box[3]==2);
+  np_segment_coverage_draw(c,2,area,3,3,0,0,0xffffffff);
+  assert(!area[0] && area[4]==0xffffffff && area[5]==0xffffffff && area[7]==0xffffffff && area[8]==0xffffffff && !area[2]);
+  np_segment_coverage_free(c);
 #ifdef NP_COVERAGE_ALLOC_FAILURE
   for(int i=0;i<2;i++) {
     fail_after=i;

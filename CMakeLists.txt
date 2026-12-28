@@ -3589,6 +3589,13 @@ endif()
 # come from the upstream release tags, not from this tree).
 add_executable(np-skin-load tests/skin_load.c)
 target_link_libraries(np-skin-load PRIVATE nonpareil_core)
+# Bars of a 0.78/0.79 skin are drawn at the size the skin gives.
+add_executable(np-skin-bars-test tests/skin_bars.c)
+target_link_libraries(np-skin-bars-test PRIVATE nonpareil_core)
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
+ add_test(NAME skin-bars COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_skin_bars.py"
+          $<TARGET_FILE:np-skin-bars-test> "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
+endif()
 # The shared KML parser accepts the Nonpareil 0.78/0.79 grammar.
 add_executable(np-kml-grammar-test tests/kml_grammar.c)
 target_link_libraries(np-kml-grammar-test PRIVATE nonpareil_core)

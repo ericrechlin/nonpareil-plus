@@ -136,8 +136,9 @@ static bool bitmap_display_build(np_app *a) {
     return a->segment_coverage != NULL;
   }
   if (!k->segment_image_fn && np_kml_drawn_segments(k)) {
-    /* 0.78/0.79 line/rect segments: bars on a grid as large as their extent. */
-    int rects[4 * KML_MAX_SEGMENT], dw = 1, dh = 1;
+    /* 0.78/0.79 line/rect segments: bars in pixels of the declared cell, as Nonpareil draws them.
+     * Magnify scales the cell and the bars with it. */
+    int rects[4 * KML_MAX_SEGMENT];
     size_t n = 0;
     for (int bit = 0; bit < KML_MAX_SEGMENT; bit++)
       if (k->segment[bit]) {
@@ -146,12 +147,10 @@ static bool bitmap_display_build(np_app *a) {
         rects[4 * n + 2] = sg->size.width; rects[4 * n + 3] = sg->size.height;
         if (sg->offset.x < 0 || sg->offset.y < 0 || sg->size.width < 0 || sg->size.height < 0)
           break;
-        if (sg->offset.x + sg->size.width > dw) dw = sg->offset.x + sg->size.width;
-        if (sg->offset.y + sg->size.height > dh) dh = sg->offset.y + sg->size.height;
         segment_bits[n++] = 1u << bit;
       }
     a->segment_coverage = n == segment_count ? np_segment_coverage_create_rects(
-        rects, segment_bits, n, dw, dh, k->digit_size.width, k->digit_size.height) : NULL;
+        rects, segment_bits, n, a->skin_digit[2], a->skin_digit[3], k->digit_size.width, k->digit_size.height) : NULL;
   } else
     a->segment_coverage = np_segment_coverage_create(a->segments, a->sw, a->sh,
         k->segment_image_offset.x, k->segment_image_offset.y,
