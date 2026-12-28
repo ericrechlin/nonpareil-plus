@@ -370,20 +370,26 @@ pre.small { font-size: 11px; color: var(--muted); }
 /* Narrow windows: the panel goes below the calculator, and only then does the
    page scroll. */
 @media (max-width: 719px) {
-  #workspace { overflow: auto; }
-  #workspace:has(#side-pane.collapsed) { overflow: hidden; }
-  main { flex-direction: column; }
-  #calc-pane { flex: none; height: 100%; }
-  #side-pane { flex-direction: column; }
-  .panel { width: 100% !important; border-left: 0; border-top: 1px solid var(--line); }
-  .panel-grip { display: none; }
-  .tab { flex: none; overflow: visible; }
+  :where(body:not(.on-top)) #workspace { overflow: auto; }
+  :where(body:not(.on-top)) #workspace:has(#side-pane.collapsed) { overflow: hidden; }
+  :where(body:not(.on-top)) main { flex-direction: column; }
+  :where(body:not(.on-top)) #calc-pane { flex: none; height: 100%; }
+  :where(body:not(.on-top)) #side-pane { flex-direction: column; }
+  :where(body:not(.on-top)) .panel { width: 100% !important; border-left: 0; border-top: 1px solid var(--line); }
+  :where(body:not(.on-top)) .panel-grip { display: none; }
+  :where(body:not(.on-top)) .tab { flex: none; overflow: visible; }
   /* Keep the keypad in reach while adjusting Settings. Other panels may
      still scroll below the calculator, as before. */
-  main:has(#tab-settings.active) #calc-pane { height: 45%; }
-  main:has(#tab-settings.active) #side-pane { height: 55%; }
-  [data-panel="settings"] { flex: none; max-height: 100%; }
-  #tab-settings { flex: auto; overflow: auto; }
+  :where(body:not(.on-top)) main:has(#tab-settings.active) #calc-pane { height: 45%; }
+  :where(body:not(.on-top)) main:has(#tab-settings.active) #side-pane { height: 55%; }
+  :where(body:not(.on-top)) [data-panel="settings"] { flex: none; max-height: 100%; }
+  :where(body:not(.on-top)) #tab-settings { flex: auto; overflow: auto; }
+  /* In the On top window a panel lies over the calculator and scrolls within itself. */
+  body.on-top main { position: relative; overflow: hidden; }
+  body.on-top #side-pane { position: absolute; z-index: 10; inset-block: 0; right: 0; width: 24rem; max-width: 95%;
+    box-shadow: 0 0 1rem #0006; }
+  body.on-top .panel { width: 100% !important; }
+  body.on-top .panel-grip { display: none; }
 }
 
 #module-ports { margin: 0 0 8px; }
@@ -692,6 +698,6 @@ body:has(#toolbar[hidden]) > #toasts { margin-inline: 2.5rem; }
   #stack-values { grid-template-rows: auto 1fr; }
 }
 @media (max-width: 719px) {
-  #tab-programs.active > #progmem-table, #tab-program-debugger .execution-list,
-  #tab-stack #storage-values { flex: none; height: auto; max-height: min(63vh, 46rem); }
+  :where(body:not(.on-top)) :is(#tab-programs.active > #progmem-table, #tab-program-debugger .execution-list,
+  #tab-stack #storage-values) { flex: none; height: auto; max-height: min(63vh, 46rem); }
 }

@@ -220,6 +220,7 @@ QUICK = [
     'test_web_module_refusal.py',
     'test_web_name.py',
     'test_web_nut_dialects.py',
+    'test_web_on_top_panels.py',
     'test_web_orientation_memory.py',
     'test_web_paper_export.py',
     'test_web_paper_text_audit.py',

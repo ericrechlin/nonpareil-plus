@@ -113,8 +113,8 @@ def on_top(browser, url):
     small.click('#appearance-button')
     small.wait_for_selector('#appearance-dialog:modal')
     small.close()
-    page.wait_for_selector('#tab-settings.active')
     page.wait_for_selector('#appearance-dialog:modal')
+    assert page.locator('#tab-settings').is_hidden()   # the tab had no panel open
     assert page.evaluate('first[0] === nonpareilTest.module() && first[1] === document.body')
     page.close()
 

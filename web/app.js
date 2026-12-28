@@ -5026,6 +5026,9 @@ document.body.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || surface.document.querySelector('dialog[open]')) return;
   if (!$('docs-menu').hidden) { docsMenuOpen(false); $('docs-button').focus(); }
   else if (!$('overlay-menu').hidden) { overlayMenuOpen(false); $('overlay-button').focus(); }
+  /* A panel over the calculator goes first. With the focus inside, it handles Escape itself. */
+  else if (panelsOver() && shownPanels().length && !$('side-pane').contains(/** @type {Node} */ (e.target)))
+    closePanel(shownPanels()[0]);
   else return;
   e.preventDefault();
   e.stopPropagation();
@@ -7286,7 +7289,10 @@ function panelApplies(name) {
   return !button.hidden && button.style.display !== 'none';
 }
 function shownPanels() { return openPanels.filter(panelApplies); }
-function panelsStacked() { return surface.matchMedia('(max-width: 719px)').matches; }
+function narrowWindow() { return surface.matchMedia('(max-width: 719px)').matches; }
+function panelsStacked() { return surface === window && narrowWindow(); }
+/* In a narrow On top window one panel at a time lies over the calculator, which keeps its size. */
+function panelsOver() { return surface !== window && narrowWindow(); }
 function remPixels() { return parseFloat(surface.getComputedStyle(surface.document.documentElement).fontSize); }
 /* The calculator keeps at least 360 px, and 30% of the window. */
 function panelRoom() { return surface.innerWidth - Math.max(360, 0.3 * surface.innerWidth); }
@@ -7330,6 +7336,7 @@ function layoutPanels() {
 }
 /* Lay the panels out, first closing the oldest ones the window has no room for; `keep` stays. */
 function syncPanels(keep) {
+  if (panelsOver()) openPanels = shownPanels().slice(-1);
   while (!panelsStacked()) {
     const shown = shownPanels();
     if (shown.length < 2 || shown.reduce((sum, name) => sum + panelWidth(name), 0) <= panelRoom()) break;
@@ -7340,6 +7347,7 @@ function syncPanels(keep) {
   layoutPanels();
 }
 function savePanels() {
+  if (surface !== window) return;   // the tab's own panels come back with the calculator
   writePreference(PANELS_PREFERENCE, JSON.stringify(openPanels));
   writePreference(PANEL_PREFERENCE, openPanels.length ? 'open' : 'closed');
   if (openPanels.length) writePreference(PANEL_TAB_PREFERENCE, openPanels[openPanels.length - 1]);
@@ -7365,7 +7373,7 @@ function refreshPanel(name) {
     refreshProgramCapacity();
 }
 function showPanel(name) {
-  if (!openPanels.includes(name)) openPanels.push(name);
+  if (!openPanels.includes(name) || panelsOver()) openPanels = [...openPanels.filter(other => other !== name), name];
   syncPanels(name);
   savePanels();
   refreshPanel(name);
@@ -11221,6 +11229,8 @@ function floatingSize() {
   return {width, height: Math.min(610, Math.round(width / ratio)) + ($('toolbar').hidden ? 6 : 86)};
 }
 
+/* The panels open in the tab. The On top window opens with the calculator alone. */
+let tabPanels = [];
 function moveView(next) {
   if (next === surface) return;
   const running = statusTimer !== 0;
@@ -11229,16 +11239,22 @@ function moveView(next) {
   paperFrameRequest = 0;
   shadowPending = false;
   for (const binding of viewBindings) binding.stop();
+  if (surface === window) { tabPanels = openPanels; openPanels = []; }
   surface = next;
+  if (surface === window) openPanels = tabPanels.filter(panelApplies);
+  surface.document.body.classList.toggle('on-top', surface !== window);
   releaseInputs();
   function layout() {
     if (surface !== next) return;
     syncPanels();
     applyZoom();
+    for (const name of shownPanels()) refreshPanel(name);
     repaintBackTab();
     schedulePaperDraw();
   }
   if (surface !== window) {
+    // Until the style sheet is there the page is several windows long. Only the calculator's own area ever scrolls.
+    surface.document.documentElement.style.overflow = 'hidden';
     const link = surface.document.createElement('link');
     link.rel = 'stylesheet';
     link.href = /** @type {HTMLLinkElement} */ (document.querySelector('link[rel="stylesheet"]')).href;
