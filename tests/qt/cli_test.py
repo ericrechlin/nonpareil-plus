@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The Qt front end's command line: a calculator by name, by alias, by .kml path; an unknown name; --help names the calculators.
 Usage: cli_test.py <nonpareil-plus> <calculators folder>"""
-import os, subprocess, sys, tempfile
+import locale, os, subprocess, sys, tempfile
 
 exe, faces = sys.argv[1], sys.argv[2]
 failures = 0
@@ -48,6 +48,26 @@ check("--console" in r.stdout and "--debug-pacs" in r.stdout, "--help does not l
 check("If the sound service starts later" in " ".join(r.stdout.split()), "--help omits how to recover sound")
 check("--keys" in r.stdout and "--show" in r.stdout and "--expect" in r.stdout, "--help does not list the headless flags")
 check("--program" in r.stdout and "--mod" in r.stdout, "--help does not list --program and --mod")
+# Qt takes over the user's locale, and the faces' numbers have a decimal point: a decimal comma must not lose calculators.
+def decimal_comma():
+    for name in ("de_DE.UTF-8", "fr_FR.UTF-8", "es_ES.UTF-8", "it_IT.UTF-8", "nl_NL.UTF-8", "pl_PL.UTF-8", "pt_BR.UTF-8", "sv_SE.UTF-8"):
+        try:
+            locale.setlocale(locale.LC_NUMERIC, name)
+            if locale.localeconv()["decimal_point"] == ",":
+                return name
+        except locale.Error:
+            pass
+        finally:
+            locale.setlocale(locale.LC_NUMERIC, "C")
+
+comma = decimal_comma()
+if comma:
+    for args in (["--help"], ["--help", "--keys", "1"]):   # with a window's QApplication, and without
+        listed = [subprocess.run([exe, "-f", faces, *args], env=dict(env, LC_ALL=name), capture_output=True, text=True, timeout=120).stdout
+                  for name in ("C.UTF-8", comma)]
+        check("41cx" in listed[0] and listed[0] == listed[1], "%s under %s does not list the same calculators" % (" ".join(args), comma))
+else:
+    print("SKIP: no locale with a decimal comma is installed")
 r = run("15c", "--keys", "2 ENTER 3 +", "--expect", "5.0000")
 check(r.returncode == 0 and "5.0000" in r.stdout, "headless 15c --expect: exit %d, %s %s" % (r.returncode, r.stdout.strip()[:80], r.stderr.strip()[:120]))
 raw = os.path.join(tempfile.mkdtemp(), "nptest.raw")
