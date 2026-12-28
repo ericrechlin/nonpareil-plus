@@ -34,7 +34,7 @@ MA 02111, USA.
 typedef void *gpointer;
 #endif
 
-#include <libxml/SAX.h>
+#include <libxml/parser.h>
 
 #include "util.h"
 #include "display.h"
