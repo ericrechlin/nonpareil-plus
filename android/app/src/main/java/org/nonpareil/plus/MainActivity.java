@@ -4759,11 +4759,7 @@ private void aboutDialog(){
   .setMessage("Nonpareil+ "+version+"\nUpstream emulator: Eric Smith and contributors\n"+
    "HP-75C: Emu75 by J-F Garnier\n"+
    "HP-41: parts adapted from V41 by Warren Furlow, Christoph Gießelink and contributors\n"+
-   "Wand constants from NIST (CODATA 2022, SP 811, DLMF). "+
-   "Standard Atomic Weights 2024 and Abridged Standard Atomic Weights 2024 © CIAAW 2024. "+
-   "Contains public sector information licensed under the Open Government Licence v3.0.\n"+
-   "Android frontend: Eric Rechlin\n"+
-   "Code from Nonpareil: GPL version 3. New code of Nonpareil+: GPL version 2 or later.")
+   "Android frontend: Eric Rechlin")
   .setNeutralButton("Licenses and credits",(d,i)->licenseList())
   .setPositiveButton("OK",null).show();
 }

@@ -6142,6 +6142,7 @@ int main(int argc, char **argv) {
         CHECK(menusAsked == 1, "a right-click on a control opened the menus");
       }
       CHECK(pw.aboutText().contains("Qt front end") && !pw.aboutText().contains("Win32"), "About names the wrong front end: %s", qPrintable(pw.aboutText()));
+      CHECK(!pw.aboutText().contains("CIAAW") && !pw.aboutText().contains("Open Government Licence") && !pw.aboutText().contains("New code of"), "About holds license notes: %s", qPrintable(pw.aboutText()));
       CHECK(pw.aboutText().contains("Eric Rechlin"), "About lacks the credit for Nonpareil+: %s", qPrintable(pw.aboutText()));
     }
     checkProportions(root, thirty5Path(count));

@@ -677,6 +677,7 @@ def check_views(page, model, output, size, dimension):
         assert detail.locator("pre").text_content() == source.read_bytes().decode("utf-8")
     simulator = page.locator("#notices details").filter(has_text="Simulator and renderer").locator("pre").text_content()
     assert "Copyright 2026 Nonpareil+ contributors." in simulator
+    assert "Code from Nonpareil: GPL version 3 only. New code of Nonpareil+: GPL version 2 or later." in simulator
     assert ("HP-41 program decoding" in simulator) == bool(spec.get("modules"))
     assert "Nut instruction mnemonics" not in simulator
     assert not re.search(r"Emu75|Blinky|ILPer", simulator)
@@ -685,7 +686,6 @@ def check_views(page, model, output, size, dimension):
     about = page.locator("#about")
     assert about.locator(":scope > p").all_text_contents() == [
         "Based on Nonpareil by Eric Smith and Nonpareil+ by Eric Rechlin.",
-        "Code from Nonpareil: GPL version 3. New code of Nonpareil+: GPL version 2 or later.",
         "This emulator is a single self-contained file. Save it to a .html file and use it anywhere, "
         "offline or online, and it will remember the calculator's state as long as you always access it from the same path."]
     capture(page, output, model, size, "about")

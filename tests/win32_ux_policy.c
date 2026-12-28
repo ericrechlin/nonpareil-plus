@@ -353,6 +353,27 @@ static void command_line(const char *root) {
 /* Every Known Calculators entry with a back shows a drawn label
    (back_diagram.h); since 0.16 none is a photograph, and the
    source provenance credits the drawings. */
+/* Source and license notes belong in CREDITS and LICENSES, not in Help > About. */
+static bool about_without_notes(const char *text) {
+  return !strstr(text, "CIAAW") && !strstr(text, "Open Government Licence") && !strstr(text, "Wand constants") &&
+         !strstr(text, "New code of Nonpareil+");
+}
+
+/* The same for the About texts that are written in a page or in Java: from START to END in FILE. */
+static void about_in_source(const char *file, const char *start, const char *end) {
+  char path[4096];
+  snprintf(path, sizeof path, "%s/%s", NP_SOURCE_DIR, file);
+  FILE *f = fopen(path, "rb"); CHECK(f);
+  CHECK(!fseek(f, 0, SEEK_END));
+  long size = ftell(f); CHECK(size > 0); rewind(f);
+  char *text = malloc((size_t)size + 1); CHECK(text);
+  CHECK(fread(text, 1, (size_t)size, f) == (size_t)size); fclose(f); text[size] = 0;
+  char *from = strstr(text, start); CHECK(from);
+  char *to = strstr(from, end); CHECK(to); *to = 0;
+  CHECK(strstr(from, "Eric Rechlin") && about_without_notes(from));
+  free(text);
+}
+
 static void back_faceplates(const char *root) {
   char path[4096], sources[16384] = "";
   snprintf(path, sizeof path, "%s/doc/native/back-labels-sources.txt", NP_SOURCE_DIR);
@@ -485,7 +506,10 @@ int main(int argc, char **argv) {
     /* The Windows About text contains the release and credits. */
     char win[1024];
     CHECK(np_about_windows(win, sizeof win) < sizeof win);
-    CHECK(strstr(win, "CIAAW 2024") && strstr(win, "Open Government Licence v3.0"));
+    CHECK(about_without_notes(win) && about_without_notes(about));
+    about_in_source("web/index.html", "<dialog id=\"about-dialog\"", "</dialog>");
+    about_in_source("lite/page.html", "<dialog id=\"about\"", "</dialog>");
+    about_in_source("android/app/src/main/java/org/nonpareil/plus/MainActivity.java", "void aboutDialog(){", ".show();");
     CHECK(strstr(win, NP_VERSION_NAME) == win + strlen("Nonpareil+ "));
     CHECK(strstr(win, "\n\nAn emulator for pre-Saturn HP calculators.  Microcode-level "
           "calculator simulator copyright 1995-2025 "
