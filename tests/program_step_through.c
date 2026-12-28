@@ -120,7 +120,7 @@ static void field_x(char out[80]) {
   free(all);
 }
 /* Stopped at a step, or at rest since the program ended. */
-static bool wait(stop *s) {
+static bool wait_stop(stop *s) {
   for (int i = 0, rest = 0; i < 4000 && sim_running(a->sim) && rest < 60; i++) {
     sim_advance(a->sim, 1000);
     rest = r->program_executing || sim_in_pse(a->sim) ? 0 : rest + 1;
@@ -145,7 +145,7 @@ static bool begin(stop *s) {
   breakpoints(true);
   if (!strncmp(model, "41", 2)) keys("xeq: TST");
   else np_program_debug_execute(a, SIM_PROGRAM_RUN, step(1));
-  if (!wait(s)) return false;
+  if (!wait_stop(s)) return false;
   s->cycle = 0;
   return true;
 }
@@ -154,7 +154,7 @@ static void collect(trace *t, sim_program_command command, bool every, int limit
   breakpoints(every);
   for (t->ended = false; t->n < STOPS && t->n < limit; t->n++) {
     np_program_debug_execute(a, command, step(1));
-    if (!wait(&t->s[t->n])) { t->ended = true; return; }
+    if (!wait_stop(&t->s[t->n])) { t->ended = true; return; }
     t->s[t->n].cycle -= start;
   }
 }
@@ -176,10 +176,10 @@ static void jump(const char *what, const trace *real, int from, int to, sim_prog
   uint64_t start = sim_get_cycle_count(a->sim);
   for (int i = 0; i < from; i++) {
     np_program_debug_execute(a, SIM_PROGRAM_RUN, step(1));
-    wait(&s);
+    wait_stop(&s);
   }
   breakpoints(false);
-  bool accepted = np_program_debug_execute(a, command, step(target)), halted = accepted && wait(&s);
+  bool accepted = np_program_debug_execute(a, command, step(target)), halted = accepted && wait_stop(&s);
   s.cycle -= start;
   if (to < 0) CHECK(accepted && !halted, "%s stopped at step %u, not at the end of the program", what, s.step);
   else CHECK(halted && same(&s, &real->s[to]), "%s from step %u: %s %u [%s], not %u [%s]", what, real->s[from].step,
@@ -220,7 +220,7 @@ static void examine(void) {
     for (int i = 0, next; i <= last && i + 1 < real.n; i = next) {
       stop s;
       np_program_debug_execute(a, SIM_PROGRAM_INTO, step(1));
-      CHECK(!wait(&s), "Into at rest: stopped as if it ran");
+      CHECK(!wait_stop(&s), "Into at rest: stopped as if it ran");
       next = i + 1;
       if (sst_calls() && real.s[i].step == (unsigned)at_call) {
         /* These models' SST carries out the whole subroutine. */
