@@ -1789,10 +1789,7 @@ bad:
         squeeze(shown);
         steady = strcmp(shown, last) ? 0 : steady + 1;
         snprintf(last, sizeof last, "%s", shown);
-        /* The HP-97 shows "Error ." (its decimal point lit) where books print
-           "Error" (the HP-67 shows "Error"). */
-        bool same = !strcmp(shown, expect) || (!strcmp(expect, "Error") && !strcmp(shown, "Error ."));
-        match = same && steady >= need;
+        match = !strcmp(shown, expect) && steady >= need;
         if (!match && !advance(&l, per_second / 10)) break;
       }
       r->checks++;

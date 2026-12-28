@@ -21,5 +21,4 @@ keys: E 1776 A                 => 3.09
 keys: B                        => 1956.
 keys: D D D                    => 1776.
 # (5) The illegal Chinese year 1.02 (parity 1 + 2 = 3) results in Error.
-# The book writes "Error"; the emulated HP-97 display shows "Error ." (decimal point lit); the book's value is kept, so this check FAILS on the 97 (reported in the book README).
 keys: E 1.02 B                 => Error

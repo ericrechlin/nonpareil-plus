@@ -50,7 +50,7 @@ provenance = json.loads((cards/'manual-slider-source/provenance.json').read_text
 assert hashlib.sha256((cards/'ME1-12-manual.mnemonics').read_bytes()).hexdigest() == provenance['manual_mnemonics_sha256']
 assert hashlib.sha256((cards/'ME1-12-manual.listing').read_bytes()).hexdigest() == provenance['manual_listing_sha256']
 assert sum(not line.startswith('#') for line in (cards/'ME1-12-manual.mnemonics').read_text().splitlines()) == provenance['instruction_count'] == 192
-assert (cards/'ME1-23A1.97.examples').read_text() == (cards/'ME1-23A1.examples').read_text().replace('expect Error\n', 'expect Error.\n')
+assert (cards/'ME1-23A1.97.examples').read_text() == (cards/'ME1-23A1.examples').read_text()
 print('Mechanical Engineering integrity:23 programs,48 exact archive +2 primary-manual ROM sides; PASS')
 
 binary, hp97 = sys.argv[1:]
@@ -86,7 +86,6 @@ with tempfile.TemporaryDirectory(prefix='np-me-multiside-') as directory:
             scenario.write_text(text.replace('card '+later, 'card '+replacement))
             for model in ('67','97'):
                 kml = str(Path(hp97).parent.parent/model/(model+'.kml'))
-                scenario.write_text(text.replace('card '+later, 'card '+replacement).replace('expect Error\n', 'expect Error.\n') if model == '97' else text.replace('card '+later, 'card '+replacement))
                 result = subprocess.run([binary, '--verify', kml,
                     str(cards/'manifest.xml'), ident+(','+ident+'-2' if (cards/(ident+'-2.xml')).exists() else ''), str(scenario)],
                     capture_output=True, text=True, timeout=60)

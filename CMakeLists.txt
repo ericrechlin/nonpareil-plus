@@ -3603,6 +3603,12 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
  add_test(NAME switch-positions COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_switch_positions.py"
           $<TARGET_FILE:np-switch-positions-test> "${CMAKE_SOURCE_DIR}/build/all-calculators")
 endif()
+# The HP-67 blinks its decimal point during -x-; pauses and errors look as before.
+add_executable(np-pause-point-test tests/pause_point.c)
+target_link_libraries(np-pause-point-test PRIVATE nonpareil_core)
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/67/67.kml")
+ add_test(NAME pause-point COMMAND np-pause-point-test "${CMAKE_SOURCE_DIR}/build/all-calculators")
+endif()
 # The shared KML parser accepts the Nonpareil 0.78/0.79 grammar.
 add_executable(np-kml-grammar-test tests/kml_grammar.c)
 target_link_libraries(np-kml-grammar-test PRIVATE nonpareil_core)

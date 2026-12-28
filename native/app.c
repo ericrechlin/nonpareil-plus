@@ -3447,7 +3447,7 @@ bool np_render(np_app *a) {
         advance = (d * k->digit_span + intervals / 2) / intervals;
       }
       /* The leftmost cell's g is the Voyagers' minus sign, a segment of its own. */
-      uint32_t lit = (uint32_t)a->display[d];
+      uint32_t lit = (uint32_t)a->display[d] & ~(uint32_t)SEGMENT_DARK_POINT;
       if (d == 0 && k->sign_segment && (lit & 1u << 6))
         lit = (lit & ~(1u << 6)) | 1u << (k->sign_segment - 1);
       int x = k->display_offset.x + k->digit_offset.x + advance, y = k->display_offset.y + k->digit_offset.y;
@@ -4185,7 +4185,10 @@ const char *np_display_text(np_app *a) {
     }
     segment_bitmap_t seg = a->display[d] & ~SEGMENT_ANN;
     char sep = 0;
-    if (colon && (seg & colon) == colon) {
+    if (seg & SEGMENT_DARK_POINT) {
+      sep = '.';
+      seg &= ~(segment_bitmap_t)SEGMENT_DARK_POINT;
+    } else if (colon && (seg & colon) == colon) {
       sep = ':';
       seg &= ~colon;
     } else if (comma && (seg & comma) == comma) {

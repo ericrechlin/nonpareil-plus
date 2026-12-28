@@ -88,3 +88,7 @@ typedef uint64_t segment_bitmap_t;
 #define SEGMENTS_COLON  ((1 << 14) | (1 << 16))
 
 #define SEGMENT_ANN (1 << 17)
+
+// The number has its decimal point at this digit, but it is dark at the
+// moment: the HP-67 blinks it. Nothing is drawn, the text keeps the point.
+#define SEGMENT_DARK_POINT (1 << 18)

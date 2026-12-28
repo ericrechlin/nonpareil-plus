@@ -21,8 +21,8 @@ Thirteen programs (table of contents, PDF page 4). Program 09 is on two cards, s
 | 09a | Complete Maya Calendar (card 1) | 43-52 (listing 49-50) | 224 | 67 | examples pp. 45-46: solutions (1), (2), (4), (6), and the card 1 tail of (3) |
 | 09b | Complete Maya Calendar (card 2) | 43-52 (listing 51-52) | 203 | 67 | example p. 45: the card 2 part of solution (3); C, D, E, e have no example |
 | 10 | Mohammedan (Islam) - Gregorian Calendar Conversion | 53-57 | 222 | 97 | example p. 54 (both problems and the 8 extra date pairs; registers keyed in place of the data card) |
-| 11 | Chinese Years To/From Gregorian Years | 58-62 | 95 | 97 | example p. 60, problems (1)-(5); FAILING on the 97 only: (5) shows "Error ." where the book prints "Error" |
-| 12 | Biorhythm - Biological Cycles | 63-67 | 224 | 67 | example p. 64; FAILING on the 97 only: the last R/S shows "Error ." where the book prints "Error" |
+| 11 | Chinese Years To/From Gregorian Years | 58-62 | 95 | 97 | example p. 60, problems (1)-(5) |
+| 12 | Biorhythm - Biological Cycles | 63-67 | 224 | 67 | example p. 64 |
 | 13 | New Moon and Full Moon Day of Month | 68-72 | 221 | 97 | example p. 69, problems (1)-(2) (registers keyed from p. 70 in place of the data card; 97 also checks the printed tape) |
 
 ## Notes
@@ -68,7 +68,6 @@ Thirteen programs (table of contents, PDF page 4). Program 09 is on two cards, s
     - Problem 3: 2002 (book: 2005).
     - Problem 5: 1928/1934/1945/1951/1956 (book: 1931/1936/1942/1953/1959).
   - The book's values are kept. Either the program has a real HP-67/97 bug (it came from an HP-65 program), or the emulator mishandles stack lift on a label step.
-- **11 and 12 FAILING on the 97.** The book prints "Error". The emulated HP-97 shows "Error ." with the decimal point lit; the HP-67 shows "Error" and passes. The book's value is kept.
 - **LOOK notes.** 09a, 09b and 12 are HP-67 handwritten forms, and their spellings don't match the ROM mnemonics: "h ST I", "STO (i)", "f DSZ", "f -x-", "↑", "h RC I", "f R←", "f H←". The codes are right, and each step has a comment.
 
 ## Label cards

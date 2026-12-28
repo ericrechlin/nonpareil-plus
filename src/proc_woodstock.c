@@ -1546,14 +1546,16 @@ static void woodstock_display_scan (sim_t *sim)
           // exponent sign digit only has G segment
 	  segs &= sim->display_char_gen ['-'];
 	}
-      // The 19C Error routine (19c29c.asm L2632-L2663) restores
-      // "Error" to A but leaves the PICK keyboard flush counter in B[1].
-      // Ignore that decimal bit only for the observed Error pattern.
-      bool pick_error_dot = sim->platform == PLATFORM_CLYDE &&
-        act_reg->display_scan_position == 1 && a == 15 && b == 15 &&
-        act_reg->a[13] == 14 && act_reg->a[12] == 10 && act_reg->a[11] == 10 &&
-        act_reg->a[10] == 12 && act_reg->a[9] == 10;
-      if ((b & 1) && !pick_error_dot)
+      // B = 15 lights nothing, not even the decimal point. The 67 swaps the
+      // point's B digit with 15 and back to blink it during -x- (67b1.asm,
+      // L12437 and S12633). The 97 and the 19C leave a count of 15 there
+      // while they show "Error". During the blink C holds the point's digit.
+      if (b == 15)
+	{
+	  if (act_reg->c [act_reg->display_scan_position] == 3)
+	    segs |= SEGMENT_DARK_POINT;
+	}
+      else if (b & 1)
 	segs |= sim->display_char_gen ['.'];
       if ((sim->platform == PLATFORM_CLYDE) &&
 	  (act_reg->display_digit_position == 14))

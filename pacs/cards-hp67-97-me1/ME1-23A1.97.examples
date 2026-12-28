@@ -30,7 +30,7 @@ key e
 expect 0.00
 recall I
 key A
-expect Error.
+expect Error
 key CLX
 expect -0.23
 card ME1-23A2.xml
@@ -38,7 +38,7 @@ key CLX
 expect -0.23
 recall I
 key A
-expect Error.
+expect Error
 key CLX
 expect -0.06
 card ME1-23A2-2.xml
