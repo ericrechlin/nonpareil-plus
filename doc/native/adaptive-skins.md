@@ -68,7 +68,7 @@ fills the screen in either orientation. Beyond very wide or very tall shapes
 leaves bars, rather than distorting.
 
 **Keeping the proportions on Windows, Linux and macOS.** A window keeps
-the face's natural proportions by default. Some window managers apply
+the face's natural proportions by default. On Linux and macOS it takes
 the final size when you release the mouse. To stretch the face freely,
 hold **Ctrl** while dragging or turn off **View → Keep Proportions**.
 With the setting off, holding Ctrl keeps the proportions for that drag.

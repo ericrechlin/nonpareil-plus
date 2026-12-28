@@ -211,7 +211,7 @@ QRect FaceWidget::faceRect() const {
   const double bw = designWidth_, bh = designHeight_;
   const double scale = std::min(double(width()) / bw, double(height()) / bh);
   const int w = std::max(1, int(std::lround(bw * scale))), h = std::max(1, int(std::lround(bh * scale)));
-  const int slack = sizing_ ? 3 : 1;   // the window manager that holds the proportions rounds its own way: no strip that comes and goes
+  const int slack = sizing_ ? 3 : 1;   // no strip of a pixel or two that comes and goes during a drag
   if (std::abs(w - width()) <= slack && std::abs(h - height()) <= slack) return rect();
   if (sizing_) return QRect(right_ ? width() - w : 0, bottom_ ? height() - h : 0, w, h);
   return QRect((width() - w) / 2, (height() - h) / 2, w, h);
