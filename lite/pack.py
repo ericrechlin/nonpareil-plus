@@ -261,7 +261,7 @@ def model_notices(model, files, definition, engine):
     elif model == "95c":
         attribution.append("The HP-95C ROM is a reconstruction based on HP-97 and HP-67 firmware.")
     elif base == "80":
-        attribution.append("Teenix's regular version." if model != base else "Based on US Patent 3,863,060.")
+        attribution.append("Based on US Patent 3,863,060.")
     elif model == "01":
         attribution.append("Production calculator firmware by Hewlett-Packard. "
                            "The production listing is documented in doc/native/hp01-sources.md.")
@@ -386,9 +386,6 @@ def model_assets(model, tools, scratch, reference, reference_models):
         build_ncd(firmware, ncd_dir, tools)
     ncd = (ncd_dir / f"{firmware}.ncd").read_bytes()
     kml = (source / f"{stem}.kml").read_text()
-    if firmware != base and "variant" not in spec:
-        # A firmware-only page uses the same face as the base model.
-        kml = kml.replace("global\n", f'global\n\trom "{firmware}.ncd"\n', 1)
     face_lines = re.findall(r'^[ \t]*face[ \t]+"([^"]+)"[ \t]*$', kml, re.MULTILINE)
     expected = f"{stem}.face"
     if not face_lines or face_lines[0] != expected:

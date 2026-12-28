@@ -29,7 +29,7 @@ MODELS = {
     "45": {"title": "HP-45", "family": "Classic"},
     "55": {"title": "HP-55", "family": "Classic", "programs": True, "continuous": False},
     "70": {"title": "HP-70", "family": "Classic"},
-    "80": {"title": "HP-80 (patent version)", "family": "Classic"},
+    "80": {"title": "HP-80", "family": "Classic"},
     "75c": {"title": "HP-75C", "family": "Portable computers", "hp75": True},
     "41c": {"title": "HP-41C", "family": "HP-41", "programs": True, "modules": True,
             "continuous": True},
@@ -70,6 +70,4 @@ def face_pages(ce_variants):
              for model, (title, firmware) in ce_variants.items()}
     # A page is one face: the HP-41CX's DM Style, on the same firmware, has its own.
     pages["41cxdm"] = MODELS["41cx"] | {"title": "HP-41CX DM Style", "base": "41cx", "variant": "dmstyle"}
-    # The same HP-80 face, with a second firmware and its own saved session.
-    pages["80regular"] = MODELS["80"] | {"title": "HP-80 (Teenix's regular version)", "base": "80", "firmware": "80-regular"}
     return pages

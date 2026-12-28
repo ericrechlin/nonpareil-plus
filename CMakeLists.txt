@@ -4009,6 +4009,7 @@ if(Python3_Interpreter_FOUND AND NOT CMAKE_CROSSCOMPILING AND NOT EMSCRIPTEN)
  add_test(NAME repo-policy COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_repo_policy.py")
  add_test(NAME apk-signer COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_apk_signer.py")
  # The privacy check reads the .deb and the AppImage, and the checksums name every release file.
+ add_test(NAME lite-pages COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_lite_pages.py")
  add_test(NAME release-tools COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_release_tools.py")
  set_tests_properties(apk-signer release-tools PROPERTIES SKIP_RETURN_CODE 77)
  add_test(NAME check-result COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_check_result.py")

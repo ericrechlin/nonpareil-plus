@@ -4,9 +4,6 @@ Open `index.html` from disk to choose a calculator or variant. Each linked
 file, such as `11c.html`, contains the calculator’s firmware and face.
 `15cce.html` runs 15.2 firmware, and `16cce.html` runs Extended Memory firmware.
 Both show the Collector’s Edition lettering.
-For the HP-80, `80.html` runs the patent version and opens saved calculators
-from 1.0. Use `80regular.html` for Teenix's regular version. Each page
-keeps its own calculator.
 The calculator, simulator and assets work offline. Use the mouse, touch,
 or your keyboard. Escape returns keyboard focus from the face to the header
 or its restore button. On the HP-75C, Escape is ATTN and Shift+Escape
