@@ -2325,11 +2325,21 @@ void MainWindow::findStill(const QRect &now) {
   keepBottom_ = was.isValid() && now.height() != was.height() && std::abs(now.bottom() - was.bottom()) < std::abs(now.top() - was.top());
 }
 
+// The window's place by the X server. Openbox sizes a growing window before it moves the frame, and Qt, which asks in between,
+// keeps the place of the mouse's step before until the button's release is handled: corrected from there, the edge that stands
+// still would jump by the last step of the drag, every time.
+QRect MainWindow::placeOf(const x11::Window &real) const {
+  const double scale = devicePixelRatioF();
+  const QPoint origin = screen()->geometry().topLeft();   // the same in both kinds of pixels
+  return QRect(origin + (QPointF(real.place - origin) / scale).toPoint(), (QSizeF(real.size) / scale).toSize());
+}
+
 // The size that keeps the proportions, set once the window stands still, from the edges that did not move.
 void MainWindow::correctSize(const QSize &to) {
   uncorrected_ = size();
   correctedFrom_ = realTries_ || realTimer_.isActive() ? resizedFrom_ : settled_;
   QRect place = realPlace();
+  if (x11::Window real; x11::read(this, &real)) place = placeOf(real);
   if (realTries_ <= 1) findStill(place);
   if (keepRight_) place.setLeft(place.right() + 1 - to.width());
   if (keepBottom_) place.setTop(place.bottom() + 1 - to.height());
@@ -2414,6 +2424,7 @@ void MainWindow::checkRealSize() {
   x11::Window real{};
   const auto done = [this, &real] {
     realTries_ = pointerWaits_ = 0;
+    if (!real.size.isEmpty() && !real.large) lastPlace_ = placeOf(real);   // the next drag starts here, whatever was told late
     if (std::exchange(pendingZoom_, false) && !largeSeen_ && !real.large && isVisible() &&
         !isMinimized() && !isMaximized() && !isFullScreen()) rememberSize();
     dragged_ = buttonSeen_ = false;

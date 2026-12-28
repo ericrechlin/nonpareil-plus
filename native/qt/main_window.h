@@ -32,6 +32,7 @@ class BackLabelWindow;
 class FaceWidget;
 class ProgramMemoryWindow;
 class StackWindow;
+namespace x11 { struct Window; }
 
 class MainWindow : public QMainWindow {
   Q_OBJECT
@@ -393,6 +394,7 @@ private:
   void followResize();     // the user resizes the window
   void correctSize(const QSize &to);
   void findStill(const QRect &now);
+  QRect placeOf(const x11::Window &real) const;
   QRect realPlace() const;
   QElapsedTimer lastResize_, asked_;   // since the last new size, and since the X server was last asked about it
   qint64 askTook_ = 0;

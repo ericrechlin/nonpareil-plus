@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Resizing the window of the Qt front end with a real mouse, under a real X server and window manager.
 Usage: x11_resize_test.py <nonpareil-plus> <calculators folder> [-r ROUNDS] [-w WINDOW-MANAGER -g "KEY BUTTON"]
-Needs Xvfb, dbus-daemon, a window manager (openbox unless named), libXtst, wmctrl, xwininfo and xprop; without them it is skipped (77)."""
+Needs Xvfb, dbus-daemon, a window manager (openbox unless named), a C compiler, libXtst, wmctrl, xwininfo and xprop; without them it is skipped (77)."""
 import argparse, concurrent.futures, ctypes, os, re, select, shutil, signal, subprocess, sys, tempfile, threading, time
 
 parser = argparse.ArgumentParser()
@@ -12,7 +12,7 @@ parser.add_argument("-w", "--wm", default="openbox")
 parser.add_argument("-g", "--grab", default="alt 3", help="the key and the mouse button that resize a window in this window manager")
 parser.add_argument("-k", "--keep", help="a folder for the logs")
 args = parser.parse_args()
-missing = [tool for tool in ("Xvfb", "dbus-daemon", args.wm.split()[0], "wmctrl", "xwininfo", "xprop") if not shutil.which(tool)]
+missing = [tool for tool in ("Xvfb", "dbus-daemon", args.wm.split()[0], "wmctrl", "xwininfo", "xprop", "cc") if not shutil.which(tool)]
 try:
     ctypes.CDLL("libXtst.so.6")
 except OSError:
@@ -25,6 +25,7 @@ KEY, BUTTON = args.grab.split()
 BORDER_BUTTON = 1
 QUIET = subprocess.DEVNULL
 abort = threading.Event()
+SLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "x11_slow_manager.c")
 INPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "x11_input.py")
 # name: where in the window the drag starts (parts of its size), and how far it goes
 DRAGS = {"corner a little": (.9, .9, 7, 5), "corner": (.9, .9, 120, 70), "right edge": (.95, .5, 90, 0),
@@ -50,7 +51,7 @@ def stop_group(process):
 
 class Desktop:
     """An X server with a window manager and the program in it."""
-    def __init__(self, model, keep=True, screen=SCREEN):
+    def __init__(self, model, keep=True, screen=SCREEN, slow=None):
         self.home = tempfile.mkdtemp(prefix="npq-x11-")
         conf = os.path.join(self.home, "config", "nonpareil-plus")
         os.makedirs(conf); os.makedirs(os.path.join(self.home, "run"), mode=0o700)
@@ -81,7 +82,7 @@ class Desktop:
             self.services.append(self.launch(["dbus-daemon", "--session", "--nofork", "--nopidfile",
                                               "--address=" + self.env["DBUS_SESSION_BUS_ADDRESS"]]))
             self.until(lambda: os.path.exists(bus), "the session bus")
-            self.manager = self.launch(args.wm.split())
+            self.manager = self.launch((["env", "LD_PRELOAD=" + slow] if slow else []) + args.wm.split())
             self.services.append(self.manager)
             self.until(lambda: "Name: " in self.sh("wmctrl -m"), "the window manager")
             self.start()
@@ -273,6 +274,39 @@ def edges(model, steps):
         d.stop()
 
 
+def held_up(model):
+    """Openbox held up inside a drag's last step and before the release: the corner across stands still, also over several drags."""
+    with tempfile.TemporaryDirectory(prefix="npq-slow-") as folder:
+        slow = os.path.join(folder, "slow.so")
+        subprocess.run(["cc", "-shared", "-fPIC", "-o", slow, SLOW, "-ldl"], check=True)
+        d = Desktop(model, slow=slow)
+        try:
+            wrong = []
+            d.sh("wmctrl -ir %s -e 0,300,300,-1,-1" % d.id); time.sleep(1)
+            for corner, far in (("top left", 100), ("bottom right", 20), ("top left", -100), ("top left", 100), ("bottom right", -100)):
+                left, top, width, height = before = d.place()
+                frame = [int(v) for v in re.findall(r"\d+", d.sh("xprop -id %s _NET_FRAME_EXTENTS" % d.id).split("=")[-1])]
+                out = -1 if corner == "top left" else 1
+                x, y = (left - frame[0], top - frame[2]) if out < 0 else (left + width + frame[1] - 1, top + height + frame[3] - 1)
+                d.send(f"move {x} {y}"); time.sleep(.2)
+                d.send(f"press {BORDER_BUTTON}"); time.sleep(.1)
+                for part in (.3, .7): d.send(f"move {round(x + out * far * part)} {round(y + out * far * part)}"); time.sleep(.1)
+                for name in ("slow-move", "slow-up"): open(os.path.join(d.home, name), "w").close()
+                d.send(f"move {x + out * far} {y + out * far}"); time.sleep(.5)
+                held = d.place()
+                d.send(f"release {BORDER_BUTTON}"); time.sleep(2)
+                after = d.place()
+                what = "%s corner pulled by %+d: %s, held %s, then %s" % (corner, far, before, held, after)
+                if [name for name in ("slow-move", "slow-up") if os.path.exists(os.path.join(d.home, name))]: wrong.append(what + ": Openbox was not held up")
+                if max(abs(held[2 + i] - before[2 + i] - far) for i in (0, 1)) > 3: wrong.append(what + ": the window does not follow the mouse")
+                if (after[2], after[3]) == (held[2], held[3]): wrong.append(what + ": it was not corrected")
+                still = [(p[0] + p[2], p[1] + p[3]) if out < 0 else (p[0], p[1]) for p in (before, after)]
+                if max(abs(a - b) for a, b in zip(*still)) > 1: wrong.append(what + ": the corner across moved from %d,%d to %d,%d" % (*still[0], *still[1]))
+            return "5 pulls", wrong
+        finally:
+            d.stop()
+
+
 def off_shape(w, h, face_w, face_h):   # how many pixels the size is away from the proportions, at the nearer side
     return min(abs(w * face_h / face_w - h), abs(h * face_w / face_h - w))
 
@@ -396,6 +430,7 @@ MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
 TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
          for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Ctrl, let go with the mouse", "Keep Proportions off")]
 TESTS += [("the border of %s in %d steps" % (model, steps), edges, (model, steps)) for model in ("15c", "41cx") for steps in (4, 40)]
+if args.wm == "openbox": TESTS += [("the border of %s, the window manager held up" % model, held_up, (model,)) for model in ("15c", "41cx")]
 TESTS.append(("tiled HP-41CX", tile, ()))
 TESTS += [("maximized right after a zoom, %s" % model, quick, (model,)) for model in ("15c", "41cx")]
 TESTS += [("large: %s, %s" % (model, case), large, (model, case)) for model in ("15c", "41cx")

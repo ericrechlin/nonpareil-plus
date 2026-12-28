@@ -50,19 +50,23 @@ bool read(const QWidget *window, Window *now) {
   // All questions first, then the answers: each wait for one delays the window manager's next size in a drag.
   const auto size = xcb_get_geometry(c, id);
   const auto pointer = xcb_query_pointer(c, id);
+  const auto place = xcb_translate_coordinates(c, id, xcb_setup_roots_iterator(xcb_get_setup(c)).data->root, 0, 0);
   const auto state = xcb_get_property(c, 0, id, atom[STATE], XCB_ATOM_ATOM, 0, 64);
   xcb_get_geometry_reply_t *s = xcb_get_geometry_reply(c, size, nullptr);
   xcb_query_pointer_reply_t *p = xcb_query_pointer_reply(c, pointer, nullptr);
+  xcb_translate_coordinates_reply_t *t = xcb_translate_coordinates_reply(c, place, nullptr);
   xcb_get_property_reply_t *r = xcb_get_property_reply(c, state, nullptr);
-  const bool ok = s && p;
+  const bool ok = s && p && t;
   if (ok) {
     now->size = QSize(s->width, s->height);
+    now->place = QPoint(t->dst_x, t->dst_y);
     now->pointerDown = p->mask & (XCB_BUTTON_MASK_1 | XCB_BUTTON_MASK_2 | XCB_BUTTON_MASK_3);
     now->ctrl = p->mask & XCB_MOD_MASK_CONTROL;
     now->large = maximizedOrFullScreen(r, atom);
   }
   std::free(s);
   std::free(p);
+  std::free(t);
   std::free(r);
   return ok;
 }
