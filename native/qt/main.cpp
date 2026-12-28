@@ -11,6 +11,7 @@
 #include <QSettings>
 #include <QSocketNotifier>
 #include <QTimer>
+#include <clocale>
 #include <cstdio>
 #include <cstring>
 #include <csignal>
@@ -75,6 +76,9 @@ int main(int argc, char **argv) {
 }
 
 static int start(QApplication *gui) {
+  // Qt has taken over the user's locale. The shared core reads its files' numbers with strtod, which expects a decimal comma in
+  // many locales and then refuses the faces: numbers keep the C locale's decimal point.
+  std::setlocale(LC_NUMERIC, "C");
   QApplication::setApplicationName("Nonpareil+");
   QApplication::setOrganizationName("nonpareil-plus");
 #ifdef Q_OS_LINUX
