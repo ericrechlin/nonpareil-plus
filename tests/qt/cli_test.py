@@ -66,6 +66,17 @@ if comma:
         listed = [subprocess.run([exe, "-f", faces, *args], env=dict(env, LC_ALL=name), capture_output=True, text=True, timeout=120).stdout
                   for name in ("C.UTF-8", comma)]
         check("41cx" in listed[0] and listed[0] == listed[1], "%s under %s does not list the same calculators" % (" ".join(args), comma))
+    before = dict(env)
+    for model in ("41cx", "12c"):   # the window: the face's numbers are read after Qt has started
+        pictures = []
+        for name in ("C.UTF-8", comma):
+            env["LC_ALL"] = name
+            r, png = shot(model)
+            check(r.returncode == 0 and len(png) > 5000, "%s window under %s: exit %d, %s" % (model, name, r.returncode, r.stderr.strip()[:200]))
+            pictures.append(png)
+        check(pictures[0] == pictures[1], "%s looks different under %s" % (model, comma))
+    env.clear()
+    env.update(before)
 else:
     print("SKIP: no locale with a decimal comma is installed")
 r = run("15c", "--keys", "2 ENTER 3 +", "--expect", "5.0000")
