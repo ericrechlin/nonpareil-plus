@@ -336,13 +336,13 @@ def check_bundle_qt(app, universal):
 def verify_dmg(output, name):
     """Mount the finished disk image where nothing else is and check the signature of the app in it."""
     with tempfile.TemporaryDirectory(prefix='np-dmg-mount-') as mount:
-        subprocess.run(['hdiutil', 'attach', '-readonly', '-nobrowse', '-mountpoint', mount, str(output)],
+        subprocess.run(['diskutil', 'image', 'attach', '--readOnly', '--nobrowse', '--mountPoint', mount, str(output)],
                        check=True, capture_output=True)
         try:
             subprocess.run(['codesign', '--verify', '--deep', '--strict', str(Path(mount) / name)], check=True)
         finally:
-            if subprocess.run(['hdiutil', 'detach', mount], capture_output=True).returncode:   # still in use
-                subprocess.run(['hdiutil', 'detach', '-force', mount], check=True, capture_output=True)
+            if subprocess.run(['diskutil', 'eject', mount], capture_output=True).returncode:   # still in use
+                subprocess.run(['diskutil', 'eject', 'force', mount], check=True, capture_output=True)
     print(f'package_macos: verified the signature of {name} in {Path(output).name}')
 
 
@@ -360,9 +360,9 @@ def write_dmg(app, output):
         # stamp_app ran after signing: what goes into the image must still pass.
         subprocess.run(['codesign', '--verify', '--deep', '--strict', str(copy)], check=True)
         os.symlink('/Applications', stage / 'Applications')
+        # Not hdiutil, which is deprecated and gives every link the time of this build.
         subprocess.run(
-            ['hdiutil', 'create', '-volname', APP_NAME, '-srcfolder', str(stage),
-             '-ov', '-format', 'UDZO', str(output)],
+            ['diskutil', 'image', 'create', 'from', '--format', 'UDZO', '--volumeName', APP_NAME, str(stage), str(output)],
             check=True, capture_output=True)
     try:
         verify_dmg(output, Path(app).name)

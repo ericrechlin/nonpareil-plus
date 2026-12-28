@@ -141,7 +141,8 @@ and the Qt tests, builds the DMG, then `gh release upload` of
 `dist/nonpareil-plus.dmg` onto the GitHub release tagged with `v` followed by the name in VERSION.
 A skipped or failed test stops that publish. The bundle is ad-hoc signed.
 `make dmg` mounts the finished image and runs `codesign --verify --deep --strict` on the
-app in it; if that fails, it deletes the image and stops.
+app in it; if that fails, it deletes the image and stops. It uses `diskutil image`, so the
+Mac that makes the DMG needs a macOS whose `diskutil` has `image create from`.
 Everyday `make` stays the Homebrew development build.
 
 ## The Linux packages

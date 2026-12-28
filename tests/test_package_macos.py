@@ -162,17 +162,17 @@ if sources:
             image, content = work / 'dist' / pm.DMG_NAME, work / f'image-{refused}'
 
             def fake_run(command, **kwargs):
-                commands.append(command[:4] if command[0] == 'codesign' else command[:2])
+                commands.append(command[:4] if command[0] == 'codesign' else command[:3])
                 if '--out' in command:
                     return fake_iconset(command)
-                if command[:2] == ['hdiutil', 'create']:
-                    pm.shutil.copytree(command[command.index('-srcfolder') + 1], content, symlinks=True)
+                if command[:3] == ['diskutil', 'image', 'create']:
+                    pm.shutil.copytree(command[-2], content, symlinks=True)
                     Path(command[-1]).write_bytes(b'image')
-                if command[:2] == ['hdiutil', 'attach']:
-                    check(command[-1] == str(image) and '-readonly' in command, f'the finished image is mounted: {command}')
-                    mounts.append(command[command.index('-mountpoint') + 1])
+                if command[:3] == ['diskutil', 'image', 'attach']:
+                    check(command[-1] == str(image) and '--readOnly' in command, f'the finished image is mounted: {command}')
+                    mounts.append(command[command.index('--mountPoint') + 1])
                     pm.shutil.copytree(content, mounts[-1], symlinks=True, dirs_exist_ok=True)
-                if command[:2] == ['hdiutil', 'detach']:
+                if command[:2] == ['diskutil', 'eject']:
                     mounts.remove(command[-1])
                 if '--strict' in command:
                     verified.append('image' if str(Path(command[-1]).parent) in mounts else 'copy')
@@ -192,7 +192,7 @@ if sources:
                 except subprocess.CalledProcessError:
                     check(refused, 'the verified app was refused')
             check(verified == (['copy'] if refused == 'copy' else ['copy', 'image']), f'{refused} refused: verified {verified}')
-            check((['hdiutil', 'create'] in commands) is (refused != 'copy'), f'the disk image and the signature: {commands}')
+            check((['diskutil', 'image', 'create'] in commands) is (refused != 'copy'), f'the disk image and the signature: {commands}')
             check(not mounts, f'{refused} refused: still mounted at {mounts}')
             check(image.exists() is (refused is None), f'{refused} refused: the disk image in dist')
 
@@ -277,7 +277,10 @@ if sys.platform == 'darwin':
               'bundle carries Nonpareil+.icns')
         written = plistlib.loads((app / 'Contents' / 'Info.plist').read_bytes())
         check(written['CFBundleShortVersionString'] == name, 'written plist carries VERSION')
+        link = Path('Contents/Resources/link')
+        (app / link).symlink_to('README.md')
         pm.sign_app(app)
+        os.utime(app / link, (1500000000, 1500000000), follow_symlinks=False)
         signed = subprocess.run(['codesign', '-dv', str(app)], capture_output=True, text=True)
         text = (signed.stdout or '') + (signed.stderr or '')
         check('Signature=adhoc' in text.replace(' ', '') or 'adhoc' in text.lower(),
@@ -285,7 +288,7 @@ if sys.platform == 'darwin':
         dmg = pm.write_dmg(app, work / pm.DMG_NAME)
         check(dmg.name == 'nonpareil-plus.dmg' and dmg.is_file(), 'DMG is written as nonpareil-plus.dmg')
         attach = subprocess.run(
-            ['hdiutil', 'attach', '-nobrowse', '-readonly', str(dmg)],
+            ['diskutil', 'image', 'attach', '--nobrowse', '--readOnly', str(dmg)],
             capture_output=True, text=True, check=True)
         mount = None
         for line in attach.stdout.splitlines():
@@ -296,9 +299,11 @@ if sys.platform == 'darwin':
             check(mount and (Path(mount) / 'Applications').is_symlink(), 'DMG holds the Applications link')
             check(mount and (Path(mount) / 'Nonpareil+.app' / 'Contents' / 'Resources' / 'Nonpareil+.icns').is_file(),
                   'DMG app carries Nonpareil+.icns')
+            check(mount and int((Path(mount) / 'Nonpareil+.app' / link).lstat().st_mtime) == 1500000000,
+                  'a link in the DMG keeps its time')
         finally:
             if mount:
-                subprocess.run(['hdiutil', 'detach', mount], capture_output=True)
+                subprocess.run(['diskutil', 'eject', mount], capture_output=True)
 else:
     print('SKIP package-macos bundle checks: not macOS')
 
