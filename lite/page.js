@@ -1016,7 +1016,7 @@ function sidebar(id, opened, focusId = id + "-close") {
       fit();
       if (focusId) $(focusId).focus();
       else if (event.detail) focusCalculator();
-      if (!away || id !== "programs" || !programHasDraft()) opened?.();
+      if (!away) opened?.();   // it was only put away and is as it was
     } finally {
       sidebarPending = false;
     }

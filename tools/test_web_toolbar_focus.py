@@ -4,7 +4,9 @@
 used from the keyboard keeps the focus."""
 import sys
 
-from web_test_support import Checks, arguments, chromium, display, firefox, open_model, served
+from web_test_support import Checks, arguments, chromium, display, firefox, open_model, served, web_ui
+
+web_ui.plain()
 
 ACTIVE = "() => { const at = document.activeElement; return at.id || at.dataset.tab || at.tagName; }"
 CLICKED = [('hide the toolbar', '#collapse-header'), ('show it', '#expand-header'), ('Theme', '#theme'),

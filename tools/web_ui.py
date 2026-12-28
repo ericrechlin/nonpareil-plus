@@ -159,3 +159,13 @@ def _wait_for(self, *args, **kwargs):
 
 _wait_for.__wrapped_original__ = _locator_wait_for
 Locator.wait_for = _wait_for
+
+
+def plain():
+    """For a test of the panels and buttons themselves: a click is one click again."""
+    for proxy in (Page, Locator):
+        for name, method in list(vars(proxy).items()):
+            while getattr(method, '__wrapped_original__', None):
+                method = method.__wrapped_original__
+            if method is not vars(proxy)[name]:
+                setattr(proxy, name, method)

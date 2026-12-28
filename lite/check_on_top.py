@@ -21,6 +21,7 @@ ASKED = "() => !!document.querySelector('dialog[open]')"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--file', type=Path, required=True)
+    parser.add_argument('--cards', type=Path, required=True, help='the page of a calculator with a card reader')
     args = parser.parse_args()
     failures = []
 
@@ -97,6 +98,24 @@ def main():
             check(sorted(page.evaluate(SHOWN)) == ['programs', 'stack'] and
                   page.locator('#program-text').input_value() != 'UNFINISHED', name,
                   'the tab has both again, the discarded edit is gone', page.evaluate(SHOWN))
+            page.context.close()
+
+            page = browser.new_context(viewport={'width': 1400, 'height': 900}).new_page()
+            page.add_init_script(OPENS)
+            page.goto(args.cards.resolve().as_uri())
+            wait_for(page, "document.body.dataset.ready === 'true'", 90)
+            page.click('#cards-link')
+            chosen = "() => cardList.selectedIndex"
+            wait_for(page, 'cardList.length > 3', 30)
+            page.evaluate("() => { cardList.selectedIndex = 3; cardList.dispatchEvent(new Event('change')); }")
+            small = on_top(page)
+            small.click('#cards-link')
+            small.wait_for_timeout(500)
+            check(small.evaluate(SHOWN) == ['cards'] and page.evaluate(chosen) == 3, name,
+                  'a card stays selected when its panel is opened there', page.evaluate(chosen))
+            back(page)
+            check(page.evaluate(SHOWN) == ['cards'] and page.evaluate(chosen) == 3, name, 'and in the tab',
+                  page.evaluate(chosen))
             browser.close()
     print('FAIL' if failures else 'PASS', 'on top')
     return bool(failures)

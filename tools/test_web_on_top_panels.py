@@ -7,12 +7,15 @@ import contextlib
 import copy
 import functools
 import http.server
+import re
 import sys
 import threading
 import time
 from pathlib import Path
 
-from web_test_support import BUILD, Checks, Printer, arguments, firefox, open_model, served
+from web_test_support import BUILD, Checks, Printer, arguments, firefox, open_model, served, web_ui
+
+web_ui.plain()
 
 SIZE = {'width': 370, 'height': 700}
 # Keeps the window it opens as window.small. A browser without the real one gets a popup in its place.
@@ -165,6 +168,88 @@ def printer(check, name, browser, base):
     page.context.close()
 
 
+def as_it_was(check, name, browser, base):
+    """Putting a panel away and bringing it back neither closes nor opens it."""
+    page = tab(browser, base, '41cv')
+    page.click('#tabs [data-tab=modules]')
+    page.select_option('#module-port', '1')
+    page.select_option('#module-select', 'WAND.MOD')
+    held = []
+    page.route(re.compile('wand[^/]*[.]mod', re.I), lambda route: held.append(route))
+    page.click('#module-load')
+    page.wait_for_timeout(500)
+    small = on_top(page)
+    check(f'{name}: a module is still on its way', len(held) == 1 and small.locator('[data-tab=wand]').is_hidden(), held)
+    for route in held:
+        route.continue_()
+    with contextlib.suppress(Exception):
+        small.wait_for_selector('#tabs [data-tab=wand]', timeout=8000)
+    check(f'{name}: it is plugged in', small.locator('#tabs [data-tab=wand]').is_visible())
+    back(page)
+    check(f'{name}: and the panel shows it', page.evaluate(SHOWN) == ['modules'] and
+          page.locator('.port-row[data-port="1"] .port-unplug').is_visible(), page.evaluate(SHOWN))
+
+    page.click('#tabs [data-tab=wand]')
+    groups = page.locator('#tab-wand details[open]')
+    page.locator('#tab-wand summary').first.click()
+    small = on_top(page)
+    back(page)
+    check(f'{name}: an open Wand section stays open', groups.count() == 1, groups.count())
+    small = on_top(page)
+    small.click('#tabs [data-tab=wand]')
+    check(f'{name}: also when the panel is opened there', small.locator('#tab-wand details[open]').count() == 1)
+    small.fill('#wand-entry', 'TYPED THERE')
+    back(page)
+    check(f'{name}: text typed there is in the tab', 'wand' in page.evaluate(SHOWN) and
+          page.input_value('#wand-entry') == 'TYPED THERE', page.evaluate(SHOWN))
+    small = on_top(page)
+    small.click('#tabs [data-tab=wand]')
+    check(f'{name}: and back there', small.input_value('#wand-entry') == 'TYPED THERE')
+    back(page)
+    page.context.close()
+
+    page = tab(browser, base, '97')
+    page.evaluate("document.querySelectorAll('.panel:not([hidden]) .panel-close').forEach(b => b.click())")
+    small = on_top(page)
+    small.click('#tabs [data-tab=cards]')
+    small.evaluate("document.querySelectorAll('#tab-cards details').forEach(d => { d.open = true; })")
+    small.fill('#card-title', 'MY OWN TITLE')
+    small.click('#tabs [data-tab=stack]')
+    check(f'{name}: another panel takes its place', small.evaluate(SHOWN) == ['stack'], small.evaluate(SHOWN))
+    back(page)
+    check(f'{name}: only the one with typed text stays open in the tab', page.evaluate(SHOWN) == ['cards'] and
+          page.input_value('#card-title') == 'MY OWN TITLE', page.evaluate(SHOWN))
+    page.click('[data-panel=cards] .panel-close')
+
+    chosen = "() => [...document.querySelectorAll('#progmem-rows tr')].findIndex(r => r.classList.contains('selected'))"
+    page.click('#tabs [data-tab=programs]')
+    page.locator('#progmem-rows tr').nth(4).click()
+    before = page.evaluate(chosen)
+    small = on_top(page)
+    small.click('#tabs [data-tab=programs]')
+    check(f'{name}: the listing keeps its step there', small.evaluate(chosen) == before == 4, small.evaluate(chosen))
+    back(page)
+    check(f'{name}: and in the tab', page.evaluate(chosen) == 4, page.evaluate(chosen))
+    page.context.close()
+
+    page = tab(browser, base, '15c')
+    saved = page.evaluate(SAVED)
+    small = on_top(page)
+    small.click('#tabs [data-tab=programs]')
+    small.click('#pm-edit-text')
+    small.fill('#pm-text', '01  07')
+    back(page)
+    check(f'{name}: a listing typed there is open in the tab, the saved layout stays', page.evaluate(SHOWN) == ['programs']
+          and page.locator('#pm-text').is_visible() and page.input_value('#pm-text') == '01  07'
+          and page.evaluate(SAVED) == saved, (page.evaluate(SHOWN), page.evaluate(SAVED)))
+    small = on_top(page)
+    small.click('#tabs [data-tab=programs]')
+    check(f'{name}: the listing is there again', small.locator('#pm-text').is_visible() and
+          small.input_value('#pm-text') == '01  07')
+    back(page)
+    page.context.close()
+
+
 def bigger(check, name, browser, base):
     page = tab(browser, base)
     page.select_option('#zoom', '2')
@@ -196,6 +281,7 @@ def bigger(check, name, browser, base):
     small.select_option('#zoom', 'fit')
     small.wait_for_timeout(400)
     fitted(check, f'{name}: back to Fit', small)
+    back(page)
     page.context.close()
 
 
@@ -243,6 +329,7 @@ def late(check, name, browser):
         check(f'{name}: and they fit the calculator when they come', len(asked) > 1 and face[0] >= 0 and face[1] >= 0 and
               face[0] + face[2] <= SIZE['width'] + 1 and face[1] + face[3] <= SIZE['height'] + 1, (face, asked))
         fitted(check, f'{name}: styles late', small)
+        back(page)
         page.context.close()
 
 
@@ -252,7 +339,7 @@ def main():
     with served(args.url) as base:
         for name, launch in (('chromium', visible_bars), ('firefox', firefox)):
             with launch() as browser:
-                for part in (from_tab, opened_there, printer, bigger):
+                for part in (from_tab, opened_there, printer, as_it_was, bigger):
                     part(check, name, browser, base)
                 late(check, name, browser)
     return check.finish()

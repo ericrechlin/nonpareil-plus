@@ -6248,6 +6248,7 @@ function configureModelPanels(replaced = false) {
   const isHp41 = !!cCall('has_module_ports');
   const hasWand = isHp41 && !!cCall('has_wand');
   panelButton('wand').hidden = !hasWand;
+  if (!hasWand && putAway.delete('wand')) refreshWand.close();
   if (!hasWand && openPanels.includes('wand')) {
     openPanels = openPanels.filter(name => name !== 'wand');
     savePanels();
@@ -6303,7 +6304,7 @@ function configureModelPanels(replaced = false) {
   programsTab.hidden = !frozenPanels.has('programs') && !cCall('progmem_supported') && !catalog;
   if (!frozenPanels.has('programs') && (replaced || !programHasEdits())) {
     programReset(catalog);
-    if (programsTab.classList.contains('active') && !programsTab.hidden) progmemReload();
+    if ((programsTab.classList.contains('active') || putAway.has('programs')) && !programsTab.hidden) progmemReload();
   }
   /* The Program Library also offers the HP-41 RAW programs (native/program_library.h). */
   $('program-library-panel').hidden = !cCall('program_library_supported');
@@ -7271,6 +7272,11 @@ const PANEL_REM = { stack: 20, 'nut-ram': 30, 'program-debugger': 30, programs: 
 const PANEL_MIN_REM = 16;
 /** @type {Map<string, HTMLElement>} */
 const panels = new Map();
+/* The tab's panels while the calculator is in the On top window, and those of them not opened there since. A panel only
+ * put away keeps what it shows and what it is doing, as if it were open. One opened in that window goes on in the tab
+ * when something typed into it is not used yet. */
+let tabPanels = [];
+const putAway = new Set(), openedOnTop = new Set();
 /* Only panels still open on the current calculator. */
 let openPanels = (() => {
   let names = null;
@@ -7316,11 +7322,15 @@ function panelHoldsEdit(name) {
     (name === 'stack' && stackHasEdits()) || (name === 'nut-ram' && nutRamEditing) ||
     registerDirtyFields().some(field => $('tab-' + name).contains(field.input));
 }
+function panelHoldsText(name) {
+  return panelHoldsEdit(name) || [...toolInputs].some(id => $('tab-' + name).contains($(id))) ||
+    (name === 'wand' && !!$('tab-wand').querySelector('input').value);
+}
 function layoutPanels() {
   const shown = shownPanels(), stacked = panelsStacked();
   for (const [name, panel] of panels) {
     const on = shown.includes(name), button = panelButton(name);
-    if (name === 'wand' && !on && !panel.hidden) refreshWand.close();
+    if (name === 'wand' && !on && !panel.hidden && !putAway.has(name)) refreshWand.close();
     panel.hidden = !on;
     /* A long open library must not separate Settings from the keypad.
      * Keep the saved order for when the panels go side by side again. */
@@ -7374,9 +7384,11 @@ function refreshPanel(name) {
 }
 function showPanel(name) {
   if (!openPanels.includes(name) || panelsOver()) openPanels = [...openPanels.filter(other => other !== name), name];
+  const kept = putAway.delete(name);
+  if (surface !== window) openedOnTop.add(name);
   syncPanels(name);
   savePanels();
-  refreshPanel(name);
+  if (!kept || name !== 'programs') refreshPanel(name);   // the listing keeps its place and message
   if (name === 'settings' && panelsStacked()) {
     $('tab-settings').scrollTop = 0;
     $('toolbar').scrollIntoView({block: 'start'});
@@ -7393,6 +7405,7 @@ function typeAfterClick(event) {
   return true;
 }
 function closePanel(name) {
+  openedOnTop.delete(name);
   openPanels = openPanels.filter(other => other !== name);
   syncPanels();
   /* The next tap can precede the resize observer. */
@@ -11229,8 +11242,6 @@ function floatingSize() {
   return {width, height: Math.min(610, Math.round(width / ratio)) + ($('toolbar').hidden ? 6 : 86)};
 }
 
-/* The panels open in the tab. The On top window opens with the calculator alone. */
-let tabPanels = [];
 function moveView(next) {
   if (next === surface) return;
   const running = statusTimer !== 0;
@@ -11239,16 +11250,26 @@ function moveView(next) {
   paperFrameRequest = 0;
   shadowPending = false;
   for (const binding of viewBindings) binding.stop();
-  if (surface === window) { tabPanels = openPanels; openPanels = []; }
+  if (surface === window) {   // On top opens with the calculator alone
+    tabPanels = openPanels;
+    openPanels = [];
+    for (const name of tabPanels) putAway.add(name);
+  }
   surface = next;
-  if (surface === window) openPanels = tabPanels.filter(panelApplies);
+  if (surface === window) {
+    openPanels = [...tabPanels, ...[...openedOnTop].filter(name => !tabPanels.includes(name) && panelHoldsText(name))]
+      .filter(panelApplies);
+    for (const name of openPanels) if (openedOnTop.has(name)) putAway.add(name);   // it stays open, now in the tab
+    openedOnTop.clear();
+  }
   surface.document.body.classList.toggle('on-top', surface !== window);
   releaseInputs();
   function layout() {
     if (surface !== next) return;
     syncPanels();
     applyZoom();
-    for (const name of shownPanels()) refreshPanel(name);
+    for (const name of shownPanels()) if (name !== 'programs' || !putAway.has(name)) refreshPanel(name);
+    if (surface === window) putAway.clear();
     repaintBackTab();
     schedulePaperDraw();
   }
