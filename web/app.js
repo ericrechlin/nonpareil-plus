@@ -7378,6 +7378,12 @@ function showPanel(name) {
   if (panelsStacked()) surface.requestAnimationFrame(() => surface.requestAnimationFrame(() =>
     panels.get(name).scrollIntoView({ block: 'nearest' })));
 }
+/* After a click or tap on a toolbar button what is typed goes to the calculator. From the keyboard (detail 0) the focus stays. */
+function typeAfterClick(event) {
+  if (!event.detail) return false;
+  faceCanvas.focus({preventScroll: true});
+  return true;
+}
 function closePanel(name) {
   openPanels = openPanels.filter(other => other !== name);
   syncPanels();
@@ -8281,7 +8287,7 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.qu
     /* a page script's click never opens the first panel */
     if (!event.isTrusted && !openPanels.length) return;
     showPanel(name);
-    if (name === 'settings' && !event.detail) $('speed-range').focus();
+    if (!typeAfterClick(event) && name === 'settings') $('speed-range').focus();
   });
 }
 onResize(() => syncPanels());
@@ -10697,7 +10703,10 @@ $('keymap-labels').onchange = () => {
   showKeymapLabels();
   syncKeymapLabelsControl();
 };
-$('rotate-button').onclick = () => { rotateTo(otherOrientation()).finally(syncRotateControl); };
+$('rotate-button').onclick = event => {
+  typeAfterClick(event);
+  rotateTo(otherOrientation()).finally(syncRotateControl);
+};
 $('magnify-display').onchange = () => {
   if (!currentModel || !cCall('has_magnify')) return syncMagnifyControl();
   const orientation = shownOrientation();
@@ -11165,7 +11174,7 @@ $('theme').onclick = event => {
   themeChoice = THEMES[(THEMES.indexOf(themeChoice) + 1) % THEMES.length];
   writePreference(THEME_PREFERENCE, themeChoice);
   applyTheme(themeChoice);
-  if (event.detail) faceCanvas.focus({preventScroll: true});
+  typeAfterClick(event);
 };
 
 /* The top bar folds away; a small triangle brings it back. */
@@ -11177,10 +11186,10 @@ function setHeaderCollapsed(collapsed) {
 }
 setHeaderCollapsed(readPreference(HEADER_PREFERENCE) === '1');
 for (const [id, collapsed] of /** @type {[string, boolean][]} */ ([['collapse-header', true], ['expand-header', false]]))
-  $(id).onclick = () => {
+  $(id).onclick = event => {
     writePreference(HEADER_PREFERENCE, collapsed ? '1' : '0');
     setHeaderCollapsed(collapsed);
-    $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
+    if (!typeAfterClick(event)) $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
   };
 
 /* Restore the saved layout. The first open checks which panels apply. */

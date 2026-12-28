@@ -844,16 +844,17 @@ $("speed").addEventListener("input", event => {
   changed();
 });
 
-function collapseHeader(collapsed) {
+function collapseHeader(collapsed, event) {
   if (!ready) return;
   preferences.collapsed = collapsed;
   applyPreferences();
   fit();
-  (collapsed ? expandHeader : $("collapse-header")).focus({preventScroll: true});
+  if (event.detail) focusCalculator();   // a click or tap; from the keyboard the focus stays on the triangle
+  else (collapsed ? expandHeader : $("collapse-header")).focus({preventScroll: true});
   changed();
 }
-$("collapse-header").addEventListener("click", () => collapseHeader(true));
-expandHeader.addEventListener("click", () => collapseHeader(false));
+$("collapse-header").addEventListener("click", event => collapseHeader(true, event));
+expandHeader.addEventListener("click", event => collapseHeader(false, event));
 
 keyboard.addEventListener("click", event => {
   if (!ready) return;
