@@ -9,7 +9,8 @@ const keyboard = document.querySelector("#keyboard");
 const theme = $("theme");
 let singleSidebar, overlaySidebar;
 const sidebars = $("sidebars");
-const openSidebars = [];
+const openSidebars = [], sidebarOpened = new Map();
+let tabSidebars = [];   // open in the tab while the calculator is in the On top window
 let sidebarPending = false;
 const settings = $("settings"), programs = $("programs"), about = $("about"), stack = $("stack");
 const is41 = Boolean(payload.modules);
@@ -606,6 +607,11 @@ document.body.addEventListener("keydown", event => {
       event.target.isContentEditable || event.target.closest?.("button, input, a, select, textarea, aside") ||
       (!hp75 && (event.ctrlKey || event.altKey) && !event.getModifierState("AltGraph"))) return;
   if (event.key === "Tab" && surface.document.activeElement !== canvas) return;
+  if (event.key === "Escape" && surface !== window && overlaySidebar.matches && openSidebars.length) {
+    $(openSidebars.at(-1) + "-link").click();   // closes the panel over the calculator
+    event.preventDefault();
+    return;
+  }
   if (event.key === "Escape" && (!hp75 || event.shiftKey) && surface.document.activeElement === canvas) {
     (preferences.collapsed ? expandHeader : $(hp75 ? "hp75-link" : "stack-link")).focus();
     event.preventDefault();
@@ -946,6 +952,7 @@ function link(id, action) {
 function setSidebar(id, open) {
   const panel = $(id);
   panel.hidden = !open;
+  panel.removeAttribute("data-away");
   $(id + "-link").setAttribute("aria-expanded", String(open));
   if (open) {
     openSidebars.push(id);
@@ -953,6 +960,28 @@ function setSidebar(id, open) {
   } else {
     openSidebars.splice(openSidebars.indexOf(id), 1);
   }
+}
+
+/* The On top window opens with the calculator alone. What is open in the tab is put away as it is, edits included, and
+   comes back with the calculator. */
+function moveSidebars() {
+  if (surface !== window) {
+    tabSidebars = openSidebars.splice(0);
+    for (const id of tabSidebars) {
+      $(id).setAttribute("data-away", "");
+      $(id + "-link").setAttribute("aria-expanded", "false");
+    }
+    return;
+  }
+  for (const id of [...openSidebars])
+    if (!tabSidebars.includes(id) && !(id === "programs" && programHasDraft())) setSidebar(id, false);
+  for (const id of tabSidebars) {
+    if (openSidebars.includes(id)) continue;
+    const closed = $(id).hidden;
+    setSidebar(id, true);
+    if (closed) sidebarOpened.get(id)?.();
+  }
+  if (openSidebars.length > 2) setSidebar(openSidebars.find(id => id !== "programs"), false);
 }
 
 function closeSidebar(id, focus = true) {
@@ -964,6 +993,7 @@ function closeSidebar(id, focus = true) {
 
 function sidebar(id, opened, focusId = id + "-close") {
   const panel = $(id);
+  sidebarOpened.set(id, opened);
   async function close() {
     if (sidebarPending || panel.hidden) return;
     sidebarPending = true;
@@ -974,7 +1004,8 @@ function sidebar(id, opened, focusId = id + "-close") {
     }
   }
   link(id, async event => {
-    if (!panel.hidden) return close();
+    const away = panel.hasAttribute("data-away");
+    if (!panel.hidden && !away) return close();
     if (sidebarPending) return;
     sidebarPending = true;
     try {
@@ -985,7 +1016,7 @@ function sidebar(id, opened, focusId = id + "-close") {
       fit();
       if (focusId) $(focusId).focus();
       else if (event.detail) focusCalculator();
-      opened?.();
+      if (!away || id !== "programs" || !programHasDraft()) opened?.();
     } finally {
       sidebarPending = false;
     }
@@ -1326,6 +1357,7 @@ function moveView(next) {
   singleSidebar.removeEventListener("change", reduceSidebars);
   if (hp75) surface.clearInterval(mediaTimer);
   surface = next;
+  moveSidebars();
   if (!pageClosing && !savedForClose) checkpoint();
   bindView();
   if (!surface.document.querySelector("dialog[open]")) focusCalculator();
