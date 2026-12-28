@@ -1690,18 +1690,76 @@ static void recent_open(HWND w,const char *entry) {
 }
 
 /* Dialect preference lives in Settings; architecture fallback is shared-core policy. */
-/* File takes the list once. The submenu and its commands use the same names. */
+/* The menu is on the screen now. Its entries must stay then: the window keeps its size and what it shows, and a
+   click on a line would mean whatever entry had taken its place. */
+typedef struct { HMENU menu;HWND window; } shown_menu;
+static BOOL CALLBACK shown_menu_window(HWND window,LPARAM lp) {
+  shown_menu *m=(shown_menu *)lp;
+  if(!IsWindowVisible(window)||GetClassLong(window,GCW_ATOM)!=0x8000 /* the class of menus */||
+     (HMENU)SendMessageA(window,0x01E1 /* MN_GETHMENU */,0,0)!=m->menu)return TRUE;
+  m->window=window;return FALSE;
+}
+static bool menu_is_open(HMENU menu) {
+  shown_menu m={menu,NULL};
+  EnumThreadWindows(GetCurrentThreadId(),shown_menu_window,(LPARAM)&m);
+  return m.window!=NULL;
+}
+/* The firmware of a calculator is looked for on a thread of its own, as soon as the calculator is open, when it
+   gets another skin or firmware, when the window becomes active and when File opens: opening a menu reads no
+   file. File and its submenu show the list there is; what the thread finds meanwhile completes them
+   (FIRMWARE_READY), a submenu that is open once it is closed. The submenu and its commands use the same names. */
+#define FIRMWARE_READY (WM_APP+44)
 static int firmware_choices;
+static bool firmware_wanted;        /* look again: files may have changed */
+static bool firmware_kept;          /* found while the submenu was open */
+static HANDLE firmware_thread;
+static np_firmware_search *firmware_search;
+static HWND firmware_notify;
+static DWORD WINAPI firmware_worker(LPVOID unused) {
+  (void)unused;
+  np_firmware_search_run(firmware_search);
+  PostMessage(firmware_notify,FIRMWARE_READY,0,0);
+  return 0;
+}
+/* From the window's timer. The thread has a copy of what it needs, so the calculator may close or change meanwhile. */
+static void firmware_look(HWND w) {
+  bool current;
+  if(!app||firmware_thread)return;
+  np_firmware_listed(app,&current);
+  if(current&&!firmware_wanted)return;
+  firmware_wanted=false;
+  firmware_search=np_firmware_search_new(app);
+  if(!firmware_search)return;
+  firmware_notify=w;
+  firmware_thread=CreateThread(NULL,0,firmware_worker,NULL,0,NULL);
+  if(!firmware_thread){np_firmware_search_run(firmware_search);PostMessage(w,FIRMWARE_READY,0,0);}   /* no thread: here */
+}
+/* Before the first list, Firmware is there for a model with built-in choices. */
+static void firmware_item(HWND w) {
+  int listed=np_firmware_listed(app,NULL);
+  firmware_choices=listed>0?listed:0;
+  if(firmware_choices==1 && !strcmp(np_firmware_current(app),np_firmware_name(app,0)))
+    firmware_choices=0;
+  bool enabled=firmware_choices || (listed<0 && np_firmware_has_family(app)) || (app && np_lp_present(app->sim));
+  HMENU top=np_main_menu(w);
+  for(int m=0;top&&m<GetMenuItemCount(top);m++) {
+    HMENU parent=GetSubMenu(top,m);
+    for(int i=0;parent&&i<GetMenuItemCount(parent);i++)
+      if(GetSubMenu(parent,i)==firmware_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(enabled?MF_ENABLED:MF_GRAYED));
+  }
+}
 static void firmware_refresh(void) {
   while(GetMenuItemCount(firmware_menu)>0)DeleteMenu(firmware_menu,0,MF_BYPOSITION);
   if(!app)return;
+  if(np_firmware_listed(app,NULL)<0 && np_firmware_has_family(app))
+    AppendMenuA(firmware_menu,MF_STRING|MF_GRAYED,0,"Looking for firmware...");
   const char *now=np_firmware_current(app);
   for(int i=0;i<firmware_choices;i++)
     AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_ITEM,np_firmware_label(app,i));
   /* Panamatik's calculators can be kept from sleeping; one
      setting for all of them, offered while one runs. */
   if(np_lp_present(app->sim)) {
-    if(firmware_choices)AppendMenuA(firmware_menu,MF_SEPARATOR,0,NULL);
+    if(GetMenuItemCount(firmware_menu))AppendMenuA(firmware_menu,MF_SEPARATOR,0,NULL);
     AppendMenuA(firmware_menu,MF_STRING|(np_lp_keep_awake()?MF_CHECKED:0),LP_NO_SLEEP,"Disable Sleep Mode");
     /* The default face shows the keys of the calculator picked on the firmware's menu. */
     AppendMenuA(firmware_menu,MF_STRING|(np_lp_guise()?MF_CHECKED:0),LP_GUISE,"Show Panamatik Calculator's Keys");
@@ -1815,6 +1873,18 @@ static void firmware_apply(HWND w,const char *name,bool confirm) {
   debug_refresh();
   if(IsWindow(breakpoint_window))breakpoint_refresh(breakpoint_window);
   InvalidateRect(w,NULL,FALSE);
+}
+/* The thread is done. A click already made in the submenu goes first: it means the names shown until now. */
+static void firmware_ready(HWND w) {
+  MSG click;
+  if(!firmware_search)return;
+  firmware_kept=menu_is_open(firmware_menu);
+  if(firmware_kept)return;   /* WM_UNINITMENUPOPUP comes back to it */
+  if(PeekMessage(&click,w,WM_MENUCOMMAND,WM_MENUCOMMAND,PM_NOREMOVE)){PostMessage(w,FIRMWARE_READY,0,0);return;}
+  if(firmware_thread){WaitForSingleObject(firmware_thread,INFINITE);CloseHandle(firmware_thread);firmware_thread=NULL;}
+  bool other=np_firmware_search_use(app,firmware_search)==NP_FIRMWARE_NEW;
+  np_firmware_search_free(firmware_search);firmware_search=NULL;
+  if(other){firmware_item(w);firmware_refresh();}
 }
 static void firmware_choose(HWND w,int i) {
   const char *entry=app?np_firmware_name(app,i):NULL;
@@ -3156,10 +3226,22 @@ static void press_time(UINT msg) {
 }
 static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   press_time(msg);
-  /* What opens a calculator or lists the catalog needs the startup read of it to be done. */
-  if(known_thread&&(msg==WM_COMMAND||msg==WM_COPYDATA||msg==WM_DROPFILES||msg==WM_INITMENUPOPUP))known_join();
+  /* What opens a calculator needs the startup read of the catalog to be done. Of the menus, only
+     Choose Calculator itself waits for it, for two seconds at most (known_menu_open). */
+  if(known_thread&&(msg==WM_COMMAND||msg==WM_COPYDATA||msg==WM_DROPFILES))known_join();
   switch (msg) {
-  case KNOWN_READY:known_refresh();rebuild_recent_menu(w);return 0;
+  case KNOWN_READY:
+    if(menu_is_open(known_menu))known_join();   /* listed when it is closed */
+    else known_refresh();
+    rebuild_recent_menu(w);return 0;
+  case WM_UNINITMENUPOPUP:
+    if((HMENU)wp==known_menu&&!known_thread&&known_listed!=known_menu)known_refresh();
+    if((HMENU)wp==firmware_menu&&firmware_kept)PostMessage(w,FIRMWARE_READY,0,0);
+    break;
+  case FIRMWARE_READY:firmware_ready(w);return 0;
+  case WM_ACTIVATEAPP:
+    if(wp)firmware_wanted=true;   /* files may have been put beside a calculator meanwhile */
+    break;
   case WM_SETTINGCHANGE:
     /* The main class is ANSI. User32 translates the broadcast string. */
     if (wp == SPI_SETHIGHCONTRAST || !lp || !lstrcmpiA((LPCSTR)lp, "ImmersiveColorSet"))
@@ -3292,7 +3374,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       EnableMenuItem((HMENU)wp,CARD_LABEL,MF_BYCOMMAND|(np_card_band(app) ? MF_ENABLED : MF_GRAYED));
       EnableMenuItem((HMENU)wp,CARD_SAVE,MF_BYCOMMAND|(card_returned() ? MF_ENABLED : MF_GRAYED));
     }
-    if((HMENU)wp==known_menu)known_refresh();
+    if((HMENU)wp==known_menu)known_menu_open();
     if((HMENU)wp==docs_menu)docs_menu_refresh();
     if((HMENU)wp==help_menu) {
       np_doc_link first[1];
@@ -3326,13 +3408,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         HMENU parent=GetSubMenu(top,m);
         for(int i=0;parent&&i<GetMenuItemCount(parent);i++) {
           HMENU sub=GetSubMenu(parent,i);
-          if(sub==firmware_menu && parent==(HMENU)wp) {
-            firmware_choices=app?np_firmware_count(app):0;
-            if(firmware_choices==1 && !strcmp(np_firmware_current(app),np_firmware_name(app,0)))
-              firmware_choices=0;
-            bool enabled=firmware_choices || (app && np_lp_present(app->sim));
-            EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(enabled?MF_ENABLED:MF_GRAYED));
-          }
+          if(sub==firmware_menu && parent==(HMENU)wp) {firmware_wanted=true;firmware_item(w);}
           if(sub==variant_menu)EnableMenuItem(parent,(UINT)i,MF_BYPOSITION|(variants>0?MF_ENABLED:MF_GRAYED));
         }
       }
@@ -3375,6 +3451,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     ULONGLONG now = GetTickCount64();
     autosave_timer(w,now);
     keeper_timer(now);
+    firmware_look(w);
     paper_keep_timer(w,now);
     now=GetTickCount64();
     if (app) {

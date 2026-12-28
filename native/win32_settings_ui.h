@@ -1238,7 +1238,8 @@ static void known_read_catalog(void) {
 /* Startup (the hourglass of a start was this read, a second or two on a tree with every face): the
    catalog is read on a thread of its own while the window shows and takes input, and its end is
    posted to the window (KNOWN_READY), which then lists it. Whatever needs the catalog first
-   (a menu, a command, a file to open) waits for the thread in known_join. */
+   (a command, a file to open) waits for the thread in known_join. A menu does not, except
+   Choose Calculator itself (known_menu_open). */
 #define KNOWN_READY (WM_APP+43)
 static HANDLE known_thread;
 static HWND known_notify;
@@ -1327,6 +1328,18 @@ static void known_refresh(void) {
   }
   if(!known_calculators.count)AppendMenuA(known_menu,MF_STRING|MF_GRAYED,0,"No prepared calculators found");
   if(known_calculators.overflow)AppendMenuA(known_menu,MF_STRING|MF_GRAYED,0,"Catalog exceeds 256 calculators; use Open...");
+}
+/* Choose Calculator opens. No file is read unless something changed under the calculators' folder since the
+   catalog was listed. A window on the screen would not grow with its menu, so the submenu waits for the catalog
+   before it is shown, for two seconds at most: from a very cold disk it says so, and lists it the next time. */
+static void known_menu_open(void) {
+  if(known_thread&&WaitForSingleObject(known_thread,2000)==WAIT_TIMEOUT) {
+    if(!GetMenuItemCount(known_menu))AppendMenuA(known_menu,MF_STRING|MF_GRAYED,0,"Looking for calculators...");
+    return;
+  }
+  if(known_read&&known_listed==known_menu&&known_watch!=INVALID_HANDLE_VALUE&&
+     WaitForSingleObject(known_watch,0)==WAIT_TIMEOUT)return;
+  known_refresh();
 }
 static bool paired_orientation(char *path,size_t size) {
   char root[4096];snprintf(root,sizeof root,"%s",current_skin);

@@ -139,6 +139,8 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
   }
   if (!strcmp(scenario,"firmware-draft-80") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
+  if (!strcmp(scenario,"menu-firmware") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
+    return IDOK;
   if (message_open) message_open();
   if (!strcmp(title,"Factory Reset")) {
     snprintf(reset_text,sizeof reset_text,"%s",text);
@@ -512,7 +514,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "wand", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families", "reopen-last"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families", "reopen-last", "menu-start", "menu-list", "menu-list-mouse", "menu-list-slow", "menu-list-slow-mouse", "menu-firmware"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -614,6 +616,8 @@ static INT_PTR review_dialog_box(HINSTANCE module, LPCDLGTEMPLATEA dialog, HWND 
 static bool pick_cassette;
 #define TrackPopupMenu(menu, ...) (pick_cassette ? GetMenuItemID(menu, 0) : TrackPopupMenu(menu, __VA_ARGS__))
 #include "../native/win32.c"
+#include "win32_file_reads.h"
+static void firmware_settle(HWND w);
 #include "dm41.h"
 #include "hp65_card.h"
 #undef TrackPopupMenu
@@ -5835,6 +5839,7 @@ static int calculator_question(HWND w) {
   live_answer = IDCANCEL;
   live_open = "build/all-calculators/67-adaptive/67.kml";
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)capability_menus[0], 0);
+  firmware_settle(w);
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
   SendMessage(w, WM_MENUCOMMAND, f, (LPARAM)firmware_menu);
   live_open = NULL;
@@ -6538,6 +6543,294 @@ static int timer_55_case(HWND w) {
    message, so nothing may take long between showing the window and the message loop. The catalog of
    Choose Calculator (every faceplate and pac, the bulk of the work) is read after, on a thread, and
    arrives as a message. A bare start opens no calculator, so the window shows at once. */
+/* Opens a menu as the user does and says what was read for it. */
+static file_reads menu_opened(HWND w, HMENU menu, const char *name) {
+  file_reads mine = reads_window;
+  const ULONGLONG at = GetTickCount64();
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)menu, 0);
+  mine = reads_since(&reads_window, &mine);
+  char what[64]; snprintf(what, sizeof what, "%s (%llu ms)", name, (unsigned long long)(GetTickCount64() - at));
+  reads_print(what, "window", &mine);
+  return mine;
+}
+/* Every menu and every submenu that is not gray: the number of times the window's thread turned to the file system. */
+static LONG menus_opened(HWND w) {
+  LONG n = 0;
+  HMENU top = np_main_menu(w);
+  for (int i = 0; i < GetMenuItemCount(top); i++) {
+    char name[64] = "";
+    GetMenuStringA(top, i, name, sizeof name, MF_BYPOSITION);
+    HMENU menu = GetSubMenu(top, i);
+    file_reads r = menu_opened(w, menu, name);
+    n += reads_total(&r);
+    for (int j = 0; j < GetMenuItemCount(menu); j++) {
+      if (!GetSubMenu(menu, j) || (GetMenuState(menu, j, MF_BYPOSITION) & MF_GRAYED)) continue;
+      char sub[64] = "  ";
+      GetMenuStringA(menu, j, sub + 2, 50, MF_BYPOSITION);
+      r = menu_opened(w, GetSubMenu(menu, j), sub);
+      n += reads_total(&r);
+    }
+  }
+  return n;
+}
+static void menu_pump(HWND w) {
+  MSG m;
+  Sleep(5);
+  while (PeekMessageA(&m, NULL, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageA(&m); }
+  SendMessage(w, WM_TIMER, 1, 0);
+}
+/* Until the firmware of the open calculator is known and nothing is being looked for. */
+static void firmware_settle(HWND w) {
+  bool current = false;
+  for (int i = 0; i < 2000; i++) {
+    menu_pump(w);
+    np_firmware_listed(app, &current);
+    if (current && !firmware_thread && !firmware_wanted) return;
+  }
+  require(0, "the firmware search ends");
+}
+static void menu_line(HMENU menu, int i, char *text, size_t size) {
+  *text = 0;
+  GetMenuStringA(menu, (UINT)i, text, (int)size, MF_BYPOSITION);
+}
+static int firmware_line(const char *text) {
+  char line[128];
+  for (int i = 0; i < GetMenuItemCount(firmware_menu); i++) {
+    menu_line(firmware_menu, i, line, sizeof line);
+    if (!strcmp(line, text)) return i;
+  }
+  return -1;
+}
+static int firmware_item_enabled(void) {
+  HMENU file = capability_menus[0];
+  for (int i = 0; i < GetMenuItemCount(file); i++)
+    if (GetSubMenu(file, i) == firmware_menu) return !(GetMenuState(file, i, MF_BYPOSITION) & (MF_GRAYED | MF_DISABLED));
+  require(0, "File has Firmware");
+  return 0;
+}
+/* A start on a slow disk: the thread that reads the catalog is held at a file while the menus are opened. */
+/* File > Choose Calculator for real, in the menu's own loop, right after a start whose catalog needs a while more:
+   by keyboard or mouse, up to a click on the third calculator. */
+static struct { bool mouse, slow; int step, ticks; ULONGLONG at; HWND file; LONG first, kept, again; unsigned file_ms, list_ms; int entries; } list_try;
+static LONG menu_window(HMENU menu, HWND *window, RECT *r) {
+  shown_menu m = {menu, NULL};
+  EnumThreadWindows(GetCurrentThreadId(), shown_menu_window, (LPARAM)&m);
+  if (window) *window = m.window;
+  return m.window && GetWindowRect(m.window, r) ? r->bottom - r->top : 0;
+}
+static DWORD WINAPI catalog_later(LPVOID ms) { Sleep((DWORD)(ULONG_PTR)ms); SetEvent(reads_gate); return 0; }
+/* The line of an open menu: 16 pixels each here. */
+static void list_point(const RECT *r, int x, int y, bool click) {
+  PostMessageA(live_main, WM_MOUSEMOVE, 0, MAKELPARAM(r->left + x, r->top + y));
+  if (!click) return;
+  PostMessageA(live_main, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(r->left + x, r->top + y));
+  PostMessageA(live_main, WM_LBUTTONUP, 0, MAKELPARAM(r->left + x, r->top + y));
+}
+static void list_pick(const RECT *list, int line) {
+  if (list_try.mouse) { list_point(list, 60, 11 + 16 * line, true); return; }
+  for (int i = 0; i < line; i++) PostMessageA(live_main, WM_KEYDOWN, VK_DOWN, 1);
+  PostMessageA(live_main, WM_KEYDOWN, VK_RETURN, 1);
+}
+static VOID CALLBACK list_timer(HWND h, UINT message, UINT_PTR id, DWORD time) {
+  (void)h; (void)message; (void)time;
+  RECT file, list;
+  if (++list_try.ticks > 2000) { KillTimer(NULL, id); EndMenu(); return; }
+  switch (list_try.step) {
+  case 0:
+    if (!menu_window(GetSubMenu(np_main_menu(live_main), 0), &list_try.file, &file)) return;
+    list_try.file_ms = (unsigned)(GetTickCount64() - list_try.at);
+    list_try.at = GetTickCount64();
+    CloseHandle(CreateThread(NULL, 0, catalog_later, (LPVOID)(ULONG_PTR)(list_try.slow ? 5000 : 1000), 0, NULL));
+    if (list_try.mouse) list_point(&file, 50, 36, false);
+    else PostMessageA(live_main, WM_CHAR, 'c', 1);
+    list_try.step = 1;
+    return;
+  case 1:
+    if (!(list_try.first = menu_window(known_menu, NULL, &list))) return;
+    list_try.list_ms = (unsigned)(GetTickCount64() - list_try.at);
+    if (!list_try.slow) { KillTimer(NULL, id); list_try.step = 9; list_pick(&list, 2); return; }
+    list_try.step = 2;
+    return;
+  case 2:   /* the list is there: the open line stays, and a click on it chooses nothing */
+    if (known_thread) { list_try.ticks = 0; return; }
+    if (list_try.ticks < 10) return;   /* its message has been handled, too */
+    list_try.kept = menu_window(known_menu, NULL, &list);
+    list_try.entries = GetMenuItemCount(known_menu);
+    if (list_try.mouse) list_point(&list, 60, 11, true);
+    else PostMessageA(live_main, WM_KEYDOWN, VK_RETURN, 1);
+    list_try.step = 3; list_try.ticks = 0;
+    return;
+  case 3:   /* closed and opened again; Enter on the gray line has closed all of the menu */
+    if (list_try.ticks < 10) return;
+    if (!menu_window(GetSubMenu(np_main_menu(live_main), 0), NULL, &file)) { KillTimer(NULL, id); list_try.step = 6; return; }
+    if (list_try.mouse) list_point(&file, 50, 11, false);
+    else PostMessageA(live_main, WM_KEYDOWN, VK_LEFT, 1);
+    list_try.step = 4; list_try.ticks = 0;
+    return;
+  case 4:
+    if (list_try.ticks < 10 || menu_window(known_menu, NULL, &list)) return;
+    menu_window(GetSubMenu(np_main_menu(live_main), 0), NULL, &file);
+    if (list_try.mouse) list_point(&file, 50, 36, false);
+    else PostMessageA(live_main, WM_KEYDOWN, VK_RIGHT, 1);
+    list_try.step = 5; list_try.ticks = 0;
+    return;
+  case 5:
+    if (list_try.ticks < 10 || !(list_try.again = menu_window(known_menu, NULL, &list))) return;
+    KillTimer(NULL, id); list_try.step = 9; list_pick(&list, 2);
+    return;
+  case 7:
+    if (!menu_window(GetSubMenu(np_main_menu(live_main), 0), NULL, &file)) return;
+    PostMessageA(live_main, WM_CHAR, 'c', 1);
+    list_try.step = 5; list_try.ticks = 0;
+  }
+}
+static int menu_list_case(HWND w) {
+  int failures = 0;
+#define LIST_CHECK(ok, what) do { const bool good = (ok); printf("%s %s\n", good ? "ok  " : "FAIL", what); failures += !good; } while (0)
+  live_main = w;
+  list_try.mouse = strstr(scenario, "mouse") != NULL;
+  list_try.slow = strstr(scenario, "slow") != NULL;
+  for (int i = 0; i < 6000 && !reads_held; i++) Sleep(5);
+  require(reads_held > 0 && !app && known_thread, "the catalog is being read, no calculator is open");
+  list_try.at = GetTickCount64();
+  SetTimer(NULL, 0, 20, list_timer);
+  SendMessage(w, WM_SYSCOMMAND, SC_KEYMENU, 'f');
+  for (int i = 0; i < 100; i++) menu_pump(w);
+  if (list_try.step == 6 && !app) {
+    list_try.step = 7; list_try.ticks = 0;
+    SetTimer(NULL, 0, 20, list_timer);
+    SendMessage(w, WM_SYSCOMMAND, SC_KEYMENU, 'f');
+    for (int i = 0; i < 100; i++) menu_pump(w);
+  }
+  printf("File after %u ms, Choose Calculator after %u ms: %ld pixels high, then %ld, opened again %ld; %s\n", list_try.file_ms, list_try.list_ms,
+         list_try.first, list_try.kept, list_try.again, app ? app->kml->model : "no calculator");
+  LIST_CHECK(list_try.step == 9, "every step came");
+  LIST_CHECK(list_try.file_ms < 500, "File opens while the list is being read");
+  if (list_try.slow) {
+    LIST_CHECK(list_try.list_ms >= 1900 && list_try.list_ms < 3500 && list_try.first > 0 && list_try.first < 40, "after two seconds one line is shown");
+    LIST_CHECK(list_try.kept == list_try.first && list_try.entries == 1, "the open line stays as it is when the list arrives");
+    LIST_CHECK(list_try.again > 300, "opened again it is the whole list");
+  } else LIST_CHECK(list_try.list_ms >= 900 && list_try.first > 300, "the whole list at the first opening");
+  LIST_CHECK(app && !strcmp(app->kml->model, "10c"), "the third entry opens the HP-10C");
+  return failures;
+#undef LIST_CHECK
+}
+static int menu_start_case(HWND w) {
+  char line[128];
+  reads_print("start to the message loop", "window", &reads_window);
+  for (int i = 0; i < 1000 && !reads_held; i++) Sleep(5);
+  require(reads_held > 0 && !app && !known_calculators.count, "the catalog is being read, no calculator is open");
+  LONG n = menus_opened(w);
+  int failures = 0;
+#define MENU_CHECK(ok, what) do { const bool good = (ok); printf("%s %s\n", good ? "ok  " : "FAIL", what); failures += !good; } while (0)
+  MENU_CHECK(!reads_gate_late && known_thread, "the menus open while the catalog is still being read");
+  MENU_CHECK(n == 0, "without a calculator no menu turns to the file system");
+  menu_line(known_menu, 0, line, sizeof line);
+  MENU_CHECK(GetMenuItemCount(known_menu) == 1 && !strcmp(line, "Looking for calculators..."), "Choose Calculator says what it waits for");
+  SetEvent(reads_gate);
+  for (int i = 0; i < 24000 && known_thread; i++) menu_pump(w);
+  reads_print("start and catalog", "window", &reads_window);
+  reads_print("start and catalog", "others", &reads_others);
+  printf("%u faces in the catalog\n", known_calculators.count);
+  MENU_CHECK(GetMenuItemCount(known_menu) > 20, "then it lists the calculators, without being opened again");
+  MENU_CHECK(menus_opened(w) == 0, "and no menu turns to the file system");
+  return failures;
+}
+static int firmware_replaced(HWND w, const char *skin) {
+  np_set_saved(app);
+  return load(w, skin);
+}
+static int menu_firmware_case(HWND w) {
+  int failures = 0;
+  const char *folder = "build/all-calculators/15c-adaptive";
+  char own[MAX_PATH], line[128];
+  snprintf(own, sizeof own, "%s/15c-review.ncd", folder);
+  DeleteFileA(own);
+  known_refresh();
+  require(!strcmp(app->kml->model, "15c") && np_firmware_listed(app, NULL) < 0, "a 15C whose firmware nobody has looked for");
+  /* The first click, before the timer has run once. */
+  ResetEvent(reads_gate);
+  const DWORD before = (DWORD)reads_held;
+  LONG n = menus_opened(w);
+  MENU_CHECK(n == 0, "a very early click: no menu turns to the file system");
+  MENU_CHECK(firmware_item_enabled(), "Firmware is there at once for a model with choices");
+  menu_line(firmware_menu, 0, line, sizeof line);
+  MENU_CHECK(GetMenuItemCount(firmware_menu) == 1 && !strcmp(line, "Looking for firmware..."), "and says what it waits for");
+  SendMessage(w, WM_MENUCOMMAND, 0, (LPARAM)firmware_menu);
+  MENU_CHECK(!strcmp(np_firmware_current(app), "15c"), "a click on that line does nothing");
+  for (int i = 0; i < 1000 && (DWORD)reads_held == before; i++) menu_pump(w);
+  MENU_CHECK((DWORD)reads_held > before && !reads_gate_late, "the search runs beside the window");
+  n = menus_opened(w);
+  MENU_CHECK(n == 0 && !reads_gate_late, "the menus open during the search");
+  SetEvent(reads_gate);
+  file_reads others = reads_others;
+  firmware_settle(w);
+  others = reads_since(&reads_others, &others);
+  reads_print("firmware search", "others", &others);
+  MENU_CHECK(GetMenuItemCount(firmware_menu) == 3 && firmware_line("15C CE (99 registers)") == 1 &&
+             (GetMenuState(firmware_menu, 0, MF_BYPOSITION) & MF_CHECKED), "the open submenu is completed");
+  n = menus_opened(w);
+  MENU_CHECK(n == 0, "after the search no menu turns to the file system");
+  firmware_settle(w);
+
+  /* A new file: seen without a restart, once the window is active again or File opens. */
+  require(CopyFileA(app->ncd, own, TRUE), "a file beside the calculator");
+  SendMessage(w, WM_ACTIVATEAPP, TRUE, 0);
+  firmware_settle(w);
+  MENU_CHECK(firmware_line("15c-review") == 3, "a new file is there when the window is active again");
+  require(DeleteFileA(own), "remove it");
+  menu_opened(w, capability_menus[0], "File");
+  MENU_CHECK(firmware_line("15c-review") == 3, "File shows the present list");
+  firmware_settle(w);
+  MENU_CHECK(GetMenuItemCount(firmware_menu) == 3, "and is corrected when the search ends");
+
+  /* A click made before the search ends means the names that were shown, though the list is another by then. */
+  require(CopyFileA(app->ncd, own, TRUE), "a file beside the calculator");
+  SendMessage(w, WM_ACTIVATEAPP, TRUE, 0);
+  firmware_settle(w);
+  char early[MAX_PATH];
+  snprintf(early, sizeof early, "%s/15c-ahead.ncd", folder);
+  require(CopyFileA(app->ncd, early, TRUE), "one that sorts before it");
+  firmware_wanted = true;
+  firmware_look(w);
+  if (firmware_thread) WaitForSingleObject(firmware_thread, INFINITE);
+  PostMessage(w, WM_MENUCOMMAND, 3, (LPARAM)firmware_menu);
+  firmware_settle(w);
+  MENU_CHECK(!strcmp(np_firmware_current(app), "15c-review"), "a quick click switches to the name it was on");
+  firmware_settle(w);
+  MENU_CHECK(firmware_line("15c-ahead") == 3 && firmware_line("15c-review") == 4, "and the list follows");
+  menu_opened(w, firmware_menu, "Firmware");
+  MENU_CHECK(GetMenuState(firmware_menu, 4, MF_BYPOSITION) & MF_CHECKED, "with the mark at the new firmware");
+  SendMessage(w, WM_MENUCOMMAND, 0, (LPARAM)firmware_menu);
+  MENU_CHECK(!strcmp(np_firmware_current(app), "15c"), "and back to the original");
+  require(DeleteFileA(own) && DeleteFileA(early), "remove both");
+
+  /* Another calculator while the search runs: its result is not taken. */
+  firmware_settle(w);
+  ResetEvent(reads_gate);
+  LONG held = reads_held;
+  firmware_wanted = true;
+  for (int i = 0; i < 1000 && reads_held == held; i++) menu_pump(w);
+  require(firmware_replaced(w, "build/all-calculators/35-adaptive/35.kml"), "another calculator during the search");
+  menu_opened(w, capability_menus[0], "File");
+  SetEvent(reads_gate);
+  firmware_settle(w);
+  menu_opened(w, firmware_menu, "Firmware");
+  MENU_CHECK(firmware_line("35 (later microcode)") == 0 && firmware_line("15C CE (99 registers)") < 0, "another calculator has its own list");
+  require(firmware_replaced(w, "build/all-calculators/10c-adaptive/10c.kml"), "a calculator without choices");
+  firmware_settle(w);
+  menu_opened(w, capability_menus[0], "File");
+  MENU_CHECK(!firmware_item_enabled(), "Firmware is gray without choices");
+
+  /* The window closes while a search runs (the harness destroys it now). */
+  ResetEvent(reads_gate);
+  held = reads_held;
+  firmware_wanted = true;
+  for (int i = 0; i < 1000 && reads_held == held; i++) menu_pump(w);
+  MENU_CHECK(reads_held > held && !reads_gate_late, "the window closes during a search");
+  return failures;
+#undef MENU_CHECK
+}
 static int startup_responsive_case(HWND w) {
   printf("main window shown to the message loop: %llu ms\n", (unsigned long long)loop_after_show);
   require(shown_at != 0, "the main window was shown");
@@ -6581,6 +6874,7 @@ static int menu_letters_of(HMENU menu, const char *name, bool all) {
 static int file_firmware_enabled(HWND w) {
   HMENU file = capability_menus[0];
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)file, 0);
+  firmware_settle(w);   /* what the thread finds completes the open menu */
   for (int i = 0; i < GetMenuItemCount(file); ++i)
     if (GetSubMenu(file, i) == firmware_menu) {
       char label[64];
@@ -7398,6 +7692,12 @@ static const struct review_case {
   {"orientation-memory-25",L"build/all-calculators/25-adaptive/25.kml",orientation_memory_case},
   {"rotate-maximized-25",L"build/all-calculators/25-adaptive/25.kml",rotate_maximized_case},
   {"rotate-maximized-15c",L"build/all-calculators/15c-adaptive/15c.kml",rotate_maximized_case},
+  {"menu-start",L"",menu_start_case},
+  {"menu-list",L"",menu_list_case},
+  {"menu-list-mouse",L"",menu_list_case},
+  {"menu-list-slow",L"",menu_list_case},
+  {"menu-list-slow-mouse",L"",menu_list_case},
+  {"menu-firmware",L"build/all-calculators/15c-adaptive/15c.kml",menu_firmware_case},
   {"startup-responsive",L"",startup_responsive_case},
   {"compact-15c",L"build/all-calculators/15c-adaptive/15c.kml",compact_case},
   {"compact-41cx",L"build/all-calculators/41cx-adaptive/41cx.kml",compact_case},
@@ -7511,9 +7811,8 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
   if (shown_at) loop_after_show = GetTickCount64() - shown_at;
   /* The catalog is read on its own thread at startup; the cases begin with it listed, as they did when
      the read came first. */
-  known_refresh();
-  rebuild_recent_menu(w);
-  require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument") || !strcmp(scenario,"reopen-last")), "own main window opened");
+  if (strncmp(scenario, "menu-", 5) || !strcmp(scenario, "menu-letters")) { known_refresh(); rebuild_recent_menu(w); }
+  require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || selected->run == menu_start_case || selected->run == menu_list_case || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument") || !strcmp(scenario,"reopen-last")), "own main window opened");
   /* The cases were written with these two off; "defaults" has what holds without a setting. */
   if (strcmp(scenario, "defaults")) { window_settings.flags &= ~NP_WS_EXIT_SAVE; keep_proportions = false; }
   result = selected->run(w);
@@ -7582,7 +7881,14 @@ int main(int argc, char **argv) {
   if (selected->run == doslink_case && !program_step) result = doslink_programs();
   else if (selected->run == reopen_case && !program_step) result = reopen_programs();
   else if (selected->run == reopen_last_case && !program_step) result = reopen_last_programs();
-  else audit_application_main(GetModuleHandle(NULL),NULL,NULL,SW_SHOWNORMAL);
+  else {
+    if (selected->run == menu_start_case || selected->run == menu_list_case || selected->run == menu_firmware_case) {
+      if (selected->run == menu_list_case) reads_hold_from = 1500;   /* nearly all of the catalog is read by then */
+      reads_gate = CreateEventA(NULL, TRUE, selected->run == menu_firmware_case, NULL);
+      require(reads_gate && file_reads_begin() >= 6, "the file system is watched");
+    }
+    audit_application_main(GetModuleHandle(NULL),NULL,NULL,SW_SHOWNORMAL);
+  }
   if (program_step) return result;
   if (selected->run == startup_keys) {
     DeleteFileA(!strcmp(scenario, "startup-off") ? "build/np-start-off.nst" : "build/np-start-error.nst");
