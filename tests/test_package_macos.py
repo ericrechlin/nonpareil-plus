@@ -155,18 +155,30 @@ if sources:
                   max(epochs['doc/package/' + name] for name in guides if name.startswith('doc/')),
                   'a folder has the newest time in it')
 
-        # The copy for the disk image is verified with its times set, and nothing is made of a copy that fails.
-        for refused in (False, True):
-            commands = []
+        # The copy for the disk image is verified with its times set, and nothing is made of a copy that fails. The app in
+        # the finished image is verified too: one that fails there leaves no image, and none stays mounted.
+        for refused in (None, 'copy', 'image'):
+            commands, mounts, verified = [], [], []
+            image, content = work / 'dist' / pm.DMG_NAME, work / f'image-{refused}'
 
             def fake_run(command, **kwargs):
-                commands.append(command[:4] if command[0] == 'codesign' else command[:2])
+                commands.append(command[:4] if command[0] == 'codesign' else command[:3])
                 if '--out' in command:
                     return fake_iconset(command)
+                if command[:3] == ['diskutil', 'image', 'create']:
+                    pm.shutil.copytree(command[-2], content, symlinks=True)
+                    Path(command[-1]).write_bytes(b'image')
+                if command[:3] == ['diskutil', 'image', 'attach']:
+                    check(command[-1] == str(image) and '--readOnly' in command, f'the finished image is mounted: {command}')
+                    mounts.append(command[command.index('--mountPoint') + 1])
+                    pm.shutil.copytree(content, mounts[-1], symlinks=True, dirs_exist_ok=True)
+                if command[:2] == ['diskutil', 'eject']:
+                    mounts.remove(command[-1])
                 if '--strict' in command:
+                    verified.append('image' if str(Path(command[-1]).parent) in mounts else 'copy')
                     readme = Path(command[-1]) / 'Contents/Resources/README.md'
                     check(int(readme.stat().st_mtime) == epochs['doc/package/README.md'], 'verified before the times were set')
-                    if refused:
+                    if refused == verified[-1]:
                         raise subprocess.CalledProcessError(1, command)
                 return Result(0)
 
@@ -179,8 +191,10 @@ if sources:
                     check(not refused, 'a disk image was made of an app whose signature is refused')
                 except subprocess.CalledProcessError:
                     check(refused, 'the verified app was refused')
-            check(['codesign', '--verify', '--deep', '--strict'] in commands, 'the copy for the disk image is verified')
-            check((['hdiutil', 'create'] in commands) is not refused, f'the disk image and the signature: {commands}')
+            check(verified == (['copy'] if refused == 'copy' else ['copy', 'image']), f'{refused} refused: verified {verified}')
+            check((['diskutil', 'image', 'create'] in commands) is (refused != 'copy'), f'the disk image and the signature: {commands}')
+            check(not mounts, f'{refused} refused: still mounted at {mounts}')
+            check(image.exists() is (refused is None), f'{refused} refused: the disk image in dist')
 
 # Check the bundle inventory even on a machine without the Apple tools.
 with tempfile.TemporaryDirectory() as tmp:
@@ -263,7 +277,10 @@ if sys.platform == 'darwin':
               'bundle carries Nonpareil+.icns')
         written = plistlib.loads((app / 'Contents' / 'Info.plist').read_bytes())
         check(written['CFBundleShortVersionString'] == name, 'written plist carries VERSION')
+        link = Path('Contents/Resources/link')
+        (app / link).symlink_to('README.md')
         pm.sign_app(app)
+        os.utime(app / link, (1500000000, 1500000000), follow_symlinks=False)
         signed = subprocess.run(['codesign', '-dv', str(app)], capture_output=True, text=True)
         text = (signed.stdout or '') + (signed.stderr or '')
         check('Signature=adhoc' in text.replace(' ', '') or 'adhoc' in text.lower(),
@@ -271,7 +288,7 @@ if sys.platform == 'darwin':
         dmg = pm.write_dmg(app, work / pm.DMG_NAME)
         check(dmg.name == 'nonpareil-plus.dmg' and dmg.is_file(), 'DMG is written as nonpareil-plus.dmg')
         attach = subprocess.run(
-            ['hdiutil', 'attach', '-nobrowse', '-readonly', str(dmg)],
+            ['diskutil', 'image', 'attach', '--nobrowse', '--readOnly', str(dmg)],
             capture_output=True, text=True, check=True)
         mount = None
         for line in attach.stdout.splitlines():
@@ -282,9 +299,11 @@ if sys.platform == 'darwin':
             check(mount and (Path(mount) / 'Applications').is_symlink(), 'DMG holds the Applications link')
             check(mount and (Path(mount) / 'Nonpareil+.app' / 'Contents' / 'Resources' / 'Nonpareil+.icns').is_file(),
                   'DMG app carries Nonpareil+.icns')
+            check(mount and int((Path(mount) / 'Nonpareil+.app' / link).lstat().st_mtime) == 1500000000,
+                  'a link in the DMG keeps its time')
         finally:
             if mount:
-                subprocess.run(['hdiutil', 'detach', mount], capture_output=True)
+                subprocess.run(['diskutil', 'eject', mount], capture_output=True)
 else:
     print('SKIP package-macos bundle checks: not macOS')
 

@@ -26,7 +26,7 @@ missing() {
   need ninja
   need lipo
   need codesign
-  need hdiutil
+  diskutil image create from --help >/dev/null 2>&1 || echo 'diskutil image create from (a newer macOS)'
   need ditto
   need iconutil
   if command -v python3 >/dev/null 2>&1; then

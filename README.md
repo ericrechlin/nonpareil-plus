@@ -89,11 +89,17 @@ loading a program types it in as a BASIC file. See [the HP-75C](doc/package/doc/
   `sudo apt install ./nonpareil-plus-<version>-amd64.deb`, then run `nonpareil-plus`
   (or pick Nonpareil+ in the application menu). Or run the one-file `*.AppImage`:
   `chmod +x` it and start it; nothing is installed. It uses Qt 6 (see `Qt-notice.txt`).
-- **macOS 14.4 or later**. Open the DMG, drag **Nonpareil+** to Applications
-  and open it there. The app has no Apple Developer ID signature. If macOS
-  blocks it, check that you downloaded it from the project before choosing
-  **System Settings → Privacy & Security → Open Anyway**.
-  You can also [build the macOS version](#build-the-macos-version).
+- **macOS**. Open the DMG on macOS 14.4 or later, drag **Nonpareil+** to
+  `/Applications`, and open it there. Because the app is currently not signed or
+  notarized, macOS is likely to block the first run. Check that you downloaded
+  it from a trustworthy source, then go into **System Settings** to unblock it.
+  On recent versions of macOS, that is in the Privacy & Security section;
+  scroll down to the bottom and find the line that says
+  `"Nonpareil+" was blocked to protect your Mac.` Click the `Open Anyway`
+  button on that line; that will bring up *another* dialog where you will have
+  to click a *different* `Open Anyway` button, then likely authorize it with
+  your password or a biometric. [Building from source](#build-the-macos-version)
+  bypasses all this hassle.
 - **Android 8.0 or later**. Install `nonpareil-plus-<version>.apk` on an ARM64 or x86-64
   device and open Nonpareil+. The APK includes the models, cards and programs.
   Install a new version over the old one: calculators, programs, settings and faceplate
