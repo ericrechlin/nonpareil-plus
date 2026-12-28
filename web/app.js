@@ -7315,7 +7315,6 @@ function layoutPanels() {
   for (const [name, panel] of panels) {
     const on = shown.includes(name), button = panelButton(name);
     if (name === 'wand' && !on && !panel.hidden) refreshWand.close();
-    if (name === 'settings' && on && panel.hidden) syncKeepStorage();
     panel.hidden = !on;
     /* A long open library must not separate Settings from the keypad.
      * Keep the saved order for when the panels go side by side again. */
@@ -11082,22 +11081,6 @@ for (const dialog of surface.document.querySelectorAll('dialog')) {
 }
 $('appearance-button').onclick = () => { refreshHp75Screen(); syncAppearance(); syncMagnifyControl(); openDialog('appearance-dialog'); };
 $('firmware-button').onclick = () => openDialog('firmware-dialog');
-/* A browser may delete what a page stored when the disk is almost full, unless it was asked to keep it. Some decide by
- * themselves, Firefox asks the user: so only the button asks. */
-async function syncKeepStorage(refused = false) {
-  let kept;
-  try { kept = await navigator.storage.persisted(); } catch (error) { kept = undefined; }
-  $('keep-storage').hidden = kept === undefined || typeof navigator.storage.persist !== 'function';
-  $('keep-storage-ask').hidden = kept !== false;
-  $('keep-storage-text').textContent = kept ? 'The browser keeps the saved calculators, also when the disk is almost full.'
-    : refused ? 'The browser did not agree. It may still delete the saved calculators when the disk is almost full. Save state as keeps a copy.'
-      : 'The browser may delete the saved calculators when the disk is almost full.';
-}
-$('keep-storage-ask').onclick = async () => {
-  let kept = false;
-  try { kept = await navigator.storage.persist(); } catch (error) { /* refused */ }
-  await syncKeepStorage(!kept);
-};
 $('reset-button').onclick = () => openDialog('reset-dialog');
 $('factory-reset').onclick = () => $('new').click();
 

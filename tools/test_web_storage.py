@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Closing or hiding the page writes a calculator that was used and leaves the others as they are stored, and Settings
-asks the browser to keep what is stored."""
+"""Closing or hiding the page writes a calculator that was used and leaves the others as they are stored. The page
+never asks the browser to keep what is stored."""
 from web_test_support import Checks, arguments, chromium, firefox, new_page, open_model, served
 
 WATCH = """window.writes = []; { const set = Storage.prototype.setItem;
@@ -9,8 +9,8 @@ WATCH = """window.writes = []; { const set = Storage.prototype.setItem;
     return set.call(this, key, value); }; }"""
 LEAVE = "() => { writes.length = 0; for (const type of ['beforeunload', 'pagehide']) dispatchEvent(new Event(type)); return writes.length; }"
 STORED = "m => localStorage.getItem('nonpareil.session.' + m)"
-ASKED = """window.answer = null; window.asked = 0; Object.defineProperty(navigator, 'storage', {value: {
-  persisted: async () => window.answer === true, persist: async () => { window.asked++; return window.answer; }}});"""
+ASKED = """window.asked = 0; Object.defineProperty(navigator, 'storage', {value: {
+  persisted: async () => false, persist: async () => { window.asked++; return false; }}});"""
 
 
 def ready(page):
@@ -48,32 +48,16 @@ def closing(check, name, browser, base):
     page.context.close()
 
 
-def keep(check, name, browser, base, output):
+def asks_nothing(check, name, browser, base):
     page = new_page(browser, base)
     page.context.add_init_script(ASKED)
     page.reload()
     ready(page)
-    show = '#settings-button'
-    text = page.locator('#keep-storage-text')
-    ask = page.locator('#keep-storage-ask')
-    page.click(show)
+    page.click('#settings-button')
     page.wait_for_timeout(300)
-    check(f'{name}: Settings offers to ask, and nothing was asked before', ask.is_visible() and page.evaluate('asked') == 0)
-    ask.scroll_into_view_if_needed()
-    page.screenshot(path=str(output / f'keep-storage-{name}.png'))
-    page.evaluate('() => { answer = false; }')
-    ask.click()
-    page.wait_for_timeout(300)
-    check(f'{name}: a refusal is said', 'did not agree' in text.text_content() and ask.is_visible() and page.evaluate('asked') == 1)
-    page.evaluate('() => { answer = true; }')
-    ask.click()
-    page.wait_for_timeout(300)
-    check(f'{name}: so is the consent, and the button goes', 'keeps the saved' in text.text_content() and not ask.is_visible())
-    page.click('[data-panel=settings] .panel-close')
-    page.evaluate("() => { delete navigator.storage.persist; navigator.storage.persisted = undefined; }")
-    page.click(show)
-    page.wait_for_timeout(300)
-    check(f'{name}: a browser that cannot be asked shows nothing of it', not page.locator('#keep-storage').is_visible())
+    check(f'{name}: Settings is open and has nothing about keeping the storage', page.locator('#state-save').is_visible()
+          and 'browser may delete' not in page.locator('body').inner_text())
+    check(f'{name}: the browser is not asked to keep it', page.evaluate('asked') == 0)
     page.context.close()
 
 
@@ -84,7 +68,7 @@ def main():
         for name, launch in (('chromium', chromium), ('firefox', firefox)):
             with launch() as browser:
                 closing(check, name, browser, base)
-                keep(check, name, browser, base, args.output)
+                asks_nothing(check, name, browser, base)
     return check.finish()
 
 
