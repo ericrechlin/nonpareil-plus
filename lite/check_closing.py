@@ -69,6 +69,19 @@ def copied(page, name):
         page.wait_for_timeout(20)
 
 
+def pair(page, file):
+    """Two windows with nothing left to write. A calculator closed in the middle of a copy resumes it in every
+    window that opens it, and the window that saves first is then the only one that can."""
+    page.wait_for_timeout(3000)
+    typed(page, 'X=1')
+    page = leave(page, file, 1000, 'close')
+    second = opened(page.context, file)
+    page.wait_for_timeout(1500)
+    revisions = [window.evaluate('hp75Revision') for window in (page, second)]
+    assert revisions[0] == revisions[1], f'a window saved the disc before the case began: {revisions}'
+    return page, second
+
+
 def drive(page, button, index=0):
     page.click('#hp75-link')
     if not page.locator("#hp75-drives").is_visible():
@@ -259,7 +272,7 @@ def main():
                       name.encode() in image(page))
             if args.output:
                 (args.output / f'lite-disc-{kind.name}.dat').write_bytes(image(page))
-            second = opened(context, file)
+            page, second = pair(page, file)
             copied(page, 'QUICK')
             page.close(run_before_unload=True)
             time.sleep(1)
@@ -269,15 +282,17 @@ def main():
             page = opened(context, file)
             check(f'{kind.name}: a window that closed 0 ms after its copy keeps it, although another open one closes later',
                   b'QUICK' in image(page) and b'LATE' not in image(page))
-            second = opened(context, file)
+            page, second = pair(page, file)
             copied(page, 'FIRST')
             page.wait_for_timeout(1500)
+            wait_for(page, 'hp75StorageBlocked || (!hp75Saving && !hp75Changes(false).size)', 20)
+            check(f'{kind.name}: the first of two windows saves its disc', not page.evaluate('hp75StorageBlocked'))
             copied(second, 'SECOND')
             second.close(run_before_unload=True)
             time.sleep(1)
             page = leave(page, file, 0, 'close')
-            check(f'{kind.name}: a second window that closes leaves the disc the first one saved',
-                  b'FIRST' in image(page) and b'SECOND' not in image(page))
+            check(f'{kind.name}: a second window that closes leaves the disc the first one saved', b'FIRST' in image(page))
+            check(f'{kind.name}: and puts nothing of its own on it', b'SECOND' not in image(page))
             drive(page, "[data-new]", 1)
             typed(page, "INITIALIZE ':D2'")
             page.wait_for_timeout(2000)
