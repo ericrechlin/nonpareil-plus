@@ -150,10 +150,6 @@ MainWindow::MainWindow(const QString &facesRoot, QWidget *parent)
         std::fprintf(stderr, "NPQ_DEBUG_RESIZE: 300 ms after the snap the window is %dx%d\n", width(), height());
       });
   });
-  aspectTimer_.setSingleShot(true);
-  connect(&aspectTimer_, &QTimer::timeout, this, &MainWindow::updateAspect);
-  hintTimer_.setSingleShot(true);
-  connect(&hintTimer_, &QTimer::timeout, this, [this] { dragged_ = false; dragCtrl_ = -1; updateAspect(); });
   realTimer_.setSingleShot(true);
   connect(&realTimer_, &QTimer::timeout, this, &MainWindow::checkRealSize);
   connect(face_, &FaceWidget::userInput, this, [this] { cancelPaste(false); });
@@ -2200,23 +2196,6 @@ void MainWindow::updateBoxing() {
   const bool aspect = face_->app() && !face_->designSize().isEmpty() &&
                       (turnedInPlace_ || ((boxed_ || isMaximized() || isFullScreen()) && npq_keep_proportions(face_->adaptive(), keepProportions(), false)));
   face_->setLetterbox(aspect);
-  aspectTimer_.start(100);
-}
-
-// Only while the window is dragged: a window manager that found the proportions there at any other time would hold them when it
-// maximizes the window (KWin), or change its size by itself (Metacity).
-void MainWindow::updateAspect() {
-  const bool held = dragged_ && !realTries_ && !isMaximized() && !isFullScreen() && proportionsHeld() && !face_->designSize().isEmpty() && debugResize() <= 1;
-  if (!dragged_ || !beside_.isValid()) beside_ = size() - face_->size();   // in a drag the face may not have been laid out yet
-  const QSize shape = held ? face_->designSize() : QSize();
-  const QSize base = (QSizeF(beside_) * devicePixelRatioF()).toSize();
-  const QSize now = (QSizeF(size() - beside_) * devicePixelRatioF()).toSize();
-  x11::setAspect(this, shape, base, now);
-}
-
-bool MainWindow::nativeEvent(const QByteArray &type, void *message, qintptr *result) {
-  if (dragged_ && x11::hintsWritten(type, message) && !aspectTimer_.isActive()) aspectTimer_.start(20);   // Qt writes them anew, without the proportions
-  return QMainWindow::nativeEvent(type, message, result);
 }
 
 bool MainWindow::keepProportions() const { return settings().value("proportions", true).toBool(); }
@@ -2238,7 +2217,7 @@ void MainWindow::paintEvent(QPaintEvent *e) {
   });
 }
 
-constexpr int kHintWait = 1500;   // ms to allow for an unreported mouse button
+constexpr int kUnseenWait = 1500;   // the same where the mouse button is not reported: it may still be held
 constexpr int kStill = 250;   // ms without a new size: the drag is over, or rests. A remote desktop sends 10 to 15 sizes a second.
 
 void MainWindow::showEvent(QShowEvent *e) {
@@ -2254,7 +2233,7 @@ void MainWindow::fitOnScreen() {
     if (!isVisible() || isMinimized() || isMaximized() || isFullScreen() || !face_->app() || !screen()) return;
     const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - face_->size());
     if (room.isEmpty() || face_->size().boundedTo(room) == face_->size()) return;
-    if (lastResize_.isValid() && lastResize_.elapsed() < kStill) return fitOnScreen();
+    if (dragged_ || (lastResize_.isValid() && lastResize_.elapsed() < kStill)) return fitOnScreen();
     x11::Window real;
     if (x11::read(this, &real)) {
       if (real.large) return;
@@ -2266,8 +2245,7 @@ void MainWindow::fitOnScreen() {
 
 // Resizing keeps the face's proportions, as the Windows window does, so the face never has a black margin:
 // a bitmap face always, an adaptive one when View > Keep Proportions is on (Ctrl held switches), and the
-// window takes the size that has them (the same rule as the Windows drag: the dragged side leads, a corner
-// follows the larger scale).
+// window takes the size that has them once it stands still: the dragged side leads, at a corner the one moved further.
 void MainWindow::resizeEvent(QResizeEvent *e) {
   QMainWindow::resizeEvent(e);
   if (shapeActive()) shapeTimer_.start(80);   // whatever the window system did to the size, the shape is read for the size it settled at
@@ -2285,34 +2263,39 @@ void MainWindow::resizeEvent(QResizeEvent *e) {
     // let go. That is still the same drag, not one of the other edge.
     const bool undone = e->spontaneous() && e->size() == uncorrected_;
     resizedFrom_ = undone ? correctedFrom_ : settled_;
-    if (!undone) uncorrected_ = QSize();
+    if (!undone) {
+      uncorrected_ = QSize();
+      startPlace_ = lastPlace_;
+    }
   }
   pendingZoom_ = e->spontaneous() && e->oldSize().isValid() && normalSize_.isEmpty();
   if (e->spontaneous()) followResize();   // else the size was set by this program
-  else face_->setSizing(false);
+  else {
+    face_->setSizing(false);
+    if (!realTimer_.isActive()) lastPlace_ = QRect(realPlace().topLeft(), e->size());
+  }
   snapTimer_.start(kStill);
   if (!realTimer_.isActive()) realTimer_.start(kStill + 30);
 }
 
 void MainWindow::moveEvent(QMoveEvent *e) {
   QMainWindow::moveEvent(e);
-  if (size() == lastPlace_.size()) lastPlace_ = realPlace();   // moved only; while it is resized, followResize compares the two
+  if (!realTimer_.isActive() || size() == lastPlace_.size()) lastPlace_ = realPlace();   // moved only; resized, followResize takes it
 }
 
 // Where the window is by the last word of the window system: in a resize event geometry() still has the old position.
 QRect MainWindow::realPlace() const { return windowHandle() ? windowHandle()->geometry() : geometry(); }
 
 // While the user drags the border the window is never sized from here: the window manager would answer with the size of the
-// mouse, and the window would jump between the two. Under X11 the manager is told the proportions and holds them itself. Until
-// it does, and where it cannot (Wayland, macOS), the face keeps them inside the window, at the edges that stand still.
+// mouse, and the window would jump between the two. Nor is an X11 manager told the proportions (the aspect in
+// WM_NORMAL_HINTS): each time those are written, KWin and Openbox size the window at once by its width, against the mouse. The
+// window follows the mouse freely, the face keeps the proportions inside it, at the edges that stand still, and the window
+// takes them once the button is up.
 void MainWindow::followResize() {
   const bool again = lastResize_.isValid() && lastResize_.elapsed() < 2 * kStill;
   lastResize_.start();
-  const QRect was = std::exchange(lastPlace_, realPlace()), now = lastPlace_;
-  if (was.isValid() && now.left() != was.left()) keepRight_ = std::abs(now.right() - was.right()) <= 1;
-  else if (now.width() != was.width()) keepRight_ = false;
-  if (was.isValid() && now.top() != was.top()) keepBottom_ = std::abs(now.bottom() - was.bottom()) <= 1;
-  else if (now.height() != was.height()) keepBottom_ = false;
+  lastPlace_ = realPlace();
+  findStill(lastPlace_);
   // Each question to the X server waits for its answer, which takes long over a network: then not for every size.
   if (!asked_.isValid() || asked_.elapsed() >= 2 * askTook_) {
     asked_.start();
@@ -2325,16 +2308,21 @@ void MainWindow::followResize() {
       if (!real.large && (real.pointerDown || (again && normalSize_.isEmpty()))) {
         dragged_ = true;
         buttonSeen_ = buttonSeen_ || real.pointerDown;
-        hintTimer_.stop();
-        updateAspect();   // also when Ctrl was pressed or let go
       }
     }
     dragCtrl_ = -1;
-    dragCtrl_ = ctrlHeld();   // what it was at the last size holds until the window is corrected, though the key is let go with the mouse
+    dragCtrl_ = x && ctrlOverride_ < 0 ? int(real.ctrl) : int(ctrlHeld());   // what it was at the last size holds until the window is corrected, though the key is let go with the mouse
     askTook_ = asked_.restart();
   }
   // From the first size on: also a size that is no drag shows the face in its proportions until it is corrected.
   face_->setSizing(!largeSeen_ && !face_->designSize().isEmpty() && proportionsHeld(), keepRight_, keepBottom_);
+}
+
+// Which edges stand still: against the place before the drag, as in a quick one a size can come before its position.
+void MainWindow::findStill(const QRect &now) {
+  const QRect &was = startPlace_;
+  keepRight_ = was.isValid() && now.width() != was.width() && std::abs(now.right() - was.right()) < std::abs(now.left() - was.left());
+  keepBottom_ = was.isValid() && now.height() != was.height() && std::abs(now.bottom() - was.bottom()) < std::abs(now.top() - was.top());
 }
 
 // The size that keeps the proportions, set once the window stands still, from the edges that did not move.
@@ -2342,6 +2330,7 @@ void MainWindow::correctSize(const QSize &to) {
   uncorrected_ = size();
   correctedFrom_ = realTries_ || realTimer_.isActive() ? resizedFrom_ : settled_;
   QRect place = realPlace();
+  if (realTries_ <= 1) findStill(place);
   if (keepRight_) place.setLeft(place.right() + 1 - to.width());
   if (keepBottom_) place.setTop(place.bottom() + 1 - to.height());
   place.setSize(to);
@@ -2367,6 +2356,9 @@ QSize MainWindow::proportionalSize(const QSize &now, const QSize &from) const {
   if (from.isValid()) {
     if (from.height() == now.height()) edge = NPQ_EDGE_RIGHT;
     else if (from.width() == now.width()) edge = NPQ_EDGE_BOTTOM;
+    // After a drag at a corner: the side that was moved further leads, so that a corner also makes the window smaller.
+    else if (dragged_ && !from.isEmpty())
+      edge = std::abs(double(now.width()) / from.width() - 1) >= std::abs(double(now.height()) / from.height() - 1) ? NPQ_EDGE_RIGHT : NPQ_EDGE_BOTTOM;
   }
   long w = now.width(), h = now.height();
   const long frameW = std::max(0, width() - face_->width()), frameH = std::max(0, height() - face_->height());
@@ -2424,10 +2416,8 @@ void MainWindow::checkRealSize() {
     realTries_ = pointerWaits_ = 0;
     if (std::exchange(pendingZoom_, false) && !largeSeen_ && !real.large && isVisible() &&
         !isMinimized() && !isMaximized() && !isFullScreen()) rememberSize();
-    // Where the button is not reported the drag may go on after a pause: the manager then still has the proportions.
-    if (dragged_ && !std::exchange(buttonSeen_, false)) hintTimer_.start(kHintWait);
-    else { dragged_ = false; dragCtrl_ = -1; }
-    updateAspect();
+    dragged_ = buttonSeen_ = false;
+    dragCtrl_ = -1;
     face_->setSizing(false);
     if (shapeActive()) shapeTimer_.start(80);
   };
@@ -2435,8 +2425,7 @@ void MainWindow::checkRealSize() {
   if (real.pointerDown && pointerWaits_ < kPointerWaits) {
     pointerWaits_++;
     realTries_ = 0;
-    dragged_ = true;
-    updateAspect();   // Ctrl may have been pressed or let go
+    dragged_ = buttonSeen_ = true;
     realTimer_.start(100);
     return;
   }
@@ -2445,13 +2434,9 @@ void MainWindow::checkRealSize() {
   QSize want = proportionalSize(now, resizedFrom_);
   const auto near = [](const QSize &a, const QSize &b, int by) { return std::abs(a.width() - b.width()) <= by && std::abs(a.height() - b.height()) <= by; };
   if (near(now, want, 1)) want = now;   // whole pixels: the window manager may round the other way
-  // Without a button report, the pointer may still be holding this size.
-  // Mutter fights a small correction then. Give it the same quiet time as
-  // the aspect hint, but still correct the final pixels after release.
-  else if (dragged_ && !buttonSeen_ && !realTries_ && lastResize_.isValid() && near(now, want, 8)) {
-    const qint64 still = lastResize_.elapsed();
-    if (still < kHintWait) return realTimer_.start(int(kHintWait - still) + 30);
-  }
+  // Without a button report the mouse may only be resting, and the window manager would undo the correction with its next move.
+  else if (dragged_ && !buttonSeen_ && !realTries_ && lastResize_.isValid() && lastResize_.elapsed() < kUnseenWait)
+    return realTimer_.start(int(kUnseenWait - lastResize_.elapsed()) + 30);
   if (debugResize())
     std::fprintf(stderr, "NPQ_DEBUG_RESIZE: the real window is %dx%d, Qt's %dx%d, wanted %dx%d\n", now.width(), now.height(), width(), height(), want.width(), want.height());
   const bool agreed = now == want && near(size(), now, scale == 1 ? 0 : 1);
@@ -2459,7 +2444,6 @@ void MainWindow::checkRealSize() {
     settled_ = size();
     return done();
   }
-  if (dragged_ && realTries_ == 1) updateAspect();   // the button is up: do not constrain the correction itself
   if (size() != want) {
     correctSize(want);
   } else {

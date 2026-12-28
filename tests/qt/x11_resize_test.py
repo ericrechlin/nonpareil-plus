@@ -22,6 +22,7 @@ if sys.platform != "linux" or missing:
     sys.exit(77)
 SCREEN = (1600, 1200)
 KEY, BUTTON = args.grab.split()
+BORDER_BUTTON = 1
 QUIET = subprocess.DEVNULL
 abort = threading.Event()
 INPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "x11_input.py")
@@ -163,6 +164,31 @@ class Desktop:
         if key and not together: self.send("up " + key); time.sleep(1)   # let go, it changes nothing any more
         return held
 
+    def pull(self, edge, far, steps):
+        """The window's border itself, pulled outward by `far` pixels (inward: less than 0). The window's sizes on the way."""
+        extents = self.sh("xprop -id %s _NET_FRAME_EXTENTS" % self.id).split("=")[-1]
+        west, east, north, south = [max(1, int(v)) for v in re.findall(r"\d+", extents)] or [1] * 4
+        left, top, width, height = self.place()
+        x, y = left + width // 2, top + height // 2
+        dx = far * (("right" in edge) - ("left" in edge)); dy = far * (("bottom" in edge) - ("top" in edge))
+        if "left" in edge: x = left - west
+        if "right" in edge: x = left + width + east - 1
+        if "top" in edge: y = top - north
+        if "bottom" in edge: y = top + height + south - 1
+        self.send(f"move {x} {y}"); time.sleep(.2)
+        self.send(f"press {BORDER_BUTTON}"); time.sleep(.1)
+        sizes = [(width, height)]
+        if steps > 10: way = [i / steps for i in range(1, steps + 1)]
+        else: way = [.94 * i / steps for i in range(1, steps + 1)] + [.96, .98, 1]   # a hand slows down; KWin skips moves while the program draws
+        for part in way:
+            self.send(f"move {round(x + dx * part)} {round(y + dy * part)}")
+            if steps > 10 or part > .95: sizes.append(tuple(self.place()[2:]))
+            time.sleep(.06 if part > .95 else .01)
+        for _ in range(8): time.sleep(.06); sizes.append(tuple(self.place()[2:]))
+        self.send(f"release {BORDER_BUTTON}")
+        time.sleep(2)
+        return sizes
+
     def stop(self):
         errors = []
         # The manager needs its display and bus until it exits. Never leave the next row a running session.
@@ -220,12 +246,39 @@ def drag_keeps_proportions(model, name):
         d.stop()
 
 
+def edges(model, steps):
+    """The border pulled with the mouse: the window goes where the mouse goes, never back, and keeps the size, in the proportions."""
+    d = Desktop(model)
+    try:
+        wrong = []
+        d.sh("wmctrl -ir %s -e 0,400,250,-1,-1" % d.id); time.sleep(1)
+        bar = d.place()[3] - d.drawn()[-1][3]
+        for edge in ("right", "bottom", "left", "top", "bottom right", "top left"):
+            for far in (-100, 100):
+                before = d.place(); face_w, face_h = d.drawn()[-1][2:]
+                sizes = d.pull(edge, far, steps); after = d.place()
+                what = "%s edge pulled by %+d: %dx%d, held %dx%d, then %dx%d" % (edge, far, *before[2:], *sizes[-1], *after[2:])
+                sides = [i for i, names in enumerate((("left", "right"), ("top", "bottom"))) if any(n in edge for n in names)]
+                for i in sides:
+                    if abs(sizes[-1][i] - sizes[0][i] - far) > 3: wrong.append(what + ": the window does not follow the mouse")
+                    if any((b[i] - a[i]) * far < 0 for a, b in zip(sizes, sizes[1:])): wrong.append(what + ": it went against the mouse")
+                if min(abs(after[2 + i] - before[2 + i] - far) for i in sides) > 4: wrong.append(what + ": the size was not kept")
+                if off_shape(after[2], after[3] - bar, face_w, face_h) > 2: wrong.append(what + ": out of proportion")
+                if (after[2], after[3] - bar) * 2 != d.drawn()[-1]: wrong.append(what + ": the face does not fill the window")
+                for i, name in ((0, "left"), (1, "top")):   # the edge across stands still
+                    stays = before[i] + before[2 + i] - after[i] - after[2 + i] if name in edge else before[i] - after[i]
+                    if abs(stays) > 1: wrong.append(what + ": the opposite edge moved by %d" % stays)
+        return "%d pulls" % 12, wrong
+    finally:
+        d.stop()
+
+
 def off_shape(w, h, face_w, face_h):   # how many pixels the size is away from the proportions, at the nearer side
     return min(abs(w * face_h / face_w - h), abs(h * face_w / face_h - w))
 
 
 def border(model, case):
-    """The window's border keeps the proportions while it is dragged, and only where it is to."""
+    """While it is dragged the window has the size of the mouse; let go, it takes the proportions, and only where it is to."""
     d = Desktop(model, keep=case != "Keep Proportions off")
     try:
         bar = d.place()[3] - d.drawn()[-1][3]
@@ -249,16 +302,15 @@ def border(model, case):
         end = d.drag(.9, .9, 150, 60, key="Control_L" if case.startswith("Ctrl") else None, together=case == "Ctrl, let go with the mouse")
         d.seen.append(tuple(end[2:]))   # the last step may have come after the look at it
         free = {"Keep Proportions off": d.seen, "Ctrl in the middle": d.seen[-8:], "Ctrl, let go with the mouse": d.seen[-8:]}.get(case, [])
-        held = d.seen[5:18] if case.startswith("Ctrl") else [] if free else d.seen[2:]
-        # Openbox can start resizing on the second move. The third sample may
-        # still show that first size while the program sets the aspect hint.
-        if not free and d.seen[0] == (width, height) and d.seen[1] != d.seen[0] and d.seen[2] == d.seen[1]:
-            held = held[1:]
-        far = [(w, h) for w, h in held if off_shape(w, h - bar, face_w, face_h) > 2]
-        if far: wrong.append("%d of %d sizes on the way are out of proportion, first %dx%d, last %dx%d" % (len(far), len(held), *far[0], *far[-1]))
-        if held and not free:
+        for side, far in ((0, 150), (1, 60)):
+            way = [size[side] for size in d.seen]
+            if any(b < a for a, b in zip(way, way[1:])) or abs(way[-1] - (width, height)[side] - far) > 8:
+                wrong.append("the window does not follow the mouse: %s" % " ".join("%dx%d" % size for size in d.seen[::4]))
+                break
+        if not free:
             w, h = d.place()[2:]
             if (w, h - bar) * 2 != d.drawn()[-1]: wrong.append("the face does not fill the window after release")
+            if off_shape(w, h - bar, face_w, face_h) > 2: wrong.append("released, the window is %dx%d, out of proportion" % (w, h))
         if len(set(d.seen)) < 5: wrong.append("the window took only %d sizes" % len(set(d.seen)))
         if free and off_shape(free[-1][0], free[-1][1] - bar, face_w, face_h) <= 2: wrong.append("the proportions were held")
         if free and abs(d.place()[2] - free[-1][0]) + abs(d.place()[3] - free[-1][1]) > 0: wrong.append("dragged freely to %dx%d, it ended with %dx%d" % (*free[-1], *d.place()[2:]))
@@ -343,6 +395,7 @@ def quick(model):
 MENU = 64   # NPQ_OPT_MENU in qt_bridge.h
 TESTS = [("border: %s, %s" % (model, case), border, (model, case)) for model in ("15c", "41cx")
          for case in ("as it is", "turned", "without the menu bar", "Ctrl in the middle", "Ctrl, let go with the mouse", "Keep Proportions off")]
+TESTS += [("the border of %s in %d steps" % (model, steps), edges, (model, steps)) for model in ("15c", "41cx") for steps in (4, 40)]
 TESTS.append(("tiled HP-41CX", tile, ()))
 TESTS += [("maximized right after a zoom, %s" % model, quick, (model,)) for model in ("15c", "41cx")]
 TESTS += [("large: %s, %s" % (model, case), large, (model, case)) for model in ("15c", "41cx")

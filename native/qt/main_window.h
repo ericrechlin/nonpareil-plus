@@ -194,7 +194,6 @@ protected:
   void showEvent(QShowEvent *) override;
   void resizeEvent(QResizeEvent *) override;
   void moveEvent(QMoveEvent *) override;
-  bool nativeEvent(const QByteArray &type, void *message, qintptr *result) override;
 private slots:
   void tick();
   void programReplaced();   // an open Program Memory window reads the program again
@@ -388,22 +387,19 @@ private:
   QSize normalSize_;       // the size before maximizing, including a window opened maximized
   QSize largeSize_;        // the last size it had while maximized or full screen
   QTimer realTimer_;       // checkRealSize, until the real window and Qt's agree
-  void updateAspect();     // X11: the window manager holds the face's proportions while it resizes the window
-  QTimer aspectTimer_;
-  QSize beside_;           // what the window holds beside the face: the menu bar
   QSize uncorrected_, correctedFrom_;   // the size the last correction found, and resizedFrom_ then
   QSize resizedFrom_;      // the size before the resizing that realTimer_ waits for
   int realTries_ = 0, pointerWaits_ = 0;
   void followResize();     // the user resizes the window
   void correctSize(const QSize &to);
+  void findStill(const QRect &now);
   QRect realPlace() const;
   QElapsedTimer lastResize_, asked_;   // since the last new size, and since the X server was last asked about it
   qint64 askTook_ = 0;
-  QRect lastPlace_;        // where the window was at the last size
+  QRect lastPlace_, startPlace_;   // where the window was at the last size, and before the drag
   bool keepRight_ = false, keepBottom_ = false;   // the edge that stands still when the window is resized at the other one
   bool largeSeen_ = false;                        // the X server said that the window is maximized or full screen, which Qt may not know yet
   bool buttonSeen_ = false;                       // the X server reported the mouse button in this drag
-  QTimer hintTimer_;       // takes the proportions back from the window manager when the button is not reported
   bool dragged_ = false;   // that resizing is one with the mouse
   int ctrlOverride_ = -1, dragCtrl_ = -1;   // dragCtrl_: Ctrl at the last size of a drag, until the window is corrected
   bool ctrlHeld() const;
