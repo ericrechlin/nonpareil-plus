@@ -194,7 +194,7 @@ use **Import** in Program Memory to add a program.
 For the **Wand**, plug the **HP 82153A Barcode Wand** into a free HP-41 port.
 
 - On Windows, Linux and macOS, use **Tools → HP-41 Modules**, then **Tools → 82153A Barcode Wand...**.
-- On the web, use **Modules**, then the **Wand...** pen button beside it.
+- On the web, use **Modules**, then the **Wand** pen button beside it.
 - On Android, use **HP-41 → HP-41 modules**, then **HP-41 → Wand...**. With
   the side pane closed, the tool fills the screen.
 

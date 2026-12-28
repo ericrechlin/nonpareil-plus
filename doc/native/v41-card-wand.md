@@ -12,7 +12,7 @@ The command appears only while the module is installed.
 - **Windows, Linux and macOS.** Install the module under **Tools → HP-41 Modules**.
   Open **Tools → 82153A Barcode Wand...**.
 - **Web.** Open **Modules**, select the module and port and click **Plug in**.
-  Click the **Wand...** pen button next to Modules.
+  Click the **Wand** pen button next to Modules.
 - **Android.** Install the module under **HP-41 → HP-41 modules**. Choose
   **HP-41 → Wand...**. With the side pane open, the Wand tab repeats the
   calculator display. With the pane closed, the full page starts with the

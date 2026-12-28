@@ -145,8 +145,8 @@ def check_wand(page, url, output):
     entry = page.locator('#wand-entry')
     tree = page.locator('#tab-wand .wand-tree')
     top = tree.bounding_box()['y']
-    assert button.get_attribute('aria-label') == button.get_attribute('title') == 'Wand...'
-    assert page.locator('.panel[data-panel=wand] h2').inner_text() == 'Wand...'
+    assert button.get_attribute('aria-label') == button.get_attribute('title') == 'Wand'
+    assert page.locator('.panel[data-panel=wand] h2').inner_text() == 'Wand'
     assert tree.locator('details[open]').count() == 0
     first = tree.locator('summary').first
     assert first.text_content() == 'My programsCAT 1'
