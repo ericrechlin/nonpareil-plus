@@ -102,6 +102,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 - **Display digits.** Skins whose digits are drawn from lines and rectangles, as in Nonpareil 0.78, show them at the size and spacing the skin gives. Digits no longer touch each other.
 - **Slide switches.** You can click or tap each switch position on skins that place the positions as Nonpareil 0.78 does. To turn a calculator off, slide its switch to OFF.
 - **HP-67.** The decimal point blinks while **-x-** shows a number in a running program and during **STK**. On the HP-97, Error no longer shows a stray decimal point.
+- **Linux.** All calculators are listed again when the system language writes numbers with a decimal comma. In 1.0 only the HP-75C was.
 - **Linux sound.** Tones start sooner and return after the sound service restarts. If the service first starts after you open Nonpareil+, reopen the app to hear tones.
 
 **Installation and licenses**
