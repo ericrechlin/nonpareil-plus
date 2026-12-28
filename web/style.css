@@ -154,9 +154,12 @@ main { display: flex; flex: 1; min-height: 0; min-width: 0; }
 /* Fitted, the calculator is inside by construction: no scrollbar, which would narrow the area, refit,
    go away and come back. */
 #calc-pane.fit { overflow: hidden; }
-#home-link { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; align-self: center;
+/* Level with the model beside it, however many rows the toolbar takes: half of what the
+   model's box (20.3 px of text, 10 px of padding and border) is taller than the name's line. */
+#home-link { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap;
+  align-self: flex-start; margin-top: 5px;
   max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 515px) { #home-link { font-size: 12px; max-width: 4rem; } }
+@media (max-width: 515px) { #home-link { font-size: 12px; margin-top: 6.455px; max-width: 4rem; } }
 #home-link:hover, #home-link:focus-visible { color: var(--text); text-decoration: underline; }
 #tab-stack.active, #tab-cards.active { display: flex; flex-direction: column; }
 #stack-files { margin-top: auto; padding-top: 1rem; }

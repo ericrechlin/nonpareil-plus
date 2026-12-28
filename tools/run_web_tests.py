@@ -245,6 +245,7 @@ QUICK = [
     'test_web_state_other.py',
     'test_web_timer55.py',
     'test_web_toolbar_focus.py',
+    'test_web_toolbar_rows.py',
     'test_web_topcat_paper.py',
     'test_web_v41_debugger.py',
     'test_web_zoom_steps.py',
