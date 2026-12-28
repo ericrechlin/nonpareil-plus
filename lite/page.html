@@ -100,7 +100,7 @@
   .title h2 { margin: 0 }
   #status { position: fixed; z-index: 1; bottom: .35rem; left: .5rem; right: .5rem; width: fit-content; max-width: calc(100% - 2rem);
     background: var(--panel); padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .25rem }
-  [hidden], #status:empty { display: none !important }
+  [hidden], [data-away], #status:empty { display: none !important }
   #sidebars { grid-area: 2 / 2; display: flex; min-height: 0 }
   aside { overflow: auto; box-sizing: border-box; padding: .8rem;
     width: clamp(20rem, 30vw, 27rem); background: var(--panel); border-left: 1px solid var(--border) }

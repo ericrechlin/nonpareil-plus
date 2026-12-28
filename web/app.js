@@ -3415,6 +3415,23 @@ function setFaceScale(scale, remember) {
   if (remember) writePreference(ZOOM_PREFERENCE, String(faceScale));
 }
 
+/* A direction scrolls only when the calculator itself is too big for it. Its shadow and the handle at its corner reach
+ * past it, and give way where there is no room for them. */
+function syncFaceBars() {
+  const pane = $('calc-pane'), {width, height} = $('face-frame').getBoundingClientRect();
+  const wide = () => width > pane.clientWidth + 0.5, tall = () => height > pane.clientHeight + 0.5;
+  pane.style.overflow = 'hidden';
+  let across = !fitFace && wide(), down = !fitFace && tall();
+  if (across !== down) {   // the bar of one direction takes room from the other
+    pane.style.overflow = across ? 'scroll hidden' : 'hidden scroll';
+    if (across) down = tall();
+    else across = wide();
+  }
+  pane.style.overflow = (across ? 'auto ' : 'hidden ') + (down ? 'auto' : 'hidden');
+  if (!across) pane.scrollLeft = 0;
+  if (!down) pane.scrollTop = 0;
+}
+
 function applyZoom() {
   if (!currentModel) return;
   const handle = $('face-resize');
@@ -3462,6 +3479,7 @@ function applyZoom() {
   syncMagnifyControl();   /* each orientation has its own choice */
   syncKeymapLabelsControl();
   $('calc-pane').classList.toggle('fit', fitFace);
+  syncFaceBars();
   scheduleFaceShadow();
   drawEmbeddedPaper();
   drawCardOverlay();
@@ -3537,6 +3555,7 @@ onResize(() => {
 });
 observeSize(() => {
   if (fitFace || $('face-frame').classList.contains('pixel-aligned')) applyZoom();
+  else if (currentModel) syncFaceBars();
 }, $('calc-pane'), $('card-label-strip'));
 
 /* The core bakes the paper into the skin with nearest sampling at
@@ -5026,6 +5045,9 @@ document.body.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || surface.document.querySelector('dialog[open]')) return;
   if (!$('docs-menu').hidden) { docsMenuOpen(false); $('docs-button').focus(); }
   else if (!$('overlay-menu').hidden) { overlayMenuOpen(false); $('overlay-button').focus(); }
+  /* A panel over the calculator goes first. With the focus inside, it handles Escape itself. */
+  else if (panelsOver() && shownPanels().length && !$('side-pane').contains(/** @type {Node} */ (e.target)))
+    closePanel(shownPanels()[0]);
   else return;
   e.preventDefault();
   e.stopPropagation();
@@ -6245,6 +6267,7 @@ function configureModelPanels(replaced = false) {
   const isHp41 = !!cCall('has_module_ports');
   const hasWand = isHp41 && !!cCall('has_wand');
   panelButton('wand').hidden = !hasWand;
+  if (!hasWand && putAway.delete('wand')) refreshWand.close();
   if (!hasWand && openPanels.includes('wand')) {
     openPanels = openPanels.filter(name => name !== 'wand');
     savePanels();
@@ -6300,7 +6323,7 @@ function configureModelPanels(replaced = false) {
   programsTab.hidden = !frozenPanels.has('programs') && !cCall('progmem_supported') && !catalog;
   if (!frozenPanels.has('programs') && (replaced || !programHasEdits())) {
     programReset(catalog);
-    if (programsTab.classList.contains('active') && !programsTab.hidden) progmemReload();
+    if ((programsTab.classList.contains('active') || putAway.has('programs')) && !programsTab.hidden) progmemReload();
   }
   /* The Program Library also offers the HP-41 RAW programs (native/program_library.h). */
   $('program-library-panel').hidden = !cCall('program_library_supported');
@@ -7268,6 +7291,11 @@ const PANEL_REM = { stack: 20, 'nut-ram': 30, 'program-debugger': 30, programs: 
 const PANEL_MIN_REM = 16;
 /** @type {Map<string, HTMLElement>} */
 const panels = new Map();
+/* The tab's panels while the calculator is in the On top window, and those of them not opened there since. A panel only
+ * put away keeps what it shows and what it is doing, as if it were open. One opened in that window goes on in the tab
+ * when something typed into it is not used yet. */
+let tabPanels = [];
+const putAway = new Set(), openedOnTop = new Set();
 /* Only panels still open on the current calculator. */
 let openPanels = (() => {
   let names = null;
@@ -7286,7 +7314,10 @@ function panelApplies(name) {
   return !button.hidden && button.style.display !== 'none';
 }
 function shownPanels() { return openPanels.filter(panelApplies); }
-function panelsStacked() { return surface.matchMedia('(max-width: 719px)').matches; }
+function narrowWindow() { return surface.matchMedia('(max-width: 719px)').matches; }
+function panelsStacked() { return surface === window && narrowWindow(); }
+/* In a narrow On top window one panel at a time lies over the calculator, which keeps its size. */
+function panelsOver() { return surface !== window && narrowWindow(); }
 function remPixels() { return parseFloat(surface.getComputedStyle(surface.document.documentElement).fontSize); }
 /* The calculator keeps at least 360 px, and 30% of the window. */
 function panelRoom() { return surface.innerWidth - Math.max(360, 0.3 * surface.innerWidth); }
@@ -7310,11 +7341,15 @@ function panelHoldsEdit(name) {
     (name === 'stack' && stackHasEdits()) || (name === 'nut-ram' && nutRamEditing) ||
     registerDirtyFields().some(field => $('tab-' + name).contains(field.input));
 }
+function panelHoldsText(name) {
+  return panelHoldsEdit(name) || [...toolInputs].some(id => $('tab-' + name).contains($(id))) ||
+    (name === 'wand' && !!$('tab-wand').querySelector('input').value);
+}
 function layoutPanels() {
   const shown = shownPanels(), stacked = panelsStacked();
   for (const [name, panel] of panels) {
     const on = shown.includes(name), button = panelButton(name);
-    if (name === 'wand' && !on && !panel.hidden) refreshWand.close();
+    if (name === 'wand' && !on && !panel.hidden && !putAway.has(name)) refreshWand.close();
     panel.hidden = !on;
     /* A long open library must not separate Settings from the keypad.
      * Keep the saved order for when the panels go side by side again. */
@@ -7330,6 +7365,7 @@ function layoutPanels() {
 }
 /* Lay the panels out, first closing the oldest ones the window has no room for; `keep` stays. */
 function syncPanels(keep) {
+  if (panelsOver()) openPanels = shownPanels().slice(-1);
   while (!panelsStacked()) {
     const shown = shownPanels();
     if (shown.length < 2 || shown.reduce((sum, name) => sum + panelWidth(name), 0) <= panelRoom()) break;
@@ -7340,6 +7376,7 @@ function syncPanels(keep) {
   layoutPanels();
 }
 function savePanels() {
+  if (surface !== window) return;   // the tab's own panels come back with the calculator
   writePreference(PANELS_PREFERENCE, JSON.stringify(openPanels));
   writePreference(PANEL_PREFERENCE, openPanels.length ? 'open' : 'closed');
   if (openPanels.length) writePreference(PANEL_TAB_PREFERENCE, openPanels[openPanels.length - 1]);
@@ -7365,10 +7402,12 @@ function refreshPanel(name) {
     refreshProgramCapacity();
 }
 function showPanel(name) {
-  if (!openPanels.includes(name)) openPanels.push(name);
+  if (!openPanels.includes(name) || panelsOver()) openPanels = [...openPanels.filter(other => other !== name), name];
+  const kept = putAway.delete(name);
+  if (surface !== window) openedOnTop.add(name);
   syncPanels(name);
   savePanels();
-  refreshPanel(name);
+  if (!kept || name !== 'programs') refreshPanel(name);   // the listing keeps its place and message
   if (name === 'settings' && panelsStacked()) {
     $('tab-settings').scrollTop = 0;
     $('toolbar').scrollIntoView({block: 'start'});
@@ -7378,7 +7417,14 @@ function showPanel(name) {
   if (panelsStacked()) surface.requestAnimationFrame(() => surface.requestAnimationFrame(() =>
     panels.get(name).scrollIntoView({ block: 'nearest' })));
 }
+/* After a click or tap on a toolbar button what is typed goes to the calculator. From the keyboard (detail 0) the focus stays. */
+function typeAfterClick(event) {
+  if (!event.detail) return false;
+  faceCanvas.focus({preventScroll: true});
+  return true;
+}
 function closePanel(name) {
+  openedOnTop.delete(name);
   openPanels = openPanels.filter(other => other !== name);
   syncPanels();
   /* The next tap can precede the resize observer. */
@@ -8281,7 +8327,7 @@ for (const button of /** @type {NodeListOf<HTMLElement>} */ (surface.document.qu
     /* a page script's click never opens the first panel */
     if (!event.isTrusted && !openPanels.length) return;
     showPanel(name);
-    if (name === 'settings' && !event.detail) $('speed-range').focus();
+    if (!typeAfterClick(event) && name === 'settings') $('speed-range').focus();
   });
 }
 onResize(() => syncPanels());
@@ -10697,7 +10743,10 @@ $('keymap-labels').onchange = () => {
   showKeymapLabels();
   syncKeymapLabelsControl();
 };
-$('rotate-button').onclick = () => { rotateTo(otherOrientation()).finally(syncRotateControl); };
+$('rotate-button').onclick = event => {
+  typeAfterClick(event);
+  rotateTo(otherOrientation()).finally(syncRotateControl);
+};
 $('magnify-display').onchange = () => {
   if (!currentModel || !cCall('has_magnify')) return syncMagnifyControl();
   const orientation = shownOrientation();
@@ -11165,7 +11214,7 @@ $('theme').onclick = event => {
   themeChoice = THEMES[(THEMES.indexOf(themeChoice) + 1) % THEMES.length];
   writePreference(THEME_PREFERENCE, themeChoice);
   applyTheme(themeChoice);
-  if (event.detail) faceCanvas.focus({preventScroll: true});
+  typeAfterClick(event);
 };
 
 /* The top bar folds away; a small triangle brings it back. */
@@ -11177,10 +11226,10 @@ function setHeaderCollapsed(collapsed) {
 }
 setHeaderCollapsed(readPreference(HEADER_PREFERENCE) === '1');
 for (const [id, collapsed] of /** @type {[string, boolean][]} */ ([['collapse-header', true], ['expand-header', false]]))
-  $(id).onclick = () => {
+  $(id).onclick = event => {
     writePreference(HEADER_PREFERENCE, collapsed ? '1' : '0');
     setHeaderCollapsed(collapsed);
-    $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
+    if (!typeAfterClick(event)) $(collapsed ? 'expand-header' : 'collapse-header').focus({preventScroll: true});
   };
 
 /* Restore the saved layout. The first open checks which panels apply. */
@@ -11220,16 +11269,32 @@ function moveView(next) {
   paperFrameRequest = 0;
   shadowPending = false;
   for (const binding of viewBindings) binding.stop();
+  if (surface === window) {   // On top opens with the calculator alone
+    tabPanels = openPanels;
+    openPanels = [];
+    for (const name of tabPanels) putAway.add(name);
+  }
   surface = next;
+  if (surface === window) {
+    openPanels = [...tabPanels, ...[...openedOnTop].filter(name => !tabPanels.includes(name) && panelHoldsText(name))]
+      .filter(panelApplies);
+    for (const name of openPanels) if (openedOnTop.has(name)) putAway.add(name);   // it stays open, now in the tab
+    openedOnTop.clear();
+  }
+  surface.document.body.classList.toggle('on-top', surface !== window);
   releaseInputs();
   function layout() {
     if (surface !== next) return;
     syncPanels();
     applyZoom();
+    for (const name of shownPanels()) if (name !== 'programs' || !putAway.has(name)) refreshPanel(name);
+    if (surface === window) putAway.clear();
     repaintBackTab();
     schedulePaperDraw();
   }
   if (surface !== window) {
+    // Until the style sheet is there the page is several windows long. Only the calculator's own area ever scrolls.
+    surface.document.documentElement.style.overflow = 'hidden';
     const link = surface.document.createElement('link');
     link.rel = 'stylesheet';
     link.href = /** @type {HTMLLinkElement} */ (document.querySelector('link[rel="stylesheet"]')).href;

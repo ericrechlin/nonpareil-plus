@@ -200,7 +200,7 @@ available, opens a smaller window with the browser's own title bar.
   import/export and V41 LOD import/export — all through the same core code paths as the
   native frontends.
 - **Wand.** On an HP-41, open **Modules**, select **HP 82153A Barcode Wand**
-  and a free port, then click **Plug in**. Click the **Wand...** pen button.
+  and a free port, then click **Plug in**. Click the **Wand** pen button.
   All sections start closed. **My programs** (CAT 1) follows the global labels
   in memory. **Module functions** (CAT 2) and **Functions** (CAT 3) come next.
   **Characters** marks printer symbols that look different on the display.

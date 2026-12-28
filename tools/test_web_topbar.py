@@ -113,8 +113,8 @@ def on_top(browser, url):
     small.click('#appearance-button')
     small.wait_for_selector('#appearance-dialog:modal')
     small.close()
-    page.wait_for_selector('#tab-settings.active')
     page.wait_for_selector('#appearance-dialog:modal')
+    assert page.locator('#tab-settings').is_hidden()   # the tab had no panel open
     assert page.evaluate('first[0] === nonpareilTest.module() && first[1] === document.body')
     page.close()
 
@@ -145,8 +145,8 @@ def check_wand(page, url, output):
     entry = page.locator('#wand-entry')
     tree = page.locator('#tab-wand .wand-tree')
     top = tree.bounding_box()['y']
-    assert button.get_attribute('aria-label') == button.get_attribute('title') == 'Wand...'
-    assert page.locator('.panel[data-panel=wand] h2').inner_text() == 'Wand...'
+    assert button.get_attribute('aria-label') == button.get_attribute('title') == 'Wand'
+    assert page.locator('.panel[data-panel=wand] h2').inner_text() == 'Wand'
     assert tree.locator('details[open]').count() == 0
     first = tree.locator('summary').first
     assert first.text_content() == 'My programsCAT 1'
