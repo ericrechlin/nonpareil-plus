@@ -294,7 +294,7 @@ int main(int argc,char **argv) {
       settings_show(w);assert(IsWindow(settings_window)&&!IsWindowEnabled(w));
       assert(!GetDlgItem(settings_window,41)&&!child_text(settings_window,"Printer paper:"));
       RECT kbd;assert(GetWindowRect(GetDlgItem(settings_window,43),&kbd));MapWindowPoints(NULL,settings_window,(POINT*)&kbd,2);
-      assert(kbd.left==160&&kbd.top==425);
+      assert(kbd.left==160&&kbd.top==452);
       SendMessage(settings_window,WM_COMMAND,IDOK,0);assert(!IsWindow(settings_window)&&IsWindowEnabled(w));
       assert(np_ws_paper_font(window_settings.flags)==(i!=0));
       char path[4096];np_window_settings stored=np_ws_defaults();

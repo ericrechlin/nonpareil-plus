@@ -27,6 +27,11 @@ int main(int argc,char **argv) {
                                      0x4e505753u^(2u*16777619u)^((NP_WS_TOP|NP_WS_TITLE|NP_WS_MENU)*65537u),0};
   FILE *old=fopen(path,"wb");assert(old&&fwrite(&released,1,sizeof released,old)==sizeof released&&!fclose(old));
   read=np_ws_defaults();assert(np_ws_read(path,&read)==1&&!memcmp(&released,&read,sizeof read)&&!(read.flags&NP_WS_EXIT_SAVE));
+  /* A file of 1.0 has Reopen Last Calculator On Start off, and so has a start without a file. */
+  assert(!(np_ws_defaults().flags&NP_WS_REOPEN)&&!(read.flags&NP_WS_REOPEN));
+  /* 1.0 refuses a file with a flag it does not know: that is this one only, and only while it is on. */
+  const uint32_t known_to_1_0=(131071u&~(128u|8192u))|524288u;
+  assert(NP_WS_FLAGS==(known_to_1_0|NP_WS_REOPEN)&&!(np_ws_defaults().flags&~known_to_1_0));
   /* Every flag except the mutually exclusive Choose Calculator pair. */
   const uint32_t all=NP_WS_FLAGS&~NP_WS_KNOWN_FRESH;
   s.flags=NP_WS_KNOWN_RESUME|NP_WS_KNOWN_FRESH;s.checksum=np_ws_checksum(&s);assert(!np_ws_valid(&s)&&!np_ws_write(path,&s));

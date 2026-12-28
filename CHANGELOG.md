@@ -19,6 +19,7 @@ Everything saved with 1.0 opens. Programs built from this source still call them
 
 - **Automatic saves on the desktop.** Auto Save On Exit is on by default. Closing the window saves a calculator you’ve used. A new calculator you haven’t touched doesn’t get saved. If you clicked OK in Settings in 1.0, your previous choice still applies, even if you turned this option off.
 - **DM Style HP-41.** Automatic saves on the desktop remember the view you chose with DISP even if you pressed no other key.
+- **Reopening on Windows.** With **Reopen Last Calculator On Start** on in Settings, Nonpareil+ starts with the calculator you closed last. It is off by default.
 - **Unsaved changes.** If Auto Save On Exit is off, you can choose **Save**, **Don’t Save** or **Cancel** when closing a desktop calculator with unsaved changes. You also get a chance to save before switching calculators or opening a state file, unless **Auto Save Files** saves for you.
 - **Factory Reset on Windows** mentions programs and plug-in modules only on calculators that support them.
 - **Unapplied edits.** On Linux, macOS and the web, closing Program Memory hides your draft. Reopen it to continue. Windows, Android and Lite ask before discarding edits. If a reset or a change of calculator would discard edits, you can cancel and finish editing first. Android also keeps unfinished program text when it recreates the screen. On the web and in Lite, the browser also asks before you reload or close the page while program text is still being edited.

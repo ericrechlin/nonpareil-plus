@@ -69,7 +69,7 @@ static void factory_reset_dialog(HWND w) {
     last_tick=GetTickCount64();
     return;
   }
-  autosave_from[0]=0;
+  autosave_from[0]=0;front_file_is(path);
   follow_calculator(w,false);
   np_pause_notice_clear(&pause_notice);
   paused=!sim_running(app->sim);
@@ -607,7 +607,7 @@ static bool autosave_write(const char *path,bool automatic) {
     if(*kept&&MoveFileA(kept,path)&&!noted)kept_noted(app->kml->model,NULL);
     return false;
   }
-  autosave_not_own=false;
+  autosave_not_own=false;front_file_is(path);
   memset(&session_file,0,sizeof session_file);own_look(path,&session_file);
   if(!companion)autosave_listed(path);
   return true;
@@ -781,7 +781,7 @@ static bool settings_restore_state(HWND w,const char *selected_path) {
                 "Restore state",MB_OK|MB_ICONERROR);
     return false;
   }
-  if(app){np_release(app);ok=np_state_restore(app,selected_path);if(ok){autosave_from[0]=0;np_set_saved(app);}}
+  if(app){np_release(app);ok=np_state_restore(app,selected_path);if(ok){autosave_from[0]=0;np_set_saved(app);front_file_is(selected_path);}}
   char own[4096];
   if(ok&&autosave_path(own,sizeof own)&&settings_same_file(selected,own)){autosave_not_own=false;autosave_own();}
   if(ok)replaced_prune(app->kml->model,selected,&made);
@@ -897,6 +897,64 @@ static bool latest_state(const char *model,char *out,size_t size,FILETIME *when,
     RegCloseKey(key);
   }
   return out[0]!=0;
+}
+/* Settings > Reopen Last Calculator On Start. %LOCALAPPDATA%\NonpareilPlus\last-closed.txt names the calculator that was
+   closed last in any window: its model, its skin and the file it was last saved in or opened from (none: an empty line),
+   a line each. It is written also with the setting off, so that turning it on in one window counts for the others. */
+static bool last_closed_path(char *path,size_t size) {
+  char directory[4096];
+  if(!settings_directory("LOCALAPPDATA",directory,sizeof directory))return false;
+  int n=snprintf(path,size,"%s\\last-closed.txt",directory);
+  return n>0&&(size_t)n<size;
+}
+static void last_closed_note(void) {
+  static char skin[4096],text[3*4096];char path[4096];
+  if(!app||!app->kml->model||!np_known_id(app->kml->model)||!last_closed_path(path,sizeof path))return;
+  DWORD got=GetFullPathNameA(current_skin,sizeof skin,skin,NULL);
+  if(!got||got>=sizeof skin)return;
+  int n=snprintf(text,sizeof text,"%s\n%s\n%s\n",app->kml->model,skin,front_file);
+  if(n>0&&n<(int)sizeof text)np_write_file_atomic(path,text,(size_t)n);
+}
+static bool last_closed_read(char model[64],char skin[4096],char state[4096]) {
+  char path[4096];
+  FILE *f=last_closed_path(path,sizeof path)?fopen(path,"rb"):NULL;
+  if(!f)return false;
+  bool ok=true;
+  const struct {char *text;int size;} line[]={{model,64},{skin,4096},{state,4096}};
+  for(int i=0;i<3&&ok;i++) {
+    char *end=fgets(line[i].text,line[i].size,f)?strchr(line[i].text,'\n'):NULL;
+    if(end)*end=0;else ok=false;
+  }
+  fclose(f);
+  return ok&&np_known_id(model)&&*skin;
+}
+/* A calculator that is still open in another window is not opened twice. A file that is missing or cannot be read is
+   named and left alone; the window then stays empty, as without the setting. */
+static void last_closed_open(HWND w) {
+  static char skin[4096],state[4096];char model[64],claim[96];
+  if(!last_closed_read(model,skin,state))return;
+  snprintf(claim,sizeof claim,"keeper:%s",model);
+  np_claim *mine=np_claim_name(claim);
+  if(!mine)return;
+  HCURSOR was=SetCursor(LoadCursor(NULL,IDC_WAIT));known_refresh();SetCursor(was);
+  if(GetFileAttributesA(skin)==INVALID_FILE_ATTRIBUTES) {   /* the program is in another folder now */
+    const np_known_calculator *item=variant_entry(&known_calculators,model);
+    if(!item)item=np_known_find(&known_calculators,model);
+    if(item&&!strcmp(item->id,model))snprintf(skin,sizeof skin,"%s",item->path);
+  }
+  const char *file=*state?state:skin,*extension=strrchr(file,'.');
+  HANDLE there=CreateFileA(file,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
+  if(there==INVALID_HANDLE_VALUE) {
+    char message[4300];
+    snprintf(message,sizeof message,"The last calculator cannot be reopened. Its file is missing or cannot be read:\n%s",file);
+    MessageBoxA(w,message,"Reopen Last Calculator",MB_OK|MB_ICONWARNING);
+  } else {
+    CloseHandle(there);
+    if(!*state)load(w,skin);
+    else if(extension&&!_stricmp(extension,".lod"))load_lod(w,state);
+    else load_state(w,skin,state,state,false,NULL);
+  }
+  np_claim_release(mine);
 }
 static void autosave_timer(HWND w,ULONGLONG now) {
   if(!autosave_last){autosave_last=now;return;}
@@ -1427,28 +1485,29 @@ static HWND settings_control(HWND w,const char *kind,const char *text,DWORD styl
 static LRESULT CALLBACK settings_proc(HWND w,UINT message,WPARAM wp,LPARAM lp) {
   switch(message) {
   case WM_CREATE: {
-    int beep_row = np_beep_supported(app) ? 27 : 0;
-    settings_control(w,"BUTTON","General",BS_GROUPBOX,10,6,570,227+beep_row,0);
-    for(int i=0;i<NP_WS_GENERAL_OPTIONS;i++) {settings_control(w,"BUTTON",np_ws_options[i].label,BS_AUTOCHECKBOX|WS_TABSTOP,24,28+i*27,i==NP_WS_GENERAL_OPTIONS-1?270:540,24,10+i);CheckDlgButton(w,10+i,(window_settings.flags&np_ws_options[i].bit)?BST_CHECKED:BST_UNCHECKED);}
-    /* Beside the last general option: the dialog has no height to spare. */
-    settings_control(w,"BUTTON","Clock from the computer",BS_AUTOCHECKBOX|WS_TABSTOP,300,28+(NP_WS_GENERAL_OPTIONS-1)*27,264,24,45);
+    const bool beep = np_beep_supported(app);
+    const int extra = beep ? 54 : 27;   /* the rows below Auto Save On Exit */
+    settings_control(w,"BUTTON","General",BS_GROUPBOX,10,6,570,227+extra,0);
+    for(int i=0;i<NP_WS_GENERAL_OPTIONS;i++) {settings_control(w,"BUTTON",np_ws_options[i].label,BS_AUTOCHECKBOX|WS_TABSTOP,24,28+i*27,np_ws_options[i].bit==NP_WS_EXIT_SAVE?270:540,24,10+i);CheckDlgButton(w,10+i,(window_settings.flags&np_ws_options[i].bit)?BST_CHECKED:BST_UNCHECKED);}
+    /* Beside Auto Save On Exit: the dialog has no height to spare. */
+    settings_control(w,"BUTTON","Clock from the computer",BS_AUTOCHECKBOX|WS_TABSTOP,300,163,264,24,45);
     CheckDlgButton(w,45,np_hp41_host_clock()?BST_CHECKED:BST_UNCHECKED);
-    if (beep_row) {
-      settings_control(w,"BUTTON","Allow Beep",BS_AUTOCHECKBOX|WS_TABSTOP,24,190,540,24,44);
+    if (beep) {
+      settings_control(w,"BUTTON","Allow Beep",BS_AUTOCHECKBOX|WS_TABSTOP,24,217,540,24,44);
       CheckDlgButton(w,44,(window_settings.flags&NP_WS_BEEP_DISABLED)?BST_UNCHECKED:BST_CHECKED);
     }
-    settings_control(w,"STATIC","Choose Calculator,\r\nRecent Calculators:",0,24,191+beep_row,150,44,0);
-    HWND known=settings_control(w,"COMBOBOX","",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,180,193+beep_row,384,120,42);
+    settings_control(w,"STATIC","Choose Calculator,\r\nRecent Calculators:",0,24,191+extra,150,38,0);   /* ends above the lower line of General */
+    HWND known=settings_control(w,"COMBOBOX","",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,180,193+extra,384,120,42);
     SendMessageA(known,CB_ADDSTRING,0,(LPARAM)"Ask whether to resume the model's latest saved state");
     SendMessageA(known,CB_ADDSTRING,0,(LPARAM)"Always resume the model's latest saved state");
     SendMessageA(known,CB_ADDSTRING,0,(LPARAM)"Always start a new calculator");
     SendMessage(known,CB_SETCURSEL,(window_settings.flags&NP_WS_KNOWN_RESUME)?1:(window_settings.flags&NP_WS_KNOWN_FRESH)?2:0,0);
-    settings_control(w,"STATIC","Auto saves go to %LOCALAPPDATA%\\NonpareilPlus\\Autosave.\r\nOpen one with File > Open State; your files are untouched.",0,18,241+beep_row,560,56,0);
-    settings_control(w,"BUTTON","Style",BS_GROUPBOX,10,301+beep_row,570,196,0);
-    for(int i=NP_WS_GENERAL_OPTIONS;i<NP_WS_OPTION_COUNT;i++){settings_control(w,"BUTTON",np_ws_options[i].label,BS_AUTOCHECKBOX|WS_TABSTOP,24,323+beep_row+(i-NP_WS_GENERAL_OPTIONS)*26,200,24,10+i);CheckDlgButton(w,10+i,(window_settings.flags&np_ws_options[i].bit)?BST_CHECKED:BST_UNCHECKED);}
-    settings_control(w,"STATIC","With title hidden, drag the non-key display area.\r\nRight-click off keys/switches for the main menu.",0,240,327+beep_row,320,50,0);
-    settings_control(w,"STATIC","Smooth scaling:",0,24,395+beep_row,130,24,0);
-    HWND scaling=settings_control(w,"COMBOBOX","",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,160,391+beep_row,240,120,40);
+    settings_control(w,"STATIC","Auto saves go to %LOCALAPPDATA%\\NonpareilPlus\\Autosave.\r\nOpen one with File > Open State; your files are untouched.",0,18,241+extra,560,56,0);
+    settings_control(w,"BUTTON","Style",BS_GROUPBOX,10,301+extra,570,196,0);
+    for(int i=NP_WS_GENERAL_OPTIONS;i<NP_WS_OPTION_COUNT;i++){settings_control(w,"BUTTON",np_ws_options[i].label,BS_AUTOCHECKBOX|WS_TABSTOP,24,323+extra+(i-NP_WS_GENERAL_OPTIONS)*26,200,24,10+i);CheckDlgButton(w,10+i,(window_settings.flags&np_ws_options[i].bit)?BST_CHECKED:BST_UNCHECKED);}
+    settings_control(w,"STATIC","With title hidden, drag the non-key display area.\r\nRight-click off keys/switches for the main menu.",0,240,327+extra,320,50,0);
+    settings_control(w,"STATIC","Smooth scaling:",0,24,395+extra,130,24,0);
+    HWND scaling=settings_control(w,"COMBOBOX","",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,160,391+extra,240,120,40);
     for(int i=NP_WS_LANCZOS;i<=NP_WS_NEAREST;i++)SendMessageA(scaling,CB_ADDSTRING,0,(LPARAM)np_ws_scaling_labels[i]);
     SendMessage(scaling,CB_SETCURSEL,window_settings.scaling,0);
     /* The paper style is offered only while the HP
@@ -1462,7 +1521,7 @@ static LRESULT CALLBACK settings_proc(HWND w,UINT message,WPARAM wp,LPARAM lp) {
        Keyboard moves up; OK then carries the stored choices over. The
        choices are one for every model, so without a calculator open the row
        stays. */
-    int row=425+beep_row;
+    int row=425+extra;
     /* Blue print color (View > Blue Print Color before): a printing calculator's paper in navy; one setting for
        every model, shown while a printer is open (or no calculator is). It sits beside the paper row, or alone. */
     bool blue_print=!app||(np_capabilities(app)&NP_CAP_PRINTER);
@@ -1489,16 +1548,16 @@ static LRESULT CALLBACK settings_proc(HWND w,UINT message,WPARAM wp,LPARAM lp) {
     SendMessageA(keys,CB_ADDSTRING,0,(LPARAM)"Semantic");
     SendMessageA(keys,CB_ADDSTRING,0,(LPARAM)"Alphabetic");
     SendMessage(keys,CB_SETCURSEL,(window_settings.flags&NP_WS_ALPHA_KEYS)?1:0,0);
-    settings_control(w,"BUTTON","Disassembler",BS_GROUPBOX,10,505+beep_row,570,146,0);
+    settings_control(w,"BUTTON","Disassembler",BS_GROUPBOX,10,505+extra,570,146,0);
     arch_t arch=app?(arch_t)calcdef_get_arch(sim_get_calcdef(app->sim)):ARCH_MAX;
     for(int i=0;i<4;i++) {
-      HWND radio=settings_control(w,"BUTTON",np_dialect_description((np_dialect_t)i),BS_AUTORADIOBUTTON|WS_TABSTOP|(i==0?WS_GROUP:0),24,527+beep_row+i*26,540,24,30+i);
+      HWND radio=settings_control(w,"BUTTON",np_dialect_description((np_dialect_t)i),BS_AUTORADIOBUTTON|WS_TABSTOP|(i==0?WS_GROUP:0),24,527+extra+i*26,540,24,30+i);
       EnableWindow(radio,arch==ARCH_MAX||np_dialect_supported(arch,(np_dialect_t)i));
       CheckDlgButton(w,30+i,window_settings.dialect==(unsigned)i?BST_CHECKED:BST_UNCHECKED);
     }
-    settings_control(w,"STATIC","Unavailable dialects use Nonpareil for this architecture.",0,18,657+beep_row,560,24,0);
-    settings_control(w,"BUTTON","OK",BS_DEFPUSHBUTTON|WS_TABSTOP|WS_GROUP,370,693+beep_row,96,28,IDOK);
-    settings_control(w,"BUTTON","Cancel",BS_PUSHBUTTON|WS_TABSTOP,476,693+beep_row,96,28,IDCANCEL);return 0;
+    settings_control(w,"STATIC","Unavailable dialects use Nonpareil for this architecture.",0,18,657+extra,560,24,0);
+    settings_control(w,"BUTTON","OK",BS_DEFPUSHBUTTON|WS_TABSTOP|WS_GROUP,370,693+extra,96,28,IDOK);
+    settings_control(w,"BUTTON","Cancel",BS_PUSHBUTTON|WS_TABSTOP,476,693+extra,96,28,IDCANCEL);return 0;
   }
   case WM_COMMAND:
     if(LOWORD(wp)==IDOK) {
@@ -1560,7 +1619,7 @@ static LRESULT CALLBACK settings_proc(HWND w,UINT message,WPARAM wp,LPARAM lp) {
 }
 static void settings_show(HWND w) {
   if(IsWindow(settings_window)){SetForegroundWindow(settings_window);return;}
-  settings_window=CreateWindowExA(WS_EX_DLGMODALFRAME,"NonpareilSettings","Settings",WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU,100,100,606,773+(np_beep_supported(app)?27:0),w,NULL,GetModuleHandle(NULL),NULL);
+  settings_window=CreateWindowExA(WS_EX_DLGMODALFRAME,"NonpareilSettings","Settings",WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU,100,100,606,800+(np_beep_supported(app)?27:0),w,NULL,GetModuleHandle(NULL),NULL);
   tool_scale(settings_window);
   if(settings_window){EnableWindow(w,FALSE);ShowWindow(settings_window,SW_SHOW);SetFocus(GetDlgItem(settings_window,10));}
 }
