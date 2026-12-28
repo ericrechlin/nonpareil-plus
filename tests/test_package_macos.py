@@ -155,18 +155,30 @@ if sources:
                   max(epochs['doc/package/' + name] for name in guides if name.startswith('doc/')),
                   'a folder has the newest time in it')
 
-        # The copy for the disk image is verified with its times set, and nothing is made of a copy that fails.
-        for refused in (False, True):
-            commands = []
+        # The copy for the disk image is verified with its times set, and nothing is made of a copy that fails. The app in
+        # the finished image is verified too: one that fails there leaves no image, and none stays mounted.
+        for refused in (None, 'copy', 'image'):
+            commands, mounts, verified = [], [], []
+            image, content = work / 'dist' / pm.DMG_NAME, work / f'image-{refused}'
 
             def fake_run(command, **kwargs):
                 commands.append(command[:4] if command[0] == 'codesign' else command[:2])
                 if '--out' in command:
                     return fake_iconset(command)
+                if command[:2] == ['hdiutil', 'create']:
+                    pm.shutil.copytree(command[command.index('-srcfolder') + 1], content, symlinks=True)
+                    Path(command[-1]).write_bytes(b'image')
+                if command[:2] == ['hdiutil', 'attach']:
+                    check(command[-1] == str(image) and '-readonly' in command, f'the finished image is mounted: {command}')
+                    mounts.append(command[command.index('-mountpoint') + 1])
+                    pm.shutil.copytree(content, mounts[-1], symlinks=True, dirs_exist_ok=True)
+                if command[:2] == ['hdiutil', 'detach']:
+                    mounts.remove(command[-1])
                 if '--strict' in command:
+                    verified.append('image' if str(Path(command[-1]).parent) in mounts else 'copy')
                     readme = Path(command[-1]) / 'Contents/Resources/README.md'
                     check(int(readme.stat().st_mtime) == epochs['doc/package/README.md'], 'verified before the times were set')
-                    if refused:
+                    if refused == verified[-1]:
                         raise subprocess.CalledProcessError(1, command)
                 return Result(0)
 
@@ -179,8 +191,10 @@ if sources:
                     check(not refused, 'a disk image was made of an app whose signature is refused')
                 except subprocess.CalledProcessError:
                     check(refused, 'the verified app was refused')
-            check(['codesign', '--verify', '--deep', '--strict'] in commands, 'the copy for the disk image is verified')
-            check((['hdiutil', 'create'] in commands) is not refused, f'the disk image and the signature: {commands}')
+            check(verified == (['copy'] if refused == 'copy' else ['copy', 'image']), f'{refused} refused: verified {verified}')
+            check((['hdiutil', 'create'] in commands) is (refused != 'copy'), f'the disk image and the signature: {commands}')
+            check(not mounts, f'{refused} refused: still mounted at {mounts}')
+            check(image.exists() is (refused is None), f'{refused} refused: the disk image in dist')
 
 # Check the bundle inventory even on a machine without the Apple tools.
 with tempfile.TemporaryDirectory() as tmp:

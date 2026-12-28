@@ -333,7 +333,21 @@ def check_bundle_qt(app, universal):
         raise ValueError(f'unexpected codec in bundle: {path}')
 
 
+def verify_dmg(output, name):
+    """Mount the finished disk image where nothing else is and check the signature of the app in it."""
+    with tempfile.TemporaryDirectory(prefix='np-dmg-mount-') as mount:
+        subprocess.run(['hdiutil', 'attach', '-readonly', '-nobrowse', '-mountpoint', mount, str(output)],
+                       check=True, capture_output=True)
+        try:
+            subprocess.run(['codesign', '--verify', '--deep', '--strict', str(Path(mount) / name)], check=True)
+        finally:
+            if subprocess.run(['hdiutil', 'detach', mount], capture_output=True).returncode:   # still in use
+                subprocess.run(['hdiutil', 'detach', '-force', mount], check=True, capture_output=True)
+    print(f'package_macos: verified the signature of {name} in {Path(output).name}')
+
+
 def write_dmg(app, output):
+    """Make the disk image. One whose app does not pass codesign is deleted."""
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():
@@ -350,6 +364,11 @@ def write_dmg(app, output):
             ['hdiutil', 'create', '-volname', APP_NAME, '-srcfolder', str(stage),
              '-ov', '-format', 'UDZO', str(output)],
             check=True, capture_output=True)
+    try:
+        verify_dmg(output, Path(app).name)
+    except BaseException:
+        output.unlink(missing_ok=True)
+        raise
     return output
 
 

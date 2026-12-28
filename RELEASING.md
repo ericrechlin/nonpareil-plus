@@ -140,6 +140,8 @@ provide `x86_64`, and it is built for macOS 14.4. `make deploy` runs `make check
 and the Qt tests, builds the DMG, then `gh release upload` of
 `dist/nonpareil-plus.dmg` onto the GitHub release tagged with `v` followed by the name in VERSION.
 A skipped or failed test stops that publish. The bundle is ad-hoc signed.
+`make dmg` mounts the finished image and runs `codesign --verify --deep --strict` on the
+app in it; if that fails, it deletes the image and stops.
 Everyday `make` stays the Homebrew development build.
 
 ## The Linux packages
