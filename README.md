@@ -96,8 +96,10 @@ loading a program types it in as a BASIC file. See [the HP-75C](doc/package/doc/
   On recent versions of macOS, that is in the Privacy & Security section;
   scroll down to the bottom and find the line that says
   `"Nonpareil+" was blocked to protect your Mac.` Click the `Open Anyway`
-  button on that line. [Building it from source](#build-the-macos-version)
-  bypasses all this.
+  button on that line; that will bring up *another* dialog where you will have
+  to click a *different* `Open Anyway` button, then likely authorize it with
+  your password or a biometric. [Building from source](#build-the-macos-version)
+  bypasses all this hassle.
 - **Android 8.0 or later**. Install `nonpareil-plus-<version>.apk` on an ARM64 or x86-64
   device and open Nonpareil+. The APK includes the models, cards and programs.
   Install a new version over the old one: calculators, programs, settings and faceplate
