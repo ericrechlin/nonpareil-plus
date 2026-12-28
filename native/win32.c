@@ -140,6 +140,12 @@ typedef struct {char name[MAX_PATH],hash[65],from[65];unsigned long long size;lo
 static char autosave_from[65];
 static own_file session_file;   /* the session's file as written or taken over */
 static bool autosave_touched;
+/* The file that the calculator in front was last saved in or opened from; empty: a new one. */
+static char front_file[4096];
+static void front_file_is(const char *path) {
+  DWORD n=*path?GetFullPathNameA(path,sizeof front_file,front_file,NULL):0;
+  if(!n||n>=sizeof front_file)front_file[0]=0;
+}
 static bool autosave_checkpoint(HWND w,bool cancellable);
 static bool tools_may_go(HWND w);
 static void follow_calculator(HWND w,bool board);
@@ -1101,7 +1107,7 @@ static bool state_save_as(HWND w,char *path) {
     return false;
   }
   autosave_touched|=np_changed(app);
-  np_set_saved(app);
+  np_set_saved(app);front_file_is(path);
   state_remember(app->kml->model,path);
   return true;
 }
@@ -1412,6 +1418,7 @@ static bool load_state(HWND w,const char *path,const char *state,const char *ori
   np_audio_silence();
   snprintf(current_skin,sizeof current_skin,"%s",path);
   app = next;autosave_from[0]=0;autosave_not_own=!opening;
+  front_file_is(original?original:state?state:"");
   if(opening)autosave_own();   /* Open State has already kept the replaced file. */
   if(original&&!*notice)autosave_resumed(original,state);
   paper_app_seen=NULL;
@@ -1645,7 +1652,7 @@ static void load_lod(HWND w, const char *document) {
     np_audio_silence();
     np_set_changed(candidate,false);   /* as its file has it */
     np_known_firmware_faces(&known_calculators,candidate);
-    app = candidate;autosave_from[0]=0;autosave_not_own=true;paper_app_seen=NULL;
+    app = candidate;autosave_from[0]=0;autosave_not_own=true;paper_app_seen=NULL;front_file_is(document);
     paper_resume(app);
     turbo_f12=false;
     selected_speed = speed_load(app->kml->model);
@@ -2040,13 +2047,17 @@ static void back_register(void) {
 /* File > New Window starts this executable again with no arguments, as a
    bare start (Choose Calculator in its own window). With Single Instance on, that start
    would only bring this window forward, so the item is grayed then (WM_INITMENUPOPUP). */
+#define NEW_WINDOW_MARK "NP_NEW_WINDOW"
 static void new_window(HWND w) {
   WCHAR self[MAX_PATH+2],command[MAX_PATH+4];
   DWORD n=GetModuleFileNameW(NULL,self,MAX_PATH);
   STARTUPINFOW start={sizeof start};PROCESS_INFORMATION process;
   if(n&&n<MAX_PATH){
     swprintf(command,sizeof command/sizeof command[0],L"\"%ls\"",self);
-    if(CreateProcessW(self,command,NULL,NULL,FALSE,0,NULL,NULL,&start,&process)){
+    SetEnvironmentVariableA(NEW_WINDOW_MARK,"1");   /* an empty window, also with Reopen Last Calculator On Start */
+    BOOL started=CreateProcessW(self,command,NULL,NULL,FALSE,0,NULL,NULL,&start,&process);
+    SetEnvironmentVariableA(NEW_WINDOW_MARK,NULL);
+    if(started){
       CloseHandle(process.hThread);CloseHandle(process.hProcess);return;
     }
   }
@@ -3583,6 +3594,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         np_release(app);
         if(!app->card_busy&&autosave_path(path,sizeof path))autosave_write(path,false);
       }
+      last_closed_note();
       remember_scale(w);
       paper_keep(app);
     }
@@ -3601,6 +3613,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
       return 0;
     }
     if((window_settings.flags&NP_WS_EXIT_SAVE)&&app&&companion)keeper_closing_note(w);
+    last_closed_note();
     DestroyWindow(w);return 0;
   }
   case WM_LBUTTONDOWN:
@@ -4385,6 +4398,8 @@ static void command_streams(void) {
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
                    int show) {
   startup_mark("WinMain");
+  const bool new_one=GetEnvironmentVariableA(NEW_WINDOW_MARK,NULL,0)!=0;
+  SetEnvironmentVariableA(NEW_WINDOW_MARK,NULL);
   static command_line_args command;
   read_arguments(&command);
   if(command.headless) {
@@ -4654,6 +4669,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   if(request.has_known)known_open(w,&request.known);
   else if(request.document[0])load_document(w,request.document);
   else if(request.console&&!request.usage[0])load_lod(w,""); /* /console alone: the prepared HP-41CV */
+  else if((window_settings.flags&NP_WS_REOPEN)&&!new_one&&!request.usage[0]&&!request.files.nmods&&!request.files.nprograms)
+    last_closed_open(w);
   if(app&&request.console) {
     sim_stop(app->sim);
     paused=true;

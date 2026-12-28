@@ -206,6 +206,11 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     state_messages++;
     return IDOK;
   }
+  if (!strcmp(scenario, "reopen-last") && (!strcmp(title, "Reopen Last Calculator") || !strcmp(title, "Restore state"))) {
+    printf("  %s: %s\n", title, text);
+    state_messages++;
+    return IDOK;
+  }
   if (!strcmp(title, "Saved Calculator Kept")) {
     printf("%s: %s\n", title, text);
     snprintf(kept_message, sizeof kept_message, "%s", text);
@@ -507,7 +512,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "wand", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families", "reopen-last"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -4860,10 +4865,16 @@ static int settings_fits_case(HWND w) {
   printf("Settings at %d dpi: %ld,%ld to %ld,%ld, OK button %ld..%ld, work area to %ld,%ld\n",dpi,frame.left,frame.top,frame.right,frame.bottom,
          ok.top,ok.bottom,monitor.rcWork.right,monitor.rcWork.bottom);
   fflush(stdout);
+  /* A label paints its whole rectangle: none may reach the line of the box it stands in. */
+  HWND general=FindWindowExA(settings_window,NULL,"Button","General"),label=FindWindowExA(settings_window,NULL,"Static","Choose Calculator,\r\nRecent Calculators:");
+  InvalidateRect(label,NULL,TRUE);UpdateWindow(label);   /* as when another window was over it */
+  RECT box,text;require(general&&label&&GetWindowRect(general,&box)&&GetWindowRect(label,&text),"General and its label");
   save_screen("settings",settings_window,0);
   require(frame.left>=monitor.rcWork.left&&frame.top>=monitor.rcWork.top&&frame.right<=monitor.rcWork.right&&frame.bottom<=monitor.rcWork.bottom,
           "all of Settings is on the screen");
   EnumChildWindows(settings_window,settings_fits_child,(LPARAM)settings_window);
+  printf("the label ends %ld pixels above the end of General\n",box.bottom-text.bottom);fflush(stdout);
+  require(text.bottom<=box.bottom-3,"the label leaves the lower line of General whole");
   SendMessage(settings_window,WM_COMMAND,IDCANCEL,0);
   require(!settings_window&&IsWindowEnabled(w),"Cancel closes Settings");
   puts("Settings fits the screen and its texts fit their controls");
@@ -7188,6 +7199,186 @@ static int reopen_programs(void) {
   return !!bad;
 }
 
+/* Settings > Reopen Last Calculator On Start, each start of the program a process of its own. A step says what the start must
+   show and what is done then: MODEL,DISPLAY,KEYS,END,MESSAGES ("-": no calculator, any display, no keys). */
+static int reopen_last_box(HWND w) {
+  require(!app, "off: the window is empty");
+  window_settings.flags |= NP_WS_EXIT_SAVE;
+  SendMessage(w, WM_COMMAND, SETTINGS, 0);
+  int id = 0;
+  char label[80];
+  for (int i = 10; i < 20 && !id; i++)
+    if (GetDlgItemTextA(settings_window, i, label, sizeof label) && !strcmp(label, "Reopen Last Calculator On Start")) id = i;
+  require(id && IsDlgButtonChecked(settings_window, id) == BST_UNCHECKED, "the check box, off");
+  CheckDlgButton(settings_window, id, BST_CHECKED);
+  RedrawWindow(settings_window, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN);
+  save_screen("reopen-setting", settings_window, 0);
+  SendMessage(settings_window, WM_COMMAND, IDOK, 0);
+  np_window_settings saved;
+  char path[4096];
+  require(settings_file(path, sizeof path) && np_ws_read(path, &saved) == 1 && (saved.flags & NP_WS_REOPEN), "OK keeps it");
+  SendMessage(w, WM_CLOSE, 0, 0);
+  return 0;
+}
+static int reopen_last_case(HWND w) {
+  char model[16], text[32], keys[16], end[16], path[4096], skin[4096], state[4096], last[64];
+  int messages = 0;
+  if (!strcmp(program_step, "box")) return reopen_last_box(w);
+  require(sscanf(program_step, "%15[^,],%31[^,],%15[^,],%15[^,],%d", model, text, keys, end, &messages) == 5, "a step");
+  require(settings_file(path, sizeof path) && np_ws_read(path, &window_settings) == 1, "the settings of this start");
+  const char *is = app ? app->kml->model : "-";
+  bool ok = !strcmp(is, model) && state_messages == messages;
+  if (app) {
+    close_run(50);
+    if (*text != '-') ok = ok && shows(text);
+    if (!strcmp(getenv("NP_PROGRAM_ARGUMENTS"), " ") && !getenv("NP_REOPEN_MOVED"))
+      ok = ok && last_closed_read(last, skin, state) && same_path(skin, current_skin);
+  }
+  printf("%s start %s: HP-%s, %d message(s), %s; step %s\n", ok ? "ok  " : "FAIL", getenv("NP_PROGRAM_ARGUMENTS"), is, state_messages,
+         current_skin, program_step);
+  if (!ok) return 1;
+  if (app && *text != '-') {
+    InvalidateRect(w, NULL, FALSE);
+    UpdateWindow(w);
+    save_screen("reopened", w, 0);
+  }
+  for (const char *k = keys; *k && *k != '-'; k++) close_key(*k);
+  if (!strcmp(end, "end")) {   /* Windows shuts down: no WM_CLOSE */
+    SendMessage(w, WM_ENDSESSION, TRUE, 0);
+    return 0;
+  }
+  if (!strcmp(end, "hold")) {
+    SetEvent(doslink_event("held"));
+    doslink_wait(doslink_event("leave"), "the window is asked to close");
+  }
+  if (!strncmp(end, "firmware", 8)) {
+    const char *other = np_firmware_name(app, 1);
+    require(other != NULL, "a second firmware");
+    if (end[8]) require(!strcmp(np_firmware_current(app), other), "the other firmware is back");
+    else {
+      char name[256];
+      snprintf(name, sizeof name, "%s", other);
+      require(strcmp(np_firmware_current(app), name), "the first firmware runs");
+      firmware_apply(w, name, false);
+      close_run(50);
+      close_key('5');
+    }
+  }
+  if (!strcmp(end, "ask")) {   /* Auto Save On Exit is off */
+    changes_answered = true;
+    snprintf(export_path, sizeof export_path, "%s\\mine.nst", program_folder);
+    SetTimer(NULL, 0, 30, close_question_timer);
+    require(close_with(w, IDCANCEL) == 1 && IsWindow(w), "unsaved changes: the question, and Cancel stays");
+    require(close_with(w, IDYES) == 1, "the question again, and Save");
+  } else SendMessage(w, WM_CLOSE, 0, 0);
+  require(!IsWindow(w), "the window closed");
+  return 0;
+}
+static HANDLE reopen_last_start(const char *arguments, const char *step) {
+  require(SetEnvironmentVariableA("NP_PROGRAM_ARGUMENTS", *arguments ? arguments : " "), "the command line");
+  return program_start(step);
+}
+static int reopen_last_step(const char *arguments, const char *step) { return program_end(reopen_last_start(arguments, step), step); }
+static void reopen_last_settings(unsigned flags) {
+  char path[4096];
+  np_window_settings s = np_ws_defaults();
+  /* Always start a new calculator: that is for Choose Calculator, and this setting does not follow it. */
+  s.flags = NP_WS_TITLE | NP_WS_MENU | NP_WS_KNOWN_FRESH | flags;
+  require(settings_file(path, sizeof path) && np_ws_write(path, &s), "the settings");
+}
+static bool reopen_last_bytes(const char *path, const char *text, size_t size) {
+  static char now[1 << 20];
+  FILE *f = fopen(path, "rb");
+  size_t n = f ? fread(now, 1, sizeof now, f) : 0;
+  if (f) fclose(f);
+  return f && n == size && !memcmp(now, text, n);
+}
+static int reopen_last_programs(void) {
+  static char whole[1 << 20];
+  char run[32], folder[MAX_PATH + 1], file[MAX_PATH + 16], argument[MAX_PATH + 32], model[64], skin[4096], state[4096], aside[4200], record[4096];
+  snprintf(run, sizeof run, "%lu", GetCurrentProcessId());
+  require(SetEnvironmentVariableA("NP_PROGRAM_RUN", run) && GetEnvironmentVariableA("APPDATA", folder, sizeof folder), "name the run");
+  HANDLE held = doslink_event("held"), leave = doslink_event("leave"), first;
+  int bad = 0;
+  reopen_last_settings(NP_WS_EXIT_SAVE);
+  bad += reopen_last_step("/model 35", "35,-,7,close,0");
+  bad += reopen_last_step("", "-,-,-,close,0");   /* off: as before */
+  bad += reopen_last_step("", "box");
+  bad += reopen_last_step("", "35,7,8,close,0");
+  bad += reopen_last_step("", "35,78,-,close,0");
+  if (bad) { puts("FAIL the setting"); return 1; }
+  require(last_closed_read(model, skin, state) && *state, "the state of the HP-35");
+  snprintf(file, sizeof file, "%s\\file.nst", folder);
+  snprintf(argument, sizeof argument, "\"%s\"", file);
+  require(CopyFileA(state, file, TRUE), "a state file");
+  /* two windows, closed one after the other */
+  first = reopen_last_start("/model 25", "25,-,4,hold,0");
+  doslink_word(held, first);
+  bad += reopen_last_step("/model 35", "35,-,9,close,0");
+  bad += reopen_last_step("", "35,9,-,close,0");
+  SetEvent(leave);
+  bad += program_end(first, "hold");
+  bad += reopen_last_step("", "25,4,-,close,0");
+  /* open in another window */
+  ResetEvent(held); ResetEvent(leave);
+  first = reopen_last_start("/model 25", "25,-,6,hold,0");
+  doslink_word(held, first);
+  bad += reopen_last_step("", "-,-,-,close,0");
+  SetEvent(leave);
+  bad += program_end(first, "hold");
+  bad += reopen_last_step("", "25,6,-,close,0");
+  /* a file, then the end of the Windows session */
+  bad += reopen_last_step(argument, "35,78,-,close,0");
+  bad += reopen_last_step("", "35,78,1,end,0");
+  bad += reopen_last_step("", "35,781,-,close,0");
+  /* without Auto Save On Exit */
+  reopen_last_settings(NP_WS_REOPEN);
+  bad += reopen_last_step("", "35,781,2,ask,0");
+  require(last_closed_read(model, skin, state), "the last calculator");
+  if (!strstr(state, "\\mine.nst")) { printf("FAIL saved as mine.nst, noted as %s\n", state); bad++; }
+  bad += reopen_last_step("", "35,7812,-,close,0");
+  bad += reopen_last_step("/model 25", "25,-,-,close,0");
+  bad += reopen_last_step("", "25,-,-,close,0");   /* never saved, never used: a new one of the same model */
+  reopen_last_settings(NP_WS_REOPEN | NP_WS_EXIT_SAVE);
+  bad += reopen_last_step("/model 80-adaptive", "80,-,-,firmware,0");
+  bad += reopen_last_step("", "80,-,-,firmware2,0");
+  /* a file that is gone, in use or damaged */
+  bad += reopen_last_step("/model 35", "35,-,5,close,0");
+  require(last_closed_read(model, skin, state) && last_closed_path(record, sizeof record), "the state of the HP-35");
+  snprintf(aside, sizeof aside, "%s.aside", state);
+  require(MoveFileA(state, aside), "take the state away");
+  bad += reopen_last_step("", "-,-,-,close,1");
+  require(GetFileAttributesA(state) == INVALID_FILE_ATTRIBUTES && MoveFileA(aside, state), "the state is back");
+  HANDLE lock = CreateFileA(state, GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+  require(lock != INVALID_HANDLE_VALUE, "lock the state");
+  bad += reopen_last_step("", "-,-,-,close,1");
+  CloseHandle(lock);
+  FILE *f = fopen(state, "rb");
+  size_t size = f ? fread(whole, 1, sizeof whole, f) : 0;
+  require(f && size > 100 && size < sizeof whole && !fclose(f), "read the state");
+  for (int i = 0; i < 3; i++) {   /* empty, not a state, half of one */
+    const char *text = i == 1 ? "no state" : whole;
+    const size_t n = i == 1 ? 8 : i == 2 ? size / 2 : 0;
+    require((f = fopen(state, "wb")) && fwrite(text, 1, n, f) == n && !fclose(f), "damage the state");
+    bad += reopen_last_step("", "-,-,-,close,1");
+    if (!reopen_last_bytes(state, text, n)) { printf("FAIL the damaged file %d was changed\n", i); bad++; }
+  }
+  require((f = fopen(state, "wb")) && fwrite(whole, 1, size, f) == size && !fclose(f), "the whole state again");
+  bad += reopen_last_step("", "35,5,-,close,0");
+  /* File > New Window stays empty */
+  SetEnvironmentVariableA(NEW_WINDOW_MARK, "1");
+  bad += reopen_last_step("", "-,-,-,close,0");
+  SetEnvironmentVariableA(NEW_WINDOW_MARK, NULL);
+  /* the program was moved to another folder */
+  require(last_closed_read(model, skin, state) && (f = fopen(record, "wb")), "the last calculator");
+  fprintf(f, "35\nC:\\gone\\35.kml\n%s\n", state);
+  fclose(f);
+  SetEnvironmentVariableA("NP_REOPEN_MOVED", "1");
+  bad += reopen_last_step("", "35,5,-,close,0");
+  CloseHandle(held); CloseHandle(leave);
+  printf("%s Reopen Last Calculator On Start\n", bad ? "FAIL" : "PASS");
+  return !!bad;
+}
 static const struct review_case {
   const char *name;
   const wchar_t *arguments;
@@ -7220,6 +7411,7 @@ static const struct review_case {
   {"tools-75c",L"build/all-calculators/75c-adaptive/75c.kml",tools_case},
   {"doslink-75c",L"build/all-calculators/75c-adaptive/75c.kml",doslink_case},
   {"reopen-families",L"",reopen_case},
+  {"reopen-last",L"",reopen_last_case},
   {"recent-calculators",L"build/all-calculators/35/35.kml",recent_case},
   {"keymap-15c",L"build/all-calculators/15c-adaptive/15c.kml",keymap_case},
   {"keymap-41cx",L"build/all-calculators/41cx-adaptive/41cx.kml",keymap_case},
@@ -7321,7 +7513,7 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
      the read came first. */
   known_refresh();
   rebuild_recent_menu(w);
-  require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument")), "own main window opened");
+  require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument") || !strcmp(scenario,"reopen-last")), "own main window opened");
   /* The cases were written with these two off; "defaults" has what holds without a setting. */
   if (strcmp(scenario, "defaults")) { window_settings.flags &= ~NP_WS_EXIT_SAVE; keep_proportions = false; }
   result = selected->run(w);
@@ -7331,7 +7523,7 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
 }
 
 int main(int argc, char **argv) {
-  if (argc==3 && (!strcmp(argv[1],"doslink-75c") || !strcmp(argv[1],"reopen-families"))) program_step = argv[2];
+  if (argc==3 && (!strcmp(argv[1],"doslink-75c") || !strcmp(argv[1],"reopen-families") || !strcmp(argv[1],"reopen-last"))) program_step = argv[2];
   for (size_t i=0; (argc==2 || program_step) && i<sizeof cases/sizeof cases[0]; i++)
     if (!strcmp(argv[1],cases[i].name)) selected = &cases[i];
   if (!selected) {
@@ -7347,7 +7539,9 @@ int main(int argc, char **argv) {
     require(GetEnvironmentVariableA("NP_PROGRAM_RUN",name,sizeof name) && GetEnvironmentVariableA("APPDATA",program_folder,sizeof program_folder),
             "started by the case itself");
     const char *model = strchr(program_step,':');
-    if (model)
+    if (!strcmp(scenario,"reopen-last"))
+      swprintf(command_line, sizeof command_line / sizeof *command_line,L"audit.exe %hs",getenv("NP_PROGRAM_ARGUMENTS"));
+    else if (model)
       swprintf(command_line, sizeof command_line / sizeof *command_line,
                strncmp(program_step,"open:",5) ? L"audit.exe /model %hs%hs" : L"audit.exe \"%hs\\%hs.nst\"",
                strncmp(program_step,"open:",5) ? "" : program_folder, model+1);
@@ -7387,6 +7581,7 @@ int main(int argc, char **argv) {
   }
   if (selected->run == doslink_case && !program_step) result = doslink_programs();
   else if (selected->run == reopen_case && !program_step) result = reopen_programs();
+  else if (selected->run == reopen_last_case && !program_step) result = reopen_last_programs();
   else audit_application_main(GetModuleHandle(NULL),NULL,NULL,SW_SHOWNORMAL);
   if (program_step) return result;
   if (selected->run == startup_keys) {

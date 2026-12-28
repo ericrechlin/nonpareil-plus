@@ -35,7 +35,9 @@ enum {
   /* 1x during key presses and PSE is permanent; the
      two option bits (131072, 262144) are gone. */
   NP_WS_BEEP_DISABLED=524288u, /* clear in older settings files */
-  NP_WS_FLAGS=(131071u&~(128u|8192u))|NP_WS_BEEP_DISABLED
+  /* A start without a calculator or file opens the calculator closed last. */
+  NP_WS_REOPEN=1048576u, /* clear in older settings files */
+  NP_WS_FLAGS=(131071u&~(128u|8192u))|NP_WS_BEEP_DISABLED|NP_WS_REOPEN
 };
 /* The Printer paper style a record selects: for the built-in printers the
    HP printer font, unless the dot matrix was chosen explicitly; for the
@@ -56,9 +58,10 @@ static const np_ws_option np_ws_options[]={
   {NP_WS_SINGLE_MODEL,"Single Instance per Calculator (one window for each model)"},
   {NP_WS_AUTOSAVE,"Auto Save Files (every 60 seconds and before switching)"},
   {NP_WS_EXIT_SAVE,"Auto Save On Exit"},
+  {NP_WS_REOPEN,"Reopen Last Calculator On Start"},
   {NP_WS_TITLE,"Show Title Bar"},
   {NP_WS_MENU,"Show Menu Bar"}};
-enum { NP_WS_GENERAL_OPTIONS=6, NP_WS_OPTION_COUNT=sizeof np_ws_options/sizeof np_ws_options[0] };
+enum { NP_WS_GENERAL_OPTIONS=7, NP_WS_OPTION_COUNT=sizeof np_ws_options/sizeof np_ws_options[0] };
 /* Fixed-width versioned record, published in one atomic file replacement. */
 typedef struct { uint32_t magic,version,flags,dialect,checksum,scaling; } np_window_settings;
 static uint32_t np_ws_checksum(const np_window_settings *s) {

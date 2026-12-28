@@ -22,6 +22,8 @@ Files** is on. Your settings from 1.0 still apply.
 - **Settings > Auto Save On Exit** is the save when you close Nonpareil+. It is on at first; with it off, Nonpareil+ asks after
   a change. **Auto Save Files** also saves every 60 seconds, and without asking before another calculator takes its place. It
   is off at first. When you choose the calculator again, Nonpareil+ offers to resume it.
+- On Windows, **Settings > Reopen Last Calculator On Start** opens the calculator you closed last when you start Nonpareil+
+  without a file; it is off at first. On Linux and a Mac, Nonpareil+ always reopens the last calculator.
 - **File > Save State As** saves the calculator in a file of your own, and **File > Open State** opens it. The file also
   opens in Nonpareil+ on Android and in a browser.
 - The automatic saves are in `%LOCALAPPDATA%\NonpareilPlus\Autosave` on Windows, and on Linux in the folders `autosave`
