@@ -249,6 +249,7 @@ QUICK = [
     'test_web_toolbar_rows.py',
     'test_web_topcat_paper.py',
     'test_web_v41_debugger.py',
+    'test_web_zoom_bars.py',
     'test_web_zoom_steps.py',
 ]
 

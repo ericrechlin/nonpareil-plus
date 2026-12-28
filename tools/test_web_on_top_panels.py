@@ -53,8 +53,8 @@ def visible_bars():
             browser.close()
 
 
-def tab(browser, base, model='41cx'):
-    context = browser.new_context(viewport={'width': 1500, 'height': 950})
+def tab(browser, base, model='41cx', scale=1):
+    context = browser.new_context(viewport={'width': 1500, 'height': 950}, device_scale_factor=scale)
     context.add_init_script(OPENS)
     page = context.new_page()
     page.goto(base + '/index.html')

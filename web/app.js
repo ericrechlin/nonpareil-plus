@@ -3415,6 +3415,23 @@ function setFaceScale(scale, remember) {
   if (remember) writePreference(ZOOM_PREFERENCE, String(faceScale));
 }
 
+/* A direction scrolls only when the calculator itself is too big for it. Its shadow and the handle at its corner reach
+ * past it, and give way where there is no room for them. */
+function syncFaceBars() {
+  const pane = $('calc-pane'), {width, height} = $('face-frame').getBoundingClientRect();
+  const wide = () => width > pane.clientWidth + 0.5, tall = () => height > pane.clientHeight + 0.5;
+  pane.style.overflow = 'hidden';
+  let across = !fitFace && wide(), down = !fitFace && tall();
+  if (across !== down) {   // the bar of one direction takes room from the other
+    pane.style.overflow = across ? 'scroll hidden' : 'hidden scroll';
+    if (across) down = tall();
+    else across = wide();
+  }
+  pane.style.overflow = (across ? 'auto ' : 'hidden ') + (down ? 'auto' : 'hidden');
+  if (!across) pane.scrollLeft = 0;
+  if (!down) pane.scrollTop = 0;
+}
+
 function applyZoom() {
   if (!currentModel) return;
   const handle = $('face-resize');
@@ -3462,6 +3479,7 @@ function applyZoom() {
   syncMagnifyControl();   /* each orientation has its own choice */
   syncKeymapLabelsControl();
   $('calc-pane').classList.toggle('fit', fitFace);
+  syncFaceBars();
   scheduleFaceShadow();
   drawEmbeddedPaper();
   drawCardOverlay();
@@ -3537,6 +3555,7 @@ onResize(() => {
 });
 observeSize(() => {
   if (fitFace || $('face-frame').classList.contains('pixel-aligned')) applyZoom();
+  else if (currentModel) syncFaceBars();
 }, $('calc-pane'), $('card-label-strip'));
 
 /* The core bakes the paper into the skin with nearest sampling at
