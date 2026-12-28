@@ -1,8 +1,8 @@
 # Nonpareil+ changelog
 
-## 1.1 (not released yet)
+## 1.1 (2026-12-28)
 
-Everything saved with 1.0 opens. Programs built from this source still call themselves 1.0.
+You can open calculators saved in 1.0.
 
 **New in 1.1**
 

@@ -366,10 +366,19 @@ class PackagedWebTests(Folder):
         names = [f'nonpareil-faceplates-{pac}-{pac_version(pac)[0]}.zip' for pac in run_web_tests.PACKAGED.values()]
         for name in ['web.zip', *names]:
             (self.folder / name).touch()
+        self.found('web.zip', names)
+        published = self.folder / 'published'   # pacs that this release does not hold
+        published.mkdir()
+        for name in names:
+            (self.folder / name).rename(published / name)
+        with mock.patch.dict(run_web_tests.os.environ, NP_PUBLISHED_PACS=str(published)):
+            self.found('web.zip', names)
+
+    def found(self, web, names):
         results, commands = self.run_all(True)
         self.assertEqual(set(results), {'PASS'})
         for command in commands:
-            self.assertEqual(Path(command[0]).name, 'web.zip')
+            self.assertEqual(Path(command[0]).name, web)
             self.assertIn(Path(command[1]).name, names)
 
 

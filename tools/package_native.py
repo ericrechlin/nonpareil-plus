@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Package already-built native preview artifacts; does not publish anything."""
+"""Package existing native builds without publishing them."""
 from pathlib import Path
 import re
 import argparse

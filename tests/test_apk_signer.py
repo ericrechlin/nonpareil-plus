@@ -162,6 +162,10 @@ class Sign(Folder):
         self.release({'app.apk': zipped(), self.PAC.replace('0.3', '9.9') + '.apk': zipped()})
         self.assertEqual(self.sign(), [])
 
+    def test_a_release_holds_only_new_pacs(self):
+        with mock.patch('faceplate_pac.pac_version', lambda pac: ({'classic': '0.3', 'photo': '9.9'}[pac], 1)):
+            self.assertEqual(check_apk_signer.new_pacs(), ['photo'])
+
     def test_a_published_pac_stays_the_three_published_files(self):
         files = {self.PAC + '.apk': zipped() + b'the published signature', self.PAC + '.zip': zipped(b'zip'),
                  self.PAC + '-source.zip': zipped(b'old scripts')}

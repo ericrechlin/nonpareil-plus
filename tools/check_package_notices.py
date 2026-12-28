@@ -10,6 +10,7 @@ from zipfile import ZipFile
 from native_version import asset_names
 from release_notices import (CLASSIC_UPSTREAM, ROOT, app_notices, check_libxml, file_bytes,
                              pac_notices, pac_sources, source_notices, verify_archive)
+from check_apk_signer import new_pacs
 from faceplate_pac import pac_version
 from source_policy import libxml_source
 
@@ -26,7 +27,7 @@ def check(dist, web_build, xml):
         (names["apk"], app_notices("android"), "assets/"),
         (names["source"], source_notices(ROOT, xml), "nonpareil-plus/"),
     ]
-    for pac in ("classic", "photo"):
+    for pac in new_pacs():
         version, _ = pac_version(pac)
         name = f"nonpareil-faceplates-{pac}-{version}"
         source_prefix = name + "-source/"

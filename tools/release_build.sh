@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Build and package a release from a clean checkout, as README.md and RELEASING.md describe: the host
 # tools and prepared trees, Windows x64 and x86, the web runtime and the Android APK, then the web and
-# native packages, the Classic and Photo pacs, the package-time audit, the Linux .deb and AppImage
+# native packages, the Classic or Photo pac if its version is new, the package-time audit, the Linux .deb and AppImage
 # (tools/linux_packages.sh, where Qt 6 is installed), SHA256SUMS and SOURCE-COMMIT (dist/). Where Playwright's
 # Chromium starts it then opens the web ZIP with the Classic and Photo pacs in a browser.
 #
@@ -14,8 +14,8 @@
 #
 # Environment:
 #   NP_SIGN_LATER=1      on a machine without the private terms: tools/sign_release.py checks with them
-#   HPSLOT_J or NP_JOBS  cores to use (default 2). With 4 or more, independent steps run side by side
-#                        and share them; the host, Windows and web trees build at the same time.
+#   HPSLOT_J or NP_JOBS  cores to use (default 2). Independent steps share these cores.
+#   NP_PUBLISHED_PACS    folder with the published ZIPs of the pacs whose version is not new, for the browser test
 #   ANDROID_HOME         the Android SDK (default ~/opt/np-android-sdk)
 #   EMSDK_ENV            emsdk_env.sh (default ~/opt/np-emsdk/emsdk_env.sh)
 #   NP_PRIVACY_TERMS     required: a file outside the repository with the private terms, one per line, that
@@ -85,16 +85,17 @@ step() {
   printf '%s\t%d\n' "$name" $((SECONDS - start)) >> "$logs/times.tsv"
 }
 
-# together SHARE -- 'NAME FUNC' ...: run the functions side by side (one after another below 4 cores),
-# each with J=SHARE cores (or all of them when run in turn); fail if any fails.
+# together SHARE -- 'NAME FUNC' ...: share the available cores. Wait for every step, even on failure.
 together() {
   local share=$1; shift 2
-  local pids=() spec status=0
-  if (( jobs < 4 )); then
-    for spec in "$@"; do J=$jobs step $spec || return 1; done
-    return 0
-  fi
-  for spec in "$@"; do J=$share step $spec & pids+=($!); done
+  local pids=() spec pid status=0
+  for spec in "$@"; do
+    if (( (${#pids[@]} + 1) * share > jobs )); then
+      wait "${pids[0]}" || status=1
+      pids=("${pids[@]:1}")
+    fi
+    J=$share step $spec & pids+=($!)
+  done
   for pid in "${pids[@]}"; do wait "$pid" || status=1; done
   return $status
 }
@@ -102,9 +103,7 @@ together() {
 host() {
   mkdir -p android/app/src/main/assets/calculators   # prepared together with the build/ trees
   cmake -S . -B build/native-small -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DNP_SMALL_BUILD=ON -DNP_FETCH_XML=ON
-  cmake --build build/native-small --parallel "$J"
-  cmake -S . -B build/native-small    # registers the tests that use the prepared calculators
-  cmake --build build/native-small --parallel "$J"
+  cmake --build build/native-small --parallel "$J" --target prepared-assets
 }
 windows() {   # windows BITS
   rm -rf "build/win$1"
@@ -139,14 +138,12 @@ lite() {   # every Nonpareil-Lite page, in one ZIP
   # shellcheck disable=SC1090
   source "$emsdk_env" > /dev/null 2>&1
   local terser=${NP_TERSER:-$EMSDK/upstream/emscripten/node_modules/.bin/terser}
-  rm -rf build/lite-host build/lite
-  cmake -S . -B build/lite-host -G Ninja -DNP_FETCH_XML=ON -DCMAKE_BUILD_TYPE=MinSizeRel
-  cmake --build build/lite-host --parallel "$J" --target uasm build_ncd
+  rm -rf build/lite
   emcmake cmake -S . -B build/lite -G Ninja -DNP_FETCH_XML=ON -DNP_SMALL_BUILD=ON -DCMAKE_BUILD_TYPE=MinSizeRel \
-    -DCMAKE_PROJECT_INCLUDE="$PWD/lite/targets.cmake" -DNP_LITE_HOST_TOOLS="$PWD/build/lite-host" \
+    -DCMAKE_PROJECT_INCLUDE="$PWD/lite/targets.cmake" -DNP_LITE_HOST_TOOLS="$PWD/build/native-small" \
     -DPython3_EXECUTABLE="$(command -v python3)"
   cmake --build build/lite --parallel "$J" --target np_lite_wasm
-  python3 tools/package_lite.py --tools build/lite-host --engines build/lite --terser "$terser" --csso "$csso"
+  python3 tools/package_lite.py --tools build/native-small --engines build/lite --terser "$terser" --csso "$csso"
 }
 classic() { python3 tools/classic_faceplates.py "$downloads/nonpareil-0.78.tar.gz" dist --source --android-sdk "$ANDROID_HOME"; }
 photo() { python3 tools/photo_faceplates.py dist --source --android-sdk "$ANDROID_HOME"; }
@@ -160,10 +157,9 @@ J=$jobs step android android
 J=1 step tarball tarball
 J=1 step prepared python3 tools/prepare_all.py --check
 mkdir -p dist
-packages=('web-and-native web_and_native' 'classic classic')
-if [[ -f tools/data/photo-faceplates-blobs.json ]]; then
-  packages+=('photo photo')
-fi
+packages=('web-and-native web_and_native')
+new_pacs=$(PYTHONPATH=tools python3 -c 'from check_apk_signer import new_pacs; print(*new_pacs())')
+for pac in $new_pacs; do packages+=("$pac $pac"); done
 together 1 -- "${packages[@]}"
 # after web-and-native, which writes SHA256SUMS
 J=$jobs step lite lite

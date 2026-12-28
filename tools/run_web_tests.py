@@ -76,11 +76,15 @@ def setup_arguments(path, work):
 
 
 def packages(name, folder):
-    """The two ZIPs of this version that a PACKAGED script takes."""
+    """The two ZIPs that a PACKAGED script takes: this version's, and the pac's, from NP_PUBLISHED_PACS when the
+    release does not hold it."""
     from faceplate_pac import pac_version
     from native_version import asset_names
     pac = PACKAGED[name]
-    return [folder / asset_names(ROOT)['web'], folder / f'nonpareil-faceplates-{pac}-{pac_version(pac)[0]}.zip']
+    zipped = folder / f'nonpareil-faceplates-{pac}-{pac_version(pac)[0]}.zip'
+    if not zipped.is_file() and os.environ.get('NP_PUBLISHED_PACS'):
+        zipped = Path(os.environ['NP_PUBLISHED_PACS']) / zipped.name
+    return [folder / asset_names(ROOT)['web'], zipped]
 
 
 def scripts():

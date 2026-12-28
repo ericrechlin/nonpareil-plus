@@ -4,6 +4,8 @@
 A code that is not higher than every other tag's, or a reused name, fails;
 the next code passes; tags on the packaged commit itself are ignored. The last
 version from before the tags counts too."""
+from datetime import date
+import re
 import subprocess
 import sys
 import tempfile
@@ -12,6 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import check_version  # noqa: E402
+from check_apk_signer import new_pacs  # noqa: E402
+from faceplate_pac import pac_version  # noqa: E402
+from native_version import asset_names, version_pair  # noqa: E402
+from package_macos import info_plist  # noqa: E402
 
 
 def problems(repo, earlier=None):
@@ -55,6 +61,61 @@ with tempfile.TemporaryDirectory() as tmp:
     if not any('already published' in p for p in problems(repo, ('0.94', 90))):
         failures.append('a name from before the tags passed')
 
+def check_release():
+    name, code = version_pair()
+    if name == '1.0' or int(code) <= 130:
+        failures.append('the app must update 1.0 (129) and its later build (130)')
+    if not re.fullmatch(r'\d+\.\d+(?:\.\d+)*', name):
+        return  # preview names need no dated changelog entry
+    notes = (ROOT / 'CHANGELOG.md').read_text().split('## ', 2)
+    heading = re.match(re.escape(name) + r' \((\d{4}-\d{2}-\d{2})\)\n', notes[1])
+    if not heading or date.fromisoformat(heading[1]).isoformat() != heading[1]:
+        failures.append(f'missing dated changelog for {name}')
+    versions = {pac: pac_version(pac) for pac in ('classic', 'photo')}
+    if name == '1.1' and (new_pacs() or set(versions.values()) != {('1.0', 1000)}):
+        failures.append('1.1 comes with the published faceplate pacs 1.0')
+    plist = info_plist()
+    if (plist['CFBundleShortVersionString'], plist['CFBundleVersion']) != (name, code):
+        failures.append('macOS bundle version differs from VERSION')
+    if not all(f'-{name}.' in path or f'-{name}-' in path for path in asset_names().values()):
+        failures.append('release filenames differ from VERSION')
+
+    # Run the actual version generator without a compiler or a build tree.
+    with tempfile.TemporaryDirectory() as folder:
+        work = Path(folder)
+        script = work / 'generate.cmake'
+        script.write_text(f'set(CMAKE_SOURCE_DIR [=[{ROOT.as_posix()}]=])\n'
+                          'include("${CMAKE_SOURCE_DIR}/cmake/np_version.cmake")\n')
+        subprocess.run(['cmake', '-P', script], cwd=work, check=True)
+        generated = work / 'np_version'
+        dotted = '.'.join((name.split('.') + ['0'] * 4)[:4])
+        checks = {
+            generated / 'np_version.h': [f'NP_VERSION_NAME "{name}"', f'NP_VERSION_CODE {code}\n',
+                                         f'NP_VERSION_COMMAS {dotted.replace(".", ",")}'],
+            generated / 'win32.manifest': [f'assemblyIdentity version="{dotted}"'],
+            generated / 'version.js': [f"window.NP_VERSION = '{name}'",
+                                       *(f"{pac}: '{v}'" for pac, (v, _) in versions.items())],
+            ROOT / 'native/about_text.h': ['"Nonpareil+ " NP_VERSION_NAME'],
+            ROOT / 'native/qt/qt_bridge.c': ['return np_about_windows('],
+            ROOT / 'android/app/src/main/java/org/nonpareil/plus/MainActivity.java':
+                ['getPackageInfo(getPackageName(),0).versionName'],
+            ROOT / 'native/win32.rc': ['FILEVERSION NP_VERSION_COMMAS', 'PRODUCTVERSION NP_VERSION_COMMAS'],
+            ROOT / 'android/app/build.gradle': ["file('../VERSION')", 'versionCode npVersion.code as int',
+                                                "versionName project.findProperty('npVersionName') ?: npVersion.name"],
+            ROOT / 'web/app.js': ["'nonpareil-web ' + window.NP_VERSION"],
+            ROOT / 'tools/package_linux.py': ['version, when = release_version(ROOT)', '{PROGRAM}-{version}-amd64.deb',
+                                              '{PROGRAM}-{version}-x86_64.AppImage'],
+            ROOT / 'tools/package_lite.py': ["nonpareil-lite-{version}-all.zip"],
+            ROOT / 'CMakeLists.txt': ['project(NonpareilNative VERSION ${NP_VERSION_DOTTED}'],
+        }
+        for path, wanted in checks.items():
+            text = path.read_text()
+            for part in wanted:
+                if part not in text:
+                    failures.append(f'{path.name} is missing {part.strip()}')
+
+
+check_release()
 for failure in failures:
     print('FAIL', failure)
 print('PASS' if not failures else '')

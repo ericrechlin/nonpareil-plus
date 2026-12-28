@@ -23,10 +23,10 @@ OLD = 'a066203ee8cead8a193ef0e11347689559a11d257c11d5a09b59f7c6483efafd'
 NEW = '06977a2f4d24bd814dc52841cdcaf2f2ccc61b71e752a6f36a93b2a1a8f62ce3'
 # The API levels, and whose signature counts there: 28 to 32 read scheme v3, from 33 on v3.1 would come first.
 RANGES = ((26, 27, 'old'), (28, 32, 'new'), (33, 35, 'new'))
-# The pacs a release holds.
+# The pacs a release can hold (new_pacs says which it does).
 RELEASED_PACS = 'classic', 'photo'
-# Those of 0.107, their APKs signed with the old key alone. All three files of each stay as they are; a changed
-# pac gets a new version.
+# Published pacs. The APKs up to 0.107 carry the old key alone.
+# All three files of each stay as they are. A changed pac gets a new version.
 PUBLISHED_PACS = {
     'nonpareil-faceplates-classic-0.3-source.zip': '85f75614bb0bb5bb09626d4f26573c114354e97232d78608cf45293f294528fc',
     'nonpareil-faceplates-classic-0.3.apk': 'c67f4e7e3e2c98db41de21972437c5668d4e79c2b71c87bf88ea81db426d9b42',
@@ -34,6 +34,12 @@ PUBLISHED_PACS = {
     'nonpareil-faceplates-photo-0.13-source.zip': '8339ceb9470f5373e31b01a04980eaace5799590b249ac7fee858c32726155a0',
     'nonpareil-faceplates-photo-0.13.apk': '7192f58d8967e2ccc8df3a83e9f3baffb5fb242d010075c94f4088cc315e09ac',
     'nonpareil-faceplates-photo-0.13.zip': 'aad0244c6a89a4ee243b2af0a4d80ee911f6f842d13b71a66370efc81ebc2df3',
+    'nonpareil-faceplates-classic-1.0-source.zip': '5fe23e11ec8e75007653c605416df15944ce49a5350b8d7b8f42a9e9b0c05309',
+    'nonpareil-faceplates-classic-1.0.apk': '78e26978147c97521f3c0302f2412d29674704d08e0267a2ccb40e04a32042fc',
+    'nonpareil-faceplates-classic-1.0.zip': 'f74cb5e1fc3de858195bb4ba875c6cda07816a647f681a2230b826cd77c0dfc1',
+    'nonpareil-faceplates-photo-1.0-source.zip': '785681ade775f9ede42b3507f5fb1dfa3aff803f43ad4e7044a2aad50a3e34db',
+    'nonpareil-faceplates-photo-1.0.apk': '2208767cd77b80c96c83e0d777e12440e71ec6219d3fbc42714e93e8db7560c6',
+    'nonpareil-faceplates-photo-1.0.zip': 'b838fa7e46e1602650ed0faacc1f1f0a5852637c34c6323d77e167b27636021c',
 }
 
 
@@ -46,6 +52,12 @@ def output(*command):
     """What an SDK program prints; None if it fails."""
     result = subprocess.run([str(part) for part in command], capture_output=True, text=True)
     return None if result.returncode else result.stdout
+
+
+def new_pacs():
+    """The pacs whose version was not published before: a release holds these, and the others stay as they are."""
+    from faceplate_pac import pac_version
+    return [pac for pac in RELEASED_PACS if f'nonpareil-faceplates-{pac}-{pac_version(pac)[0]}.zip' not in PUBLISHED_PACS]
 
 
 def published_before(directory):

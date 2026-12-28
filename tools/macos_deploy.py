@@ -6,7 +6,7 @@
     python3 tools/macos_deploy.py --check-only # the gate alone
 
 A skipped test is not a pass of this gate. Any failed or incomplete check stops deploy.
-The upload goes to the GitHub release whose tag is VERSION's name. This command does
+The upload goes to the GitHub release tagged with v followed by VERSION's name. This command does
 not create that release.
 """
 import argparse
@@ -61,8 +61,8 @@ def publish(dmg=DMG, runner=run):
     if not dmg.is_file():
         print(f'macos_deploy: {dmg} is missing', file=sys.stderr)
         return 1
-    tag, _code = version_pair()
-    uploaded = runner(['gh', 'release', 'upload', tag, str(dmg), '--clobber'])
+    name, _code = version_pair()
+    uploaded = runner(['gh', 'release', 'upload', 'v' + name, str(dmg), '--clobber'])
     return uploaded.returncode
 
 

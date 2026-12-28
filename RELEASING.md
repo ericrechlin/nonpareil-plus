@@ -63,8 +63,8 @@ like `0.94 preview 1` *before* `0.94`, never after it.
    puts published pacs with times of their own into `dist/`). It stops at a file it has no rule for and names the
    Linux packages as not checked: `tests/test_package_linux.py` checks their times. `tools/release_build.sh
    DOWNLOADS` does all of this from a clean checkout, including the
-   Classic and Photo pacs, the Linux packages (below), `SHA256SUMS` and
-   `SOURCE-COMMIT`; with `NP_JOBS` of 4 or more it builds the trees and
+   Classic or Photo pac when its version is new, the Linux packages (below), `SHA256SUMS` and
+   `SOURCE-COMMIT`; with `NP_JOBS` of 2 or more it builds the trees and
    packages side by side. It never signs the APKs (step 7). The full command, on a computer with the private terms:
 
        NP_JOBS=8 NP_PRIVACY_TERMS=FILE NP_CSSO=.../node_modules/.bin/csso \
@@ -80,7 +80,8 @@ like `0.94 preview 1` *before* `0.94`, never after it.
    tags, and without Qt, the script says at its start and end what was not
    checked and what is missing.
    At its end it tests the finished web ZIP with the Classic and Photo pacs in a
-   browser. Where Playwright's Chromium does not start it says so; then run
+   browser. For a pac whose version was published before, name the folder with its published ZIP in
+   `NP_PUBLISHED_PACS`: the release does not hold it. Where Playwright's Chromium does not start it says so; then run
    `python3 tools/run_web_tests.py --packages dist` elsewhere before publishing. A missing ZIP
    fails there.
    It also makes `nonpareil-lite-VERSION-all.zip`, every Nonpareil-Lite page
@@ -100,8 +101,8 @@ like `0.94 preview 1` *before* `0.94`, never after it.
          --lineage FILE --published FOLDER
 
    It signs the app and each new version of the Classic and Photo pacs. A pac whose version was
-   published before is not signed again: its three published files (APK, ZIP and source ZIP), from
-   `FOLDER`, take the place of the built ones: six files, those of Classic and Photo. If the contents of the
+   published before is neither built nor published again. If its files are in `dist/` all the same, its
+   three published files (APK, ZIP and source ZIP), from `FOLDER`, take their place. If the contents of the
    APK or ZIP have changed under a published version, it stops: raise the version in
    `tools/data/faceplate-pac-versions.txt`. It then updates `SHA256SUMS`, checks what each
    Android version sees of the signatures and that no APK is a debug build
@@ -137,7 +138,7 @@ one published name, the version on the app. The app is universal (`arm64` and
 `x86_64`) for as long as the official Qt 6.12 kit and the toolchain still
 provide `x86_64`, and it is built for macOS 14.4. `make deploy` runs `make check`
 and the Qt tests, builds the DMG, then `gh release upload` of
-`dist/nonpareil-plus.dmg` onto the GitHub release whose tag is VERSION's name.
+`dist/nonpareil-plus.dmg` onto the GitHub release tagged with `v` followed by the name in VERSION.
 A skipped or failed test stops that publish. The bundle is ad-hoc signed.
 Everyday `make` stays the Homebrew development build.
 

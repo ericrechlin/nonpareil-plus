@@ -235,6 +235,12 @@ check(not any(cmd[:3] == ['gh', 'release', 'upload'] for cmd in published),
       'gh release upload is not reached after a failed check')
 check(['packager'] not in published, 'the packager is not reached after a failed check')
 
+with tempfile.TemporaryDirectory() as tmp:
+    image = Path(tmp) / pm.DMG_NAME
+    image.touch()
+    check(deploy.publish(image, runner=refuse_runner) == 0 and
+          published[-1][:4] == ['gh', 'release', 'upload', 'v' + name], 'DMG uses the release tag')
+
 if sys.platform == 'darwin':
     universal = pm.universal_possible()
     with tempfile.TemporaryDirectory() as tmp:

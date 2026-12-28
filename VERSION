@@ -4,5 +4,5 @@
 # name: the version string shown everywhere; its leading numbers give Windows' a.b.c.d.
 # code: Android's versionCode, one more for each release. Previews count too: a new build's code must
 # be higher, and its name different, than those of every published tag (tools/check_version.py).
-name=1.0
-code=129
+name=1.1
+code=131

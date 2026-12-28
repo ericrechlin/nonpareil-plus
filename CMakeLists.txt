@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 cmake_minimum_required(VERSION 3.20)
-project(NonpareilNative VERSION 0.1 LANGUAGES C)
-# The release version: ./VERSION, the one file a release's version commit changes (Android's
+# The application version comes from ./VERSION (Android's
 # build.gradle reads it too). Generates np_version.h, the Windows manifest and the page's version.js.
 include(cmake/np_version.cmake)
+project(NonpareilNative VERSION ${NP_VERSION_DOTTED} LANGUAGES C)
 include_directories("${NP_VERSION_DIR}")
 # Compiler cache: every checkout otherwise compiles the same sources from
 # scratch. ccache is used when it is installed, unless a launcher is already

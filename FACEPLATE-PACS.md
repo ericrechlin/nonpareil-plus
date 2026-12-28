@@ -1,9 +1,13 @@
 # Faceplates and firmware
 
-In a runtime distribution, `calculators/<model>/` contains the model's primary
-and alternate NCD definitions. The host catalog `models.json` lists their
-filenames in each model's `firmware` array. A built-in face lives in
-`faceplates/<folder>/`. Its KML declares `global model "<model>"`. KML,
+The `calculators/<model>/` folder holds the model's primary and alternate NCD
+files. Windows, Linux and macOS scan the installed folders for firmware. Their
+`models.json` contains only the card collection IDs in display order.
+For the web and Android, the full
+`models.json` lists the NCD filenames in each model's `firmware` array.
+
+A built-in face lives in `faceplates/<folder>/`. Its KML declares
+`global model "<model>"`. KML,
 bitmaps, adaptive face descriptions and fonts stay together. An appearance
 switch keeps the running calculator and its selected firmware.
 
