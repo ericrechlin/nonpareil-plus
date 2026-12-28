@@ -3596,6 +3596,13 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
  add_test(NAME skin-bars COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_skin_bars.py"
           $<TARGET_FILE:np-skin-bars-test> "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
 endif()
+# Every switch position a 0.78/0.79 skin places on the picture can be clicked.
+add_executable(np-switch-positions-test tests/switch_positions.c)
+target_link_libraries(np-switch-positions-test PRIVATE nonpareil_core)
+if(EXISTS "${CMAKE_SOURCE_DIR}/build/all-calculators/35/35.kml")
+ add_test(NAME switch-positions COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tests/test_switch_positions.py"
+          $<TARGET_FILE:np-switch-positions-test> "${CMAKE_SOURCE_DIR}/build/all-calculators")
+endif()
 # The shared KML parser accepts the Nonpareil 0.78/0.79 grammar.
 add_executable(np-kml-grammar-test tests/kml_grammar.c)
 target_link_libraries(np-kml-grammar-test PRIVATE nonpareil_core)

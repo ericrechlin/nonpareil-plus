@@ -112,6 +112,7 @@ typedef struct
   bool has_label [KML_MAX_SWITCH_POSITION];
   kml_offset_t label_offset [KML_MAX_SWITCH_POSITION];
   kml_size_t label_size [KML_MAX_SWITCH_POSITION];
+  bool by_position;      /* 0.78/0.79: the positions have places, the switch has none (native/app.c) */
 } kml_switch_t;
 
 typedef struct

@@ -46,6 +46,7 @@
 static np_hp75_hpil hp75_default_hpil;
 #include "ilvideo/render.h"
 #include "hp75_screen_fonts.h"
+#include <limits.h>
 #include <math.h>
 #include <stdatomic.h>
 #include <stdlib.h>
@@ -179,6 +180,35 @@ static bool bitmap_display_build(np_app *a) {
         }
     }
   return true;
+}
+
+/* A Nonpareil 0.78 skin gives a place to each switch position and none to the switch. Each position
+ * is a tap target of the switch's size there, and the switch is the area of them all. */
+static void place_switches(kml_t *k) {
+  for (int i = 0; i < KML_MAX_SWITCH; i++) {
+    kml_switch_t *sw = k->kswitch[i];
+    if (!sw || sw->offset.x || sw->offset.y || sw->size.width <= 0 || sw->size.height <= 0) continue;
+    const kml_size_t size = sw->size;
+    int left = INT_MAX, top = INT_MAX, right = 0, bottom = 0;
+    for (int p = 0; p < KML_MAX_SWITCH_POSITION; p++) {
+      const kml_switch_position_t *at = sw->position[p];
+      if (!at || !at->has_offset || at->offset.x < 0 || at->offset.y < 0 || at->offset.x > 4095 || at->offset.y > 4095)
+        continue;
+      if (!sw->has_label[p]) {
+        sw->has_label[p] = true;
+        sw->label_offset[p] = at->offset;
+        sw->label_size[p] = size;
+      }
+      if (at->offset.x < left) left = at->offset.x;
+      if (at->offset.y < top) top = at->offset.y;
+      if (at->offset.x > right) right = at->offset.x;
+      if (at->offset.y > bottom) bottom = at->offset.y;
+      sw->by_position = true;
+    }
+    if (!sw->by_position) continue;
+    sw->offset = (kml_offset_t){left, top};
+    sw->size = (kml_size_t){right - left + size.width, bottom - top + size.height};
+  }
 }
 
 /* The ink box of a bitmap skin's digit, relative to its cell (x0, y0, x1, y1
@@ -478,6 +508,7 @@ static np_app *open_app(const char *path, const char *rom, bool bitmap_graphics)
     np_close(a);
     return NULL;
   }
+  place_switches(k);
   /* The skin's declared digit block (restored when magnify is off). */
   a->skin_digit[0] = k->digit_offset.x;
   a->skin_digit[1] = k->digit_offset.y;
@@ -3697,7 +3728,12 @@ void np_pointer_id(np_app *a, unsigned id, int x, int y, bool down) {
     a->paper_button_pointers |= pointer;
     return;
   }
-  if (switch_label_at(a, x, y, true)) return;
+  if (switch_label_at(a, x, y, true)) {
+    /* The positions of a 0.78 skin leave no other place to start the slide that turns off power. */
+    int power = np_power_switch_at(a, x, y);
+    if (power >= 0 && a->kml->kswitch[power]->by_position) switch_at(a, x, y, id);
+    return;
+  }
   if (switch_at(a, x, y, id)) return;
   kml_button_t *b = button_at(a, x, y);
   if (b) hold_source(a,source,b->user_keycode);
