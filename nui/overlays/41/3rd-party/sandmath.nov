@@ -11,6 +11,33 @@ color plate #15100d face panel
 color edge #e8cc20 face frame
 color ring #e8cc20 face frame
 ring 8.23 ring bold "HP-41 SandMath"
+# ENTER and the operator column stand side by side in landscape.
+rect 41 -0.069 -0.124 to 41 1.088 1.169 radius 2.5 fill red
+# Keep the original line behind the inset so FCAT and f(x)=0 fit as before.
+line 41 -0.038 -0.060 41 1.044 -0.060 0.9 red
+rect 41 0.575 -0.140 0.191 0.065 fill plate
+# The parentheses move left in landscape, with EEX above ENTER.
+# In portrait this opening has zero height.
+path plate M 41 0.140 -0.075 L 43 0.140 -0.075 L 43 0.590 -0.075 L 41 0.590 -0.075 Z
+path red M 51 1.368 0.068 L 51 1.368 0.020 Q 51 1.368 -0.045 51 1.312 -0.045 L 51 -0.091 -0.045 Q 51 -0.147 -0.045 51 -0.147 0.020
+path+ L 51 -0.147 0.20 L 51 -0.173 0.20 L 51 -0.173 0.020 Q 51 -0.173 -0.075 51 -0.091 -0.075 L 51 1.312 -0.075 Q 51 1.394 -0.075 51 1.394 0.020 L 51 1.394 0.068 Z
+path red M 51 -0.147 0.77 L 81 -0.147 1.008 Q 81 -0.147 1.073 81 -0.091 1.073 L 84 1.014 1.073 Q 84 1.064 1.073 84 1.064 1.008 L 84 1.064 0.750
+path+ L 84 1.086 0.750 L 84 1.086 1.008 Q 84 1.086 1.103 84 1.014 1.103 L 81 -0.091 1.103 Q 81 -0.173 1.103 81 -0.173 1.008 L 51 -0.173 0.77 Z
+# Join the frames under ENTER. CHS and minus share a row in landscape,
+# where these strips have zero height.
+rect 42 -2 0 to 51 1.458 0 fill red
+rect 42 -1.644 1.169 to 51 1.53 1.169 radius 2.5 fill plate
+rect 42 -2 0 to 51 1.394 0 fill red
+rect 42 -3.216 0 to 51 1.368 0 fill plate
+rect 42 -3.214 0 to 51 -0.147 0 fill red
+rect 42 -3.260 0 to 51 -0.173 0 fill plate
+rect 42 -3.214 1 to 51 -0.147 1 fill red
+rect 42 -3.260 1 to 51 -0.173 1 fill plate
+rect 41 -0.059 -0.094 to 41 1.078 1.140 radius 1.6 fill plate
+line 51 1.381 0.907 61 1.381 -0.060 0.9 red
+line 61 1.381 1.028 71 1.381 -0.060 0.9 red
+line 71 1.381 1.028 81 1.381 -0.188 0.9 red
+path red M 81 1.450 -0.075 L 84 1.014 -0.075 Q 84 1.086 -0.075 84 1.086 0.020 L 84 1.086 0.250 L 84 1.064 0.250 L 84 1.064 0.020 Q 84 1.064 -0.045 84 1.014 -0.045 L 81 1.450 -0.045 Z
 text 11 0.501 -0.264 10.47 gold center bold "N"
 text 12 0.498 -0.264 10.47 gold center bold "1"
 text 13 0.493 -0.292 10.47 gold center bold "³"
@@ -95,16 +122,16 @@ rect 34 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
 rect 42 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
 rect 82 -0.06 -0.08 1.12 1.18 radius 1.2 stroke red 1.1
 rect 83 -0.06 -0.08 1.12 1.18 radius 1.2 stroke blue 1.1
-line 11 -0.093 1.244 11 -0.093 -0.075 0.8 blue
-line 11 -0.093 -0.075 15 1.229 -0.075 0.8 blue
-line 15 1.229 -0.075 25 1.229 1.090 0.8 blue
-line 25 1.229 1.090 35 1.229 -0.511 0.8 blue
-line 35 1.229 -0.511 35 1.229 1.091 0.8 blue
-line 35 1.229 1.091 32 -0.093 1.091 0.8 blue
-line 32 -0.093 1.091 32 -0.093 -0.511 0.8 blue
-line 32 -0.093 -0.511 21 1.309 1.090 0.8 blue
-line 21 1.309 1.090 21 -0.093 1.090 0.8 blue
-line 21 -0.093 1.090 21 -0.093 0.282 0.8 blue
+# The lower part follows XEQ and SST when they move in landscape.
+path blue M 11 -0.104 1.244 L 11 -0.104 -0.005 Q 11 -0.104 -0.088 11 -0.032 -0.088 L 15 1.168 -0.088 Q 15 1.240 -0.088 15 1.240 -0.005
+path+ L 15 1.218 -0.005 Q 15 1.218 -0.062 15 1.168 -0.062 L 11 -0.032 -0.062 Q 11 -0.082 -0.062 11 -0.082 -0.005 L 11 -0.082 1.244 Z
+line 15 1.229 -0.005 25 1.229 1.090 0.8 blue
+line 25 1.229 1.090 35 1.229 -0.666 0.8 blue
+line 35 1.229 -0.666 35 1.229 1.021 0.8 blue
+path blue M 35 1.240 1.021 Q 35 1.240 1.104 35 1.168 1.104 L 32 -0.032 1.104 Q 32 -0.104 1.104 32 -0.104 1.021
+path+ L 32 -0.104 -0.596 Q 32 -0.104 -0.653 32 -0.153 -0.653 L 21 -0.032 1.103 Q 21 -0.104 1.103 21 -0.104 1.020 L 21 -0.104 0.282
+path+ L 21 -0.082 0.282 L 21 -0.082 1.020 Q 21 -0.082 1.077 21 -0.032 1.077 L 32 -0.153 -0.679 Q 32 -0.082 -0.679 32 -0.082 -0.596
+path+ L 32 -0.082 1.021 Q 32 -0.082 1.078 32 -0.032 1.078 L 35 1.168 1.078 Q 35 1.218 1.078 35 1.218 1.021 Z
 text 21 -0.093 -0.206 9 blue center bold ""
 text 21 -0.099 0.131 9 blue center bold "F"
 text 15 1.097 0.380 7 blue center bold "L"
@@ -130,16 +157,6 @@ text 71 1.380 0.869 9 blue center bold "Y"
 text 81 1.380 0.323 9 blue center bold "C"
 text 81 1.377 0.564 9 blue center bold "D"
 text 81 1.380 0.805 9 blue center bold "Y"
-line 84 1.022 1.076 81 -0.080 1.076 0.9 red
-line 81 -0.080 1.076 41 -0.033 -0.060 0.9 red
-line 41 -0.033 -0.060 41 1.049 -0.060 0.9 red
-line 41 1.049 -0.060 41 1.049 1.090 0.9 red
-line 41 1.049 1.090 51 1.381 -0.511 0.9 red
-line 51 1.381 -0.511 51 1.381 -0.061 0.9 red
-line 51 1.381 0.907 61 1.381 -0.060 0.9 red
-line 61 1.381 1.028 71 1.381 -0.060 0.9 red
-line 71 1.381 1.028 81 1.381 -0.188 0.9 red
-line 81 1.493 -0.060 84 1.022 -0.060 0.9 red
 rect 41 1.010 0.346 0.079 0.307 radius 0.6 fill red
 text 41 1.049 0.500 7 white center bold ""
 rect 51 1.270 -0.060 0.223 0.256 radius 0.6 fill red

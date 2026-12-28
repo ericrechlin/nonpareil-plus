@@ -1440,6 +1440,45 @@ static void frame_clearance(const np_face *face, const np_face_layout *L, const 
   free(ink.coverage);
 }
 
+/* The cards have horizontal and vertical rules joined by rounded corners.
+   Allow for the face rounding key positions to whole pixels. */
+static void check_rules(const np_face_layout *L, const char *id, const char *name) {
+  bool tvm = !strcmp(id, "41/application-pacs/advantage-tvm");
+  int edges = 0, curves = 0;
+  for (size_t i = 0; i < L->draw_count; i++) {
+    const np_face_draw *d = &L->draw[i];
+    if (!d->source_line) continue;
+    if (d->kind == NP_FACE_LINE) {
+      CHECK(fabs(d->w) < 1 || fabs(d->h) < 1, "%s on %s: slanted line %d (%.2f by %.2f)",
+            id, name, d->source_line, d->w, d->h);
+      edges++;
+    }
+    if (d->kind != NP_FACE_PATH) continue;
+    if (tvm && fit_letters(d)) continue;   /* The V and M of the turned word. */
+    const np_face_box *key = fit_key_box(L, 53);
+    const np_face_path_vertex *p = d->path;
+    bool integral = key && !strcmp(id, "41/3rd-party/sandmath");
+    for (int k = 0; integral && k < d->path_count; k++)
+      integral = p[k].x > key->x + key->w && p[k].x < key->x + 1.5 * key->w &&
+                 p[k].y > key->y && p[k].y < key->y + key->h;
+    if (integral) continue;              /* The sign beside the 8 key. */
+    for (int k = 0, first = 0; k < d->path_count; k++) {
+      if (p[k].type == NP_FACE_PATH_MOVE) first = k;
+      int j = k + 1;
+      if (j == d->path_count || p[j].type == NP_FACE_PATH_MOVE) j = first;
+      else if (p[j].type != NP_FACE_PATH_LINE) {
+        curves++;
+        continue;
+      }
+      double dx = p[j].x - p[k].x, dy = p[j].y - p[k].y;
+      CHECK(fabs(dx) < 1 || fabs(dy) < 1, "%s on %s: slanted path at line %d, edge %d (%.2f by %.2f)",
+            id, name, d->source_line, k, dx, dy);
+      edges++;
+    }
+  }
+  CHECK(tvm ? !edges : edges && curves, "%s on %s: %d straight edges and %d curves", id, name, edges, curves);
+}
+
 static void frame_tests(int nfaces, char **faces) {
   for (int f = 0; f < nfaces; f++) {
     char error[256];
@@ -1451,10 +1490,12 @@ static void frame_tests(int nfaces, char **faces) {
       char name[256];
       snprintf(name, sizeof name, "%s%s", strrchr(faces[f], '/') ? strrchr(faces[f], '/') + 1 : faces[f],
                compact ? " (Compact)" : "");
-      int frames = 0;
+      int frames = 0, cards = 0;
       for (size_t b = 0; b < ov_file_count; b++) {
         const ov_file *entry = &ov_files[b];
-        if (!strstr(entry->text, " stroke ")) continue;
+        bool rules = !strcmp(entry->id, "41/3rd-party/sandmath") || !strcmp(entry->id, "41/3rd-party/sandmath-iv") ||
+                     !strcmp(entry->id, "41/application-pacs/advantage-tvm");
+        if (!rules && !strstr(entry->text, " stroke ")) continue;
         np_overlay *o = np_overlay_parse(entry->text, strlen(entry->text), error, sizeof error);
         CHECK(o, "%s: %s", entry->id, error);
         if (!o) continue;
@@ -1463,6 +1504,10 @@ static void frame_tests(int nfaces, char **faces) {
           bool ok = np_face_resolve(face, np_face_design_width(face), np_face_design_height(face), &L) &&
                     np_overlay_apply(o, face, &L);
           CHECK(ok, "%s on %s: cannot resolve frame geometry", entry->id, name);
+          if (ok && rules) {
+            check_rules(&L, entry->id, name);
+            cards++;
+          }
           const char *text = entry->text;
           fit_layers layers = {0};
           fit_item item;
@@ -1481,7 +1526,8 @@ static void frame_tests(int nfaces, char **faces) {
         }
         np_overlay_free(o);
       }
-      printf("%s: %d outlined boxes in %zu overlays\n", name, frames, ov_file_count);
+      CHECK(cards == 3, "%s: checked rules on %d of 3 cards", name, cards);
+      printf("%s: %d outlined boxes in %zu overlays, rules on %d cards\n", name, frames, ov_file_count, cards);
     }
     np_face_free(face);
   }
