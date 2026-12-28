@@ -165,8 +165,15 @@ static void alarm_41(const char *assets) {
   run(a, 2);
   check(!np_changed(a), "41cx", "changed before its alarm is due");
   run(a, 25);
-  printf("the HP-41CX's alarm program has counted to %g [%s]\n", running_41_count(a), np_display_text(a));
-  check(running_41_count(a) >= 20, "41cx", "the alarm starts no program");
+  /* The moment is another one at each start of the test, by the hundredths of the clock. While the ROM moves the stack, the
+     sum stands neither in X nor in Y: look again during the next half second. */
+  double count = running_41_count(a);
+  for (int i = 0; i < 50 && count < 20; i++) {
+    np_tick(a, 0.01);
+    count = running_41_count(a);
+  }
+  printf("the HP-41CX's alarm program has counted to %g [%s]\n", count, np_display_text(a));
+  check(count >= 20, "41cx", "the alarm starts no program");
   check(np_changed(a), "41cx", "a program that an alarm started does not count");
   np_close(a);
 }
