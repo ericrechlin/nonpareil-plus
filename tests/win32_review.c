@@ -6839,7 +6839,7 @@ static int menu_firmware_case(HWND w) {
 }
 /* A line of a menu, chosen for real in the menu's own loop: opened from the menu bar, or on the calculator by the
    right button, then keyboard or mouse. path: the open menus from the first one down, the last has the line. */
-static struct { HMENU path[4]; int depth, line, ticks; bool mouse, done; UINT id; } choice;
+static struct { HMENU path[4]; int place[4], depth, line, ticks; bool mouse, done; UINT id; } choice;
 static HMENU choice_root;
 static BOOL CALLBACK choice_window(HWND window, LPARAM lp) {
   if (IsWindowVisible(window) && GetClassLong(window, GCW_ATOM) == 0x8000) *(HMENU *)lp = (HMENU)SendMessageA(window, 0x01E1, 0, 0);
@@ -6848,6 +6848,8 @@ static BOOL CALLBACK choice_window(HWND window, LPARAM lp) {
 static VOID CALLBACK choice_timer(HWND h, UINT message, UINT_PTR id, DWORD time) {
   (void)h; (void)message; (void)time;
   if (++choice.ticks > 400) { KillTimer(NULL, id); EndMenu(); return; }
+  for (int i = 1; i < choice.depth; i++)   /* HP Documentation has new submenus each time it opens */
+    choice.path[i] = GetSubMenu(choice.path[i - 1], choice.place[i]);
   int at = choice.depth - 1;
   while (at >= 0 && !menu_is_open(choice.path[at])) at--;
   HMENU menu = at >= 0 ? choice.path[at] : NULL;
@@ -6881,6 +6883,11 @@ static bool choose_line(HWND w, char letter, const HMENU *path, int depth, int l
   memset(&choice, 0, sizeof choice);
   memcpy(choice.path, path, (size_t)depth * sizeof *path);
   choice.depth = depth; choice.line = line; choice.mouse = mouse;
+  for (int i = 1; i < depth; i++) {
+    const int n = GetMenuItemCount(path[i - 1]);
+    while (choice.place[i] < n && GetSubMenu(path[i - 1], choice.place[i]) != path[i]) choice.place[i]++;
+    require(choice.place[i] < n, "the submenu is in its menu");
+  }
   live_main = w;
   UINT_PTR timer = SetTimer(NULL, 0, 10, choice_timer);
   if (letter) SendMessage(w, WM_SYSCOMMAND, SC_KEYMENU, letter);
@@ -7009,6 +7016,7 @@ static void delivery_menu(HWND w, char letter, HMENU *path, int depth, const cha
       require(depth < 4, "the depth of the menus");
       path[depth] = sub;
       delivery_menu(w, letter, path, depth + 1, line);
+      menu = path[depth - 1];
       continue;
     }
     const UINT number = GetMenuItemID(menu, i);
@@ -7024,6 +7032,8 @@ static void delivery_menu(HWND w, char letter, HMENU *path, int depth, const cha
     if (n > 24 && i > 1 && i < n - 1) continue;   /* a long list: its first two and its last */
     memset(&delivered, 0, sizeof delivered);
     const bool reached = choose_line(w, letter, path, depth, i, false);
+    memcpy(path, choice.path, (size_t)depth * sizeof *path);
+    menu = path[depth - 1];
     delivery_lines++;
     if (!reached || delivered.count != 1 || delivered.message != WM_COMMAND || delivered.number != number || choice.id != number) {
       printf("FAIL %s: number %u; %s, %d messages, the last %s %u\n", line, number, reached ? "chosen" : "not reached", delivered.count,
