@@ -4,5 +4,8 @@
 # name: the version string shown everywhere; its leading numbers give Windows' a.b.c.d.
 # code: Android's versionCode, one more for each release. Previews count too: a new build's code must
 # be higher, and its name different, than those of every published tag (tools/check_version.py).
+# windows: only for a release of the Windows program alone, whose version this is then: its manifest,
+# VERSIONINFO and Help > About, and the names of the Windows and source ZIPs. The next release drops it.
 name=1.1
+windows=1.1.1
 code=131

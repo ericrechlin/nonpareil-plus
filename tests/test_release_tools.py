@@ -233,7 +233,7 @@ class Times(Folder):
                 for pac in ('classic', 'photo') for end in ('.zip', '.apk', '-source.zip')]
         win64 = app['win64']
         return [*app.values(), win64.replace('win64', 'win32'),
-                win64.replace('-plus-', '-lite-').replace('win64', 'all'), *pacs]
+                f'nonpareil-lite-{times_check.release_version(times_check.ROOT)}-all.zip', *pacs]
 
     def test_every_archive_is_checked_or_it_fails(self):
         for name in [*self.names(), 'SHA256SUMS', 'SOURCE-COMMIT']:

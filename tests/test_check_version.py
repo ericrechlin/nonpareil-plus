@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check_version  # noqa: E402
 from check_apk_signer import new_pacs  # noqa: E402
 from faceplate_pac import pac_version  # noqa: E402
-from native_version import asset_names, version_pair  # noqa: E402
+from native_version import asset_names, version_pair, windows_name  # noqa: E402
 from package_macos import info_plist  # noqa: E402
 
 
@@ -63,21 +63,23 @@ with tempfile.TemporaryDirectory() as tmp:
 
 def check_release():
     name, code = version_pair()
+    windows = windows_name()
     if name == '1.0' or int(code) <= 130:
         failures.append('the app must update 1.0 (129) and its later build (130)')
     if not re.fullmatch(r'\d+\.\d+(?:\.\d+)*', name):
         return  # preview names need no dated changelog entry
     notes = (ROOT / 'CHANGELOG.md').read_text().split('## ', 2)
-    heading = re.match(re.escape(name) + r' \((\d{4}-\d{2}-\d{2})\)\n', notes[1])
+    heading = re.match(re.escape(windows) + r' \((\d{4}-\d{2}-\d{2})\)\n', notes[1])
     if not heading or date.fromisoformat(heading[1]).isoformat() != heading[1]:
-        failures.append(f'missing dated changelog for {name}')
+        failures.append(f'missing dated changelog for {windows}')
     versions = {pac: pac_version(pac) for pac in ('classic', 'photo')}
     if name == '1.1' and (new_pacs() or set(versions.values()) != {('1.0', 1000)}):
         failures.append('1.1 comes with the published faceplate pacs 1.0')
     plist = info_plist()
     if (plist['CFBundleShortVersionString'], plist['CFBundleVersion']) != (name, code):
         failures.append('macOS bundle version differs from VERSION')
-    if not all(f'-{name}.' in path or f'-{name}-' in path for path in asset_names().values()):
+    if not all(f'-{v}.' in path or f'-{v}-' in path for kind, path in asset_names().items()
+               for v in [windows if kind in ('win64', 'source') else name]):
         failures.append('release filenames differ from VERSION')
 
     # Run the actual version generator without a compiler or a build tree.
@@ -88,11 +90,13 @@ def check_release():
                           'include("${CMAKE_SOURCE_DIR}/cmake/np_version.cmake")\n')
         subprocess.run(['cmake', '-P', script], cwd=work, check=True)
         generated = work / 'np_version'
-        dotted = '.'.join((name.split('.') + ['0'] * 4)[:4])
+        dotted, dotted_windows = ('.'.join((v.split('.') + ['0'] * 4)[:4]) for v in (name, windows))
         checks = {
             generated / 'np_version.h': [f'NP_VERSION_NAME "{name}"', f'NP_VERSION_CODE {code}\n',
-                                         f'NP_VERSION_COMMAS {dotted.replace(".", ",")}'],
-            generated / 'win32.manifest': [f'assemblyIdentity version="{dotted}"'],
+                                         f'NP_VERSION_COMMAS {dotted.replace(".", ",")}',
+                                         f'NP_VERSION_NAME "{windows}"',
+                                         f'NP_VERSION_COMMAS {dotted_windows.replace(".", ",")}'],
+            generated / 'win32.manifest': [f'assemblyIdentity version="{dotted_windows}"'],
             generated / 'version.js': [f"window.NP_VERSION = '{name}'",
                                        *(f"{pac}: '{v}'" for pac, (v, _) in versions.items())],
             ROOT / 'native/about_text.h': ['"Nonpareil+ " NP_VERSION_NAME'],

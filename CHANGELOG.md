@@ -1,5 +1,11 @@
 # Nonpareil+ changelog
 
+## 1.1.1 (2026-12-28)
+
+Windows only.
+
+- On Windows, **File → Firmware** works again. In 1.1, choosing a different firmware had no effect.
+
 ## 1.1 (2026-12-28)
 
 You can open calculators saved in 1.0.

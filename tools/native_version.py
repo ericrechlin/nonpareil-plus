@@ -18,8 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'nonpareil-plus-'
 
 
-def version_pair(source=ROOT):
-    """(name, code) exactly as VERSION declares them."""
+def version_values(source=ROOT):
     values = {}
     for line in (Path(source) / 'VERSION').read_text().splitlines():
         match = re.match(r'^([a-z]+)=(.*)$', line)
@@ -28,12 +27,24 @@ def version_pair(source=ROOT):
     missing = {'name', 'code'} - values.keys()
     if missing:
         raise ValueError('VERSION does not define ' + ', '.join(sorted(missing)))
+    return values
+
+
+def version_pair(source=ROOT):
+    """(name, code) exactly as VERSION declares them."""
+    values = version_values(source)
     return values['name'], values['code']
 
 
-def release_version(source=ROOT):
+def windows_name(source=ROOT):
+    """The Windows program's version: its own if VERSION has one, else the name."""
+    values = version_values(source)
+    return values.get('windows') or values['name']
+
+
+def release_version(source=ROOT, name=None):
     """The asset-name version: VERSION's leading number, without -preview."""
-    name, _code = version_pair(source)
+    name = name or version_pair(source)[0]
     match = re.match(r'^(\d+(?:\.\d+)+)', name)
     if not match:
         raise ValueError(f'VERSION name has no leading version number: {name}')
@@ -43,7 +54,8 @@ def release_version(source=ROOT):
 def asset_names(source=ROOT):
     """The release asset names this VERSION stages, {kind: filename}."""
     prefix = f'{PREFIX}{release_version(source)}-'
-    return {'win64': prefix + 'win64.zip',
+    windows = f'{PREFIX}{release_version(source, windows_name(source))}-'
+    return {'win64': windows + 'win64.zip',
             'apk': prefix.removesuffix('-') + '.apk',
             'web': prefix + 'web.zip',
-            'source': prefix + 'source.zip'}
+            'source': windows + 'source.zip'}
