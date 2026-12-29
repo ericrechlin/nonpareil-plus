@@ -130,6 +130,7 @@ static int blank_questions, blank_answer = IDCANCEL;
 static int replace_questions, replace_answer = IDCANCEL;
 static bool session_modules;
 static int session_answer = IDCANCEL;
+static int firmware_questions, firmware_answer = IDOK;
 static int audit_dialog(HWND w, const char *text, const char *title, UINT flags) {
   if (!strcmp(title,"New HP-41 session")) {
     printf("%s\n",text);
@@ -141,6 +142,11 @@ static int audit_dialog(HWND w, const char *text, const char *title, UINT flags)
     return IDOK;
   if (!strcmp(scenario,"menu-firmware") && !strcmp(title,"Firmware") && (flags & MB_TYPEMASK)==MB_OKCANCEL)
     return IDOK;
+  if (!strncmp(scenario,"firmware-click",14) && !strcmp(title,"Firmware")) {
+    require((flags & MB_TYPEMASK)==MB_OKCANCEL && strstr(text,"clears the calculator's memory"), text);
+    firmware_questions++;
+    return firmware_answer;
+  }
   if (message_open) message_open();
   if (!strcmp(title,"Factory Reset")) {
     snprintf(reset_text,sizeof reset_text,"%s",text);
@@ -514,7 +520,7 @@ static LSTATUS fixture_set(HKEY key,const char *name,DWORD reserved,DWORD type,c
 static int prepared_tree_case(void) {
   static const char *const names[] = {"named-variant", "modules-choose", "wand", "calculator-question-41", "modules-open",
     "paper-kept", "module-browser", "module-rom", "startup-responsive", "state-other-35", "state-replaced", "recent-resume", "state-argument", "startup-off", "startup-error",
-    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families", "reopen-last", "menu-start", "menu-list", "menu-list-mouse", "menu-list-slow", "menu-list-slow-mouse", "menu-firmware"};
+    "fresh-start", "change-question-25", "running-change-41", "state-front-25", "state-dump-41", "menu-letters", "autosave-files", "recent-calculators", "doslink-75c", "reopen-families", "reopen-last", "menu-start", "menu-list", "menu-list-mouse", "menu-list-slow", "menu-list-slow-mouse", "menu-firmware", "firmware-click", "firmware-click-mouse", "firmware-click-right", "menu-delivery-25", "menu-delivery-41cx", "menu-delivery-75c", "menu-delivery-97"};
   for (unsigned i = 0; i < sizeof names / sizeof *names; i++) if (!strcmp(scenario,names[i])) return 1;
   return 0;
 }
@@ -5841,7 +5847,7 @@ static int calculator_question(HWND w) {
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)capability_menus[0], 0);
   firmware_settle(w);
   SendMessage(w, WM_INITMENUPOPUP, (WPARAM)firmware_menu, 0);
-  SendMessage(w, WM_MENUCOMMAND, f, (LPARAM)firmware_menu);
+  SendMessage(w, WM_COMMAND, GetMenuItemID(firmware_menu, f), 0);
   live_open = NULL;
   live_answer = IDYES;
   printf("firmware question: main window %s, the other calculator %s\n", live_enabled > enabled ? "ENABLED" : "disabled",
@@ -6756,7 +6762,7 @@ static int menu_firmware_case(HWND w) {
   MENU_CHECK(firmware_item_enabled(), "Firmware is there at once for a model with choices");
   menu_line(firmware_menu, 0, line, sizeof line);
   MENU_CHECK(GetMenuItemCount(firmware_menu) == 1 && !strcmp(line, "Looking for firmware..."), "and says what it waits for");
-  SendMessage(w, WM_MENUCOMMAND, 0, (LPARAM)firmware_menu);
+  SendMessage(w, WM_COMMAND, GetMenuItemID(firmware_menu, 0), 0);
   MENU_CHECK(!strcmp(np_firmware_current(app), "15c"), "a click on that line does nothing");
   for (int i = 0; i < 1000 && (DWORD)reads_held == before; i++) menu_pump(w);
   MENU_CHECK((DWORD)reads_held > before && !reads_gate_late, "the search runs beside the window");
@@ -6794,14 +6800,14 @@ static int menu_firmware_case(HWND w) {
   firmware_wanted = true;
   firmware_look(w);
   if (firmware_thread) WaitForSingleObject(firmware_thread, INFINITE);
-  PostMessage(w, WM_MENUCOMMAND, 3, (LPARAM)firmware_menu);
+  PostMessage(w, WM_COMMAND, GetMenuItemID(firmware_menu, 3), 0);
   firmware_settle(w);
   MENU_CHECK(!strcmp(np_firmware_current(app), "15c-review"), "a quick click switches to the name it was on");
   firmware_settle(w);
   MENU_CHECK(firmware_line("15c-ahead") == 3 && firmware_line("15c-review") == 4, "and the list follows");
   menu_opened(w, firmware_menu, "Firmware");
   MENU_CHECK(GetMenuState(firmware_menu, 4, MF_BYPOSITION) & MF_CHECKED, "with the mark at the new firmware");
-  SendMessage(w, WM_MENUCOMMAND, 0, (LPARAM)firmware_menu);
+  SendMessage(w, WM_COMMAND, GetMenuItemID(firmware_menu, 0), 0);
   MENU_CHECK(!strcmp(np_firmware_current(app), "15c"), "and back to the original");
   require(DeleteFileA(own) && DeleteFileA(early), "remove both");
 
@@ -6830,6 +6836,219 @@ static int menu_firmware_case(HWND w) {
   MENU_CHECK(reads_held > held && !reads_gate_late, "the window closes during a search");
   return failures;
 #undef MENU_CHECK
+}
+/* A line of a menu, chosen for real in the menu's own loop: opened from the menu bar, or on the calculator by the
+   right button, then keyboard or mouse. path: the open menus from the first one down, the last has the line. */
+static struct { HMENU path[4]; int depth, line, ticks; bool mouse, done; UINT id; } choice;
+static HMENU choice_root;
+static BOOL CALLBACK choice_window(HWND window, LPARAM lp) {
+  if (IsWindowVisible(window) && GetClassLong(window, GCW_ATOM) == 0x8000) *(HMENU *)lp = (HMENU)SendMessageA(window, 0x01E1, 0, 0);
+  return TRUE;
+}
+static VOID CALLBACK choice_timer(HWND h, UINT message, UINT_PTR id, DWORD time) {
+  (void)h; (void)message; (void)time;
+  if (++choice.ticks > 400) { KillTimer(NULL, id); EndMenu(); return; }
+  int at = choice.depth - 1;
+  while (at >= 0 && !menu_is_open(choice.path[at])) at--;
+  HMENU menu = at >= 0 ? choice.path[at] : NULL;
+  if (!menu) {   /* the menu of the right button, which has the main menus */
+    choice_root = NULL;
+    EnumThreadWindows(GetCurrentThreadId(), choice_window, (LPARAM)&choice_root);
+    if (!(menu = choice_root)) return;
+  }
+  const bool last = at == choice.depth - 1;
+  int line = last ? choice.line : 0;
+  while (!last && line < GetMenuItemCount(menu) && GetSubMenu(menu, line) != choice.path[at + 1]) line++;
+  if (choice.mouse) {
+    RECT r;
+    if (!GetMenuItemRect(NULL, menu, (UINT)line, &r)) return;
+    const LPARAM point = MAKELPARAM((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+    PostMessageA(live_main, WM_MOUSEMOVE, 0, point);
+    if (!last) return;
+    PostMessageA(live_main, WM_LBUTTONDOWN, MK_LBUTTON, point);
+    PostMessageA(live_main, WM_LBUTTONUP, 0, point);
+  } else {
+    if (!(GetMenuState(menu, (UINT)line, MF_BYPOSITION) & MF_HILITE)) { PostMessageA(live_main, WM_KEYDOWN, VK_DOWN, 1); return; }
+    PostMessageA(live_main, WM_KEYDOWN, last ? VK_RETURN : VK_RIGHT, 1);
+    if (!last) return;
+  }
+  choice.id = GetMenuItemID(menu, line);
+  choice.done = true;
+  KillTimer(NULL, id);
+}
+/* letter: the menu's in the menu bar; 0: the menu of the right button. False when the line was not reached. */
+static bool choose_line(HWND w, char letter, const HMENU *path, int depth, int line, bool mouse) {
+  memset(&choice, 0, sizeof choice);
+  memcpy(choice.path, path, (size_t)depth * sizeof *path);
+  choice.depth = depth; choice.line = line; choice.mouse = mouse;
+  live_main = w;
+  UINT_PTR timer = SetTimer(NULL, 0, 10, choice_timer);
+  if (letter) SendMessage(w, WM_SYSCOMMAND, SC_KEYMENU, letter);
+  else settings_context_menu(w, MAKELPARAM(-1, -1));
+  KillTimer(NULL, timer);
+  for (int i = 0; i < 10; i++) menu_pump(w);
+  return choice.done;
+}
+/* Windows takes MNS_NOTIFYBYPOS from the menu at the top only ("a menu header style", MENUINFO in its documentation)
+   and sends WM_COMMAND from the submenus; Wine takes it from a submenu too. Without it Wine does what Windows does. */
+static void styles_as_windows(HMENU menu, bool top) {
+  MENUINFO info = {.cbSize = sizeof info, .fMask = MIM_STYLE};
+  if (!top && GetMenuInfo(menu, &info) && (info.dwStyle & MNS_NOTIFYBYPOS)) {
+    puts("a submenu has MNS_NOTIFYBYPOS, which Windows ignores");
+    info.dwStyle &= ~MNS_NOTIFYBYPOS;
+    SetMenuInfo(menu, &info);
+  }
+  for (int i = 0; i < GetMenuItemCount(menu); i++) if (GetSubMenu(menu, i)) styles_as_windows(GetSubMenu(menu, i), false);
+}
+/* What runs: the ROM, or Panamatik's board, which has the same ROM beside its own program. */
+static unsigned running_rom(void) {
+  unsigned sum = 2166136261u ^ (unsigned)np_lp_present(app->sim);
+  rom_word_t word;
+  for (int bank = 0; bank < sim_get_max_rom_bank(app->sim); bank++)
+    for (int at = 0; at < sim_get_max_rom_addr(app->sim); at++)
+      if (sim_read_rom(app->sim, (bank_t)bank, (addr_t)at, &word)) sum = (sum ^ word ^ (unsigned)bank << 16) * 16777619u;
+  return sum;
+}
+static int firmware_marked(void) {
+  int marked = -1;
+  for (int i = 0; i < GetMenuItemCount(firmware_menu); i++)
+    if (GetMenuItemID(firmware_menu, i) != LP_NO_SLEEP && GetMenuItemID(firmware_menu, i) != LP_GUISE &&
+        (GetMenuState(firmware_menu, (UINT)i, MF_BYPOSITION) & MF_CHECKED)) marked = marked < 0 ? i : 1000;
+  return marked;
+}
+/* File > Firmware on every calculator that has a choice: each line by its number and by a real choice. */
+static int firmware_click_case(HWND w) {
+  int failures = 0, calculators = 0, lines = 0;
+#define CLICK_CHECK(ok, ...) do { if (!(ok)) { printf("FAIL %s, %s: ", model, name); printf(__VA_ARGS__); putchar('\n'); fflush(stdout); failures++; } } while (0)
+  const bool mouse = strstr(scenario, "mouse") != NULL, right = strstr(scenario, "right") != NULL;
+  require(known_calculators.count > 20, "a list of calculators");
+  styles_as_windows(np_main_menu(w), true);
+  char seen[4096] = "|";
+  for (unsigned k = 0; k < known_calculators.count; k++) {
+    char path[1024], model[64], key[80], name[64] = "";
+    snprintf(path, sizeof path, "%s", known_calculators.item[k].path);
+    require(firmware_replaced(w, path), path);
+    snprintf(model, sizeof model, "%s", app->kml->model);
+    snprintf(key, sizeof key, "|%s|", model);
+    if (strstr(seen, key)) continue;
+    strcat(seen, key + 1);
+    menu_opened(w, capability_menus[0], "File");
+    firmware_settle(w);
+    menu_opened(w, firmware_menu, "Firmware");
+    const int n = np_firmware_listed(app, NULL);
+    if (n < 2) continue;
+    calculators++;
+    const int stock = firmware_marked();
+    require(stock >= 0 && stock < n, "one line is marked");
+    for (int i = 0; i < n; i++)
+      for (int j = 0; j < i; j++)
+        CLICK_CHECK(GetMenuItemID(firmware_menu, i) && GetMenuItemID(firmware_menu, i) != GetMenuItemID(firmware_menu, j),
+                    "lines %d and %d have the number %u", j, i, GetMenuItemID(firmware_menu, i));
+    /* First every other line by its number, as Windows sends it, then the same for real. */
+    for (int real = 0; real < 2; real++)
+      for (int step = 1; step <= n; step++) {
+        const int i = (stock + step) % n;
+        const HMENU way[] = {capability_menus[0], firmware_menu};
+        snprintf(name, sizeof name, "%s", np_firmware_name(app, i));
+        for (int answer = 0; answer < 2; answer++) {
+          const unsigned rom = running_rom();
+          const int asked = firmware_questions;
+          char was[64]; snprintf(was, sizeof was, "%s", np_firmware_current(app));
+          np_app *before = app;
+          sim_t *sim = app->sim;
+          firmware_answer = answer ? IDOK : IDCANCEL;
+          if (real) CLICK_CHECK(choose_line(w, right ? 0 : 'f', way, 2, i, mouse), "the line was not reached");
+          else SendMessage(w, WM_COMMAND, GetMenuItemID(firmware_menu, i), 0);
+          require(app == before, "the calculator stays open");
+          CLICK_CHECK(firmware_questions == asked + 1, "%s, %s: %d questions", real ? "real choice" : "number", answer ? "OK" : "Cancel", firmware_questions - asked);
+          if (answer) {
+            CLICK_CHECK(!strcmp(np_firmware_current(app), name) && running_rom() != rom, "%s: %s runs, the ROM is %s", real ? "real choice" : "number",
+                        np_firmware_current(app), running_rom() == rom ? "the same" : "another");
+            lines++;
+          } else CLICK_CHECK(!strcmp(np_firmware_current(app), was) && running_rom() == rom && app->sim == sim, "Cancel changed it");
+        }
+        firmware_settle(w);
+        menu_opened(w, firmware_menu, "Firmware");
+        CLICK_CHECK(firmware_marked() == i, "the mark is at line %d, not %d", firmware_marked(), i);
+      }
+    printf("HP-%s: %d firmwares\n", model, n); fflush(stdout);
+  }
+  printf("%d calculators with a choice, %d switches, %d failures\n", calculators, lines, failures);
+  return failures || calculators < 20;
+#undef CLICK_CHECK
+}
+/* Every line of the menu bar's menus, chosen for real: the window gets WM_COMMAND with the number of that line, which
+   no other line has (but for a face in Select skin and Variant). Nothing is carried out here. */
+static WNDPROC delivery_proc;
+static struct { UINT message, number; int count; } delivered;
+static LRESULT CALLBACK delivery_window(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
+  if (msg == WM_COMMAND || msg == WM_MENUCOMMAND) {
+    delivered.message = msg; delivered.number = LOWORD(wp); delivered.count++;
+    return 0;
+  }
+  return CallWindowProcA(delivery_proc, w, msg, wp, lp);
+}
+static int delivery_failures, delivery_lines, delivery_gray, delivery_numbers;
+static UINT delivery_number[2048];
+static HMENU delivery_from[2048];
+static bool same_faces(HMENU a, HMENU b) {   /* a face has one number in File > Select skin and View > Variant */
+  return (a == skin_menu && b == variant_menu) || (a == variant_menu && b == skin_menu);
+}
+static void delivery_menu(HWND w, char letter, HMENU *path, int depth, const char *title) {
+  HMENU menu = path[depth - 1];
+  SendMessage(w, WM_INITMENUPOPUP, (WPARAM)menu, 0);
+  const int n = GetMenuItemCount(menu);
+  for (int i = 0; i < n; i++) {
+    char line[160], text[128];
+    menu_line(menu, i, text, sizeof text);
+    snprintf(line, sizeof line, "%s > %s", title, text);
+    const UINT state = GetMenuState(menu, (UINT)i, MF_BYPOSITION);
+    HMENU sub = GetSubMenu(menu, i);
+    if (sub) {
+      if (state & MF_GRAYED) { delivery_gray++; continue; }
+      require(depth < 4, "the depth of the menus");
+      path[depth] = sub;
+      delivery_menu(w, letter, path, depth + 1, line);
+      continue;
+    }
+    const UINT number = GetMenuItemID(menu, i);
+    if (state & MF_SEPARATOR) continue;
+    if (number) {
+      for (int j = 0; j < delivery_numbers; j++)
+        if (delivery_number[j] == number && !same_faces(delivery_from[j], menu)) { printf("FAIL %s: another line has the number %u, too\n", line, number); delivery_failures++; }
+      require(delivery_numbers < 2048, "room for the numbers");
+      delivery_from[delivery_numbers] = menu;
+      delivery_number[delivery_numbers++] = number;
+    }
+    if (state & MF_GRAYED) { delivery_gray++; continue; }
+    if (n > 24 && i > 1 && i < n - 1) continue;   /* a long list: its first two and its last */
+    memset(&delivered, 0, sizeof delivered);
+    const bool reached = choose_line(w, letter, path, depth, i, false);
+    delivery_lines++;
+    if (!reached || delivered.count != 1 || delivered.message != WM_COMMAND || delivered.number != number || choice.id != number) {
+      printf("FAIL %s: number %u; %s, %d messages, the last %s %u\n", line, number, reached ? "chosen" : "not reached", delivered.count,
+             delivered.message == WM_MENUCOMMAND ? "WM_MENUCOMMAND" : "WM_COMMAND", delivered.number);
+      fflush(stdout);
+      delivery_failures++;
+    }
+  }
+}
+static int menu_delivery_case(HWND w) {
+  if (!strcmp(app->kml->model, "25")) require(np_firmware_select(app, "25-lp"), "the menu with Panamatik's lines");
+  firmware_settle(w);
+  delivery_proc = (WNDPROC)SetWindowLongPtrA(w, GWLP_WNDPROC, (LONG_PTR)delivery_window);
+  HMENU top = np_main_menu(w);
+  for (int i = 0; i < GetMenuItemCount(top); i++) {
+    char title[64];
+    menu_line(top, i, title, sizeof title);
+    const char *letter = strchr(title, '&');
+    require(letter && GetSubMenu(top, i), title);
+    HMENU path[4] = {GetSubMenu(top, i)};
+    delivery_menu(w, (char)tolower((unsigned char)letter[1]), path, 1, title);
+  }
+  SetWindowLongPtrA(w, GWLP_WNDPROC, (LONG_PTR)delivery_proc);
+  printf("HP-%s: %d lines chosen, %d gray, %d numbers, %d failures\n", app->kml->model, delivery_lines, delivery_gray, delivery_numbers, delivery_failures);
+  return delivery_failures || delivery_lines < 30;
 }
 static int startup_responsive_case(HWND w) {
   printf("main window shown to the message loop: %llu ms\n", (unsigned long long)loop_after_show);
@@ -6961,7 +7180,7 @@ static int firmware_draft_80(HWND w) {
     require(file_firmware_enabled(w), "HP-80 firmware choices");
     SendMessage(w,WM_INITMENUPOPUP,(WPARAM)firmware_menu,0);
     require(np_firmware_count(app)==2 && !strcmp(np_firmware_name(app,1),"80-regular"),"second HP-80 firmware");
-    SendMessage(w,WM_MENUCOMMAND,1,(LPARAM)firmware_menu);
+    SendMessage(w,WM_COMMAND,GetMenuItemID(firmware_menu,1),0);
     require(discard_questions==attempt+1 && strstr(discard_prompt,"Stack and Registers"),"question names the stack");
     require(stack==user_stack_window && debug==debugger.window && IsWindowVisible(stack) && IsWindowVisible(debug),
             "both tools stay open");
@@ -7698,6 +7917,13 @@ static const struct review_case {
   {"menu-list-slow",L"",menu_list_case},
   {"menu-list-slow-mouse",L"",menu_list_case},
   {"menu-firmware",L"build/all-calculators/15c-adaptive/15c.kml",menu_firmware_case},
+  {"firmware-click",L"build/all-calculators/15c-adaptive/15c.kml",firmware_click_case},
+  {"firmware-click-mouse",L"build/all-calculators/15c-adaptive/15c.kml",firmware_click_case},
+  {"firmware-click-right",L"build/all-calculators/15c-adaptive/15c.kml",firmware_click_case},
+  {"menu-delivery-25",L"build/all-calculators/25-adaptive/25.kml",menu_delivery_case},
+  {"menu-delivery-41cx",L"build/all-calculators/41cx-adaptive/41cx.kml",menu_delivery_case},
+  {"menu-delivery-75c",L"build/all-calculators/75c-adaptive/75c.kml",menu_delivery_case},
+  {"menu-delivery-97",L"build/all-calculators/97-adaptive/97.kml",menu_delivery_case},
   {"startup-responsive",L"",startup_responsive_case},
   {"compact-15c",L"build/all-calculators/15c-adaptive/15c.kml",compact_case},
   {"compact-41cx",L"build/all-calculators/41cx-adaptive/41cx.kml",compact_case},
@@ -7811,7 +8037,7 @@ static BOOL audit_dispatch(MSG *msg, HWND filter, UINT first, UINT last) {
   if (shown_at) loop_after_show = GetTickCount64() - shown_at;
   /* The catalog is read on its own thread at startup; the cases begin with it listed, as they did when
      the read came first. */
-  if (strncmp(scenario, "menu-", 5) || !strcmp(scenario, "menu-letters")) { known_refresh(); rebuild_recent_menu(w); }
+  if (strncmp(scenario, "menu-", 5) || !strcmp(scenario, "menu-letters") || !strncmp(scenario, "menu-delivery", 13)) { known_refresh(); rebuild_recent_menu(w); }
   require(w && GetWindowThreadProcessId(w,NULL) == GetCurrentThreadId() && (app || selected->run == menu_start_case || selected->run == menu_list_case || !strcmp(scenario,"startup-responsive") || !strcmp(scenario,"state-argument") || !strcmp(scenario,"reopen-last")), "own main window opened");
   /* The cases were written with these two off; "defaults" has what holds without a setting. */
   if (strcmp(scenario, "defaults")) { window_settings.flags &= ~NP_WS_EXIT_SAVE; keep_proportions = false; }

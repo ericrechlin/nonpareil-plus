@@ -289,7 +289,7 @@ enum {
   MAXIMUM_SPEED = 171,
   CARD_LIBRARY = 172, SETTINGS = 173, ROTATE_ORIENTATION = 174, COPY_DISPLAY_VALUE = 175, PASTE_STACK = 176, HP41_NEW = 177,
   CARD41_READ = 178, CARD41_WRITE = 179, BACK_VIEW = 180, KEYBOARD_HELP = 181, PROGRAM_LIBRARY = 183, KEEP_PROPORTIONS = 184, ORIENTATION_LOCK = 185, STEP_MULTIPLE = 186,
-  PROGRAM_MEMORY = 188, MAGNIFY_DISPLAY = 189, FIRMWARE_ITEM = 190, FACTORY_RESET = 194, CARD_LABEL = 203, CARD_RECORD = 204, USER_STACK = 205, PROGRAM_DEBUGGER = 208, DEFAULT_SIZE = 209, NUT_RAM = 210, HP75_MODULES = 196,
+  PROGRAM_MEMORY = 188, MAGNIFY_DISPLAY = 189, FACTORY_RESET = 194, CARD_LABEL = 203, CARD_RECORD = 204, USER_STACK = 205, PROGRAM_DEBUGGER = 208, DEFAULT_SIZE = 209, NUT_RAM = 210, HP75_MODULES = 196,
   /* Panamatik: File > Firmware's board settings. */
   LP_NO_SLEEP = 218, LP_GUISE = 219,
   /* View > Zoom's sizes: 0.5x, 0.75x, 1x, then every 0.5x up to the largest
@@ -303,6 +303,9 @@ enum {
   KEYMAP_LABELS = 223, KNOWN_BASE = 30000,
   /* Help > HP Documentation's links, rebuilt as the menu opens. */
   DOCS_BASE = 28000,
+  /* File > Firmware's lines, one number each. A model can have any number of
+     files of its own; the numbers up to DOCS_BASE are free. */
+  FIRMWARE_BASE = 20000,
   /* File > New Window: a second Nonpareil+ process. */
   NEW_WINDOW = 225, WAND_WINDOW = 226,
   /* View > Variant entries are catalog indexes (VARIANT_BASE..),
@@ -1754,8 +1757,8 @@ static void firmware_refresh(void) {
   if(np_firmware_listed(app,NULL)<0 && np_firmware_has_family(app))
     AppendMenuA(firmware_menu,MF_STRING|MF_GRAYED,0,"Looking for firmware...");
   const char *now=np_firmware_current(app);
-  for(int i=0;i<firmware_choices;i++)
-    AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_ITEM,np_firmware_label(app,i));
+  for(int i=0;i<firmware_choices&&FIRMWARE_BASE+i<DOCS_BASE;i++)
+    AppendMenuA(firmware_menu,MF_STRING|(!strcmp(np_firmware_name(app,i),now)?MF_CHECKED:0),FIRMWARE_BASE+i,np_firmware_label(app,i));
   /* Panamatik's calculators can be kept from sleeping; one
      setting for all of them, offered while one runs. */
   if(np_lp_present(app->sim)) {
@@ -1880,7 +1883,7 @@ static void firmware_ready(HWND w) {
   if(!firmware_search)return;
   firmware_kept=menu_is_open(firmware_menu);
   if(firmware_kept)return;   /* WM_UNINITMENUPOPUP comes back to it */
-  if(PeekMessage(&click,w,WM_MENUCOMMAND,WM_MENUCOMMAND,PM_NOREMOVE)){PostMessage(w,FIRMWARE_READY,0,0);return;}
+  if(PeekMessage(&click,w,WM_COMMAND,WM_COMMAND,PM_NOREMOVE)){PostMessage(w,FIRMWARE_READY,0,0);return;}
   if(firmware_thread){WaitForSingleObject(firmware_thread,INFINITE);CloseHandle(firmware_thread);firmware_thread=NULL;}
   bool other=np_firmware_search_use(app,firmware_search)==NP_FIRMWARE_NEW;
   np_firmware_search_free(firmware_search);firmware_search=NULL;
@@ -3357,14 +3360,6 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
   case WM_EXITSIZEMOVE:
     remember_scale(w);
     return 0;
-  case WM_MENUCOMMAND:
-    if((HMENU)lp==firmware_menu) {
-      UINT id=GetMenuItemID(firmware_menu,(int)wp);
-      if(id==FIRMWARE_ITEM)firmware_choose(w,(int)wp);
-      else if(id==LP_NO_SLEEP || id==LP_GUISE)SendMessage(w,WM_COMMAND,id,0);
-      return 0;
-    }
-    break;
   case WM_INITMENUPOPUP:
     if (app) CheckMenuItem(np_main_menu(w),PAUSE,MF_BYCOMMAND|(sim_running(app->sim)?MF_UNCHECKED:MF_CHECKED));
     if (GetMenuState((HMENU)wp,CARD_NEW,MF_BYCOMMAND)!=(UINT)-1) {
@@ -3944,6 +3939,10 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         }
       } else
         recent_open(w, recent_paths[i]);
+      return 0;
+    }
+    if(LOWORD(wp)>=FIRMWARE_BASE&&LOWORD(wp)<DOCS_BASE) {
+      firmware_choose(w,LOWORD(wp)-FIRMWARE_BASE);
       return 0;
     }
     if(LOWORD(wp)>=DOCS_BASE&&LOWORD(wp)<DOCS_BASE+docs_count) {
@@ -4575,9 +4574,6 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR args,
   AppendMenuA(file,MF_POPUP,(UINT_PTR)skin_menu,"Select s&kin");
   /* Firmware lives here, not in a menu of its own. */
   firmware_menu=CreatePopupMenu();
-  /* Menu positions do not share the command ID range with the other menus. */
-  MENUINFO firmware_info={.cbSize=sizeof firmware_info,.fMask=MIM_STYLE,.dwStyle=MNS_NOTIFYBYPOS};
-  SetMenuInfo(firmware_menu,&firmware_info);
   AppendMenuA(file,MF_POPUP,(UINT_PTR)firmware_menu,"F&irmware");
   /* The model's appearance versions, remembered per model; the submenu is
      in View (see np_ux_view_menu). */
