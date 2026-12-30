@@ -283,6 +283,22 @@ static const np_known_calculator *np_known_find(const np_known_calculators *cata
   }
   return np_known_folder(catalog,name);
 }
+/* A command-line calculator name. A model id opens its default face
+   (the adaptive one, when the model has it). Any other name is a folder
+   ("15c-adaptive", "15c-dmstyle"). "hp97" is accepted for "97". */
+static const np_known_calculator *np_known_command_line(const np_known_calculators *catalog,const char *name) {
+  if(!catalog||!name||!*name)return NULL;
+  const np_known_calculator *found=np_known_find(catalog,name);
+  if(found&&!strcasecmp(found->id,name))return found;
+  const np_known_calculator *folder=np_known_folder(catalog,name);
+  if(folder)return folder;
+  if(found)return found;
+  if((name[0]=='h'||name[0]=='H')&&(name[1]=='p'||name[1]=='P')) {
+    const char *rest=name+2+(name[2]=='-'||name[2]=='_');
+    return np_known_command_line(catalog,rest);
+  }
+  return NULL;
+}
 /* 0.16: the ROM (.ncd) shipped beside model's default face, for a
    skin that comes without one (File > Open of an old Nonpareil or upstream
    KML; np_open_rom). false when the model has no shipped calculator. */

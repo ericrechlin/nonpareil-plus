@@ -881,13 +881,7 @@ static bool resolve_calculator(const char *faces, const char *name, char *kml, s
   char want[64];
   snprintf(want, sizeof want, "%s", name);
   for (char *c = want; *c; c++) *c = (char)tolower((unsigned char)*c);
-  const np_known_calculator *item = np_known_folder(&catalog, want);
-  if (!item) item = np_known_find(&catalog, want);
-  if (!item && want[0] == 'h' && want[1] == 'p') {
-    const char *rest = want + 2 + (want[2] == '-' || want[2] == '_');
-    item = np_known_folder(&catalog, rest);
-    if (!item) item = np_known_find(&catalog, rest);
-  }
+  const np_known_calculator *item = np_known_command_line(&catalog, want);
   if (item) {
     snprintf(kml, kml_size, "%s", item->path);
     return true;

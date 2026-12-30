@@ -5983,10 +5983,22 @@ int main(int argc, char **argv) {
             sm.openDocument(path);
             QApplication::processEvents();
             const int skinMarks = marked(sm.skinMenuForTest()), variantMarks = marked(sm.variantMenuForTest());
-            CHECK(skinMarks == 1, "Select skin has %d marks for %s (the menu was not opened)", skinMarks, qPrintable(path));
+            CHECK(skinMarks == 0, "Select skin has %d marks for stock %s (Default is the adaptive face)", skinMarks, qPrintable(path));
             CHECK(variantMarks <= 1, "Variant has %d marks for %s", variantMarks, qPrintable(path));
             for (QAction *a : sm.skinMenuForTest()->actions())
-              if (a->isChecked()) CHECK(a->text().startsWith("Default"), "the mark of Select skin is on '%s' for %s", qPrintable(a->text()), qPrintable(path));
+              if (a->isChecked()) CHECK(false, "the mark of Select skin is on '%s' for stock %s", qPrintable(a->text()), qPrintable(path));
+            const QString model = path.section('/', -2, -2);
+            const QString adaptive = path;
+            QString defaultFace = adaptive;
+            defaultFace.replace("/" + model + "/" + model + ".kml", "/" + model + "-adaptive/" + model + ".kml");
+            if (QFileInfo::exists(defaultFace) && defaultFace != path) {
+              sm.openDocument(defaultFace);
+              QApplication::processEvents();
+              const int defaultMarks = marked(sm.skinMenuForTest());
+              CHECK(defaultMarks == 1, "Select skin has %d marks for %s", defaultMarks, qPrintable(defaultFace));
+              for (QAction *a : sm.skinMenuForTest()->actions())
+                if (a->isChecked()) CHECK(a->text().startsWith("Default"), "the mark of Select skin is on '%s' for %s", qPrintable(a->text()), qPrintable(defaultFace));
+            }
           }
       }
     }

@@ -316,12 +316,21 @@ static void command_line(const char *root) {
   c = parse("/keys"); CHECK(c.error);
   c = parse("notes.txt"); CHECK(c.error);
   static np_known_calculators catalog; np_known_scan(root, &catalog);
-  /* A model's default face is its adaptive face; a folder name keeps
-     its exact meaning (np_known_folder, the command line). */
+  /* A model's default face is its adaptive face. A command-line model id
+     opens that default; a folder name that is not a model id keeps that
+     folder (np_known_folder, np_known_command_line). */
   const np_known_calculator *k = np_known_find(&catalog, "15c");
   CHECK(k && !strcmp(k->id, "15c") && strstr(k->path, "/15c-adaptive/15c.kml"));
   k = np_known_folder(&catalog, "15c");
   CHECK(k && !strcmp(k->id, "15c") && strstr(k->path, "/15c/15c.kml"));
+  k = np_known_command_line(&catalog, "15c");
+  CHECK(k && !strcmp(k->id, "15c") && strstr(k->path, "/15c-adaptive/15c.kml"));
+  k = np_known_command_line(&catalog, "41cx");
+  CHECK(k && !strcmp(k->id, "41cx") && strstr(k->path, "/41cx-adaptive/41cx.kml"));
+  k = np_known_command_line(&catalog, "15c-adaptive");
+  CHECK(k && !strcmp(k->id, "15c") && strstr(k->path, "/15c-adaptive/15c.kml"));
+  k = np_known_command_line(&catalog, "hp15c");
+  CHECK(k && !strcmp(k->id, "15c") && strstr(k->path, "/15c-adaptive/15c.kml"));
   k = np_known_find(&catalog, "15C-Adaptive"); CHECK(k && !strcmp(k->id, "15c") && strstr(k->path, "/15c-adaptive/15c.kml"));
   /* The 15C Max and 16C Extended are firmware of the 15C and 16C (Calculator >
      Firmware), no longer calculators of their own: no folder, no catalog entry. */
