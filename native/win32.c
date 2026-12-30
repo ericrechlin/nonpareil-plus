@@ -4371,7 +4371,7 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
 }
 /* Resolve the command line (win32_cli.h) before any window exists,
    so the instance policy knows which calculator is wanted. A calculator
-   folder name follows the Choose Calculator resume policy; a .kml or .lod
+   model or folder name follows the Choose Calculator resume policy; a .kml or .lod
    path opens fresh. */
 typedef struct {
   char document[4096],model[64],usage[700];
@@ -4384,7 +4384,7 @@ static const char startup_usage[]=
   "       nonpareil.exe /model calculator [/console]\n"
   "       nonpareil.exe calculator [/mod path] [/program path]\n"
   "       nonpareil.exe calculator /keys \"...\" [/show] [/expect text] [/switch n=pos] [/timeout seconds]\n\n"
-  "A calculator name is a folder under faceplates, such as 15c, 41cx, 35-v1 or 15c-adaptive. "
+  "A calculator name is a model or folder under faceplates, such as 15c, 41cx, 35-v1 or 15c-adaptive. "
   "Quote paths containing spaces. Paths must be representable in the Windows system code page.";
 static bool startup_exists(const char *path){return GetFileAttributesA(path)!=INVALID_FILE_ATTRIBUTES;}
 static void startup_beside(const char *name,char *out,size_t size) {
@@ -4439,12 +4439,10 @@ static void startup_arguments(startup_request *r, command_line_args *args) {
     else{snprintf(r->usage,sizeof r->usage,"No calculator is named %s.\n\n%s",cli.value,startup_usage);return;}
   }
   if(cli.kind==NP_CLI_MODEL) {
-    /* A folder name keeps its exact meaning ("15c" is calculators/15c,
-       "15c-adaptive" its adaptive face); a model with no such folder opens
-       its default face, so "15c" works in a tree without stock skins. */
-    const np_known_calculator *item=np_known_folder(&known_calculators,cli.value);
+    /* A model id opens its default face, as File > Choose Calculator does.
+       A folder name that is not a model id keeps that folder. */
+    const np_known_calculator *item=np_known_command_line(&known_calculators,cli.value);
     if(!item)item=variant_entry(&known_calculators,cli.value);
-    if(!item)item=np_known_find(&known_calculators,cli.value);
     if(!item){snprintf(r->usage,sizeof r->usage,"No calculator is named %s. Use File > Choose Calculator to browse the available calculators.\n\n%s",cli.value,startup_usage);return;}
     r->known=*item;r->has_known=true;
     snprintf(path,sizeof path,"%s",item->path);snprintf(r->model,sizeof r->model,"%s",item->id);

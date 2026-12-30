@@ -5,9 +5,9 @@ nonpareil.exe [calculator | calculator.kml | configuration.lod] [/console]
 nonpareil.exe /model calculator [/console]
 ```
 
-**Choosing the calculator.** `calculator` is the folder
-under `calculators` beside the executable, such as `15c`, `41cx`, `35-v1` or
-`15c-adaptive`. Folder names are case-insensitive. File > Choose Calculator
+**Choosing the calculator.** `calculator` is a model or
+folder under `calculators` beside the executable, such as `15c`, `41cx`,
+`35-v1` or `15c-adaptive`. Names are case-insensitive. File > Choose Calculator
 shows each calculator’s descriptive name and family. `/model 15c`,
 `/model:15c` and `--model=15c` select the calculator explicitly, and so does
 a bare `15c`. Choosing a calculator
@@ -15,11 +15,12 @@ by name follows Settings > General > Choose Calculator, Recent Calculators (ask,
 resume the latest saved state, or start fresh). A Windows shortcut target such as
 `"C:\Nonpareil\nonpareil.exe" /model 41cx` opens the 41CX directly.
 
-**Calculator folders.** Every model is to open on its
-adaptive face by default. The command line, though, keeps naming folders
-exactly: `15c` opens the bitmap stock skin and `15c-adaptive` the adaptive
-face, as before. That way scripts and test harnesses get the skin they name.
-An unknown name is reported with this usage.
+**Calculator folders.** Every model opens on its adaptive
+face by default, the same face File > Choose Calculator opens. A model name
+such as `15c` or `41cx` opens that default face. A folder name that is not a
+model id keeps its exact meaning: `15c-adaptive` and `35-v1` open those
+folders. A stock bitmap skin is opened by its `.kml` path. An unknown name
+is reported with this usage.
 
 **Single Instance per Calculator.** With this setting, launching a calculator
 that another Nonpareil window already shows brings that window to the front

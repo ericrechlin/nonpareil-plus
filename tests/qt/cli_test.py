@@ -39,6 +39,16 @@ check(shots["41cx"] == shots["model option"] == shots["upper case"], "41cx, --mo
 check(shots["97"] == shots["hp97"], "97 and hp97 do not open the same calculator")
 check(shots["41cx"] != shots["97"], "41cx and 97 look the same")
 check(shots["41cx"] != shots["folder"], "41cx and 15c-adaptive look the same")
+adaptive = os.path.join(faces, "41cx-adaptive", "41cx.kml")
+if os.path.exists(adaptive):
+    r, png = shot(adaptive)
+    check(r.returncode == 0 and len(png) > 5000, "41cx adaptive path: exit %d, %s" % (r.returncode, r.stderr.strip()[:200]))
+    check(shots["41cx"] == png, "41cx does not open the default adaptive face")
+    stock = os.path.join(faces, "41cx", "41cx.kml")
+    if os.path.exists(stock):
+        r, stock_png = shot(stock)
+        check(r.returncode == 0 and len(stock_png) > 5000, "41cx stock path: exit %d, %s" % (r.returncode, r.stderr.strip()[:200]))
+        check(shots["41cx"] != stock_png, "41cx opened the stock folder instead of the default face")
 
 r = run("nosuchmodel")
 check(r.returncode != 0 and "no calculator is named" in r.stderr and "41cx" in r.stderr, "an unknown name: exit %d, %s" % (r.returncode, r.stderr.strip()[:200]))
